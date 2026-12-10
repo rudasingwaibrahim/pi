@@ -1,0 +1,96 @@
+- q: Par quel nombre faut-il multiplier 5 pour obtenir 2 ?
+  choix:
+  - 5/2
+  - 2/5
+  - '3'
+  - 1/5
+  bonne: 1
+  explication: '5 × 2/5 = 2 : la fraction 2/5 est le nombre qui, multiplié par 5, donne 2.'
+- q: Quelle est la valeur exacte du quotient de 25 par 7 ?
+  choix:
+  - 3,57
+  - 3,5
+  - 7/25
+  - 25/7
+  bonne: 3
+  explication: 'Le quotient de 25 par 7 s’écrit 25/7. La division ne s’arrête pas : 3,57 n’est qu’une valeur approchée.'
+- q: Laquelle de ces fractions n’est pas un nombre décimal ?
+  choix:
+  - 1/3
+  - 3/4
+  - 7/25
+  - 9/4
+  bonne: 0
+  explication: '1/3 = 0,333… : la division ne s’arrête jamais. Les autres valent 0,75 ; 0,28 et 2,25.'
+- q: Comment s’écrit 22/9 sous la forme d’un entier et d’une fraction plus petite que 1 ?
+  choix:
+  - 2 + 2/9
+  - 2 + 4/9
+  - 4 + 2/9
+  - 22 + 1/9
+  bonne: 1
+  explication: 22 = 9 × 2 + 4, donc 22/9 = 18/9 + 4/9 = 2 + 4/9.
+- q: Combien valent les trois quarts de 20 ?
+  choix:
+  - '5'
+  - '60'
+  - '15'
+  - '17'
+  bonne: 2
+  explication: 3/4 × 20 = 3 × (20 ÷ 4) = 3 × 5 = 15.
+- q: Quelle fraction est égale à 18/24 ?
+  choix:
+  - 3/4
+  - 2/3
+  - 9/16
+  - 6/12
+  bonne: 0
+  explication: 'On divise le numérateur et le dénominateur par 6 : 18/24 = 3/4.'
+- q: Quelle comparaison est juste ?
+  choix:
+  - 5/8 > 5/6
+  - 5/8 = 5/6
+  - 7/9 < 5/9
+  - 5/8 < 5/6
+  bonne: 3
+  explication: 'Même numérateur : la fraction qui a le plus grand dénominateur est la plus petite. Donc 5/8 < 5/6.'
+- q: Combien vaut 2/3 + 1/6 ?
+  choix:
+  - 3/9
+  - 5/6
+  - 3/6
+  - 1/2
+  bonne: 1
+  explication: 2/3 = 4/6, donc 2/3 + 1/6 = 4/6 + 1/6 = 5/6. On n’additionne jamais les dénominateurs.
+- q: Combien vaut 17/5 − 3 ?
+  choix:
+  - 14/5
+  - 14/2
+  - 2/5
+  - 17/2
+  bonne: 2
+  explication: 3 = 15/5, donc 17/5 − 15/5 = 2/5.
+- q: Combien vaut 15 % de 60 ?
+  choix:
+  - '9'
+  - '15'
+  - '4'
+  - '45'
+  bonne: 0
+  explication: 15 % de 60, c’est 15/100 × 60 = 900/100 = 9.
+- q: Un marchand vend 200 fruits, dont 60 pommes. Quel pourcentage des fruits sont des pommes ?
+  choix:
+  - 60 %
+  - 20 %
+  - 30 %
+  - 3 %
+  bonne: 2
+  explication: '60/200 = 30/100 : les pommes représentent 30 % des fruits.'
+- q: Entre quels entiers consécutifs se trouve 100/3 ?
+  choix:
+  - 30 et 31
+  - 33 et 34
+  - 100 et 101
+  - 3 et 4
+  bonne: 1
+  explication: '100 = 3 × 33 + 1, donc 100/3 = 33 + 1/3 : 33 < 100/3 < 34.'

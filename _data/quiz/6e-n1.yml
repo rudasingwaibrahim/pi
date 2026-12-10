@@ -1,0 +1,96 @@
+- q: Quelle est l’écriture décimale de 485/1 000 ?
+  choix:
+  - 48,5
+  - 4,85
+  - 0,485
+  - 0,048 5
+  bonne: 2
+  explication: 'Le dénominateur 1 000 indique des millièmes : 485 millièmes s’écrivent 0,485 (trois chiffres après la virgule).'
+- q: Dans 4 091,807, quel est le nombre de dizaines ?
+  choix:
+  - '9'
+  - '409'
+  - 4 091
+  - '40'
+  bonne: 1
+  explication: '4 091,807 contient 409 dizaines entières. Attention : 9 est seulement le chiffre des dizaines.'
+- q: À quel pourcentage est égale la fraction 3/4 ?
+  choix:
+  - 34 %
+  - 25 %
+  - 43 %
+  - 75 %
+  bonne: 3
+  explication: '3/4 = 75/100, et 75/100 se lit « 75 pour cent » : 75 %.'
+- q: Comment s’écrit en chiffres « trente-huit-millions-trente-huit-mille » ?
+  choix:
+  - 38 038 000
+  - 38 380 000
+  - 3 838 000
+  - 38 000 038
+  bonne: 0
+  explication: '38 millions s’écrivent 38 000 000 et 38 mille s’écrivent 38 000 : au total 38 038 000.'
+- q: Quelle comparaison est juste ?
+  choix:
+  - 12,13 > 12,9
+  - 0,19 < 0,121
+  - 8,04 < 8,046
+  - 7,07 < 7,007
+  bonne: 2
+  explication: 'On compare chiffre par chiffre : 8,040 < 8,046 car au rang des millièmes 0 < 6. Les trois autres sont fausses (par exemple 12,13 < 12,90).'
+- q: Sur une demi-droite graduée, il y a 10 intervalles égaux entre 7,8 et 7,9. Quelle est l’abscisse du point situé 3 intervalles après 7,8 ?
+  choix:
+  - 7,11
+  - 7,83
+  - 8,1
+  - 7,803
+  bonne: 1
+  explication: Un intervalle vaut 0,1 ÷ 10 = 0,01. Trois intervalles après 7,8, on lit 7,83.
+- q: 'Multiplier un nombre par 0,01 revient à :'
+  choix:
+  - le multiplier par 100
+  - le diviser par 10
+  - le multiplier par 10
+  - le diviser par 100
+  bonne: 3
+  explication: 'Multiplier par 0,01, c’est prendre le centième du nombre : le résultat est cent fois plus petit.'
+- q: Combien vaut 8,5 − 0,082 ?
+  choix:
+  - 8,423
+  - 8,418
+  - 8,582
+  - 7,68
+  bonne: 1
+  explication: 'On pose en alignant les virgules : 8,500 − 0,082 = 8,418.'
+- q: Comment s’écrit 19/6 sous la forme d’un entier et d’une fraction plus petite que 1 ?
+  choix:
+  - 1 + 9/6
+  - 3 + 1/19
+  - 3 + 1/6
+  - 19 + 1/6
+  bonne: 2
+  explication: 19 = 6 × 3 + 1, donc 19/6 = 18/6 + 1/6 = 3 + 1/6.
+- q: Sachant que 48 × 152 = 7 296, combien vaut 4,8 × 15,2 ?
+  choix:
+  - 729,6
+  - 7,296
+  - 0,729 6
+  - 72,96
+  bonne: 3
+  explication: '4,8 et 15,2 ont chacun un chiffre après la virgule : le produit en a deux. Donc 4,8 × 15,2 = 72,96.'
+- q: 12 ÷ 7 = 1,714… Quelle est la valeur arrondie au centième de 12 ÷ 7 ?
+  choix:
+  - 1,71
+  - 1,72
+  - 1,7
+  - 1,714
+  bonne: 0
+  explication: '1,71 < 1,714… < 1,72 et 1,714… est plus proche de 1,71 : l’arrondi au centième est 1,71.'
+- q: Un fleuriste a 158 fleurs. Il fait des bouquets de 7 fleurs. Combien de bouquets complets peut-il faire ?
+  choix:
+  - '23'
+  - '22'
+  - '4'
+  - '21'
+  bonne: 1
+  explication: 'Division euclidienne : 158 = 7 × 22 + 4 avec 4 < 7. Il fait 22 bouquets et il reste 4 fleurs.'

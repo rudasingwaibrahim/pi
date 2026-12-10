@@ -1,0 +1,88 @@
+- q: Un sac contient 35 billes. Après en avoir perdu quelques-unes, il en reste 12. Combien de billes ont été perdues ?
+  choix:
+  - '47'
+  - '23'
+  - '13'
+  - '22'
+  bonne: 1
+  explication: Dans le schéma en barres, le tout vaut 35 et une partie vaut 12. La partie inconnue vaut 35 − 12 = 23.
+- q: Un ruban de 24 cm est coupé en 6 morceaux identiques. Quel calcul donne la longueur d’un morceau ?
+  choix:
+  - 24 − 6
+  - 24 × 6
+  - 24 + 6
+  - 24 ÷ 6
+  bonne: 3
+  explication: 'Le tout (24 cm) est partagé en 6 parts égales : 24 ÷ 6 = 4 cm.'
+- q: Deux frères ont ensemble 50 ans. L’aîné a 14 ans de plus que le cadet. Quel âge a le cadet ?
+  choix:
+  - 18 ans
+  - 25 ans
+  - 36 ans
+  - 32 ans
+  bonne: 0
+  explication: 'On enlève les 14 ans de plus : 50 − 14 = 36. Il reste deux barres égales : 36 ÷ 2 = 18. Le cadet a 18 ans et l’aîné 32 ans.'
+- q: 'Une balance est en équilibre : 3 tubes identiques d’un côté, une masse de 30 g de l’autre. Combien pèse un tube ?'
+  choix:
+  - 90 g
+  - 33 g
+  - 10 g
+  - 27 g
+  bonne: 2
+  explication: 3 tubes pèsent 30 g, donc un tube pèse 30 ÷ 3 = 10 g.
+- q: Sur une balance en équilibre, il y a 2 sacs identiques et 4 kg d’un côté, et 18 kg de l’autre. Combien pèse un sac ?
+  choix:
+  - 9 kg
+  - 11 kg
+  - 14 kg
+  - 7 kg
+  bonne: 3
+  explication: 'On enlève 4 kg de chaque côté : 2 sacs pèsent 14 kg. Un sac pèse 14 ÷ 2 = 7 kg.'
+- q: 'Voici une suite : 7 ; 9 ; 11 ; 13… Quel sera le 10e nombre ?'
+  choix:
+  - '25'
+  - '23'
+  - '27'
+  - '20'
+  bonne: 0
+  explication: 'On ajoute 2 à chaque fois. Du 1er au 10e nombre, on ajoute 9 fois 2 : 7 + 9 × 2 = 25.'
+- q: Une maison d’allumettes demande 6 allumettes, et chaque maison accolée en ajoute 5. Combien faut-il d’allumettes pour 10 maisons ?
+  choix:
+  - '60'
+  - '50'
+  - '51'
+  - '56'
+  bonne: 2
+  explication: '6 pour la première maison, puis 9 maisons de plus à 5 allumettes : 6 + 9 × 5 = 51.'
+- q: Un escalier de 4 marches est fait de 1, 2, 3 puis 4 briques. Combien de briques en tout ?
+  choix:
+  - '8'
+  - '10'
+  - '16'
+  - '12'
+  bonne: 1
+  explication: '1 + 2 + 3 + 4 = 10. Deux escaliers « tête-bêche » forment un rectangle de 4 × 5 = 20 briques : un escalier en a la moitié.'
+- q: Le motif numéro 1 est un carré de 1 case, le motif numéro 2 un carré de 2 × 2 cases, le motif numéro 3 un carré de 3 × 3 cases… Combien de cases a le motif numéro 8 ?
+  choix:
+  - '16'
+  - '32'
+  - '64'
+  - '8'
+  bonne: 2
+  explication: 'Le motif numéro 8 est un carré de 8 cases sur 8 : 8 × 8 = 64 cases.'
+- q: 'Des formes se répètent dans l’ordre : triangle, carré, cercle, triangle, carré, cercle… Quelle est la 9e forme ?'
+  choix:
+  - un triangle
+  - un cercle
+  - un carré
+  - on ne peut pas savoir
+  bonne: 1
+  explication: 'Le motif se répète tous les 3 objets. 9 = 3 × 3 : la 9e forme est la dernière d’un groupe de trois, un cercle.'
+- q: 'Dans une pyramide, chaque niveau est un carré de briques : 1, puis 4, puis 9… Combien de briques au 5e niveau ?'
+  choix:
+  - '10'
+  - '16'
+  - '20'
+  - '25'
+  bonne: 3
+  explication: 'Le 5e niveau est un carré de 5 briques sur 5 : 5 × 5 = 25 briques.'

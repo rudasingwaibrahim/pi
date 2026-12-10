@@ -1,0 +1,112 @@
+{%- comment -%}
+  _includes/pi-chapitre.html — page d'un chapitre de π Pi : les quatre étapes de Sigma (Comprendre, S'entraîner, Jouer, Vérifier).
+  Front matter : niveau, chapitre (code, ex. N1), num, titre, nomi (1 à 4), nomi_dit, docs { cours_eleve, cours_complet }, planches / dm / ds_blancs [{ num, pdf, corrige, contenu, duree }], erreurs [ … ],
+  quiz (nom du fichier _data/quiz/<nom>.yml), objectifs [« Je sais … »], jeu { titre, url, texte } (facultatif).
+  Progression enregistrée seulement sur l'appareil (localStorage « pi-prog »), par assets/pi.js.
+{%- endcomment -%}
+{%- assign _niv = include.niv -%}
+{%- assign _lvl = site.pages | where: "url", _niv.url | first -%}
+{%- assign _prev = nil -%}{%- assign _next = nil -%}
+{%- for c in _lvl.chapitres -%}
+  {%- if c.num == page.num -%}{%- assign _i = forloop.index0 -%}{%- endif -%}
+{%- endfor -%}
+{%- for c in _lvl.chapitres -%}
+  {%- if forloop.index0 < _i and c.url -%}{%- assign _prev = c -%}{%- endif -%}
+  {%- if forloop.index0 > _i and c.url and _next == nil -%}{%- assign _next = c -%}{%- endif -%}
+{%- endfor -%}
+{%- assign _quiz = site.data.quiz[page.quiz] -%}
+    <section class="pi-entete">
+      <div class="pi-cadre pi-entete__grille">
+        <div>
+          <p class="pi-fil"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <a href="{{ _niv.url }}">{{ _niv.nom }}</a> <span aria-hidden="true">›</span> <span aria-current="page">Chapitre {{ page.num }}</span></p>
+          <h1 class="pi-entete__titre"><span class="pi-entete__niv">{{ page.chapitre }}</span> {{ page.titre }}</h1>
+          <p class="pi-programme">{{ _niv.nom }} · chapitre {{ page.num }}. D’après le Cahier Sésamath 6<sup>e</sup> (édition 2025, licence libre).</p>
+        </div>
+        <div class="pi-nomi">
+          <div class="pi-nomi__perso">{% include pi-nomi.html n=page.nomi %}</div>
+          <p class="pi-nomi__bulle"><b>Nomi</b> {{ page.nomi_dit }}</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="pi-cadre pi-section pi-ch" data-pi-ch="{{ page.url }}">
+      <section class="pi-ch__etape pi-etape--1" aria-labelledby="e1">
+        <h2 class="pi-ch__titre" id="e1"><span class="pi-etape__n" aria-hidden="true">1</span> Comprendre</h2>
+        <p>Lis le cours et complète-le avec ton crayon. Ensuite, vérifie avec le cours complété.</p>
+        <div class="pi-docs">
+          <a class="pi-doc" href="{{ page.docs.cours_eleve }}" target="_blank" rel="noopener"><b>Le cours à compléter</b><span>PDF à imprimer ou à recopier</span></a>
+          <a class="pi-doc" href="{{ page.docs.cours_complet }}" target="_blank" rel="noopener"><b>Le cours complété</b><span>PDF avec toutes les réponses</span></a>
+        </div>
+        {%- if page.erreurs %}
+        <details class="pi-pieges"><summary>Les pièges à éviter</summary>
+          <ul>{% for e in page.erreurs %}<li>{{ e }}</li>{% endfor %}</ul>
+        </details>
+        {%- endif %}
+        <label class="pi-coche"><input type="checkbox" data-pi-etape="c"> J’ai compris le cours</label>
+      </section>
+
+      <section class="pi-ch__etape pi-etape--2" aria-labelledby="e2">
+        <h2 class="pi-ch__titre" id="e2"><span class="pi-etape__n" aria-hidden="true">2</span> S’entraîner</h2>
+        <p>Fais les exercices dans l’ordre, sans regarder le corrigé. Ensuite seulement, corrige-toi.</p>
+        {%- for pl in page.planches %}
+        <div class="pi-paire">
+          <a class="pi-doc" href="{{ pl.pdf }}" target="_blank" rel="noopener"><b>Planche {{ pl.num }}</b><span>{% if pl.num == 1 %}Les bases du chapitre{% else %}Pour aller plus loin, problèmes{% endif %}</span></a>
+          <a class="pi-doc pi-doc--corr" href="{{ pl.corrige }}" target="_blank" rel="noopener"><b>Corrigé</b><span>Planche {{ pl.num }}</span></a>
+        </div>
+        {%- endfor %}
+        {%- if page.dm %}
+        <h3 class="pi-ch__sous">Devoirs maison</h3>
+        {%- for x in page.dm %}
+        <div class="pi-paire">
+          <a class="pi-doc" href="{{ x.pdf }}" target="_blank" rel="noopener"><b>DM {{ x.num }}</b><span>{{ x.contenu }} · {{ x.duree }}</span></a>
+          <a class="pi-doc pi-doc--corr" href="{{ x.corrige }}" target="_blank" rel="noopener"><b>Corrigé</b><span>DM {{ x.num }}</span></a>
+        </div>
+        {%- endfor %}
+        {%- endif %}
+        <label class="pi-coche"><input type="checkbox" data-pi-etape="e"> Je me suis entraîné(e)</label>
+      </section>
+
+      <section class="pi-ch__etape pi-etape--3" aria-labelledby="e3">
+        <h2 class="pi-ch__titre" id="e3"><span class="pi-etape__n" aria-hidden="true">3</span> Jouer</h2>
+        {%- if _quiz %}
+        <div class="pi-quiz" data-pi-quiz>
+          <script type="application/json" data-pi-quiz-data>{{ _quiz | jsonify }}</script>
+          <p class="pi-quiz__intro">{{ _quiz.size }} questions avec Nomi. Une bonne réponse = une étoile. Tu peux rejouer autant que tu veux&#8239;!</p>
+          <button class="pi-btn" type="button" data-pi-quiz-go>Je joue</button>
+          <noscript><p>Ce jeu a besoin de JavaScript.</p></noscript>
+        </div>
+        {%- endif %}
+        {%- if page.jeu %}
+        <div class="pi-docs">
+          <a class="pi-doc" href="{{ page.jeu.url }}"><b>{{ page.jeu.titre }}</b><span>{{ page.jeu.texte }}</span></a>
+        </div>
+        {%- endif %}
+      </section>
+
+      <section class="pi-ch__etape pi-etape--4" aria-labelledby="e4">
+        <h2 class="pi-ch__titre" id="e4"><span class="pi-etape__n" aria-hidden="true">4</span> Vérifier</h2>
+        {%- if page.ds_blancs %}
+        <p>Entraîne-toi comme le jour du contrôle : chronomètre-toi, puis corrige-toi.</p>
+        {%- for x in page.ds_blancs %}
+        <div class="pi-paire">
+          <a class="pi-doc" href="{{ x.pdf }}" target="_blank" rel="noopener"><b>DS blanc {{ x.num }}</b><span>{{ x.contenu }} · {{ x.duree }}</span></a>
+          <a class="pi-doc pi-doc--corr" href="{{ x.corrige }}" target="_blank" rel="noopener"><b>Corrigé</b><span>DS blanc {{ x.num }}</span></a>
+        </div>
+        {%- endfor %}
+        {%- endif %}
+        <p>Coche seulement ce que tu sais faire tout(e) seul(e), sans regarder le cours.</p>
+        <ul class="pi-objectifs">
+          {%- for o in page.objectifs %}
+          <li><label class="pi-coche"><input type="checkbox" data-pi-obj="{{ forloop.index0 }}"> {{ o }}</label></li>
+          {%- endfor %}
+        </ul>
+        <p class="pi-bilan" data-pi-bilan aria-live="polite"></p>
+      </section>
+
+      <nav class="pi-ch__nav" aria-label="Autres chapitres">
+        {%- if _prev %}<a class="pi-doc pi-doc--nav" href="{{ _prev.url }}"><span>‹ Chapitre précédent</span><b>{{ _prev.titre }}</b></a>{% else %}<span></span>{% endif %}
+        <a class="pi-doc pi-doc--nav" href="{{ _niv.url }}"><span>Tous les chapitres</span><b>{{ _niv.nom }}</b></a>
+        {%- if _next %}<a class="pi-doc pi-doc--nav" href="{{ _next.url }}"><span>Chapitre suivant ›</span><b>{{ _next.titre }}</b></a>{% else %}<span></span>{% endif %}
+      </nav>
+      <p class="pi-note">Ta progression est enregistrée seulement sur cet appareil. Rien n’est envoyé.</p>
+    </div>
