@@ -1,0 +1,860 @@
+{
+ "chapitre": 5,
+ "titre": "Aires",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Complète : $4$ m² $=$ … dm²",
+    "type": "saisie",
+    "rep": [
+     "400",
+     "400dm²",
+     "400dm2"
+    ],
+    "mode": "num",
+    "aff": "$400$ dm²",
+    "expl": "De m² à dm², je multiplie par $100$ : $4 \\times 100 = 400$.",
+    "src": "Cahier Sésamath 6e, M2 série 1 ex. 7"
+   },
+   {
+    "q": "Complète : $800$ dm² $=$ … m²",
+    "type": "saisie",
+    "rep": [
+     "8",
+     "8m²",
+     "8m2"
+    ],
+    "mode": "num",
+    "aff": "$8$ m²",
+    "expl": "De dm² à m², je divise par $100$ : $800 \\div 100 = 8$.",
+    "src": "Cahier Sésamath 6e, M2 série 1 ex. 7"
+   },
+   {
+    "q": "Complète : $900$ cm² $=$ … dm²",
+    "type": "saisie",
+    "rep": [
+     "9",
+     "9dm²",
+     "9dm2"
+    ],
+    "mode": "num",
+    "aff": "$9$ dm²",
+    "expl": "De cm² à dm², je divise par $100$ : $900 \\div 100 = 9$.",
+    "src": "Cahier Sésamath 6e, M2 série 1 ex. 7"
+   },
+   {
+    "q": "Complète : $3$ cm² $=$ … dm²",
+    "type": "saisie",
+    "rep": [
+     "0,03",
+     "0.03",
+     "0,03dm²",
+     "0.03dm²",
+     "0,03dm2",
+     "0.03dm2"
+    ],
+    "mode": "num",
+    "aff": "$0{,}03$ dm²",
+    "expl": "De cm² à dm², je divise par $100$ : $3 \\div 100 = 0{,}03$.",
+    "src": "Cahier Sésamath 6e, M2 série 1 ex. 7 e"
+   },
+   {
+    "q": "Complète : $6$ dm² $=$ … cm²",
+    "type": "saisie",
+    "rep": [
+     "600",
+     "600cm²",
+     "600cm2"
+    ],
+    "mode": "num",
+    "aff": "$600$ cm²",
+    "expl": "De dm² à cm², je multiplie par $100$ : $6 \\times 100 = 600$.",
+    "src": "Cahier Sésamath 6e, M2 série 1 ex. 8 b"
+   },
+   {
+    "q": "Complète : $45$ dm² $=$ … m²",
+    "type": "saisie",
+    "rep": [
+     "0,45",
+     "0.45",
+     "0,45m²",
+     "0.45m²",
+     "0,45m2",
+     "0.45m2"
+    ],
+    "mode": "num",
+    "aff": "$0{,}45$ m²",
+    "expl": "De dm² à m², je divise par $100$ : $45 \\div 100 = 0{,}45$.",
+    "src": "Cahier Sésamath 6e, M2 série 1 ex. 8 c"
+   },
+   {
+    "q": "Complète : $7{,}5$ dm² $=$ … cm²",
+    "type": "saisie",
+    "rep": [
+     "750",
+     "750cm²",
+     "750cm2"
+    ],
+    "mode": "num",
+    "aff": "$750$ cm²",
+    "expl": "De dm² à cm², je multiplie par $100$ : $7{,}5 \\times 100 = 750$.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 4"
+   },
+   {
+    "q": "Complète : $0{,}5$ m² $=$ … dm²",
+    "type": "saisie",
+    "rep": [
+     "50",
+     "50dm²",
+     "50dm2"
+    ],
+    "mode": "num",
+    "aff": "$50$ dm²",
+    "expl": "De m² à dm², je multiplie par $100$ : $0{,}5 \\times 100 = 50$.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 3"
+   },
+   {
+    "q": "Complète : $250$ cm² $=$ … dm²",
+    "type": "saisie",
+    "rep": [
+     "2,5",
+     "2.5",
+     "2,5dm²",
+     "2.5dm²",
+     "2,5dm2",
+     "2.5dm2"
+    ],
+    "mode": "num",
+    "aff": "$2{,}5$ dm²",
+    "expl": "De cm² à dm², je divise par $100$ : $250 \\div 100 = 2{,}5$.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 3"
+   },
+   {
+    "q": "Quelle est l’aire d’un carré de côté $7$ cm ?",
+    "type": "saisie",
+    "rep": [
+     "49",
+     "49cm²",
+     "49cm2"
+    ],
+    "mode": "num",
+    "aff": "$49$ cm²",
+    "expl": "Aire $= 7 \\times 7 = 49$ cm².",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 8 a"
+   },
+   {
+    "q": "Quel est le périmètre d’un carré de côté $7$ cm ?",
+    "type": "saisie",
+    "rep": [
+     "28",
+     "28cm"
+    ],
+    "mode": "num",
+    "aff": "$28$ cm",
+    "expl": "Périmètre $= 4 \\times 7 = 28$ cm (à ne pas confondre avec l’aire, $49$ cm²).",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 8 a"
+   },
+   {
+    "q": "Quelle est l’aire d’un rectangle de longueur $6$ cm et de largeur $4$ cm ?",
+    "type": "saisie",
+    "rep": [
+     "24",
+     "24cm²",
+     "24cm2"
+    ],
+    "mode": "num",
+    "aff": "$24$ cm²",
+    "expl": "Aire $= 6 \\times 4 = 24$ cm².",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 8 b"
+   },
+   {
+    "q": "Quel est le périmètre d’un rectangle de longueur $6$ cm et de largeur $4$ cm ?",
+    "type": "saisie",
+    "rep": [
+     "20",
+     "20cm"
+    ],
+    "mode": "num",
+    "aff": "$20$ cm",
+    "expl": "Périmètre $= 2 \\times 6 + 2 \\times 4 = 20$ cm.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 8 b"
+   },
+   {
+    "q": "Quelle est l’aire d’un carré de côté $1{,}5$ m ?",
+    "type": "saisie",
+    "rep": [
+     "2,25",
+     "2.25",
+     "2,25m²",
+     "2.25m²",
+     "2,25m2",
+     "2.25m2"
+    ],
+    "mode": "num",
+    "aff": "$2{,}25$ m²",
+    "expl": "Aire $= 1{,}5 \\times 1{,}5 = 2{,}25$ m².",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 7 a"
+   },
+   {
+    "q": "Un carré a une aire de $36$ cm². Combien mesure son côté ?",
+    "type": "saisie",
+    "rep": [
+     "6",
+     "6cm"
+    ],
+    "mode": "num",
+    "aff": "$6$ cm",
+    "expl": "Je cherche le nombre qui, multiplié par lui-même, donne $36$ : $6 \\times 6 = 36$.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 7 a"
+   },
+   {
+    "q": "Un rectangle a pour largeur $4$ m et pour aire $10$ m². Quelle est sa longueur ?",
+    "type": "saisie",
+    "rep": [
+     "2,5",
+     "2.5",
+     "2,5m",
+     "2.5m"
+    ],
+    "mode": "num",
+    "aff": "$2{,}5$ m",
+    "expl": "Je cherche le nombre qui, multiplié par $4$, donne $10$ : $4 \\times 2{,}5 = 10$.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 7 b"
+   },
+   {
+    "q": "Une figure est formée de $5$ carrés de côté $3$ cm. Quelle est son aire ?",
+    "type": "saisie",
+    "rep": [
+     "45",
+     "45cm²",
+     "45cm2"
+    ],
+    "mode": "num",
+    "aff": "$45$ cm²",
+    "expl": "Un carré a pour aire $3 \\times 3 = 9$ cm², donc $5 \\times 9 = 45$ cm².",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 6"
+   },
+   {
+    "q": "Sur un quadrillage de carreaux de $1$ cm de côté, un rectangle mesure $8$ carreaux sur $3$. Quelle est son aire ?",
+    "type": "saisie",
+    "rep": [
+     "24",
+     "24cm²",
+     "24cm2"
+    ],
+    "mode": "num",
+    "aff": "$24$ cm²",
+    "expl": "$8 \\times 3 = 24$ carreaux de $1$ cm², soit $24$ cm².",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 5"
+   },
+   {
+    "q": "Sur un quadrillage de carreaux de $1$ cm de côté, un rectangle mesure $20$ carreaux sur $5$. Quelle est son aire en dm² ?",
+    "type": "saisie",
+    "rep": [
+     "1",
+     "1dm²",
+     "1dm2"
+    ],
+    "mode": "num",
+    "aff": "$1$ dm²",
+    "expl": "$20 \\times 5 = 100$ cm², et $100$ cm² $= 1$ dm².",
+    "src": "Cahier Sésamath 6e, M2 série 1 ex. 6"
+   },
+   {
+    "q": "Quelle est l’aire, en cm², d’un rectangle de longueur $4$ dm et de largeur $30$ cm ?",
+    "type": "saisie",
+    "rep": [
+     "1200",
+     "1200cm²",
+     "1200cm2"
+    ],
+    "mode": "num",
+    "aff": "$1200$ cm²",
+    "expl": "Je convertis d’abord : $4$ dm $= 40$ cm. Aire $= 40 \\times 30 = 1200$ cm².",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 13"
+   },
+   {
+    "q": "Le carré qui représente $1$ cm² couvre $4$ petits carreaux. Quelle est l’aire, en cm², d’une figure de $10$ petits carreaux ?",
+    "type": "saisie",
+    "rep": [
+     "2,5",
+     "2.5",
+     "2,5cm²",
+     "2.5cm²",
+     "2,5cm2",
+     "2.5cm2"
+    ],
+    "mode": "num",
+    "aff": "$2{,}5$ cm²",
+    "expl": "$4$ petits carreaux font $1$ cm², donc $10$ petits carreaux font $10 \\div 4 = 2{,}5$ cm².",
+    "src": "Cahier Sésamath 6e, M2 série 1 ex. 5"
+   },
+   {
+    "q": "Dans un tangram, un grand triangle représente le quart du grand carré et un petit triangle le seizième. Combien de petits triangles faut-il pour recouvrir un grand triangle ?",
+    "type": "saisie",
+    "rep": [
+     "4"
+    ],
+    "mode": "num",
+    "aff": "$4$",
+    "expl": "$\\dfrac{1}{4} = \\dfrac{4}{16}$ : un grand triangle a l’aire de $4$ petits triangles.",
+    "src": "Cahier Sésamath 6e, M2 série 1 ex. 2 d"
+   },
+   {
+    "q": "Pour passer des m² aux dm², on :",
+    "type": "choix",
+    "choix": [
+     "multiplie par $10$",
+     "multiplie par $100$"
+    ],
+    "bonne": 1,
+    "expl": "$1$ m² $= 10$ dm $\\times 10$ dm $= 100$ dm² : on multiplie par $100$, pas par $10$.",
+    "src": "Cahier Sésamath 6e, M2 À retenir p. 77"
+   },
+   {
+    "q": "L’aire d’un rectangle de $5$ cm sur $3$ cm est :",
+    "type": "choix",
+    "choix": [
+     "$15$ cm²",
+     "$15$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Une aire s’exprime dans une unité d’aire : $5 \\times 3 = 15$ cm².",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 8"
+   },
+   {
+    "q": "$1$ cm² est égal à :",
+    "type": "choix",
+    "choix": [
+     "$0{,}1$ dm²",
+     "$0{,}01$ dm²"
+    ],
+    "bonne": 1,
+    "expl": "$1$ cm² est un centième de $1$ dm² : $1$ cm² $= 0{,}01$ dm².",
+    "src": "Cahier Sésamath 6e, M2 À retenir p. 77"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Qu’est-ce que $1$ cm² ?",
+    "choix": [
+     "l’aire d’un carré de $1$ cm de côté",
+     "la longueur d’un segment de $1$ cm",
+     "le périmètre d’un carré de $1$ cm de côté",
+     "l’aire d’un carré de $10$ cm de côté"
+    ],
+    "bonne": 0,
+    "expl": "$1$ cm² est l’aire d’un carré de $1$ cm de côté.",
+    "src": "Cahier Sésamath 6e, M2 série 1 ex. 5"
+   },
+   {
+    "q": "Combien y a-t-il de cm² dans $1$ dm² ?",
+    "choix": [
+     "$100$",
+     "$10$",
+     "$1000$",
+     "$0{,}01$"
+    ],
+    "bonne": 0,
+    "expl": "$1$ dm² $= 10$ cm $\\times 10$ cm $= 100$ cm².",
+    "src": "Cahier Sésamath 6e, M2 À retenir p. 77"
+   },
+   {
+    "q": "Complète : $5$ cm² $=$ … dm²",
+    "choix": [
+     "$0{,}05$",
+     "$0{,}5$",
+     "$500$",
+     "$50$"
+    ],
+    "bonne": 0,
+    "expl": "Pour passer des cm² aux dm², on divise par $100$ (et non par $10$) : $5 \\div 100 = 0{,}05$.",
+    "src": "Cahier Sésamath 6e, M2 série 1 ex. 7 e"
+   },
+   {
+    "q": "Complète : $3$ m² $=$ … dm²",
+    "choix": [
+     "$300$",
+     "$30$",
+     "$3000$",
+     "$0{,}03$"
+    ],
+    "bonne": 0,
+    "expl": "Pour passer des m² aux dm², on multiplie par $100$ (et non par $10$) : $3 \\times 100 = 300$.",
+    "src": "Cahier Sésamath 6e, M2 série 1 ex. 7 a"
+   },
+   {
+    "q": "Complète : $150$ cm² $=$ … dm²",
+    "choix": [
+     "$1{,}5$",
+     "$15$",
+     "$1500$",
+     "$0{,}15$"
+    ],
+    "bonne": 0,
+    "expl": "Pour passer des cm² aux dm², on divise par $100$ (et non par $10$) : $150 \\div 100 = 1{,}5$.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 3"
+   },
+   {
+    "q": "Complète : $28$ cm² $=$ … dm²",
+    "choix": [
+     "$0{,}28$",
+     "$2{,}8$",
+     "$2800$",
+     "$280$"
+    ],
+    "bonne": 0,
+    "expl": "Pour passer des cm² aux dm², on divise par $100$ (et non par $10$) : $28 \\div 100 = 0{,}28$.",
+    "src": "Cahier Sésamath 6e, M2 série 1 ex. 8 f"
+   },
+   {
+    "q": "Quelle est l’aire d’un rectangle de longueur $8$ cm et de largeur $5$ cm ?",
+    "choix": [
+     "$40$ cm²",
+     "$26$ cm²",
+     "$13$ cm²",
+     "$40$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Aire $= 8 \\times 5 = 40$ cm². $26$ cm est le périmètre, et une aire s’écrit en cm².",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 8 b"
+   },
+   {
+    "q": "Quelle est l’aire d’un carré de côté $9$ cm ?",
+    "choix": [
+     "$81$ cm²",
+     "$36$ cm²",
+     "$18$ cm²",
+     "$81$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Aire $= 9 \\times 9 = 81$ cm². $36$ cm est son périmètre.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 8 a"
+   },
+   {
+    "q": "Quelle est l’aire d’un rectangle de longueur $6{,}5$ dm et de largeur $11$ cm ?",
+    "choix": [
+     "$715$ cm²",
+     "$71{,}5$ cm²",
+     "$7150$ cm²",
+     "$17{,}5$ cm²"
+    ],
+    "bonne": 0,
+    "expl": "On convertit d’abord : $6{,}5$ dm $= 65$ cm. Puis $65 \\times 11 = 715$ cm².",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 13"
+   },
+   {
+    "q": "Deux figures ont la même aire. Ont-elles forcément le même périmètre ?",
+    "choix": [
+     "Non, pas forcément",
+     "Oui, toujours",
+     "Oui, si ce sont des rectangles",
+     "Non, jamais"
+    ],
+    "bonne": 0,
+    "expl": "Un carré de $4$ cm sur $4$ cm et un rectangle de $2$ cm sur $8$ cm ont la même aire ($16$ cm²), mais des périmètres de $16$ cm et $20$ cm.",
+    "src": "Cahier Sésamath 6e, M2 série 1 ex. 2 f"
+   },
+   {
+    "q": "Un carré a pour aire $1{,}21$ m². Combien mesure son côté ?",
+    "choix": [
+     "$1{,}1$ m",
+     "$0{,}11$ m",
+     "$1{,}21$ m",
+     "$0{,}605$ m"
+    ],
+    "bonne": 0,
+    "expl": "$1{,}1 \\times 1{,}1 = 1{,}21$, donc le côté mesure $1{,}1$ m.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 7 a"
+   },
+   {
+    "q": "Une pièce du tangram représente le quart du grand carré. Combien de ces pièces faut-il pour recouvrir le grand carré ?",
+    "choix": [
+     "$4$",
+     "$2$",
+     "$8$",
+     "$16$"
+    ],
+    "bonne": 0,
+    "expl": "Le quart du carré le recouvre exactement $4$ fois.",
+    "src": "Cahier Sésamath 6e, M2 série 1 ex. 2 e"
+   },
+   {
+    "q": "Sur une figure, le carré de $1$ cm² couvre $4$ petits carreaux. Une figure couvre $10$ petits carreaux. Quelle est son aire ?",
+    "choix": [
+     "$2{,}5$ cm²",
+     "$10$ cm²",
+     "$40$ cm²",
+     "$5$ cm²"
+    ],
+    "bonne": 0,
+    "expl": "Il faut regarder l’unité : $10 \\div 4 = 2{,}5$ cm².",
+    "src": "Cahier Sésamath 6e, M2 série 1 ex. 5"
+   },
+   {
+    "q": "Un rectangle a pour largeur $2$ m et pour aire $7$ m². Quelle est sa longueur ?",
+    "choix": [
+     "$3{,}5$ m",
+     "$5$ m",
+     "$14$ m",
+     "$1{,}5$ m"
+    ],
+    "bonne": 0,
+    "expl": "$2 \\times 3{,}5 = 7$, donc la longueur est $3{,}5$ m.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 7 b"
+   },
+   {
+    "q": "Quelle est l’aire d’un rectangle de longueur $4$ m et de largeur $2{,}5$ m ?",
+    "choix": [
+     "$10$ m²",
+     "$13$ m²",
+     "$6{,}5$ m²",
+     "$100$ m²"
+    ],
+    "bonne": 0,
+    "expl": "Aire $= 4 \\times 2{,}5 = 10$ m². $13$ m est le périmètre et $6{,}5$ la somme des deux longueurs.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 15 a"
+   },
+   {
+    "q": "Quel calcul donne l’aire d’un carré de côté $6$ cm ?",
+    "choix": [
+     "$6 \\times 6$",
+     "$4 \\times 6$",
+     "$6 + 6$",
+     "$6 \\times 2$"
+    ],
+    "bonne": 0,
+    "expl": "Aire du carré $=$ côté $\\times$ côté. $4 \\times 6$ donne le périmètre.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 8 a"
+   },
+   {
+    "q": "Une figure est formée de $4$ carrés de côté $3$ cm. Quelle est son aire ?",
+    "choix": [
+     "$36$ cm²",
+     "$12$ cm²",
+     "$9$ cm²",
+     "$36$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Un carré a pour aire $3 \\times 3 = 9$ cm², donc $4 \\times 9 = 36$ cm².",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 6"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "L’aire d’une surface",
+    "texte": "L’aire d’une figure fermée est une mesure de sa {{surface}} intérieure, délimitée par son {{contour}}. Elle s’exprime dans une {{unité|unite}} d’aire.",
+    "expl": "C’est la définition du cours : l’aire mesure l’intérieur, le périmètre mesure le contour.",
+    "src": "Cahier Sésamath 6e, M2 À retenir p. 77 (cours 1.1)"
+   },
+   {
+    "titre": "Comparer et compter",
+    "texte": "Pour comparer deux aires sans mesurer, je peux {{superposer}} les figures, ou {{découper|decouper}} une figure et recoller les morceaux. Sur un quadrillage, je compte les unités d’aire : deux moitiés de carreau font {{un|1|une}} carreau.",
+    "expl": "Superposer, découper, recoller : on compare sans aucune mesure.",
+    "src": "Cahier Sésamath 6e, M2 série 1 ex. 2 et 3 (cours 1.1 et 1.2)"
+   },
+   {
+    "titre": "Les unités d’aire",
+    "texte": "$1$ cm² est l’aire d’un {{carré|carre}} de $1$ cm de {{côté|cote}}. L’unité d’aire usuelle est le {{mètre carré|metre carre|m²|m2}}.",
+    "expl": "De même, $1$ dm² est l’aire d’un carré de $1$ dm de côté.",
+    "src": "Cahier Sésamath 6e, M2 À retenir p. 77 (cours 2.1)"
+   },
+   {
+    "titre": "Les égalités à connaître",
+    "texte": "$1$ m² $=$ {{100}} dm² ; $1$ dm² $=$ {{100}} cm² ; $1$ cm² $=$ {{0,01|0.01}} dm² ; $1$ dm² $=$ {{0,01|0.01}} m².",
+    "expl": "$1$ dm² $= 10$ cm $\\times 10$ cm $= 100$ cm², et $1$ cm² est un centième de $1$ dm².",
+    "src": "Cahier Sésamath 6e, M2 À retenir p. 77 (cours 2.1)"
+   },
+   {
+    "titre": "Convertir des aires",
+    "texte": "Pour passer d’une unité d’aire à l’unité immédiatement inférieure, on {{multiplie}} par {{100|cent}}. Pour passer à l’unité immédiatement supérieure, on {{divise}} par $100$.",
+    "expl": "Exemple : $3$ m² $= 300$ dm² et $600$ cm² $= 6$ dm².",
+    "src": "Cahier Sésamath 6e, M2 série 1 ex. 7 (cours 2.2)"
+   },
+   {
+    "titre": "Les formules",
+    "texte": "Aire du rectangle $=$ longueur $\\times$ {{largeur}} ; aire du carré $=$ {{côté|cote}} $\\times$ {{côté|cote}}. Les deux longueurs doivent être exprimées dans la même {{unité|unite}}.",
+    "expl": "Si les longueurs sont en cm, l’aire est en cm².",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 8 (cours 3.1)"
+   },
+   {
+    "titre": "Aire ou périmètre ?",
+    "texte": "Pour un carré de côté $9$ cm, l’aire vaut {{81}} cm² et le {{périmètre|perimetre}} vaut {{36}} cm. L’aire s’exprime en {{cm²|cm2}}, le périmètre en cm.",
+    "expl": "$9 \\times 9 = 81$ et $4 \\times 9 = 36$.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 8 a (cours 3.1)"
+   },
+   {
+    "titre": "Des unités différentes",
+    "texte": "Pour un carré de côté $1{,}5$ dm, je convertis d’abord : $1{,}5$ dm $=$ {{15}} cm. Puis aire $= 15 \\times 15 =$ {{225}} cm², soit {{2,25|2.25}} dm².",
+    "expl": "On convertit les longueurs dans la même unité avant de calculer.",
+    "src": "Cahier Sésamath 6e, M2 série 2, exercice corrigé p. 81 (cours 3.2)"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Un rectangle a pour longueur $12{,}3$ dm et pour largeur $48{,}5$ cm. Quelle est son aire ?",
+    "choix": [
+     "$5965{,}5$ cm²",
+     "$596{,}55$ cm²",
+     "$343$ cm²",
+     "$59\\,655$ cm²"
+    ],
+    "bonne": 0,
+    "expl": "$12{,}3$ dm $= 123$ cm, puis $123 \\times 48{,}5 = 5965{,}5$ cm².",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 14"
+   },
+   {
+    "q": "Un rectangle a pour longueur $12{,}3$ dm et pour largeur $48{,}5$ cm. Quel est son périmètre en dm ?",
+    "choix": [
+     "$34{,}3$ dm",
+     "$121{,}6$ dm",
+     "$60{,}8$ dm",
+     "$343$ dm"
+    ],
+    "bonne": 0,
+    "expl": "$48{,}5$ cm $= 4{,}85$ dm, puis $2 \\times 12{,}3 + 2 \\times 4{,}85 = 34{,}3$ dm.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 14 a"
+   },
+   {
+    "q": "Quelle est l’aire, en dm², d’un rectangle de longueur $6{,}3$ dm et de largeur $5{,}8$ dm ?",
+    "choix": [
+     "$36{,}54$ dm²",
+     "$3654$ dm²",
+     "$24{,}2$ dm²",
+     "$12{,}1$ dm²"
+    ],
+    "bonne": 0,
+    "expl": "Aire $= 6{,}3 \\times 5{,}8 = 36{,}54$ dm². $24{,}2$ serait le périmètre.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 12"
+   },
+   {
+    "q": "Quelle est l’aire, en cm², d’un rectangle de $6{,}3$ dm sur $5{,}8$ dm ?",
+    "choix": [
+     "$3654$ cm²",
+     "$365{,}4$ cm²",
+     "$36{,}54$ cm²",
+     "$36\\,540$ cm²"
+    ],
+    "bonne": 0,
+    "expl": "$6{,}3$ dm $= 63$ cm et $5{,}8$ dm $= 58$ cm : $63 \\times 58 = 3654$ cm².",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 12"
+   },
+   {
+    "q": "RATP est un carré de côté $1{,}5$ dm. Quelle est son aire en cm² ?",
+    "choix": [
+     "$225$ cm²",
+     "$2{,}25$ cm²",
+     "$22{,}5$ cm²",
+     "$60$ cm²"
+    ],
+    "bonne": 0,
+    "expl": "$1{,}5$ dm $= 15$ cm, et $15 \\times 15 = 225$ cm². $60$ serait le périmètre en cm.",
+    "src": "Cahier Sésamath 6e, M2 série 2, exercice corrigé p. 81"
+   },
+   {
+    "q": "SNCF est un rectangle de longueur $4$ dm et de largeur $3{,}3$ dm. Quelle est son aire en dm² ?",
+    "choix": [
+     "$13{,}2$ dm²",
+     "$1320$ dm²",
+     "$14{,}6$ dm²",
+     "$132$ dm²"
+    ],
+    "bonne": 0,
+    "expl": "$4 \\times 3{,}3 = 13{,}2$ dm², soit $1320$ cm². $14{,}6$ dm est le périmètre.",
+    "src": "Cahier Sésamath 6e, M2 série 2, exercice corrigé p. 81"
+   },
+   {
+    "q": "Un rectangle de $4$ m sur $2{,}5$ m a une aire de $10$ m². On en déduit que $2{,}5 \\times 0{,}4$ est égal à :",
+    "choix": [
+     "$1$",
+     "$10$",
+     "$0{,}1$",
+     "$100$"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}4$ est $10$ fois plus petit que $4$, donc $2{,}5 \\times 0{,}4 = 10 \\div 10 = 1$.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 15 b"
+   },
+   {
+    "q": "Complète : $0{,}07$ m² $=$ … cm²",
+    "choix": [
+     "$700$",
+     "$7$",
+     "$70$",
+     "$7000$"
+    ],
+    "bonne": 0,
+    "expl": "Des m² aux dm² : $\\times 100$ ; des dm² aux cm² : encore $\\times 100$. $0{,}07 \\times 100 \\times 100 = 700$.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 2"
+   },
+   {
+    "q": "Complète : $542$ cm² $=$ … m²",
+    "choix": [
+     "$0{,}0542$",
+     "$5{,}42$",
+     "$0{,}542$",
+     "$54\\,200$"
+    ],
+    "bonne": 0,
+    "expl": "Des cm² aux m², on divise deux fois par $100$ : $542 \\div 100 \\div 100 = 0{,}0542$.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 2 b"
+   },
+   {
+    "q": "Quelle est l’aire d’un rectangle de $3{,}3$ cm sur $2{,}2$ cm ?",
+    "choix": [
+     "$7{,}26$ cm²",
+     "$11$ cm²",
+     "$5{,}5$ cm²",
+     "$72{,}6$ cm²"
+    ],
+    "bonne": 0,
+    "expl": "$3{,}3 \\times 2{,}2 = 7{,}26$ cm². $11$ cm serait le périmètre.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 9"
+   },
+   {
+    "q": "Quelle est l’aire d’un carré de côté $3{,}5$ cm ?",
+    "choix": [
+     "$12{,}25$ cm²",
+     "$14$ cm²",
+     "$7$ cm²",
+     "$122{,}5$ cm²"
+    ],
+    "bonne": 0,
+    "expl": "$3{,}5 \\times 3{,}5 = 12{,}25$ cm². $14$ serait le périmètre.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 9"
+   },
+   {
+    "q": "Quelle est l’aire d’un carré de côté $2{,}4$ cm ?",
+    "choix": [
+     "$5{,}76$ cm²",
+     "$9{,}6$ cm²",
+     "$4{,}8$ cm²",
+     "$57{,}6$ cm²"
+    ],
+    "bonne": 0,
+    "expl": "$2{,}4 \\times 2{,}4 = 5{,}76$ cm².",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 7 a"
+   },
+   {
+    "q": "Un rectangle a pour largeur $1{,}5$ m et pour aire $4{,}8$ m². Quelle est sa longueur ?",
+    "choix": [
+     "$3{,}2$ m",
+     "$3{,}3$ m",
+     "$7{,}2$ m",
+     "$6{,}3$ m"
+    ],
+    "bonne": 0,
+    "expl": "$1{,}5 \\times 3{,}2 = 4{,}8$, donc la longueur est $3{,}2$ m.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 7 b"
+   },
+   {
+    "q": "Quelle est l’aire d’un rectangle de largeur $5$ dm et de longueur $1{,}2$ m ?",
+    "choix": [
+     "$60$ dm²",
+     "$6$ dm²",
+     "$600$ dm²",
+     "$34$ dm²"
+    ],
+    "bonne": 0,
+    "expl": "$1{,}2$ m $= 12$ dm, puis $5 \\times 12 = 60$ dm². $6$ vient d’un calcul sans conversion.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 7 b"
+   },
+   {
+    "q": "Un carré a une aire de $49$ cm². Quel est son périmètre ?",
+    "choix": [
+     "$28$ cm",
+     "$49$ cm",
+     "$14$ cm",
+     "$7$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Le côté mesure $7$ cm car $7 \\times 7 = 49$. Périmètre $= 4 \\times 7 = 28$ cm.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 7 a et 8"
+   },
+   {
+    "q": "Sur un quadrillage de carreaux de $1$ cm de côté, un rectangle mesure $30$ carreaux sur $10$. Quelle est son aire en dm² ?",
+    "choix": [
+     "$3$ dm²",
+     "$30$ dm²",
+     "$300$ dm²",
+     "$0{,}3$ dm²"
+    ],
+    "bonne": 0,
+    "expl": "$30 \\times 10 = 300$ cm², et $300$ cm² $= 3$ dm² (on divise par $100$).",
+    "src": "Cahier Sésamath 6e, M2 série 1 ex. 6, nombres modifiés"
+   },
+   {
+    "q": "Le carré de $1$ cm² couvre $2 \\times 2$ petits carreaux. Une figure couvre $18$ petits carreaux. Quelle est son aire ?",
+    "choix": [
+     "$4{,}5$ cm²",
+     "$9$ cm²",
+     "$18$ cm²",
+     "$36$ cm²"
+    ],
+    "bonne": 0,
+    "expl": "$1$ cm² $= 4$ petits carreaux, donc $18 \\div 4 = 4{,}5$ cm².",
+    "src": "Cahier Sésamath 6e, M2 série 1 ex. 5"
+   },
+   {
+    "q": "Complète : $61$ dm² $=$ … m²",
+    "choix": [
+     "$0{,}61$",
+     "$6{,}1$",
+     "$6100$",
+     "$610$"
+    ],
+    "bonne": 0,
+    "expl": "Des dm² aux m², on divise par $100$ : $61 \\div 100 = 0{,}61$.",
+    "src": "Cahier Sésamath 6e, M2 série 1 ex. 8 c"
+   },
+   {
+    "q": "Quelle est l’aire, en cm², d’un rectangle de $8$ cm sur $6$ dm ?",
+    "choix": [
+     "$480$ cm²",
+     "$48$ cm²",
+     "$4800$ cm²",
+     "$136$ cm²"
+    ],
+    "bonne": 0,
+    "expl": "$6$ dm $= 60$ cm, puis $8 \\times 60 = 480$ cm². $136$ serait le périmètre.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 7 b"
+   },
+   {
+    "q": "On compare un carré de côté $4$ cm et un rectangle de $2$ cm sur $8$ cm. Quelle phrase est vraie ?",
+    "choix": [
+     "Même aire, mais pas le même périmètre",
+     "Même aire et même périmètre",
+     "Même périmètre, mais pas la même aire",
+     "Ni la même aire, ni le même périmètre"
+    ],
+    "bonne": 0,
+    "expl": "Aires : $4 \\times 4 = 16$ et $2 \\times 8 = 16$ cm². Périmètres : $16$ cm et $20$ cm.",
+    "src": "Cahier Sésamath 6e, M2 série 1 ex. 2 f et ex. 4"
+   },
+   {
+    "q": "Complète : $9$ m² $=$ … cm²",
+    "choix": [
+     "$90\\,000$",
+     "$900$",
+     "$9000$",
+     "$90$"
+    ],
+    "bonne": 0,
+    "expl": "Des m² aux dm² puis des dm² aux cm² : $9 \\times 100 \\times 100 = 90\\,000$.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 3 c"
+   }
+  ]
+ }
+}

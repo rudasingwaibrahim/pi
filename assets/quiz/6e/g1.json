@@ -1,0 +1,883 @@
+{
+ "chapitre": 8,
+ "titre": "Configurations planes",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Deux angles sont supplémentaires. L’un mesure $103^\\circ$. Combien mesure l’autre ?",
+    "type": "saisie",
+    "rep": [
+     "77",
+     "77°"
+    ],
+    "mode": "num",
+    "aff": "$77^\\circ$",
+    "expl": "Deux angles supplémentaires ont pour somme $180^\\circ$ : $180 - 103 = 77$.",
+    "src": "Cahier Sésamath 6e, G1 série 3 ex. 18 a"
+   },
+   {
+    "q": "Dans le triangle ABC, $\\widehat{\\mathrm{BAC}} = 60^\\circ$ et $\\widehat{\\mathrm{ABC}} = 40^\\circ$. Combien mesure $\\widehat{\\mathrm{ACB}}$ ?",
+    "type": "saisie",
+    "rep": [
+     "80",
+     "80°"
+    ],
+    "mode": "num",
+    "aff": "$80^\\circ$",
+    "expl": "La somme des angles d’un triangle vaut $180^\\circ$ : $180 - (60 + 40) = 80$.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 13 a"
+   },
+   {
+    "q": "Dans le triangle JKP, $\\widehat{\\mathrm{KJP}} = 71^\\circ$ et $\\widehat{\\mathrm{JPK}} = 28^\\circ$. Combien mesure $\\widehat{\\mathrm{JKP}}$ ?",
+    "type": "saisie",
+    "rep": [
+     "81",
+     "81°"
+    ],
+    "mode": "num",
+    "aff": "$81^\\circ$",
+    "expl": "$180 - (71 + 28) = 180 - 99 = 81$.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 13 b"
+   },
+   {
+    "q": "Dans le triangle ENS, $\\widehat{\\mathrm{SEN}} = 44{,}2^\\circ$ et $\\widehat{\\mathrm{SNE}} = 79{,}8^\\circ$. Combien mesure $\\widehat{\\mathrm{ESN}}$ ?",
+    "type": "saisie",
+    "rep": [
+     "56",
+     "56°"
+    ],
+    "mode": "num",
+    "aff": "$56^\\circ$",
+    "expl": "$44{,}2 + 79{,}8 = 124$ et $180 - 124 = 56$.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 13 c"
+   },
+   {
+    "q": "Un triangle est isocèle ; l’angle formé par ses deux côtés égaux mesure $100^\\circ$. Combien mesure chacun des deux autres angles ?",
+    "type": "saisie",
+    "rep": [
+     "40",
+     "40°"
+    ],
+    "mode": "num",
+    "aff": "$40^\\circ$",
+    "expl": "Les deux angles à la base sont égaux : $180 - 100 = 80$ et $80 \\div 2 = 40$.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 21, nombres modifiés"
+   },
+   {
+    "q": "Combien mesure chaque angle d’un triangle équilatéral ?",
+    "type": "saisie",
+    "rep": [
+     "60",
+     "60°"
+    ],
+    "mode": "num",
+    "aff": "$60^\\circ$",
+    "expl": "Ses trois angles sont égaux et leur somme vaut $180^\\circ$ : $180 \\div 3 = 60$.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 15 b"
+   },
+   {
+    "q": "Le triangle REC est rectangle en C et $\\widehat{\\mathrm{REC}} = 55^\\circ$. Combien mesure $\\widehat{\\mathrm{CRE}}$ ?",
+    "type": "saisie",
+    "rep": [
+     "35",
+     "35°"
+    ],
+    "mode": "num",
+    "aff": "$35^\\circ$",
+    "expl": "$180 - (90 + 55) = 35$ : les deux angles aigus d’un triangle rectangle ont pour somme $90^\\circ$.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 18 c"
+   },
+   {
+    "q": "Un angle mesure $86^\\circ$. Sa bissectrice le partage en deux angles. Combien mesure chacun d’eux ?",
+    "type": "saisie",
+    "rep": [
+     "43",
+     "43°"
+    ],
+    "mode": "num",
+    "aff": "$43^\\circ$",
+    "expl": "La bissectrice partage l’angle en deux angles égaux : $86 \\div 2 = 43$.",
+    "src": "Cahier Sésamath 6e, G1 série 7 ex. 11"
+   },
+   {
+    "q": "La demi-droite issue de O est la bissectrice de $\\widehat{\\mathrm{AOB}}$, et elle forme avec [OA) un angle de $57^\\circ$. Combien mesure $\\widehat{\\mathrm{AOB}}$ ?",
+    "type": "saisie",
+    "rep": [
+     "114",
+     "114°"
+    ],
+    "mode": "num",
+    "aff": "$114^\\circ$",
+    "expl": "L’angle entier vaut deux fois sa moitié : $2 \\times 57 = 114$.",
+    "src": "Cahier Sésamath 6e, G1 série 7 ex. 11"
+   },
+   {
+    "q": "BICH est un rectangle. La bissectrice de $\\widehat{\\mathrm{IBH}}$ coupe (HC) en E. Combien mesure $\\widehat{\\mathrm{IBE}}$ ?",
+    "type": "saisie",
+    "rep": [
+     "45",
+     "45°"
+    ],
+    "mode": "num",
+    "aff": "$45^\\circ$",
+    "expl": "$\\widehat{\\mathrm{IBH}}$ est un angle droit du rectangle : $90 \\div 2 = 45$.",
+    "src": "Cahier Sésamath 6e, G1 série 7 ex. 14"
+   },
+   {
+    "q": "On sait que $\\mathrm{EF} = 5$ cm. Le point G appartient au segment $[\\mathrm{EF}]$ et $\\mathrm{EG} = 1{,}5$ cm. Combien mesure $\\mathrm{GF}$ ?",
+    "type": "saisie",
+    "rep": [
+     "3,5",
+     "3.5",
+     "3,5cm",
+     "3.5cm"
+    ],
+    "mode": "num",
+    "aff": "$3{,}5$ cm",
+    "expl": "G est entre E et F : $\\mathrm{GF} = 5 - 1{,}5 = 3{,}5$ cm.",
+    "src": "Cahier Sésamath 6e, G1 série 2 ex. 3 a"
+   },
+   {
+    "q": "On sait que $\\mathrm{EF} = 5$ cm. Le point G est sur la demi-droite $[\\mathrm{EF})$ et $\\mathrm{EG} = 7{,}5$ cm. Combien mesure $\\mathrm{GF}$ ?",
+    "type": "saisie",
+    "rep": [
+     "2,5",
+     "2.5",
+     "2,5cm",
+     "2.5cm"
+    ],
+    "mode": "num",
+    "aff": "$2{,}5$ cm",
+    "expl": "Comme $7{,}5 > 5$, G est après F : $7{,}5 - 5 = 2{,}5$ cm.",
+    "src": "Cahier Sésamath 6e, G1 série 2 ex. 3 b"
+   },
+   {
+    "q": "Les points D, E et F sont alignés dans cet ordre, avec $\\mathrm{DE} = 5{,}5$ m et $\\mathrm{EF} = 4$ m. Combien mesure $\\mathrm{DF}$ ?",
+    "type": "saisie",
+    "rep": [
+     "9,5",
+     "9.5",
+     "9,5m",
+     "9.5m"
+    ],
+    "mode": "num",
+    "aff": "$9{,}5$ m",
+    "expl": "E appartient à $[\\mathrm{DF}]$, donc $\\mathrm{DF} = \\mathrm{DE} + \\mathrm{EF} = 9{,}5$ m.",
+    "src": "Cahier Sésamath 6e, G1 série 2 ex. 4"
+   },
+   {
+    "q": "Un cercle a un rayon de $3$ cm. Combien mesure son diamètre ?",
+    "type": "saisie",
+    "rep": [
+     "6",
+     "6cm"
+    ],
+    "mode": "num",
+    "aff": "$6$ cm",
+    "expl": "Un diamètre mesure deux fois le rayon : $2 \\times 3 = 6$ cm.",
+    "src": "Cahier Sésamath 6e, G1 série 2 ex. 8"
+   },
+   {
+    "q": "Un cercle a un diamètre de $7$ cm. Combien mesure son rayon ?",
+    "type": "saisie",
+    "rep": [
+     "3,5",
+     "3.5",
+     "3,5cm",
+     "3.5cm"
+    ],
+    "mode": "num",
+    "aff": "$3{,}5$ cm",
+    "expl": "Le rayon est la moitié du diamètre : $7 \\div 2 = 3{,}5$ cm.",
+    "src": "Cahier Sésamath 6e, G1 série 2 ex. 10"
+   },
+   {
+    "q": "Le point M est sur la médiatrice du segment $[\\mathrm{AB}]$, et $\\mathrm{MA} = 7$ cm. Combien mesure $\\mathrm{MB}$ ?",
+    "type": "saisie",
+    "rep": [
+     "7",
+     "7cm"
+    ],
+    "mode": "num",
+    "aff": "$7$ cm",
+    "expl": "Tout point de la médiatrice de $[\\mathrm{AB}]$ est équidistant de A et de B : $\\mathrm{MB} = \\mathrm{MA}$.",
+    "src": "Cahier Sésamath 6e, G1 série 6 ex. 13"
+   },
+   {
+    "q": "Combien d’axes de symétrie possède un carré ?",
+    "type": "saisie",
+    "rep": [
+     "4"
+    ],
+    "mode": "num",
+    "aff": "$4$",
+    "expl": "Ses deux diagonales et les deux médiatrices de ses côtés.",
+    "src": "Cahier Sésamath 6e, G1 série 1 ex. 6"
+   },
+   {
+    "q": "Combien d’axes de symétrie possède un rectangle qui n’est pas un carré ?",
+    "type": "saisie",
+    "rep": [
+     "2"
+    ],
+    "mode": "num",
+    "aff": "$2$",
+    "expl": "Les médiatrices de ses côtés ; ses diagonales ne sont pas des axes.",
+    "src": "Cahier Sésamath 6e, G1 série 1 ex. 6"
+   },
+   {
+    "q": "Combien d’axes de symétrie possède un triangle équilatéral ?",
+    "type": "saisie",
+    "rep": [
+     "3"
+    ],
+    "mode": "num",
+    "aff": "$3$",
+    "expl": "Un axe passe par chaque sommet : ce sont les médiatrices des trois côtés.",
+    "src": "Cahier Sésamath 6e, G1 série 1 ex. 6"
+   },
+   {
+    "q": "Deux droites sécantes forment quatre angles. L’un d’eux mesure $65^\\circ$. Combien mesure l’angle qui lui est opposé par le sommet ?",
+    "type": "saisie",
+    "rep": [
+     "65",
+     "65°"
+    ],
+    "mode": "num",
+    "aff": "$65^\\circ$",
+    "expl": "Deux angles opposés par le sommet sont égaux.",
+    "src": "Cahier Sésamath 6e, G1 série 3 ex. 8"
+   },
+   {
+    "q": "Le point M est sur l’axe (d), N est un autre point de (d) et $\\widehat{\\mathrm{NMA}} = 40^\\circ$. $\\mathrm{A'}$ est le symétrique de A par rapport à (d). Combien mesure $\\widehat{\\mathrm{NMA'}}$ ?",
+    "type": "saisie",
+    "rep": [
+     "40",
+     "40°"
+    ],
+    "mode": "num",
+    "aff": "$40^\\circ$",
+    "expl": "M et N sont sur l’axe : ils sont leurs propres symétriques. La symétrie axiale conserve les angles.",
+    "src": "Cahier Sésamath 6e, G1 série 5 ex. 15"
+   },
+   {
+    "q": "Le triangle DYS est isocèle en Y et $\\widehat{\\mathrm{DYS}} = 95^\\circ$. Combien mesure $\\widehat{\\mathrm{YDS}}$ ?",
+    "type": "saisie",
+    "rep": [
+     "42,5",
+     "42.5",
+     "42,5°",
+     "42.5°"
+    ],
+    "mode": "num",
+    "aff": "$42{,}5^\\circ$",
+    "expl": "Les deux angles à la base sont égaux : $180 - 95 = 85$ et $85 \\div 2 = 42{,}5$.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 21"
+   },
+   {
+    "q": "Un angle de $116^\\circ$ est un angle :",
+    "type": "choix",
+    "choix": [
+     "aigu",
+     "obtus"
+    ],
+    "bonne": 1,
+    "expl": "Il mesure plus de $90^\\circ$ et moins de $180^\\circ$ : il est obtus.",
+    "src": "Cahier Sésamath 6e, G1 série 3 ex. 5"
+   },
+   {
+    "q": "Peut-on construire un triangle dont les côtés mesurent $3$ cm, $4$ cm et $8$ cm ?",
+    "type": "choix",
+    "choix": [
+     "oui",
+     "non"
+    ],
+    "bonne": 1,
+    "expl": "$3 + 4 = 7$ est plus petit que $8$ : les deux arcs de cercle ne se coupent pas.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 2, nombres modifiés"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Dans le triangle ABC, comment note-t-on l’angle de sommet B ?",
+    "choix": [
+     "$\\widehat{\\mathrm{ABC}}$",
+     "$\\widehat{\\mathrm{BAC}}$",
+     "$\\widehat{\\mathrm{ACB}}$",
+     "$\\widehat{\\mathrm{CAB}}$"
+    ],
+    "bonne": 0,
+    "expl": "Le sommet de l’angle s’écrit au milieu : $\\widehat{\\mathrm{ABC}}$ (ou $\\widehat{\\mathrm{CBA}}$).",
+    "src": "Cahier Sésamath 6e, G1 série 3 ex. 2"
+   },
+   {
+    "q": "Peut-on construire un triangle dont les côtés mesurent $2$ cm, $1{,}8$ cm et $3{,}9$ cm ?",
+    "choix": [
+     "Non, car $2 + 1{,}8$ est plus petit que $3{,}9$",
+     "Oui, trois longueurs donnent toujours un triangle",
+     "Oui, car $3{,}9$ est plus grand que $2$",
+     "Non, car les trois longueurs sont différentes"
+    ],
+    "bonne": 0,
+    "expl": "La plus grande longueur doit être plus petite que la somme des deux autres ; ici $3{,}8 < 3{,}9$.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 2"
+   },
+   {
+    "q": "La médiatrice du segment $[\\mathrm{AB}]$ est :",
+    "choix": [
+     "la droite perpendiculaire à $[\\mathrm{AB}]$ en son milieu",
+     "n’importe quelle droite perpendiculaire à $[\\mathrm{AB}]$",
+     "n’importe quelle droite qui passe par le milieu de $[\\mathrm{AB}]$",
+     "le segment qui joint A au milieu de $[\\mathrm{AB}]$"
+    ],
+    "bonne": 0,
+    "expl": "Elle est perpendiculaire au segment ET passe par son milieu.",
+    "src": "Cahier Sésamath 6e, G1 série 6 ex. 11"
+   },
+   {
+    "q": "Tu mesures un angle aigu. Sur le rapporteur, tu lis $64$ sur une graduation et $116$ sur l’autre. Quelle est sa mesure ?",
+    "choix": [
+     "$64^\\circ$",
+     "$116^\\circ$",
+     "$180^\\circ$",
+     "$26^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "Un angle aigu mesure moins de $90^\\circ$ : il faut lire sur la graduation qui part du $0$ placé sur un côté.",
+    "src": "Cahier Sésamath 6e, G1 série 3 ex. 12"
+   },
+   {
+    "q": "La somme des mesures des trois angles d’un triangle est égale à :",
+    "choix": [
+     "$180^\\circ$",
+     "$90^\\circ$",
+     "$360^\\circ$",
+     "$100^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "C’est une propriété du cours, vraie pour tous les triangles.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 13"
+   },
+   {
+    "q": "Le triangle ABC a deux angles de $60^\\circ$. C’est un triangle :",
+    "choix": [
+     "équilatéral",
+     "rectangle",
+     "quelconque",
+     "rectangle et isocèle"
+    ],
+    "bonne": 0,
+    "expl": "Le troisième angle mesure $180 - 120 = 60^\\circ$ : trois angles de $60^\\circ$, il est équilatéral.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 15 b"
+   },
+   {
+    "q": "Un angle mesure $86^\\circ$. Sa bissectrice le partage en deux angles de :",
+    "choix": [
+     "$43^\\circ$",
+     "$86^\\circ$",
+     "$172^\\circ$",
+     "$94^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "$86 \\div 2 = 43$.",
+    "src": "Cahier Sésamath 6e, G1 série 7 ex. 11"
+   },
+   {
+    "q": "Deux angles sont supplémentaires et l’un mesure $56^\\circ$. L’autre mesure :",
+    "choix": [
+     "$124^\\circ$",
+     "$34^\\circ$",
+     "$56^\\circ$",
+     "$304^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "Leur somme vaut $180^\\circ$ : $180 - 56 = 124$.",
+    "src": "Cahier Sésamath 6e, G1 série 3 ex. 18 c"
+   },
+   {
+    "q": "Le cercle de centre O et de rayon $3$ cm est l’ensemble des points situés :",
+    "choix": [
+     "à $3$ cm de O",
+     "à moins de $3$ cm de O",
+     "à $6$ cm de O",
+     "à $3$ cm ou moins de O"
+    ],
+    "bonne": 0,
+    "expl": "Les points à $3$ cm ou moins de O forment le disque, pas le cercle.",
+    "src": "Cahier Sésamath 6e, G1 série 2 ex. 11"
+   },
+   {
+    "q": "Une corde qui passe par le centre d’un cercle s’appelle :",
+    "choix": [
+     "un diamètre",
+     "un rayon",
+     "un arc de cercle",
+     "une médiatrice"
+    ],
+    "bonne": 0,
+    "expl": "Un diamètre est une corde qui passe par le centre ; il mesure deux fois le rayon.",
+    "src": "Cahier Sésamath 6e, G1 série 2 ex. 8"
+   },
+   {
+    "q": "On a $\\mathrm{AB} = 14$ cm, $\\mathrm{BC} = 7$ cm et $\\mathrm{AC} = 9$ cm. Les points A, B et C sont-ils alignés ?",
+    "choix": [
+     "Non",
+     "Oui, dans l’ordre A, C, B",
+     "Oui, dans l’ordre A, B, C",
+     "Oui, dans l’ordre B, A, C"
+    ],
+    "bonne": 0,
+    "expl": "$7 + 9 = 16 \\neq 14$, $14 + 7 = 21 \\neq 9$ et $14 + 9 = 23 \\neq 7$ : aucune somme ne convient.",
+    "src": "Cahier Sésamath 6e, G1 série 2 ex. 4"
+   },
+   {
+    "q": "On a $\\mathrm{GH} = 4{,}5$ dm, $\\mathrm{HK} = 91$ cm et $\\mathrm{GK} = 46$ cm. Que peut-on dire des points G, H et K ?",
+    "choix": [
+     "Ils sont alignés dans l’ordre H, G, K",
+     "Ils ne sont pas alignés",
+     "Ils sont alignés dans l’ordre G, H, K",
+     "Ils sont alignés dans l’ordre H, K, G"
+    ],
+    "bonne": 0,
+    "expl": "$\\mathrm{GH} = 45$ cm et $45 + 46 = 91$ : G appartient à $[\\mathrm{HK}]$.",
+    "src": "Cahier Sésamath 6e, G1 série 2 ex. 4"
+   },
+   {
+    "q": "Le point A est sur la droite (d). Son symétrique par rapport à (d) est :",
+    "choix": [
+     "le point A lui-même",
+     "un point situé à $1$ cm de A",
+     "il n’en a pas",
+     "un point de (d) différent de A"
+    ],
+    "bonne": 0,
+    "expl": "Un point de l’axe est son propre symétrique.",
+    "src": "Cahier Sésamath 6e, G1 série 5 ex. 15"
+   },
+   {
+    "q": "Le symétrique, par rapport à une droite, d’un segment de $5$ cm est :",
+    "choix": [
+     "un segment de $5$ cm",
+     "un segment de $10$ cm",
+     "un segment de $2{,}5$ cm",
+     "une droite"
+    ],
+    "bonne": 0,
+    "expl": "La symétrie axiale conserve les longueurs.",
+    "src": "Cahier Sésamath 6e, G1 série 5 ex. 17"
+   },
+   {
+    "q": "Les trois médiatrices des côtés d’un triangle se coupent en un point. Ce point est :",
+    "choix": [
+     "le centre du cercle circonscrit au triangle",
+     "toujours le milieu du plus grand côté",
+     "toujours un sommet du triangle",
+     "toujours à l’extérieur du triangle"
+    ],
+    "bonne": 0,
+    "expl": "Ce point est à la même distance des trois sommets : c’est le centre du cercle qui passe par les trois sommets.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 24"
+   },
+   {
+    "q": "Le triangle REC est rectangle en C et $\\widehat{\\mathrm{REC}} = 35^\\circ$. Combien mesure $\\widehat{\\mathrm{CRE}}$ ?",
+    "choix": [
+     "$55^\\circ$",
+     "$145^\\circ$",
+     "$35^\\circ$",
+     "$65^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "$180 - (90 + 35) = 55$.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 18 c, nombres modifiés"
+   },
+   {
+    "q": "Un angle qui mesure $180^\\circ$ est un angle :",
+    "choix": [
+     "plat",
+     "droit",
+     "plein",
+     "nul"
+    ],
+    "bonne": 0,
+    "expl": "Un angle plat mesure $180^\\circ$ ; un angle droit $90^\\circ$, un angle plein $360^\\circ$.",
+    "src": "Cahier Sésamath 6e, G1 série 3 ex. 5"
+   },
+   {
+    "q": "Deux angles opposés par le sommet sont toujours :",
+    "choix": [
+     "de même mesure",
+     "supplémentaires",
+     "droits",
+     "adjacents"
+    ],
+    "bonne": 0,
+    "expl": "C’est une propriété du cours : deux angles opposés par le sommet sont égaux.",
+    "src": "Cahier Sésamath 6e, G1 série 3 ex. 7"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Distance et milieu",
+    "texte": "La distance du point A au point B est la {{longueur}} du segment [AB]. Le {{milieu}} I du segment [AB] est le point de [AB] situé à la même {{distance}} de A et de B.",
+    "expl": "Le segment [AB] est le plus court chemin pour aller de A à B.",
+    "src": "Cahier Sésamath 6e, G1 série 2 (cours 2.1)"
+   },
+   {
+    "titre": "Cercle et disque",
+    "texte": "Le cercle de centre O et de rayon $3$ cm est l’ensemble de tous les points situés à {{3|trois}} cm de O. Le {{disque}} est l’ensemble des points situés à $3$ cm ou moins de O. Un {{diamètre|diametre}} est une corde qui passe par le {{centre}}.",
+    "expl": "Un diamètre mesure deux fois le rayon.",
+    "src": "Cahier Sésamath 6e, G1 série 2 ex. 8 et 11 (cours 2.2)"
+   },
+   {
+    "titre": "Nommer et classer les angles",
+    "texte": "On nomme un angle avec trois lettres, le {{sommet}} au milieu. Un angle {{aigu}} mesure moins de $90^\\circ$, un angle {{droit}} mesure $90^\\circ$ et un angle {{plat}} mesure $180^\\circ$.",
+    "expl": "Un angle obtus mesure entre $90^\\circ$ et $180^\\circ$.",
+    "src": "Cahier Sésamath 6e, G1 série 3 ex. 2 et 5 (cours 3.1)"
+   },
+   {
+    "titre": "Angles particuliers",
+    "texte": "Deux angles opposés par le sommet sont {{égaux|egaux}}. Deux angles sont {{supplémentaires|supplementaires}} si la somme de leurs mesures est égale à {{180|180°}}°.",
+    "expl": "Exemple : un angle de $103^\\circ$ et un angle de $77^\\circ$ sont supplémentaires.",
+    "src": "Cahier Sésamath 6e, G1 série 3 ex. 8 et 18 (cours 3.3)"
+   },
+   {
+    "titre": "Les angles d’un triangle",
+    "texte": "La somme des mesures des angles d’un triangle est égale à {{180|180°}}°. Dans un triangle {{équilatéral|equilateral}}, les trois angles mesurent $60^\\circ$. Dans un triangle {{isocèle|isocele}}, les deux angles à la base sont égaux.",
+    "expl": "Dans un triangle rectangle, la somme des deux angles aigus vaut $90^\\circ$.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 13 et 15 (cours 4.2)"
+   },
+   {
+    "titre": "Construire un triangle",
+    "texte": "Trois longueurs permettent de construire un triangle seulement si la plus {{grande}} longueur est plus petite que la {{somme}} des deux autres.",
+    "expl": "Avec $2$ cm, $1{,}8$ cm et $3{,}9$ cm, c’est impossible : $2 + 1{,}8 = 3{,}8$.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 2 (cours 4.1)"
+   },
+   {
+    "titre": "La médiatrice",
+    "texte": "La médiatrice d’un segment est la droite {{perpendiculaire}} à ce segment en son {{milieu}}. Si un point est sur la médiatrice de [AB], alors il est {{équidistant|equidistant}} de A et de B.",
+    "expl": "Réciproquement, un point équidistant de A et de B est sur la médiatrice de [AB].",
+    "src": "Cahier Sésamath 6e, G1 série 6 ex. 11 (cours 6.1)"
+   },
+   {
+    "titre": "Le cercle circonscrit",
+    "texte": "Les trois médiatrices des côtés d’un triangle sont {{concourantes}} : elles se coupent en un même point, centre du cercle {{circonscrit}} au triangle.",
+    "expl": "Ce cercle passe par les trois sommets du triangle.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 24 (cours 6.2)"
+   },
+   {
+    "titre": "La symétrie axiale",
+    "texte": "Le symétrique du point A par rapport à la droite (d) est le point A’ tel que (d) soit la {{médiatrice|mediatrice}} du segment [AA’]. La symétrie axiale conserve les {{longueurs}}, les angles et les aires.",
+    "expl": "Pour le construire, on trace la perpendiculaire à (d) passant par A et on reporte la même distance de l’autre côté.",
+    "src": "Cahier Sésamath 6e, G1 série 5 ex. 10 et 15 (cours 5.1)"
+   },
+   {
+    "titre": "La bissectrice",
+    "texte": "La {{bissectrice}} d’un angle partage cet angle en deux angles adjacents et {{égaux|egaux}}. Si un angle mesure $86^\\circ$, chaque moitié mesure {{43|43°}}°.",
+    "expl": "$86 \\div 2 = 43$ : attention à ne pas répondre $86^\\circ$.",
+    "src": "Cahier Sésamath 6e, G1 série 7 ex. 11 (cours 7.1)"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Quelle est la nature du triangle HYU tel que $\\widehat{\\mathrm{HYU}} = 41^\\circ$ et $\\widehat{\\mathrm{YHU}} = 38^\\circ$ ?",
+    "choix": [
+     "quelconque",
+     "rectangle",
+     "isocèle",
+     "équilatéral"
+    ],
+    "bonne": 0,
+    "expl": "Le troisième angle mesure $180 - (41 + 38) = 101^\\circ$.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 15"
+   },
+   {
+    "q": "Quelle est la nature du triangle UPR tel que $\\widehat{\\mathrm{RUP}} = 32^\\circ$ et $\\widehat{\\mathrm{UPR}} = 58^\\circ$ ?",
+    "choix": [
+     "rectangle",
+     "isocèle",
+     "quelconque",
+     "équilatéral"
+    ],
+    "bonne": 0,
+    "expl": "Le troisième angle mesure $180 - (32 + 58) = 90^\\circ$.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 15"
+   },
+   {
+    "q": "UPR est tel que $\\widehat{\\mathrm{RUP}} = 32^\\circ$ et $\\widehat{\\mathrm{UPR}} = 58^\\circ$. En quel sommet est-il rectangle ?",
+    "choix": [
+     "en R",
+     "en U",
+     "en P",
+     "il n’est pas rectangle"
+    ],
+    "bonne": 0,
+    "expl": "$\\widehat{\\mathrm{URP}} = 180 - (32 + 58) = 90^\\circ$ : l’angle droit est en R.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 15"
+   },
+   {
+    "q": "LAS est tel que $\\widehat{\\mathrm{LAS}} = 72^\\circ$ et $\\widehat{\\mathrm{ASL}} = 54^\\circ$. Quelle est sa nature ?",
+    "choix": [
+     "isocèle en A",
+     "isocèle en S",
+     "équilatéral",
+     "rectangle en L"
+    ],
+    "bonne": 0,
+    "expl": "$\\widehat{\\mathrm{ALS}} = 180 - (72 + 54) = 54^\\circ = \\widehat{\\mathrm{ASL}}$ : les angles en L et S sont égaux, donc $\\mathrm{AL} = \\mathrm{AS}$.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 15"
+   },
+   {
+    "q": "EVR est tel que $\\widehat{\\mathrm{VRE}} = 45^\\circ$ et $\\widehat{\\mathrm{VER}} = \\widehat{\\mathrm{VRE}}$. Quelle est sa nature ?",
+    "choix": [
+     "rectangle et isocèle en V",
+     "rectangle en E",
+     "équilatéral",
+     "isocèle en E"
+    ],
+    "bonne": 0,
+    "expl": "$\\widehat{\\mathrm{EVR}} = 180 - (45 + 45) = 90^\\circ$, et les angles en E et R sont égaux.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 15"
+   },
+   {
+    "q": "Le triangle DYS est isocèle en Y et $\\widehat{\\mathrm{DYS}} = 95^\\circ$. Combien mesure $\\widehat{\\mathrm{YSD}}$ ?",
+    "choix": [
+     "$42{,}5^\\circ$",
+     "$85^\\circ$",
+     "$47{,}5^\\circ$",
+     "$95^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "$180 - 95 = 85$ et $85 \\div 2 = 42{,}5$.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 21"
+   },
+   {
+    "q": "Un triangle peut-il avoir des angles de $68^\\circ$, $27^\\circ$ et $75^\\circ$ ?",
+    "choix": [
+     "Non, car leur somme vaut $170^\\circ$ et non $180^\\circ$",
+     "Oui, car les trois angles sont aigus",
+     "Oui, car la somme est inférieure à $180^\\circ$",
+     "Non, car il faut un angle droit"
+    ],
+    "bonne": 0,
+    "expl": "$68 + 27 + 75 = 170$ : la somme des angles d’un triangle doit valoir $180^\\circ$.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 16"
+   },
+   {
+    "q": "Un pommier et un cerisier sont distants de $12$ m. Peut-on planter un groseillier à $6$ m du pommier et à $8$ m du cerisier ?",
+    "choix": [
+     "Oui, car $6 + 8$ est plus grand que $12$",
+     "Non, car $6 + 8$ n’est pas égal à $12$",
+     "Non, car $12$ est plus grand que $8$",
+     "Oui, mais seulement sur le segment qui joint les deux arbres"
+    ],
+    "bonne": 0,
+    "expl": "Le plus grand côté ($12$ m) est plus petit que $6 + 8 = 14$ m : le triangle est constructible.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 3"
+   },
+   {
+    "q": "ABC est un triangle équilatéral avec $\\mathrm{AB} = 5$ cm, et ACD est un triangle isocèle en A. Combien mesure $\\mathrm{AD}$ ?",
+    "choix": [
+     "$5$ cm",
+     "$10$ cm",
+     "$2{,}5$ cm",
+     "on ne peut pas savoir"
+    ],
+    "bonne": 0,
+    "expl": "ACD est isocèle en A, donc $\\mathrm{AD} = \\mathrm{AC}$ ; ABC est équilatéral, donc $\\mathrm{AC} = \\mathrm{AB} = 5$ cm.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 9"
+   },
+   {
+    "q": "On sait que $\\mathrm{EF} = 5$ cm. G est sur la droite (EF) mais pas sur le segment $[\\mathrm{EF}]$, et $\\mathrm{EG} = 2$ cm. Combien mesure $\\mathrm{GF}$ ?",
+    "choix": [
+     "$7$ cm",
+     "$3$ cm",
+     "$2$ cm",
+     "$5$ cm"
+    ],
+    "bonne": 0,
+    "expl": "G n’est pas entre E et F, et il ne peut pas être après F (car $2 < 5$) : il est de l’autre côté de E. $2 + 5 = 7$ cm.",
+    "src": "Cahier Sésamath 6e, G1 série 2 ex. 3 c"
+   },
+   {
+    "q": "M est sur la médiatrice de $[\\mathrm{AB}]$ et $\\mathrm{MA} = 7$ cm. Pourquoi a-t-on $\\mathrm{MB} = 7$ cm ?",
+    "choix": [
+     "Car tout point de la médiatrice de $[\\mathrm{AB}]$ est équidistant de A et de B",
+     "Car M est le milieu de $[\\mathrm{AB}]$",
+     "Car la médiatrice est perpendiculaire à (AB)",
+     "Car $\\mathrm{AB} = 7$ cm"
+    ],
+    "bonne": 0,
+    "expl": "C’est la propriété caractéristique de la médiatrice.",
+    "src": "Cahier Sésamath 6e, G1 série 6 ex. 13"
+   },
+   {
+    "q": "EPON est un « cerf-volant » : $\\mathrm{EP} = \\mathrm{EN}$ et $\\mathrm{OP} = \\mathrm{ON}$. Que représente la droite (EO) pour le segment $[\\mathrm{PN}]$ ?",
+    "choix": [
+     "sa médiatrice",
+     "une droite parallèle à $[\\mathrm{PN}]$",
+     "la droite qui passe par le milieu de $[\\mathrm{EP}]$",
+     "un diamètre du cercle de centre E"
+    ],
+    "bonne": 0,
+    "expl": "E et O sont chacun équidistants de P et de N : ils sont sur la médiatrice de $[\\mathrm{PN}]$, et deux points suffisent pour tracer une droite.",
+    "src": "Cahier Sésamath 6e, G1 série 6 ex. 17"
+   },
+   {
+    "q": "Tu mesures un angle obtus. Sur le rapporteur, tu lis $64$ sur une graduation et $116$ sur l’autre. Quelle est sa mesure ?",
+    "choix": [
+     "$116^\\circ$",
+     "$64^\\circ$",
+     "$180^\\circ$",
+     "$52^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "Un angle obtus mesure plus de $90^\\circ$ : $116^\\circ$. Les deux lectures ont pour somme $180^\\circ$.",
+    "src": "Cahier Sésamath 6e, G1 série 3 ex. 12"
+   },
+   {
+    "q": "Avec quelles longueurs NE peut-on PAS construire un triangle ?",
+    "choix": [
+     "$2$ cm, $1{,}8$ cm et $3{,}9$ cm",
+     "$3$ cm, $4$ cm et $5$ cm",
+     "$3{,}5$ cm, $5$ cm et $6$ cm",
+     "$4$ cm, $4$ cm et $7$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$2 + 1{,}8 = 3{,}8 < 3{,}9$. Pour les autres : $3 + 4 > 5$, $3{,}5 + 5 > 6$ et $4 + 4 > 7$.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 2 et 5"
+   },
+   {
+    "q": "Deux angles sont supplémentaires et l’un mesure $0{,}3^\\circ$. L’autre mesure :",
+    "choix": [
+     "$179{,}7^\\circ$",
+     "$180{,}3^\\circ$",
+     "$89{,}7^\\circ$",
+     "$177^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "$180 - 0{,}3 = 179{,}7$.",
+    "src": "Cahier Sésamath 6e, G1 série 3 ex. 18 d"
+   },
+   {
+    "q": "On trace $[\\mathrm{ST}]$ de $7$ cm, le cercle de centre T et de rayon $3$ cm, puis le cercle de diamètre $[\\mathrm{ST}]$. Les deux cercles se coupent en A. Combien mesure $\\mathrm{TA}$ ?",
+    "choix": [
+     "$3$ cm",
+     "$7$ cm",
+     "$3{,}5$ cm",
+     "$10$ cm"
+    ],
+    "bonne": 0,
+    "expl": "A est sur le cercle de centre T et de rayon $3$ cm, donc il est à $3$ cm de T.",
+    "src": "Cahier Sésamath 6e, G1 série 2 ex. 10"
+   },
+   {
+    "q": "Une chèvre est attachée à un piquet par une corde de $4$ m. La zone qu’elle peut brouter est :",
+    "choix": [
+     "le disque de centre le piquet et de rayon $4$ m",
+     "le cercle de centre le piquet et de rayon $4$ m",
+     "le disque de centre le piquet et de rayon $8$ m",
+     "un carré de $4$ m de côté"
+    ],
+    "bonne": 0,
+    "expl": "Elle atteint tous les points situés à $4$ m ou moins du piquet : c’est un disque, pas seulement le cercle.",
+    "src": "Cahier Sésamath 6e, G1 série 2 ex. 14"
+   },
+   {
+    "q": "Dans le triangle ABC, $\\widehat{\\mathrm{BAC}} = 40^\\circ$ et $\\widehat{\\mathrm{ABC}} = 40^\\circ$. Combien mesure $\\widehat{\\mathrm{ACB}}$ ?",
+    "choix": [
+     "$100^\\circ$",
+     "$140^\\circ$",
+     "$40^\\circ$",
+     "$80^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "$180 - (40 + 40) = 100$. Le triangle est isocèle en C.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 10 et 13"
+   },
+   {
+    "q": "MNP est isocèle en N et $\\widehat{\\mathrm{NMP}} = 48^\\circ$. Combien mesure $\\widehat{\\mathrm{NPM}}$ ?",
+    "choix": [
+     "$48^\\circ$",
+     "$84^\\circ$",
+     "$132^\\circ$",
+     "$42^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "Les angles à la base d’un triangle isocèle sont égaux.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 18 b"
+   },
+   {
+    "q": "La demi-droite [OT) est la bissectrice de $\\widehat{\\mathrm{AOB}}$ et $\\widehat{\\mathrm{AOT}} = 22^\\circ$. Combien mesure $\\widehat{\\mathrm{AOB}}$ ?",
+    "choix": [
+     "$44^\\circ$",
+     "$11^\\circ$",
+     "$22^\\circ$",
+     "$158^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "$2 \\times 22 = 44$.",
+    "src": "Cahier Sésamath 6e, G1 série 7 ex. 11"
+   },
+   {
+    "q": "ABC est tel que $\\widehat{\\mathrm{BAC}} = 32{,}3^\\circ$ et $\\widehat{\\mathrm{ABC}} = 32{,}3^\\circ$. Quelle est sa nature ?",
+    "choix": [
+     "isocèle en C",
+     "isocèle en A",
+     "équilatéral",
+     "rectangle en C"
+    ],
+    "bonne": 0,
+    "expl": "Ses angles en A et B sont égaux, donc $\\mathrm{CA} = \\mathrm{CB}$ : il est isocèle en C.",
+    "src": "Cahier Sésamath 6e, G1 série 6 ex. 16 a"
+   },
+   {
+    "q": "La médiatrice du côté [GH] est le seul axe de symétrie du triangle GHI. Quelle est sa nature ?",
+    "choix": [
+     "isocèle en I",
+     "isocèle en G",
+     "équilatéral",
+     "rectangle en G"
+    ],
+    "bonne": 0,
+    "expl": "I est sur la médiatrice de [GH], donc $\\mathrm{IG} = \\mathrm{IH}$. S’il était équilatéral, il aurait trois axes.",
+    "src": "Cahier Sésamath 6e, G1 série 6 ex. 16 c"
+   },
+   {
+    "q": "$\\mathrm{A'}$ est le symétrique de A par rapport à la droite (d), avec A hors de (d). La droite (d) est alors :",
+    "choix": [
+     "la médiatrice de $[\\mathrm{AA'}]$",
+     "parallèle à $(\\mathrm{AA'})$",
+     "la droite $(\\mathrm{AA'})$",
+     "une droite qui passe par A"
+    ],
+    "bonne": 0,
+    "expl": "C’est la définition du symétrique d’un point par rapport à une droite.",
+    "src": "Cahier Sésamath 6e, G1 série 5 (cours 5.1)"
+   },
+   {
+    "q": "Pour construire CKS, on trace [KS] de $4$ cm, puis $\\widehat{\\mathrm{CKS}} = 110^\\circ$ et $\\widehat{\\mathrm{CSK}} = 31^\\circ$. Combien mesurera $\\widehat{\\mathrm{KCS}}$ ?",
+    "choix": [
+     "$39^\\circ$",
+     "$141^\\circ$",
+     "$69^\\circ$",
+     "$31^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "$180 - (110 + 31) = 39$.",
+    "src": "Cahier Sésamath 6e, G1 série 4 ex. 4 c"
+   }
+  ]
+ }
+}

@@ -1,0 +1,862 @@
+{
+ "chapitre": 7,
+ "titre": "Durées",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Complète : $1$ h $=$ … min",
+    "type": "saisie",
+    "rep": [
+     "60",
+     "60min"
+    ],
+    "mode": "num",
+    "aff": "$60$ min",
+    "expl": "Une heure compte $60$ minutes.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 11 a"
+   },
+   {
+    "q": "Complète : $1$ h $=$ … s",
+    "type": "saisie",
+    "rep": [
+     "3600",
+     "3600s"
+    ],
+    "mode": "num",
+    "aff": "$3600$ s",
+    "expl": "$1$ h $= 60$ min $= 60 \\times 60$ s $= 3600$ s.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 26 k"
+   },
+   {
+    "q": "Exprime en heures et minutes : $2$ h $72$ min",
+    "type": "saisie",
+    "rep": [
+     "3h12min",
+     "3h12"
+    ],
+    "aff": "$3$ h $12$ min",
+    "expl": "$72$ min $= 60$ min $+ 12$ min $= 1$ h $12$ min, donc $2$ h $72$ min $= 3$ h $12$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 10 c"
+   },
+   {
+    "q": "Exprime en heures et minutes : $80$ min",
+    "type": "saisie",
+    "rep": [
+     "1h20min",
+     "1h20"
+    ],
+    "aff": "$1$ h $20$ min",
+    "expl": "$80$ min $= 60$ min $+ 20$ min $= 1$ h $20$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 10 a"
+   },
+   {
+    "q": "Combien de minutes y a-t-il dans $1$ h $30$ min ?",
+    "type": "saisie",
+    "rep": [
+     "90",
+     "90min"
+    ],
+    "mode": "num",
+    "aff": "$90$ min",
+    "expl": "$60 + 30 = 90$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 11 c"
+   },
+   {
+    "q": "Complète : $180$ s $=$ … min",
+    "type": "saisie",
+    "rep": [
+     "3",
+     "3min"
+    ],
+    "mode": "num",
+    "aff": "$3$ min",
+    "expl": "$180 \\div 60 = 3$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 11 g"
+   },
+   {
+    "q": "Complète : $7$ h $5$ min $=$ … min",
+    "type": "saisie",
+    "rep": [
+     "425",
+     "425min"
+    ],
+    "mode": "num",
+    "aff": "$425$ min",
+    "expl": "$7 \\times 60 + 5 = 420 + 5 = 425$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 12 a"
+   },
+   {
+    "q": "Complète : $1$ jour $=$ … min",
+    "type": "saisie",
+    "rep": [
+     "1440",
+     "1440min"
+    ],
+    "mode": "num",
+    "aff": "$1440$ min",
+    "expl": "$1$ jour $= 24$ h et $24 \\times 60 = 1440$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 12 c"
+   },
+   {
+    "q": "Complète : $27$ min $=$ … s",
+    "type": "saisie",
+    "rep": [
+     "1620",
+     "1620s"
+    ],
+    "mode": "num",
+    "aff": "$1620$ s",
+    "expl": "$27 \\times 60 = 1620$ s.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 12 d"
+   },
+   {
+    "q": "Complète : $12$ jours $=$ … h",
+    "type": "saisie",
+    "rep": [
+     "288",
+     "288h"
+    ],
+    "mode": "num",
+    "aff": "$288$ h",
+    "expl": "$12 \\times 24 = 288$ h.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 13 a"
+   },
+   {
+    "q": "Exprime en heures et minutes : $742$ min",
+    "type": "saisie",
+    "rep": [
+     "12h22min",
+     "12h22"
+    ],
+    "aff": "$12$ h $22$ min",
+    "expl": "$742 = 60 \\times 12 + 22$ : $742$ min $= 12$ h $22$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 13 d"
+   },
+   {
+    "q": "Combien de minutes font trois quarts d’heure ?",
+    "type": "saisie",
+    "rep": [
+     "45",
+     "45min"
+    ],
+    "mode": "num",
+    "aff": "$45$ min",
+    "expl": "Un quart d’heure vaut $15$ min, donc trois quarts d’heure valent $3 \\times 15 = 45$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 21 b"
+   },
+   {
+    "q": "Exprime en heures et minutes : $1{,}5$ h",
+    "type": "saisie",
+    "rep": [
+     "1h30min",
+     "1h30"
+    ],
+    "aff": "$1$ h $30$ min",
+    "expl": "$0{,}5$ h est une demi-heure, soit $30$ min : $1{,}5$ h $= 1$ h $30$ min, et non $1$ h $50$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 20"
+   },
+   {
+    "q": "Complète : $2{,}75$ h $=$ … min",
+    "type": "saisie",
+    "rep": [
+     "165",
+     "165min"
+    ],
+    "mode": "num",
+    "aff": "$165$ min",
+    "expl": "$2{,}75 \\times 60 = 165$ min (soit $2$ h $45$ min).",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 24 a"
+   },
+   {
+    "q": "Complète : $3{,}4$ min $=$ … s",
+    "type": "saisie",
+    "rep": [
+     "204",
+     "204s"
+    ],
+    "mode": "num",
+    "aff": "$204$ s",
+    "expl": "$3{,}4 \\times 60 = 204$ s.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 24 b"
+   },
+   {
+    "q": "Complète : $1$ siècle $=$ … ans",
+    "type": "saisie",
+    "rep": [
+     "100",
+     "100ans"
+    ],
+    "mode": "num",
+    "aff": "$100$ ans",
+    "expl": "Un siècle dure $100$ ans.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 18 a"
+   },
+   {
+    "q": "Complète : $5000$ ans $=$ … millénaires",
+    "type": "saisie",
+    "rep": [
+     "5",
+     "5millénaires"
+    ],
+    "mode": "num",
+    "aff": "$5$ millénaires",
+    "expl": "Un millénaire dure $1000$ ans : $5000 \\div 1000 = 5$.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 18 d"
+   },
+   {
+    "q": "Combien de jours compte une année bissextile ?",
+    "type": "saisie",
+    "rep": [
+     "366",
+     "366jours"
+    ],
+    "mode": "num",
+    "aff": "$366$ jours",
+    "expl": "Une année compte $365$ jours, ou $366$ jours si elle est bissextile.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 15 a"
+   },
+   {
+    "q": "Complète : $3$ semaines $=$ … jours",
+    "type": "saisie",
+    "rep": [
+     "21",
+     "21jours"
+    ],
+    "mode": "num",
+    "aff": "$21$ jours",
+    "expl": "$3 \\times 7 = 21$ jours.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 26 a"
+   },
+   {
+    "q": "Un coureur de marathon part à $9$ h $36$ et arrive à $12$ h $25$. Combien de temps a-t-il mis ?",
+    "type": "saisie",
+    "rep": [
+     "2h49min",
+     "2h49"
+    ],
+    "aff": "$2$ h $49$ min",
+    "expl": "De $9$ h $36$ à $10$ h : $24$ min ; de $10$ h à $12$ h $25$ : $2$ h $25$ min. Total : $2$ h $49$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 6"
+   },
+   {
+    "q": "Un gâteau cuit en $1$ h $40$ min. À quelle heure faut-il le mettre au four pour qu’il soit prêt à $16$ h $20$ ?",
+    "type": "saisie",
+    "rep": [
+     "14h40",
+     "14h40min",
+     "14:40"
+    ],
+    "aff": "$14$ h $40$",
+    "expl": "Je recule de $1$ h : $15$ h $20$ ; puis de $40$ min : $14$ h $40$.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 9, nombres modifiés"
+   },
+   {
+    "q": "Convertis $467$ min en heures et minutes.",
+    "type": "saisie",
+    "rep": [
+     "7h47min",
+     "7h47"
+    ],
+    "aff": "$7$ h $47$ min",
+    "expl": "$467 = 60 \\times 7 + 47$ avec $47 < 60$ : $467$ min $= 7$ h $47$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 30"
+   },
+   {
+    "q": "Quelle fraction d’heure représentent $12$ minutes ?",
+    "type": "saisie",
+    "rep": [
+     "1/5",
+     "0,2",
+     "0.2",
+     "1/5h",
+     "un cinquième"
+    ],
+    "mode": "num",
+    "aff": "$\\dfrac{1}{5}$ h",
+    "expl": "$60 \\div 12 = 5$ : $12$ min est le cinquième d’une heure.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 22 g"
+   },
+   {
+    "q": "Écris l’heure « cinq heures moins cinq » (le matin) comme sur un affichage digital.",
+    "type": "saisie",
+    "rep": [
+     "4:55",
+     "04:55",
+     "4h55",
+     "04h55"
+    ],
+    "aff": "$\\texttt{4:55}$",
+    "expl": "Cinq heures moins cinq, c’est $5$ min avant $5$ h : $4$ h $55$.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 3"
+   },
+   {
+    "q": "Sur une horloge à aiguilles, l’heure est indiquée par :",
+    "type": "choix",
+    "choix": [
+     "la petite aiguille",
+     "la grande aiguille"
+    ],
+    "bonne": 0,
+    "expl": "La petite aiguille indique l’heure, la grande indique les minutes.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 1"
+   },
+   {
+    "q": "Une demi-heure, c’est :",
+    "type": "choix",
+    "choix": [
+     "$50$ min",
+     "$30$ min"
+    ],
+    "bonne": 1,
+    "expl": "Une demi-heure est la moitié de $60$ min : $30$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 21 b"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "$1{,}5$ h est égal à :",
+    "choix": [
+     "$1$ h $30$ min",
+     "$1$ h $50$ min",
+     "$1$ h $5$ min",
+     "$150$ min"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}5$ h est une demi-heure : $1{,}5$ h $= 1$ h $30$ min $= 90$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 20"
+   },
+   {
+    "q": "$2$ h $72$ min est égal à :",
+    "choix": [
+     "$3$ h $12$ min",
+     "$2$ h $12$ min",
+     "$4$ h $12$ min",
+     "$3$ h $72$ min"
+    ],
+    "bonne": 0,
+    "expl": "Il y a $60$ min dans une heure, pas $100$ : $72$ min $= 1$ h $12$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 10 c"
+   },
+   {
+    "q": "Un quart d’heure, c’est :",
+    "choix": [
+     "$15$ min",
+     "$25$ min",
+     "$4$ min",
+     "$45$ min"
+    ],
+    "bonne": 0,
+    "expl": "$60 \\div 4 = 15$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 21 b"
+   },
+   {
+    "q": "Combien de jours compte une année non bissextile ?",
+    "choix": [
+     "$365$",
+     "$366$",
+     "$360$",
+     "$364$"
+    ],
+    "bonne": 0,
+    "expl": "Une année compte $365$ jours, ou $366$ jours si elle est bissextile.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 14 d"
+   },
+   {
+    "q": "Un millénaire, c’est :",
+    "choix": [
+     "$1000$ ans",
+     "$100$ ans",
+     "$10\\,000$ ans",
+     "$10$ ans"
+    ],
+    "bonne": 0,
+    "expl": "Un siècle dure $100$ ans et un millénaire $1000$ ans.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 18 b"
+   },
+   {
+    "q": "Un coureur part à $9$ h $36$ et arrive à $12$ h $25$. Combien de temps a-t-il mis ?",
+    "choix": [
+     "$2$ h $49$ min",
+     "$3$ h $11$ min",
+     "$2$ h $89$ min",
+     "$3$ h $49$ min"
+    ],
+    "bonne": 0,
+    "expl": "On avance par étapes : $24$ min jusqu’à $10$ h, puis $2$ h $25$ min. On ne soustrait pas les horaires comme des nombres décimaux.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 6"
+   },
+   {
+    "q": "Un train part à $14$ h $37$ et arrive à $18$ h $38$. Quelle est la durée du trajet ?",
+    "choix": [
+     "$4$ h $1$ min",
+     "$3$ h $1$ min",
+     "$4$ h $11$ min",
+     "$3$ h $58$ min"
+    ],
+    "bonne": 0,
+    "expl": "$23$ min jusqu’à $15$ h, puis $3$ h $38$ min : $3$ h $61$ min $= 4$ h $1$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 7"
+   },
+   {
+    "q": "Une dinde cuit en $2$ h $15$ min. À quelle heure faut-il la mettre au four pour qu’elle soit prête à $13$ h $10$ ?",
+    "choix": [
+     "$10$ h $55$",
+     "$15$ h $25$",
+     "$11$ h $55$",
+     "$11$ h $05$"
+    ],
+    "bonne": 0,
+    "expl": "On recule : $13$ h $10 - 2$ h $= 11$ h $10$, puis $11$ h $10 - 15$ min $= 10$ h $55$.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 9"
+   },
+   {
+    "q": "Le matin, la petite aiguille d’une horloge est entre le $4$ et le $5$, et la grande aiguille est sur le $5$. Quelle heure est-il ?",
+    "choix": [
+     "$4$ h $25$",
+     "$5$ h $20$",
+     "$4$ h $05$",
+     "$5$ h $25$"
+    ],
+    "bonne": 0,
+    "expl": "La petite aiguille donne l’heure (le plus petit des deux nombres : $4$) ; la grande sur le $5$ donne $5 \\times 5 = 25$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 1"
+   },
+   {
+    "q": "$0{,}5$ h est égal à :",
+    "choix": [
+     "$30$ min",
+     "$50$ min",
+     "$5$ min",
+     "$15$ min"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}5$ h est une demi-heure : $30$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 20"
+   },
+   {
+    "q": "$300$ min est égal à :",
+    "choix": [
+     "$5$ h",
+     "$3$ h",
+     "$30$ h",
+     "$6$ h"
+    ],
+    "bonne": 0,
+    "expl": "$300 \\div 60 = 5$ : $300$ min $= 5$ h.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 10 f"
+   },
+   {
+    "q": "$90$ s est égal à :",
+    "choix": [
+     "$1$ min $30$ s",
+     "$1$ min $50$ s",
+     "$9$ min",
+     "$1$ min $9$ s"
+    ],
+    "bonne": 0,
+    "expl": "$90$ s $= 60$ s $+ 30$ s $= 1$ min $30$ s.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 11 f"
+   },
+   {
+    "q": "$2300$ ans, c’est :",
+    "choix": [
+     "$23$ siècles",
+     "$230$ siècles",
+     "$2{,}3$ siècles",
+     "$3$ siècles"
+    ],
+    "bonne": 0,
+    "expl": "Un siècle dure $100$ ans : $2300 \\div 100 = 23$.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 18 c"
+   },
+   {
+    "q": "Le Moyen Âge a duré de $476$ à $1492$. Combien de temps a-t-il duré ?",
+    "choix": [
+     "un peu plus de $10$ siècles",
+     "un peu moins de $10$ siècles",
+     "environ $1$ siècle",
+     "environ $100$ siècles"
+    ],
+    "bonne": 0,
+    "expl": "$1492 - 476 = 1016$ ans, soit un peu plus de $10$ siècles (et un peu plus d’un millénaire).",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 19 a"
+   },
+   {
+    "q": "$20$ minutes représentent quelle fraction d’une heure ?",
+    "choix": [
+     "$\\dfrac{1}{3}$",
+     "$\\dfrac{1}{2}$",
+     "$\\dfrac{1}{5}$",
+     "$\\dfrac{1}{4}$"
+    ],
+    "bonne": 0,
+    "expl": "$3 \\times 20 = 60$ : $20$ min est le tiers d’une heure.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 22 f"
+   },
+   {
+    "q": "Un affichage digital indique $\\texttt{16:40}$. Comment peut-on aussi lire cette heure ?",
+    "choix": [
+     "cinq heures moins vingt de l’après-midi",
+     "quatre heures moins vingt de l’après-midi",
+     "quatre heures quarante du matin",
+     "six heures moins vingt de l’après-midi"
+    ],
+    "bonne": 0,
+    "expl": "$16$ h $40$, c’est $20$ min avant $17$ h, soit cinq heures moins vingt de l’après-midi.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 3"
+   },
+   {
+    "q": "Quelle est la durée la plus longue ?",
+    "choix": [
+     "$150$ min",
+     "une heure et demie",
+     "$1$ h $30$ min",
+     "$90$ min"
+    ],
+    "bonne": 0,
+    "expl": "Une heure et demie, $1$ h $30$ min et $90$ min sont la même durée ; $150$ min $= 2$ h $30$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 27 a"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Les unités de durée",
+    "texte": "$1$ semaine $=$ {{7|sept}} jours ; $1$ jour $=$ {{24}} h ; $1$ h $=$ {{60}} min ; $1$ min $=$ {{60}} s.",
+    "expl": "Et donc $1$ h $= 60 \\times 60$ s $= 3600$ s.",
+    "src": "Cahier Sésamath 6e, M4 À retenir (cours 2.1)"
+   },
+   {
+    "titre": "Années, siècles, millénaires",
+    "texte": "Une année compte {{365}} jours, ou {{366}} jours si elle est {{bissextile}}. Un siècle compte {{100|cent}} années et un millénaire {{1000|1 000|mille}} années.",
+    "expl": "Exemple : $5000$ ans $= 50$ siècles $= 5$ millénaires.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 14 et 18 (cours 2.1)"
+   },
+   {
+    "titre": "Fractions d’heure",
+    "texte": "Une demi-heure, c’est {{30}} min ; un quart d’heure, c’est {{15}} min ; trois quarts d’heure, c’est {{45}} min.",
+    "expl": "$60 \\div 2 = 30$, $60 \\div 4 = 15$ et $3 \\times 15 = 45$.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 21 (cours 2.1)"
+   },
+   {
+    "titre": "Lire l’heure",
+    "texte": "Sur une horloge à aiguilles, la {{petite}} aiguille indique l’heure et la {{grande}} aiguille indique les minutes. Pour les minutes, chaque grand nombre vaut {{5|cinq}} minutes.",
+    "expl": "Exemple : la grande aiguille sur le $3$ indique $15$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 1 (cours 1.1)"
+   },
+   {
+    "titre": "Convertir des durées",
+    "texte": "Pour convertir des heures en minutes, on {{multiplie}} par $60$. Pour convertir des minutes en heures, on fait la division {{euclidienne}} par $60$ : le {{quotient}} donne les heures et le {{reste}} donne les minutes.",
+    "expl": "Exemple : $467 = 60 \\times 7 + 47$, donc $467$ min $= 7$ h $47$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 30 (cours 2.2)"
+   },
+   {
+    "titre": "Les heures décimales",
+    "texte": "$1{,}5$ h $= 1$ h {{30}} min, et non $1$ h $50$ min. $2{,}25$ h $= 2$ h {{15}} min. Le dixième d’une heure, $0{,}1$ h, vaut {{6|six}} min.",
+    "expl": "$0{,}5$ h est une demi-heure, $0{,}25$ h un quart d’heure, et $60 \\div 10 = 6$.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 22 (cours 2.2)"
+   },
+   {
+    "titre": "Calculer une durée",
+    "texte": "Pour calculer une durée entre deux horaires, j’avance par {{étapes|etapes}} jusqu’à une heure ronde, puis jusqu’à l’heure d’arrivée. Si j’obtiens $60$ min ou plus, je les convertis : $3$ h $61$ min $=$ {{4}} h {{1}} min.",
+    "expl": "Exemple : de $14$ h $37$ à $18$ h $38$, il y a $23$ min $+ 3$ h $38$ min $= 4$ h $1$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 7 (cours 3.1)"
+   },
+   {
+    "titre": "Calculer un horaire",
+    "texte": "Pour qu’un plat qui cuit $2$ h $15$ min soit prêt à $13$ h $10$, je {{recule}} de $2$ h jusqu’à $11$ h $10$, puis de $15$ min jusqu’à {{10 h 55|10h55|10:55}}.",
+    "expl": "On part de l’horaire d’arrivée et on remonte le temps.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 9 (cours 3.2)"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "$1854$ min est égal à :",
+    "choix": [
+     "$30$ h $54$ min",
+     "$18$ h $54$ min",
+     "$31$ h $4$ min",
+     "$30$ h $9$ min"
+    ],
+    "bonne": 0,
+    "expl": "$1854 = 60 \\times 30 + 54$ : $1854$ min $= 30$ h $54$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 13 e"
+   },
+   {
+    "q": "$800$ s est égal à :",
+    "choix": [
+     "$13$ min $20$ s",
+     "$8$ min",
+     "$8$ min $20$ s",
+     "$13$ min $33$ s"
+    ],
+    "bonne": 0,
+    "expl": "$800 = 60 \\times 13 + 20$ : $800$ s $= 13$ min $20$ s.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 13 f"
+   },
+   {
+    "q": "$7000$ s est égal à :",
+    "choix": [
+     "$1$ h $56$ min $40$ s",
+     "$1$ h $16$ min $40$ s",
+     "$1$ h $10$ min",
+     "$11$ h $40$ min"
+    ],
+    "bonne": 0,
+    "expl": "$7000 = 60 \\times 116 + 40$ : $116$ min $40$ s, et $116$ min $= 1$ h $56$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 13 g"
+   },
+   {
+    "q": "Augustin part de chez lui à $14$ h $15$ et rentre à $20$ h $46$. Combien de minutes a duré son absence ?",
+    "choix": [
+     "$391$ min",
+     "$631$ min",
+     "$361$ min",
+     "$451$ min"
+    ],
+    "bonne": 0,
+    "expl": "De $14$ h $15$ à $20$ h $15$ : $6$ h ; puis $31$ min. $6$ h $31$ min $= 360 + 31 = 391$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 4"
+   },
+   {
+    "q": "Martine prend le train à $12$ h $42$ et arrive à $17$ h $05$. Quelle est la durée du trajet ?",
+    "choix": [
+     "$4$ h $23$ min",
+     "$4$ h $63$ min",
+     "$5$ h $23$ min",
+     "$5$ h $37$ min"
+    ],
+    "bonne": 0,
+    "expl": "$18$ min jusqu’à $13$ h, puis $4$ h $5$ min : $4$ h $23$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 5"
+   },
+   {
+    "q": "Le train de Jérémy part à $11$ h $40$ pour un trajet de $6$ h $25$ min. Il arrive à $21$ h $34$. Quelle est la durée du retard, en minutes ?",
+    "choix": [
+     "$209$ min",
+     "$329$ min",
+     "$189$ min",
+     "$249$ min"
+    ],
+    "bonne": 0,
+    "expl": "Arrivée prévue : $11$ h $40 + 6$ h $25$ min $= 18$ h $05$. De $18$ h $05$ à $21$ h $34$ : $3$ h $29$ min $= 209$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 11"
+   },
+   {
+    "q": "Un match de handball compte deux périodes de $30$ min et une pause de $10$ min. Il débute à $20$ h $42$. À quelle heure se termine-t-il ?",
+    "choix": [
+     "$21$ h $52$",
+     "$21$ h $42$",
+     "$22$ h $12$",
+     "$21$ h $22$"
+    ],
+    "bonne": 0,
+    "expl": "$30 + 10 + 30 = 70$ min $= 1$ h $10$ min. $20$ h $42 + 1$ h $10$ min $= 21$ h $52$.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 13 a"
+   },
+   {
+    "q": "Un match de handball débute à $20$ h $42$ ; il compte deux périodes de $30$ min séparées par une pause de $10$ min. Gabin arrive $7$ min après le début de la deuxième période. À quelle heure arrive-t-il ?",
+    "choix": [
+     "$21$ h $29$",
+     "$21$ h $19$",
+     "$20$ h $49$",
+     "$21$ h $22$"
+    ],
+    "bonne": 0,
+    "expl": "La deuxième période débute à $20$ h $42 + 40$ min $= 21$ h $22$ ; Gabin arrive à $21$ h $29$.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 13 b"
+   },
+   {
+    "q": "Une pièce de théâtre débute à $19$ h $45$. Mme Belkacem arrive $10$ min en avance, après $12$ min de marche et $47$ min de train. À quelle heure est-elle partie ?",
+    "choix": [
+     "$18$ h $36$",
+     "$18$ h $56$",
+     "$18$ h $46$",
+     "$19$ h $36$"
+    ],
+    "bonne": 0,
+    "expl": "Elle arrive à $19$ h $35$. Trajet : $12 + 47 = 59$ min. $19$ h $35 - 59$ min $= 18$ h $36$.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 15"
+   },
+   {
+    "q": "Alyssa rentre chez elle à $17$ h $10$. $45$ min plus tard, elle part à son cours de gym : $15$ min de trajet, une heure et demie de cours, puis $15$ min pour rentrer. À quelle heure est-elle de retour ?",
+    "choix": [
+     "$19$ h $55$",
+     "$19$ h $40$",
+     "$19$ h $25$",
+     "$20$ h $10$"
+    ],
+    "bonne": 0,
+    "expl": "Départ $17$ h $55$, arrivée à la salle $18$ h $10$, fin du cours $19$ h $40$, retour $19$ h $55$.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 10"
+   },
+   {
+    "q": "Lucas travaille $1$ h $45$ min par jour. Combien de temps aura-t-il travaillé en $5$ jours ?",
+    "choix": [
+     "$8$ h $45$ min",
+     "$5$ h $45$ min",
+     "$7$ h $25$ min",
+     "$9$ h $5$ min"
+    ],
+    "bonne": 0,
+    "expl": "$5 \\times 1$ h $= 5$ h et $5 \\times 45$ min $= 225$ min $= 3$ h $45$ min : $8$ h $45$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 2"
+   },
+   {
+    "q": "Hamid partage un voyage de $14$ h en quatre périodes de même durée. Quelle est la durée d’une période ?",
+    "choix": [
+     "$3$ h $30$ min",
+     "$3$ h $50$ min",
+     "$3$ h $5$ min",
+     "$3$ h $25$ min"
+    ],
+    "bonne": 0,
+    "expl": "$14 \\div 4 = 3{,}5$ et $0{,}5$ h $= 30$ min : $3$ h $30$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 1"
+   },
+   {
+    "q": "Quatre relayeurs courent en $28$ min $54$ s, $29$ min $12$ s, $27$ min $58$ s et $28$ min $1$ s. Quelle est la durée totale ?",
+    "choix": [
+     "$1$ h $54$ min $5$ s",
+     "$1$ h $53$ min $5$ s",
+     "$1$ h $54$ min $50$ s",
+     "$2$ h $14$ min $5$ s"
+    ],
+    "bonne": 0,
+    "expl": "$112$ min et $125$ s ; $125$ s $= 2$ min $5$ s, donc $114$ min $5$ s $= 1$ h $54$ min $5$ s.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 3"
+   },
+   {
+    "q": "$13{,}8$ h est égal à :",
+    "choix": [
+     "$828$ min",
+     "$1380$ min",
+     "$138$ min",
+     "$1308$ min"
+    ],
+    "bonne": 0,
+    "expl": "$13{,}8 \\times 60 = 828$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 24 c"
+   },
+   {
+    "q": "Laquelle de ces années est bissextile ?",
+    "choix": [
+     "$2028$",
+     "$2026$",
+     "$2027$",
+     "$2030$"
+    ],
+    "bonne": 0,
+    "expl": "$2028 = 4 \\times 507$ est un multiple de $4$ : l’année $2028$ compte $366$ jours.",
+    "src": "Cahier Sésamath 6e, M4 série 3 ex. 3 c"
+   },
+   {
+    "q": "Combien d’heures compte une année non bissextile ?",
+    "choix": [
+     "$8760$",
+     "$8784$",
+     "$365$",
+     "$2400$"
+    ],
+    "bonne": 0,
+    "expl": "$365 \\times 24 = 8760$ h. ($8784$ correspond à une année bissextile.)",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 15 b"
+   },
+   {
+    "q": "$1{,}75$ h est égal à :",
+    "choix": [
+     "$1$ h $45$ min",
+     "$1$ h $75$ min",
+     "$1$ h $15$ min",
+     "$1$ h $50$ min"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}75$ h, ce sont trois quarts d’heure : $45$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 22 c"
+   },
+   {
+    "q": "$2{,}45$ h est égal à :",
+    "choix": [
+     "$2$ h $27$ min",
+     "$2$ h $45$ min",
+     "$2$ h $15$ min",
+     "$2$ h $40$ min"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}45 \\times 60 = 27$ : $2{,}45$ h $= 2$ h $27$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 25"
+   },
+   {
+    "q": "Sept quarts d’heure, c’est :",
+    "choix": [
+     "$1$ h $45$ min",
+     "$7$ h $15$ min",
+     "$1$ h $15$ min",
+     "$2$ h $15$ min"
+    ],
+    "bonne": 0,
+    "expl": "$7 \\times 15 = 105$ min $= 1$ h $45$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 23 b"
+   },
+   {
+    "q": "$10\\,000$ min est égal à :",
+    "choix": [
+     "$6$ jours $22$ h $40$ min",
+     "$6$ jours $22$ h $4$ min",
+     "$7$ jours $40$ min",
+     "$166$ jours $40$ min"
+    ],
+    "bonne": 0,
+    "expl": "$10\\,000 = 60 \\times 166 + 40$ : $166$ h $40$ min ; et $166 = 24 \\times 6 + 22$.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 29 d"
+   },
+   {
+    "q": "Gilbert a gagné une course de marche en $70$ h $34$ min. André est arrivé $6$ h $51$ min plus tard. Combien de temps André a-t-il mis ?",
+    "choix": [
+     "$77$ h $25$ min",
+     "$76$ h $25$ min",
+     "$63$ h $43$ min",
+     "$77$ h $85$ min"
+    ],
+    "bonne": 0,
+    "expl": "$70$ h $34$ min $+ 6$ h $51$ min $= 76$ h $85$ min $= 77$ h $25$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 14"
+   },
+   {
+    "q": "Une horloge indique $2$ h $50$, puis plus tard $11$ h $35$ (moins de $12$ h après). Quelle durée s’est écoulée ?",
+    "choix": [
+     "$8$ h $45$ min",
+     "$9$ h $15$ min",
+     "$9$ h $45$ min",
+     "$8$ h $15$ min"
+    ],
+    "bonne": 0,
+    "expl": "$10$ min jusqu’à $3$ h, $8$ h jusqu’à $11$ h, puis $35$ min : $8$ h $45$ min.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 2 a"
+   },
+   {
+    "q": "Complète : $\\ldots$ siècles $< 1250$ ans $< \\ldots$ siècles",
+    "choix": [
+     "$12$ et $13$",
+     "$1$ et $2$",
+     "$125$ et $126$",
+     "$10$ et $12$"
+    ],
+    "bonne": 0,
+    "expl": "$1250$ ans $= 12{,}5$ siècles : $12$ siècles $< 1250$ ans $< 13$ siècles.",
+    "src": "Cahier Sésamath 6e, M4 série 1 ex. 18 f"
+   }
+  ]
+ }
+}

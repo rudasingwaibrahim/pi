@@ -1,0 +1,891 @@
+{
+ "chapitre": 12,
+ "titre": "Proportionnalité",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Calcule le double de $137$.",
+    "type": "saisie",
+    "rep": [
+     "274"
+    ],
+    "mode": "num",
+    "expl": "$137\\times2=274$.",
+    "src": "Cahier Sésamath 6e, P1 série 1 ex. 1 a"
+   },
+   {
+    "q": "Calcule le tiers de $75$.",
+    "type": "saisie",
+    "rep": [
+     "25"
+    ],
+    "mode": "num",
+    "expl": "$75\\div3=25$.",
+    "src": "Cahier Sésamath 6e, P1 série 1 ex. 1 h"
+   },
+   {
+    "q": "Calcule le quart de $72$.",
+    "type": "saisie",
+    "rep": [
+     "18"
+    ],
+    "mode": "num",
+    "expl": "$72\\div4=18$.",
+    "src": "Cahier Sésamath 6e, P1 série 1 ex. 1 c"
+   },
+   {
+    "q": "Calcule la moitié de $124$.",
+    "type": "saisie",
+    "rep": [
+     "62"
+    ],
+    "mode": "num",
+    "expl": "$124\\div2=62$.",
+    "src": "Cahier Sésamath 6e, P1 série 1 ex. 1 f"
+   },
+   {
+    "q": "Calcule le triple de $13$.",
+    "type": "saisie",
+    "rep": [
+     "39"
+    ],
+    "mode": "num",
+    "expl": "$13\\times3=39$.",
+    "src": "Cahier Sésamath 6e, P1 série 1 ex. 1 e"
+   },
+   {
+    "q": "Clara a $24$ billes. Son frère en a trois fois moins. Combien de billes a son frère ?",
+    "type": "saisie",
+    "rep": [
+     "8"
+    ],
+    "mode": "num",
+    "expl": "« Trois fois moins » : on divise par $3$. $24\\div3=8$ billes (et pas $24-3=21$).",
+    "src": "Pi 6e P1, cours 1 ; Cahier Sésamath 6e, P1 série 1 ex. 13 a"
+   },
+   {
+    "q": "Un musée accueille $600$ visiteurs un lundi. Le dimanche, il y en a trois fois plus. Combien de visiteurs le dimanche ?",
+    "type": "saisie",
+    "rep": [
+     "1800",
+     "1 800"
+    ],
+    "mode": "num",
+    "aff": "$1\\,800$",
+    "expl": "« Trois fois plus » : on multiplie par $3$. $600\\times3=1\\,800$.",
+    "src": "Pi 6e P1, cours 1 ; Cahier Sésamath 6e, P1 série 1 ex. 13 b"
+   },
+   {
+    "q": "Amandine a payé $14{,}40$ € pour $3$ kg de pommes. Quel est le prix d’un kilogramme, en euros ?",
+    "type": "saisie",
+    "rep": [
+     "4,8",
+     "4.8",
+     "4,80",
+     "4.80",
+     "4,8 €",
+     "4,8 euros",
+     "4,80 €",
+     "4,80 euros"
+    ],
+    "mode": "num",
+    "aff": "$4{,}80$ €",
+    "expl": "Pour $1$ kg (trois fois moins), on paie trois fois moins : $14{,}40\\div3=4{,}80$ €.",
+    "src": "Pi 6e P1, cours 2 ; Cahier Sésamath 6e, P1 série 2 ex. 1"
+   },
+   {
+    "q": "Trois kiwis coûtent $1{,}80$ €. Quel est le prix d’un kiwi, en euros ?",
+    "type": "saisie",
+    "rep": [
+     "0,6",
+     "0.6",
+     "0,60",
+     "0.60",
+     "0,6 €",
+     "0,6 euros",
+     "0,60 €",
+     "0,60 euros"
+    ],
+    "mode": "num",
+    "aff": "$0{,}60$ €",
+    "expl": "$1{,}80\\div3=0{,}60$ €.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 2 a"
+   },
+   {
+    "q": "Trois kiwis coûtent $1{,}80$ €. Quel est le prix de sept kiwis, en euros ?",
+    "type": "saisie",
+    "rep": [
+     "4,2",
+     "4.2",
+     "4,20",
+     "4.20",
+     "4,2 €",
+     "4,2 euros",
+     "4,20 €",
+     "4,20 euros"
+    ],
+    "mode": "num",
+    "aff": "$4{,}20$ €",
+    "expl": "Un kiwi coûte $0{,}60$ €, donc $7\\times0{,}60=4{,}20$ €.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 2 b"
+   },
+   {
+    "q": "$10$ objets identiques coûtent $22$ €. Combien coûtent $15$ de ces objets, en euros ?",
+    "type": "saisie",
+    "rep": [
+     "33",
+     "33 €",
+     "33 euros"
+    ],
+    "mode": "num",
+    "aff": "$33$ €",
+    "expl": "Un objet coûte $2{,}20$ € et $15\\times2{,}20=33$ ; ou : $15$ objets $=10+5$ objets, $22+11=33$ €.",
+    "src": "Pi 6e P1, cours 3 ; Cahier Sésamath 6e, P1 série 2 ex. 15"
+   },
+   {
+    "q": "Pour un gâteau pour six personnes, il faut $240$ g de farine. Quelle masse de farine faut-il pour quatre personnes, en grammes ?",
+    "type": "saisie",
+    "rep": [
+     "160",
+     "160 g",
+     "160 grammes"
+    ],
+    "mode": "num",
+    "aff": "$160$ g",
+    "expl": "Pour $2$ personnes (trois fois moins) : $80$ g ; pour $4$ personnes (deux fois plus) : $160$ g.",
+    "src": "Pi 6e P1, cours 3 ; Cahier Sésamath 6e, P1 série 2 ex. 17"
+   },
+   {
+    "q": "Le montant d’une réduction est proportionnel au prix : pour un prix de $6$ €, la réduction est de $1{,}80$ €. Quelle est la réduction pour un prix de $5$ €, en euros ?",
+    "type": "saisie",
+    "rep": [
+     "1,5",
+     "1.5",
+     "1,50",
+     "1.50",
+     "1,5 €",
+     "1,5 euros",
+     "1,50 €",
+     "1,50 euros"
+    ],
+    "mode": "num",
+    "aff": "$1{,}50$ €",
+    "expl": "Coefficient : $1{,}8\\div6=0{,}3$. Donc $5\\times0{,}3=1{,}5$ : $1{,}50$ €.",
+    "src": "Pi 6e P1, cours 3 ; Cahier Sésamath 6e, P1 série 2 ex. 27"
+   },
+   {
+    "q": "Un plan est à l’échelle $\\dfrac{1}{15\\,000}$. Combien de mètres représente $1$ cm sur le plan ?",
+    "type": "saisie",
+    "rep": [
+     "150",
+     "150 m",
+     "150 mètres"
+    ],
+    "mode": "num",
+    "aff": "$150$ m",
+    "expl": "$1$ cm représente $15\\,000$ cm, soit $150$ m (on divise par $100$).",
+    "src": "Pi 6e P1, cours 4 ; Cahier Sésamath 6e, P1 série 2 ex. 35 a"
+   },
+   {
+    "q": "Un plan est à l’échelle $\\dfrac{1}{15\\,000}$. Combien de mètres représentent $12$ cm sur le plan ?",
+    "type": "saisie",
+    "rep": [
+     "1800",
+     "1 800",
+     "1800 m",
+     "1800 mètres",
+     "1 800 m",
+     "1 800 mètres"
+    ],
+    "mode": "num",
+    "aff": "$1\\,800$ m",
+    "expl": "$12\\times15\\,000=180\\,000$ cm, soit $1\\,800$ m.",
+    "src": "Pi 6e P1, cours 4 ; Cahier Sésamath 6e, P1 série 2 ex. 35 b"
+   },
+   {
+    "q": "Un plan est à l’échelle $\\dfrac{1}{50\\,000}$. Combien de mètres représente $1$ cm sur le plan ?",
+    "type": "saisie",
+    "rep": [
+     "500",
+     "500 m",
+     "500 mètres"
+    ],
+    "mode": "num",
+    "aff": "$500$ m",
+    "expl": "$1$ cm représente $50\\,000$ cm, soit $500$ m.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 36 a"
+   },
+   {
+    "q": "Une randonnée de $20$ km est tracée sur une carte à l’échelle $\\dfrac{1}{25\\,000}$. Combien de centimètres mesure le trajet sur la carte ?",
+    "type": "saisie",
+    "rep": [
+     "80",
+     "80 cm",
+     "80 centimètres"
+    ],
+    "mode": "num",
+    "aff": "$80$ cm",
+    "expl": "$1$ cm représente $25\\,000$ cm, soit $250$ m ; donc $4$ cm représentent $1\\,000$ m, soit $1$ km. Pour $20$ km : $20\\times4=80$ cm.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 39 b"
+   },
+   {
+    "q": "Une fourmi mesure $6$ mm. Quelle est sa taille, en mm, sur un schéma à l’échelle $4$ ?",
+    "type": "saisie",
+    "rep": [
+     "24",
+     "24 mm",
+     "24 millimètres"
+    ],
+    "mode": "num",
+    "aff": "$24$ mm",
+    "expl": "À l’échelle $4$, les longueurs sont $4$ fois plus grandes : $6\\times4=24$ mm.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 40"
+   },
+   {
+    "q": "Un podomètre indique $70$ m pour $100$ pas. Quelle est la longueur d’un pas, en mètres ?",
+    "type": "saisie",
+    "rep": [
+     "0,7",
+     "0.7",
+     "0,7 m",
+     "0,7 mètres"
+    ],
+    "mode": "num",
+    "aff": "$0{,}7$ m",
+    "expl": "$70\\div100=0{,}7$ : un pas mesure $0{,}7$ m.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 5"
+   },
+   {
+    "q": "Six gâteaux identiques coûtent $6{,}60$ €. Combien coûtent sept de ces gâteaux, en euros ?",
+    "type": "saisie",
+    "rep": [
+     "7,7",
+     "7.7",
+     "7,70",
+     "7.70",
+     "7,7 €",
+     "7,7 euros",
+     "7,70 €",
+     "7,70 euros"
+    ],
+    "mode": "num",
+    "aff": "$7{,}70$ €",
+    "expl": "Un gâteau : $6{,}60\\div6=1{,}10$ € ; sept gâteaux : $7\\times1{,}10=7{,}70$ €.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 18 a"
+   },
+   {
+    "q": "Pour $30$ crêpes, il faut $500$ g de farine. Quelle masse de farine faut-il pour $15$ crêpes, en grammes ?",
+    "type": "saisie",
+    "rep": [
+     "250",
+     "250 g",
+     "250 grammes"
+    ],
+    "mode": "num",
+    "aff": "$250$ g",
+    "expl": "$15$ crêpes, c’est deux fois moins que $30$ : $500\\div2=250$ g.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 19 a"
+   },
+   {
+    "q": "$5$ baguettes coûtent $4{,}25$ € et $7$ baguettes $5{,}95$ €. Combien coûtent $12$ baguettes, en euros ?",
+    "type": "saisie",
+    "rep": [
+     "10,2",
+     "10.2",
+     "10,20",
+     "10.20",
+     "10,2 €",
+     "10,2 euros",
+     "10,20 €",
+     "10,20 euros"
+    ],
+    "mode": "num",
+    "aff": "$10{,}20$ €",
+    "expl": "$12=5+7$, donc on additionne les prix : $4{,}25+5{,}95=10{,}20$ €.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 16 a"
+   },
+   {
+    "q": "Avec $2{,}5$ L de peinture, Luc peint $30$ m². Quelle surface peint-il avec $8$ L, en m² ?",
+    "type": "saisie",
+    "rep": [
+     "96",
+     "96 m²",
+     "96 m2"
+    ],
+    "mode": "num",
+    "aff": "$96$ m²",
+    "expl": "Avec $10$ L ($4$ fois $2{,}5$ L), Luc peint $4\\times30=120$ m² ; avec $1$ L, $10$ fois moins : $12$ m². Avec $8$ L : $8\\times12=96$ m².",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 33 a"
+   },
+   {
+    "q": "Quatre manuels identiques pèsent $2$ kg ensemble. Quelle est la masse de huit de ces manuels, en kg ?",
+    "type": "saisie",
+    "rep": [
+     "4",
+     "4 kg",
+     "4 kilogrammes"
+    ],
+    "mode": "num",
+    "aff": "$4$ kg",
+    "expl": "$8$ manuels, c’est deux fois plus que $4$ : la masse est deux fois plus grande, $2\\times2=4$ kg.",
+    "src": "Cahier Sésamath 6e, P1 série 1 ex. 11 a"
+   },
+   {
+    "q": "« $5$ fois moins » se traduit par :",
+    "type": "choix",
+    "choix": [
+     "une multiplication par $5$",
+     "une division par $5$"
+    ],
+    "bonne": 1,
+    "expl": "« Fois moins » se traduit par une division : on divise par $5$.",
+    "src": "Pi 6e P1, cours 1"
+   },
+   {
+    "q": "Nassim a $11$ ans et chausse du $35$. Peut-on calculer sa pointure à $22$ ans ?",
+    "type": "choix",
+    "choix": [
+     "oui : $70$",
+     "non : la pointure n’est pas proportionnelle à l’âge"
+    ],
+    "bonne": 1,
+    "expl": "La pointure ne double pas quand l’âge double : ce n’est pas une situation de proportionnalité.",
+    "src": "Pi 6e P1, cours 2 ; Cahier Sésamath 6e, P1 série 2 ex. 9"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "$16$ est … de $4$.",
+    "choix": [
+     "le quadruple",
+     "le double",
+     "le quart",
+     "le triple"
+    ],
+    "bonne": 0,
+    "expl": "$16=4\\times4$ : $16$ est le quadruple de $4$ (et $4$ est le quart de $16$).",
+    "src": "Cahier Sésamath 6e, P1 série 1 ex. 2 a"
+   },
+   {
+    "q": "$5$ est … de $20$.",
+    "choix": [
+     "le quart",
+     "le tiers",
+     "le quadruple",
+     "la moitié"
+    ],
+    "bonne": 0,
+    "expl": "$20\\div4=5$ : $5$ est le quart de $20$.",
+    "src": "Cahier Sésamath 6e, P1 série 1 ex. 2 b"
+   },
+   {
+    "q": "« $24=8\\times3$ » se traduit par :",
+    "choix": [
+     "$24$ est trois fois plus grand que $8$",
+     "$8$ est trois fois plus grand que $24$",
+     "$24$ est trois fois plus petit que $8$",
+     "$24$ est $3$ de plus que $8$"
+    ],
+    "bonne": 0,
+    "expl": "$24=8\\times3$ : $24$ est trois fois plus grand que $8$, et $8$ est trois fois plus petit que $24$.",
+    "src": "Pi 6e P1, cours 1 ; Cahier Sésamath 6e, P1 série 1 ex. 6"
+   },
+   {
+    "q": "Combien vaut « trois fois moins que $24$ » ?",
+    "choix": [
+     "$8$",
+     "$21$",
+     "$72$",
+     "$27$"
+    ],
+    "bonne": 0,
+    "expl": "Trois fois moins : $24\\div3=8$. Ce n’est pas « $3$ de moins » ($24-3=21$).",
+    "src": "Pi 6e P1, cours 1"
+   },
+   {
+    "q": "Un fleuriste vend $3$ roses pour $7{,}20$ € et $7$ roses pour $17{,}50$ €. Le prix est-il proportionnel au nombre de roses ?",
+    "choix": [
+     "Non, car $7{,}20\\div3=2{,}40$ et $17{,}50\\div7=2{,}50$",
+     "Oui, une rose coûte $2{,}40$ €",
+     "Oui, une rose coûte $2{,}50$ €",
+     "On ne peut pas savoir"
+    ],
+    "bonne": 0,
+    "expl": "Les prix d’une rose sont différents : ce n’est pas proportionnel.",
+    "src": "Pi 6e P1, cours 2 ; Cahier Sésamath 6e, P1 série 2 ex. 4"
+   },
+   {
+    "q": "$10$ objets identiques coûtent $22$ €. Combien coûtent $15$ objets ?",
+    "choix": [
+     "$33$ €",
+     "$27$ €",
+     "$37$ €",
+     "$32$ €"
+    ],
+    "bonne": 0,
+    "expl": "$22$ € pour $10$, $11$ € pour $5$ : $22+11=33$ €. Erreur fréquente : $22+5=27$.",
+    "src": "Pi 6e P1, cours 3 ; Cahier Sésamath 6e, P1 série 2 ex. 15"
+   },
+   {
+    "q": "Un plan est à l’échelle $\\dfrac{1}{15\\,000}$. Que représente $1$ cm sur le plan ?",
+    "choix": [
+     "$150$ m",
+     "$15$ m",
+     "$1\\,500$ m",
+     "$15\\,000$ m"
+    ],
+    "bonne": 0,
+    "expl": "$1$ cm représente $15\\,000$ cm, soit $150$ m.",
+    "src": "Pi 6e P1, cours 4 ; Cahier Sésamath 6e, P1 série 2 ex. 35"
+   },
+   {
+    "q": "À l’entrée d’une attraction : « $4$ tickets pour $6$ €, $10$ tickets pour $12$ € ». Les prix sont-ils proportionnels au nombre de tickets ?",
+    "choix": [
+     "Non : $1{,}50$ € le ticket dans un cas, $1{,}20$ € dans l’autre",
+     "Oui : le coefficient est $1{,}5$",
+     "Oui, car $10>4$ et $12>6$",
+     "Oui : le coefficient est $1{,}2$"
+    ],
+    "bonne": 0,
+    "expl": "$6\\div4=1{,}50$ et $12\\div10=1{,}20$ : les quotients sont différents.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 7"
+   },
+   {
+    "q": "$4$ yaourts coûtent $1{,}70$ €, $8$ yaourts $3{,}40$ € et $16$ yaourts $6{,}20$ €. Le prix est-il proportionnel au nombre de yaourts ?",
+    "choix": [
+     "Non : $16$ yaourts devraient coûter $6{,}80$ €",
+     "Oui : $8$ yaourts coûtent bien le double de $4$",
+     "Oui : le prix augmente",
+     "On ne peut pas vérifier"
+    ],
+    "bonne": 0,
+    "expl": "Il faut vérifier toutes les colonnes : $3{,}40\\times2=6{,}80\\neq6{,}20$.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 10"
+   },
+   {
+    "q": "Le périmètre d’un carré est-il proportionnel à la longueur de son côté ?",
+    "choix": [
+     "Oui : on multiplie toujours le côté par $4$",
+     "Non : il augmente plus vite que le côté",
+     "Oui : on multiplie le côté par lui-même",
+     "Non, jamais"
+    ],
+    "bonne": 0,
+    "expl": "Périmètre $=4\\times$ côté : le coefficient de proportionnalité est $4$.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 6 a"
+   },
+   {
+    "q": "L’aire d’un carré est-elle proportionnelle à la longueur de son côté ?",
+    "choix": [
+     "Non : côté $2$, aire $4$ ; côté $3$, aire $9$, et $4\\div2\\neq9\\div3$",
+     "Oui, avec le coefficient $4$",
+     "Oui, avec le coefficient $2$",
+     "Oui, car l’aire augmente quand le côté augmente"
+    ],
+    "bonne": 0,
+    "expl": "Les quotients $4\\div2=2$ et $9\\div3=3$ sont différents.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 6 b"
+   },
+   {
+    "q": "Mathieu a marqué deux buts en $45$ minutes. Combien de buts va-t-il marquer en $90$ minutes ?",
+    "choix": [
+     "On ne peut pas savoir : ce n’est pas proportionnel",
+     "$4$ buts",
+     "$2$ buts",
+     "$3$ buts"
+    ],
+    "bonne": 0,
+    "expl": "Le nombre de buts n’est pas proportionnel au temps de jeu.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 12"
+   },
+   {
+    "q": "Une moto consomme en moyenne $4$ L d’essence pour $100$ km. Quelle est sa consommation pour $350$ km ?",
+    "choix": [
+     "$14$ L",
+     "$8{,}75$ L",
+     "$354$ L",
+     "$12$ L"
+    ],
+    "bonne": 0,
+    "expl": "$350$ km $=3{,}5\\times100$ km : $4\\times3{,}5=14$ L.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 13 a"
+   },
+   {
+    "q": "Cinéma — tarif A : $9{,}70$ € la séance ; tarif B : $20{,}50$ € par mois, séances illimitées ; tarif C : $10{,}20$ € par mois plus $5{,}80$ € la séance. Quel tarif est proportionnel au nombre de séances ?",
+    "choix": [
+     "le tarif A",
+     "le tarif B",
+     "le tarif C",
+     "aucun"
+    ],
+    "bonne": 0,
+    "expl": "Tarif A : prix $=9{,}70\\times$ nombre de séances. Le tarif B ne dépend pas du nombre de séances ; le tarif C a un abonnement fixe.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 11 b"
+   },
+   {
+    "q": "Trois kiwis coûtent $1{,}80$ €. Combien coûte un kiwi ?",
+    "choix": [
+     "$0{,}60$ €",
+     "$5{,}40$ €",
+     "$0{,}06$ €",
+     "$1{,}20$ €"
+    ],
+    "bonne": 0,
+    "expl": "$1{,}80\\div3=0{,}60$ €.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 2 a"
+   },
+   {
+    "q": "Le montant d’une réduction est proportionnel au prix, avec le coefficient $0{,}3$. Cela revient à prendre :",
+    "choix": [
+     "$30\\,\\%$ du prix",
+     "$3\\,\\%$ du prix",
+     "$0{,}3\\,\\%$ du prix",
+     "$70\\,\\%$ du prix"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}3=\\dfrac{30}{100}$ : multiplier par $0{,}3$, c’est prendre $30\\,\\%$.",
+    "src": "Pi 6e P1, cours 3 ; Cahier Sésamath 6e, P1 série 2 ex. 27"
+   },
+   {
+    "q": "Deux grandeurs sont proportionnelles lorsque :",
+    "choix": [
+     "on obtient les valeurs de l’une en multipliant celles de l’autre par un même nombre",
+     "elles augmentent toutes les deux",
+     "on obtient l’une en ajoutant toujours le même nombre à l’autre",
+     "elles ont la même unité"
+    ],
+    "bonne": 0,
+    "expl": "C’est la définition : le nombre est le coefficient de proportionnalité.",
+    "src": "Pi 6e P1, cours 2"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Double, triple, moitié…",
+    "texte": "Le double d’un nombre, c’est ce nombre multiplié par {{2|deux}}. Le {{tiers}} d’un nombre, c’est ce nombre divisé par $3$. Le {{quadruple}} d’un nombre, c’est ce nombre multiplié par $4$. La moitié de $124$ est {{62}}.",
+    "expl": "$124\\div2=62$.",
+    "src": "Pi 6e P1, cours 1 ; Cahier Sésamath 6e, P1 série 1 ex. 1 et 2"
+   },
+   {
+    "titre": "Fois plus, fois moins",
+    "texte": "« $4$ fois plus » se traduit par une {{multiplication}} par $4$ ; « $4$ fois moins » se traduit par une {{division}} par $4$. Trois fois moins que $24$, c’est {{8|huit}}.",
+    "expl": "$24\\div3=8$ ; ce n’est pas « $3$ de moins ».",
+    "src": "Pi 6e P1, cours 1"
+   },
+   {
+    "titre": "Grandeurs proportionnelles",
+    "texte": "Deux grandeurs sont {{proportionnelles|proportionnels}} lorsque les valeurs de l’une s’obtiennent en {{multipliant|multipliant par}} toutes les valeurs de l’autre par un même nombre. Ce nombre est le {{coefficient}} de proportionnalité.",
+    "expl": "Exemple : le prix payé est proportionnel à la masse de pommes achetée.",
+    "src": "Pi 6e P1, cours 2"
+   },
+   {
+    "titre": "Vérifier la proportionnalité",
+    "texte": "Je divise chaque valeur de la deuxième grandeur par la valeur correspondante de la première. Si {{tous}} les quotients sont égaux, les grandeurs sont proportionnelles. Si un seul quotient est {{différent|different}}, elles ne le sont {{pas}}.",
+    "expl": "Roses : $7{,}20\\div3=2{,}40$ et $17{,}50\\div7=2{,}50$ : pas proportionnel.",
+    "src": "Pi 6e P1, cours 2 ; Cahier Sésamath 6e, P1 série 2 ex. 4"
+   },
+   {
+    "titre": "Quatre procédures",
+    "texte": "Pour résoudre un problème de proportionnalité, je peux utiliser le coefficient, le passage par l’{{unité|unite}}, la linéarité {{additive}} ou la linéarité {{multiplicative}}. Si $10$ objets coûtent $22$ €, $1$ objet coûte {{2,20|2,2|2.2|2.20}} € et $15$ objets coûtent {{33}} €.",
+    "expl": "$22\\div10=2{,}20$ et $15\\times2{,}20=33$ ; ou $22+11=33$.",
+    "src": "Pi 6e P1, cours 3 ; Cahier Sésamath 6e, P1 série 2 ex. 15"
+   },
+   {
+    "titre": "Les échelles",
+    "texte": "L’échelle d’un plan est le quotient de la longueur sur le plan par la longueur {{réelle|reelle}}, les deux longueurs étant dans la même {{unité|unite}}. À l’échelle $\\dfrac{1}{1\\,000}$, $1$ cm sur le plan représente {{1000|1 000}} cm, soit {{10|dix}} m.",
+    "expl": "On divise par $100$ pour passer des centimètres aux mètres.",
+    "src": "Pi 6e P1, cours 4"
+   },
+   {
+    "titre": "Le pourcentage",
+    "texte": "Un pourcentage s’écrit comme une fraction de dénominateur {{100|cent}}. Prendre $30\\,\\%$ d’une quantité, c’est la multiplier par {{30/100|0,3|0.3|0,30}}.",
+    "expl": "$30\\,\\%=\\dfrac{30}{100}=0{,}3$.",
+    "src": "Pi 6e P1, cours 3"
+   },
+   {
+    "titre": "Le gâteau",
+    "texte": "Pour six personnes, il faut $240$ g de farine. Pour deux personnes, trois fois moins : {{80}} g. Pour quatre personnes, deux fois plus que pour deux : {{160}} g.",
+    "expl": "On passe par $2$ personnes, puis on double.",
+    "src": "Pi 6e P1, cours 3 ; Cahier Sésamath 6e, P1 série 2 ex. 17"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "$5$ baguettes coûtent $4{,}25$ € et $7$ baguettes $5{,}95$ € (prix proportionnel). Combien coûtent $2$ baguettes ?",
+    "choix": [
+     "$1{,}70$ €",
+     "$10{,}20$ €",
+     "$1{,}50$ €",
+     "$2{,}55$ €"
+    ],
+    "bonne": 0,
+    "expl": "$2=7-5$, donc on soustrait les prix : $5{,}95-4{,}25=1{,}70$ €.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 16 b"
+   },
+   {
+    "q": "Mêmes baguettes ($5$ pour $4{,}25$ €). Combien coûtent $15$ baguettes ?",
+    "choix": [
+     "$12{,}75$ €",
+     "$14{,}25$ €",
+     "$12{,}50$ €",
+     "$10{,}20$ €"
+    ],
+    "bonne": 0,
+    "expl": "$15=3\\times5$ : $3\\times4{,}25=12{,}75$ €.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 16 d"
+   },
+   {
+    "q": "Pour $30$ crêpes, il faut $500$ g de farine, $6$ œufs, $1$ L de lait et $50$ g de beurre. Combien de crêpes, au maximum, avec $400$ g de farine, $4$ œufs, $0{,}4$ L de lait et $40$ g de beurre ?",
+    "choix": [
+     "$12$",
+     "$20$",
+     "$24$",
+     "$30$"
+    ],
+    "bonne": 0,
+    "expl": "Farine : $24$ crêpes ; œufs : $20$ ; lait : $12$ ; beurre : $24$. C’est le lait qui limite : $12$ crêpes.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 19 c"
+   },
+   {
+    "q": "Des rouleaux de tapisserie sont vendus par lots de $4$ au prix de $30{,}80$ € le lot. Quel est le prix de $24$ rouleaux ?",
+    "choix": [
+     "$184{,}80$ €",
+     "$739{,}20$ €",
+     "$123{,}20$ €",
+     "$154$ €"
+    ],
+    "bonne": 0,
+    "expl": "$24$ rouleaux $=6$ lots : $6\\times30{,}80=184{,}80$ €.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 20 a"
+   },
+   {
+    "q": "Mêmes lots ($4$ rouleaux pour $30{,}80$ €). Combien de rouleaux aura-t-on pour $338{,}80$ € ?",
+    "choix": [
+     "$44$",
+     "$11$",
+     "$40$",
+     "$48$"
+    ],
+    "bonne": 0,
+    "expl": "$10$ lots coûtent $308$ € ; il reste $338{,}80-308=30{,}80$ €, soit $1$ lot de plus. $11$ lots, soit $11\\times4=44$ rouleaux.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 20 b"
+   },
+   {
+    "q": "À la cantine, la masse de viande est proportionnelle au nombre de repas : $4$ kg pour $20$ repas. Combien de repas peut-on servir avec $310$ kg ?",
+    "choix": [
+     "$1\\,550$",
+     "$62$",
+     "$1\\,240$",
+     "$6\\,200$"
+    ],
+    "bonne": 0,
+    "expl": "Avec $4$ kg, on sert $20$ repas ; avec $1$ kg, $20\\div4=5$ repas. Avec $310$ kg : $310\\times5=1\\,550$ repas.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 26"
+   },
+   {
+    "q": "Même cantine ($0{,}2$ kg de viande par repas). Quelle masse de viande pour $2\\,150$ repas ?",
+    "choix": [
+     "$430$ kg",
+     "$10\\,750$ kg",
+     "$215$ kg",
+     "$4\\,300$ kg"
+    ],
+    "bonne": 0,
+    "expl": "$2\\,150\\times0{,}2=430$ kg.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 26"
+   },
+   {
+    "q": "Des yaourts sont vendus par lots de $6$ au prix de $1{,}10$ € le lot. Combien de yaourts a-t-on pour $5{,}50$ € ?",
+    "choix": [
+     "$30$",
+     "$5$",
+     "$33$",
+     "$36$"
+    ],
+    "bonne": 0,
+    "expl": "$5\\times1{,}10=5{,}50$ : on achète $5$ lots, soit $5\\times6=30$ yaourts.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 28 b"
+   },
+   {
+    "q": "Sur un plan, la longueur d’un jardin ($21$ m en réalité) mesure $14$ cm. Combien mesure, sur le plan, sa largeur de $15$ m ?",
+    "choix": [
+     "$10$ cm",
+     "$8$ cm",
+     "$22{,}5$ cm",
+     "$7$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Sur le plan, $14$ cm représentent $21$ m, donc $2$ cm représentent $3$ m ($7$ fois moins). $15$ m $=5\\times3$ m : $5\\times2=10$ cm.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 29 a"
+   },
+   {
+    "q": "$5$ kg de girolles coûtent $320$ €. Quelle quantité peut-on acheter avec $40$ € ?",
+    "choix": [
+     "$625$ g",
+     "$1{,}6$ kg",
+     "$8$ kg",
+     "$62{,}5$ g"
+    ],
+    "bonne": 0,
+    "expl": "$320$ € $=8\\times40$ € : avec $40$ €, on achète $8$ fois moins de girolles. $5$ kg $=5\\,000$ g et $5\\,000\\div8=625$ g.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 32 b"
+   },
+   {
+    "q": "Avec $2{,}5$ L de peinture, on peint $30$ m². Quelle quantité de peinture faut-il pour $84$ m² ?",
+    "choix": [
+     "$7$ L",
+     "$5{,}5$ L",
+     "$12$ L",
+     "$6{,}5$ L"
+    ],
+    "bonne": 0,
+    "expl": "Avec $1$ L, on peint $12$ m². $84\\div12=7$ L.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 33 b"
+   },
+   {
+    "q": "Un camion consomme $38$ L de gazole pour $100$ km ; $1$ L de gazole rejette $2{,}6$ kg de CO₂. Quelle masse de CO₂ pour un trajet de $350$ km ?",
+    "choix": [
+     "$345{,}8$ kg",
+     "$98{,}8$ kg",
+     "$133$ kg",
+     "$1\\,330$ kg"
+    ],
+    "bonne": 0,
+    "expl": "Pour $100$ km : $38\\times2{,}6=98{,}8$ kg. $350$ km $=3{,}5\\times100$ km : $98{,}8\\times3{,}5=345{,}8$ kg.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 31"
+   },
+   {
+    "q": "Une voiture consomme $4{,}9$ L de carburant pour $100$ km. Quelle quantité de carburant pour $196$ km ?",
+    "choix": [
+     "$9{,}604$ L",
+     "$9{,}8$ L",
+     "$96{,}04$ L",
+     "$200{,}9$ L"
+    ],
+    "bonne": 0,
+    "expl": "Pour $1$ km : $4{,}9\\div100=0{,}049$ L ; pour $196$ km : $196\\times0{,}049=9{,}604$ L.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 30"
+   },
+   {
+    "q": "Un mile correspond à $1\\,609{,}36$ m. À combien de mètres correspondent $26$ miles ?",
+    "choix": [
+     "$41\\,843{,}36$ m",
+     "$1\\,635{,}36$ m",
+     "$4\\,184{,}336$ m",
+     "$61{,}9$ m"
+    ],
+    "bonne": 0,
+    "expl": "$26\\times1\\,609{,}36=41\\,843{,}36$ m.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 14 a"
+   },
+   {
+    "q": "Jane a $11$ ans et son père $35$ ans. Quand Jane aura $33$ ans, quel sera l’âge de son père ?",
+    "choix": [
+     "$57$ ans",
+     "$105$ ans",
+     "$59$ ans",
+     "on ne peut pas savoir"
+    ],
+    "bonne": 0,
+    "expl": "Ce n’est pas proportionnel : le père a toujours $24$ ans de plus. $33+24=57$ ans.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 13 b"
+   },
+   {
+    "q": "Un robinet remplit $8$ seaux de $10$ litres en deux minutes. Quelle quantité d’eau s’écoule en une heure (débit constant) ?",
+    "choix": [
+     "$2\\,400$ L",
+     "$4\\,800$ L",
+     "$480$ L",
+     "$1\\,200$ L"
+    ],
+    "bonne": 0,
+    "expl": "En $2$ min : $80$ L. Une heure $=60$ min $=30\\times2$ min : $80\\times30=2\\,400$ L.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 13 e"
+   },
+   {
+    "q": "Un ticket de bus coûte $1{,}20$ € et un carnet de $10$ tickets coûte $11$ €. Quel est le prix minimum pour exactement $32$ tickets ?",
+    "choix": [
+     "$35{,}40$ €",
+     "$38{,}40$ €",
+     "$35{,}20$ €",
+     "$44$ €"
+    ],
+    "bonne": 0,
+    "expl": "$3$ carnets ($30$ tickets) et $2$ tickets : $33+2{,}40=35{,}40$ €. Le prix n’est pas proportionnel au nombre de tickets.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 13 f"
+   },
+   {
+    "q": "Un plan est à l’échelle $\\dfrac{1}{50\\,000}$. Combien de mètres représentent $6{,}4$ cm sur le plan ?",
+    "choix": [
+     "$3\\,200$ m",
+     "$320$ m",
+     "$32\\,000$ m",
+     "$500$ m"
+    ],
+    "bonne": 0,
+    "expl": "$6{,}4\\times50\\,000=320\\,000$ cm, soit $3\\,200$ m.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 36 c"
+   },
+   {
+    "q": "Cinéma — tarif C : $10{,}20$ € d’abonnement par mois et $5{,}80$ € la séance. Combien paie Céline pour $3$ séances ce mois-ci ?",
+    "choix": [
+     "$27{,}60$ €",
+     "$17{,}40$ €",
+     "$48{,}00$ €",
+     "$16{,}00$ €"
+    ],
+    "bonne": 0,
+    "expl": "$10{,}20+3\\times5{,}80=10{,}20+17{,}40=27{,}60$ €.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 11 a"
+   },
+   {
+    "q": "Le montant d’une réduction est proportionnel au prix, avec le coefficient $0{,}3$. La réduction est de $1{,}20$ €. Quel était le prix initial ?",
+    "choix": [
+     "$4$ €",
+     "$0{,}36$ €",
+     "$1{,}50$ €",
+     "$3{,}60$ €"
+    ],
+    "bonne": 0,
+    "expl": "Une réduction de $0{,}30$ € pour $1$ € de prix. Or $1{,}20=4\\times0{,}30$ : le prix initial était $4$ € (vérification : $4\\times0{,}3=1{,}2$).",
+    "src": "Pi 6e P1, cours 3 ; Cahier Sésamath 6e, P1 série 2 ex. 27"
+   },
+   {
+    "q": "Un podomètre indique $70$ m pour $100$ pas (distance proportionnelle au nombre de pas). Quelle distance pour $1\\,590$ pas ?",
+    "choix": [
+     "$1\\,113$ m",
+     "$1\\,560$ m",
+     "$2\\,271$ m",
+     "$1\\,660$ m"
+    ],
+    "bonne": 0,
+    "expl": "Un pas mesure $70\\div100=0{,}7$ m ; $1\\,590\\times0{,}7=1\\,113$ m.",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 5"
+   },
+   {
+    "q": "Une coccinelle mesure $7$ mm. Quelle est sa taille sur un schéma à l’échelle $5$ ?",
+    "choix": [
+     "$3{,}5$ cm",
+     "$1{,}4$ mm",
+     "$12$ mm",
+     "$35$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$7\\times5=35$ mm, soit $3{,}5$ cm.",
+    "src": "Pi 6e P1, DS blanc 2 ex. 4 b (Cahier Sésamath 6e, P1 série 2 ex. 40, nombres modifiés)"
+   }
+  ]
+ }
+}

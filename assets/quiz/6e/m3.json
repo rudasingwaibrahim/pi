@@ -1,0 +1,780 @@
+{
+ "chapitre": 6,
+ "titre": "Volumes",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Un pavé droit est formé de petits cubes : $4$ cubes de long, $3$ cubes de large et $2$ couches. Combien de petits cubes contient-il ?",
+    "type": "saisie",
+    "rep": [
+     "24"
+    ],
+    "mode": "num",
+    "aff": "$24$",
+    "expl": "Une couche contient $4 \\times 3 = 12$ cubes, et il y a $2$ couches : $12 \\times 2 = 24$.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 4 a"
+   },
+   {
+    "q": "Une couche d’un pavé droit contient $5 \\times 2$ petits cubes, et le pavé a $3$ couches. Combien de petits cubes contient-il ?",
+    "type": "saisie",
+    "rep": [
+     "30"
+    ],
+    "mode": "num",
+    "aff": "$30$",
+    "expl": "$5 \\times 2 = 10$ cubes par couche, $10 \\times 3 = 30$ cubes.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 1 e"
+   },
+   {
+    "q": "Quel est le volume, en cm³, d’un cube d’arête $3$ cm ?",
+    "type": "saisie",
+    "rep": [
+     "27",
+     "27cm³",
+     "27cm3"
+    ],
+    "mode": "num",
+    "aff": "$27$ cm³",
+    "expl": "$3 \\times 3 = 9$ cubes de $1$ cm³ par couche, sur $3$ couches : $9 \\times 3 = 27$ cm³.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 11 a"
+   },
+   {
+    "q": "Quel est le volume, en cm³, d’un pavé droit de dimensions $5$ cm, $6$ cm et $2$ cm ?",
+    "type": "saisie",
+    "rep": [
+     "60",
+     "60cm³",
+     "60cm3"
+    ],
+    "mode": "num",
+    "aff": "$60$ cm³",
+    "expl": "$5 \\times 6 = 30$ cubes par couche, sur $2$ couches : $60$ cm³ (et non $5 + 6 + 2 = 13$).",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 11 b"
+   },
+   {
+    "q": "Yani veut construire un cube de $5$ cm de côté avec des petits cubes en bois de $1$ cm de côté. Combien de petits cubes doit-il prévoir ?",
+    "type": "saisie",
+    "rep": [
+     "125"
+    ],
+    "mode": "num",
+    "aff": "$125$",
+    "expl": "$5 \\times 5 = 25$ cubes par couche, et $5$ couches : $25 \\times 5 = 125$.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 5 b"
+   },
+   {
+    "q": "Quel est le volume, en cm³, d’un cube d’arête $4$ cm ?",
+    "type": "saisie",
+    "rep": [
+     "64",
+     "64cm³",
+     "64cm3"
+    ],
+    "mode": "num",
+    "aff": "$64$ cm³",
+    "expl": "$4 \\times 4 = 16$ cubes par couche, sur $4$ couches : $64$ cm³.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 5 a, nombres modifiés"
+   },
+   {
+    "q": "On remplit une boîte de $5$ cm sur $4$ cm et de hauteur $3$ cm avec des cubes de $1$ cm d’arête. Combien de cubes faut-il pour remplir le fond ?",
+    "type": "saisie",
+    "rep": [
+     "20"
+    ],
+    "mode": "num",
+    "aff": "$20$",
+    "expl": "Le fond contient $5 \\times 4 = 20$ cubes.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 6 a"
+   },
+   {
+    "q": "On remplit une boîte de $5$ cm sur $4$ cm et de hauteur $3$ cm avec des cubes de $1$ cm d’arête. Combien de cubes faut-il au total ?",
+    "type": "saisie",
+    "rep": [
+     "60"
+    ],
+    "mode": "num",
+    "aff": "$60$",
+    "expl": "$20$ cubes par couche et $3$ couches : $20 \\times 3 = 60$ cubes.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 6 a"
+   },
+   {
+    "q": "Combien de cubes de $1$ cm d’arête faut-il pour remplir une boîte de dimensions $9$ cm, $10$ cm et $12$ cm ?",
+    "type": "saisie",
+    "rep": [
+     "1080"
+    ],
+    "mode": "num",
+    "aff": "$1080$",
+    "expl": "$9 \\times 10 = 90$ cubes par couche, sur $12$ couches : $90 \\times 12 = 1080$.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 6 b"
+   },
+   {
+    "q": "Combien de dés à jouer d’un centimètre d’arête peut-on mettre dans une boîte cubique de $5$ cm d’arête ?",
+    "type": "saisie",
+    "rep": [
+     "125"
+    ],
+    "mode": "num",
+    "aff": "$125$",
+    "expl": "$5 \\times 5 \\times 5 = 125$ dés.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 7 a"
+   },
+   {
+    "q": "Combien de dés d’un centimètre d’arête peut-on ranger dans une boîte de $10$ cm sur $6$ cm et de hauteur $4$ cm ?",
+    "type": "saisie",
+    "rep": [
+     "240"
+    ],
+    "mode": "num",
+    "aff": "$240$",
+    "expl": "$10 \\times 6 = 60$ dés par couche, sur $4$ couches : $240$ dés.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 7 b, nombres modifiés"
+   },
+   {
+    "q": "Un pavé droit de $40$ petits cubes a un fond de $5$ cubes sur $4$ cubes. Combien a-t-il de couches ?",
+    "type": "saisie",
+    "rep": [
+     "2"
+    ],
+    "mode": "num",
+    "aff": "$2$",
+    "expl": "Une couche contient $5 \\times 4 = 20$ cubes, et $20 \\times 2 = 40$ : il y a $2$ couches.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 4 b"
+   },
+   {
+    "q": "Un pavé droit a une largeur de $4$ cm, une longueur de $5$ cm et une hauteur de $6$ cm. Quel est son volume en cm³ ?",
+    "type": "saisie",
+    "rep": [
+     "120",
+     "120cm³",
+     "120cm3"
+    ],
+    "mode": "num",
+    "aff": "$120$ cm³",
+    "expl": "$4 \\times 5 \\times 6 = 120$ cm³.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 8"
+   },
+   {
+    "q": "Un pavé droit a une longueur de $5$ cm, une hauteur de $18$ cm et un volume de $90$ cm³. Quelle est sa largeur ?",
+    "type": "saisie",
+    "rep": [
+     "1",
+     "1cm"
+    ],
+    "mode": "num",
+    "aff": "$1$ cm",
+    "expl": "$5 \\times 18 = 90$, donc la largeur est $1$ cm.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 8"
+   },
+   {
+    "q": "Un pavé droit a une largeur de $1$ cm, une hauteur de $4$ cm et un volume de $12$ cm³. Quelle est sa longueur ?",
+    "type": "saisie",
+    "rep": [
+     "3",
+     "3cm"
+    ],
+    "mode": "num",
+    "aff": "$3$ cm",
+    "expl": "$1 \\times 4 = 4$ et $4 \\times 3 = 12$ : la longueur est $3$ cm.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 8"
+   },
+   {
+    "q": "Combien de dés de $1$ cm de côté peut-on ranger dans un coffret de dimensions $15$ cm, $8$ cm et $6$ cm ?",
+    "type": "saisie",
+    "rep": [
+     "720"
+    ],
+    "mode": "num",
+    "aff": "$720$",
+    "expl": "$15 \\times 8 = 120$ dés par couche, sur $6$ couches : $720$ dés.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 9 a"
+   },
+   {
+    "q": "Un cube de $10$ cm d’arête est percé de part en part par un trou à base carrée de $1$ cm de côté. Quel est le volume du solide obtenu, en cm³ ?",
+    "type": "saisie",
+    "rep": [
+     "990",
+     "990cm³",
+     "990cm3"
+    ],
+    "mode": "num",
+    "aff": "$990$ cm³",
+    "expl": "Le cube plein contient $10 \\times 10 \\times 10 = 1000$ cubes ; le trou en enlève une rangée de $10$ : $1000 - 10 = 990$ cm³.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 14 a"
+   },
+   {
+    "q": "Quel est le volume, en cm³, d’un pavé droit de $13$ cm sur $4$ cm et de hauteur $4$ cm ?",
+    "type": "saisie",
+    "rep": [
+     "208",
+     "208cm³",
+     "208cm3"
+    ],
+    "mode": "num",
+    "aff": "$208$ cm³",
+    "expl": "$13 \\times 4 = 52$ cubes par couche, sur $4$ couches : $208$ cm³.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 10"
+   },
+   {
+    "q": "Louise veut construire un cube de $3$ petits cubes d’arête. Elle a déjà posé $10$ petits cubes. Combien lui en manque-t-il ?",
+    "type": "saisie",
+    "rep": [
+     "17"
+    ],
+    "mode": "num",
+    "aff": "$17$",
+    "expl": "Le cube complet contient $3 \\times 3 \\times 3 = 27$ petits cubes : $27 - 10 = 17$.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 5 c"
+   },
+   {
+    "q": "Un pavé droit a un volume de $120$ cm³, une longueur de $5$ cm et une largeur de $4$ cm. Quelle est sa hauteur ?",
+    "type": "saisie",
+    "rep": [
+     "6",
+     "6cm"
+    ],
+    "mode": "num",
+    "aff": "$6$ cm",
+    "expl": "$5 \\times 4 = 20$ et $20 \\times 6 = 120$ : la hauteur est $6$ cm.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 12"
+   },
+   {
+    "q": "Un solide est formé d’une couche de $8$ cubes, surmontée d’une couche de $4$ cubes, puis d’une couche de $2$ cubes. Combien d’unités de volume a-t-il ?",
+    "type": "saisie",
+    "rep": [
+     "14"
+    ],
+    "mode": "num",
+    "aff": "$14$",
+    "expl": "$8 + 4 + 2 = 14$ unités de volume.",
+    "src": "Cahier Sésamath 6e, M3 À retenir p. 83 (exemple)"
+   },
+   {
+    "q": "Le cm³ est une unité de :",
+    "type": "choix",
+    "choix": [
+     "volume",
+     "aire"
+    ],
+    "bonne": 0,
+    "expl": "cm pour une longueur, cm² pour une aire, cm³ pour un volume.",
+    "src": "Cahier Sésamath 6e, M3 À retenir p. 83"
+   },
+   {
+    "q": "$1$ cm³ est le volume d’un cube d’arête :",
+    "type": "choix",
+    "choix": [
+     "$10$ cm",
+     "$1$ cm"
+    ],
+    "bonne": 1,
+    "expl": "$1$ cm³ $= 1$ cm $\\times 1$ cm $\\times 1$ cm.",
+    "src": "Cahier Sésamath 6e, M3 À retenir p. 83"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Combien de cubes de $1$ cm d’arête contient un pavé droit de $5$ cm, $6$ cm et $2$ cm ?",
+    "choix": [
+     "$60$",
+     "$13$",
+     "$30$",
+     "$32$"
+    ],
+    "bonne": 0,
+    "expl": "$5 \\times 6 = 30$ cubes par couche, sur $2$ couches : $60$. On multiplie les dimensions, on ne les additionne pas.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 11 b"
+   },
+   {
+    "q": "Combien de petits cubes de $1$ cm faut-il pour construire un cube de $5$ cm d’arête ?",
+    "choix": [
+     "$125$",
+     "$25$",
+     "$15$",
+     "$20$"
+    ],
+    "bonne": 0,
+    "expl": "$25$ cubes par couche, sur $5$ couches : $125$. $25$ n’est qu’une seule couche.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 5 b"
+   },
+   {
+    "q": "Quelle unité convient pour exprimer un volume ?",
+    "choix": [
+     "le cm³",
+     "le cm²",
+     "le cm",
+     "le m²"
+    ],
+    "bonne": 0,
+    "expl": "cm pour une longueur, cm² pour une aire, cm³ pour un volume.",
+    "src": "Cahier Sésamath 6e, M3 À retenir p. 83"
+   },
+   {
+    "q": "Le volume d’un solide est une mesure :",
+    "choix": [
+     "de l’espace occupé par ce solide",
+     "de la surface de ses faces",
+     "de la longueur de ses arêtes",
+     "du nombre de ses faces"
+    ],
+    "bonne": 0,
+    "expl": "C’est la définition du cours.",
+    "src": "Cahier Sésamath 6e, M3 À retenir p. 83"
+   },
+   {
+    "q": "Quel est le volume d’un cube d’arête $4$ cm ?",
+    "choix": [
+     "$64$ cm³",
+     "$16$ cm³",
+     "$12$ cm³",
+     "$64$ cm²"
+    ],
+    "bonne": 0,
+    "expl": "$4 \\times 4 \\times 4 = 64$ cm³. $16$ ne compte qu’une couche.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 11 a, nombres modifiés"
+   },
+   {
+    "q": "Une boîte mesure $5$ cm sur $4$ cm et $3$ cm de haut. Combien de cubes de $1$ cm faut-il pour remplir le fond ?",
+    "choix": [
+     "$20$",
+     "$12$",
+     "$15$",
+     "$60$"
+    ],
+    "bonne": 0,
+    "expl": "Le fond est une couche de $5 \\times 4 = 20$ cubes.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 6 a"
+   },
+   {
+    "q": "Un pavé droit de $40$ petits cubes a un fond de $5$ cubes sur $4$. Combien a-t-il de couches ?",
+    "choix": [
+     "$2$",
+     "$20$",
+     "$31$",
+     "$8$"
+    ],
+    "bonne": 0,
+    "expl": "$5 \\times 4 = 20$ cubes par couche, et $40 = 20 \\times 2$.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 4 b"
+   },
+   {
+    "q": "Quel est le volume d’un pavé droit de largeur $4$ cm, de longueur $5$ cm et de hauteur $6$ cm ?",
+    "choix": [
+     "$120$ cm³",
+     "$15$ cm³",
+     "$120$ cm²",
+     "$60$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "$4 \\times 5 \\times 6 = 120$ cm³. Un volume s’écrit en cm³.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 8"
+   },
+   {
+    "q": "Combien de dés de $1$ cm de côté peut-on ranger dans un coffret de $15$ cm, $8$ cm et $6$ cm ?",
+    "choix": [
+     "$720$",
+     "$29$",
+     "$120$",
+     "$90$"
+    ],
+    "bonne": 0,
+    "expl": "$15 \\times 8 = 120$ dés par couche, sur $6$ couches : $720$.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 9 a"
+   },
+   {
+    "q": "Un cube a $6$ cm d’arête ; un pavé droit mesure $13$ cm, $4$ cm et $4$ cm. Lequel a le plus grand volume ?",
+    "choix": [
+     "Le cube",
+     "Le pavé droit",
+     "Ils ont le même volume",
+     "On ne peut pas comparer"
+    ],
+    "bonne": 0,
+    "expl": "Cube : $6 \\times 6 \\times 6 = 216$ cm³ ; pavé : $13 \\times 4 \\times 4 = 208$ cm³.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 10"
+   },
+   {
+    "q": "Une tour est formée de $10$ cubes empilés. Un pavé droit est formé de $2$ couches de $3 \\times 3$ cubes identiques. Lequel a le plus grand volume ?",
+    "choix": [
+     "Le pavé droit",
+     "La tour, car elle est plus haute",
+     "Ils ont le même volume",
+     "On ne peut pas savoir"
+    ],
+    "bonne": 0,
+    "expl": "Le pavé contient $9 \\times 2 = 18$ cubes, la tour $10$ : être plus haut ne suffit pas.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 1"
+   },
+   {
+    "q": "Lequel de ces pavés droits a un volume de $120$ cm³ ?",
+    "choix": [
+     "$2$ cm, $6$ cm et $10$ cm",
+     "$4$ cm, $5$ cm et $7$ cm",
+     "$10$ cm, $10$ cm et $2$ cm",
+     "$20$ cm, $6$ cm et $4$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$2 \\times 6 \\times 10 = 120$. Les autres donnent $140$, $200$ et $480$ cm³.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 12"
+   },
+   {
+    "q": "Louise veut construire un cube de $3$ petits cubes d’arête et en a déjà posé $10$. Combien lui en manque-t-il ?",
+    "choix": [
+     "$17$",
+     "$27$",
+     "$10$",
+     "$8$"
+    ],
+    "bonne": 0,
+    "expl": "Le cube complet en contient $27$ : $27 - 10 = 17$.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 5 c"
+   },
+   {
+    "q": "Le centimètre cube est :",
+    "choix": [
+     "le volume d’un cube d’arête $1$ cm",
+     "l’aire d’un carré de côté $1$ cm",
+     "la longueur d’une arête de $1$ cm",
+     "le volume d’un cube d’arête $10$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$1$ cm³ $= 1$ cm $\\times 1$ cm $\\times 1$ cm.",
+    "src": "Cahier Sésamath 6e, M3 À retenir p. 83"
+   },
+   {
+    "q": "Combien de cubes de $1$ cm faut-il pour remplir une boîte de $9$ cm, $10$ cm et $12$ cm ?",
+    "choix": [
+     "$1080$",
+     "$31$",
+     "$90$",
+     "$108$"
+    ],
+    "bonne": 0,
+    "expl": "$9 \\times 10 = 90$ cubes par couche, sur $12$ couches : $1080$.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 6 b"
+   },
+   {
+    "q": "Un pavé droit a un volume de $90$ cm³, une longueur de $5$ cm et une hauteur de $18$ cm. Quelle est sa largeur ?",
+    "choix": [
+     "$1$ cm",
+     "$67$ cm",
+     "$5$ cm",
+     "$18$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$1 \\times 5 \\times 18 = 90$.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 8"
+   },
+   {
+    "q": "Un cube de $10$ cm d’arête est percé de part en part par un trou à base carrée de $1$ cm de côté. Quel est le volume du solide ?",
+    "choix": [
+     "$990$ cm³",
+     "$1000$ cm³",
+     "$900$ cm³",
+     "$999$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "Le trou enlève une rangée de $10$ petits cubes : $1000 - 10 = 990$ cm³.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 14 a"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Le volume d’un solide",
+    "texte": "Le {{volume}} d’un solide est une mesure de l’{{espace}} occupé par ce solide. Il dépend de l’{{unité|unite}} choisie.",
+    "expl": "C’est la définition du cours.",
+    "src": "Cahier Sésamath 6e, M3 À retenir p. 83 (cours 1.1)"
+   },
+   {
+    "titre": "Compter des cubes",
+    "texte": "Pour déterminer un volume par comptage, je compte les {{unités|unites}} de volume qui composent le solide, sans oublier les cubes {{cachés|caches}}.",
+    "expl": "Il faut compter couche par couche, y compris les cubes qu’on ne voit pas.",
+    "src": "Cahier Sésamath 6e, M3 À retenir p. 83 (cours 1.1)"
+   },
+   {
+    "titre": "Comparer des volumes",
+    "texte": "Pour comparer les volumes de deux assemblages de cubes identiques, je {{dénombre|denombre|compte}} les cubes qui les composent. Un cube représente l’{{unité|unite}} de volume.",
+    "expl": "Le solide qui contient le plus de cubes a le plus grand volume.",
+    "src": "Cahier Sésamath 6e, M3 À retenir p. 83 (cours 1.2)"
+   },
+   {
+    "titre": "Le centimètre cube",
+    "texte": "Le centimètre cube, noté {{cm³|cm3|cm^3}}, est le volume d’un {{cube}} d’arête $1$ cm. Attention : cm pour une {{longueur}}, cm² pour une {{aire}}, cm³ pour un {{volume}}.",
+    "expl": "$1$ cm³ $= 1$ cm $\\times 1$ cm $\\times 1$ cm.",
+    "src": "Cahier Sésamath 6e, M3 À retenir p. 83 (cours 2.1)"
+   },
+   {
+    "titre": "Compter par couches",
+    "texte": "Nombre de cubes $=$ (cubes d’une {{couche}}) $\\times$ (nombre de {{couches}}). Une couche contient longueur $\\times$ {{largeur}} cubes, et le nombre de couches est la {{hauteur}}.",
+    "expl": "Avec des cubes de $1$ cm d’arête, ce nombre est le volume en cm³.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 6 c et d (cours 2.2)"
+   },
+   {
+    "titre": "Remplir une boîte",
+    "texte": "Pour une boîte de $5$ cm sur $4$ cm et de hauteur $3$ cm : le fond contient {{20}} cubes, il y a {{3|trois}} couches, donc {{60}} cubes en tout. Le volume de la boîte est $60$ cm³.",
+    "expl": "$5 \\times 4 = 20$ et $20 \\times 3 = 60$.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 6 a (cours 2.2)"
+   },
+   {
+    "titre": "Un grand cube",
+    "texte": "Un cube de $5$ cm d’arête contient {{25}} petits cubes de $1$ cm par couche, sur {{5|cinq}} couches, soit {{125}} petits cubes : son volume est $125$ cm³.",
+    "expl": "Piège classique : $5 \\times 5 = 25$ n’est qu’une couche.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 5 b"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Combien de cubes de $1$ cm d’arête contient un pavé droit de $7$ cm, $4$ cm et $3$ cm ?",
+    "choix": [
+     "$84$",
+     "$14$",
+     "$28$",
+     "$42$"
+    ],
+    "bonne": 0,
+    "expl": "$7 \\times 4 = 28$ cubes par couche, sur $3$ couches : $84$.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 11 b, nombres modifiés"
+   },
+   {
+    "q": "Combien de dés de $1$ cm de côté peut-on ranger dans un coffret de $12$ cm, $5$ cm et $4$ cm ?",
+    "choix": [
+     "$240$",
+     "$21$",
+     "$60$",
+     "$120$"
+    ],
+    "bonne": 0,
+    "expl": "$12 \\times 5 = 60$ dés par couche, sur $4$ couches : $240$.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 9 a, nombres modifiés"
+   },
+   {
+    "q": "Quel est le volume d’un cube d’arête $6$ cm ?",
+    "choix": [
+     "$216$ cm³",
+     "$36$ cm³",
+     "$18$ cm³",
+     "$24$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "$6 \\times 6 = 36$ cubes par couche, sur $6$ couches : $216$ cm³.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 11 a, nombres modifiés"
+   },
+   {
+    "q": "Quel est le volume d’un cube d’arête $10$ cm ?",
+    "choix": [
+     "$1000$ cm³",
+     "$100$ cm³",
+     "$30$ cm³",
+     "$40$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "$10 \\times 10 \\times 10 = 1000$ cm³.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 14 a"
+   },
+   {
+    "q": "Un pavé droit de $72$ petits cubes a un fond de $4$ cubes sur $3$. Combien a-t-il de couches ?",
+    "choix": [
+     "$6$",
+     "$12$",
+     "$18$",
+     "$65$"
+    ],
+    "bonne": 0,
+    "expl": "Une couche contient $4 \\times 3 = 12$ cubes, et $12 \\times 6 = 72$.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 4 b, nombres modifiés"
+   },
+   {
+    "q": "Un pavé droit a pour volume $100$ cm³, pour longueur $5$ cm et pour largeur $4$ cm. Quelle est sa hauteur ?",
+    "choix": [
+     "$5$ cm",
+     "$20$ cm",
+     "$91$ cm",
+     "$25$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$5 \\times 4 = 20$ et $20 \\times 5 = 100$.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 8, nombres modifiés"
+   },
+   {
+    "q": "Un cube de $8$ cm d’arête est percé de part en part par un trou à base carrée de $2$ cm de côté. Quel est le volume du solide obtenu ?",
+    "choix": [
+     "$480$ cm³",
+     "$512$ cm³",
+     "$448$ cm³",
+     "$508$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "Cube plein : $8 \\times 8 \\times 8 = 512$ cm³. Le trou est un pavé de $2 \\times 2 \\times 8 = 32$ cm³. $512 - 32 = 480$ cm³.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 14 a, nombres modifiés"
+   },
+   {
+    "q": "Un cube de $6$ cm d’arête est formé de $27$ cubes de $2$ cm d’arête. On le perce au centre de chaque face, de part en part : on retire le cube central et les $6$ cubes du centre des faces. Quel est le volume du solide obtenu ?",
+    "choix": [
+     "$160$ cm³",
+     "$216$ cm³",
+     "$208$ cm³",
+     "$20$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "Il reste $27 - 7 = 20$ cubes de $2 \\times 2 \\times 2 = 8$ cm³ : $20 \\times 8 = 160$ cm³.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 13"
+   },
+   {
+    "q": "Un cube a $5$ cm d’arête ; un pavé droit mesure $10$ cm, $4$ cm et $3$ cm. Quelle phrase est vraie ?",
+    "choix": [
+     "Le cube a le plus grand volume",
+     "Le pavé droit a le plus grand volume",
+     "Ils ont le même volume",
+     "Le pavé droit est plus long, donc il a le plus grand volume"
+    ],
+    "bonne": 0,
+    "expl": "Cube : $5 \\times 5 \\times 5 = 125$ cm³ ; pavé : $10 \\times 4 \\times 3 = 120$ cm³.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 10, nombres modifiés"
+   },
+   {
+    "q": "Lequel de ces pavés droits n’a PAS un volume de $120$ cm³ ?",
+    "choix": [
+     "$3$ cm, $5$ cm et $9$ cm",
+     "$2$ cm, $6$ cm et $10$ cm",
+     "$4$ cm, $5$ cm et $6$ cm",
+     "$1$ cm, $10$ cm et $12$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$3 \\times 5 \\times 9 = 135$ cm³ ; les trois autres donnent bien $120$ cm³.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 12"
+   },
+   {
+    "q": "Louise veut construire un cube de $4$ petits cubes d’arête. Elle a déjà posé $30$ petits cubes. Combien lui en manque-t-il ?",
+    "choix": [
+     "$34$",
+     "$64$",
+     "$30$",
+     "$2$"
+    ],
+    "bonne": 0,
+    "expl": "Le cube complet contient $4 \\times 4 \\times 4 = 64$ petits cubes : $64 - 30 = 34$.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 5 c, nombres modifiés"
+   },
+   {
+    "q": "Un solide a une couche du bas de $3 \\times 4$ cubes, surmontée d’une couche de $4$ cubes, puis d’une couche de $2$ cubes. Combien d’unités de volume a-t-il ?",
+    "choix": [
+     "$18$",
+     "$14$",
+     "$9$",
+     "$12$"
+    ],
+    "bonne": 0,
+    "expl": "$3 \\times 4 + 4 + 2 = 12 + 4 + 2 = 18$ unités de volume.",
+    "src": "Cahier Sésamath 6e, M3 À retenir p. 83 (exemple)"
+   },
+   {
+    "q": "Combien de cubes de $2$ cm d’arête peut-on ranger dans une boîte cubique de $6$ cm d’arête ?",
+    "choix": [
+     "$27$",
+     "$216$",
+     "$9$",
+     "$3$"
+    ],
+    "bonne": 0,
+    "expl": "On peut en aligner $6 \\div 2 = 3$ par arête : $3 \\times 3 \\times 3 = 27$.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 13"
+   },
+   {
+    "q": "Un pavé droit mesure $5$ cm sur $6$ cm et $2$ cm de haut. Quelle phrase est juste ?",
+    "choix": [
+     "Son volume est $60$ cm³",
+     "Son volume est $60$ cm²",
+     "Son volume est $13$ cm³",
+     "Son volume est $60$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$5 \\times 6 \\times 2 = 60$, et un volume s’exprime en cm³.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 11 b"
+   },
+   {
+    "q": "Un pavé droit a une largeur de $12$ cm, une longueur de $50$ cm et une hauteur de $20$ cm. Quel est son volume ?",
+    "choix": [
+     "$12\\,000$ cm³",
+     "$82$ cm³",
+     "$600$ cm³",
+     "$1200$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "$12 \\times 50 = 600$ cubes par couche, sur $20$ couches : $12\\,000$ cm³.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 8"
+   },
+   {
+    "q": "Combien de dés d’un centimètre d’arête peut-on mettre dans une boîte à chaussures de $30$ cm, $18$ cm et $12$ cm ?",
+    "choix": [
+     "$6480$",
+     "$60$",
+     "$540$",
+     "$648$"
+    ],
+    "bonne": 0,
+    "expl": "$30 \\times 18 = 540$ dés par couche, sur $12$ couches : $6480$.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 7 b, nombres modifiés"
+   },
+   {
+    "q": "Une boîte mesure $6$ cm sur $5$ cm et $4$ cm de haut. On y a déjà rangé $2$ couches complètes de cubes de $1$ cm. Combien de cubes faut-il encore pour la remplir ?",
+    "choix": [
+     "$60$",
+     "$120$",
+     "$30$",
+     "$90$"
+    ],
+    "bonne": 0,
+    "expl": "Une couche contient $6 \\times 5 = 30$ cubes ; il manque $4 - 2 = 2$ couches, soit $60$ cubes.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 6 a, nombres modifiés"
+   },
+   {
+    "q": "Quelles dimensions faut-il connaître pour trouver le nombre de cubes de $1$ cm d’arête contenus dans un pavé droit ?",
+    "choix": [
+     "sa longueur, sa largeur et sa hauteur",
+     "sa longueur et sa largeur seulement",
+     "sa hauteur seulement",
+     "le périmètre de sa base seulement"
+    ],
+    "bonne": 0,
+    "expl": "Le fond donne longueur $\\times$ largeur cubes par couche ; la hauteur donne le nombre de couches.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 6 c"
+   },
+   {
+    "q": "Un cube a $3$ cm d’arête ; un pavé droit mesure $2$ cm, $3$ cm et $4$ cm. Quelle phrase est vraie ?",
+    "choix": [
+     "Le cube a le plus grand volume : $27$ cm³ contre $24$ cm³",
+     "Le pavé droit a le plus grand volume : $24$ cm³ contre $9$ cm³",
+     "Ils ont le même volume",
+     "Le pavé droit a le plus grand volume, car il est plus haut"
+    ],
+    "bonne": 0,
+    "expl": "Cube : $3 \\times 3 \\times 3 = 27$ cm³ ; pavé : $2 \\times 3 \\times 4 = 24$ cm³.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 10, nombres modifiés"
+   },
+   {
+    "q": "Yani veut construire un cube de $7$ cm de côté avec des petits cubes de $1$ cm de côté. Combien de petits cubes lui faut-il ?",
+    "choix": [
+     "$343$",
+     "$49$",
+     "$21$",
+     "$147$"
+    ],
+    "bonne": 0,
+    "expl": "$7 \\times 7 = 49$ cubes par couche, sur $7$ couches : $343$.",
+    "src": "Cahier Sésamath 6e, M3 série 1 ex. 5 b, nombres modifiés"
+   }
+  ]
+ }
+}

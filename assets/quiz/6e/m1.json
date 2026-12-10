@@ -1,0 +1,841 @@
+{
+ "chapitre": 4,
+ "titre": "Longueurs et périmètres",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Complète : $1$ km $= \\ldots$ m.",
+    "type": "saisie",
+    "rep": [
+     "1000",
+     "1 000"
+    ],
+    "mode": "num",
+    "aff": "$1\\,000$",
+    "expl": "Kilo signifie mille : $1$ km $= 1\\,000$ m.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 1"
+   },
+   {
+    "q": "Complète : $1$ cm $= \\ldots$ m.",
+    "type": "saisie",
+    "rep": [
+     "0,01",
+     "0.01"
+    ],
+    "mode": "num",
+    "aff": "$0{,}01$",
+    "expl": "Centi signifie centième : $1$ cm $= 0{,}01$ m.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 1"
+   },
+   {
+    "q": "Complète : $1$ mm $= \\ldots$ m.",
+    "type": "saisie",
+    "rep": [
+     "0,001",
+     "0.001"
+    ],
+    "mode": "num",
+    "aff": "$0{,}001$",
+    "expl": "Milli signifie millième : $1$ mm $= 0{,}001$ m.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 8"
+   },
+   {
+    "q": "Complète : $1$ dam $= \\ldots$ m.",
+    "type": "saisie",
+    "rep": [
+     "10"
+    ],
+    "mode": "num",
+    "expl": "Déca signifie dix : $1$ dam $= 10$ m.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 1"
+   },
+   {
+    "q": "Complète : $1$ cm $= \\ldots$ mm.",
+    "type": "saisie",
+    "rep": [
+     "10"
+    ],
+    "mode": "num",
+    "expl": "Le millimètre est l’unité immédiatement inférieure au centimètre : on multiplie par $10$.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 7"
+   },
+   {
+    "q": "Complète : $1$ hm $= \\ldots$ m.",
+    "type": "saisie",
+    "rep": [
+     "100"
+    ],
+    "mode": "num",
+    "expl": "Hecto signifie cent : $1$ hm $= 100$ m.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 8"
+   },
+   {
+    "q": "Convertis $7{,}5$ km en mètres.",
+    "type": "saisie",
+    "rep": [
+     "7500",
+     "7 500",
+     "7500 m"
+    ],
+    "mode": "num",
+    "aff": "$7\\,500$ m",
+    "expl": "$1$ km $= 1\\,000$ m, donc $7{,}5$ km $= 7{,}5 \\times 1\\,000 = 7\\,500$ m.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 10"
+   },
+   {
+    "q": "Convertis $0{,}25$ hm en mètres.",
+    "type": "saisie",
+    "rep": [
+     "25",
+     "25 m"
+    ],
+    "mode": "num",
+    "aff": "$25$ m",
+    "expl": "$1$ hm $= 100$ m, donc $0{,}25 \\times 100 = 25$ m.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 10"
+   },
+   {
+    "q": "Convertis $150$ cm en mètres.",
+    "type": "saisie",
+    "rep": [
+     "1,5",
+     "1.5",
+     "1,5 m",
+     "1.5 m"
+    ],
+    "mode": "num",
+    "aff": "$1{,}5$ m",
+    "expl": "$1$ cm $= 0{,}01$ m : $150 \\div 100 = 1{,}5$ m.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 10"
+   },
+   {
+    "q": "Complète : $5$ dm $= \\ldots$ mm.",
+    "type": "saisie",
+    "rep": [
+     "500"
+    ],
+    "mode": "num",
+    "expl": "$1$ dm $= 100$ mm, donc $5$ dm $= 500$ mm.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 15"
+   },
+   {
+    "q": "Complète : $55$ cm $= \\ldots$ dam.",
+    "type": "saisie",
+    "rep": [
+     "0,055",
+     "0.055"
+    ],
+    "mode": "num",
+    "aff": "$0{,}055$",
+    "expl": "$1$ cm $= 0{,}001$ dam (trois rangs : cm, dm, m, dam), donc $55$ cm $= 0{,}055$ dam.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 15"
+   },
+   {
+    "q": "Complète : $2{,}3$ km $= \\ldots$ m.",
+    "type": "saisie",
+    "rep": [
+     "2300",
+     "2 300"
+    ],
+    "mode": "num",
+    "aff": "$2\\,300$",
+    "expl": "$2{,}3 \\times 1\\,000 = 2\\,300$ m.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 15"
+   },
+   {
+    "q": "Complète : $0{,}08$ hm $= \\ldots$ dm.",
+    "type": "saisie",
+    "rep": [
+     "80"
+    ],
+    "mode": "num",
+    "expl": "$1$ hm $= 1\\,000$ dm, donc $0{,}08 \\times 1\\,000 = 80$ dm.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 15"
+   },
+   {
+    "q": "Complète : $5\\,000$ dam $= \\ldots$ km.",
+    "type": "saisie",
+    "rep": [
+     "50"
+    ],
+    "mode": "num",
+    "expl": "$1$ km $= 100$ dam, donc $5\\,000 \\div 100 = 50$ km.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 15"
+   },
+   {
+    "q": "Convertis $95$ hm en kilomètres.",
+    "type": "saisie",
+    "rep": [
+     "9,5",
+     "9.5",
+     "9,5 km",
+     "9.5 km"
+    ],
+    "mode": "num",
+    "aff": "$9{,}5$ km",
+    "expl": "On passe à l’unité immédiatement supérieure : on divise par $10$. $95$ hm $= 9{,}5$ km.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 18"
+   },
+   {
+    "q": "Convertis $84{,}59$ dm en mètres.",
+    "type": "saisie",
+    "rep": [
+     "8,459",
+     "8.459",
+     "8,459 m",
+     "8.459 m"
+    ],
+    "mode": "num",
+    "aff": "$8{,}459$ m",
+    "expl": "$1$ dm $= 0{,}1$ m : $84{,}59 \\div 10 = 8{,}459$ m.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 18"
+   },
+   {
+    "q": "Complète avec l’unité qui convient : $1\\,685$ mm $= 1{,}685 \\ldots$",
+    "type": "saisie",
+    "rep": [
+     "m",
+     "mètre",
+     "mètres",
+     "1,685 m"
+    ],
+    "expl": "$1\\,685$ mm $= 168{,}5$ cm $= 16{,}85$ dm $= 1{,}685$ m.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 9"
+   },
+   {
+    "q": "Calcule le périmètre (en cm) d’un rectangle de longueur $6$ cm et de largeur $3$ cm.",
+    "type": "saisie",
+    "rep": [
+     "18"
+    ],
+    "mode": "num",
+    "expl": "$2 \\times 6 + 2 \\times 3 = 12 + 6 = 18$ cm. C’est une longueur, pas une aire.",
+    "src": "Cahier Sésamath 6e, M1 série 2 ex. 8"
+   },
+   {
+    "q": "Calcule le périmètre (en cm) d’un carré de côté $3$ cm.",
+    "type": "saisie",
+    "rep": [
+     "12"
+    ],
+    "mode": "num",
+    "expl": "Quatre côtés égaux : $4 \\times 3 = 12$ cm.",
+    "src": "Cahier Sésamath 6e, M1 série 2 ex. 8"
+   },
+   {
+    "q": "Le périmètre du triangle ABC est $17$ cm, avec AB $= 4$ cm et BC $= 6{,}3$ cm. Combien mesure [AC] (en cm) ?",
+    "type": "saisie",
+    "rep": [
+     "6,7",
+     "6.7",
+     "6,7 cm",
+     "6.7 cm"
+    ],
+    "mode": "num",
+    "aff": "$6{,}7$ cm",
+    "expl": "AB $+$ BC $= 10{,}3$ cm, donc AC $= 17 - 10{,}3 = 6{,}7$ cm.",
+    "src": "Cahier Sésamath 6e, M1 série 2 ex. 16"
+   },
+   {
+    "q": "Une fourmi fait un tour complet d’un cercle de diamètre $5$ cm. Quelle distance parcourt-elle, en cm, arrondie au centième ?",
+    "type": "saisie",
+    "rep": [
+     "15,71",
+     "15.71",
+     "15,71 cm",
+     "15.71 cm"
+    ],
+    "mode": "num",
+    "aff": "$15{,}71$ cm",
+    "expl": "Longueur du cercle : $\\pi \\times 5 = 5\\pi \\approx 15{,}71$ cm.",
+    "src": "Cahier Sésamath 6e, M1 série 2 ex. 2"
+   },
+   {
+    "q": "Calcule la longueur, en cm, d’un cercle de rayon $3$ cm, arrondie au dixième.",
+    "type": "saisie",
+    "rep": [
+     "18,8",
+     "18.8",
+     "18,8 cm",
+     "18.8 cm"
+    ],
+    "mode": "num",
+    "aff": "$18{,}8$ cm",
+    "expl": "$2 \\times \\pi \\times 3 = 6\\pi \\approx 18{,}8$ cm. Avec le rayon, il ne faut pas oublier le $2$.",
+    "src": "Cahier Sésamath 6e, M1 série 2 ex. 5"
+   },
+   {
+    "q": "Calcule la longueur, en cm, d’un cercle de diamètre $8$ cm, arrondie au dixième.",
+    "type": "saisie",
+    "rep": [
+     "25,1",
+     "25.1",
+     "25,1 cm",
+     "25.1 cm"
+    ],
+    "mode": "num",
+    "aff": "$25{,}1$ cm",
+    "expl": "$\\pi \\times 8 = 8\\pi \\approx 25{,}1$ cm.",
+    "src": "Cahier Sésamath 6e, M1 série 2 ex. 5"
+   },
+   {
+    "q": "Un carré a pour côté $3{,}7$ cm. Quel est son périmètre (en cm) ?",
+    "type": "saisie",
+    "rep": [
+     "14,8",
+     "14.8",
+     "14,8 cm",
+     "14.8 cm"
+    ],
+    "mode": "num",
+    "aff": "$14{,}8$ cm",
+    "expl": "$4 \\times 3{,}7 = 14{,}8$ cm.",
+    "src": "Cahier Sésamath 6e, M1 série 2 ex. 8"
+   },
+   {
+    "q": "Est-il possible que la hauteur d’un plafond soit de $250$ cm ?",
+    "type": "choix",
+    "choix": [
+     "Oui : $250$ cm $= 2{,}5$ m",
+     "Non : c’est beaucoup trop grand"
+    ],
+    "bonne": 0,
+    "expl": "$250$ cm $= 2{,}5$ m : c’est une hauteur de plafond courante.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 4"
+   },
+   {
+    "q": "Est-il possible que deux grandes villes soient à $391{,}16$ m l’une de l’autre ?",
+    "type": "choix",
+    "choix": [
+     "Oui : c’est une distance courante",
+     "Non : c’est beaucoup trop petit"
+    ],
+    "bonne": 1,
+    "expl": "$391{,}16$ m, c’est moins de $400$ m : à peine quelques minutes à pied. Entre deux grandes villes, on compte en kilomètres.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 4"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Combien de mètres y a-t-il dans $1$ km ?",
+    "choix": [
+     "$1\\,000$",
+     "$10$",
+     "$100$",
+     "$0{,}001$"
+    ],
+    "bonne": 0,
+    "expl": "Kilo signifie mille.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 1"
+   },
+   {
+    "q": "Combien de centimètres y a-t-il dans $1$ m ?",
+    "choix": [
+     "$100$",
+     "$10$",
+     "$1\\,000$",
+     "$0{,}01$"
+    ],
+    "bonne": 0,
+    "expl": "Centi signifie centième : $1$ cm $= 0{,}01$ m, donc $1$ m $= 100$ cm.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 7"
+   },
+   {
+    "q": "Combien vaut $7{,}5$ km en mètres ?",
+    "choix": [
+     "$7\\,500$ m",
+     "$750$ m",
+     "$75$ m",
+     "$75\\,000$ m"
+    ],
+    "bonne": 0,
+    "expl": "Pour passer des km aux m, on multiplie par $1\\,000$ (et non on divise).",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 10"
+   },
+   {
+    "q": "Quelle égalité est juste ?",
+    "choix": [
+     "$5$ dm $= 500$ mm",
+     "$5$ dm $= 50$ mm",
+     "$5$ dm $= 0{,}5$ mm",
+     "$5$ dm $= 5\\,000$ mm"
+    ],
+    "bonne": 0,
+    "expl": "$1$ dm $= 10$ cm $= 100$ mm, donc $5$ dm $= 500$ mm.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 15"
+   },
+   {
+    "q": "Quelle unité est la plus adaptée pour mesurer la longueur d’un stylo ?",
+    "choix": [
+     "le centimètre",
+     "le kilomètre",
+     "le mètre",
+     "le décamètre"
+    ],
+    "bonne": 0,
+    "expl": "Un stylo mesure environ $14$ cm.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 5"
+   },
+   {
+    "q": "Quelle unité est la plus adaptée pour mesurer la hauteur d’un immeuble ?",
+    "choix": [
+     "le mètre",
+     "le kilomètre",
+     "le millimètre",
+     "le décimètre"
+    ],
+    "bonne": 0,
+    "expl": "Un immeuble mesure quelques dizaines de mètres.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 5"
+   },
+   {
+    "q": "Quel est le périmètre d’un rectangle de longueur $6$ cm et de largeur $3$ cm ?",
+    "choix": [
+     "$18$ cm",
+     "$9$ cm",
+     "$18$ cm²",
+     "$12$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$2 \\times 6 + 2 \\times 3 = 18$ cm. Un périmètre est une longueur : il s’exprime en cm, pas en cm².",
+    "src": "Cahier Sésamath 6e, M1 série 2 ex. 8"
+   },
+   {
+    "q": "Quel est le périmètre d’un carré de côté $3{,}7$ cm ?",
+    "choix": [
+     "$14{,}8$ cm",
+     "$7{,}4$ cm",
+     "$13{,}69$ cm",
+     "$11{,}1$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$4 \\times 3{,}7 = 14{,}8$ cm.",
+    "src": "Cahier Sésamath 6e, M1 série 2 ex. 8"
+   },
+   {
+    "q": "Le périmètre d’un triangle est $17$ cm. Deux côtés mesurent $4$ cm et $6{,}3$ cm. Combien mesure le troisième ?",
+    "choix": [
+     "$6{,}7$ cm",
+     "$7{,}3$ cm",
+     "$10{,}3$ cm",
+     "$27{,}3$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$17 - (4 + 6{,}3) = 17 - 10{,}3 = 6{,}7$ cm.",
+    "src": "Cahier Sésamath 6e, M1 série 2 ex. 16"
+   },
+   {
+    "q": "Quel calcul donne la longueur d’un cercle de diamètre $4$ cm ?",
+    "choix": [
+     "$\\pi \\times 4$",
+     "$2 \\times 4$",
+     "$4 \\times 4$",
+     "$\\pi + 4$"
+    ],
+    "bonne": 0,
+    "expl": "La longueur d’un cercle est égale à $\\pi \\times$ diamètre.",
+    "src": "Cours M1 §3.1 (Cahier Sésamath 6e, M1 À retenir)"
+   },
+   {
+    "q": "Quelle est la valeur arrondie au centième du nombre $\\pi$ ?",
+    "choix": [
+     "$3{,}14$",
+     "$3{,}1$",
+     "$3{,}15$",
+     "$3{,}41$"
+    ],
+    "bonne": 0,
+    "expl": "$\\pi \\approx 3{,}141\\,59$ : arrondi au centième, $3{,}14$.",
+    "src": "Cours M1 §3.1 (Cahier Sésamath 6e, M1 À retenir)"
+   },
+   {
+    "q": "Quelle est la longueur d’un cercle de rayon $3$ cm, au dixième près ?",
+    "choix": [
+     "$18{,}8$ cm",
+     "$9{,}4$ cm",
+     "$28{,}3$ cm",
+     "$6{,}3$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$2 \\times \\pi \\times 3 = 6\\pi \\approx 18{,}8$ cm. Avec $\\pi \\times 3$, on aurait utilisé le rayon au lieu du diamètre.",
+    "src": "Cahier Sésamath 6e, M1 série 2 ex. 5"
+   },
+   {
+    "q": "Une figure est formée d’un rectangle et de deux demi-cercles. Que faut-il additionner pour obtenir son périmètre ?",
+    "choix": [
+     "seulement les longueurs du contour",
+     "toutes les longueurs tracées, même à l’intérieur",
+     "les aires des morceaux",
+     "seulement les deux demi-cercles"
+    ],
+    "bonne": 0,
+    "expl": "Le périmètre est la longueur du contour : un segment intérieur n’en fait pas partie.",
+    "src": "Cahier Sésamath 6e, M1 série 2 ex. 13"
+   },
+   {
+    "q": "Complète avec l’unité qui convient : $3{,}5$ km $= 3\\,500 \\ldots$",
+    "choix": [
+     "m",
+     "dm",
+     "dam",
+     "hm"
+    ],
+    "bonne": 0,
+    "expl": "$1$ km $= 1\\,000$ m, donc $3{,}5$ km $= 3\\,500$ m.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 9"
+   },
+   {
+    "q": "Quelle est la plus courte de ces longueurs ?",
+    "choix": [
+     "$450$ mm",
+     "$45$ dam",
+     "$4\\,500$ cm",
+     "$4{,}5$ km"
+    ],
+    "bonne": 0,
+    "expl": "En mètres : $0{,}45$ ; $450$ ; $45$ ; $4\\,500$. La plus courte est $450$ mm.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 19"
+   },
+   {
+    "q": "Combien vaut $2$ cm $+ 25$ mm ?",
+    "choix": [
+     "$4{,}5$ cm",
+     "$27$ cm",
+     "$27$ mm",
+     "$2{,}25$ cm"
+    ],
+    "bonne": 0,
+    "expl": "On convertit d’abord : $25$ mm $= 2{,}5$ cm, puis $2 + 2{,}5 = 4{,}5$ cm.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 17"
+   },
+   {
+    "q": "Quel est le rapport entre deux unités de longueur qui se suivent dans le tableau (par exemple dm et cm) ?",
+    "choix": [
+     "$10$",
+     "$100$",
+     "$1\\,000$",
+     "$2$"
+    ],
+    "bonne": 0,
+    "expl": "$1$ dm $= 10$ cm : on multiplie ou on divise par $10$ d’une unité à la suivante.",
+    "src": "Cours M1 §1.1 (Cahier Sésamath 6e, M1 À retenir)"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Les préfixes",
+    "texte": "Kilo signifie {{mille|1000|1 000}}, hecto signifie {{cent|100}} et déca signifie {{dix|10}}. Déci, centi et milli signifient dixième, {{centième|centieme}} et millième. Ainsi $1$ km $=$ {{1 000|1000}} m et $1$ mm $=$ {{0,001|0.001}} m.",
+    "expl": "Les préfixes font le lien avec les unités de numération : milliers, centaines, dizaines…",
+    "src": "Cours M1 §1.1 (Cahier Sésamath 6e, M1 série 1 ex. 1)"
+   },
+   {
+    "titre": "Convertir une longueur",
+    "texte": "Pour passer d’une unité à l’unité immédiatement inférieure, on {{multiplie|multiplier}} par $10$. Pour passer à l’unité immédiatement supérieure, on {{divise|diviser}} par $10$. Ainsi $1$ dm $=$ {{10|dix}} cm et $1$ cm $=$ {{0,1|0.1}} dm.",
+    "expl": "Entre deux unités qui se suivent, le rapport est $10$.",
+    "src": "Cours M1 §1.2 (Cahier Sésamath 6e, M1 À retenir)"
+   },
+   {
+    "titre": "Le tableau de conversion",
+    "texte": "Pour convertir $615{,}3$ m en hm, je place le chiffre des unités, $5$, dans la colonne des {{m|mètres|metres}}. Le chiffre des hm est {{6|six}} : il devient le chiffre des unités. Donc $615{,}3$ m $=$ {{6,153|6.153}} hm.",
+    "expl": "Le chiffre placé dans la colonne de l’unité voulue devient le chiffre des unités.",
+    "src": "Cours M1 §1.2 (Cahier Sésamath 6e, M1 série 1 ex. 18)"
+   },
+   {
+    "titre": "Le périmètre",
+    "texte": "Le périmètre d’une figure plane est la longueur de son {{contour}}. Le périmètre d’un polygone est égal à la {{somme}} des longueurs de ses côtés. Pour le calculer, toutes les longueurs doivent être exprimées dans la même {{unité|unite}}.",
+    "expl": "Un segment à l’intérieur de la figure ne compte pas.",
+    "src": "Cours M1 §2.1 et §2.2 (Cahier Sésamath 6e, M1 À retenir)"
+   },
+   {
+    "titre": "Rectangle et carré",
+    "texte": "Le périmètre d’un rectangle de $6$ cm sur $3$ cm est $2 \\times 6 + 2 \\times 3 =$ {{18}} cm. Le périmètre d’un carré de côté $3$ cm est $4 \\times 3 =$ {{12}} cm. Un périmètre est une {{longueur}}, pas une aire.",
+    "expl": "On écrit $18$ cm, et non $18$ cm².",
+    "src": "Cours M1 §2.2 (Cahier Sésamath 6e, M1 série 2 ex. 8)"
+   },
+   {
+    "titre": "Le nombre π",
+    "texte": "Le périmètre d’un cercle est {{proportionnel}} à son diamètre. Le quotient du périmètre par le diamètre se note $\\pi$. Sa valeur arrondie au centième est {{3,14|3.14}}. La longueur d’un cercle est $\\pi \\times$ {{diamètre|diametre}}, ou $2 \\times \\pi \\times$ {{rayon}}.",
+    "expl": "$\\pi$ n’est pas un nombre décimal : $\\pi \\approx 3{,}141\\,59$.",
+    "src": "Cours M1 §3.1 (Cahier Sésamath 6e, M1 À retenir)"
+   },
+   {
+    "titre": "Longueur d’un cercle",
+    "texte": "Pour un cercle de rayon $3$ cm, la longueur est $2 \\times \\pi \\times 3 = 6\\pi$ cm : c’est la valeur {{exacte}}. Sa valeur approchée au dixième est {{18,8|18.8}} cm. Pour le calcul mental, on peut remplacer $\\pi$ par {{3|trois}}.",
+    "expl": "La valeur exacte contient $\\pi$ ; avec $3$, on obtient un ordre de grandeur : $18$ cm.",
+    "src": "Cours M1 §3.1 (Cahier Sésamath 6e, M1 série 2 ex. 5)"
+   },
+   {
+    "titre": "Figures avec des demi-cercles",
+    "texte": "Deux demi-cercles de même diamètre forment un cercle {{entier}}. Avec deux demi-cercles de diamètre $3$ cm, leur longueur totale est $\\pi \\times 3 \\approx$ {{9,42|9.42}} cm.",
+    "expl": "Il reste à ajouter les côtés droits du contour.",
+    "src": "Cours M1 §3.2 (Cahier Sésamath 6e, M1 série 2 ex. 13)"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Quelle liste range ces longueurs de la plus courte à la plus longue ?",
+    "choix": [
+     "$450$ mm ; $4\\,500$ cm ; $45$ dam ; $4{,}5$ km",
+     "$4{,}5$ km ; $45$ dam ; $450$ mm ; $4\\,500$ cm",
+     "$45$ dam ; $450$ mm ; $4{,}5$ km ; $4\\,500$ cm",
+     "$450$ mm ; $45$ dam ; $4\\,500$ cm ; $4{,}5$ km"
+    ],
+    "bonne": 0,
+    "expl": "En mètres : $0{,}45 < 45 < 450 < 4\\,500$. On convertit tout dans la même unité avant de comparer.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 19"
+   },
+   {
+    "q": "Combien vaut $0{,}045$ hm en mètres ?",
+    "choix": [
+     "$4{,}5$ m",
+     "$45$ m",
+     "$0{,}45$ m",
+     "$450$ m"
+    ],
+    "bonne": 0,
+    "expl": "$1$ hm $= 100$ m, donc $0{,}045 \\times 100 = 4{,}5$ m.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 19"
+   },
+   {
+    "q": "Une ligne brisée est formée de segments de $2$ cm ; $0{,}035$ m ; $25$ mm ; $1$ cm et $0{,}335$ dm. Quelle est sa longueur ?",
+    "choix": [
+     "$12{,}35$ cm",
+     "$28{,}37$ cm",
+     "$123{,}5$ cm",
+     "$1{,}235$ cm"
+    ],
+    "bonne": 0,
+    "expl": "En cm : $2 + 3{,}5 + 2{,}5 + 1 + 3{,}35 = 12{,}35$ cm. Additionner sans convertir donne $28{,}37$, ce qui n’a pas de sens.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 17"
+   },
+   {
+    "q": "Dans le rectangle ACEG, le point B est sur [AC] avec AB $= 9$ cm et BC $= 21$ cm ; le point D est sur [CE] avec CD $= 11$ cm et DE $= 9$ cm. Quel est le périmètre de ACEG ?",
+    "choix": [
+     "$100$ cm",
+     "$50$ cm",
+     "$600$ cm",
+     "$68$ cm"
+    ],
+    "bonne": 0,
+    "expl": "AC $= 9 + 21 = 30$ cm et CE $= 11 + 9 = 20$ cm ; $2 \\times 30 + 2 \\times 20 = 100$ cm.",
+    "src": "Cahier Sésamath 6e, M1 série 2 ex. 18"
+   },
+   {
+    "q": "Une figure est bordée par quatre quarts de cercle de rayon $1$ cm. Quel est son périmètre, au centième près ?",
+    "choix": [
+     "$6{,}28$ cm",
+     "$3{,}14$ cm",
+     "$12{,}57$ cm",
+     "$4$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Quatre quarts de cercle font un cercle entier : $2 \\times \\pi \\times 1 \\approx 6{,}28$ cm.",
+    "src": "Cahier Sésamath 6e, M1 série 2 ex. 9"
+   },
+   {
+    "q": "Une figure est formée d’un demi-cercle de diamètre $6{,}4$ cm et de deux demi-cercles de diamètre $3{,}2$ cm. Quel est son périmètre, au dixième près ?",
+    "choix": [
+     "$20{,}1$ cm",
+     "$10{,}1$ cm",
+     "$40{,}2$ cm",
+     "$15{,}1$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Grand demi-cercle : $3{,}2\\pi$ ; les deux petits forment un cercle de diamètre $3{,}2$ : $3{,}2\\pi$. Total : $6{,}4\\pi \\approx 20{,}1$ cm.",
+    "src": "Cahier Sésamath 6e, M1 série 2 ex. 13"
+   },
+   {
+    "q": "Une figure est formée d’un rectangle de $5{,}2$ cm sur $3$ cm et de deux demi-cercles de diamètre $3$ cm posés sur les petits côtés. Quel est son périmètre, au dixième près ?",
+    "choix": [
+     "$19{,}8$ cm",
+     "$25{,}8$ cm",
+     "$29{,}2$ cm",
+     "$15{,}1$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Les deux demi-cercles forment un cercle : $\\pi \\times 3 \\approx 9{,}42$ cm ; on ajoute $2 \\times 5{,}2$. Les côtés de $3$ cm sont à l’intérieur.",
+    "src": "Cahier Sésamath 6e, M1 série 2 ex. 13"
+   },
+   {
+    "q": "Un massif circulaire a un diamètre de $10$ m. On plante $50$ rosiers régulièrement espacés, à $30$ cm du bord. Quelle distance y aura-t-il entre deux plants (au cm près) ?",
+    "choix": [
+     "$59$ cm",
+     "$63$ cm",
+     "$61$ cm",
+     "$30$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Les rosiers sont sur un cercle de diamètre $10 - 2 \\times 0{,}3 = 9{,}4$ m : $\\pi \\times 9{,}4 \\approx 29{,}53$ m ; $29{,}53 \\div 50 \\approx 0{,}59$ m.",
+    "src": "Cours M1 §4.2 (Cahier Sésamath 6e, M1 série 2 ex. 15)"
+   },
+   {
+    "q": "L’équateur est un cercle de rayon $6\\,400$ km environ. Quel est l’ordre de grandeur de sa longueur ?",
+    "choix": [
+     "environ $40\\,000$ km",
+     "environ $20\\,000$ km",
+     "environ $6\\,400$ km",
+     "environ $400\\,000$ km"
+    ],
+    "bonne": 0,
+    "expl": "Avec $3$ pour $\\pi$ : $2 \\times 3 \\times 6\\,400 = 38\\,400$ km, soit environ $40\\,000$ km.",
+    "src": "Cahier Sésamath 6e, M1 série 2 ex. 6"
+   },
+   {
+    "q": "Quelle est la longueur d’un cercle de diamètre $12$ m, au centième près ?",
+    "choix": [
+     "$37{,}70$ m",
+     "$75{,}40$ m",
+     "$18{,}85$ m",
+     "$36$ m"
+    ],
+    "bonne": 0,
+    "expl": "$\\pi \\times 12 \\approx 37{,}70$ m. Avec $2 \\times \\pi \\times 12$, on aurait pris le diamètre pour le rayon.",
+    "src": "Cahier Sésamath 6e, M1 série 2 ex. 3"
+   },
+   {
+    "q": "Quel est le rayon d’un cercle de diamètre $15{,}6$ cm ?",
+    "choix": [
+     "$7{,}8$ cm",
+     "$31{,}2$ cm",
+     "$15{,}6$ cm",
+     "$49{,}01$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Le diamètre est le double du rayon : $15{,}6 \\div 2 = 7{,}8$ cm.",
+    "src": "Cahier Sésamath 6e, M1 série 2 ex. 3"
+   },
+   {
+    "q": "Quelle est la longueur d’un cercle de rayon $7{,}5$ m, au centième près ?",
+    "choix": [
+     "$47{,}12$ m",
+     "$23{,}56$ m",
+     "$15$ m",
+     "$176{,}71$ m"
+    ],
+    "bonne": 0,
+    "expl": "$2 \\times \\pi \\times 7{,}5 = 15\\pi \\approx 47{,}12$ m.",
+    "src": "Cahier Sésamath 6e, M1 série 2 ex. 3"
+   },
+   {
+    "q": "Quelle est la valeur exacte de la longueur d’un cercle de diamètre $7$ cm ?",
+    "choix": [
+     "$7\\pi$ cm",
+     "$14\\pi$ cm",
+     "$3{,}5\\pi$ cm",
+     "$21{,}98$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Longueur $= \\pi \\times 7 = 7\\pi$ cm. La valeur exacte contient $\\pi$ ; $21{,}98$ cm est une valeur approchée (avec $3{,}14$).",
+    "src": "Cahier Sésamath 6e, M1 série 2 ex. 5"
+   },
+   {
+    "q": "Convertis $5{,}725$ km en dam.",
+    "choix": [
+     "$572{,}5$ dam",
+     "$57{,}25$ dam",
+     "$5\\,725$ dam",
+     "$0{,}572\\,5$ dam"
+    ],
+    "bonne": 0,
+    "expl": "$1$ km $= 100$ dam : $5{,}725 \\times 100 = 572{,}5$ dam.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 18"
+   },
+   {
+    "q": "Convertis $130\\,004$ cm en dam.",
+    "choix": [
+     "$130{,}004$ dam",
+     "$1\\,300{,}04$ dam",
+     "$13{,}000\\,4$ dam",
+     "$13\\,000{,}4$ dam"
+    ],
+    "bonne": 0,
+    "expl": "$1$ dam $= 1\\,000$ cm : $130\\,004 \\div 1\\,000 = 130{,}004$ dam.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 18"
+   },
+   {
+    "q": "Combien vaut $12$ hm et $6$ m, exprimé en dam ?",
+    "choix": [
+     "$120{,}6$ dam",
+     "$18$ dam",
+     "$1\\,206$ dam",
+     "$12{,}06$ dam"
+    ],
+    "bonne": 0,
+    "expl": "$12$ hm $= 1\\,200$ m ; $1\\,200 + 6 = 1\\,206$ m $= 120{,}6$ dam.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 18"
+   },
+   {
+    "q": "Un rectangle mesure $1{,}2$ m de long et $45$ cm de large. Quel est son périmètre ?",
+    "choix": [
+     "$330$ cm",
+     "$92{,}4$ cm",
+     "$165$ cm",
+     "$5\\,400$ cm"
+    ],
+    "bonne": 0,
+    "expl": "On convertit d’abord : $1{,}2$ m $= 120$ cm. $2 \\times 120 + 2 \\times 45 = 330$ cm.",
+    "src": "Cours M1 §2.2 « même unité » (Cahier Sésamath 6e, M1 série 2 ex. 8)"
+   },
+   {
+    "q": "Le périmètre d’un triangle est $25{,}5$ cm. Deux de ses côtés mesurent $8{,}2$ cm et $9{,}6$ cm. Combien mesure le troisième ?",
+    "choix": [
+     "$7{,}7$ cm",
+     "$43{,}3$ cm",
+     "$17{,}8$ cm",
+     "$8{,}3$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$8{,}2 + 9{,}6 = 17{,}8$ et $25{,}5 - 17{,}8 = 7{,}7$ cm.",
+    "src": "Cahier Sésamath 6e, M1 série 2 ex. 16"
+   },
+   {
+    "q": "Le périmètre d’un cercle est proportionnel :",
+    "choix": [
+     "à son diamètre",
+     "à son aire",
+     "au nombre de ses côtés",
+     "à rien : cela dépend du cercle"
+    ],
+    "bonne": 0,
+    "expl": "Le quotient périmètre $\\div$ diamètre est le même pour tous les cercles : c’est $\\pi$.",
+    "src": "Cahier Sésamath 6e, M1 série 2 ex. 1"
+   },
+   {
+    "q": "Laquelle de ces longueurs est vraisemblable ?",
+    "choix": [
+     "un nourrisson de $4{,}9$ dm",
+     "un plafond à $250$ m de haut",
+     "deux grandes villes à $391{,}16$ m l’une de l’autre",
+     "un stylo de $14$ dm"
+    ],
+    "bonne": 0,
+    "expl": "$4{,}9$ dm $= 49$ cm : c’est vraisemblable. Les autres sont bien trop grandes ou trop petites.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 4"
+   },
+   {
+    "q": "Combien vaut $3{,}7$ cm en mm ?",
+    "choix": [
+     "$37$ mm",
+     "$0{,}37$ mm",
+     "$370$ mm",
+     "$3{,}7$ mm"
+    ],
+    "bonne": 0,
+    "expl": "Pour passer des cm aux mm, on multiplie par $10$ : $3{,}7 \\times 10 = 37$ mm.",
+    "src": "Cahier Sésamath 6e, M1 série 1 ex. 14"
+   }
+  ]
+ }
+}

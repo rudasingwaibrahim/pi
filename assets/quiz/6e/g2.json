@@ -1,0 +1,883 @@
+{
+ "chapitre": 9,
+ "titre": "Espace",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Combien de sommets a un cube ?",
+    "type": "saisie",
+    "rep": [
+     "8"
+    ],
+    "mode": "num",
+    "expl": "Un cube a $8$ sommets : $4$ sur la face de devant et $4$ sur la face de derrière.",
+    "src": "Cahier Sésamath 6e, G2 série 1 ex. 7"
+   },
+   {
+    "q": "Combien d’arêtes a un cube ?",
+    "type": "saisie",
+    "rep": [
+     "12"
+    ],
+    "mode": "num",
+    "expl": "$4$ arêtes devant, $4$ derrière et $4$ fuyantes : $4+4+4=12$.",
+    "src": "Cahier Sésamath 6e, G2 série 1 ex. 7"
+   },
+   {
+    "q": "Combien de faces a un pavé droit ?",
+    "type": "saisie",
+    "rep": [
+     "6"
+    ],
+    "mode": "num",
+    "expl": "Un pavé droit a $6$ faces, qui sont des rectangles (les faces opposées sont identiques).",
+    "src": "Cahier Sésamath 6e, G2 série 1 ex. 8 ; À retenir"
+   },
+   {
+    "q": "Un prisme droit a pour bases deux triangles. Combien a-t-il de faces ?",
+    "type": "saisie",
+    "rep": [
+     "5"
+    ],
+    "mode": "num",
+    "expl": "$2$ bases et $3$ faces latérales (une par côté du triangle) : $2+3=5$ faces.",
+    "src": "Cahier Sésamath 6e, G2 série 1 ex. 5 (prisme à base triangulaire de la planche 1)"
+   },
+   {
+    "q": "Un prisme droit a pour bases deux pentagones (polygones à 5 côtés). Combien a-t-il de faces ?",
+    "type": "saisie",
+    "rep": [
+     "7"
+    ],
+    "mode": "num",
+    "expl": "$2$ bases et $5$ faces latérales (des rectangles) : $2+5=7$ faces.",
+    "src": "Cahier Sésamath 6e, G2 série 1 ex. 6 (question d de la planche 2)"
+   },
+   {
+    "q": "Un prisme droit a pour bases deux pentagones (polygones à 5 côtés). Combien a-t-il d’arêtes ?",
+    "type": "saisie",
+    "rep": [
+     "15"
+    ],
+    "mode": "num",
+    "expl": "$5$ arêtes sur chaque base et $5$ arêtes latérales : $5+5+5=15$ arêtes.",
+    "src": "Cahier Sésamath 6e, G2 série 1 ex. 6 (question d de la planche 2)"
+   },
+   {
+    "q": "Un prisme droit a pour bases deux pentagones (polygones à 5 côtés). Combien a-t-il de sommets ?",
+    "type": "saisie",
+    "rep": [
+     "10"
+    ],
+    "mode": "num",
+    "expl": "$5$ sommets sur chaque base : $5+5=10$ sommets.",
+    "src": "Cahier Sésamath 6e, G2 série 1 ex. 6 (question d de la planche 2)"
+   },
+   {
+    "q": "Combien de faces a une pyramide dont la base est un carré ?",
+    "type": "saisie",
+    "rep": [
+     "5"
+    ],
+    "mode": "num",
+    "expl": "La base carrée et $4$ faces latérales triangulaires (une par côté de la base) : $1+4=5$ faces.",
+    "src": "Cahier Sésamath 6e, G2 série 1 ex. 6 (compter les faces d'un solide)"
+   },
+   {
+    "q": "Combien de sommets a une pyramide dont la base est un carré ?",
+    "type": "saisie",
+    "rep": [
+     "5"
+    ],
+    "mode": "num",
+    "expl": "Les $4$ sommets de la base et le sommet commun des faces latérales : $4+1=5$ sommets.",
+    "src": "Cahier Sésamath 6e, G2 série 1 ex. 6 (compter les sommets d'un solide)"
+   },
+   {
+    "q": "Combien de carrés forment un patron de cube ?",
+    "type": "saisie",
+    "rep": [
+     "6",
+     "six"
+    ],
+    "mode": "num",
+    "expl": "Un cube a $6$ faces : son patron est formé de $6$ carrés.",
+    "src": "Pi 6e G2, cours 2.3 ; Cahier Sésamath 6e, G2 série 2 ex. 3"
+   },
+   {
+    "q": "Un pavé plein est formé de cubes : $5$ en longueur, $3$ en profondeur et $3$ en hauteur. Combien de cubes ?",
+    "type": "saisie",
+    "rep": [
+     "45"
+    ],
+    "mode": "num",
+    "expl": "Une couche contient $5\\times3=15$ cubes et il y a $3$ couches : $15\\times3=45$ cubes.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 11 a (exemple du cours)"
+   },
+   {
+    "q": "Un pavé plein est formé de cubes : $4$ en longueur, $2$ en profondeur et $2$ en hauteur. Combien de cubes ?",
+    "type": "saisie",
+    "rep": [
+     "16"
+    ],
+    "mode": "num",
+    "expl": "Une couche contient $4\\times2=8$ cubes et il y a $2$ couches : $8\\times2=16$ cubes.",
+    "src": "Pi 6e G2, DS blanc 2 ex. 1 a (Cahier Sésamath 6e, G2 série 2 ex. 11, nombres modifiés)"
+   },
+   {
+    "q": "Combien de petits cubes faut-il pour construire un grand cube de $3$ cubes sur $3$ cubes sur $3$ cubes ?",
+    "type": "saisie",
+    "rep": [
+     "27"
+    ],
+    "mode": "num",
+    "expl": "$3\\times3\\times3=27$ petits cubes : $3$ couches de $9$.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 8 a"
+   },
+   {
+    "q": "Combien de petits cubes faut-il pour construire un grand cube de $4$ cubes sur $4$ cubes sur $4$ cubes ?",
+    "type": "saisie",
+    "rep": [
+     "64"
+    ],
+    "mode": "num",
+    "expl": "$4\\times4\\times4=64$ petits cubes : $4$ couches de $16$.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 12"
+   },
+   {
+    "q": "Un grand cube de $6$ cm d’arête est construit avec des petits cubes de $2$ cm d’arête. Combien de petits cubes faut-il ?",
+    "type": "saisie",
+    "rep": [
+     "27"
+    ],
+    "mode": "num",
+    "expl": "$6\\div2=3$ petits cubes par arête, donc $3\\times3\\times3=27$ petits cubes.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 8 a"
+   },
+   {
+    "q": "Un solide contient $23$ petits cubes. Combien faut-il en ajouter pour obtenir un grand cube de $3$ cubes sur $3$ cubes sur $3$ cubes ?",
+    "type": "saisie",
+    "rep": [
+     "4"
+    ],
+    "mode": "num",
+    "expl": "Le grand cube contient $27$ petits cubes : $27-23=4$.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 8 a"
+   },
+   {
+    "q": "Un assemblage plein est posé sur une table. Vues du dessus, ses colonnes ont pour hauteurs : rangée de devant $3$, $2$ et $1$ cubes ; rangée du milieu $3$, $2$ et $2$ cubes ; rangée du fond $3$, $3$ et $3$ cubes. Combien de cubes compte-t-il ?",
+    "type": "saisie",
+    "rep": [
+     "22"
+    ],
+    "mode": "num",
+    "expl": "Colonne par colonne : $6+7+9=22$ cubes.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 11 b (planche 1 ex. 7)"
+   },
+   {
+    "q": "Un escalier est fait de cubes collés. Vu de profil, il a des colonnes de $4$, $3$, $2$ et $1$ cubes, et il a $4$ cubes de profondeur. Combien de cubes compte-t-il ?",
+    "type": "saisie",
+    "rep": [
+     "40"
+    ],
+    "mode": "num",
+    "expl": "Profil : $4+3+2+1=10$ cubes ; $4$ de profondeur : $10\\times4=40$ cubes.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 10 a"
+   },
+   {
+    "q": "Un escalier est fait de cubes collés. Vu de profil, il a des colonnes de $3$, $2$ et $1$ cubes, et il a $2$ cubes de profondeur. Combien de cubes compte-t-il ?",
+    "type": "saisie",
+    "rep": [
+     "12"
+    ],
+    "mode": "num",
+    "expl": "Profil : $3+2+1=6$ cubes ; $2$ de profondeur : $6\\times2=12$ cubes.",
+    "src": "Pi 6e G2, DS blanc 2 ex. 2 a (Cahier Sésamath 6e, G2 série 2 ex. 10, nombres modifiés)"
+   },
+   {
+    "q": "Sur un dé, la somme des points de deux faces opposées vaut $7$. Quelle face est opposée au $2$ ?",
+    "type": "saisie",
+    "rep": [
+     "5"
+    ],
+    "mode": "num",
+    "expl": "$7-2=5$ : la face $5$ est opposée à la face $2$.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 4 b"
+   },
+   {
+    "q": "Sur un dé, la somme des points de deux faces opposées vaut $7$. Quelle face est opposée au $6$ ?",
+    "type": "saisie",
+    "rep": [
+     "1"
+    ],
+    "mode": "num",
+    "expl": "$7-6=1$ : la face $1$ est opposée à la face $6$.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 4 b"
+   },
+   {
+    "q": "Sur un dé, la somme des points de deux faces opposées vaut $7$. Quelle face est opposée au $4$ ?",
+    "type": "saisie",
+    "rep": [
+     "3"
+    ],
+    "mode": "num",
+    "expl": "$7-4=3$ : la face $3$ est opposée à la face $4$.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 4 b"
+   },
+   {
+    "q": "Un grand cube de $2$ cubes sur $2$ cubes sur $2$ cubes est peint entièrement, puis on décolle les $8$ petits cubes. Combien de faces de petits cubes sont peintes en tout ?",
+    "type": "saisie",
+    "rep": [
+     "24"
+    ],
+    "mode": "num",
+    "expl": "Chaque petit cube est un coin du grand cube : il a $3$ faces peintes. $8\\times3=24$ faces peintes.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 9 b (objet modifié)"
+   },
+   {
+    "q": "Quel solide modélise une boîte de conserve ?",
+    "type": "saisie",
+    "rep": [
+     "cylindre",
+     "un cylindre",
+     "le cylindre",
+     "cylindre de révolution"
+    ],
+    "aff": "un cylindre",
+    "expl": "Ses deux bases sont des disques parallèles de même rayon : c’est un cylindre.",
+    "src": "Pi 6e G2, cours 1.2 ; Cahier Sésamath 6e, G2 série 1 ex. 3"
+   },
+   {
+    "q": "Quel solide modélise un cornet de glace ?",
+    "type": "saisie",
+    "rep": [
+     "cône",
+     "un cône",
+     "le cône",
+     "cône de révolution"
+    ],
+    "aff": "un cône",
+    "expl": "Sa base est un disque et il a un sommet : c’est un cône.",
+    "src": "Pi 6e G2, cours 1.2 ; Cahier Sésamath 6e, G2 série 1 ex. 3"
+   },
+   {
+    "q": "Quel solide modélise une balle de tennis ?",
+    "type": "saisie",
+    "rep": [
+     "boule",
+     "une boule",
+     "la boule",
+     "sphère",
+     "une sphère"
+    ],
+    "aff": "une boule",
+    "expl": "Tous les points d’une boule sont à la même distance du centre, ou moins : c’est une boule.",
+    "src": "Cahier Sésamath 6e, G2 série 1 ex. 4 (planche 1 ex. 2)"
+   },
+   {
+    "q": "Un cylindre est-il un polyèdre ?",
+    "type": "choix",
+    "choix": [
+     "oui",
+     "non"
+    ],
+    "bonne": 1,
+    "expl": "Non : ses bases sont des disques et sa surface latérale est courbe ; un polyèdre n’a que des faces en forme de polygones.",
+    "src": "Cahier Sésamath 6e, G2 série 1 ex. 1 c"
+   },
+   {
+    "q": "Un prisme droit est-il un polyèdre ?",
+    "type": "choix",
+    "choix": [
+     "oui",
+     "non"
+    ],
+    "bonne": 0,
+    "expl": "Oui : ses bases sont des polygones et ses faces latérales des rectangles.",
+    "src": "Cahier Sésamath 6e, G2 série 1 ex. 1 c"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Un polyèdre est un solide dont toutes les faces sont :",
+    "choix": [
+     "des polygones",
+     "des disques",
+     "des carrés",
+     "des surfaces courbes"
+    ],
+    "bonne": 0,
+    "expl": "Définition : toutes les faces d’un polyèdre sont des polygones (pas forcément des carrés).",
+    "src": "Cahier Sésamath 6e, G2 À retenir ; série 1 ex. 1 b"
+   },
+   {
+    "q": "Lequel de ces solides n’est pas un polyèdre ?",
+    "choix": [
+     "le cône",
+     "le cube",
+     "la pyramide",
+     "le prisme droit"
+    ],
+    "bonne": 0,
+    "expl": "Le cône a une base en forme de disque et une surface courbe : ce n’est pas un polyèdre.",
+    "src": "Cahier Sésamath 6e, G2 série 1 ex. 1 c"
+   },
+   {
+    "q": "Les faces latérales d’une pyramide sont :",
+    "choix": [
+     "des triangles qui ont un sommet commun",
+     "des rectangles",
+     "des disques",
+     "des carrés parallèles"
+    ],
+    "bonne": 0,
+    "expl": "Une pyramide a une base (un polygone) et des faces latérales triangulaires qui se rejoignent au sommet.",
+    "src": "Cahier Sésamath 6e, G2 À retenir"
+   },
+   {
+    "q": "Les faces latérales d’un prisme droit sont :",
+    "choix": [
+     "des rectangles",
+     "des triangles qui ont un sommet commun",
+     "des disques",
+     "des pentagones"
+    ],
+    "bonne": 0,
+    "expl": "Un prisme droit a deux bases parallèles et superposables ; ses faces latérales sont des rectangles.",
+    "src": "Cahier Sésamath 6e, G2 À retenir ; série 1 ex. 5"
+   },
+   {
+    "q": "Les deux bases d’un cylindre sont :",
+    "choix": [
+     "deux disques parallèles de même rayon",
+     "deux rectangles",
+     "deux disques de rayons différents",
+     "deux polygones superposables"
+    ],
+    "bonne": 0,
+    "expl": "Le cylindre a deux bases en forme de disques parallèles de même rayon ; sa surface latérale est courbe.",
+    "src": "Cahier Sésamath 6e, G2 À retenir"
+   },
+   {
+    "q": "Dans un polyèdre, une arête est :",
+    "choix": [
+     "un segment où deux faces se coupent",
+     "une surface plane",
+     "un point où des faces se rejoignent",
+     "un polygone"
+    ],
+    "bonne": 0,
+    "expl": "Une face est un polygone, une arête est un segment, un sommet est un point.",
+    "src": "Cahier Sésamath 6e, G2 À retenir ; série 1 ex. 6"
+   },
+   {
+    "q": "Un cube est :",
+    "choix": [
+     "un pavé droit dont les six faces sont des carrés",
+     "un pavé droit qui a huit faces",
+     "un polyèdre dont les faces sont des triangles",
+     "un pavé droit dont les arêtes ont des longueurs différentes"
+    ],
+    "bonne": 0,
+    "expl": "Un cube est un pavé droit particulier : ses $6$ faces sont des carrés, ses $12$ arêtes ont la même longueur.",
+    "src": "Cahier Sésamath 6e, G2 À retenir"
+   },
+   {
+    "q": "En perspective cavalière, comment dessine-t-on les arêtes cachées ?",
+    "choix": [
+     "en pointillés",
+     "on ne les dessine pas",
+     "en traits épais",
+     "en vraie grandeur"
+    ],
+    "bonne": 0,
+    "expl": "Les arêtes cachées sont dessinées en pointillés.",
+    "src": "Pi 6e G2, cours 1.1 ; Cahier Sésamath 6e, G2 série 1 ex. 8"
+   },
+   {
+    "q": "Une brique a la forme :",
+    "choix": [
+     "d’un pavé droit",
+     "d’un cube",
+     "d’une pyramide",
+     "d’un cylindre"
+    ],
+    "bonne": 0,
+    "expl": "Ses $6$ faces sont des rectangles (pas toutes des carrés) : c’est un pavé droit.",
+    "src": "Pi 6e G2, cours 1.2 ; Cahier Sésamath 6e, G2 série 1 ex. 3"
+   },
+   {
+    "q": "Une tente canadienne (deux faces triangulaires à l’avant et à l’arrière, reliées par des rectangles) a la forme :",
+    "choix": [
+     "d’un prisme droit",
+     "d’une pyramide",
+     "d’un cône",
+     "d’un pavé droit"
+    ],
+    "bonne": 0,
+    "expl": "Deux bases triangulaires parallèles et superposables, des faces latérales rectangulaires : c’est un prisme droit.",
+    "src": "Cahier Sésamath 6e, G2 série 1 ex. 4 (planche 1 ex. 2)"
+   },
+   {
+    "q": "Un berlingot est un emballage à quatre faces triangulaires. Il a la forme :",
+    "choix": [
+     "d’une pyramide",
+     "d’un prisme droit",
+     "d’un cube",
+     "d’un cône"
+    ],
+    "bonne": 0,
+    "expl": "Une base triangulaire et trois faces latérales triangulaires qui ont un sommet commun : c’est une pyramide.",
+    "src": "Cahier Sésamath 6e, G2 série 1 ex. 4 (planche 1 ex. 2)"
+   },
+   {
+    "q": "Un pavé plein mesure $5$ cubes de long, $3$ de profondeur et $3$ de haut. Combien contient-il de cubes ?",
+    "choix": [
+     "$45$",
+     "$11$",
+     "$15$",
+     "$30$"
+    ],
+    "bonne": 0,
+    "expl": "Une couche contient $5\\times3=15$ cubes et il y a $3$ couches : $15\\times3=45$. Ne pas oublier les cubes cachés.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 11 a"
+   },
+   {
+    "q": "On veut construire un grand cube plein de $3$ petits cubes sur $3$ sur $3$. Combien de petits cubes faut-il ?",
+    "choix": [
+     "$27$",
+     "$9$",
+     "$18$",
+     "$12$"
+    ],
+    "bonne": 0,
+    "expl": "$3\\times3\\times3=27$ : $3$ couches de $9$ cubes. $9$, c’est une seule couche.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 8 a"
+   },
+   {
+    "q": "Une vue de dessus d’un assemblage de cubes est :",
+    "choix": [
+     "une figure plane où chaque cube visible devient un carré",
+     "un dessin en perspective cavalière",
+     "un patron de l’assemblage",
+     "un dessin où l’on voit les cubes cachés en pointillés"
+    ],
+    "bonne": 0,
+    "expl": "Une vue est ce que l’on voit en regardant bien en face : c’est une figure plane faite de carrés.",
+    "src": "Pi 6e G2, cours 2.2 ; Cahier Sésamath 6e, G2 À retenir"
+   },
+   {
+    "q": "Six carrés alignés forment-ils un patron de cube ?",
+    "choix": [
+     "Non : en pliant, des carrés se superposent",
+     "Oui, toujours",
+     "Oui, si les carrés sont assez grands",
+     "Oui, mais seulement pour un dé"
+    ],
+    "bonne": 0,
+    "expl": "En pliant, $4$ carrés font le tour du cube ; les deux derniers se superposent aux premiers.",
+    "src": "Pi 6e G2, cours 2.3 ; Cahier Sésamath 6e, G2 série 2 ex. 3"
+   },
+   {
+    "q": "Un bloc de $6$ carrés disposés en $2$ rangées de $3$ est-il un patron de cube ?",
+    "choix": [
+     "Non, il ne se replie pas en cube",
+     "Oui, c’est un patron de cube",
+     "Oui, c’est même le seul patron de cube",
+     "Non, car il faudrait $8$ carrés"
+    ],
+    "bonne": 0,
+    "expl": "Un bloc de $2$ sur $3$ (le patron m du cahier) ne se replie pas en cube : il ne fait jamais le tour du cube.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 3 (figure m)"
+   },
+   {
+    "q": "Sur un dé, la somme des points de deux faces opposées vaut $7$. Quelle face est opposée au $3$ ?",
+    "choix": [
+     "le $4$",
+     "le $3$",
+     "le $6$",
+     "le $1$"
+    ],
+    "bonne": 0,
+    "expl": "$7-3=4$ : la face $4$ est opposée à la face $3$.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 4 b"
+   },
+   {
+    "q": "Dans un pavé droit, quatre arêtes relient la face de devant à la face de derrière. Ces quatre arêtes sont :",
+    "choix": [
+     "parallèles et de même longueur",
+     "perpendiculaires entre elles",
+     "de longueurs toutes différentes",
+     "sécantes en un même sommet"
+    ],
+    "bonne": 0,
+    "expl": "Ce sont les arêtes fuyantes : elles sont parallèles et ont la même longueur.",
+    "src": "Cahier Sésamath 6e, G2 série 1 ex. 8 d"
+   },
+   {
+    "q": "Sur un dessin en perspective cavalière d’un prisme droit, une face latérale est dessinée comme un parallélogramme. En réalité, cette face est :",
+    "choix": [
+     "un rectangle",
+     "un parallélogramme non rectangle",
+     "un triangle",
+     "un trapèze"
+    ],
+    "bonne": 0,
+    "expl": "Les faces latérales d’un prisme droit sont des rectangles ; la perspective déforme les angles droits.",
+    "src": "Cahier Sésamath 6e, G2 série 1 ex. 5"
+   },
+   {
+    "q": "Combien de faces a un cube ?",
+    "choix": [
+     "$6$",
+     "$8$",
+     "$12$",
+     "$4$"
+    ],
+    "bonne": 0,
+    "expl": "Un cube a $6$ faces carrées, $12$ arêtes et $8$ sommets : attention à ne pas les confondre.",
+    "src": "Cahier Sésamath 6e, G2 série 1 ex. 7"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Polyèdres",
+    "texte": "Un {{polyèdre|polyedre|un polyèdre}} est un solide dont toutes les faces sont des {{polygones|polygone}}. Deux faces se coupent selon un segment, une {{arête|arete|arêtes}} ; les arêtes se rejoignent en des points, les {{sommets|sommet}}.",
+    "expl": "Une face est une surface (un polygone), une arête est un segment, un sommet est un point.",
+    "src": "Pi 6e G2, cours 1.1 ; Cahier Sésamath 6e, G2 À retenir"
+   },
+   {
+    "titre": "Pavé droit et cube",
+    "texte": "Un pavé droit est un polyèdre dont les {{six|6}} faces sont des {{rectangles|rectangle}}. Un {{cube}} est un pavé droit particulier : ses six faces sont des {{carrés|carres|carré}}.",
+    "expl": "Le cube est un pavé droit particulier, comme le carré est un rectangle particulier.",
+    "src": "Pi 6e G2, cours 1.1 ; Cahier Sésamath 6e, G2 À retenir"
+   },
+   {
+    "titre": "Prisme droit et pyramide",
+    "texte": "Un prisme droit a deux {{bases|base}} : des polygones parallèles et superposables. Ses faces latérales sont des {{rectangles|rectangle}}. Une {{pyramide}} a une seule base ; ses faces latérales sont des {{triangles|triangle}} qui ont un sommet commun.",
+    "expl": "Le pavé droit et le cube sont des prismes droits particuliers.",
+    "src": "Pi 6e G2, cours 1.2 ; Cahier Sésamath 6e, G2 À retenir"
+   },
+   {
+    "titre": "Les solides qui ne sont pas des polyèdres",
+    "texte": "Le {{cylindre}} a deux bases qui sont des disques parallèles de même rayon. Le {{cône|cone}} a une base qui est un disque, et un sommet. Ces deux solides, comme la boule, ne sont pas des {{polyèdres|polyedres|polyèdre}} : leur surface latérale est {{courbe|courbée}}.",
+    "expl": "Un polyèdre n’a que des faces planes en forme de polygones.",
+    "src": "Pi 6e G2, cours 1.2 ; Cahier Sésamath 6e, G2 À retenir"
+   },
+   {
+    "titre": "La perspective cavalière",
+    "texte": "En perspective cavalière, les arêtes cachées sont dessinées en {{pointillés|pointillé|pointilles}}. Les faces de devant sont dessinées en {{vraie grandeur}}. Les arêtes fuyantes, parallèles dans la réalité, restent {{parallèles|parallele|paralleles}} sur le dessin.",
+    "expl": "Sur le dessin, les autres faces sont déformées : un rectangle peut être dessiné comme un parallélogramme.",
+    "src": "Pi 6e G2, cours 1.1 ; Cahier Sésamath 6e, G2 série 1 ex. 5 et ex. 8"
+   },
+   {
+    "titre": "Compter les cubes",
+    "texte": "Pour compter les cubes d’un assemblage, je compte couche par couche, sans oublier les cubes {{cachés|caches|caché}}. Pour un pavé plein de $5$ cubes en longueur, $3$ en largeur et $3$ en hauteur, une couche contient {{15|quinze}} cubes et le pavé en contient {{45}}.",
+    "expl": "$5\\times3=15$ cubes par couche, $3$ couches : $15\\times3=45$ cubes.",
+    "src": "Pi 6e G2, cours 2.1 ; Cahier Sésamath 6e, G2 série 2 ex. 11 a"
+   },
+   {
+    "titre": "Les vues",
+    "texte": "Une {{vue}} est ce que l’on voit d’un assemblage en le regardant bien en face : de devant, du dessus, de gauche ou de droite. C’est une figure {{plane}} : chaque cube visible y devient un {{carré|carre}}.",
+    "expl": "Une vue n’est pas un dessin en perspective : il n’y a ni profondeur ni pointillés.",
+    "src": "Pi 6e G2, cours 2.2 ; Cahier Sésamath 6e, G2 À retenir"
+   },
+   {
+    "titre": "Patron d’un cube",
+    "texte": "Un {{patron}} d’un solide est une figure plane qui permet de fabriquer ce solide par pliage. Un patron de cube est formé de {{6|six}} carrés. Deux faces {{opposées|opposees|opposée}} du cube ne sont jamais côte à côte sur le patron.",
+    "expl": "Exemple : sur un patron de dé, le $1$ et le $6$ ne sont jamais côte à côte.",
+    "src": "Pi 6e G2, cours 2.3 ; Cahier Sésamath 6e, G2 série 2 ex. 3 et ex. 4"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Un prisme droit a pour bases deux pentagones. Combien a-t-il de faces, d’arêtes et de sommets ?",
+    "choix": [
+     "$7$ faces, $15$ arêtes, $10$ sommets",
+     "$7$ faces, $10$ arêtes, $15$ sommets",
+     "$5$ faces, $15$ arêtes, $10$ sommets",
+     "$6$ faces, $12$ arêtes, $8$ sommets"
+    ],
+    "bonne": 0,
+    "expl": "$2$ bases et $5$ faces latérales : $7$ faces. $5+5+5=15$ arêtes. $5+5=10$ sommets.",
+    "src": "Cahier Sésamath 6e, G2 série 1 ex. 6 (question d de la planche 2)"
+   },
+   {
+    "q": "Une pyramide a pour base un carré. Combien a-t-elle de faces, d’arêtes et de sommets ?",
+    "choix": [
+     "$5$ faces, $8$ arêtes, $5$ sommets",
+     "$4$ faces, $8$ arêtes, $4$ sommets",
+     "$5$ faces, $5$ arêtes, $8$ sommets",
+     "$6$ faces, $12$ arêtes, $8$ sommets"
+    ],
+    "bonne": 0,
+    "expl": "Faces : la base et $4$ triangles, soit $5$. Arêtes : $4$ sur la base et $4$ vers le sommet, soit $8$. Sommets : $4+1=5$.",
+    "src": "Cahier Sésamath 6e, G2 série 1 ex. 6 (compter faces, arêtes, sommets)"
+   },
+   {
+    "q": "Laquelle de ces figures de $6$ carrés est un patron de cube ?",
+    "choix": [
+     "une ligne de $4$ carrés, avec un carré au-dessus du 2e et un carré au-dessous du 3e",
+     "une ligne de $4$ carrés, avec un carré au-dessus du 1er et un carré au-dessus du 2e",
+     "six carrés alignés",
+     "un rectangle de $2$ rangées de $3$ carrés"
+    ],
+    "bonne": 0,
+    "expl": "Seule la première se replie en cube. La deuxième contient un bloc de $2$ sur $2$ : des faces se superposent.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 3 (figures décrites en mots)"
+   },
+   {
+    "q": "Laquelle de ces figures de $6$ carrés n’est pas un patron de cube ?",
+    "choix": [
+     "une ligne de $4$ carrés, avec un carré au-dessus du 1er et un carré au-dessus du 4e",
+     "une ligne de $4$ carrés, avec un carré au-dessus du 2e et un carré au-dessous du 2e",
+     "une ligne de $4$ carrés, avec un carré au-dessus du 1er et un carré au-dessous du 4e",
+     "une ligne de $4$ carrés, avec un carré au-dessus du 2e et un carré au-dessous du 3e"
+    ],
+    "bonne": 0,
+    "expl": "Les deux carrés du même côté, au-dessus du 1er et du 4e, se superposent une fois pliés (ils forment tous deux le dessus).",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 3 ; DS blanc 1 ex. 3 (figure d)"
+   },
+   {
+    "q": "On pose un dé sur une table : la face $3$ est dessus et la face $1$ est devant. Quelles faces sont dessous et derrière ?",
+    "choix": [
+     "$4$ dessous et $6$ derrière",
+     "$6$ dessous et $4$ derrière",
+     "$4$ dessous et $1$ derrière",
+     "$3$ dessous et $6$ derrière"
+    ],
+    "bonne": 0,
+    "expl": "Faces opposées : $7-3=4$ est sous le $3$ et $7-1=6$ est derrière le $1$.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 4 b"
+   },
+   {
+    "q": "Un escalier de $4$ marches est fait de cubes collés. Vu de profil, il a des colonnes de $4$, $3$, $2$ et $1$ cubes ; il a $4$ cubes de profondeur. Combien de cubes compte-t-il ?",
+    "choix": [
+     "$40$",
+     "$10$",
+     "$16$",
+     "$64$"
+    ],
+    "bonne": 0,
+    "expl": "De profil : $4+3+2+1=10$ cubes. Il y a $4$ rangées comme celle-ci : $10\\times4=40$ cubes.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 10 a"
+   },
+   {
+    "q": "Un escalier semblable a $10$ marches et $4$ cubes de profondeur (de profil : $10$, $9$, …, $1$ cubes). Combien de cubes faut-il ?",
+    "choix": [
+     "$220$",
+     "$55$",
+     "$40$",
+     "$400$"
+    ],
+    "bonne": 0,
+    "expl": "De profil : $1+2+\\dots+10=55$ cubes, puis $55\\times4=220$ cubes.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 10 d"
+   },
+   {
+    "q": "Un escalier de cubes a, de profil, des colonnes de $3$, $2$ et $1$ cubes, et $2$ cubes de profondeur. On vernit les deux côtés en forme d’escalier, le dessus et le devant de chaque marche. Combien de faces carrées sont vernies ?",
+    "choix": [
+     "$24$",
+     "$12$",
+     "$18$",
+     "$36$"
+    ],
+    "bonne": 0,
+    "expl": "Deux côtés : $6+6=12$ faces ; dessus des marches : $3\\times2=6$ ; devant des marches : $3\\times2=6$. Total : $24$ faces.",
+    "src": "Pi 6e G2, DS blanc 2 ex. 2 b (Cahier Sésamath 6e, G2 série 2 ex. 10 b, nombres modifiés)"
+   },
+   {
+    "q": "Il faut vernir $52$ faces carrées de $40$ cm de côté (chacune mesure $0{,}16$ m²), en deux couches. Un pot de vernis couvre $15$ m². Combien de pots faut-il ?",
+    "choix": [
+     "$2$",
+     "$1$",
+     "$3$",
+     "$4$"
+    ],
+    "bonne": 0,
+    "expl": "Une couche : $52\\times0{,}16=8{,}32$ m² ; deux couches : $16{,}64$ m². Un pot ne suffit pas ($15$ m²), deux pots suffisent.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 10 c"
+   },
+   {
+    "q": "Un assemblage plein est posé sur une table. Vues du dessus, ses colonnes ont pour hauteurs : rangée de devant $1$, $1$ et $1$ cubes ; rangée du milieu $2$ et $1$ cubes ; rangée du fond $3$ et $2$ cubes. Combien de cubes compte-t-il ?",
+    "choix": [
+     "$11$",
+     "$7$",
+     "$8$",
+     "$15$"
+    ],
+    "bonne": 0,
+    "expl": "Colonne par colonne : $3+3+5=11$ cubes. $7$, c’est le nombre de colonnes (la vue de dessus).",
+    "src": "Pi 6e G2, DS blanc 2 ex. 1 b (Cahier Sésamath 6e, G2 série 2 ex. 11, nombres modifiés)"
+   },
+   {
+    "q": "Un solide plein est formé de colonnes de cubes de hauteurs : rangée de devant $1$, $1$, $1$ ; rangée du milieu $2$, $2$, $1$ ; rangée du fond $3$, $2$, $1$. Combien de cubes faut-il ajouter pour obtenir un grand cube de $3$ cubes sur $3$ cubes sur $3$ cubes ?",
+    "choix": [
+     "$13$",
+     "$14$",
+     "$18$",
+     "$9$"
+    ],
+    "bonne": 0,
+    "expl": "Le solide a $3+5+6=14$ cubes ; le grand cube en a $27$ : $27-14=13$.",
+    "src": "Pi 6e G2, DM 2 ex. 2 (Cahier Sésamath 6e, G2 série 2 ex. 8, nombres modifiés)"
+   },
+   {
+    "q": "Un solide plein est formé de colonnes de cubes de hauteurs : rangée de devant $3$, $3$, $1$ ; rangée du milieu $3$, $2$, $2$ ; rangée du fond $3$, $3$, $3$. Combien contient-il de cubes ?",
+    "choix": [
+     "$23$",
+     "$9$",
+     "$27$",
+     "$21$"
+    ],
+    "bonne": 0,
+    "expl": "$7+7+9=23$ cubes. $9$, c’est seulement le nombre de colonnes.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 8 b (planche 2 ex. 4)"
+   },
+   {
+    "q": "Le solide plein précédent (devant $1$, $1$, $1$ ; milieu $2$, $2$, $1$ ; fond $3$, $2$, $1$, de gauche à droite) est vu de face. Combien de carrés compte sa vue de face ?",
+    "choix": [
+     "$6$",
+     "$3$",
+     "$9$",
+     "$14$"
+    ],
+    "bonne": 0,
+    "expl": "De face, on voit pour chaque colonne la pile la plus haute : $3$, $2$ et $1$ cubes, soit $6$ carrés.",
+    "src": "Pi 6e G2, DM 2 ex. 3 (Cahier Sésamath 6e, G2 série 2 ex. 9 d-e, figure modifiée)"
+   },
+   {
+    "q": "Un assemblage de $7$ cubes posé sur une table a une vue de dessus formée de $6$ carrés. Chaque colonne a $1$ ou $2$ cubes. Combien de colonnes ont $2$ cubes ?",
+    "choix": [
+     "$1$",
+     "$2$",
+     "$6$",
+     "$7$"
+    ],
+    "bonne": 0,
+    "expl": "$6$ carrés vus du dessus : $6$ colonnes. Elles contiennent $7$ cubes, donc une seule colonne a $2$ cubes.",
+    "src": "Pi 6e G2, cours 2.2 ; Cahier Sésamath 6e, G2 À retenir (méthode : les vues)"
+   },
+   {
+    "q": "Un grand cube est formé de $4$ petits cubes sur $4$ sur $4$. Combien de petits cubes sont complètement cachés à l’intérieur (on ne les voit d’aucun côté) ?",
+    "choix": [
+     "$8$",
+     "$16$",
+     "$4$",
+     "$27$"
+    ],
+    "bonne": 0,
+    "expl": "Sans la couche extérieure, il reste un cube de $2$ sur $2$ sur $2$ : $2\\times2\\times2=8$ petits cubes.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 12 b"
+   },
+   {
+    "q": "Un grand cube de $3$ cubes sur $3$ sur $3$ est peint entièrement, puis on décolle les $27$ petits cubes. Combien de faces de petits cubes sont peintes ?",
+    "choix": [
+     "$54$",
+     "$27$",
+     "$36$",
+     "$162$"
+    ],
+    "bonne": 0,
+    "expl": "Chaque face du grand cube est formée de $9$ faces de petits cubes : $6\\times9=54$.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 9 b (objet modifié)"
+   },
+   {
+    "q": "Même grand cube peint ($27$ petits cubes, $54$ faces peintes). Combien de faces de petits cubes sont restées blanches ?",
+    "choix": [
+     "$108$",
+     "$54$",
+     "$27$",
+     "$162$"
+    ],
+    "bonne": 0,
+    "expl": "Les $27$ petits cubes ont $27\\times6=162$ faces, dont $54$ peintes : $162-54=108$.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 9 c (objet modifié)"
+   },
+   {
+    "q": "Un grand cube de $3$ cubes sur $3$ sur $3$ est peint entièrement. Combien de petits cubes n’ont aucune face peinte ?",
+    "choix": [
+     "$1$",
+     "$0$",
+     "$9$",
+     "$8$"
+    ],
+    "bonne": 0,
+    "expl": "Seul le petit cube du centre est caché de tous les côtés : $1$ cube.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 12 b (cube modifié)"
+   },
+   {
+    "q": "Dans un cube, combien d’arêtes ont la même longueur qu’une arête donnée (sans compter celle-ci) ?",
+    "choix": [
+     "$11$",
+     "$3$",
+     "$4$",
+     "$12$"
+    ],
+    "bonne": 0,
+    "expl": "Dans un cube, les $12$ arêtes ont la même longueur : les $11$ autres arêtes conviennent.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 2 c"
+   },
+   {
+    "q": "Sur un dessin en perspective cavalière d’un cube, combien d’arêtes sont cachées (en pointillés) ?",
+    "choix": [
+     "$3$",
+     "$0$",
+     "$4$",
+     "$6$"
+    ],
+    "bonne": 0,
+    "expl": "Les $3$ arêtes qui partent du sommet caché (en bas, au fond) sont cachées.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 2 d"
+   },
+   {
+    "q": "Dans un cube, combien de faces sont perpendiculaires à une face donnée ?",
+    "choix": [
+     "$4$",
+     "$1$",
+     "$2$",
+     "$5$"
+    ],
+    "bonne": 0,
+    "expl": "Une seule face lui est parallèle (la face opposée) ; les $4$ autres lui sont perpendiculaires.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 2 a-b"
+   },
+   {
+    "q": "Un pavé droit a des arêtes de $2$ cm, $3$ cm et $5$ cm. Combien de ses faces sont des rectangles de $3$ cm sur $5$ cm ?",
+    "choix": [
+     "$2$",
+     "$1$",
+     "$4$",
+     "$6$"
+    ],
+    "bonne": 0,
+    "expl": "Les faces opposées d’un pavé droit sont identiques : $2$ faces de $3$ sur $5$, $2$ de $2$ sur $3$, $2$ de $2$ sur $5$.",
+    "src": "Cahier Sésamath 6e, G2 série 1 ex. 8 c"
+   },
+   {
+    "q": "On pose un cube sur une table et on le regarde de façon à voir trois de ses faces. Combien de faces sont cachées ?",
+    "choix": [
+     "$3$",
+     "$1$",
+     "$2$",
+     "$4$"
+    ],
+    "bonne": 0,
+    "expl": "Le cube a $6$ faces : on en voit $3$, il en reste $6-3=3$ cachées (dont celle posée sur la table).",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 2 e"
+   }
+  ]
+ }
+}

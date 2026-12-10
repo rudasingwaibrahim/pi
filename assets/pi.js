@@ -1,5 +1,6 @@
 /* assets/pi.js — π Pi : progression sur l'appareil (localStorage « pi-prog », rien n'est envoyé) et jeu-quiz des chapitres.
-   Page de chapitre : cases des étapes, objectifs « Je sais… », quiz avec Nomi (étoiles, meilleur score).
+   Page de chapitre : cases des étapes, objectifs « Je sais… », quiz avec Nomi (étoiles, meilleur score),
+   rappel du QCM final réussi (clé « qf », écrite par assets/pi-quiz.js, qui envoie l'événement « pi-prog »).
    Page de niveau : rappel discret de l'avancement de chaque chapitre prêt. */
 (function () {
   'use strict';
@@ -34,6 +35,16 @@
   }
   objs.forEach(function (o, i) { o.checked = !!(etat.o && etat.o[i]); o.addEventListener('change', majBilan); });
   if (objs.length) majBilan();
+  var qf = ch.querySelector('[data-pi-qf]');
+  function majQf() {
+    if (!qf) return;
+    var ok = !!chap(url).qf;
+    qf.hidden = !ok;
+    qf.textContent = ok ? '✓ QCM final réussi\u202f! Tu as validé l’entraînement interactif de ce chapitre.' : '';
+  }
+  majQf();
+  d.addEventListener('pi-prog', majQf);
+  window.addEventListener('storage', function (e) { if (e.key === CLE) majQf(); });
 
   /* ---------- Quiz ---------- */
   var box = ch.querySelector('[data-pi-quiz]'); if (!box) return;

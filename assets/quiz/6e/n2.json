@@ -1,0 +1,849 @@
+{
+ "chapitre": 2,
+ "titre": "Fractions",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Écris la valeur exacte du quotient de $25$ par $7$ (écris une fraction avec la barre /).",
+    "type": "saisie",
+    "rep": [
+     "25/7"
+    ],
+    "mode": "num",
+    "aff": "$\\dfrac{25}{7}$",
+    "expl": "La division ne « tombe pas juste », mais la fraction $\\dfrac{25}{7}$ donne la valeur exacte.",
+    "src": "Cahier Sésamath 6e, N2 série 2 ex. 1"
+   },
+   {
+    "q": "Par quel nombre faut-il multiplier $5$ pour obtenir $2$ ? (écris une fraction avec la barre /)",
+    "type": "saisie",
+    "rep": [
+     "2/5",
+     "0,4",
+     "0.4"
+    ],
+    "mode": "num",
+    "aff": "$\\dfrac{2}{5}$",
+    "expl": "$5 \\times \\dfrac{2}{5} = 2$ : c’est la définition du quotient de $2$ par $5$.",
+    "src": "Cahier Sésamath 6e, N2 série 2 ex. 5"
+   },
+   {
+    "q": "Complète : $68 \\times \\dfrac{\\ldots}{68} = 12$.",
+    "type": "saisie",
+    "rep": [
+     "12"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{12}{68}$ est le nombre qui, multiplié par $68$, donne $12$.",
+    "src": "Cahier Sésamath 6e, N2 série 2 ex. 7"
+   },
+   {
+    "q": "Complète : $\\dfrac{57}{90} \\times \\ldots = 114$.",
+    "type": "saisie",
+    "rep": [
+     "180"
+    ],
+    "mode": "num",
+    "expl": "$114 = 57 \\times 2$ : il faut multiplier par $90 \\times 2 = 180$, car $\\dfrac{57}{90} \\times 90 = 57$.",
+    "src": "Cahier Sésamath 6e, N2 série 2 ex. 7"
+   },
+   {
+    "q": "Calcule $\\dfrac{70}{5}$.",
+    "type": "saisie",
+    "rep": [
+     "14"
+    ],
+    "mode": "num",
+    "expl": "$70 \\div 5 = 14$ : cette fraction est un nombre entier.",
+    "src": "Cahier Sésamath 6e, N2 série 2 ex. 24"
+   },
+   {
+    "q": "Donne l’écriture décimale de $\\dfrac{29}{5}$.",
+    "type": "saisie",
+    "rep": [
+     "5,8",
+     "5.8"
+    ],
+    "mode": "num",
+    "aff": "$5{,}8$",
+    "expl": "$29 \\div 5 = 5{,}8$. Vérification : $5 \\times 5{,}8 = 29$.",
+    "src": "Cahier Sésamath 6e, N2 série 2 ex. 27"
+   },
+   {
+    "q": "Donne l’écriture décimale de $\\dfrac{3}{4}$.",
+    "type": "saisie",
+    "rep": [
+     "0,75",
+     "0.75"
+    ],
+    "mode": "num",
+    "aff": "$0{,}75$",
+    "expl": "À connaître par cœur : $\\dfrac{3}{4} = 0{,}75$.",
+    "src": "Cahier Sésamath 6e, N2 série 1 (automatismes)"
+   },
+   {
+    "q": "Donne l’écriture décimale de $\\dfrac{3}{2}$.",
+    "type": "saisie",
+    "rep": [
+     "1,5",
+     "1.5"
+    ],
+    "mode": "num",
+    "aff": "$1{,}5$",
+    "expl": "$\\dfrac{3}{2} = 1 + \\dfrac{1}{2} = 1{,}5$.",
+    "src": "Cahier Sésamath 6e, N2 série 1 (automatismes)"
+   },
+   {
+    "q": "Complète : $\\dfrac{8}{3} = \\ldots + \\dfrac{2}{3}$.",
+    "type": "saisie",
+    "rep": [
+     "2"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{8}{3} = \\dfrac{6}{3} + \\dfrac{2}{3} = 2 + \\dfrac{2}{3}$ : c’est l’écriture mixte.",
+    "src": "Cahier Sésamath 6e, N2 série 1 ex. 9"
+   },
+   {
+    "q": "Complète avec un entier : $\\ldots < \\dfrac{100}{3} < 34$.",
+    "type": "saisie",
+    "rep": [
+     "33"
+    ],
+    "mode": "num",
+    "expl": "$100 = 3 \\times 33 + 1$, donc $\\dfrac{100}{3} = 33 + \\dfrac{1}{3}$ : il est entre $33$ et $34$.",
+    "src": "Cahier Sésamath 6e, N2 série 4 ex. 15"
+   },
+   {
+    "q": "Calcule les trois quarts de $36$.",
+    "type": "saisie",
+    "rep": [
+     "27"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{3}{4} \\times 36 = (36 \\div 4) \\times 3 = 9 \\times 3 = 27$.",
+    "src": "Cahier Sésamath 6e, N2 série 3 ex. 2"
+   },
+   {
+    "q": "Calcule le tiers de $48$.",
+    "type": "saisie",
+    "rep": [
+     "16"
+    ],
+    "mode": "num",
+    "expl": "Le tiers, c’est $\\dfrac{1}{3}$ : $48 \\div 3 = 16$.",
+    "src": "Cahier Sésamath 6e, N2 série 3 ex. 2"
+   },
+   {
+    "q": "Calcule les deux tiers de $15$.",
+    "type": "saisie",
+    "rep": [
+     "10"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{2}{3} \\times 15 = (15 \\div 3) \\times 2 = 5 \\times 2 = 10$.",
+    "src": "Cahier Sésamath 6e, N2 série 3 ex. 2"
+   },
+   {
+    "q": "Calcule les trois demis de $12$.",
+    "type": "saisie",
+    "rep": [
+     "18"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{3}{2} \\times 12 = (12 \\div 2) \\times 3 = 6 \\times 3 = 18$.",
+    "src": "Cahier Sésamath 6e, N2 série 3 ex. 2"
+   },
+   {
+    "q": "Calcule $\\dfrac{3}{4} \\times 16$.",
+    "type": "saisie",
+    "rep": [
+     "12"
+    ],
+    "mode": "num",
+    "expl": "$16$ est divisible par $4$ : $3 \\times (16 \\div 4) = 3 \\times 4 = 12$.",
+    "src": "Cahier Sésamath 6e, N2 série 5 ex. 10"
+   },
+   {
+    "q": "Complète : $\\dfrac{7}{3} = \\dfrac{\\ldots}{6}$.",
+    "type": "saisie",
+    "rep": [
+     "14"
+    ],
+    "mode": "num",
+    "expl": "On multiplie le numérateur et le dénominateur par $2$ : $\\dfrac{7 \\times 2}{3 \\times 2} = \\dfrac{14}{6}$.",
+    "src": "Cahier Sésamath 6e, N2 série 4 ex. 5"
+   },
+   {
+    "q": "Complète : $\\dfrac{3}{4} = \\dfrac{\\ldots}{100}$.",
+    "type": "saisie",
+    "rep": [
+     "75"
+    ],
+    "mode": "num",
+    "expl": "$4 \\times 25 = 100$, donc $\\dfrac{3}{4} = \\dfrac{3 \\times 25}{4 \\times 25} = \\dfrac{75}{100}$.",
+    "src": "Cahier Sésamath 6e, N2 série 4 ex. 5"
+   },
+   {
+    "q": "Simplifie $\\dfrac{27}{30}$ en divisant par $3$ (écris une fraction avec la barre /).",
+    "type": "saisie",
+    "rep": [
+     "9/10"
+    ],
+    "aff": "$\\dfrac{9}{10}$",
+    "expl": "$\\dfrac{27 \\div 3}{30 \\div 3} = \\dfrac{9}{10}$.",
+    "src": "Cahier Sésamath 6e, N2 série 3 ex. 13"
+   },
+   {
+    "q": "Calcule $\\dfrac{3}{7} + \\dfrac{5}{7}$ (écris une fraction avec la barre /).",
+    "type": "saisie",
+    "rep": [
+     "8/7"
+    ],
+    "mode": "num",
+    "aff": "$\\dfrac{8}{7}$",
+    "expl": "Même dénominateur : on additionne les numérateurs et on garde le dénominateur $7$.",
+    "src": "Cahier Sésamath 6e, N2 série 5 ex. 2"
+   },
+   {
+    "q": "Calcule $\\dfrac{7}{6} + \\dfrac{2}{3}$ (écris une fraction avec la barre /).",
+    "type": "saisie",
+    "rep": [
+     "11/6"
+    ],
+    "mode": "num",
+    "aff": "$\\dfrac{11}{6}$",
+    "expl": "$\\dfrac{2}{3} = \\dfrac{4}{6}$, donc $\\dfrac{7}{6} + \\dfrac{4}{6} = \\dfrac{11}{6}$.",
+    "src": "Cahier Sésamath 6e, N2 série 5 ex. 4"
+   },
+   {
+    "q": "Calcule $2 + \\dfrac{1}{3}$ (écris une fraction avec la barre /).",
+    "type": "saisie",
+    "rep": [
+     "7/3"
+    ],
+    "mode": "num",
+    "aff": "$\\dfrac{7}{3}$",
+    "expl": "$2 = \\dfrac{6}{3}$, donc $2 + \\dfrac{1}{3} = \\dfrac{6}{3} + \\dfrac{1}{3} = \\dfrac{7}{3}$.",
+    "src": "Cahier Sésamath 6e, N2 série 5 ex. 6"
+   },
+   {
+    "q": "Calcule $1 - \\dfrac{1}{4}$ (écris une fraction avec la barre /).",
+    "type": "saisie",
+    "rep": [
+     "3/4",
+     "0,75",
+     "0.75"
+    ],
+    "mode": "num",
+    "aff": "$\\dfrac{3}{4}$",
+    "expl": "$1 = \\dfrac{4}{4}$, donc $1 - \\dfrac{1}{4} = \\dfrac{3}{4}$.",
+    "src": "Cours N2 §1.1, à connaître (Cahier Sésamath 6e, N2 série 1)"
+   },
+   {
+    "q": "Calcule $15\\,\\%$ de $40$.",
+    "type": "saisie",
+    "rep": [
+     "6"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{15}{100} \\times 40 = \\dfrac{600}{100} = 6$.",
+    "src": "Cahier Sésamath 6e, N2 série 6 ex. 26"
+   },
+   {
+    "q": "Dans une classe de $25$ élèves, il y a $10$ filles. Complète : il y a $\\ldots\\,\\%$ de filles.",
+    "type": "saisie",
+    "rep": [
+     "40",
+     "40 %"
+    ],
+    "mode": "num",
+    "aff": "$40$",
+    "expl": "$25 \\times 4 = 100$, donc $10 \\times 4 = 40$ : il y a $40\\,\\%$ de filles.",
+    "src": "Cahier Sésamath 6e, N2 série 6 ex. 12"
+   },
+   {
+    "q": "Calcule $50\\,\\%$ de $60$.",
+    "type": "saisie",
+    "rep": [
+     "30"
+    ],
+    "mode": "num",
+    "expl": "$50\\,\\%$, c’est la moitié : $60 \\div 2 = 30$.",
+    "src": "Cahier Sésamath 6e, N2 série 6 ex. 5"
+   },
+   {
+    "q": "Calcule $10\\,\\%$ de $250$.",
+    "type": "saisie",
+    "rep": [
+     "25"
+    ],
+    "mode": "num",
+    "expl": "$10\\,\\%$, c’est le dixième : $250 \\div 10 = 25$.",
+    "src": "Cahier Sésamath 6e, N2 série 6 ex. 5"
+   },
+   {
+    "q": "Lilas écrit $\\dfrac{1}{3} = 0{,}33$. A-t-elle raison ?",
+    "type": "choix",
+    "choix": [
+     "Oui : c’est la valeur exacte",
+     "Non : $0{,}33$ est une valeur approchée"
+    ],
+    "bonne": 1,
+    "expl": "$0{,}33 \\times 3 = 0{,}99$ et non $1$ : $\\dfrac{1}{3}$ n’est pas un nombre décimal.",
+    "src": "Cahier Sésamath 6e, N2 série 2 ex. 25"
+   },
+   {
+    "q": "Compare $\\dfrac{5}{8}$ et $\\dfrac{5}{6}$.",
+    "type": "choix",
+    "choix": [
+     "$\\dfrac{5}{8} < \\dfrac{5}{6}$",
+     "$\\dfrac{5}{8} > \\dfrac{5}{6}$",
+     "$\\dfrac{5}{8} = \\dfrac{5}{6}$"
+    ],
+    "bonne": 0,
+    "expl": "Même numérateur : la fraction qui a le plus grand dénominateur est la plus petite (des huitièmes sont plus petits que des sixièmes).",
+    "src": "Cahier Sésamath 6e, N2 série 4 ex. 13"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Par quel nombre faut-il multiplier $5$ pour obtenir $2$ ?",
+    "choix": [
+     "$\\dfrac{2}{5}$",
+     "$\\dfrac{5}{2}$",
+     "$3$",
+     "$\\dfrac{1}{5}$"
+    ],
+    "bonne": 0,
+    "expl": "$5 \\times \\dfrac{2}{5} = 2$.",
+    "src": "Cahier Sésamath 6e, N2 série 2 ex. 5"
+   },
+   {
+    "q": "Quelle est la valeur exacte du quotient de $25$ par $7$ ?",
+    "choix": [
+     "$\\dfrac{25}{7}$",
+     "$3{,}57$",
+     "$3{,}5$",
+     "$\\dfrac{7}{25}$"
+    ],
+    "bonne": 0,
+    "expl": "$25 \\div 7 = 3{,}571\\ldots$ ne s’arrête pas : seule la fraction $\\dfrac{25}{7}$ est exacte.",
+    "src": "Cahier Sésamath 6e, N2 série 2 ex. 1"
+   },
+   {
+    "q": "Laquelle de ces fractions n’est pas un nombre décimal ?",
+    "choix": [
+     "$\\dfrac{1}{3}$",
+     "$\\dfrac{3}{4}$",
+     "$\\dfrac{7}{25}$",
+     "$\\dfrac{9}{4}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{1}{3} = 0{,}333\\ldots$ ne s’arrête jamais. Les autres valent $0{,}75$ ; $0{,}28$ ; $2{,}25$.",
+    "src": "Cahier Sésamath 6e, N2 série 2 ex. 26"
+   },
+   {
+    "q": "Comment s’écrit $\\dfrac{22}{9}$ sous la forme d’un entier et d’une fraction plus petite que $1$ ?",
+    "choix": [
+     "$2 + \\dfrac{4}{9}$",
+     "$2 + \\dfrac{2}{9}$",
+     "$4 + \\dfrac{2}{9}$",
+     "$22 + \\dfrac{1}{9}$"
+    ],
+    "bonne": 0,
+    "expl": "$22 = 9 \\times 2 + 4$, donc $\\dfrac{22}{9} = \\dfrac{18}{9} + \\dfrac{4}{9} = 2 + \\dfrac{4}{9}$.",
+    "src": "Cahier Sésamath 6e, N2 série 1 ex. 9"
+   },
+   {
+    "q": "Combien valent les trois quarts de $20$ ?",
+    "choix": [
+     "$15$",
+     "$5$",
+     "$60$",
+     "$17$"
+    ],
+    "bonne": 0,
+    "expl": "$(20 \\div 4) \\times 3 = 5 \\times 3 = 15$. On divise par le dénominateur, pas par le numérateur.",
+    "src": "Cahier Sésamath 6e, N2 série 3 ex. 2"
+   },
+   {
+    "q": "Quelle fraction est égale à $\\dfrac{18}{24}$ ?",
+    "choix": [
+     "$\\dfrac{3}{4}$",
+     "$\\dfrac{2}{3}$",
+     "$\\dfrac{9}{16}$",
+     "$\\dfrac{6}{12}$"
+    ],
+    "bonne": 0,
+    "expl": "On divise le numérateur et le dénominateur par $6$ : $\\dfrac{18 \\div 6}{24 \\div 6} = \\dfrac{3}{4}$.",
+    "src": "Cahier Sésamath 6e, N2 série 4 ex. 7"
+   },
+   {
+    "q": "Quelle comparaison est juste ?",
+    "choix": [
+     "$\\dfrac{5}{8} < \\dfrac{5}{6}$",
+     "$\\dfrac{5}{8} > \\dfrac{5}{6}$",
+     "$\\dfrac{5}{8} = \\dfrac{5}{6}$",
+     "$\\dfrac{7}{9} < \\dfrac{5}{9}$"
+    ],
+    "bonne": 0,
+    "expl": "Même numérateur : ordre inverse des dénominateurs, donc $\\dfrac{5}{8} < \\dfrac{5}{6}$.",
+    "src": "Cahier Sésamath 6e, N2 série 4 ex. 13"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{2}{3} + \\dfrac{1}{6}$ ?",
+    "choix": [
+     "$\\dfrac{5}{6}$",
+     "$\\dfrac{3}{9}$",
+     "$\\dfrac{3}{6}$",
+     "$\\dfrac{2}{6}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{2}{3} = \\dfrac{4}{6}$, donc $\\dfrac{4}{6} + \\dfrac{1}{6} = \\dfrac{5}{6}$. On n’additionne pas les dénominateurs.",
+    "src": "Cahier Sésamath 6e, N2 série 5 ex. 5"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{17}{5} - 3$ ?",
+    "choix": [
+     "$\\dfrac{2}{5}$",
+     "$\\dfrac{14}{5}$",
+     "$\\dfrac{14}{2}$",
+     "$\\dfrac{17}{2}$"
+    ],
+    "bonne": 0,
+    "expl": "$3 = \\dfrac{15}{5}$, donc $\\dfrac{17}{5} - \\dfrac{15}{5} = \\dfrac{2}{5}$.",
+    "src": "Cahier Sésamath 6e, N2 série 5 ex. 7"
+   },
+   {
+    "q": "Combien vaut $15\\,\\%$ de $60$ ?",
+    "choix": [
+     "$9$",
+     "$15$",
+     "$4$",
+     "$45$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{15}{100} \\times 60 = \\dfrac{900}{100} = 9$.",
+    "src": "Cahier Sésamath 6e, N2 série 6 ex. 26"
+   },
+   {
+    "q": "Un marchand vend $200$ fruits, dont $60$ pommes. Quel pourcentage des fruits sont des pommes ?",
+    "choix": [
+     "$30\\,\\%$",
+     "$60\\,\\%$",
+     "$20\\,\\%$",
+     "$3\\,\\%$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{60}{200} = \\dfrac{30}{100}$ : $30\\,\\%$ des fruits sont des pommes.",
+    "src": "Cahier Sésamath 6e, N2 série 6 ex. 11"
+   },
+   {
+    "q": "Entre quels entiers consécutifs se trouve $\\dfrac{100}{3}$ ?",
+    "choix": [
+     "$33$ et $34$",
+     "$30$ et $31$",
+     "$100$ et $101$",
+     "$3$ et $4$"
+    ],
+    "bonne": 0,
+    "expl": "$100 = 3 \\times 33 + 1$, donc $\\dfrac{100}{3} = 33 + \\dfrac{1}{3}$.",
+    "src": "Cahier Sésamath 6e, N2 série 4 ex. 15"
+   },
+   {
+    "q": "Quelle est la fraction simplifiée obtenue en divisant par $5$ le numérateur et le dénominateur de $\\dfrac{45}{35}$ ?",
+    "choix": [
+     "$\\dfrac{9}{7}$",
+     "$\\dfrac{9}{35}$",
+     "$\\dfrac{45}{7}$",
+     "$\\dfrac{40}{30}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{45 \\div 5}{35 \\div 5} = \\dfrac{9}{7}$ : on divise le numérateur ET le dénominateur. Soustraire $5$ ne garde pas la valeur.",
+    "src": "Cahier Sésamath 6e, N2 série 3 ex. 13"
+   },
+   {
+    "q": "Compare $\\dfrac{3}{4}$ et $\\dfrac{7}{8}$.",
+    "choix": [
+     "$\\dfrac{3}{4} < \\dfrac{7}{8}$",
+     "$\\dfrac{3}{4} > \\dfrac{7}{8}$",
+     "$\\dfrac{3}{4} = \\dfrac{7}{8}$",
+     "on ne peut pas les comparer"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{3}{4} = \\dfrac{6}{8}$ et $6 < 7$, donc $\\dfrac{3}{4} < \\dfrac{7}{8}$.",
+    "src": "Cahier Sésamath 6e, N2 série 4 ex. 14"
+   },
+   {
+    "q": "Sur une demi-droite graduée, l’unité est partagée en $3$ parts égales. Quelle est l’abscisse du point situé $8$ parts après l’origine ?",
+    "choix": [
+     "$\\dfrac{8}{3}$",
+     "$\\dfrac{3}{8}$",
+     "$\\dfrac{11}{3}$",
+     "$\\dfrac{8}{6}$"
+    ],
+    "bonne": 0,
+    "expl": "Chaque intervalle vaut $\\dfrac{1}{3}$ ; $8$ intervalles donnent $\\dfrac{8}{3}$.",
+    "src": "Cahier Sésamath 6e, N2 série 2 ex. 11"
+   },
+   {
+    "q": "À quelle fraction est égal $25\\,\\%$ ?",
+    "choix": [
+     "$\\dfrac{1}{4}$",
+     "$\\dfrac{1}{25}$",
+     "$\\dfrac{2}{5}$",
+     "$\\dfrac{25}{10}$"
+    ],
+    "bonne": 0,
+    "expl": "$25\\,\\% = \\dfrac{25}{100} = \\dfrac{1}{4}$. Attention : $\\dfrac{1}{25} = 4\\,\\%$.",
+    "src": "Cahier Sésamath 6e, N2 série 6 ex. 4"
+   },
+   {
+    "q": "Un segment [AB] traverse $5$ intervalles égaux d’un guide-âne. Le point M est sur la 3e droite après A. Que vaut AM ?",
+    "choix": [
+     "les $\\dfrac{3}{5}$ de AB",
+     "les $\\dfrac{5}{3}$ de AB",
+     "le tiers de AB",
+     "$3$ fois AB"
+    ],
+    "bonne": 0,
+    "expl": "[AB] est partagé en $5$ parts égales ; AM en contient $3$ : AM $= \\dfrac{3}{5}$ de AB.",
+    "src": "Cahier Sésamath 6e, N2 série 2 ex. 20"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Qu’est-ce qu’une fraction ?",
+    "texte": "$\\dfrac{3}{4}$ est le {{quotient}} de $3$ par $4$ : c’est le nombre qui, multiplié par {{4|quatre}}, donne {{3|trois}}. Dans $\\dfrac{3}{4}$, $3$ est le {{numérateur|numerateur}} et $4$ est le {{dénominateur|denominateur}}.",
+    "expl": "Définition : $\\dfrac{3}{4} = 3 \\div 4$ et $\\dfrac{3}{4} \\times 4 = 3$.",
+    "src": "Cours N2 §1.1 (Cahier Sésamath 6e, N2 À retenir)"
+   },
+   {
+    "titre": "À connaître par cœur",
+    "texte": "$\\dfrac{1}{2} + \\dfrac{1}{2} =$ {{1|un}} ; $1 - \\dfrac{1}{4} =$ {{3/4|0,75|0.75}} ; $\\dfrac{1}{4} =$ {{0,25|0.25}} ; $\\dfrac{1}{2} =$ {{0,5|0.5}} ; $\\dfrac{3}{2} =$ {{1,5|1.5}}.",
+    "expl": "$\\dfrac{3}{4} + \\dfrac{1}{4} = 1$ et $\\dfrac{3}{2} = 1 + \\dfrac{1}{2}$.",
+    "src": "Cours N2 §1.1, automatismes (Cahier Sésamath 6e, N2 série 1)"
+   },
+   {
+    "titre": "Entier, décimal ou non décimal ?",
+    "texte": "$\\dfrac{4}{3} = 1{,}333\\ldots$ n’est pas un nombre {{décimal|decimal}} : $1{,}33$ est seulement son {{arrondi}} au centième. En revanche, $\\dfrac{4}{5} =$ {{0,8|0.8}} est un nombre décimal et $\\dfrac{20}{2} =$ {{10|dix}} est un nombre entier.",
+    "expl": "Pour vérifier : $0{,}8 \\times 5 = 4$, alors que $1{,}33 \\times 3 = 3{,}99$.",
+    "src": "Cours N2 §1.2 (Cahier Sésamath 6e, N2 série 2 ex. 24 et 25)"
+   },
+   {
+    "titre": "L’écriture mixte",
+    "texte": "$\\dfrac{8}{3} = \\dfrac{6}{3} + \\dfrac{2}{3} =$ {{2|deux}} $+ \\dfrac{2}{3}$ : c’est l’écriture {{mixte}}. Elle permet d’encadrer la fraction par deux entiers consécutifs : $\\dfrac{8}{3}$ est compris entre {{2|deux}} et {{3|trois}}.",
+    "expl": "Une fraction se décompose en la somme d’un entier et d’une fraction inférieure à $1$.",
+    "src": "Cours N2 §1.3 (Cahier Sésamath 6e, N2 À retenir)"
+   },
+   {
+    "titre": "Prendre une fraction d’une quantité",
+    "texte": "Prendre une fraction d’une quantité, c’est {{multiplier}} la fraction par cette quantité. Les trois quarts de $36$ : $\\dfrac{3}{4} \\times 36 = (36 \\div 4) \\times 3 = 9 \\times 3 =$ {{27}}. Les deux cinquièmes de $60$ valent {{24}}.",
+    "expl": "$\\dfrac{2}{5} \\times 60 = 2 \\times (60 \\div 5) = 2 \\times 12 = 24$.",
+    "src": "Cours N2 §2.1 (Cahier Sésamath 6e, N2 série 3 ex. 2)"
+   },
+   {
+    "titre": "Simplifier une fraction",
+    "texte": "La valeur d’un quotient ne change pas quand on multiplie ou quand on {{divise}} son numérateur et son dénominateur par un même nombre non nul. Ainsi $\\dfrac{18}{12} = \\dfrac{18 \\div 6}{12 \\div 6} = \\dfrac{3}{2}$ : on a divisé par {{6|six}}. Attention : on ne peut pas {{ajouter|additionner}} le même nombre au numérateur et au dénominateur.",
+    "expl": "$\\dfrac{5 + 3}{4 + 3} = \\dfrac{8}{7}$ n’est pas égal à $\\dfrac{5}{4}$.",
+    "src": "Cours N2 §3.1 (Cahier Sésamath 6e, N2 série 3 ex. 13)"
+   },
+   {
+    "titre": "Comparer des fractions",
+    "texte": "Même dénominateur : les fractions sont rangées dans l’ordre de leurs {{numérateurs|numérateur|numerateurs}}. Même numérateur : elles sont rangées dans l’ordre {{inverse}} de leurs dénominateurs, donc $\\dfrac{5}{8}$ est plus {{petit|petite}} que $\\dfrac{5}{6}$. Si le numérateur est inférieur au dénominateur, la fraction est {{inférieure|inferieure|plus petite}} à $1$.",
+    "expl": "Exemple : $\\dfrac{13}{21} < 1$ car $13 < 21$.",
+    "src": "Cours N2 §3.2 (Cahier Sésamath 6e, N2 série 4 ex. 13)"
+   },
+   {
+    "titre": "Additionner des fractions",
+    "texte": "Pour additionner deux fractions de même dénominateur, on additionne les {{numérateurs|numérateur|numerateurs}} et on garde le même {{dénominateur|denominateur}} : $\\dfrac{3}{7} + \\dfrac{5}{7} =$ {{8/7}}. Sinon, on écrit d’abord les fractions avec le même dénominateur : $\\dfrac{7}{6} + \\dfrac{2}{3} = \\dfrac{7}{6} + \\dfrac{4}{6} =$ {{11/6}}.",
+    "expl": "On n’additionne jamais les dénominateurs : $\\dfrac{1}{2} + \\dfrac{1}{3} = \\dfrac{3}{6} + \\dfrac{2}{6} = \\dfrac{5}{6}$.",
+    "src": "Cours N2 §4.1 (Cahier Sésamath 6e, N2 série 5 ex. 2 et 4)"
+   },
+   {
+    "titre": "Les pourcentages",
+    "texte": "Un pourcentage traduit une situation de proportionnalité où la quantité totale est ramenée à {{100|cent}}. Prendre $15\\,\\%$ de $40$, c’est multiplier $40$ par $\\dfrac{15}{100}$ : on obtient {{6|six}}. Le rapport entre une partie et le tout s’appelle une {{proportion}}.",
+    "expl": "$\\dfrac{15}{100} \\times 40 = \\dfrac{600}{100} = 6$.",
+    "src": "Cours N2 §5.1 (Cahier Sésamath 6e, N2 série 6 ex. 26)"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Farid paie le tiers du prix d’un vase, Ahmed les deux neuvièmes et Zohra le reste. Quelle fraction du prix paie Zohra ?",
+    "choix": [
+     "$\\dfrac{4}{9}$",
+     "$\\dfrac{3}{12}$",
+     "$\\dfrac{5}{9}$",
+     "$\\dfrac{1}{3}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{1}{3} + \\dfrac{2}{9} = \\dfrac{3}{9} + \\dfrac{2}{9} = \\dfrac{5}{9}$ ; il reste $\\dfrac{9}{9} - \\dfrac{5}{9} = \\dfrac{4}{9}$.",
+    "src": "Cahier Sésamath 6e, N2 série 5 ex. 19"
+   },
+   {
+    "q": "Un triangle équilatéral a pour côté $\\dfrac{34}{9}$ cm. Quel est son périmètre ?",
+    "choix": [
+     "$\\dfrac{102}{9}$ cm",
+     "$\\dfrac{34}{27}$ cm",
+     "$\\dfrac{102}{27}$ cm",
+     "$\\dfrac{37}{9}$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Trois côtés égaux : $3 \\times \\dfrac{34}{9} = \\dfrac{102}{9}$ cm. On multiplie seulement le numérateur.",
+    "src": "Cahier Sésamath 6e, N2 série 5 ex. 21"
+   },
+   {
+    "q": "Trois frères possèdent les $\\dfrac{3}{5}$, les $\\dfrac{4}{15}$ et le $\\dfrac{1}{3}$ du prix d’un jeu. Quelle fraction du prix ont-ils ensemble ?",
+    "choix": [
+     "$\\dfrac{18}{15}$",
+     "$\\dfrac{8}{23}$",
+     "$\\dfrac{8}{15}$",
+     "$\\dfrac{12}{15}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{9}{15} + \\dfrac{4}{15} + \\dfrac{5}{15} = \\dfrac{18}{15}$ : c’est plus que $1$, ils peuvent acheter le jeu (mais pas un second).",
+    "src": "Cahier Sésamath 6e, N2 série 5 ex. 17"
+   },
+   {
+    "q": "Je fais du sport de 14 h à 17 h, mais j’ai $\\dfrac{3}{4}$ d’heure de transport et une demi-heure pour me changer. Combien de temps reste-t-il pour le sport ?",
+    "choix": [
+     "$1$ h $45$ min",
+     "$2$ h $15$ min",
+     "$1$ h $15$ min",
+     "$2$ h $45$ min"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{3}{4}$ h $= 45$ min et $\\dfrac{1}{2}$ h $= 30$ min : $3$ h $- 1$ h $15$ min $= 1$ h $45$ min.",
+    "src": "Cahier Sésamath 6e, N2 série 5 ex. 20"
+   },
+   {
+    "q": "Un cocktail contient $\\dfrac{2}{9}$ de jus de kiwi. Quelle quantité de jus de kiwi faut-il pour $81$ cL de cocktail ?",
+    "choix": [
+     "$18$ cL",
+     "$9$ cL",
+     "$27$ cL",
+     "$162$ cL"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{2}{9} \\times 81 = 2 \\times (81 \\div 9) = 2 \\times 9 = 18$ cL.",
+    "src": "Cahier Sésamath 6e, N2 série 5 ex. 22"
+   },
+   {
+    "q": "Un club d’équitation a $115$ membres, dont $80\\,\\%$ de filles. Combien y a-t-il de filles ?",
+    "choix": [
+     "$92$",
+     "$23$",
+     "$80$",
+     "$35$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{80}{100} \\times 115 = 92$. Il y a donc $115 - 92 = 23$ garçons.",
+    "src": "Cahier Sésamath 6e, N2 série 6 ex. 31"
+   },
+   {
+    "q": "Dans ce club, $75\\,\\%$ des $92$ filles ont moins de $16$ ans. Combien sont-elles ?",
+    "choix": [
+     "$69$",
+     "$23$",
+     "$86{,}25$",
+     "$75$"
+    ],
+    "bonne": 0,
+    "expl": "$75\\,\\%$, ce sont les trois quarts : $(92 \\div 4) \\times 3 = 23 \\times 3 = 69$.",
+    "src": "Cahier Sésamath 6e, N2 série 6 ex. 31"
+   },
+   {
+    "q": "Les déchets d’une assiette passent en moyenne de $250$ g à $210$ g. Quel pourcentage de réduction cela représente-t-il ?",
+    "choix": [
+     "$16\\,\\%$",
+     "$40\\,\\%$",
+     "$84\\,\\%$",
+     "$25\\,\\%$"
+    ],
+    "bonne": 0,
+    "expl": "La baisse est de $40$ g sur $250$ g : $\\dfrac{40}{250} = \\dfrac{16}{100}$, soit $16\\,\\%$.",
+    "src": "Cahier Sésamath 6e, N2 série 6 ex. 15"
+   },
+   {
+    "q": "Pendant les soldes, la remise est de $40\\,\\%$. Quel est le nouveau prix d’un pantalon à $39$ € ?",
+    "choix": [
+     "$23{,}40$ €",
+     "$15{,}60$ €",
+     "$35$ €",
+     "$38{,}60$ €"
+    ],
+    "bonne": 0,
+    "expl": "Remise : $\\dfrac{40}{100} \\times 39 = 15{,}6$ € ; nouveau prix : $39 - 15{,}6 = 23{,}4$ €.",
+    "src": "Cahier Sésamath 6e, N2 série 6 ex. 29"
+   },
+   {
+    "q": "Quelle liste est rangée dans l’ordre décroissant ?",
+    "choix": [
+     "$\\dfrac{4}{3}$ ; $\\dfrac{5}{6}$ ; $\\dfrac{2}{3}$ ; $\\dfrac{7}{12}$",
+     "$\\dfrac{7}{12}$ ; $\\dfrac{5}{6}$ ; $\\dfrac{4}{3}$ ; $\\dfrac{2}{3}$",
+     "$\\dfrac{5}{6}$ ; $\\dfrac{4}{3}$ ; $\\dfrac{7}{12}$ ; $\\dfrac{2}{3}$",
+     "$\\dfrac{2}{3}$ ; $\\dfrac{4}{3}$ ; $\\dfrac{5}{6}$ ; $\\dfrac{7}{12}$"
+    ],
+    "bonne": 0,
+    "expl": "En douzièmes : $\\dfrac{16}{12} > \\dfrac{10}{12} > \\dfrac{8}{12} > \\dfrac{7}{12}$.",
+    "src": "Cahier Sésamath 6e, N2 série 4 ex. 22"
+   },
+   {
+    "q": "Quel est le plus petit de ces nombres ?",
+    "choix": [
+     "$\\dfrac{7}{15}$",
+     "$\\dfrac{2}{3}$",
+     "$\\dfrac{4}{5}$",
+     "$1 + \\dfrac{1}{15}$"
+    ],
+    "bonne": 0,
+    "expl": "En trentièmes : $\\dfrac{14}{30} < \\dfrac{20}{30} < \\dfrac{24}{30} < \\dfrac{32}{30}$.",
+    "src": "Cahier Sésamath 6e, N2 série 4 ex. 23"
+   },
+   {
+    "q": "Entre quels entiers consécutifs se trouve $\\dfrac{252}{25}$ ?",
+    "choix": [
+     "$10$ et $11$",
+     "$25$ et $26$",
+     "$2$ et $3$",
+     "$9$ et $10$"
+    ],
+    "bonne": 0,
+    "expl": "$252 = 25 \\times 10 + 2$, donc $\\dfrac{252}{25} = 10 + \\dfrac{2}{25}$.",
+    "src": "Cahier Sésamath 6e, N2 série 4 ex. 15"
+   },
+   {
+    "q": "Combien vaut $6 - \\dfrac{5}{3} - \\dfrac{5}{6}$ ?",
+    "choix": [
+     "$\\dfrac{7}{2}$",
+     "$\\dfrac{5}{2}$",
+     "$\\dfrac{17}{2}$",
+     "$\\dfrac{6}{3}$"
+    ],
+    "bonne": 0,
+    "expl": "En sixièmes : $\\dfrac{36}{6} - \\dfrac{10}{6} - \\dfrac{5}{6} = \\dfrac{21}{6} = \\dfrac{7}{2}$.",
+    "src": "Cahier Sésamath 6e, N2 série 5 ex. 7"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{3}{4} + \\dfrac{5}{24}$ ?",
+    "choix": [
+     "$\\dfrac{23}{24}$",
+     "$\\dfrac{8}{28}$",
+     "$\\dfrac{8}{24}$",
+     "$\\dfrac{23}{48}$"
+    ],
+    "bonne": 0,
+    "expl": "$24 = 4 \\times 6$ : $\\dfrac{3}{4} = \\dfrac{18}{24}$, donc $\\dfrac{18}{24} + \\dfrac{5}{24} = \\dfrac{23}{24}$.",
+    "src": "Cahier Sésamath 6e, N2 série 5 ex. 5"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{1}{3} + \\dfrac{2}{5}$ ?",
+    "choix": [
+     "$\\dfrac{11}{15}$",
+     "$\\dfrac{3}{8}$",
+     "$\\dfrac{3}{15}$",
+     "$\\dfrac{2}{15}$"
+    ],
+    "bonne": 0,
+    "expl": "$15$ est un multiple commun de $3$ et $5$ : $\\dfrac{5}{15} + \\dfrac{6}{15} = \\dfrac{11}{15}$.",
+    "src": "Cahier Sésamath 6e, N2 série 5 ex. 9"
+   },
+   {
+    "q": "Quelle est la valeur approchée au centième de $\\dfrac{4}{3} \\times 25$ ?",
+    "choix": [
+     "$33{,}33$",
+     "$33{,}3$",
+     "$33{,}34$",
+     "$18{,}75$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{4}{3} \\times 25 = \\dfrac{100}{3} = 33{,}333\\ldots$, arrondi au centième : $33{,}33$.",
+    "src": "Cahier Sésamath 6e, N2 série 5 ex. 16"
+   },
+   {
+    "q": "Laquelle de ces fractions est égale à $\\dfrac{2}{3}$ ?",
+    "choix": [
+     "$\\dfrac{12}{18}$",
+     "$\\dfrac{15}{18}$",
+     "$\\dfrac{21}{28}$",
+     "$\\dfrac{10}{12}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{12}{18} = \\dfrac{2 \\times 6}{3 \\times 6}$. Les autres sont égales à $\\dfrac{5}{6}$ ou $\\dfrac{3}{4}$.",
+    "src": "Cahier Sésamath 6e, N2 série 4 ex. 7"
+   },
+   {
+    "q": "Combien de minutes y a-t-il dans sept quarts d’heure ?",
+    "choix": [
+     "$105$ min",
+     "$70$ min",
+     "$28$ min",
+     "$175$ min"
+    ],
+    "bonne": 0,
+    "expl": "Un quart d’heure dure $15$ min : $7 \\times 15 = 105$ min, soit $1$ h $45$ min.",
+    "src": "Cahier Sésamath 6e, N2 série 3 ex. 7"
+   },
+   {
+    "q": "Combien valent les quatre tiers de $60$ ?",
+    "choix": [
+     "$80$",
+     "$45$",
+     "$20$",
+     "$240$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{4}{3} \\times 60 = (60 \\div 3) \\times 4 = 20 \\times 4 = 80$.",
+    "src": "Cahier Sésamath 6e, N2 série 3 ex. 2"
+   },
+   {
+    "q": "Complète : $\\ldots \\times \\dfrac{9}{55} = 9$.",
+    "choix": [
+     "$55$",
+     "$9$",
+     "$1$",
+     "$46$"
+    ],
+    "bonne": 0,
+    "expl": "$55 \\times \\dfrac{9}{55} = 9$ : multiplier une fraction par son dénominateur donne son numérateur.",
+    "src": "Cahier Sésamath 6e, N2 série 2 ex. 7"
+   },
+   {
+    "q": "Combien vaut $1\\,\\%$ de $50$ ?",
+    "choix": [
+     "$0{,}5$",
+     "$50$",
+     "$5$",
+     "$0{,}05$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{1}{100} \\times 50 = 0{,}5$.",
+    "src": "Cahier Sésamath 6e, N2 série 6 ex. 5"
+   },
+   {
+    "q": "Laquelle de ces fractions n’admet pas de valeur décimale exacte ?",
+    "choix": [
+     "$\\dfrac{10}{6}$",
+     "$\\dfrac{7}{25}$",
+     "$\\dfrac{9}{4}$",
+     "$\\dfrac{3}{15}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{10}{6} = 1{,}666\\ldots$ ; les autres valent $0{,}28$ ; $2{,}25$ et $0{,}2$.",
+    "src": "Cahier Sésamath 6e, N2 série 2 ex. 26"
+   }
+  ]
+ }
+}

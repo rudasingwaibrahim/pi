@@ -2,7 +2,9 @@
   _includes/pi-chapitre.html — page d'un chapitre de π Pi : les quatre étapes de Sigma (Comprendre, S'entraîner, Jouer, Vérifier).
   Front matter : niveau, chapitre (code, ex. N1), num, titre, nomi (1 à 4), nomi_dit, docs { cours_eleve, cours_complet }, planches / dm / ds_blancs [{ num, pdf, corrige, contenu, duree }], erreurs [ … ],
   quiz (nom du fichier _data/quiz/<nom>.yml), objectifs [« Je sais … »], jeu { titre, url, texte } (facultatif).
-  Progression enregistrée seulement sur l'appareil (localStorage « pi-prog »), par assets/pi.js.
+  Entraînement interactif (moteur assets/pi-quiz.js, repris de Sigma) : affiché seulement si /assets/quiz/<niveau>/<chapitre>.json
+  existe (détection par site.static_files ; clé facultative « entrainement » pour donner une autre adresse).
+  Progression enregistrée seulement sur l'appareil (localStorage « pi-prog »), par assets/pi.js ; scores de l'entraînement dans « pi-quiz-v1 ».
 {%- endcomment -%}
 {%- assign _niv = include.niv -%}
 {%- assign _lvl = site.pages | where: "url", _niv.url | first -%}
@@ -15,6 +17,10 @@
   {%- if forloop.index0 > _i and c.url and _next == nil -%}{%- assign _next = c -%}{%- endif -%}
 {%- endfor -%}
 {%- assign _quiz = site.data.quiz[page.quiz] -%}
+{%- assign _qdir = _niv.court -%}
+{%- assign _qch = page.chapitre | downcase -%}
+{%- if page.entrainement -%}{%- assign _qf = page.entrainement -%}{%- else -%}{%- capture _qf -%}/assets/quiz/{{ _qdir }}/{{ _qch }}.json{%- endcapture -%}{%- endif -%}
+{%- assign _qfile = site.static_files | where: "path", _qf | first -%}
     <section class="pi-entete">
       <div class="pi-cadre pi-entete__grille">
         <div>
@@ -29,7 +35,7 @@
       </div>
     </section>
 
-    <div class="pi-cadre pi-section pi-ch" data-pi-ch="{{ page.url }}">
+    <div class="pi-cadre pi-section pi-ch" data-pi-ch="{{ page.url }}"{% if _qfile %} data-quiz="{{ _qf }}" data-quiz-dir="{{ _qdir }}" data-quiz-ch="{{ page.chapitre }}"{% endif %}>
       <section class="pi-ch__etape pi-etape--1" aria-labelledby="e1">
         <h2 class="pi-ch__titre" id="e1"><span class="pi-etape__n" aria-hidden="true">1</span> Comprendre</h2>
         <p>Lis le cours et complète-le avec ton crayon. Ensuite, vérifie avec le cours complété.</p>
@@ -48,6 +54,13 @@
       <section class="pi-ch__etape pi-etape--2" aria-labelledby="e2">
         <h2 class="pi-ch__titre" id="e2"><span class="pi-etape__n" aria-hidden="true">2</span> S’entraîner</h2>
         <p>Fais les exercices dans l’ordre, sans regarder le corrigé. Ensuite seulement, corrige-toi.</p>
+        {%- if _qfile %}
+        <div class="qz-shortcut" data-qz-item>
+          <span class="qz-ico" aria-hidden="true">⚡</span>
+          <p><b>Échauffement&nbsp;: questions flash</b><small>10 questions en 5&nbsp;minutes pour te mettre en route. <span class="qz-best" data-qz-best="flash"></span></small></p>
+          <button class="pi-btn" type="button" data-qz-open="flash">Je m’échauffe</button>
+        </div>
+        {%- endif %}
         {%- for pl in page.planches %}
         <div class="pi-paire">
           <a class="pi-doc" href="{{ pl.pdf }}" target="_blank" rel="noopener"><b>Planche {{ pl.num }}</b><span>{% if pl.num == 1 %}Les bases du chapitre{% else %}Pour aller plus loin, problèmes{% endif %}</span></a>
@@ -85,6 +98,18 @@
 
       <section class="pi-ch__etape pi-etape--4" aria-labelledby="e4">
         <h2 class="pi-ch__titre" id="e4"><span class="pi-etape__n" aria-hidden="true">4</span> Vérifier</h2>
+        {%- if _qfile %}
+        <div class="qz-bloc" data-qz-block>
+          <h3 class="pi-ch__sous">Entraînement interactif <span class="qz-sous">sur cet appareil, sans compte</span></h3>
+          <p>Quatre activités corrigées tout de suite. Réussis le QCM final pour valider le chapitre&#8239;!</p>
+          <ul class="qz-cards">
+            <li data-qz-item><button class="qz-card qz-card--flash" type="button" data-qz-open="flash"><span class="qz-ico" aria-hidden="true">⚡</span><span class="qz-card-t"><b>Questions flash</b><small>10 questions · 5&nbsp;min</small><span class="qz-best" data-qz-best="flash"></span></span></button></li>
+            <li data-qz-item><button class="qz-card qz-card--inter" type="button" data-qz-open="qcm_inter"><span class="qz-ico" aria-hidden="true">?</span><span class="qz-card-t"><b>QCM intermédiaire</b><small>8 questions · correction tout de suite</small><span class="qz-best" data-qz-best="qcm_inter"></span></span></button></li>
+            <li data-qz-item><button class="qz-card qz-card--trous" type="button" data-qz-open="trous"><span class="qz-ico" aria-hidden="true">…</span><span class="qz-card-t"><b>Texte à trous</b><small>Les mots et les méthodes du cours</small><span class="qz-best" data-qz-best="trous"></span></span></button></li>
+            <li data-qz-item><button class="qz-card qz-card--final" type="button" data-qz-open="qcm_final"><span class="qz-ico" aria-hidden="true">✓</span><span class="qz-card-t"><b>QCM final</b><small>12 questions · réussi à partir de 9/12</small><span class="qz-best" data-qz-best="qcm_final"></span></span></button></li>
+          </ul>
+        </div>
+        {%- endif %}
         {%- if page.ds_blancs %}
         <p>Entraîne-toi comme le jour du contrôle : chronomètre-toi, puis corrige-toi.</p>
         {%- for x in page.ds_blancs %}
@@ -101,6 +126,9 @@
           {%- endfor %}
         </ul>
         <p class="pi-bilan" data-pi-bilan aria-live="polite"></p>
+        {%- if _qfile %}
+        <p class="pi-bilan pi-bilan--qf" data-pi-qf aria-live="polite" hidden></p>
+        {%- endif %}
       </section>
 
       <nav class="pi-ch__nav" aria-label="Autres chapitres">
@@ -110,3 +138,6 @@
       </nav>
       <p class="pi-note">Ta progression est enregistrée seulement sur cet appareil. Rien n’est envoyé.</p>
     </div>
+{%- if _qfile %}
+    <script src="/assets/pi-quiz.js?v=1" defer></script>
+{%- endif %}

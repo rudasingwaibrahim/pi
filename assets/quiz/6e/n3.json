@@ -1,0 +1,796 @@
+{
+ "chapitre": 3,
+ "titre": "Algèbre",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Une boîte contient $15$ bonbons. Après en avoir mangé quelques-uns, il en reste $9$. Combien de bonbons ont été mangés ?",
+    "type": "saisie",
+    "rep": [
+     "6"
+    ],
+    "mode": "num",
+    "expl": "Le tout ($15$) est connu, une partie ($9$) aussi : $15 - 9 = 6$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 1"
+   },
+   {
+    "q": "Un fleuriste a vendu $8$ bouquets de $6$ fleurs. Combien de fleurs a-t-il vendues ?",
+    "type": "saisie",
+    "rep": [
+     "48"
+    ],
+    "mode": "num",
+    "expl": "$8$ barres identiques de $6$ : $8 \\times 6 = 48$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 1"
+   },
+   {
+    "q": "Un ruban de $24$ cm est coupé en $6$ morceaux identiques. Combien mesure chaque morceau (en cm) ?",
+    "type": "saisie",
+    "rep": [
+     "4"
+    ],
+    "mode": "num",
+    "expl": "Le tout ($24$) est partagé en $6$ parts égales : $24 \\div 6 = 4$ cm.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 2"
+   },
+   {
+    "q": "Un père et son fils ont ensemble $72$ ans. Le père a $36$ ans de plus que son fils. Quel âge a le fils ?",
+    "type": "saisie",
+    "rep": [
+     "18"
+    ],
+    "mode": "num",
+    "expl": "On retire d’abord l’écart : $72 - 36 = 36$, puis on partage en deux : $36 \\div 2 = 18$ ans.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 2"
+   },
+   {
+    "q": "Un sac contient $20$ billes. Après en avoir perdu quelques-unes, il en reste $13$. Combien de billes ont été perdues ?",
+    "type": "saisie",
+    "rep": [
+     "7"
+    ],
+    "mode": "num",
+    "expl": "$20 - 13 = 7$ (vérification : $13 + 7 = 20$).",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 3"
+   },
+   {
+    "q": "Un boulanger a préparé $7$ plateaux de $5$ croissants. Combien de croissants a-t-il préparés ?",
+    "type": "saisie",
+    "rep": [
+     "35"
+    ],
+    "mode": "num",
+    "expl": "$7$ barres de $5$ : $7 \\times 5 = 35$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 3"
+   },
+   {
+    "q": "Un agriculteur a des rangées de $4$ pommiers, soit $20$ pommiers en tout. Combien y a-t-il de rangées ?",
+    "type": "saisie",
+    "rep": [
+     "5"
+    ],
+    "mode": "num",
+    "expl": "Le tout ($20$) est fait de parts de $4$ : $20 \\div 4 = 5$ rangées.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 4"
+   },
+   {
+    "q": "Une corde de $30$ m est coupée en $5$ morceaux identiques. Combien mesure chaque morceau (en m) ?",
+    "type": "saisie",
+    "rep": [
+     "6"
+    ],
+    "mode": "num",
+    "expl": "$30 \\div 5 = 6$ m.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 4"
+   },
+   {
+    "q": "Un parapluie et une canne coûtent ensemble $120$ €. Le parapluie coûte $54$ € de plus que la canne. Quel est le prix de la canne (en €) ?",
+    "type": "saisie",
+    "rep": [
+     "33"
+    ],
+    "mode": "num",
+    "expl": "$120 - 54 = 66$ : il reste deux barres égales, $66 \\div 2 = 33$ €. Le parapluie coûte $33 + 54 = 87$ €.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 5"
+   },
+   {
+    "q": "Une balance est en équilibre : $2$ tubes identiques d’un côté, une masse de $50$ g de l’autre. Combien pèse un tube (en g) ?",
+    "type": "saisie",
+    "rep": [
+     "25"
+    ],
+    "mode": "num",
+    "expl": "$2$ tubes pèsent $50$ g, donc un tube pèse $50 \\div 2 = 25$ g.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 6"
+   },
+   {
+    "q": "Une balance est en équilibre : $2$ tubes identiques d’un côté ; des masses de $200$ g et $50$ g de l’autre. Combien pèse un tube (en g) ?",
+    "type": "saisie",
+    "rep": [
+     "125"
+    ],
+    "mode": "num",
+    "expl": "$200 + 50 = 250$ g pour $2$ tubes : $250 \\div 2 = 125$ g.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 7"
+   },
+   {
+    "q": "Sur une balance en équilibre, il y a un sac et une masse de $3$ kg d’un côté, une masse de $7$ kg de l’autre. Combien pèse le sac (en kg) ?",
+    "type": "saisie",
+    "rep": [
+     "4"
+    ],
+    "mode": "num",
+    "expl": "On enlève $3$ kg des deux côtés : le sac pèse $7 - 3 = 4$ kg.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 8"
+   },
+   {
+    "q": "Sur une balance en équilibre, il y a deux sacs identiques et $6$ kg d’un côté, $14$ kg de l’autre. Combien pèse un sac (en kg) ?",
+    "type": "saisie",
+    "rep": [
+     "4"
+    ],
+    "mode": "num",
+    "expl": "On enlève $6$ kg des deux côtés : $2$ sacs pèsent $8$ kg, donc un sac pèse $4$ kg.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 9"
+   },
+   {
+    "q": "Une balance est en équilibre : $2$ tubes identiques d’un côté ; un tube et une masse de $50$ g de l’autre. Combien pèse un tube (en g) ?",
+    "type": "saisie",
+    "rep": [
+     "50"
+    ],
+    "mode": "num",
+    "expl": "On enlève un tube de chaque côté : il reste $1$ tube d’un côté et $50$ g de l’autre.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 10"
+   },
+   {
+    "q": "Une balance est en équilibre : $4$ tubes identiques d’un côté ; $2$ tubes et des masses de $200$ g et $50$ g de l’autre. Combien pèse un tube (en g) ?",
+    "type": "saisie",
+    "rep": [
+     "125"
+    ],
+    "mode": "num",
+    "expl": "On enlève $2$ tubes de chaque côté : $2$ tubes pèsent $250$ g, donc un tube pèse $125$ g.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 10"
+   },
+   {
+    "q": "Voici une suite de nombres : $2$ ; $4$ ; $6$ ; $8$… Si elle continue selon la même règle, quel sera le 10e nombre ?",
+    "type": "saisie",
+    "rep": [
+     "20"
+    ],
+    "mode": "num",
+    "expl": "On part de $2$ et on ajoute $2$ neuf fois : $2 + 9 \\times 2 = 20$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 11"
+   },
+   {
+    "q": "Dans un tableau, la 1re ligne est $1$ ; $3$ ; $5$ ; $7$ ; $9$, la 2e ligne $2$ ; $4$ ; $6$ ; $8$ ; $10$ et la 3e ligne $3$ ; $5$ ; $7$ ; $9$ ; $11$. Quel nombre sera dans la 5e colonne de la 5e ligne ?",
+    "type": "saisie",
+    "rep": [
+     "13"
+    ],
+    "mode": "num",
+    "expl": "Dans chaque colonne, on ajoute $1$ d’une ligne à la suivante : $11$, puis $12$, puis $13$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 13"
+   },
+   {
+    "q": "Le motif numéro $1$ est un carré de $1$ case, le motif numéro $2$ un carré de $2$ cases sur $2$, le motif numéro $3$ un carré de $3$ cases sur $3$… Combien de cases a le motif numéro $10$ ?",
+    "type": "saisie",
+    "rep": [
+     "100"
+    ],
+    "mode": "num",
+    "expl": "Le motif numéro $10$ est un carré de $10$ cases sur $10$ : $10 \\times 10 = 100$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 14"
+   },
+   {
+    "q": "Le 1er motif a $1$ triangle. À chaque étape, on ajoute une rangée qui a un triangle de plus que la précédente : $1$, puis $2$, puis $3$… Combien de triangles a le 7e motif ?",
+    "type": "saisie",
+    "rep": [
+     "28"
+    ],
+    "mode": "num",
+    "expl": "$1 + 2 + 3 + 4 + 5 + 6 + 7 = 28$ triangles.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 15"
+   },
+   {
+    "q": "Une maison d’allumettes demande $6$ allumettes ; chaque maison accolée en ajoute $5$. Combien faut-il d’allumettes pour $5$ maisons ?",
+    "type": "saisie",
+    "rep": [
+     "26"
+    ],
+    "mode": "num",
+    "expl": "$6 + 4 \\times 5 = 26$ : après la 1re maison, on en ajoute $4$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 16"
+   },
+   {
+    "q": "Avec la même règle ($6$ allumettes pour la 1re maison, puis $5$ par maison accolée), combien faut-il d’allumettes pour $17$ maisons ?",
+    "type": "saisie",
+    "rep": [
+     "86"
+    ],
+    "mode": "num",
+    "expl": "$6 + 16 \\times 5 = 6 + 80 = 86$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 16"
+   },
+   {
+    "q": "Dans une pyramide de briques, chaque niveau est un carré : $1$ brique au 1er niveau, $4$ au 2e, $9$ au 3e… Combien de briques au 4e niveau ?",
+    "type": "saisie",
+    "rep": [
+     "16"
+    ],
+    "mode": "num",
+    "expl": "Le 4e niveau est un carré de $4$ briques sur $4$ : $4 \\times 4 = 16$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 17"
+   },
+   {
+    "q": "Dans cette pyramide ($1$ brique, puis $4$, puis $9$…), combien y a-t-il de briques au total quand elle compte $3$ niveaux ?",
+    "type": "saisie",
+    "rep": [
+     "14"
+    ],
+    "mode": "num",
+    "expl": "$1 + 4 + 9 = 14$ briques.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 17"
+   },
+   {
+    "q": "Un escalier de $5$ marches est fait de $1$, $2$, $3$, $4$ puis $5$ briques. Combien de briques en tout ?",
+    "type": "saisie",
+    "rep": [
+     "15"
+    ],
+    "mode": "num",
+    "expl": "$1 + 2 + 3 + 4 + 5 = 15$. Deux escaliers « tête-bêche » forment un rectangle de $5 \\times 6 = 30$ briques, et $30 \\div 2 = 15$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 18"
+   },
+   {
+    "q": "Les $10$ copains de Mathys ont $40$ billes en tout, et chacun en a autant. Combien de billes a chaque copain ?",
+    "type": "saisie",
+    "rep": [
+     "4"
+    ],
+    "mode": "num",
+    "expl": "Le tout ($40$) est partagé en $10$ parts égales : $40 \\div 10 = 4$.",
+    "src": "Cahier Sésamath 6e, N3 À retenir, exemple 1"
+   },
+   {
+    "q": "Daniel a parcouru $24$ km en $4$ jours : $8$ km lundi, $6$ km mercredi et $8$ km jeudi. Combien de kilomètres a-t-il parcourus mardi ?",
+    "type": "saisie",
+    "rep": [
+     "2"
+    ],
+    "mode": "num",
+    "expl": "$8 + 6 + 8 = 22$ et $24 - 22 = 2$ km.",
+    "src": "Cahier Sésamath 6e, N3 À retenir, exemple 2"
+   },
+   {
+    "q": "Des formes se répètent dans l’ordre : triangle, carré, cercle, triangle, carré, cercle… Quelle est la 9e forme ?",
+    "type": "choix",
+    "choix": [
+     "un cercle",
+     "un triangle",
+     "un carré"
+    ],
+    "bonne": 0,
+    "expl": "Le motif a $3$ formes ; $9 = 3 \\times 3$ : la 9e forme est la dernière du motif, un cercle.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 12"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Un sac contient $35$ billes. Après en avoir perdu quelques-unes, il en reste $12$. Combien de billes ont été perdues ?",
+    "choix": [
+     "$23$",
+     "$47$",
+     "$13$",
+     "$22$"
+    ],
+    "bonne": 0,
+    "expl": "Le tout est connu : $35 - 12 = 23$. Vérification : $12 + 23 = 35$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 3"
+   },
+   {
+    "q": "Un ruban de $24$ cm est coupé en $6$ morceaux identiques. Quel calcul donne la longueur d’un morceau ?",
+    "choix": [
+     "$24 \\div 6$",
+     "$24 - 6$",
+     "$24 \\times 6$",
+     "$24 + 6$"
+    ],
+    "bonne": 0,
+    "expl": "On partage le tout en $6$ parts égales : c’est une division.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 2"
+   },
+   {
+    "q": "Deux frères ont ensemble $50$ ans. L’aîné a $14$ ans de plus que le cadet. Quel âge a le cadet ?",
+    "choix": [
+     "$18$ ans",
+     "$25$ ans",
+     "$36$ ans",
+     "$32$ ans"
+    ],
+    "bonne": 0,
+    "expl": "$50 - 14 = 36$, puis $36 \\div 2 = 18$. Le cadet a $18$ ans et l’aîné $32$ ans.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 2"
+   },
+   {
+    "q": "Une balance est en équilibre : $3$ tubes identiques d’un côté, une masse de $30$ g de l’autre. Combien pèse un tube ?",
+    "choix": [
+     "$10$ g",
+     "$90$ g",
+     "$33$ g",
+     "$27$ g"
+    ],
+    "bonne": 0,
+    "expl": "$30 \\div 3 = 10$ g.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 6"
+   },
+   {
+    "q": "Sur une balance en équilibre, il y a $2$ sacs identiques et $4$ kg d’un côté, et $18$ kg de l’autre. Combien pèse un sac ?",
+    "choix": [
+     "$7$ kg",
+     "$9$ kg",
+     "$11$ kg",
+     "$14$ kg"
+    ],
+    "bonne": 0,
+    "expl": "On enlève $4$ kg des deux côtés : $2$ sacs pèsent $14$ kg, donc un sac pèse $7$ kg.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 9"
+   },
+   {
+    "q": "Voici une suite : $7$ ; $9$ ; $11$ ; $13$… Quel sera le 10e nombre ?",
+    "choix": [
+     "$25$",
+     "$27$",
+     "$23$",
+     "$20$"
+    ],
+    "bonne": 0,
+    "expl": "On ajoute $2$ à chaque fois ; du 1er au 10e nombre, on l’ajoute $9$ fois : $7 + 9 \\times 2 = 25$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 11"
+   },
+   {
+    "q": "Une maison d’allumettes demande $6$ allumettes, et chaque maison accolée en ajoute $5$. Combien faut-il d’allumettes pour $10$ maisons ?",
+    "choix": [
+     "$51$",
+     "$60$",
+     "$50$",
+     "$56$"
+    ],
+    "bonne": 0,
+    "expl": "$6 + 9 \\times 5 = 51$. Les maisons accolées partagent un mur.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 16"
+   },
+   {
+    "q": "Un escalier de $4$ marches est fait de $1$, $2$, $3$ puis $4$ briques. Combien de briques en tout ?",
+    "choix": [
+     "$10$",
+     "$8$",
+     "$16$",
+     "$12$"
+    ],
+    "bonne": 0,
+    "expl": "$1 + 2 + 3 + 4 = 10$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 18"
+   },
+   {
+    "q": "Le motif numéro $1$ est un carré de $1$ case, le motif numéro $2$ un carré de $2$ cases sur $2$… Combien de cases a le motif numéro $8$ ?",
+    "choix": [
+     "$64$",
+     "$16$",
+     "$32$",
+     "$8$"
+    ],
+    "bonne": 0,
+    "expl": "Le motif numéro $8$ est un carré de $8$ cases sur $8$ : $8 \\times 8 = 64$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 14"
+   },
+   {
+    "q": "Dans une pyramide, chaque niveau est un carré de briques : $1$, puis $4$, puis $9$… Combien de briques au 5e niveau ?",
+    "choix": [
+     "$25$",
+     "$10$",
+     "$16$",
+     "$20$"
+    ],
+    "bonne": 0,
+    "expl": "Le 5e niveau est un carré de $5$ briques sur $5$ : $25$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 17"
+   },
+   {
+    "q": "Une boîte contenait $15$ bonbons ; il en reste $9$. Quel calcul donne le nombre de bonbons mangés ?",
+    "choix": [
+     "$15 - 9$",
+     "$15 + 9$",
+     "$15 \\times 9$",
+     "$15 \\div 9$"
+    ],
+    "bonne": 0,
+    "expl": "Le tout ($15$) et une partie ($9$) sont connus : on cherche l’autre partie par une soustraction.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 1"
+   },
+   {
+    "q": "Pour garder une balance en équilibre, on peut :",
+    "choix": [
+     "enlever la même masse sur les deux plateaux",
+     "enlever une masse sur un seul plateau",
+     "ajouter une masse sur un seul plateau",
+     "doubler la masse d’un seul plateau"
+    ],
+    "bonne": 0,
+    "expl": "L’équilibre est conservé si l’on enlève (ou ajoute) la même masse des deux côtés.",
+    "src": "Cours N3 §2.1 (Cahier Sésamath 6e, N3 série 1 ex. 8 à 10)"
+   },
+   {
+    "q": "Voici une suite : $5$ ; $9$ ; $13$ ; $17$… Quelle règle permet de passer d’un nombre au suivant ?",
+    "choix": [
+     "ajouter $4$",
+     "ajouter $5$",
+     "multiplier par $2$",
+     "ajouter $3$"
+    ],
+    "bonne": 0,
+    "expl": "$9 - 5 = 13 - 9 = 17 - 13 = 4$ : on ajoute $4$ à chaque fois.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 11"
+   },
+   {
+    "q": "Un parapluie et une canne coûtent ensemble $100$ €. Le parapluie coûte $36$ € de plus que la canne. Quel est le prix du parapluie ?",
+    "choix": [
+     "$68$ €",
+     "$32$ €",
+     "$50$ €",
+     "$64$ €"
+    ],
+    "bonne": 0,
+    "expl": "$100 - 36 = 64$ et $64 \\div 2 = 32$ € pour la canne ; le parapluie coûte $32 + 36 = 68$ €.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 5"
+   },
+   {
+    "q": "Avec $6$ allumettes pour la 1re maison et $5$ par maison accolée, combien faut-il d’allumettes pour $6$ maisons ?",
+    "choix": [
+     "$31$",
+     "$36$",
+     "$30$",
+     "$26$"
+    ],
+    "bonne": 0,
+    "expl": "$6 + 5 \\times 5 = 31$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 16"
+   },
+   {
+    "q": "Le 1er motif a $1$ triangle, puis on ajoute des rangées de $2$, $3$, $4$… triangles. Combien de triangles a le 5e motif ?",
+    "choix": [
+     "$15$",
+     "$10$",
+     "$25$",
+     "$5$"
+    ],
+    "bonne": 0,
+    "expl": "$1 + 2 + 3 + 4 + 5 = 15$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 15"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Le schéma en barres",
+    "texte": "Je dessine une {{barre}} pour le tout et des barres pour les {{parties|partie}}. Je place les nombres connus et un {{?|point d'interrogation}} pour la quantité inconnue. J’écris l’{{opération|operation|égalité|egalite}} en ligne, je calcule, puis je réponds par une {{phrase}}.",
+    "expl": "Les longueurs des barres respectent à peu près les quantités.",
+    "src": "Cours N3 §1.1 (Cahier Sésamath 6e, N3 série 1 ex. 1)"
+   },
+   {
+    "titre": "Le tout ou une partie ?",
+    "texte": "Dans une classe, il y a $16$ filles et $4$ garçons : le {{tout}} est inconnu, je calcule $16 + 4 =$ {{20}}. Paul avait $8$ billes, il en a maintenant $12$ : une {{partie}} est inconnue, je calcule $12 - 8 =$ {{4}}.",
+    "expl": "Tout inconnu : on additionne les parties. Partie inconnue : on soustrait du tout.",
+    "src": "Cours N3 §1.1 (Cahier Sésamath 6e, N3 série 1 ex. 1, exemples 1 et 2)"
+   },
+   {
+    "titre": "Partager avec un écart",
+    "texte": "Un père et son fils ont ensemble $72$ ans ; le père a $36$ ans de plus. J’enlève d’abord l’écart : $72 - 36 =$ {{36}}. Puis je partage en deux : $36 \\div 2 =$ {{18}}. Le fils a $18$ ans et le père {{54}} ans.",
+    "expl": "Vérification : $18 + 54 = 72$ et $54 - 18 = 36$.",
+    "src": "Planche N3 n° 1 ex. 2 (Cahier Sésamath 6e, N3 série 1 ex. 2)"
+   },
+   {
+    "titre": "La balance en équilibre",
+    "texte": "Quand une balance est en {{équilibre|equilibre}}, les deux plateaux portent la même {{masse}}. L’équilibre est conservé si l’on enlève la même masse sur les {{deux|2}} plateaux.",
+    "expl": "C’est ce qui permet de retrouver la masse d’un objet inconnu.",
+    "src": "Cours N3 §2.1 (Cahier Sésamath 6e, N3 série 1 ex. 6 à 10)"
+   },
+   {
+    "titre": "Résoudre avec une balance",
+    "texte": "Un sac et une masse de $3$ kg d’un côté, une masse de $7$ kg de l’autre. J’enlève {{3|trois}} kg des deux côtés. Il reste le sac seul d’un côté : il pèse {{4|quatre}} kg. Avec deux sacs identiques et $6$ kg d’un côté, $14$ kg de l’autre : les deux sacs pèsent {{8|huit}} kg, donc un sac pèse {{4|quatre}} kg.",
+    "expl": "On isole les objets inconnus d’un côté, puis on partage.",
+    "src": "Cours N3 §2.1, méthode (Cahier Sésamath 6e, N3 série 1 ex. 8 et 9)"
+   },
+   {
+    "titre": "Les motifs évolutifs",
+    "texte": "Un motif évolutif change de rang en rang en suivant une {{règle|regle}}. Pour trouver un rang lointain, on cherche une {{relation}} entre le numéro du rang et la quantité, en organisant les calculs dans un {{tableau}}.",
+    "expl": "Exemple : les maisons d’allumettes, la pyramide de briques, le damier.",
+    "src": "Cours N3 §3.1 (Cahier Sésamath 6e, N3 À retenir, exemple 3)"
+   },
+   {
+    "titre": "Les maisons d’allumettes",
+    "texte": "La 1re maison compte {{6|six}} allumettes ; chaque nouvelle maison en ajoute {{5|cinq}}, car elle partage un mur. Pour $100$ maisons : $6 + 99 \\times 5 =$ {{501}} allumettes.",
+    "expl": "Du rang 1 au rang 100, on ajoute $5$ allumettes $99$ fois, pas $100$ fois.",
+    "src": "Cours N3 §3.1 (Cahier Sésamath 6e, N3 À retenir, exemple 3)"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Un père et son fils ont ensemble $60$ ans. Le père a $30$ ans de plus que son fils. Quel âge a le père ?",
+    "choix": [
+     "$45$ ans",
+     "$15$ ans",
+     "$30$ ans",
+     "$90$ ans"
+    ],
+    "bonne": 0,
+    "expl": "$60 - 30 = 30$ ; $30 \\div 2 = 15$ ans pour le fils ; le père a $15 + 30 = 45$ ans.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 2"
+   },
+   {
+    "q": "Une sœur et son frère ont ensemble $26$ ans. La sœur a $4$ ans de plus que son frère. Quel âge a le frère ?",
+    "choix": [
+     "$11$ ans",
+     "$13$ ans",
+     "$15$ ans",
+     "$22$ ans"
+    ],
+    "bonne": 0,
+    "expl": "$26 - 4 = 22$ et $22 \\div 2 = 11$ ans. Vérification : $11 + 15 = 26$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 2"
+   },
+   {
+    "q": "Un livre et un cahier coûtent ensemble $15$ €. Le livre coûte $9$ € de plus que le cahier. Quel est le prix du cahier ?",
+    "choix": [
+     "$3$ €",
+     "$6$ €",
+     "$12$ €",
+     "$24$ €"
+    ],
+    "bonne": 0,
+    "expl": "$15 - 9 = 6$ : deux barres égales, $6 \\div 2 = 3$ €. Le livre coûte $12$ €.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 5"
+   },
+   {
+    "q": "Sur une balance en équilibre, il y a $3$ sacs identiques et $5$ kg d’un côté, $17$ kg de l’autre. Combien pèse un sac ?",
+    "choix": [
+     "$4$ kg",
+     "$12$ kg",
+     "$6$ kg",
+     "$7$ kg"
+    ],
+    "bonne": 0,
+    "expl": "On enlève $5$ kg des deux côtés : $3$ sacs pèsent $12$ kg, donc un sac pèse $4$ kg.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 9"
+   },
+   {
+    "q": "Sur une balance en équilibre, il y a $4$ sacs identiques et $2$ kg d’un côté, $18$ kg de l’autre. Combien pèse un sac ?",
+    "choix": [
+     "$4$ kg",
+     "$5$ kg",
+     "$16$ kg",
+     "$20$ kg"
+    ],
+    "bonne": 0,
+    "expl": "On enlève $2$ kg des deux côtés (et non on les ajoute) : $16 \\div 4 = 4$ kg.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 9"
+   },
+   {
+    "q": "Une balance est en équilibre : $5$ tubes identiques d’un côté ; $3$ tubes et une masse de $100$ g de l’autre. Combien pèse un tube ?",
+    "choix": [
+     "$50$ g",
+     "$20$ g",
+     "$100$ g",
+     "$25$ g"
+    ],
+    "bonne": 0,
+    "expl": "On enlève $3$ tubes de chaque côté : $2$ tubes pèsent $100$ g, donc un tube pèse $50$ g.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 10"
+   },
+   {
+    "q": "Une balance est en équilibre : $3$ tubes identiques d’un côté ; des masses de $100$ g et $50$ g de l’autre. Combien pèse un tube ?",
+    "choix": [
+     "$50$ g",
+     "$150$ g",
+     "$30$ g",
+     "$100$ g"
+    ],
+    "bonne": 0,
+    "expl": "$100 + 50 = 150$ g pour $3$ tubes : $150 \\div 3 = 50$ g.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 7"
+   },
+   {
+    "q": "Avec $6$ allumettes pour la 1re maison et $5$ par maison accolée, combien faut-il d’allumettes pour $150$ maisons ?",
+    "choix": [
+     "$751$",
+     "$750$",
+     "$900$",
+     "$756$"
+    ],
+    "bonne": 0,
+    "expl": "$6 + 149 \\times 5 = 751$ (ou $5 \\times 150 + 1$).",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 16"
+   },
+   {
+    "q": "Quel calcul donne le nombre d’allumettes pour $10$ maisons accolées ($6$ pour la 1re, puis $5$ par maison ajoutée) ?",
+    "choix": [
+     "$6 + 9 \\times 5$",
+     "$6 \\times 10$",
+     "$6 + 10 \\times 5$",
+     "$10 \\times 5$"
+    ],
+    "bonne": 0,
+    "expl": "Après la 1re maison, on ajoute $9$ maisons de $5$ allumettes : $6 + 9 \\times 5 = 51$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 16"
+   },
+   {
+    "q": "Dans une pyramide de briques, chaque niveau est un carré : $1$, puis $4$, puis $9$… Combien y a-t-il de briques au total pour $4$ niveaux ?",
+    "choix": [
+     "$30$",
+     "$16$",
+     "$20$",
+     "$10$"
+    ],
+    "bonne": 0,
+    "expl": "$1 + 4 + 9 + 16 = 30$ briques.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 17"
+   },
+   {
+    "q": "Dans cette pyramide, combien de briques y a-t-il au 20e niveau ?",
+    "choix": [
+     "$400$",
+     "$40$",
+     "$210$",
+     "$200$"
+    ],
+    "bonne": 0,
+    "expl": "Le 20e niveau est un carré de $20$ briques sur $20$ : $20 \\times 20 = 400$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 17"
+   },
+   {
+    "q": "Combien faut-il de briques pour un escalier de $30$ marches ($1$ brique, puis $2$, puis $3$… jusqu’à $30$) ?",
+    "choix": [
+     "$465$",
+     "$900$",
+     "$930$",
+     "$450$"
+    ],
+    "bonne": 0,
+    "expl": "Deux escaliers tête-bêche forment un rectangle de $30 \\times 31 = 930$ briques ; un escalier en a la moitié : $465$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 18"
+   },
+   {
+    "q": "Deux escaliers identiques de $6$ marches, placés tête-bêche, forment un rectangle. Combien de briques compte ce rectangle ?",
+    "choix": [
+     "$42$",
+     "$36$",
+     "$21$",
+     "$49$"
+    ],
+    "bonne": 0,
+    "expl": "Le rectangle a $6$ colonnes de $7$ briques : $6 \\times 7 = 42$. Un escalier en contient $21$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 18"
+   },
+   {
+    "q": "Le motif numéro $1$ est un carré de $1$ case, le motif numéro $2$ un carré de $2$ cases sur $2$… Combien de cases a le motif numéro $12$ ?",
+    "choix": [
+     "$144$",
+     "$24$",
+     "$48$",
+     "$122$"
+    ],
+    "bonne": 0,
+    "expl": "$12 \\times 12 = 144$ cases.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 14"
+   },
+   {
+    "q": "Le 1er motif a $1$ triangle, puis on ajoute des rangées de $2$, $3$, $4$… triangles. Combien de triangles a le 10e motif ?",
+    "choix": [
+     "$55$",
+     "$100$",
+     "$45$",
+     "$30$"
+    ],
+    "bonne": 0,
+    "expl": "$1 + 2 + \\ldots + 10 = 55$ (ou $10 \\times 11 \\div 2$).",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 15"
+   },
+   {
+    "q": "Voici une suite : $3$ ; $6$ ; $9$ ; $12$… Quel sera le 10e nombre ?",
+    "choix": [
+     "$30$",
+     "$33$",
+     "$27$",
+     "$39$"
+    ],
+    "bonne": 0,
+    "expl": "On ajoute $3$ neuf fois à partir de $3$ : $3 + 9 \\times 3 = 30$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 11"
+   },
+   {
+    "q": "Voici une suite : $5$ ; $9$ ; $13$ ; $17$… Quel sera le 10e nombre ?",
+    "choix": [
+     "$41$",
+     "$45$",
+     "$37$",
+     "$50$"
+    ],
+    "bonne": 0,
+    "expl": "Du 1er au 10e nombre, on ajoute $4$ neuf fois : $5 + 9 \\times 4 = 41$ (et non $10$ fois).",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 11"
+   },
+   {
+    "q": "Dans un tableau, la 1re ligne est $2$ ; $4$ ; $6$ ; $8$ ; $10$, la 2e $3$ ; $5$ ; $7$ ; $9$ ; $11$ et la 3e $4$ ; $6$ ; $8$ ; $10$ ; $12$. Quel nombre sera dans la 5e colonne de la 5e ligne ?",
+    "choix": [
+     "$14$",
+     "$13$",
+     "$15$",
+     "$12$"
+    ],
+    "bonne": 0,
+    "expl": "Dans chaque colonne, on ajoute $1$ d’une ligne à la suivante : $12$, $13$, puis $14$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 13"
+   },
+   {
+    "q": "Un motif évolue ainsi : $1$ cercle, puis $2$ triangles, puis $3$ carrés, puis $4$ cercles… Que contient le 8e groupe ?",
+    "choix": [
+     "$8$ triangles",
+     "$8$ cercles",
+     "$8$ carrés",
+     "$7$ triangles"
+    ],
+    "bonne": 0,
+    "expl": "Il y a un objet de plus à chaque groupe et les formes se répètent par $3$ : cercle, triangle, carré. Le 8e groupe suit le 7e (cercles) : $8$ triangles.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 12"
+   },
+   {
+    "q": "Daniel a parcouru $30$ km en $4$ jours : $9$ km lundi, $7$ km mercredi et $8$ km jeudi. Combien de kilomètres a-t-il parcourus mardi ?",
+    "choix": [
+     "$6$ km",
+     "$24$ km",
+     "$7$ km",
+     "$54$ km"
+    ],
+    "bonne": 0,
+    "expl": "$9 + 7 + 8 = 24$ et $30 - 24 = 6$ km.",
+    "src": "Cahier Sésamath 6e, N3 À retenir, exemple 2"
+   },
+   {
+    "q": "Un agriculteur a des rangées de $6$ pommiers, soit $42$ pommiers en tout. Combien y a-t-il de rangées ?",
+    "choix": [
+     "$7$",
+     "$36$",
+     "$48$",
+     "$252$"
+    ],
+    "bonne": 0,
+    "expl": "$42 \\div 6 = 7$ rangées.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 4"
+   },
+   {
+    "q": "Une boîte contenait des bonbons. On en a mangé $17$ et il en reste $24$. Combien y en avait-il au départ ?",
+    "choix": [
+     "$41$",
+     "$7$",
+     "$24$",
+     "$17$"
+    ],
+    "bonne": 0,
+    "expl": "Ici le tout est inconnu : on additionne les deux parties, $17 + 24 = 41$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 1"
+   }
+  ]
+ }
+}

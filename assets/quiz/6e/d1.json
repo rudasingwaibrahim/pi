@@ -1,0 +1,815 @@
+{
+ "chapitre": 10,
+ "titre": "Gestion des données",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Essais marqués au Tournoi des Six Nations 2024 : pays de Galles $13$, Angleterre $13$, Irlande $19$, France $13$, Italie $9$, Écosse $12$. Combien d’essais la France a-t-elle marqués ?",
+    "type": "saisie",
+    "rep": [
+     "13"
+    ],
+    "mode": "num",
+    "expl": "On lit la valeur de la colonne « France » : $13$ essais.",
+    "src": "Cahier Sésamath 6e, D1 série 1 ex. 1 a"
+   },
+   {
+    "q": "Essais marqués au Tournoi des Six Nations 2024 : pays de Galles $13$, Angleterre $13$, Irlande $19$, France $13$, Italie $9$, Écosse $12$. Quelle équipe a marqué le plus d’essais ?",
+    "type": "saisie",
+    "rep": [
+     "Irlande",
+     "l'Irlande",
+     "L’Irlande"
+    ],
+    "aff": "l’Irlande",
+    "expl": "La plus grande valeur est $19$ : c’est l’Irlande.",
+    "src": "Cahier Sésamath 6e, D1 série 1 ex. 1 c"
+   },
+   {
+    "q": "Essais marqués au Tournoi des Six Nations 2024 : pays de Galles $13$, Angleterre $13$, Irlande $19$, France $13$, Italie $9$, Écosse $12$. Combien d’essais ont été marqués en tout ?",
+    "type": "saisie",
+    "rep": [
+     "79"
+    ],
+    "mode": "num",
+    "expl": "$13+13+19+13+9+12=79$ essais.",
+    "src": "Pi 6e D1, DS blanc 1 ex. 1 d (Cahier Sésamath 6e, D1 série 1 ex. 1, question ajoutée)"
+   },
+   {
+    "q": "Voici les lettres obtenues par $20$ élèves : B – C – A – A – D – C – B – B – E – C – B – D – B – D – C – C – B – A – D – A. Quel est l’effectif de la lettre B ?",
+    "type": "saisie",
+    "rep": [
+     "6"
+    ],
+    "mode": "num",
+    "expl": "On compte les B (en les barrant au fur et à mesure) : il y en a $6$.",
+    "src": "Pi 6e D1, cours 1.2 ; Cahier Sésamath 6e, D1 série 2 ex. 3"
+   },
+   {
+    "q": "Voici les lettres obtenues par $20$ élèves : B – C – A – A – D – C – B – B – E – C – B – D – B – D – C – C – B – A – D – A. Quel est l’effectif de la lettre C ?",
+    "type": "saisie",
+    "rep": [
+     "5"
+    ],
+    "mode": "num",
+    "expl": "Il y a $5$ lettres C. Contrôle : $4+6+5+4+1=20$.",
+    "src": "Pi 6e D1, cours 1.2 ; Cahier Sésamath 6e, D1 série 2 ex. 3"
+   },
+   {
+    "q": "Notes de cinq élèves — devoir 1 : Célia $18$, Pierre $11{,}5$, Rachid $10$, Alyssa $14{,}5$, Kévin $12$ ; devoir 2 : Célia $14{,}5$, Pierre $12$, Rachid $14$, Alyssa $10{,}5$, Kévin $16$. Quelle est la note de Rachid au devoir 1 ?",
+    "type": "saisie",
+    "rep": [
+     "10"
+    ],
+    "mode": "num",
+    "expl": "Ligne « devoir 1 », colonne « Rachid » : $10$.",
+    "src": "Pi 6e D1, cours 2.1 ; Cahier Sésamath 6e, D1 série 1 ex. 3"
+   },
+   {
+    "q": "Notes de cinq élèves — devoir 1 : Célia $18$, Pierre $11{,}5$, Rachid $10$, Alyssa $14{,}5$, Kévin $12$ ; devoir 2 : Célia $14{,}5$, Pierre $12$, Rachid $14$, Alyssa $10{,}5$, Kévin $16$. Qui a eu la meilleure note au devoir 2 ?",
+    "type": "saisie",
+    "rep": [
+     "Kévin",
+     "Kevin"
+    ],
+    "aff": "Kévin",
+    "expl": "Dans la ligne « devoir 2 », la plus grande note est $16$ : c’est Kévin.",
+    "src": "Pi 6e D1, cours 2.1 ; Cahier Sésamath 6e, D1 série 1 ex. 3"
+   },
+   {
+    "q": "Valeurs énergétiques : $125$ mL de lait $335$ kJ, $200$ mL de jus d’orange $402$ kJ, $30$ g de céréales $565$ kJ. Quelle est, en kJ, la valeur énergétique de ce petit-déjeuner ?",
+    "type": "saisie",
+    "rep": [
+     "1302",
+     "1 302",
+     "1302 kJ",
+     "1 302 kJ"
+    ],
+    "mode": "num",
+    "aff": "$1\\,302$ kJ",
+    "expl": "$335+402+565=1\\,302$ kJ.",
+    "src": "Cahier Sésamath 6e, D1 série 1 ex. 5 d"
+   },
+   {
+    "q": "Un site propose $345$ films, dont $125$ films français. Combien de films étrangers propose-t-il ?",
+    "type": "saisie",
+    "rep": [
+     "220"
+    ],
+    "mode": "num",
+    "expl": "$345-125=220$ films étrangers.",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 5 a"
+   },
+   {
+    "q": "Parmi $125$ films français, il y a $35$ comédies, $42$ films d’aventure et des films policiers. Combien de films policiers français ?",
+    "type": "saisie",
+    "rep": [
+     "48"
+    ],
+    "mode": "num",
+    "expl": "$125-35-42=48$ films policiers.",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 5 b"
+   },
+   {
+    "q": "Une boutique loue $24$ VTT en aluminium et $16$ VTT en carbone. Combien de VTT loue-t-elle en tout ?",
+    "type": "saisie",
+    "rep": [
+     "40"
+    ],
+    "mode": "num",
+    "expl": "$24+16=40$ VTT : c’est la case « Total » de la ligne VTT.",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 8 a"
+   },
+   {
+    "q": "Une boutique loue $20$ vélos de loisir, dont $11$ en carbone ; les autres sont en aluminium. Combien de vélos de loisir en aluminium ?",
+    "type": "saisie",
+    "rep": [
+     "9"
+    ],
+    "mode": "num",
+    "expl": "$20-11=9$ vélos de loisir en aluminium.",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 8 a"
+   },
+   {
+    "q": "Nadia court l’étape 1 en $6$ min $24$ s et l’étape 2 en $12$ min $48$ s. Quelle est la durée totale ? (Réponds sous la forme « … min … s ».)",
+    "type": "saisie",
+    "rep": [
+     "19 min 12 s",
+     "19min12s",
+     "19 min 12",
+     "19 min et 12 s",
+     "19 minutes 12 secondes",
+     "19 minutes et 12 secondes",
+     "19 min 12 sec",
+     "19 mn 12 s",
+     "19 min 12 secondes"
+    ],
+    "aff": "$19$ min $12$ s",
+    "expl": "$6$ min $24$ s $+$ $12$ min $48$ s $=$ $18$ min $72$ s, et $72$ s $=$ $1$ min $12$ s : $19$ min $12$ s.",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 10 c"
+   },
+   {
+    "q": "Jours de pluie par an : Paris $136$, Lyon $146$, Marseille $72$, Bordeaux $205$, Toulouse $124$. Combien de ces villes ont moins de $150$ jours de pluie par an ?",
+    "type": "saisie",
+    "rep": [
+     "4"
+    ],
+    "mode": "num",
+    "expl": "On garde $136$, $146$, $72$ et $124$ (pas $205$) : $4$ villes.",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 11 b"
+   },
+   {
+    "q": "Jours de pluie par an : Paris $136$, Lyon $146$, Marseille $72$, Bordeaux $205$, Toulouse $124$. Quelle ville a le moins de jours de pluie ?",
+    "type": "saisie",
+    "rep": [
+     "Marseille"
+    ],
+    "aff": "Marseille",
+    "expl": "La plus petite valeur est $72$ : Marseille.",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 11 c"
+   },
+   {
+    "q": "Pour venir au collège : bus $45\\,\\%$, à pied $25\\,\\%$, voiture $18\\,\\%$ ; les autres élèves viennent à vélo. Quel pourcentage d’élèves vient à vélo ?",
+    "type": "saisie",
+    "rep": [
+     "12",
+     "12 %",
+     "12%"
+    ],
+    "mode": "num",
+    "aff": "$12\\,\\%$",
+    "expl": "Le disque entier représente tous les élèves, soit $100\\,\\%$ : $100-45-25-18=12$.",
+    "src": "Pi 6e D1, DM 2 ex. 2 (Cahier Sésamath 6e, D1 série 1 ex. 8, nombres et contexte modifiés)"
+   },
+   {
+    "q": "Un diagramme en bâtons montre comment des élèves viennent au collège : vélo $3$, voiture $4$, bus $5$, à pied $3$, train $6$. Combien d’élèves en tout ?",
+    "type": "saisie",
+    "rep": [
+     "21"
+    ],
+    "mode": "num",
+    "expl": "$3+4+5+3+6=21$ élèves.",
+    "src": "Pi 6e D1, cours 3.1 ; Cahier Sésamath 6e, D1 À retenir"
+   },
+   {
+    "q": "Dans un diagramme en bâtons, $6$ élèves viennent en train et $3$ à vélo. Combien de fois le bâton « train » est-il plus haut que le bâton « vélo » ?",
+    "type": "saisie",
+    "rep": [
+     "2",
+     "deux"
+    ],
+    "mode": "num",
+    "expl": "Les hauteurs sont proportionnelles aux quantités : $6=3\\times2$, le bâton est deux fois plus haut.",
+    "src": "Pi 6e D1, cours 3.1 ; Cahier Sésamath 6e, D1 À retenir"
+   },
+   {
+    "q": "Sur un graphique, l’axe vertical indique les naissances « en milliers ». On lit $825$. Combien de naissances cela représente-t-il ?",
+    "type": "saisie",
+    "rep": [
+     "825000",
+     "825 000"
+    ],
+    "mode": "num",
+    "aff": "$825\\,000$",
+    "expl": "$825$ milliers, c’est $825\\times1\\,000=825\\,000$ naissances.",
+    "src": "Pi 6e D1, cours 3.2 ; Cahier Sésamath 6e, D1 série 1 ex. 4 c"
+   },
+   {
+    "q": "Animal préféré de $20$ élèves : chat – chien – chien – poisson – chat – lapin – chien – chat – chat – oiseau – chien – chat – poisson – chien – chat – lapin – chat – chien – chat – chien. Quel est l’effectif du chat ?",
+    "type": "saisie",
+    "rep": [
+     "8"
+    ],
+    "mode": "num",
+    "expl": "On compte les « chat » : $8$.",
+    "src": "Pi 6e D1, DS blanc 1 ex. 3 (Cahier Sésamath 6e, D1 série 2 ex. 3, contexte modifié)"
+   },
+   {
+    "q": "Buts marqués au tournoi de handball : 6e A $18$, 6e B $25$, 6e C $18$, 6e D $31$, 6e E $22$, 6e F $18$. Combien de buts en tout ?",
+    "type": "saisie",
+    "rep": [
+     "132"
+    ],
+    "mode": "num",
+    "expl": "$18+25+18+31+22+18=132$ buts.",
+    "src": "Pi 6e D1, DS blanc 1 ex. 1 d (Cahier Sésamath 6e, D1 série 1 ex. 1, contexte modifié)"
+   },
+   {
+    "q": "Tableau des distances : Lille–Paris $224$ km, Lille–Lyon $668$ km, Lille–Marseille $979$ km, Lille–Bordeaux $786$ km. Quelle ville est la plus proche de Lille ?",
+    "type": "saisie",
+    "rep": [
+     "Paris"
+    ],
+    "aff": "Paris",
+    "expl": "La plus petite distance est $224$ km : Paris.",
+    "src": "Cahier Sésamath 6e, D1 série 1 ex. 6 c"
+   },
+   {
+    "q": "Une classe compte $14$ externes et $12$ demi-pensionnaires. Quel est l’effectif de la classe ?",
+    "type": "saisie",
+    "rep": [
+     "26"
+    ],
+    "mode": "num",
+    "expl": "$14+12=26$ élèves : c’est la case en bas à droite du tableau.",
+    "src": "Pi 6e D1, DS blanc 2 ex. 3 (Cahier Sésamath 6e, D1 série 2 ex. 1, nombres modifiés)"
+   },
+   {
+    "q": "Un tableau qui classe des élèves selon deux critères (fille ou garçon ; externe ou demi-pensionnaire) est :",
+    "type": "choix",
+    "choix": [
+     "un tableau simple",
+     "un tableau à double entrée"
+    ],
+    "bonne": 1,
+    "expl": "Deux critères : un pour les lignes, un pour les colonnes. C’est un tableau à double entrée.",
+    "src": "Pi 6e D1, cours 1.2 ; Cahier Sésamath 6e, D1 série 2 ex. 1"
+   },
+   {
+    "q": "Une ville a exactement $150$ jours de pluie par an. A-t-elle plus de $150$ jours de pluie ?",
+    "type": "choix",
+    "choix": [
+     "oui",
+     "non"
+    ],
+    "bonne": 1,
+    "expl": "« Plus de $150$ » veut dire strictement plus : $150$ n’est pas plus de $150$.",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 11 b"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Un tableau à double entrée présente des données classées selon :",
+    "choix": [
+     "deux critères",
+     "un seul critère",
+     "trois critères",
+     "aucun critère"
+    ],
+    "bonne": 0,
+    "expl": "Tableau simple : un critère ; tableau à double entrée : deux critères (lignes et colonnes).",
+    "src": "Pi 6e D1, cours 1.2"
+   },
+   {
+    "q": "L’effectif d’une valeur, c’est :",
+    "choix": [
+     "le nombre de fois où elle apparaît",
+     "la plus grande valeur de la série",
+     "le nombre total de valeurs",
+     "la somme de toutes les valeurs"
+    ],
+    "bonne": 0,
+    "expl": "Exemple : la lettre B apparaît $6$ fois, son effectif est $6$.",
+    "src": "Pi 6e D1, cours 1.2"
+   },
+   {
+    "q": "Un diagramme circulaire permet surtout de visualiser :",
+    "choix": [
+     "la répartition d’un tout en parts",
+     "l’évolution d’une grandeur dans le temps",
+     "une liste de distances",
+     "la valeur exacte de chaque donnée"
+    ],
+    "bonne": 0,
+    "expl": "Les parts du disque montrent la répartition ; un graphique (courbe) montre une évolution.",
+    "src": "Pi 6e D1, cours 3.1 ; Cahier Sésamath 6e, D1 À retenir"
+   },
+   {
+    "q": "Pour montrer l’évolution du nombre de naissances année après année, on utilise plutôt :",
+    "choix": [
+     "un graphique (une courbe)",
+     "un diagramme circulaire",
+     "un tableau à double entrée",
+     "une liste de lettres"
+    ],
+    "bonne": 0,
+    "expl": "Un graphique montre l’évolution d’une grandeur en fonction d’une autre (ici, le temps).",
+    "src": "Pi 6e D1, cours 3.1 ; Cahier Sésamath 6e, D1 série 1 ex. 4"
+   },
+   {
+    "q": "Dans un diagramme en bâtons, les hauteurs des bâtons sont :",
+    "choix": [
+     "proportionnelles aux quantités représentées",
+     "toutes égales",
+     "choisies au hasard",
+     "proportionnelles aux noms des catégories"
+    ],
+    "bonne": 0,
+    "expl": "Propriété du cours : un bâton deux fois plus haut représente une quantité deux fois plus grande.",
+    "src": "Pi 6e D1, cours 3.1"
+   },
+   {
+    "q": "Pour comparer le nombre de jours de pluie de plusieurs villes, quel diagramme est le plus approprié ?",
+    "choix": [
+     "un diagramme en bâtons",
+     "un graphique (une courbe)",
+     "un diagramme circulaire",
+     "aucun diagramme"
+    ],
+    "bonne": 0,
+    "expl": "Un diagramme en bâtons permet de comparer facilement des quantités.",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 11 f"
+   },
+   {
+    "q": "Essais marqués : pays de Galles $13$, Angleterre $13$, Irlande $19$, France $13$, Italie $9$, Écosse $12$. Quelles équipes ont marqué le même nombre d’essais ?",
+    "choix": [
+     "pays de Galles, Angleterre et France",
+     "Irlande et Italie",
+     "Angleterre et Écosse",
+     "France et Italie"
+    ],
+    "bonne": 0,
+    "expl": "Trois équipes ont marqué $13$ essais : le pays de Galles, l’Angleterre et la France.",
+    "src": "Cahier Sésamath 6e, D1 série 1 ex. 1 b"
+   },
+   {
+    "q": "Notes de cinq élèves — devoir 1 : Célia $18$, Pierre $11{,}5$, Rachid $10$, Alyssa $14{,}5$, Kévin $12$ ; devoir 2 : Célia $14{,}5$, Pierre $12$, Rachid $14$, Alyssa $10{,}5$, Kévin $16$. Quelle est la note d’Alyssa au devoir 2 ?",
+    "choix": [
+     "$10{,}5$",
+     "$14{,}5$",
+     "$12$",
+     "$16$"
+    ],
+    "bonne": 0,
+    "expl": "Ligne « devoir 2 », colonne « Alyssa » : $10{,}5$ ($14{,}5$ est sa note au devoir 1).",
+    "src": "Pi 6e D1, cours 2.1 ; Cahier Sésamath 6e, D1 série 1 ex. 3"
+   },
+   {
+    "q": "Lettres obtenues par $20$ élèves : B – C – A – A – D – C – B – B – E – C – B – D – B – D – C – C – B – A – D – A. Quel est l’effectif de la lettre A ?",
+    "choix": [
+     "$4$",
+     "$6$",
+     "$5$",
+     "$20$"
+    ],
+    "bonne": 0,
+    "expl": "Il y a $4$ lettres A. Contrôle : $4+6+5+4+1=20$.",
+    "src": "Pi 6e D1, cours 1.2 ; Cahier Sésamath 6e, D1 série 2 ex. 3"
+   },
+   {
+    "q": "Distances : Lille–Paris $224$ km, Lyon–Marseille $316$ km, Bordeaux–Toulouse $250$ km, Marseille–Toulouse $400$ km. Quelles sont les deux villes les plus proches ?",
+    "choix": [
+     "Lille et Paris",
+     "Bordeaux et Toulouse",
+     "Lyon et Marseille",
+     "Marseille et Toulouse"
+    ],
+    "bonne": 0,
+    "expl": "La plus petite distance est $224$ km : Lille et Paris.",
+    "src": "Cahier Sésamath 6e, D1 série 1 ex. 6 c"
+   },
+   {
+    "q": "Dans un tableau à double entrée avec une ligne « Total » et une colonne « Total », la case en bas à droite donne :",
+    "choix": [
+     "l’effectif total, somme de la ligne Total et aussi de la colonne Total",
+     "la plus grande valeur du tableau",
+     "la somme de la première ligne seulement",
+     "le nombre de lignes du tableau"
+    ],
+    "bonne": 0,
+    "expl": "Les deux sommes doivent être égales : c’est un bon moyen de vérifier les calculs.",
+    "src": "Pi 6e D1, cours 1.1 ; Cahier Sésamath 6e, D1 série 2 ex. 1"
+   },
+   {
+    "q": "Dans un diagramme circulaire, que vaut la somme de tous les pourcentages ?",
+    "choix": [
+     "$100\\,\\%$",
+     "$360\\,\\%$",
+     "$50\\,\\%$",
+     "cela dépend du diagramme"
+    ],
+    "bonne": 0,
+    "expl": "Le disque entier représente le tout, soit $100\\,\\%$.",
+    "src": "Pi 6e D1, DM 2 ex. 2 d (Cahier Sésamath 6e, D1 série 1 ex. 8)"
+   },
+   {
+    "q": "Sur un graphique, l’axe vertical est gradué « en milliers ». Un point est à la hauteur $833$. Il représente :",
+    "choix": [
+     "$833\\,000$",
+     "$833$",
+     "$8\\,330$",
+     "$83\\,300$"
+    ],
+    "bonne": 0,
+    "expl": "$833$ milliers $=833\\times1\\,000=833\\,000$. Il faut toujours regarder l’unité de l’axe.",
+    "src": "Pi 6e D1, cours 3.2 ; Cahier Sésamath 6e, D1 série 1 ex. 4 a"
+   },
+   {
+    "q": "Pour réaliser une enquête sur la façon dont les élèves de ta classe viennent au collège, que dois-tu définir en premier ?",
+    "choix": [
+     "la population étudiée : les élèves de la classe",
+     "le diagramme final",
+     "le résultat attendu",
+     "la couleur du tableau"
+    ],
+    "bonne": 0,
+    "expl": "Méthode : je définis la population, je prépare un questionnaire et je recueille les données, puis je les classe.",
+    "src": "Pi 6e D1, cours 1.1 ; Cahier Sésamath 6e, D1 série 2 ex. 1"
+   },
+   {
+    "q": "Une canette de soda de $33$ cL contient $34{,}98$ g de glucides, un verre de $200$ mL de jus d’orange $20$ g. Quelle est la masse de glucides dans la canette ?",
+    "choix": [
+     "$34{,}98$ g",
+     "$20$ g",
+     "$33$ g",
+     "$54{,}98$ g"
+    ],
+    "bonne": 0,
+    "expl": "On lit la ligne « Glucides », colonne « Soda » : $34{,}98$ g.",
+    "src": "Cahier Sésamath 6e, D1 série 1 ex. 5 c"
+   },
+   {
+    "q": "Dans un diagramme en bâtons, $6$ élèves viennent en train et $3$ à vélo. Le bâton « train » est :",
+    "choix": [
+     "deux fois plus haut que le bâton « vélo »",
+     "trois fois plus haut que le bâton « vélo »",
+     "de la même hauteur que le bâton « vélo »",
+     "deux fois moins haut que le bâton « vélo »"
+    ],
+    "bonne": 0,
+    "expl": "Les hauteurs sont proportionnelles aux quantités : $6=2\\times3$.",
+    "src": "Pi 6e D1, cours 3.1"
+   },
+   {
+    "q": "Jours de pluie par an : Bordeaux $205$, Cherbourg $158$, Besançon $159$, Brest $189$. Quelles villes ont plus de $180$ jours de pluie ?",
+    "choix": [
+     "Bordeaux et Brest",
+     "Bordeaux seulement",
+     "Cherbourg et Besançon",
+     "les quatre villes"
+    ],
+    "bonne": 0,
+    "expl": "On garde les valeurs supérieures à $180$ : $205$ et $189$.",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 11 (filtrer selon un critère)"
+   },
+   {
+    "q": "Un site propose $345$ films, dont $125$ films français. Combien de films étrangers ?",
+    "choix": [
+     "$220$",
+     "$230$",
+     "$125$",
+     "$470$"
+    ],
+    "bonne": 0,
+    "expl": "$345-125=220$.",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 5 a"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "L’enquête statistique",
+    "texte": "Pour réaliser une enquête statistique, je définis la {{population}} à étudier, je prépare un {{questionnaire}}, je {{recueille|recueillir|collecte}} les données, puis je les {{classe|range|classer}} dans un tableau.",
+    "expl": "Exemple : population = les élèves de la classe ; question = « Comment viens-tu au collège ? ».",
+    "src": "Pi 6e D1, cours 1.1"
+   },
+   {
+    "titre": "Tableau simple ou à double entrée",
+    "texte": "Un tableau {{simple}} présente des données classées selon un seul critère. Un tableau à {{double entrée}} présente des données classées selon {{deux|2}} critères. Le nombre de fois qu’une valeur apparaît s’appelle son {{effectif}}.",
+    "expl": "Exemple : lettres A à E (un critère) ; filles/garçons et externes/demi-pensionnaires (deux critères).",
+    "src": "Pi 6e D1, cours 1.2"
+   },
+   {
+    "titre": "Lire un tableau à double entrée",
+    "texte": "Je repère la {{ligne}} et la {{colonne}} qui correspondent à ma question : la réponse est dans la {{case}} où elles se croisent.",
+    "expl": "Erreur fréquente : lire la mauvaise ligne ou la mauvaise colonne.",
+    "src": "Pi 6e D1, cours 2.1"
+   },
+   {
+    "titre": "Filtrer les données",
+    "texte": "Pour filtrer selon un critère, je parcours {{toutes}} les cases d’une ligne ou d’une colonne et je garde {{seulement|uniquement}} celles qui vérifient le {{critère|critere}}.",
+    "expl": "Attention : « plus de $150$ » exclut $150$ lui-même.",
+    "src": "Pi 6e D1, cours 2.1"
+   },
+   {
+    "titre": "Trois représentations",
+    "texte": "Un {{graphique|graphe}} montre l’évolution d’une grandeur en fonction d’une autre. Un diagramme en {{bâtons|batons|barres}} permet de comparer facilement des données. Un diagramme {{circulaire}} permet de visualiser la répartition des données.",
+    "expl": "Le programme dit « diagramme en barres », le cahier « diagramme en bâtons » : c’est la même chose.",
+    "src": "Pi 6e D1, cours 3.1 ; Cahier Sésamath 6e, D1 À retenir"
+   },
+   {
+    "titre": "La propriété des diagrammes",
+    "texte": "Dans un diagramme en bâtons, les {{hauteurs|hauteur}} des bâtons sont proportionnelles aux quantités. Dans un diagramme circulaire, les {{angles|angle}} sont {{proportionnels|proportionnel}} aux quantités.",
+    "expl": "$6$ élèves en train et $3$ à vélo : le bâton « train » est deux fois plus haut, la part « train » deux fois plus grande.",
+    "src": "Pi 6e D1, cours 3.1"
+   },
+   {
+    "titre": "Lire un graphique",
+    "texte": "Je lis le {{titre}} et ce que représente chaque {{axe}}, avec son {{unité|unite}}. Pour une valeur, je pars de l’axe {{horizontal}}, je monte jusqu’à la courbe, puis je lis sur l’axe {{vertical}}.",
+    "expl": "Sur un axe « en milliers », $825$ signifie $825\\,000$.",
+    "src": "Pi 6e D1, cours 3.1"
+   },
+   {
+    "titre": "Vérifier les totaux",
+    "texte": "Dans un tableau à double entrée, la case en bas à droite est l’effectif {{total}}. C’est la somme de la {{ligne}} Total et aussi la somme de la {{colonne}} Total.",
+    "expl": "Si les deux sommes ne sont pas égales, il y a une erreur de calcul.",
+    "src": "Pi 6e D1, cours 1.1"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Dans un tableau des distances, on lit Paris–Toulouse $681$ km dans la ligne « Paris » et $682$ km dans la ligne « Toulouse ». Que peut-on dire ?",
+    "choix": [
+     "Il y a une erreur : ces deux nombres devraient être égaux",
+     "C’est normal : l’aller et le retour sont différents",
+     "Il faut additionner : $1\\,363$ km",
+     "La bonne distance est la moyenne"
+    ],
+    "bonne": 0,
+    "expl": "La distance de Paris à Toulouse est la même que celle de Toulouse à Paris : le tableau contient une erreur.",
+    "src": "Cahier Sésamath 6e, D1 série 1 ex. 6 e"
+   },
+   {
+    "q": "Distances : Lille–Marseille $979$ km, Lille–Toulouse $905$ km, Bordeaux–Lille $786$ km, Marseille–Paris $769$ km. Quelles sont les deux villes les plus éloignées ?",
+    "choix": [
+     "Lille et Marseille",
+     "Lille et Toulouse",
+     "Bordeaux et Lille",
+     "Marseille et Paris"
+    ],
+    "bonne": 0,
+    "expl": "La plus grande distance est $979$ km.",
+    "src": "Cahier Sésamath 6e, D1 série 1 ex. 6 d"
+   },
+   {
+    "q": "Valeurs énergétiques : lait $335$ kJ, jus d’orange $402$ kJ, céréales $565$ kJ, soda $594$ kJ. Quelle est la valeur énergétique d’un petit-déjeuner composé de lait, de jus d’orange et de céréales ?",
+    "choix": [
+     "$1\\,302$ kJ",
+     "$1\\,896$ kJ",
+     "$1\\,202$ kJ",
+     "$967$ kJ"
+    ],
+    "bonne": 0,
+    "expl": "On n’additionne que les trois aliments du petit-déjeuner : $335+402+565=1\\,302$ kJ.",
+    "src": "Cahier Sésamath 6e, D1 série 1 ex. 5 d"
+   },
+   {
+    "q": "Nadia court l’étape 1 en $6$ min $24$ s et l’étape 2 en $12$ min $48$ s. Quelle est la durée totale ?",
+    "choix": [
+     "$19$ min $12$ s",
+     "$18$ min $72$ s",
+     "$18{,}72$ min",
+     "$19$ min $2$ s"
+    ],
+    "bonne": 0,
+    "expl": "$18$ min $72$ s, mais $72$ s $=$ $1$ min $12$ s : $19$ min $12$ s. Une durée ne s’additionne pas comme un nombre décimal.",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 10 c"
+   },
+   {
+    "q": "Étape 1 d’une course : Lise $6$ min $32$ s, Nadia $6$ min $24$ s, Julie $5$ min $51$ s. Qui a été la plus rapide ?",
+    "choix": [
+     "Julie",
+     "Lise",
+     "Nadia",
+     "personne : elles sont à égalité"
+    ],
+    "bonne": 0,
+    "expl": "La plus rapide est celle qui a mis le moins de temps : $5$ min $51$ s, Julie.",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 10 a"
+   },
+   {
+    "q": "Temps (étapes 1 à 4) — Lise : $6$ min $32$ s, $12$ min $4$ s, $3$ min $49$ s, $6$ min $8$ s ; Nadia : $6$ min $24$ s, $12$ min $48$ s, $3$ min $12$ s, $5$ min $16$ s ; Julie : $5$ min $51$ s, $13$ min $11$ s, $4$ min $47$ s, $7$ min $37$ s. À quelle étape Lise a-t-elle été la plus rapide des trois ?",
+    "choix": [
+     "à l’étape 2",
+     "à l’étape 1",
+     "à l’étape 3",
+     "à l’étape 4"
+    ],
+    "bonne": 0,
+    "expl": "Étape 2 : $12$ min $4$ s, moins que Nadia ($12$ min $48$ s) et Julie ($13$ min $11$ s).",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 10 b"
+   },
+   {
+    "q": "Une boutique loue $24$ VTT en aluminium et $16$ en carbone, $20$ vélos de loisir dont $11$ en carbone, et $18$ VTC en aluminium. En quel matériau a-t-elle le plus de vélos ?",
+    "choix": [
+     "en aluminium",
+     "en carbone",
+     "autant dans les deux matériaux",
+     "on ne peut pas savoir"
+    ],
+    "bonne": 0,
+    "expl": "Aluminium : $24+9+18=51$ ; carbone : $16+11+0=27$.",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 8 c"
+   },
+   {
+    "q": "Même boutique ($24$ VTT aluminium, $16$ VTT carbone, $20$ vélos de loisir dont $11$ en carbone, $18$ VTC aluminium). Combien de vélos loue-t-elle en tout ?",
+    "choix": [
+     "$78$",
+     "$69$",
+     "$62$",
+     "$51$"
+    ],
+    "bonne": 0,
+    "expl": "$40+20+18=78$, et aussi $51+27=78$ : les deux totaux sont égaux.",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 8 a"
+   },
+   {
+    "q": "Un site propose $42$ films d’aventure français et $75$ films d’aventure étrangers. Combien de films d’aventure en tout ?",
+    "choix": [
+     "$117$",
+     "$75$",
+     "$42$",
+     "$33$"
+    ],
+    "bonne": 0,
+    "expl": "Total de la ligne « Aventure » : $42+75=117$.",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 5 c"
+   },
+   {
+    "q": "Jours de pluie par an : Paris $136$, Lyon $146$, Marseille $72$, Bordeaux $205$, Toulouse $124$, Cherbourg $158$, Besançon $159$, Le Havre $159$, Saint-Étienne $117$, Brest $189$. Combien de ces villes ont moins de $150$ jours de pluie ?",
+    "choix": [
+     "$5$",
+     "$4$",
+     "$6$",
+     "$10$"
+    ],
+    "bonne": 0,
+    "expl": "Paris, Lyon, Marseille, Toulouse et Saint-Étienne : $5$ villes. Il faut parcourir toutes les valeurs.",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 11 b"
+   },
+   {
+    "q": "Pluie par an — Paris : $481$ mm et $136$ jours ; Marseille : $547$ mm et $72$ jours ; Toulouse : $642$ mm et $124$ jours. Est-ce dans la ville où il tombe le moins de pluie qu’il y a le moins de jours de pluie ?",
+    "choix": [
+     "Non : le moins de pluie est à Paris, le moins de jours à Marseille",
+     "Oui, c’est à Paris",
+     "Oui, c’est à Marseille",
+     "Non : c’est à Toulouse dans les deux cas"
+    ],
+    "bonne": 0,
+    "expl": "Paris a la plus petite quantité ($481$ mm), Marseille le moins de jours ($72$) : ce n’est pas la même ville.",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 11 d"
+   },
+   {
+    "q": "Saint-Étienne : altitude $550$ m, $741$ mm de pluie par an. Brest : altitude $56$ m, $960$ mm. Peut-on dire que plus une ville est haute, plus il y pleut ?",
+    "choix": [
+     "Non : Saint-Étienne est plus haute mais il y pleut moins qu’à Brest",
+     "Oui, toujours",
+     "Oui, car $550>56$",
+     "Non, car il pleut plus à Saint-Étienne"
+    ],
+    "bonne": 0,
+    "expl": "Un seul contre-exemple suffit : Saint-Étienne est plus haute que Brest et reçoit moins de pluie.",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 11 e"
+   },
+   {
+    "q": "Animal préféré de $20$ élèves : chat – chien – chien – poisson – chat – lapin – chien – chat – chat – oiseau – chien – chat – poisson – chien – chat – lapin – chat – chien – chat – chien. Combien d’élèves n’ont choisi ni le chat ni le chien ?",
+    "choix": [
+     "$5$",
+     "$15$",
+     "$7$",
+     "$2$"
+    ],
+    "bonne": 0,
+    "expl": "Chat : $8$ ; chien : $7$. $20-8-7=5$ élèves.",
+    "src": "Pi 6e D1, DS blanc 1 ex. 3 c (Cahier Sésamath 6e, D1 série 2 ex. 3, contexte modifié)"
+   },
+   {
+    "q": "Une médiathèque a $280$ livres, dont $160$ en français. En langue étrangère : $52$ BD, $30$ documentaires, et des romans. En français : $70$ romans. Combien de romans en tout ?",
+    "choix": [
+     "$108$",
+     "$70$",
+     "$38$",
+     "$120$"
+    ],
+    "bonne": 0,
+    "expl": "Livres étrangers : $280-160=120$ ; romans étrangers : $120-52-30=38$ ; romans : $70+38=108$.",
+    "src": "Pi 6e D1, DM 2 ex. 3 (Cahier Sésamath 6e, D1 série 2 ex. 5, nombres et contexte modifiés)"
+   },
+   {
+    "q": "Une classe de $26$ élèves compte $9$ filles externes, $5$ garçons externes et $7$ filles demi-pensionnaires. Combien y a-t-il de garçons demi-pensionnaires ?",
+    "choix": [
+     "$5$",
+     "$21$",
+     "$12$",
+     "$7$"
+    ],
+    "bonne": 0,
+    "expl": "$26-9-5-7=5$ : c’est la seule case qui manque.",
+    "src": "Pi 6e D1, DS blanc 2 ex. 3 (Cahier Sésamath 6e, D1 série 2 ex. 1, nombres modifiés)"
+   },
+   {
+    "q": "Effectifs des lettres d’un devoir : A $5$, B $8$, C $6$, D $3$, E $2$. Combien d’élèves ont obtenu A ou B ?",
+    "choix": [
+     "$13$",
+     "$8$",
+     "$5$",
+     "$24$"
+    ],
+    "bonne": 0,
+    "expl": "$5+8=13$ élèves.",
+    "src": "Pi 6e D1, DM 1 ex. 1 c (Cahier Sésamath 6e, D1 série 2 ex. 3, nombres modifiés)"
+   },
+   {
+    "q": "Notes de cinq élèves — devoir 1 : Célia $18$, Pierre $11{,}5$, Rachid $10$, Alyssa $14{,}5$, Kévin $12$ ; devoir 2 : Célia $14{,}5$, Pierre $12$, Rachid $14$, Alyssa $10{,}5$, Kévin $16$. Combien d’élèves ont une meilleure note au devoir 2 qu’au devoir 1 ?",
+    "choix": [
+     "$3$",
+     "$2$",
+     "$4$",
+     "$5$"
+    ],
+    "bonne": 0,
+    "expl": "Pierre ($11{,}5<12$), Rachid ($10<14$) et Kévin ($12<16$) : $3$ élèves. Célia et Alyssa ont baissé.",
+    "src": "Cahier Sésamath 6e, D1 série 1 ex. 3 (filtrer selon un critère)"
+   },
+   {
+    "q": "Pour venir au collège : bus $45\\,\\%$, à pied $25\\,\\%$, voiture $18\\,\\%$, vélo $12\\,\\%$. Que représente le nombre $25\\,\\%$ ?",
+    "choix": [
+     "la part des élèves du collège qui viennent à pied",
+     "le nombre d’élèves qui viennent à pied",
+     "la part des élèves qui viennent en bus",
+     "le nombre total d’élèves"
+    ],
+    "bonne": 0,
+    "expl": "Un diagramme circulaire montre des parts : $25\\,\\%$ des élèves viennent à pied, pas $25$ élèves.",
+    "src": "Pi 6e D1, DM 2 ex. 2 a (Cahier Sésamath 6e, D1 série 1 ex. 8, nombres et contexte modifiés)"
+   },
+   {
+    "q": "Sur un graphique des naissances (axe vertical « en milliers »), les points sont : 2006 $829$, 2007 $818$, 2008 $828$, 2009 $824$, 2010 $833$. En quelles années y a-t-il eu plus de $825\\,000$ naissances ?",
+    "choix": [
+     "2006, 2008 et 2010",
+     "2010 seulement",
+     "2006, 2008, 2009 et 2010",
+     "toutes ces années"
+    ],
+    "bonne": 0,
+    "expl": "$825\\,000$, c’est $825$ milliers : on garde $829$, $828$ et $833$ ($824$ est juste en dessous).",
+    "src": "Pi 6e D1, cours 3.2 ; Cahier Sésamath 6e, D1 série 1 ex. 4 c"
+   },
+   {
+    "q": "Essais marqués : pays de Galles $13$, Angleterre $13$, Irlande $19$, France $13$, Italie $9$, Écosse $12$. Le pays de Galles est arrivé dernier du tournoi. Que peut-on remarquer ?",
+    "choix": [
+     "Le classement ne dépend pas seulement du nombre d’essais",
+     "Le pays de Galles a marqué le moins d’essais",
+     "Le tableau est faux",
+     "L’Italie a gagné le tournoi"
+    ],
+    "bonne": 0,
+    "expl": "Le pays de Galles a marqué autant d’essais que l’Angleterre et la France, et plus que l’Italie et l’Écosse.",
+    "src": "Cahier Sésamath 6e, D1 série 1 ex. 1 d"
+   },
+   {
+    "q": "On a relevé : vélo $3$ élèves, voiture $4$, bus $5$, à pied $3$, train $6$. Dans le diagramme en bâtons, le bâton « bus » mesure $5$ cm. Combien mesure le bâton « train » ?",
+    "choix": [
+     "$6$ cm",
+     "$5$ cm",
+     "$3$ cm",
+     "$12$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Les hauteurs sont proportionnelles aux quantités : $1$ cm par élève, donc $6$ cm pour $6$ élèves.",
+    "src": "Pi 6e D1, cours 3.1 (propriété des diagrammes)"
+   }
+  ]
+ }
+}

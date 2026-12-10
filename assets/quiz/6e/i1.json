@@ -1,0 +1,779 @@
+{
+ "chapitre": 13,
+ "titre": "Initiation informatique",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Sur un quadrillage (colonnes A à F, lignes 1 à 6, la ligne 1 en haut), le chat est en B4 et regarde vers la droite. Où arrive-t-il après : Droite – Droite – Haut – Gauche – Haut – Gauche ?",
+    "type": "saisie",
+    "rep": [
+     "B2"
+    ],
+    "aff": "B2",
+    "expl": "Déplacement absolu : B4 → C4 → D4 → D3 → C3 → C2 → B2. Il finit en B2.",
+    "src": "Pi 6e I1, cours 1 ; Cahier Sésamath 6e, I1 série 1 ex. 2 a"
+   },
+   {
+    "q": "Sur un quadrillage (colonnes A à F, lignes 1 à 6, la ligne 1 en haut), le chat est en B4 et regarde vers la droite. Où arrive-t-il après : Bas – Droite – Droite – Droite – Bas – Droite ?",
+    "type": "saisie",
+    "rep": [
+     "F6"
+    ],
+    "aff": "F6",
+    "expl": "Déplacement absolu : B4 → B5 → C5 → D5 → E5 → E6 → F6. Il finit en F6.",
+    "src": "Cahier Sésamath 6e, I1 série 1 ex. 2 b (planche 1 ex. 2 a)"
+   },
+   {
+    "q": "Sur un quadrillage (colonnes A à F, lignes 1 à 6, la ligne 1 en haut), le chat est en C3 et regarde vers la droite. Où arrive-t-il après : Droite – Droite – Bas – Bas – Gauche – Haut ?",
+    "type": "saisie",
+    "rep": [
+     "D4"
+    ],
+    "aff": "D4",
+    "expl": "Déplacement absolu : C3 → D3 → E3 → E4 → E5 → D5 → D4. Il finit en D4.",
+    "src": "Pi 6e I1, DM 1 ex. 1 a (Cahier Sésamath 6e, I1 série 1 ex. 2, nombres modifiés)"
+   },
+   {
+    "q": "Sur un quadrillage (colonnes A à F, lignes 1 à 6, la ligne 1 en haut), le chat est en C3 et regarde vers la droite. Où arrive-t-il après : Haut – Gauche – Gauche – Bas – Bas – Bas – Bas ?",
+    "type": "saisie",
+    "rep": [
+     "A6"
+    ],
+    "aff": "A6",
+    "expl": "Déplacement absolu : C3 → C2 → B2 → A2 → A3 → A4 → A5 → A6. Il finit en A6.",
+    "src": "Pi 6e I1, DM 1 ex. 1 b (Cahier Sésamath 6e, I1 série 1 ex. 2, nombres modifiés)"
+   },
+   {
+    "q": "Sur un quadrillage (colonnes A à F, lignes 1 à 6, la ligne 1 en haut), le chat est en B4 et regarde vers la droite. Où arrive-t-il après : Avancer – Avancer – Tourner à gauche de 90° – Avancer – Avancer – Tourner à droite de 90° – Avancer ?",
+    "type": "saisie",
+    "rep": [
+     "E2"
+    ],
+    "aff": "E2",
+    "expl": "Déplacement relatif : C4, D4, il se tourne vers le haut, D3, D2, il se tourne vers la droite, E2. Il finit en E2.",
+    "src": "Pi 6e I1, cours 1 ; Cahier Sésamath 6e, I1 série 1 ex. 2 c"
+   },
+   {
+    "q": "Sur un quadrillage (colonnes A à F, lignes 1 à 6, la ligne 1 en haut), le chat est en C3 et regarde vers la droite. Où arrive-t-il après : Avancer – Avancer – Tourner à gauche de 90° – Avancer – Tourner à droite de 90° – Avancer ?",
+    "type": "saisie",
+    "rep": [
+     "F2"
+    ],
+    "aff": "F2",
+    "expl": "Déplacement relatif : D3, E3, il se tourne vers le haut, E2, il se tourne vers la droite, F2. Il finit en F2.",
+    "src": "Pi 6e I1, DM 1 ex. 1 c (Cahier Sésamath 6e, I1 série 1 ex. 2, nombres modifiés)"
+   },
+   {
+    "q": "Combien de déplacements fait-on avec « Répéter 3 fois « Droite – Haut » » ?",
+    "type": "saisie",
+    "rep": [
+     "6",
+     "six"
+    ],
+    "mode": "num",
+    "expl": "La séquence contient $2$ instructions, répétée $3$ fois : $3\\times2=6$ déplacements.",
+    "src": "Pi 6e I1, cours 2 ; Cahier Sésamath 6e, I1 série 1 ex. 1"
+   },
+   {
+    "q": "Combien d’instructions sont exécutées avec « Répéter 4 fois » une séquence de $6$ instructions ?",
+    "type": "saisie",
+    "rep": [
+     "24"
+    ],
+    "mode": "num",
+    "expl": "$4\\times6=24$ instructions.",
+    "src": "Pi 6e I1, cours 2 ; Cahier Sésamath 6e, I1 série 1 ex. 4 b"
+   },
+   {
+    "q": "Programme de calcul : choisir un nombre, calculer le triple, ajouter $5$, doubler le résultat. Quel est le résultat si l’on choisit $4$ ?",
+    "type": "saisie",
+    "rep": [
+     "34"
+    ],
+    "mode": "num",
+    "expl": "$4\\times3=12$ ; $12+5=17$ ; $17\\times2=34$.",
+    "src": "Cahier Sésamath 6e, I1 série 1 ex. 9 a"
+   },
+   {
+    "q": "Programme de calcul : choisir un nombre, calculer le triple, ajouter $5$, doubler le résultat. Quel est le résultat si l’on choisit $1{,}5$ ?",
+    "type": "saisie",
+    "rep": [
+     "19"
+    ],
+    "mode": "num",
+    "expl": "$1{,}5\\times3=4{,}5$ ; $4{,}5+5=9{,}5$ ; $9{,}5\\times2=19$.",
+    "src": "Cahier Sésamath 6e, I1 série 1 ex. 9 b"
+   },
+   {
+    "q": "Programme de calcul : choisir un nombre, additionner $3$, multiplier le résultat par $4$, ajouter $2$. Quel est le résultat si l’on choisit $3$ ?",
+    "type": "saisie",
+    "rep": [
+     "26"
+    ],
+    "mode": "num",
+    "expl": "$3+3=6$ ; $6\\times4=24$ ; $24+2=26$.",
+    "src": "Pi 6e I1, cours 3 ; Cahier Sésamath 6e, I1 série 1 ex. 10"
+   },
+   {
+    "q": "Programme de calcul : choisir un nombre, multiplier par $4$, ajouter $2$, multiplier le résultat par $2$. Quel est le résultat si l’on choisit $3$ ?",
+    "type": "saisie",
+    "rep": [
+     "28"
+    ],
+    "mode": "num",
+    "expl": "$3\\times4=12$ ; $12+2=14$ ; $14\\times2=28$.",
+    "src": "Cahier Sésamath 6e, I1 série 1 ex. 11 (planche 2 ex. 6)"
+   },
+   {
+    "q": "Programme de calcul : choisir un nombre, calculer le double, ajouter $3$, tripler le résultat. Quel est le résultat si l’on choisit $2{,}5$ ?",
+    "type": "saisie",
+    "rep": [
+     "24"
+    ],
+    "mode": "num",
+    "expl": "$2{,}5\\times2=5$ ; $5+3=8$ ; $8\\times3=24$.",
+    "src": "Pi 6e I1, DM 2 ex. 1 b (Cahier Sésamath 6e, I1 série 1 ex. 9, nombres modifiés)"
+   },
+   {
+    "q": "Programme de calcul : choisir un nombre, calculer le double, ajouter $3$, tripler le résultat. Quel est le résultat si l’on choisit $0$ ?",
+    "type": "saisie",
+    "rep": [
+     "9"
+    ],
+    "mode": "num",
+    "expl": "$0\\times2=0$ ; $0+3=3$ ; $3\\times3=9$.",
+    "src": "Pi 6e I1, DM 2 ex. 1 c (Cahier Sésamath 6e, I1 série 1 ex. 9, nombres modifiés)"
+   },
+   {
+    "q": "Programme de calcul : choisir un nombre, multiplier par $7$, soustraire $14$, diviser par $2$, ajouter $5$. Quel est le résultat si l’on choisit $2$ ?",
+    "type": "saisie",
+    "rep": [
+     "5"
+    ],
+    "mode": "num",
+    "expl": "$2\\times7=14$ ; $14-14=0$ ; $0\\div2=0$ ; $0+5=5$.",
+    "src": "Cahier Sésamath 6e, I1 série 1 ex. 6 b"
+   },
+   {
+    "q": "Programme de calcul : choisir un nombre, multiplier par $8$, soustraire $10$, diviser par $2$, ajouter $3$. Quel est le résultat si l’on choisit $3$ ?",
+    "type": "saisie",
+    "rep": [
+     "10"
+    ],
+    "mode": "num",
+    "expl": "$3\\times8=24$ ; $24-10=14$ ; $14\\div2=7$ ; $7+3=10$.",
+    "src": "Pi 6e I1, DS blanc 2 ex. 2 b (Cahier Sésamath 6e, I1 série 1 ex. 6, nombres modifiés)"
+   },
+   {
+    "q": "Programme de calcul : choisir un nombre, multiplier par $5$, ajouter $2$. Quel est le résultat si l’on choisit $4$ ?",
+    "type": "saisie",
+    "rep": [
+     "22"
+    ],
+    "mode": "num",
+    "expl": "$4\\times5=20$ ; $20+2=22$.",
+    "src": "Pi 6e I1, DS blanc 2 ex. 1 c (Cahier Sésamath 6e, I1 série 1 ex. 5, nombres modifiés)"
+   },
+   {
+    "q": "Dans la suite $580$ ; $780$ ; $980$ ; … on ajoute toujours le même nombre. Quel est le nombre suivant ?",
+    "type": "saisie",
+    "rep": [
+     "1180",
+     "1 180"
+    ],
+    "mode": "num",
+    "aff": "$1\\,180$",
+    "expl": "On ajoute $200$ à chaque fois : $980+200=1\\,180$.",
+    "src": "Cahier Sésamath 6e, I1 série 1 ex. 13 a"
+   },
+   {
+    "q": "Dans la suite $780$ ; … ; $900$, on ajoute deux fois le même nombre. Quel est le nombre manquant ?",
+    "type": "saisie",
+    "rep": [
+     "840"
+    ],
+    "mode": "num",
+    "expl": "De $780$ à $900$, il y a $120$, soit deux fois $60$ : $780+60=840$.",
+    "src": "Cahier Sésamath 6e, I1 série 1 ex. 13 d"
+   },
+   {
+    "q": "Dans la suite $780$ ; … ; $680$, on enlève deux fois le même nombre. Quel est le nombre manquant ?",
+    "type": "saisie",
+    "rep": [
+     "730"
+    ],
+    "mode": "num",
+    "expl": "De $780$ à $680$, il y a $100$, soit deux fois $50$ : $780-50=730$.",
+    "src": "Cahier Sésamath 6e, I1 série 1 ex. 13 e"
+   },
+   {
+    "q": "Programme : choisir un nombre, augmenter de $5$, multiplier par $3$, ôter le triple du nombre de départ, ôter $6$. Quel résultat obtient-on avec $9$ ?",
+    "type": "saisie",
+    "rep": [
+     "9"
+    ],
+    "mode": "num",
+    "expl": "$9+5=14$ ; $14\\times3=42$ ; $42-27=15$ ; $15-6=9$. On retrouve le nombre de départ.",
+    "src": "Cahier Sésamath 6e, I1 série 1 ex. 7"
+   },
+   {
+    "q": "Une grenouille regarde vers la droite. Elle exécute « Tourner à gauche de 90° ». Vers où regarde-t-elle ?",
+    "type": "saisie",
+    "rep": [
+     "haut",
+     "vers le haut",
+     "le haut",
+     "en haut"
+    ],
+    "aff": "vers le haut",
+    "expl": "Un quart de tour à gauche quand on regarde vers la droite fait regarder vers le haut.",
+    "src": "Pi 6e I1, cours 2 ; Cahier Sésamath 6e, I1 série 1 ex. 4"
+   },
+   {
+    "q": "Une grenouille regarde vers le haut. Elle exécute : Tourner à droite de 90° – Avancer – Tourner à droite de 90° – Avancer. Vers où regarde-t-elle à la fin ?",
+    "type": "saisie",
+    "rep": [
+     "bas",
+     "vers le bas",
+     "le bas",
+     "en bas"
+    ],
+    "aff": "vers le bas",
+    "expl": "Haut → droite (premier quart de tour) → bas (second quart de tour). Avancer ne change pas le sens du regard.",
+    "src": "Cahier Sésamath 6e, I1 série 1 ex. 4"
+   },
+   {
+    "q": "« Tourner à droite » est-il un déplacement absolu ou relatif ?",
+    "type": "choix",
+    "choix": [
+     "absolu",
+     "relatif"
+    ],
+    "bonne": 1,
+    "expl": "Son effet dépend du sens dans lequel regarde le sujet : c’est un déplacement relatif.",
+    "src": "Pi 6e I1, cours 1"
+   },
+   {
+    "q": "« Avance de trois pas vers l’est » est-il un déplacement absolu ou relatif ?",
+    "type": "choix",
+    "choix": [
+     "absolu",
+     "relatif"
+    ],
+    "bonne": 0,
+    "expl": "L’est ne dépend pas de l’orientation du sujet : c’est un déplacement absolu.",
+    "src": "Pi 6e I1, cours 1"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Laquelle de ces instructions est un déplacement relatif ?",
+    "choix": [
+     "tourne à droite",
+     "avance de trois pas vers l’est",
+     "va vers le nord",
+     "monte d’une case"
+    ],
+    "bonne": 0,
+    "expl": "« Tourne à droite » dépend de l’orientation de celui qui reçoit l’instruction.",
+    "src": "Pi 6e I1, cours 1"
+   },
+   {
+    "q": "Une séquence d’instructions est :",
+    "choix": [
+     "une suite d’instructions exécutées dans l’ordre, l’une après l’autre",
+     "une instruction répétée au hasard",
+     "un ensemble d’instructions exécutées toutes en même temps",
+     "le résultat d’un programme"
+    ],
+    "bonne": 0,
+    "expl": "L’ordre compte : on exécute les instructions une par une.",
+    "src": "Pi 6e I1, cours 1"
+   },
+   {
+    "q": "Le chat est en B4 (colonnes A à F, lignes 1 à 6, la ligne 1 en haut). Où arrive-t-il après : Droite – Droite – Haut – Gauche – Haut – Gauche ?",
+    "choix": [
+     "B2",
+     "B6",
+     "D3",
+     "B3"
+    ],
+    "bonne": 0,
+    "expl": "B4 → C4 → D4 → D3 → C3 → C2 → B2. « Haut » fait passer de la ligne 4 à la ligne 3.",
+    "src": "Pi 6e I1, cours 1 ; Cahier Sésamath 6e, I1 série 1 ex. 2 a"
+   },
+   {
+    "q": "Sur un quadrillage dont la ligne 1 est en haut, le chat est en D4. Il exécute « Haut ». Où arrive-t-il ?",
+    "choix": [
+     "D3",
+     "D5",
+     "C4",
+     "E4"
+    ],
+    "bonne": 0,
+    "expl": "Vers le haut, on passe à la ligne au-dessus : de la ligne 4 à la ligne 3.",
+    "src": "Cahier Sésamath 6e, I1 série 1 ex. 2"
+   },
+   {
+    "q": "Un robot exécute « Répéter 3 fois « Droite – Haut » ». Combien de déplacements fait-il en tout ?",
+    "choix": [
+     "$6$",
+     "$3$",
+     "$5$",
+     "$9$"
+    ],
+    "bonne": 0,
+    "expl": "$2$ instructions répétées $3$ fois : $6$ déplacements.",
+    "src": "Pi 6e I1, cours 2 ; Cahier Sésamath 6e, I1 série 1 ex. 1"
+   },
+   {
+    "q": "Programme : choisir un nombre, le tripler, ajouter $5$, doubler le résultat. Quel est le résultat pour $4$ ?",
+    "choix": [
+     "$34$",
+     "$24$",
+     "$29$",
+     "$17$"
+    ],
+    "bonne": 0,
+    "expl": "$4\\times3=12$ ; $12+5=17$ ; $17\\times2=34$.",
+    "src": "Cahier Sésamath 6e, I1 série 1 ex. 9 a"
+   },
+   {
+    "q": "Programme : choisir un nombre, additionner $3$, multiplier par $4$, ajouter $2$. Quel est le résultat pour $3$ ?",
+    "choix": [
+     "$26$",
+     "$17$",
+     "$48$",
+     "$20$"
+    ],
+    "bonne": 0,
+    "expl": "$3+3=6$ ; $6\\times4=24$ ; $24+2=26$. L’ordre des instructions compte.",
+    "src": "Pi 6e I1, cours 3 ; Cahier Sésamath 6e, I1 série 1 ex. 10"
+   },
+   {
+    "q": "Dans la suite $580$ ; $780$ ; $980$ ; …, on ajoute toujours le même nombre. Quel est le nombre suivant ?",
+    "choix": [
+     "$1\\,180$",
+     "$1\\,000$",
+     "$1\\,080$",
+     "$990$"
+    ],
+    "bonne": 0,
+    "expl": "On ajoute $200$ : $980+200=1\\,180$.",
+    "src": "Cahier Sésamath 6e, I1 série 1 ex. 13 a"
+   },
+   {
+    "q": "Une grenouille regarde vers la droite. Elle exécute « Tourner à gauche de 90° » puis « Avancer ». Dans quelle direction se déplace-t-elle ?",
+    "choix": [
+     "vers le haut",
+     "vers le bas",
+     "vers la gauche",
+     "vers la droite"
+    ],
+    "bonne": 0,
+    "expl": "Après le quart de tour à gauche, elle regarde vers le haut ; « Avancer » la fait aller vers le haut.",
+    "src": "Cahier Sésamath 6e, I1 série 1 ex. 4"
+   },
+   {
+    "q": "Dans un programme de calcul, le nombre choisi au départ s’appelle :",
+    "choix": [
+     "l’entrée",
+     "la sortie",
+     "la séquence",
+     "la répétition"
+    ],
+    "bonne": 0,
+    "expl": "Le nombre choisi est l’entrée ; le nombre obtenu à la fin est la sortie.",
+    "src": "Pi 6e I1, cours 3"
+   },
+   {
+    "q": "On dispose des cartes $\\times4$, $+2$ et $\\times2$. Dans quel ordre les ranger pour : multiplier par $4$, ajouter $2$, puis multiplier par $2$ ?",
+    "choix": [
+     "$\\times4$ ; $+2$ ; $\\times2$",
+     "$+2$ ; $\\times4$ ; $\\times2$",
+     "$\\times2$ ; $+2$ ; $\\times4$",
+     "$\\times4$ ; $\\times2$ ; $+2$"
+    ],
+    "bonne": 0,
+    "expl": "On range les cartes dans l’ordre des instructions du programme.",
+    "src": "Cahier Sésamath 6e, I1 série 1 ex. 11 a"
+   },
+   {
+    "q": "Avec les cartes $\\times4$ ; $+2$ ; $\\times2$ dans cet ordre, quel résultat obtient-on en partant de $3$ ?",
+    "choix": [
+     "$28$",
+     "$20$",
+     "$14$",
+     "$32$"
+    ],
+    "bonne": 0,
+    "expl": "$3\\times4=12$ ; $12+2=14$ ; $14\\times2=28$.",
+    "src": "Cahier Sésamath 6e, I1 série 1 ex. 11"
+   },
+   {
+    "q": "Quand une même séquence revient plusieurs fois, on écrit :",
+    "choix": [
+     "« Répéter … fois » suivi de la séquence",
+     "la séquence une seule fois",
+     "les instructions dans le désordre",
+     "seulement la dernière instruction"
+    ],
+    "bonne": 0,
+    "expl": "C’est plus court et on fait moins d’erreurs.",
+    "src": "Pi 6e I1, cours 2"
+   },
+   {
+    "q": "Pour vérifier une séquence d’instructions, la bonne méthode est :",
+    "choix": [
+     "l’exécuter pas à pas, en suivant le chemin du doigt",
+     "compter seulement les instructions",
+     "lire la dernière instruction",
+     "regarder si la séquence est longue"
+    ],
+    "bonne": 0,
+    "expl": "On note à chaque instruction la position (et le sens du regard).",
+    "src": "Pi 6e I1, cours 2"
+   },
+   {
+    "q": "Le hérisson se déplace de nœud en nœud. Il exécute : Haut – Droite – Droite – Bas. Où arrive-t-il par rapport à son départ ?",
+    "choix": [
+     "$2$ nœuds à droite, à la même hauteur",
+     "$2$ nœuds à droite et $1$ nœud plus haut",
+     "$4$ nœuds à droite, à la même hauteur",
+     "$2$ nœuds à droite et $1$ nœud plus bas"
+    ],
+    "bonne": 0,
+    "expl": "Le « Haut » et le « Bas » se compensent ; il reste les deux « Droite » : $2$ nœuds à droite, à la même hauteur.",
+    "src": "Cahier Sésamath 6e, I1 série 1 ex. 1 (nombres modifiés)"
+   },
+   {
+    "q": "Programme : multiplier par $7$, soustraire $14$, diviser par $2$, ajouter $5$. Quel résultat pour $6$ ?",
+    "choix": [
+     "$19$",
+     "$14$",
+     "$28$",
+     "$42$"
+    ],
+    "bonne": 0,
+    "expl": "$6\\times7=42$ ; $42-14=28$ ; $28\\div2=14$ ; $14+5=19$.",
+    "src": "Cahier Sésamath 6e, I1 série 1 ex. 6"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Instruction et séquence",
+    "texte": "Une {{instruction}} est un ordre simple donné à un sujet (un robot, un personnage, un lutin…). Une {{séquence|sequence}} d’instructions est une suite d’instructions exécutées dans l’{{ordre}}, l’une après l’autre.",
+    "expl": "Changer l’ordre des instructions peut changer le résultat.",
+    "src": "Pi 6e I1, cours 1"
+   },
+   {
+    "titre": "Absolu ou relatif",
+    "texte": "Un déplacement {{absolu}} ne dépend pas de l’orientation du sujet : « haut », « bas », « nord », « est »… Un déplacement {{relatif}} dépend de l’orientation du sujet : « avancer », « tourner à {{droite|gauche}} », « faire demi-tour »…",
+    "expl": "« Tourner à droite » dépend du sens dans lequel on regarde ; « aller à droite » non.",
+    "src": "Pi 6e I1, cours 1"
+   },
+   {
+    "titre": "Le sens du regard",
+    "texte": "Une grenouille regarde vers la droite. Après « Tourner à gauche de 90° », elle regarde vers le {{haut}}. Si elle exécute ensuite deux fois « Tourner à droite de 90° », elle regarde vers le {{bas}}. L’instruction « Avancer » ne change {{pas}} le sens du regard.",
+    "expl": "Un quart de tour à gauche puis deux quarts de tour à droite : au total, un quart de tour à droite depuis la droite, donc vers le bas.",
+    "src": "Cahier Sésamath 6e, I1 série 1 ex. 4"
+   },
+   {
+    "titre": "Répéter une séquence",
+    "texte": "Quand une même séquence revient plusieurs fois, on écrit « {{Répéter|repeter}} … fois » suivi de la séquence. « Répéter 3 fois « Droite – Haut » » fait {{6|six}} déplacements.",
+    "expl": "$3\\times2=6$ : on multiplie le nombre de répétitions par le nombre d’instructions de la séquence.",
+    "src": "Pi 6e I1, cours 2 ; Cahier Sésamath 6e, I1 série 1 ex. 1"
+   },
+   {
+    "titre": "Vérifier une séquence",
+    "texte": "Pour vérifier une séquence, je l’exécute à la {{main}}, pas à pas, en suivant le chemin du {{doigt}} et en notant à chaque instruction la {{position}} et le sens du regard.",
+    "expl": "Après un « Tourner », le sens du regard a changé : il faut le noter.",
+    "src": "Pi 6e I1, cours 2"
+   },
+   {
+    "titre": "Programme de calcul",
+    "texte": "Un programme de calcul est une séquence d’instructions de calcul. Le nombre choisi au départ est l’{{entrée|entree}} ; le nombre obtenu à la fin est la {{sortie}}. Avec « additionner $3$, multiplier par $4$, ajouter $2$ », l’entrée $3$ donne la sortie {{26}}.",
+    "expl": "$3+3=6$ ; $6\\times4=24$ ; $24+2=26$.",
+    "src": "Pi 6e I1, cours 3 ; Cahier Sésamath 6e, I1 série 1 ex. 10"
+   },
+   {
+    "titre": "Le chat",
+    "texte": "Le chat est en B4 et regarde vers la droite. Après « Avancer – Avancer », il est en {{D4}}. Après « Tourner à gauche de 90° », il regarde vers le {{haut}}. Après « Avancer », il est en {{D3}}.",
+    "expl": "Il avance de deux cases vers la droite, puis tourne et monte d’une ligne.",
+    "src": "Pi 6e I1, cours 1 ; Cahier Sésamath 6e, I1 série 1 ex. 2 c"
+   },
+   {
+    "titre": "Une suite de nombres",
+    "texte": "Dans la suite $22$ ; $222$ ; $422$ ; …, on ajoute toujours {{200|deux cents}}. Les deux nombres suivants sont {{622}} et {{822}}.",
+    "expl": "$422+200=622$ et $622+200=822$.",
+    "src": "Cahier Sésamath 6e, I1 série 1 ex. 13 b"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Le chat est en B4 et regarde vers la droite (colonnes A à F, lignes 1 à 6, la ligne 1 en haut). Où arrive-t-il après : Tourner à droite de 90° – Avancer – Tourner à gauche de 90° – Avancer – Avancer – Avancer – Tourner à gauche de 90° – Avancer ?",
+    "choix": [
+     "E4",
+     "E6",
+     "E5",
+     "C4"
+    ],
+    "bonne": 0,
+    "expl": "Il se tourne vers le bas, avance en B5 ; se tourne vers la droite, avance en C5, D5, E5 ; se tourne vers le haut et avance en E4.",
+    "src": "Cahier Sésamath 6e, I1 série 1 ex. 2 d (planche 1 ex. 2 b)"
+   },
+   {
+    "q": "Le chat est en C3 et regarde vers la droite (colonnes A à F, lignes 1 à 6, la ligne 1 en haut). Où arrive-t-il après : Tourner à droite de 90° – Avancer – Avancer – Tourner à gauche de 90° – Avancer – Tourner à gauche de 90° – Avancer ?",
+    "choix": [
+     "D4",
+     "D6",
+     "B4",
+     "D5"
+    ],
+    "bonne": 0,
+    "expl": "Vers le bas : C4, C5 ; vers la droite : D5 ; vers le haut : D4.",
+    "src": "Pi 6e I1, DM 1 ex. 1 d (Cahier Sésamath 6e, I1 série 1 ex. 2, nombres modifiés)"
+   },
+   {
+    "q": "Le chat est en C3 et regarde vers la droite (colonnes A à F, lignes 1 à 6, la ligne 1 en haut). Où arrive-t-il après : Avancer – Avancer – Tourner à gauche de 90° – Avancer – Tourner à droite de 90° – Avancer ?",
+    "choix": [
+     "F2",
+     "F4",
+     "E2",
+     "D1"
+    ],
+    "bonne": 0,
+    "expl": "Vers la droite : D3, E3 ; vers le haut : E2 ; vers la droite : F2.",
+    "src": "Pi 6e I1, DM 1 ex. 1 c (Cahier Sésamath 6e, I1 série 1 ex. 2, nombres modifiés)"
+   },
+   {
+    "q": "Le chat est en B4 et regarde vers la droite (colonnes A à F, lignes 1 à 6, la ligne 1 en haut). Où arrive-t-il après : Avancer – Avancer – Tourner à gauche de 90° – Avancer – Avancer – Tourner à droite de 90° – Avancer ?",
+    "choix": [
+     "E2",
+     "E6",
+     "D2",
+     "C2"
+    ],
+    "bonne": 0,
+    "expl": "Vers la droite : C4, D4 ; vers le haut : D3, D2 ; vers la droite : E2.",
+    "src": "Pi 6e I1, cours 1 ; Cahier Sésamath 6e, I1 série 1 ex. 2 c"
+   },
+   {
+    "q": "Une grenouille regarde vers la droite. Elle exécute : Répéter 3 fois « Avancer – Tourner à droite de 90° – Avancer – Tourner à gauche de 90° ». Vers où regarde-t-elle à la fin ?",
+    "choix": [
+     "vers la droite",
+     "vers le bas",
+     "vers le haut",
+     "vers la gauche"
+    ],
+    "bonne": 0,
+    "expl": "À chaque répétition, elle tourne une fois à droite et une fois à gauche : elle retrouve son sens de départ.",
+    "src": "Pi 6e I1, DS blanc 1 ex. 2 b (Cahier Sésamath 6e, I1 série 1 ex. 4, nombres modifiés)"
+   },
+   {
+    "q": "Même grenouille, même programme (départ vers la droite). Où arrive-t-elle par rapport à son point de départ ?",
+    "choix": [
+     "$3$ carreaux à droite et $3$ carreaux plus bas",
+     "$6$ carreaux à droite",
+     "$3$ carreaux à droite, à la même hauteur",
+     "$3$ carreaux à droite et $3$ carreaux plus haut"
+    ],
+    "bonne": 0,
+    "expl": "Chaque répétition la fait avancer d’un carreau vers la droite, puis d’un carreau vers le bas : « un escalier » de $3$ marches qui descend.",
+    "src": "Pi 6e I1, DS blanc 1 ex. 2 a (Cahier Sésamath 6e, I1 série 1 ex. 4, nombres modifiés)"
+   },
+   {
+    "q": "Une grenouille regarde vers la droite et exécute : Avancer – Tourner à gauche de 90° – Avancer – Tourner à droite de 90° – Avancer – Tourner à droite de 90°. Vers où regarde-t-elle à la fin ?",
+    "choix": [
+     "vers le bas",
+     "vers la droite",
+     "vers le haut",
+     "vers la gauche"
+    ],
+    "bonne": 0,
+    "expl": "Un quart de tour à gauche puis deux à droite : au total, un quart de tour à droite. Elle regarde vers le bas.",
+    "src": "Pi 6e I1, cours 2 ; Cahier Sésamath 6e, I1 série 1 ex. 4 a"
+   },
+   {
+    "q": "Elle répète cette séquence (qui la fait tourner d’un quart de tour vers la droite à chaque fois). Combien de répétitions en tout pour qu’elle revienne à son point de départ, tournée vers la droite ?",
+    "choix": [
+     "$4$",
+     "$2$",
+     "$3$",
+     "$6$"
+    ],
+    "bonne": 0,
+    "expl": "Quatre quarts de tour font un tour complet : il faut $4$ répétitions pour fermer le motif.",
+    "src": "Pi 6e I1, cours 2 ; Cahier Sésamath 6e, I1 série 1 ex. 4 b"
+   },
+   {
+    "q": "Le hérisson exécute : Répéter 3 fois « Haut – Haut – Droite – Bas – Droite ». Où arrive-t-il par rapport à son départ ?",
+    "choix": [
+     "$6$ nœuds à droite et $3$ nœuds plus haut",
+     "$6$ nœuds à droite, à la même hauteur",
+     "$3$ nœuds à droite et $6$ nœuds plus haut",
+     "$6$ nœuds à droite et $3$ nœuds plus bas"
+    ],
+    "bonne": 0,
+    "expl": "Chaque répétition : $2$ vers le haut, $1$ vers le bas (soit $1$ plus haut), et $2$ vers la droite. Fois $3$ : $6$ à droite, $3$ plus haut.",
+    "src": "Cahier Sésamath 6e, I1 série 1 ex. 1 a"
+   },
+   {
+    "q": "Le hérisson exécute : Répéter 3 fois « Haut – Droite – Droite – Bas – Droite ». Où arrive-t-il par rapport à son départ ?",
+    "choix": [
+     "$9$ nœuds à droite, à la même hauteur",
+     "$9$ nœuds à droite et $3$ nœuds plus haut",
+     "$3$ nœuds à droite, à la même hauteur",
+     "$6$ nœuds à droite et $3$ nœuds plus bas"
+    ],
+    "bonne": 0,
+    "expl": "Chaque répétition : $1$ vers le haut, $1$ vers le bas, $3$ vers la droite. Fois $3$ : $9$ à droite, même hauteur.",
+    "src": "Pi 6e I1, DS blanc 1 ex. 1 a (Cahier Sésamath 6e, I1 série 1 ex. 1, nombres modifiés)"
+   },
+   {
+    "q": "Trajet d’un bus : Est – Nord – Est – Est – Sud – Sud. Quelle séquence fait le trajet retour par le même chemin ?",
+    "choix": [
+     "Nord – Nord – Ouest – Ouest – Sud – Ouest",
+     "Ouest – Sud – Ouest – Ouest – Nord – Nord",
+     "Sud – Sud – Est – Est – Nord – Est",
+     "Est – Nord – Est – Est – Sud – Sud"
+    ],
+    "bonne": 0,
+    "expl": "On parcourt la séquence à l’envers en changeant chaque direction en son opposée.",
+    "src": "Pi 6e I1, DM 1 ex. 3 b (Cahier Sésamath 6e, I1 série 1 ex. 12, contexte modifié)"
+   },
+   {
+    "q": "Programme : choisir un nombre, ajouter $4$, multiplier le résultat par $5$, soustraire $3$. Quel résultat pour $1{,}2$ ?",
+    "choix": [
+     "$23$",
+     "$7{,}2$",
+     "$5{,}2$",
+     "$26$"
+    ],
+    "bonne": 0,
+    "expl": "$1{,}2+4=5{,}2$ ; $5{,}2\\times5=26$ ; $26-3=23$.",
+    "src": "Pi 6e I1, DS blanc 2 ex. 3 c (Cahier Sésamath 6e, I1 série 1 ex. 10, nombres modifiés)"
+   },
+   {
+    "q": "Programme A : soustraire $1$ au nombre choisi et multiplier par $3$ ; multiplier le nombre choisi par $2$ ; ajouter les deux résultats. Quel résultat pour $2{,}5$ ?",
+    "choix": [
+     "$9{,}5$",
+     "$14{,}5$",
+     "$9$",
+     "$6{,}5$"
+    ],
+    "bonne": 0,
+    "expl": "$2{,}5-1=1{,}5$ et $1{,}5\\times3=4{,}5$ ; $2{,}5\\times2=5$ ; $4{,}5+5=9{,}5$.",
+    "src": "Pi 6e I1, DS blanc 2 ex. 1 c (Cahier Sésamath 6e, I1 série 1 ex. 5, nombres modifiés)"
+   },
+   {
+    "q": "Programme B : multiplier le nombre choisi par $5$, puis ajouter $2$. Quel résultat pour $2{,}5$ ?",
+    "choix": [
+     "$14{,}5$",
+     "$9{,}5$",
+     "$22{,}5$",
+     "$12{,}7$"
+    ],
+    "bonne": 0,
+    "expl": "$2{,}5\\times5=12{,}5$ ; $12{,}5+2=14{,}5$.",
+    "src": "Pi 6e I1, DS blanc 2 ex. 1 c (Cahier Sésamath 6e, I1 série 1 ex. 5, nombres modifiés)"
+   },
+   {
+    "q": "Programme : choisir un nombre, augmenter de $3$, multiplier par $2$, ôter le double du nombre de départ, ôter $6$. Que remarque-t-on avec $4$ puis avec $10$ ?",
+    "choix": [
+     "On obtient $0$ dans les deux cas",
+     "On retrouve le nombre de départ",
+     "On obtient $6$ dans les deux cas",
+     "On obtient le double du nombre de départ"
+    ],
+    "bonne": 0,
+    "expl": "Avec $4$ : $7$ ; $14$ ; $6$ ; $0$. Avec $10$ : $13$ ; $26$ ; $6$ ; $0$.",
+    "src": "Pi 6e I1, DS blanc 1 ex. 3 (Cahier Sésamath 6e, I1 série 1 ex. 7, nombres modifiés)"
+   },
+   {
+    "q": "Miloud a écrit : $6\\times7=42$ ; $42-14=28$ ; $28\\div2=14$ ; $14+5=19$. Quel programme a-t-il appliqué au nombre $6$ ?",
+    "choix": [
+     "multiplier par $7$, soustraire $14$, diviser par $2$, ajouter $5$",
+     "multiplier par $6$, soustraire $14$, diviser par $2$, ajouter $5$",
+     "multiplier par $7$, ajouter $14$, diviser par $2$, ajouter $5$",
+     "multiplier par $7$, soustraire $28$, ajouter $5$"
+    ],
+    "bonne": 0,
+    "expl": "On lit les calculs dans l’ordre : $\\times7$, $-14$, $\\div2$, $+5$.",
+    "src": "Cahier Sésamath 6e, I1 série 1 ex. 6 a"
+   },
+   {
+    "q": "On veut le programme : multiplier par $3$, soustraire $1$, multiplier le résultat par $2$. Avec les cartes $-1$, $\\times2$, $\\times3$, quel est le résultat pour $5$ ?",
+    "choix": [
+     "$28$",
+     "$29$",
+     "$24$",
+     "$27$"
+    ],
+    "bonne": 0,
+    "expl": "Ordre des cartes : $\\times3$ ; $-1$ ; $\\times2$. $5\\times3=15$ ; $15-1=14$ ; $14\\times2=28$.",
+    "src": "Pi 6e I1, DM 2 ex. 2 c (Cahier Sésamath 6e, I1 série 1 ex. 11, nombres modifiés)"
+   },
+   {
+    "q": "Dans la suite … ; $600$ ; … ; $720$ ; …, on ajoute toujours le même nombre. Quel est le premier nombre ?",
+    "choix": [
+     "$540$",
+     "$480$",
+     "$560$",
+     "$600$"
+    ],
+    "bonne": 0,
+    "expl": "De $600$ à $720$, deux fois le même ajout : $120\\div2=60$. Le nombre avant $600$ est $600-60=540$.",
+    "src": "Pi 6e I1, DM 2 ex. 3 d (Cahier Sésamath 6e, I1 série 1 ex. 13, nombres modifiés)"
+   },
+   {
+    "q": "Dans la suite … ; $500$ ; … ; $420$ ; …, on enlève toujours le même nombre. Quel est le dernier nombre ?",
+    "choix": [
+     "$380$",
+     "$400$",
+     "$340$",
+     "$360$"
+    ],
+    "bonne": 0,
+    "expl": "De $500$ à $420$ : $80\\div2=40$ à chaque fois. Après $420$ : $420-40=380$.",
+    "src": "Pi 6e I1, DM 2 ex. 3 e (Cahier Sésamath 6e, I1 série 1 ex. 13, nombres modifiés)"
+   },
+   {
+    "q": "Le chat est en C3 (colonnes A à F, lignes 1 à 6, la ligne 1 en haut). Il exécute : Haut – Gauche – Gauche – Bas – Bas – Bas – Bas. Où arrive-t-il ?",
+    "choix": [
+     "A6",
+     "A2",
+     "E6",
+     "B6"
+    ],
+    "bonne": 0,
+    "expl": "C3 → C2 → B2 → A2 → A3 → A4 → A5 → A6.",
+    "src": "Pi 6e I1, DM 1 ex. 1 b (Cahier Sésamath 6e, I1 série 1 ex. 2, nombres modifiés)"
+   },
+   {
+    "q": "La grenouille exécute « Répéter 3 fois « Droite – Haut – Droite – Bas » ». Combien de déplacements fait-elle, et de combien de carreaux s’est-elle déplacée vers la droite ?",
+    "choix": [
+     "$12$ déplacements, $6$ carreaux vers la droite",
+     "$4$ déplacements, $2$ carreaux vers la droite",
+     "$12$ déplacements, $12$ carreaux vers la droite",
+     "$7$ déplacements, $6$ carreaux vers la droite"
+    ],
+    "bonne": 0,
+    "expl": "$3\\times4=12$ déplacements ; chaque répétition compte $2$ « Droite » : $3\\times2=6$ carreaux. Les « Haut » et « Bas » se compensent.",
+    "src": "Cahier Sésamath 6e, I1 série 1 ex. 3 a"
+   }
+  ]
+ }
+}
