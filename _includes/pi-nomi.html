@@ -1,0 +1,41 @@
+{%- comment -%}
+  _includes/pi-nomi.html — Nomi, le compagnon original de π Pi (site du Collège) : création du site, aucun emprunt.
+  Il grandit d'un niveau à l'autre et garde ses accessoires : 6e (petit), 5e (+ écharpe), 4e (+ lunettes), 3e (+ cape et étoile).
+  Paramètre : n = 1 (6e), 2 (5e), 3 (4e) ou 4 (3e). Couleur des accessoires : var(--s-niv) (assets/pi/pi.css).
+{%- endcomment -%}
+{%- assign _n = include.n | default: 1 | plus: 0 -%}
+{%- case _n -%}{%- when 1 -%}{%- assign _k = "0.8" -%}{%- when 2 -%}{%- assign _k = "0.87" -%}{%- when 3 -%}{%- assign _k = "0.94" -%}{%- else -%}{%- assign _k = "1" -%}{%- endcase -%}
+<svg class="nomi" viewBox="0 0 120 140" width="120" height="140" aria-hidden="true" focusable="false">
+  <g transform="translate(60 136) scale({{ _k }}) translate(-60 -136)">
+    {%- if _n >= 4 %}
+    <path class="nomi__cape" d="M34 62 Q60 54 86 62 L110 128 Q60 140 10 128 Z"/>
+    {%- endif %}
+    <ellipse class="nomi__pied" cx="45" cy="131" rx="11" ry="5.5"/>
+    <ellipse class="nomi__pied" cx="75" cy="131" rx="11" ry="5.5"/>
+    <path class="nomi__bras" d="M19 92 Q7 88 9 99 Q12 106 21 102 Z"/>
+    <path class="nomi__bras nomi__bras--salut" d="M100 86 Q112 72 116 79 Q119 86 104 98 Z"/>
+    <path class="nomi__antenne" d="M60 36 Q57 24 63 15" fill="none"/>
+    <path class="nomi__etoile" d="M64 4 l2.6 5.3 5.8 .8 -4.2 4.1 1 5.8 -5.2-2.7 -5.2 2.7 1-5.8 -4.2-4.1 5.8-.8 Z"/>
+    <path class="nomi__corps" d="M60 34 C91 34 104 60 104 88 C104 117 86 132 60 132 C34 132 16 117 16 88 C16 60 29 34 60 34 Z"/>
+    <path class="nomi__ventre" d="M60 92 C78 92 88 104 86 116 C83 126 72 130 60 130 C48 130 37 126 34 116 C32 104 42 92 60 92 Z"/>
+    <ellipse class="nomi__oeil" cx="45" cy="74" rx="9.5" ry="11.5"/>
+    <ellipse class="nomi__oeil" cx="75" cy="74" rx="9.5" ry="11.5"/>
+    <circle class="nomi__pupille" cx="47" cy="76" r="5.6"/>
+    <circle class="nomi__pupille" cx="77" cy="76" r="5.6"/>
+    <circle class="nomi__reflet" cx="49" cy="73" r="2"/>
+    <circle class="nomi__reflet" cx="79" cy="73" r="2"/>
+    <ellipse class="nomi__joue" cx="33" cy="90" rx="6" ry="3.6"/>
+    <ellipse class="nomi__joue" cx="87" cy="90" rx="6" ry="3.6"/>
+    <path class="nomi__bouche" d="M52 92 Q60 100 68 92" fill="none"/>
+    {%- if _n >= 3 %}
+    <g class="nomi__lunettes" fill="none"><circle cx="45" cy="74" r="13.5"/><circle cx="75" cy="74" r="13.5"/><path d="M58.5 72 Q60 69.5 61.5 72"/></g>
+    {%- endif %}
+    {%- if _n >= 2 %}
+    <path class="nomi__echarpe" d="M24 104 Q60 116 96 104 L98 113 Q60 126 22 113 Z"/>
+    <path class="nomi__echarpe" d="M78 112 L90 112 L94 132 L82 130 Z"/>
+    {%- endif %}
+    {%- if _n >= 4 %}
+    <path class="nomi__badge" d="M60 101 l2.4 4.9 5.4 .8 -3.9 3.8 .9 5.3 -4.8-2.5 -4.8 2.5 .9-5.3 -3.9-3.8 5.4-.8 Z"/>
+    {%- endif %}
+  </g>
+</svg>

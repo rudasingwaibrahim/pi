@@ -1,0 +1,17 @@
+# Classes de π Pi (copie du groupe « college » du registre de Sigma, adresses locales).
+- id: sixieme
+  nom: 6e
+  court: 6e
+  url: /6e/
+- id: cinquieme
+  nom: 5e
+  court: 5e
+  url: /5e/
+- id: quatrieme
+  nom: 4e
+  court: 4e
+  url: /4e/
+- id: troisieme
+  nom: 3e
+  court: 3e
+  url: /3e/

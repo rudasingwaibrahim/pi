@@ -1,0 +1,48 @@
+---
+layout: pi
+title: "π Pi — Les maths du collège"
+permalink: /
+---
+{%- assign _college = site.data.classes %}
+    <section class="pi-hero">
+      <div class="pi-cadre pi-hero__grille">
+        <div class="pi-hero__texte">
+          <p class="pi-surtitre">Le site du collège · de la 6<sup>e</sup> à la 3<sup>e</sup></p>
+          <h1 class="pi-hero__titre">Les maths du collège, <span class="pi-surligne">à ton rythme</span>.</h1>
+          <p class="pi-hero__sous">Des cours clairs, des exercices qui montent en douceur et des jeux pour retenir. Sans compte, rien à installer.</p>
+        </div>
+        <div class="pi-nomi pi-nomi--hero">
+          <div class="pi-nomi__perso">{% include pi-nomi.html n=1 %}</div>
+          <p class="pi-nomi__bulle"><b>Nomi</b> Salut, moi c’est Nomi&#8239;! Je t’accompagne de la 6<sup>e</sup> à la 3<sup>e</sup>. Choisis ta classe et on y va&#8239;!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pi-cadre pi-section" aria-labelledby="t-classe">
+      <h2 class="pi-h2" id="t-classe">Je suis en…</h2>
+      <ul class="pi-classes">
+        {%- for c in _college %}
+        {%- assign _p = site.pages | where: "url", c.url | first %}
+        <li>
+          <a class="pi-classe pi--{{ c.id }}" href="{{ c.url }}">
+            <span class="pi-classe__perso">{% include pi-nomi.html n=forloop.index %}</span>
+            <span class="pi-classe__nom">{{ c.nom }}</span>
+            <span class="pi-classe__meta">{{ _p.chapitres | size }} chapitres · en préparation</span>
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+
+    <section class="pi-cadre pi-section" aria-labelledby="t-etapes">
+      <h2 class="pi-h2" id="t-etapes">Chaque chapitre, quatre étapes</h2>
+      {% include pi-etapes.html %}
+    </section>
+
+    <section class="pi-cadre pi-section" aria-labelledby="t-jeux">
+      <h2 class="pi-h2" id="t-jeux">Déjà prêt&#8239;: un jeu</h2>
+      <a class="pi-jeu" href="https://ibrahim-rudasingwa.fr/sigma-arcade/rally/">
+        <img class="pi-jeu__img" src="/assets/images/rally.webp" alt="" width="160" height="90" loading="lazy">
+        <span class="pi-jeu__texte"><b>Rally, la course aux tables</b><span>Pilote ta voiture et passe par la bonne porte&#8239;: tes tables de multiplication deviennent automatiques.</span></span>
+      </a>
+    </section>

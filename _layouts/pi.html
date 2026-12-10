@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+{%- comment -%}
+  _layouts/pi.html — π Pi, le site du Collège, petit frère de Σ Sigma.
+  Même philosophie que Sigma (quatre étapes, sans compte, progression sur l'appareil, programme officiel, Sésamath d'abord),
+  apparence propre : papier clair, polices rondes hébergées sur le site (Fredoka, Nunito), une couleur par niveau, Nomi.
+  Aucune requête externe hors statistiques anonymes du site (même réglage que Sigma).
+  Front matter d'une page de niveau : niveau (sixieme…), niveau_nom (6e…), nomi (1 à 4), programme, nomi_dit, chapitres [{num, titre}].
+{%- endcomment -%}
+{%- assign _niv = nil -%}
+{%- assign _college = site.data.classes -%}
+{%- if page.niveau -%}{%- for c in _college -%}{%- if c.id == page.niveau -%}{%- assign _niv = c -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+{%- if page.url == "/" -%}{%- assign _titre = "π Pi — Les maths du collège, de la 6e à la 3e" -%}{%- else -%}{%- capture _titre -%}{{ page.title }} | π Pi{%- endcapture -%}{%- endif %}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff8ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16132b" media="(prefers-color-scheme: dark)">
+  <title>{{ _titre }}</title>
+  <meta name="description" content="{{ page.description | default: 'π Pi, le site de mathématiques du collège de M. Rudasingwa, petit frère de Σ Sigma : cours, exercices et jeux de la 6e à la 3e. Sans compte, sans donnée personnelle.' | escape }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="π Pi — M. Ibrahim Rudasingwa">
+  <meta property="og:title" content="{{ _titre | escape }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/polices/fredoka-latin-700-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/polices/nunito-latin-400-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/pi.css?v=2">
+  {%- if site.goatcounter_code and site.goatcounter_code != "" and page.stats != false %}
+  <script data-goatcounter="https://{{ site.goatcounter_code }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  {%- endif %}
+</head>
+<body class="pi{% if _niv %} pi--{{ _niv.id }}{% endif %}">
+  <a class="pi-saut" href="#contenu">Aller au contenu</a>
+  <header class="pi-tete">
+    <div class="pi-cadre pi-tete__barre">
+      <a class="pi-logo" href="/"><span class="pi-logo__ecusson" aria-hidden="true">{% include logo-pi.html %}</span><span class="pi-logo__nom">Pi<span class="pi-sr"> — accueil</span></span></a>
+      <nav class="pi-niveaux" aria-label="Classes">
+        {%- for c in _college %}
+        <a class="pi-puce pi--{{ c.id }}" href="{{ c.url }}"{% if page.url == c.url %} aria-current="page"{% endif %}>{{ c.court }}</a>
+        {%- endfor %}
+      </nav>
+      <a class="pi-frere" href="https://ibrahim-rudasingwa.fr/" title="Le site du lycée"><span aria-hidden="true">Σ</span> Sigma<span class="pi-sr"> : le site du lycée, grand frère de Pi</span></a>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+{{ content }}
+  {%- if _niv %}
+    <section class="pi-entete">
+      <div class="pi-cadre pi-entete__grille">
+        <div>
+          <p class="pi-fil"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <span aria-current="page">{{ _niv.nom }}</span></p>
+          <h1 class="pi-entete__titre"><span class="pi-entete__niv">{{ _niv.nom }}</span> Mathématiques</h1>
+          <p class="pi-programme">{{ page.programme }}</p>
+        </div>
+        <div class="pi-nomi">
+          <div class="pi-nomi__perso">{% include pi-nomi.html n=page.nomi %}</div>
+          <p class="pi-nomi__bulle"><b>Nomi</b> {{ page.nomi_dit }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pi-cadre pi-section" aria-labelledby="t-etapes">
+      <h2 class="pi-h2" id="t-etapes">Chaque chapitre, quatre étapes</h2>
+      {% include pi-etapes.html %}
+    </section>
+
+    <section class="pi-cadre pi-section" aria-labelledby="t-chap">
+      <h2 class="pi-h2" id="t-chap">Les chapitres</h2>
+      <p class="pi-chantier">Tes chapitres arrivent bientôt&#8239;: ils sont en préparation. Reviens vite&#8239;!</p>
+      <ol class="pi-chapitres">
+        {%- for ch in page.chapitres %}
+        <li class="pi-chap pi-chap--chantier">
+          <span class="pi-chap__num" aria-hidden="true">{{ ch.num }}</span>
+          <span class="pi-chap__corps"><span class="pi-chap__titre">{{ ch.titre }}</span><span class="pi-chap__etat">Chapitre {{ ch.num }} · en préparation</span></span>
+        </li>
+        {%- endfor %}
+      </ol>
+    </section>
+  {%- endif %}
+  </main>
+
+  <footer class="pi-pied">
+    <div class="pi-cadre pi-pied__grille">
+      <p class="pi-pied__mot"><span class="pi-logo__ecusson pi-logo__ecusson--petit" aria-hidden="true">{% include logo-pi.html %}</span> <b>Pi</b>, le site du collège, petit frère de <a href="https://ibrahim-rudasingwa.fr/">Σ Sigma</a>. Sans compte, sans donnée personnelle.</p>
+      <nav aria-label="Pied de page">
+        <ul class="pi-pied__liens">
+          <li><a href="https://ibrahim-rudasingwa.fr/sigma-arcade/">Jeux Sigma Arcade</a></li>
+          <li><a href="https://ibrahim-rudasingwa.fr/contact/">Contact</a></li>
+          <li><a href="https://ibrahim-rudasingwa.fr/mentions-legales/">Mentions légales</a></li>
+          <li><a href="https://ibrahim-rudasingwa.fr/confidentialite/">Confidentialité</a></li>
+        </ul>
+      </nav>
+      <p class="pi-pied__bas">© {{ site.time | date: "%Y" }} π Pi — M. Ibrahim Rudasingwa, professeur de mathématiques. Polices Fredoka et Nunito (licence SIL OFL).</p>
+    </div>
+  </footer>
+</body>
+</html>
