@@ -1,0 +1,96 @@
+- q: 'Un polyèdre est un solide dont toutes les faces sont :'
+  choix:
+  - des disques
+  - des polygones
+  - des carrés
+  - courbes
+  bonne: 1
+  explication: Un polyèdre a toutes ses faces planes en forme de polygones. Le cylindre, le cône et la boule ne sont pas des polyèdres.
+- q: Lequel de ces solides n’est PAS un polyèdre ?
+  choix:
+  - le cube
+  - la pyramide
+  - le prisme droit
+  - le cylindre
+  bonne: 3
+  explication: 'Le cylindre a une surface courbe et deux bases en forme de disques : ce n’est pas un polyèdre.'
+- q: Combien de sommets a un cube ?
+  choix:
+  - '8'
+  - '6'
+  - '12'
+  - '4'
+  bonne: 0
+  explication: Un cube a 8 sommets, 12 arêtes et 6 faces carrées.
+- q: Combien d’arêtes a un pavé droit ?
+  choix:
+  - '6'
+  - '8'
+  - '12'
+  - '24'
+  bonne: 2
+  explication: 'Comme le cube, le pavé droit a 12 arêtes : 4 devant, 4 derrière et 4 fuyantes.'
+- q: 'Une boîte de conserve a la forme :'
+  choix:
+  - d’un cône
+  - d’un cylindre
+  - d’un prisme
+  - d’une pyramide
+  bonne: 1
+  explication: 'Ses deux bases sont des disques parallèles de même rayon : c’est un cylindre.'
+- q: 'Les faces latérales d’une pyramide sont :'
+  choix:
+  - des rectangles
+  - des disques
+  - des carrés
+  - des triangles
+  bonne: 3
+  explication: Les faces latérales d’une pyramide sont des triangles qui ont un sommet commun.
+- q: En perspective cavalière, comment dessine-t-on les arêtes cachées ?
+  choix:
+  - en pointillés
+  - en rouge
+  - on ne les dessine pas
+  - en traits épais
+  bonne: 0
+  explication: Les arêtes cachées sont dessinées en pointillés.
+- q: Un pavé plein mesure 5 cubes de long, 3 de profondeur et 3 de haut. Combien contient-il de cubes ?
+  choix:
+  - '11'
+  - '15'
+  - '45'
+  - '30'
+  bonne: 2
+  explication: 'Une couche contient 5 × 3 = 15 cubes et il y a 3 couches : 15 × 3 = 45 cubes.'
+- q: Combien de petits cubes faut-il pour un grand cube de 3 cubes sur 3 cubes sur 3 cubes ?
+  choix:
+  - '9'
+  - '27'
+  - '18'
+  - '12'
+  bonne: 1
+  explication: 3 × 3 × 3 = 27 petits cubes.
+- q: 'Un patron de cube est formé de :'
+  choix:
+  - 4 carrés
+  - 8 carrés
+  - 12 carrés
+  - 6 carrés
+  bonne: 3
+  explication: 'Un cube a 6 faces : son patron est formé de 6 carrés.'
+- q: Sur un dé, la somme des points de deux faces opposées vaut 7. Quelle face est opposée au 2 ?
+  choix:
+  - le 4
+  - le 6
+  - le 5
+  - le 3
+  bonne: 2
+  explication: '7 − 2 = 5 : la face 5 est opposée à la face 2.'
+- q: Six carrés alignés forment-ils un patron de cube ?
+  choix:
+  - Non, jamais
+  - Oui, toujours
+  - Oui, si les carrés sont grands
+  - Seulement pour un pavé
+  bonne: 0
+  explication: 'En pliant, on fait le tour du cube avec 4 carrés : le 5e et le 6e se superposent aux premiers. Six carrés alignés ne forment pas un patron.'

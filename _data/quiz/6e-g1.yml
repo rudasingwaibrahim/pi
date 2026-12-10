@@ -1,0 +1,96 @@
+- q: 'Un triangle a deux côtés de même longueur. C’est un triangle :'
+  choix:
+  - équilatéral
+  - isocèle
+  - rectangle
+  - quelconque
+  bonne: 1
+  explication: Un triangle qui a deux côtés de même longueur est isocèle. S’il en a trois, il est équilatéral.
+- q: Combien d’axes de symétrie possède un rectangle (qui n’est pas un carré) ?
+  choix:
+  - '1'
+  - '4'
+  - '0'
+  - '2'
+  bonne: 3
+  explication: 'Un rectangle a 2 axes de symétrie : les médiatrices de ses côtés. Ses diagonales ne sont pas des axes de symétrie.'
+- q: Les points D, E et F sont tels que DE = 5,5 cm, EF = 4 cm et DF = 9,5 cm. Que peux-tu dire ?
+  choix:
+  - D, E et F sont alignés, E est entre D et F
+  - D, E et F forment un triangle
+  - F est le milieu de [DE]
+  - On ne peut rien dire
+  bonne: 0
+  explication: 'DE + EF = 5,5 + 4 = 9,5 = DF, donc E appartient au segment [DF] : les points sont alignés.'
+- q: Un cercle a un rayon de 3 cm. Combien mesure un de ses diamètres ?
+  choix:
+  - 3 cm
+  - 1,5 cm
+  - 6 cm
+  - 9 cm
+  bonne: 2
+  explication: 'Un diamètre mesure deux fois le rayon : 2 × 3 = 6 cm.'
+- q: 'Un angle mesure 116°. C’est un angle :'
+  choix:
+  - aigu
+  - droit
+  - plat
+  - obtus
+  bonne: 3
+  explication: 'Un angle obtus mesure entre 90° et 180° : 116° est obtus.'
+- q: Deux angles sont supplémentaires. L’un mesure 56°. Combien mesure l’autre ?
+  choix:
+  - 34°
+  - 124°
+  - 304°
+  - 56°
+  bonne: 1
+  explication: 'Deux angles supplémentaires ont une somme de 180° : 180 − 56 = 124°.'
+- q: Dans un triangle ABC, l’angle en A mesure 60° et l’angle en B mesure 40°. Combien mesure l’angle en C ?
+  choix:
+  - 100°
+  - 90°
+  - 80°
+  - 260°
+  bonne: 2
+  explication: 'La somme des angles d’un triangle vaut 180° : 180 − (60 + 40) = 80°.'
+- q: Un triangle MNP est isocèle en P et l’angle en M mesure 35°. Combien mesure l’angle en P ?
+  choix:
+  - 110°
+  - 35°
+  - 145°
+  - 70°
+  bonne: 0
+  explication: 'Les angles à la base sont égaux : 35° en M et 35° en N. L’angle en P mesure 180 − 2 × 35 = 110°.'
+- q: Peut-on construire un triangle dont les côtés mesurent 2 cm, 1,8 cm et 3,9 cm ?
+  choix:
+  - Oui, toujours
+  - Non, car 2 + 1,8 est plus petit que 3,9
+  - Oui, car 3,9 est le plus grand côté
+  - Non, car les longueurs sont décimales
+  bonne: 1
+  explication: 'Il faut que la plus grande longueur soit plus petite que la somme des deux autres. Or 2 + 1,8 = 3,8 est plus petit que 3,9 : c’est impossible.'
+- q: Le point M est sur la médiatrice du segment [AB] et MA = 7 cm. Combien mesure MB ?
+  choix:
+  - 3,5 cm
+  - 14 cm
+  - On ne peut pas savoir
+  - 7 cm
+  bonne: 3
+  explication: 'Tout point de la médiatrice d’un segment est équidistant des extrémités : MB = MA = 7 cm.'
+- q: Le point A’ est le symétrique du point A par rapport à la droite (d). Que représente (d) pour le segment [AA’] ?
+  choix:
+  - sa médiatrice
+  - sa bissectrice
+  - un côté
+  - un diamètre
+  bonne: 0
+  explication: 'Par définition, (d) est la médiatrice de [AA’] : elle est perpendiculaire à [AA’] en son milieu.'
+- q: La demi-droite [Ot) est la bissectrice de l’angle xOy, qui mesure 86°. Combien mesure l’angle xOt ?
+  choix:
+  - 86°
+  - 172°
+  - 43°
+  - 94°
+  bonne: 2
+  explication: 'La bissectrice partage l’angle en deux angles égaux : 86 ÷ 2 = 43°.'
