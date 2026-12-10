@@ -1,6 +1,6 @@
 {%- comment -%}
   _includes/pi-chapitre.html — page d'un chapitre de π Pi : les quatre étapes de Sigma (Comprendre, S'entraîner, Jouer, Vérifier).
-  Front matter : niveau, chapitre (code, ex. N1), num, titre, nomi (1 à 4), nomi_dit, docs { cours_eleve, cours_complet }, planches / dm / ds_blancs [{ num, pdf, corrige, contenu, duree }], erreurs [ … ],
+  Front matter : niveau, chapitre (code, ex. N1), num, titre, nomi (1 à 4), nomi_dit, docs { cours_eleve, cours_complet }, planches / ds_blancs [{ num, pdf, corrige, contenu, duree }], dm [{ num, pdf, contenu, duree }] (jamais de corrigé de DM), erreurs [ … ],
   quiz (nom du fichier _data/quiz/<nom>.yml), objectifs [« Je sais … »], jeu { titre, url, texte } (facultatif).
   Entraînement interactif (moteur assets/pi-quiz.js, repris de Sigma) : affiché seulement si /assets/quiz/<niveau>/<chapitre>.json
   existe (détection par site.static_files ; clé facultative « entrainement » pour donner une autre adresse).
@@ -72,7 +72,6 @@
         {%- for x in page.dm %}
         <div class="pi-paire">
           <a class="pi-doc" href="{{ x.pdf }}" target="_blank" rel="noopener"><b>DM {{ x.num }}</b><span>{{ x.contenu }} · {{ x.duree }}</span></a>
-          <a class="pi-doc pi-doc--corr" href="{{ x.corrige }}" target="_blank" rel="noopener"><b>Corrigé</b><span>DM {{ x.num }}</span></a>
         </div>
         {%- endfor %}
         {%- endif %}
