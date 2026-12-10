@@ -1,0 +1,763 @@
+{
+ "chapitre": 1,
+ "titre": "Opérations",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Calcule $3 + 6 \\times 7$.",
+    "type": "saisie",
+    "rep": [
+     "45"
+    ],
+    "mode": "num",
+    "expl": "La multiplication est prioritaire : $6 \\times 7 = 42$, puis $3 + 42 = 45$.",
+    "src": "Cahier Sésamath 5e, A1 série 4 ex. 7"
+   },
+   {
+    "q": "Calcule $(9 + 5) \\times 4$.",
+    "type": "saisie",
+    "rep": [
+     "56"
+    ],
+    "mode": "num",
+    "expl": "On calcule d’abord la parenthèse : $14 \\times 4 = 56$.",
+    "src": "Cahier Sésamath 5e, A1 série 4 ex. 10"
+   },
+   {
+    "q": "Calcule $9 + 5 \\times 4$.",
+    "type": "saisie",
+    "rep": [
+     "29"
+    ],
+    "mode": "num",
+    "expl": "Le produit d’abord : $5 \\times 4 = 20$, puis $9 + 20 = 29$.",
+    "src": "Cahier Sésamath 5e, A1 série 4 ex. 10"
+   },
+   {
+    "q": "Calcule $3 \\times (31 - 10)$.",
+    "type": "saisie",
+    "rep": [
+     "63"
+    ],
+    "mode": "num",
+    "expl": "La parenthèse d’abord : $3 \\times 21 = 63$.",
+    "src": "Cahier Sésamath 5e, A1 série 4 ex. 10"
+   },
+   {
+    "q": "Calcule $53 - (12 + 21)$.",
+    "type": "saisie",
+    "rep": [
+     "20"
+    ],
+    "mode": "num",
+    "expl": "$12 + 21 = 33$, puis $53 - 33 = 20$.",
+    "src": "Cahier Sésamath 5e, A1 série 4 ex. 9"
+   },
+   {
+    "q": "Calcule $15 + 25 \\times 4 - 13$.",
+    "type": "saisie",
+    "rep": [
+     "102"
+    ],
+    "mode": "num",
+    "expl": "$25 \\times 4 = 100$, puis de gauche à droite : $15 + 100 - 13 = 102$.",
+    "src": "Cahier Sésamath 5e, A1 série 4 ex. 9"
+   },
+   {
+    "q": "Calcule $0{,}4 \\times 0{,}06$.",
+    "type": "saisie",
+    "rep": [
+     "0,024",
+     "0.024"
+    ],
+    "mode": "num",
+    "aff": "$0{,}024$",
+    "expl": "$4 \\times 6 = 24$ et il faut $1 + 2 = 3$ chiffres après la virgule.",
+    "src": "Cahier Sésamath 5e, A1 série 1 ex. 12"
+   },
+   {
+    "q": "Calcule $900 \\times 0{,}05$.",
+    "type": "saisie",
+    "rep": [
+     "45"
+    ],
+    "mode": "num",
+    "expl": "$900 \\times 5 = 4\\,500$ et on divise par $100$ : $45$.",
+    "src": "Cahier Sésamath 5e, A1 série 1 ex. 12"
+   },
+   {
+    "q": "Calcule $0{,}37 \\div 100$.",
+    "type": "saisie",
+    "rep": [
+     "0,0037",
+     "0.0037"
+    ],
+    "mode": "num",
+    "aff": "$0{,}003\\,7$",
+    "expl": "Diviser par $100$ : chaque chiffre recule de deux rangs.",
+    "src": "Cahier Sésamath 5e, A1 série 1 ex. 13"
+   },
+   {
+    "q": "Complète : $3{,}7 + \\ldots = 15{,}9$.",
+    "type": "saisie",
+    "rep": [
+     "12,2",
+     "12.2"
+    ],
+    "mode": "num",
+    "aff": "$12{,}2$",
+    "expl": "Pour compléter une addition à trou, on soustrait : $15{,}9 - 3{,}7 = 12{,}2$.",
+    "src": "Cahier Sésamath 5e, A1 série 1 ex. 18"
+   },
+   {
+    "q": "Calcule astucieusement $0{,}25 \\times 12{,}38 \\times 4$.",
+    "type": "saisie",
+    "rep": [
+     "12,38",
+     "12.38"
+    ],
+    "mode": "num",
+    "aff": "$12{,}38$",
+    "expl": "$0{,}25 \\times 4 = 1$, donc le résultat est $12{,}38$.",
+    "src": "Cahier Sésamath 5e, A1 série 1 ex. 15"
+   },
+   {
+    "q": "Calcule astucieusement $13 \\times 103$.",
+    "type": "saisie",
+    "rep": [
+     "1339",
+     "1 339"
+    ],
+    "mode": "num",
+    "aff": "$1\\,339$",
+    "expl": "$13 \\times 100 + 13 \\times 3 = 1\\,300 + 39 = 1\\,339$.",
+    "src": "Cahier Sésamath 5e, A1 série 5 ex. 11"
+   },
+   {
+    "q": "Calcule astucieusement $108 \\times 26 - 8 \\times 26$.",
+    "type": "saisie",
+    "rep": [
+     "2600",
+     "2 600"
+    ],
+    "mode": "num",
+    "aff": "$2\\,600$",
+    "expl": "$(108 - 8) \\times 26 = 100 \\times 26 = 2\\,600$.",
+    "src": "Cahier Sésamath 5e, A1 série 5 ex. 9"
+   },
+   {
+    "q": "Calcule astucieusement $101 \\times 18$.",
+    "type": "saisie",
+    "rep": [
+     "1818",
+     "1 818"
+    ],
+    "mode": "num",
+    "aff": "$1\\,818$",
+    "expl": "$100 \\times 18 + 1 \\times 18 = 1\\,800 + 18 = 1\\,818$.",
+    "src": "Cahier Sésamath 5e, A1 série 5 ex. 12"
+   },
+   {
+    "q": "Calcule $4{,}8 \\div 0{,}8$.",
+    "type": "saisie",
+    "rep": [
+     "6"
+    ],
+    "mode": "num",
+    "expl": "On multiplie les deux nombres par $10$ : $48 \\div 8 = 6$.",
+    "src": "Cahier Sésamath 5e, A1 série 3 ex. 3"
+   },
+   {
+    "q": "Calcule $48 \\div 0{,}24$.",
+    "type": "saisie",
+    "rep": [
+     "200"
+    ],
+    "mode": "num",
+    "expl": "On multiplie les deux nombres par $100$ : $4\\,800 \\div 24 = 200$.",
+    "src": "Cahier Sésamath 5e, A1 série 3 ex. 11"
+   },
+   {
+    "q": "Combien de bouteilles de $0{,}75$ L faut-il pour $9$ L de boisson ?",
+    "type": "saisie",
+    "rep": [
+     "12",
+     "12 bouteilles"
+    ],
+    "mode": "num",
+    "expl": "$9 \\div 0{,}75 = 900 \\div 75 = 12$.",
+    "src": "Cahier Sésamath 5e, A1 série 3 ex. 10"
+   },
+   {
+    "q": "Quel est le reste de la division euclidienne de $87$ par $9$ ?",
+    "type": "saisie",
+    "rep": [
+     "6"
+    ],
+    "mode": "num",
+    "expl": "$87 = 9 \\times 9 + 6$ avec $6 < 9$.",
+    "src": "Cahier Sésamath 5e, A1 série 1 ex. 5"
+   },
+   {
+    "q": "Quel est le quotient de la division euclidienne de $764$ par $8$ ?",
+    "type": "saisie",
+    "rep": [
+     "95"
+    ],
+    "mode": "num",
+    "expl": "$764 = 8 \\times 95 + 4$ avec $4 < 8$.",
+    "src": "Cahier Sésamath 5e, A1 série 1 ex. 5"
+   },
+   {
+    "q": "Quel est le plus grand multiple de $12$ inférieur à $75$ ?",
+    "type": "saisie",
+    "rep": [
+     "72"
+    ],
+    "mode": "num",
+    "expl": "$12 \\times 6 = 72$ et $12 \\times 7 = 84$, qui dépasse $75$.",
+    "src": "Cahier Sésamath 5e, A1 série 6 ex. 9"
+   },
+   {
+    "q": "Combien le nombre $12$ a-t-il de diviseurs ?",
+    "type": "saisie",
+    "rep": [
+     "6"
+    ],
+    "mode": "num",
+    "expl": "$1$ ; $2$ ; $3$ ; $4$ ; $6$ ; $12$ : il y en a $6$.",
+    "src": "Cahier Sésamath 5e, A1 série 7 ex. 2"
+   },
+   {
+    "q": "Quel chiffre faut-il écrire à la place des points pour que $30\\ldots$ soit divisible par $9$ ?",
+    "type": "saisie",
+    "rep": [
+     "6"
+    ],
+    "mode": "num",
+    "expl": "$3 + 0 + 6 = 9$, multiple de $9$ : $306$.",
+    "src": "Cahier Sésamath 5e, A1 série 6 ex. 12"
+   },
+   {
+    "q": "Le nombre $4\\,065$ est-il divisible par $2$ ?",
+    "type": "choix",
+    "choix": [
+     "Non",
+     "Oui"
+    ],
+    "bonne": 0,
+    "expl": "Son chiffre des unités est $5$ : il n’est pas divisible par $2$ (mais il l’est par $5$).",
+    "src": "Cahier Sésamath 5e, A1 série 1 ex. 1"
+   },
+   {
+    "q": "Le nombre $43\\,467$ est-il divisible par $3$ ?",
+    "type": "choix",
+    "choix": [
+     "Non",
+     "Oui"
+    ],
+    "bonne": 1,
+    "expl": "$4 + 3 + 4 + 6 + 7 = 24$, multiple de $3$ : oui.",
+    "src": "Cahier Sésamath 5e, A1 série 6 ex. 11"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Dans $7 \\times 5 = 35$, comment appelle-t-on $7$ et $5$ ?",
+    "choix": [
+     "les facteurs",
+     "les termes",
+     "les produits",
+     "les quotients"
+    ],
+    "bonne": 0,
+    "expl": "Les nombres que l’on multiplie sont les facteurs ; le résultat $35$ est le produit.",
+    "src": "Cahier Sésamath 5e, A1 À retenir"
+   },
+   {
+    "q": "L’expression $12 - 2{,}4 \\times 2{,}4$ est :",
+    "choix": [
+     "une différence",
+     "un produit",
+     "une somme",
+     "un quotient"
+    ],
+    "bonne": 0,
+    "expl": "On calcule d’abord le produit ; la dernière opération est une soustraction.",
+    "src": "Cahier Sésamath 5e, A1 série 4 ex. 3"
+   },
+   {
+    "q": "L’expression $(12 - 2{,}4) \\times 2{,}4$ est :",
+    "choix": [
+     "un produit",
+     "une différence",
+     "une somme",
+     "un quotient"
+    ],
+    "bonne": 0,
+    "expl": "La parenthèse est calculée d’abord ; la dernière opération est une multiplication.",
+    "src": "Cahier Sésamath 5e, A1 série 4 ex. 3"
+   },
+   {
+    "q": "Combien vaut $17 - (5 + 3) + 5$ ?",
+    "choix": [
+     "$14$",
+     "$4$",
+     "$22$",
+     "$19$"
+    ],
+    "bonne": 0,
+    "expl": "$17 - 8 + 5 = 9 + 5 = 14$ (de gauche à droite).",
+    "src": "Cahier Sésamath 5e, A1 série 4 ex. 10"
+   },
+   {
+    "q": "Combien vaut $50 - 7 \\times 4 + 9$ ?",
+    "choix": [
+     "$31$",
+     "$13$",
+     "$181$",
+     "$202$"
+    ],
+    "bonne": 0,
+    "expl": "$7 \\times 4 = 28$ ; $50 - 28 + 9 = 31$.",
+    "src": "Cahier Sésamath 5e, A1 série 4 ex. 8"
+   },
+   {
+    "q": "Combien vaut $17{,}7 - 11{,}7 + 0{,}3 \\times 2$ ?",
+    "choix": [
+     "$6{,}6$",
+     "$12{,}6$",
+     "$6{,}3$",
+     "$5{,}4$"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}3 \\times 2 = 0{,}6$ ; $17{,}7 - 11{,}7 = 6$ ; $6 + 0{,}6 = 6{,}6$.",
+    "src": "Cahier Sésamath 5e, A1 série 4 ex. 8"
+   },
+   {
+    "q": "Quelle expression est égale à $83 \\times (49 - 4)$ ?",
+    "choix": [
+     "$83 \\times 49 - 83 \\times 4$",
+     "$83 \\times 49 - 4$",
+     "$49 \\times (83 - 4)$",
+     "$83 \\times 49 + 83 \\times 4$"
+    ],
+    "bonne": 0,
+    "expl": "On distribue $83$ aux deux termes : $83 \\times 49 - 83 \\times 4$.",
+    "src": "Cahier Sésamath 5e, A1 série 5 ex. 3"
+   },
+   {
+    "q": "Combien vaut $999 \\times 87$ ?",
+    "choix": [
+     "$86\\,913$",
+     "$87\\,087$",
+     "$86\\,999$",
+     "$87\\,000$"
+    ],
+    "bonne": 0,
+    "expl": "$(1\\,000 - 1) \\times 87 = 87\\,000 - 87 = 86\\,913$.",
+    "src": "Cahier Sésamath 5e, A1 série 5 ex. 11"
+   },
+   {
+    "q": "Combien vaut $3 \\times 6 + 7 \\times 6$ ?",
+    "choix": [
+     "$60$",
+     "$144$",
+     "$126$",
+     "$34$"
+    ],
+    "bonne": 0,
+    "expl": "$6$ est un facteur commun : $(3 + 7) \\times 6 = 60$.",
+    "src": "Cahier Sésamath 5e, A1 série 5 ex. 8"
+   },
+   {
+    "q": "Quel quotient est égal à $56{,}7 \\div 2{,}8$ ?",
+    "choix": [
+     "$567 \\div 28$",
+     "$5{,}67 \\div 28$",
+     "$5\\,670 \\div 28$",
+     "$0{,}567 \\div 28$"
+    ],
+    "bonne": 0,
+    "expl": "On a multiplié les deux nombres par $10$.",
+    "src": "Cahier Sésamath 5e, A1 série 3 ex. 4"
+   },
+   {
+    "q": "Pour calculer $7{,}53 \\div 1{,}5$, on peut calculer :",
+    "choix": [
+     "$15{,}06 \\div 3$",
+     "$7{,}53 \\div 3$",
+     "$75{,}3 \\div 1{,}5$",
+     "$15{,}06 \\div 1{,}5$"
+    ],
+    "bonne": 0,
+    "expl": "On multiplie les deux nombres par $2$ : le diviseur devient $3$, entier.",
+    "src": "Cahier Sésamath 5e, A1 série 3 ex. 6"
+   },
+   {
+    "q": "Quelle phrase est vraie ?",
+    "choix": [
+     "$7$ est un diviseur de $42$.",
+     "$7$ est un multiple de $42$.",
+     "$42$ est un diviseur de $7$.",
+     "$7$ est divisible par $42$."
+    ],
+    "bonne": 0,
+    "expl": "$42 = 7 \\times 6$ : $7$ est un diviseur de $42$ et $42$ est un multiple de $7$.",
+    "src": "Cahier Sésamath 5e, A1 série 6 ex. 1"
+   },
+   {
+    "q": "Quel nombre est divisible par $9$ ?",
+    "choix": [
+     "$234$",
+     "$91$",
+     "$3\\,090$",
+     "$673$"
+    ],
+    "bonne": 0,
+    "expl": "$2 + 3 + 4 = 9$ : $234$ est divisible par $9$.",
+    "src": "Cahier Sésamath 5e, A1 série 6 ex. 11"
+   },
+   {
+    "q": "Quel nombre est divisible à la fois par $2$ et par $5$ ?",
+    "choix": [
+     "$56\\,940$",
+     "$4\\,065$",
+     "$91\\,578$",
+     "$1\\,000\\,005$"
+    ],
+    "bonne": 0,
+    "expl": "Il faut que le chiffre des unités soit $0$.",
+    "src": "Cahier Sésamath 5e, A1 série 1 ex. 1"
+   },
+   {
+    "q": "Quelle égalité traduit la division euclidienne de $661$ par $25$ ?",
+    "choix": [
+     "$661 = 25 \\times 26 + 11$",
+     "$661 = 25 \\times 25 + 36$",
+     "$661 = 26 \\times 25 + 1$",
+     "$661 = 25 \\times 27 - 14$"
+    ],
+    "bonne": 0,
+    "expl": "Le reste doit être plus petit que $25$ : $661 = 25 \\times 26 + 11$.",
+    "src": "Cahier Sésamath 5e, A1 série 1 ex. 5"
+   },
+   {
+    "q": "Quels sont les diviseurs communs à $18$ et $24$ ?",
+    "choix": [
+     "$1$ ; $2$ ; $3$ ; $6$",
+     "$2$ ; $3$",
+     "$1$ ; $2$ ; $3$ ; $4$ ; $6$",
+     "$6$ ; $72$"
+    ],
+    "bonne": 0,
+    "expl": "Diviseurs de $18$ : $1$ ; $2$ ; $3$ ; $6$ ; $9$ ; $18$. Diviseurs de $24$ : $1$ ; $2$ ; $3$ ; $4$ ; $6$ ; $8$ ; $12$ ; $24$.",
+    "src": "Cahier Sésamath 5e, A1 série 6 ex. 10"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Le vocabulaire",
+    "texte": "Le résultat d’une addition s’appelle une {{somme}} ; les nombres additionnés sont les {{termes}}. Le résultat d’une multiplication s’appelle un {{produit}} ; les nombres multipliés sont les {{facteurs}}.",
+    "expl": "Somme et termes pour l’addition, produit et facteurs pour la multiplication.",
+    "src": "Cours A1 §1.1 (Cahier Sésamath 5e, A1 À retenir)"
+   },
+   {
+    "titre": "Les priorités",
+    "texte": "Dans une expression, on effectue d’abord les calculs entre {{parenthèses}}, puis les {{multiplications|multiplications et divisions}} et les divisions, et enfin les additions et les soustractions, de gauche à {{droite}}.",
+    "expl": "La multiplication et la division sont prioritaires sur l’addition et la soustraction.",
+    "src": "Cours A1 §1.2 (Cahier Sésamath 5e, A1 À retenir)"
+   },
+   {
+    "titre": "Somme ou produit ?",
+    "texte": "Une expression est un produit si la {{dernière}} opération effectuée est une {{multiplication}}. Ainsi, $(12 - 2{,}4) \\times 2{,}4$ est un {{produit}}.",
+    "expl": "On regarde la dernière opération effectuée, en respectant les priorités.",
+    "src": "Cours A1 §1.1 (Cahier Sésamath 5e, A1 À retenir ; série 4 ex. 3)"
+   },
+   {
+    "titre": "La distributivité",
+    "texte": "$13 \\times 103 = 13 \\times 100 + 13 \\times {{3}} = 1\\,300 + {{39}} = {{1339|1 339}}$.",
+    "expl": "On distribue $13$ à chaque terme de $100 + 3$.",
+    "src": "Cours A1 §2.2 (Cahier Sésamath 5e, A1 série 5 ex. 11)"
+   },
+   {
+    "titre": "Diviser par un décimal",
+    "texte": "Pour calculer $4{,}8 \\div 0{,}8$, on multiplie le dividende et le diviseur par {{10|dix}} : $4{,}8 \\div 0{,}8 = {{48}} \\div 8 = {{6}}$.",
+    "expl": "Le quotient ne change pas si on multiplie les deux nombres par le même nombre.",
+    "src": "Cours A1 §3.1 (Cahier Sésamath 5e, A1 série 3 ex. 3)"
+   },
+   {
+    "titre": "Multiples et diviseurs",
+    "texte": "$42 = 7 \\times 6$. On dit que $42$ est un {{multiple}} de $7$, que $7$ est un {{diviseur}} de $42$ et que $42$ est {{divisible}} par $7$.",
+    "expl": "Le reste de la division euclidienne de $42$ par $7$ est nul.",
+    "src": "Cours A1 §4.1 (Cahier Sésamath 5e, A1 série 6 ex. 1)"
+   },
+   {
+    "titre": "Critères de divisibilité",
+    "texte": "Un nombre est divisible par $3$ si la {{somme}} de ses chiffres est un multiple de $3$. Un nombre est divisible par $5$ si son chiffre des unités est $0$ ou {{5|cinq}}.",
+    "expl": "Pour $3$ et $9$, on additionne les chiffres ; pour $2$, $5$ et $10$, on regarde le chiffre des unités.",
+    "src": "Cours A1 §4.2 (Cahier Sésamath 5e, A1 À retenir)"
+   },
+   {
+    "titre": "Division euclidienne",
+    "texte": "$955 = 15 \\times {{63}} + {{10}}$. Le reste n’est pas nul, donc $15$ {{n'est pas|n’est pas}} un diviseur de $955$.",
+    "expl": "$15 \\times 63 = 945$ et $955 - 945 = 10$, avec $10 < 15$.",
+    "src": "Cours A1 §4.1 (Cahier Sésamath 5e, A1 série 6 ex. 5)"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Un groupe ramasse $6$ sacs de $18$ bouteilles et $9$ sacs de $12$ canettes. Quelle expression donne le nombre total de déchets ?",
+    "choix": [
+     "$6 \\times 18 + 9 \\times 12$",
+     "$(6 + 9) \\times (18 + 12)$",
+     "$6 \\times (18 + 9) \\times 12$",
+     "$6 + 18 \\times 9 + 12$"
+    ],
+    "bonne": 0,
+    "expl": "On calcule chaque produit puis on additionne : $108 + 108 = 216$.",
+    "src": "Cahier Sésamath 5e, A1 série 4 ex. 2"
+   },
+   {
+    "q": "Une caisse de $30$ objets identiques pèse $55{,}1$ kg ; vide, elle pèse $1{,}1$ kg. Quelle expression donne la masse d’un objet ?",
+    "choix": [
+     "$(55{,}1 - 1{,}1) \\div 30$",
+     "$55{,}1 - 1{,}1 \\div 30$",
+     "$55{,}1 \\div 30 - 1{,}1$",
+     "$(55{,}1 + 1{,}1) \\div 30$"
+    ],
+    "bonne": 0,
+    "expl": "On retire d’abord la caisse, puis on partage : les parenthèses sont indispensables. Résultat : $1{,}8$ kg.",
+    "src": "Cahier Sésamath 5e, A1 série 2 ex. 12"
+   },
+   {
+    "q": "Combien vaut $31 - [8 - (0{,}8 + 2{,}1)]$ ?",
+    "choix": [
+     "$25{,}9$",
+     "$20{,}1$",
+     "$25{,}1$",
+     "$36{,}1$"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}8 + 2{,}1 = 2{,}9$ ; $8 - 2{,}9 = 5{,}1$ ; $31 - 5{,}1 = 25{,}9$.",
+    "src": "Cahier Sésamath 5e, A1 série 4 ex. 9"
+   },
+   {
+    "q": "Combien vaut $(20 + 4 \\div 4) \\times 8 - 6$ ?",
+    "choix": [
+     "$162$",
+     "$42$",
+     "$48$",
+     "$150$"
+    ],
+    "bonne": 0,
+    "expl": "$4 \\div 4 = 1$ ; $21 \\times 8 = 168$ ; $168 - 6 = 162$.",
+    "src": "Cahier Sésamath 5e, A1 série 4 ex. 11"
+   },
+   {
+    "q": "Combien vaut $[6 - (0{,}25 \\times 4 + 2)] \\times 9$ ?",
+    "choix": [
+     "$27$",
+     "$45$",
+     "$18$",
+     "$36$"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}25 \\times 4 + 2 = 3$ ; $6 - 3 = 3$ ; $3 \\times 9 = 27$.",
+    "src": "Cahier Sésamath 5e, A1 série 4 ex. 10"
+   },
+   {
+    "q": "On donne $197 \\times 17 = 3\\,349$ et $197 \\times 4 = 788$. Combien vaut $197 \\times 21$ ?",
+    "choix": [
+     "$4\\,137$",
+     "$2\\,561$",
+     "$3\\,349$",
+     "$4\\,173$"
+    ],
+    "bonne": 0,
+    "expl": "$197 \\times 21 = 197 \\times 17 + 197 \\times 4 = 3\\,349 + 788 = 4\\,137$.",
+    "src": "Cahier Sésamath 5e, A1 série 5 ex. 2"
+   },
+   {
+    "q": "Combien vaut $116 \\times 4{,}31 + 4{,}31 \\times 22 - 4{,}31 \\times 38$ ?",
+    "choix": [
+     "$431$",
+     "$43{,}1$",
+     "$4\\,310$",
+     "$4{,}31$"
+    ],
+    "bonne": 0,
+    "expl": "$4{,}31 \\times (116 + 22 - 38) = 4{,}31 \\times 100 = 431$.",
+    "src": "Cahier Sésamath 5e, A1 série 5 ex. 9"
+   },
+   {
+    "q": "La somme $7\\,500 + 750 + 75$ est égale à $75$ multiplié par :",
+    "choix": [
+     "$111$",
+     "$110$",
+     "$1\\,110$",
+     "$101$"
+    ],
+    "bonne": 0,
+    "expl": "$75 \\times 100 + 75 \\times 10 + 75 \\times 1 = 75 \\times 111$.",
+    "src": "Cahier Sésamath 5e, A1 série 5 ex. 10"
+   },
+   {
+    "q": "Un terrain rectangulaire mesure $95$ m sur $2$ hm. Quel est son périmètre ?",
+    "choix": [
+     "$590$ m",
+     "$194$ m",
+     "$295$ m",
+     "$390$ m"
+    ],
+    "bonne": 0,
+    "expl": "$2$ hm $= 200$ m ; $2 \\times (95 + 200) = 590$ m.",
+    "src": "Cahier Sésamath 5e, A1 série 5 ex. 14"
+   },
+   {
+    "q": "Jean-Pierre a économisé $2{,}66$ € en payant l’essence $1{,}49$ € le litre au lieu de $1{,}56$ €. Combien de litres a-t-il achetés ?",
+    "choix": [
+     "$38$",
+     "$3{,}8$",
+     "$380$",
+     "$1{,}78$"
+    ],
+    "bonne": 0,
+    "expl": "Économie par litre : $0{,}07$ € ; $2{,}66 \\div 0{,}07 = 266 \\div 7 = 38$.",
+    "src": "Cahier Sésamath 5e, A1 série 2 ex. 11"
+   },
+   {
+    "q": "Combien vaut $30{,}285 \\div 4{,}5$ ?",
+    "choix": [
+     "$6{,}73$",
+     "$67{,}3$",
+     "$0{,}673$",
+     "$6{,}37$"
+    ],
+    "bonne": 0,
+    "expl": "On multiplie les deux nombres par $2$ : $60{,}57 \\div 9 = 6{,}73$.",
+    "src": "Cahier Sésamath 5e, A1 série 3 ex. 6"
+   },
+   {
+    "q": "Un rectangle de longueur $3{,}4$ cm est agrandi : sa longueur devient $8{,}5$ cm. Par quel nombre a-t-on multiplié ses dimensions ?",
+    "choix": [
+     "$2{,}5$",
+     "$5{,}1$",
+     "$2{,}05$",
+     "$0{,}4$"
+    ],
+    "bonne": 0,
+    "expl": "$8{,}5 \\div 3{,}4 = 85 \\div 34 = 2{,}5$.",
+    "src": "Cahier Sésamath 5e, A1 série 3 ex. 14"
+   },
+   {
+    "q": "Mona a $19$ pièces de $0{,}50$ € et de $0{,}20$ €, pour $7{,}40$ €. Combien a-t-elle de pièces de $0{,}50$ € ?",
+    "choix": [
+     "$12$",
+     "$7$",
+     "$10$",
+     "$14$"
+    ],
+    "bonne": 0,
+    "expl": "$12 \\times 0{,}50 + 7 \\times 0{,}20 = 6 + 1{,}4 = 7{,}4$ €, avec $12 + 7 = 19$ pièces.",
+    "src": "Cahier Sésamath 5e, A1 série 2 ex. 14"
+   },
+   {
+    "q": "Des stylos sont vendus par boîtes de $40$. Marie a $2\\,646$ stylos. Combien lui en manque-t-il pour n’avoir que des boîtes pleines ?",
+    "choix": [
+     "$34$",
+     "$6$",
+     "$66$",
+     "$14$"
+    ],
+    "bonne": 0,
+    "expl": "$2\\,646 = 40 \\times 66 + 6$ : il reste $6$ stylos, il en manque $40 - 6 = 34$.",
+    "src": "Cahier Sésamath 5e, A1 série 6 ex. 15"
+   },
+   {
+    "q": "Entre $2\\,336$ et $2\\,351$, quel nombre est divisible par $2$ et par $3$, mais ni par $5$ ni par $9$ ?",
+    "choix": [
+     "$2\\,346$",
+     "$2\\,340$",
+     "$2\\,343$",
+     "$2\\,348$"
+    ],
+    "bonne": 0,
+    "expl": "Les multiples de $6$ de cet intervalle sont $2\\,340$ et $2\\,346$ ; $2\\,340$ est divisible par $5$.",
+    "src": "Cahier Sésamath 5e, A1 série 6 ex. 17"
+   },
+   {
+    "q": "J’ai $18$ roses et $24$ tulipes. Combien de bouquets identiques puis-je faire au maximum, en utilisant toutes les fleurs ?",
+    "choix": [
+     "$6$",
+     "$3$",
+     "$2$",
+     "$12$"
+    ],
+    "bonne": 0,
+    "expl": "Le nombre de bouquets doit diviser $18$ et $24$ : le plus grand diviseur commun est $6$.",
+    "src": "Cahier Sésamath 5e, A1 série 6 ex. 10"
+   },
+   {
+    "q": "Trois amis se partagent $1\\,419$ pièces. Pierre arrive et veut la même part qu’eux, plus le reste. Combien Pierre reçoit-il ?",
+    "choix": [
+     "$357$",
+     "$354$",
+     "$473$",
+     "$3$"
+    ],
+    "bonne": 0,
+    "expl": "$1\\,419 = 4 \\times 354 + 3$ : Pierre reçoit $354 + 3 = 357$ pièces.",
+    "src": "Cahier Sésamath 5e, A1 série 6 ex. 16"
+   },
+   {
+    "q": "Carole pave un mur de $108$ cm sur $225$ cm avec des carreaux carrés de $9$ cm. Combien de carreaux utilise-t-elle ?",
+    "choix": [
+     "$300$",
+     "$37$",
+     "$333$",
+     "$2\\,700$"
+    ],
+    "bonne": 0,
+    "expl": "$108 = 9 \\times 12$ et $225 = 9 \\times 25$ : $12 \\times 25 = 300$ carreaux.",
+    "src": "Cahier Sésamath 5e, A1 série 6 ex. 19"
+   },
+   {
+    "q": "Quels sont tous les diviseurs de $63$ ?",
+    "choix": [
+     "$1$ ; $3$ ; $7$ ; $9$ ; $21$ ; $63$",
+     "$3$ ; $7$ ; $9$ ; $21$",
+     "$1$ ; $3$ ; $9$ ; $63$",
+     "$1$ ; $7$ ; $9$ ; $63$"
+    ],
+    "bonne": 0,
+    "expl": "$63 = 1 \\times 63 = 3 \\times 21 = 7 \\times 9$.",
+    "src": "Cahier Sésamath 5e, A1 série 7 ex. 1"
+   },
+   {
+    "q": "Kamel achète trois stylos à $1{,}01$ € et un cahier à $1{,}99$ €. Il a $5$ €. Que peut-on dire ?",
+    "choix": [
+     "Il lui manque $2$ centimes.",
+     "Il lui reste $2$ centimes.",
+     "Il a exactement assez.",
+     "Il lui reste $1$ €."
+    ],
+    "bonne": 0,
+    "expl": "$3 \\times 1{,}01 + 1{,}99 = 3{,}03 + 1{,}99 = 5{,}02$ € : il manque $2$ centimes.",
+    "src": "Cahier Sésamath 5e, A1 série 2 ex. 23"
+   }
+  ]
+ }
+}

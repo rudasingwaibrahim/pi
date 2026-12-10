@@ -1,0 +1,56 @@
+{%- comment -%}
+  _includes/pi-menu.html — menu complet de π Pi (HTML statique, lisible par les moteurs de recherche), même contenu sur ordinateur et téléphone.
+  Téléphone : panneau plein écran sous l'en-tête, accès rapides puis une classe par groupe repliable (la classe de la page est ouverte).
+  Ordinateur : grand panneau, toutes les classes ouvertes côte à côte. Ouverture, Échap et piège de focus : assets/pi-nav.js.
+  Chapitres : front matter « chapitres » de chaque page de niveau ; « prêt » si le chapitre a une adresse, sinon « en préparation ».
+  Paramètre : niv = classe de la page (ou rien).
+{%- endcomment -%}
+{%- assign _mniv = include.niv -%}
+<div class="pi-menu" id="pi-menu" hidden>
+  <nav class="pi-cadre pi-menu__dedans" aria-label="Menu du site">
+    <div class="pi-menu__rapide">
+      <a class="pi-menu__vite" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}><span class="pi-menu__ico" aria-hidden="true">π</span><span>Accueil<small>Choisir ma classe</small></span></a>
+      <button class="pi-menu__vite" type="button" data-pi-cherche-ouvrir><span class="pi-menu__ico pi-menu__ico--bleu" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span>Rechercher<small>Un chapitre, une notion, un PDF</small></span></button>
+      <a class="pi-menu__vite" href="https://ibrahim-rudasingwa.fr/"><span class="pi-menu__ico pi-menu__ico--violet" aria-hidden="true">Σ</span><span>Sigma, le lycée<small>Le grand frère de Pi : Seconde à BTS</small></span></a>
+      <a class="pi-menu__vite" href="https://ibrahim-rudasingwa.fr/sigma-arcade/"><span class="pi-menu__ico pi-menu__ico--vert" aria-hidden="true">★</span><span>Jeux Sigma Arcade<small>Tables, calcul mental, géométrie</small></span></a>
+    </div>
+    <div class="pi-menu__classes">
+      {%- for c in site.data.classes %}
+      {%- assign _p = site.pages | where: "url", c.url | first %}
+      {%- assign _ouvert = false -%}{%- if _mniv and _mniv.id == c.id -%}{%- assign _ouvert = true -%}{%- elsif _mniv == nil and forloop.first -%}{%- assign _ouvert = true -%}{%- endif -%}
+      {%- assign _prets = 0 -%}{%- for ch in _p.chapitres -%}{%- if ch.url -%}{%- assign _prets = _prets | plus: 1 -%}{%- endif -%}{%- endfor %}
+      <section class="pi-menu__groupe pi--{{ c.id }}">
+        <button class="pi-menu__ouvrir" type="button" aria-expanded="{{ _ouvert }}" aria-controls="pm-{{ c.id }}">
+          <span class="pi-menu__niv" aria-hidden="true">{{ c.court }}</span><span>{{ c.nom }}<small>{% if _prets > 0 %}{{ _prets }} chapitre{% if _prets > 1 %}s{% endif %} prêt{% if _prets > 1 %}s{% endif %} sur {{ _p.chapitres | size }}{% else %}En préparation{% endif %}</small></span>
+          <svg class="pi-menu__chevron" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="pi-menu__titre"><a href="{{ c.url }}"{% if page.url == c.url %} aria-current="page"{% endif %}><span class="pi-menu__niv" aria-hidden="true">{{ c.court }}</span><span>{{ c.nom }}<small>{% if _prets > 0 %}{{ _prets }} chapitre{% if _prets > 1 %}s{% endif %} prêt{% if _prets > 1 %}s{% endif %} sur {{ _p.chapitres | size }}{% else %}En préparation{% endif %}</small></span></a></p>
+        <ul class="pi-menu__liste" id="pm-{{ c.id }}"{% unless _ouvert %} hidden{% endunless %}>
+          <li class="pi-menu__tout"><a class="pi-menu__lien" href="{{ c.url }}"{% if page.url == c.url %} aria-current="page"{% endif %}><span>Tous les chapitres de {{ c.nom }}</span></a></li>
+          {%- for ch in _p.chapitres %}
+          {%- if ch.url %}
+          <li><a class="pi-menu__lien" href="{{ ch.url }}"{% if page.url == ch.url %} aria-current="page"{% endif %}><span class="pi-menu__num" aria-hidden="true">{{ ch.num }}</span><span>{{ ch.titre }}</span></a></li>
+          {%- else %}
+          <li><span class="pi-menu__lien pi-menu__lien--bientot"><span class="pi-menu__num" aria-hidden="true">{{ ch.num }}</span><span>{{ ch.titre }}<small>en préparation</small></span></span></li>
+          {%- endif %}
+          {%- endfor %}
+        </ul>
+      </section>
+      {%- endfor %}
+    </div>
+    <section class="pi-menu__outils" aria-labelledby="pm-outils">
+      <h2 class="pi-menu__outils-t" id="pm-outils">Outils</h2>
+      <ul>
+        <li><a href="https://www.geogebra.org/classic" target="_blank" rel="noopener">GeoGebra<span class="pi-sr"> (nouvel onglet)</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><a href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Scratch<span class="pi-sr"> (nouvel onglet)</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><a href="https://maclasseti.fr/calculatrice" target="_blank" rel="noopener">Calculatrice<span class="pi-sr"> (nouvel onglet)</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      </ul>
+    </section>
+    <ul class="pi-menu__pied">
+      <li><a href="/plan/"{% if page.url == "/plan/" %} aria-current="page"{% endif %}>Plan du site</a></li>
+      <li><a href="https://ibrahim-rudasingwa.fr/contact/">Contact</a></li>
+      <li><a href="/mentions-legales/"{% if page.url == "/mentions-legales/" %} aria-current="page"{% endif %}>Mentions légales</a></li>
+      <li><a href="/confidentialite/"{% if page.url == "/confidentialite/" %} aria-current="page"{% endif %}>Confidentialité</a></li>
+    </ul>
+  </nav>
+</div>

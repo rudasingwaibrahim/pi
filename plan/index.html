@@ -1,0 +1,42 @@
+---
+layout: pi
+title: "Plan du site"
+permalink: /plan/
+description: "Plan du site π Pi : toutes les classes du collège (6e, 5e, 4e, 3e) et tous leurs chapitres, prêts ou en préparation."
+---
+{%- comment -%} Plan du site : généré à partir des pages de niveau (front matter « chapitres »), comme le menu. {%- endcomment %}
+    <section class="pi-cadre pi-page">
+      <p class="pi-fil"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <span aria-current="page">Plan du site</span></p>
+      <h1 class="pi-page__titre">Plan du site</h1>
+      <p class="pi-page__sous">Toutes les classes et tous les chapitres de Pi. Les chapitres en préparation arrivent bientôt.</p>
+      <div class="pi-plan">
+        {%- for c in site.data.classes %}
+        {%- assign _p = site.pages | where: "url", c.url | first %}
+        <section class="pi-carte pi--{{ c.id }}" aria-labelledby="plan-{{ c.id }}">
+          <h2 id="plan-{{ c.id }}"><a href="{{ c.url }}">Mathématiques en {{ c.nom }}</a></h2>
+          <ul>
+            {%- for ch in _p.chapitres %}
+            {%- if ch.url %}
+            <li><a href="{{ ch.url }}">{{ ch.num }}. {{ ch.titre }}</a></li>
+            {%- else %}
+            <li class="pi-bientot">{{ ch.num }}. {{ ch.titre }} (en préparation)</li>
+            {%- endif %}
+            {%- endfor %}
+          </ul>
+        </section>
+        {%- endfor %}
+        <section class="pi-carte" aria-labelledby="plan-site">
+          <h2 id="plan-site">Le site</h2>
+          <ul>
+            <li><a href="/">Accueil</a></li>
+            <li><a href="/#t-amis">Les amis de Nomi</a></li>
+            <li><a href="/mentions-legales/">Mentions légales</a></li>
+            <li><a href="/confidentialite/">Confidentialité</a></li>
+            <li><a href="https://ibrahim-rudasingwa.fr/contact/">Contact</a></li>
+            <li><a href="https://ibrahim-rudasingwa.fr/">Σ Sigma, le site du lycée</a></li>
+            <li><a href="https://ibrahim-rudasingwa.fr/sigma-arcade/">Jeux Sigma Arcade</a></li>
+            <li><a href="https://www.geogebra.org/classic" target="_blank" rel="noopener">GeoGebra<span class="pi-sr"> (nouvel onglet)</span></a>, <a href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Scratch<span class="pi-sr"> (nouvel onglet)</span></a>, <a href="https://maclasseti.fr/calculatrice" target="_blank" rel="noopener">Calculatrice<span class="pi-sr"> (nouvel onglet)</span></a></li>
+          </ul>
+        </section>
+      </div>
+    </section>

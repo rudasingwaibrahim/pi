@@ -1,0 +1,96 @@
+- q: Un angle qui mesure 120° est…
+  choix:
+  - aigu
+  - droit
+  - obtus
+  - plat
+  bonne: 2
+  explication: Un angle obtus mesure entre 90° et 180°.
+- q: Combien mesure un angle plat ?
+  choix:
+  - 90°
+  - 180°
+  - 360°
+  - 0°
+  bonne: 1
+  explication: 'Un angle plat mesure 180° : ses deux côtés forment une droite.'
+- q: Quelles mesures ont les angles d’une équerre ?
+  choix:
+  - 30°, 60° et 90° (ou 45°, 45° et 90°)
+  - 30°, 30° et 120°
+  - 60°, 60° et 60°
+  - 45°, 90° et 90°
+  bonne: 0
+  explication: 'C’est à connaître : 30° – 60° – 90° ou 45° – 45° – 90°.'
+- q: Deux angles opposés par le sommet…
+  choix:
+  - sont supplémentaires
+  - ont la même mesure
+  - sont alternes-internes
+  - sont toujours droits
+  bonne: 1
+  explication: Deux angles opposés par le sommet ont la même mesure.
+- q: Deux angles supplémentaires…
+  choix:
+  - ont la même mesure
+  - mesurent 90° à eux deux
+  - sont opposés par le sommet
+  - mesurent 180° à eux deux
+  bonne: 3
+  explication: La somme des mesures de deux angles supplémentaires est 180°.
+- q: Un angle mesure 65°. Son supplémentaire mesure…
+  choix:
+  - 25°
+  - 115°
+  - 65°
+  - 295°
+  bonne: 1
+  explication: 180° − 65° = 115°.
+- q: La bissectrice d’un angle de 70° le partage en deux angles de…
+  choix:
+  - 35°
+  - 70°
+  - 140°
+  - 20°
+  bonne: 0
+  explication: 'La bissectrice partage l’angle en deux angles de même mesure : 70° ÷ 2 = 35°.'
+- q: Deux angles alternes-internes sont…
+  choix:
+  - du même côté de la sécante
+  - en dehors des deux droites
+  - entre les deux droites, de part et d’autre de la sécante
+  - opposés par le sommet
+  bonne: 2
+  explication: Ils n’ont pas le même sommet, sont entre les droites et de part et d’autre de la sécante.
+- q: Deux droites parallèles coupées par une sécante forment deux angles correspondants. L’un mesure 72°. L’autre mesure…
+  choix:
+  - 108°
+  - 18°
+  - 144°
+  - 72°
+  bonne: 3
+  explication: Avec des droites parallèles, deux angles correspondants ont la même mesure.
+- q: Deux angles alternes-internes mesurent 102° et 103°. Les droites sont-elles parallèles ?
+  choix:
+  - Oui
+  - Non
+  - On ne peut pas savoir
+  - Oui, car 102 et 103 sont proches
+  bonne: 1
+  explication: Si les droites étaient parallèles, les angles alternes-internes auraient la même mesure.
+- q: Deux droites perpendiculaires à une même droite sont…
+  choix:
+  - parallèles entre elles
+  - perpendiculaires entre elles
+  - sécantes
+  - confondues
+  bonne: 0
+  explication: 'Elles forment deux angles droits correspondants : elles sont parallèles.'
+- q: Une droite (d) coupe (d′) et (d″). Au-dessus de (d), l’angle à droite de (d′) mesure 61° et l’angle à gauche de (d″) mesure 119°. Les droites (d′) et (d″) sont…
+  choix:
+  - sécantes
+  - perpendiculaires
+  - parallèles
+  - on ne peut pas savoir
+  bonne: 2
+  explication: '180° − 119° = 61° : les angles correspondants ont la même mesure, donc les droites sont parallèles.'

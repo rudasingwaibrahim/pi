@@ -166,6 +166,23 @@ main:focus { outline: none; }
 @keyframes nomi-salut { 0%, 100% { rotate: 0deg; } 25% { rotate: -14deg; } 75% { rotate: 8deg; } }
 @keyframes nomi-regard { 0%, 40%, 100% { translate: 0 0; } 50%, 70% { translate: -3px 0; } }
 
+/* Les amis de Nomi (un personnage par domaine, _data/amis.yml). */
+.pi-ami { display: flex; align-items: center; gap: 14px; margin: 16px 0 0; max-width: 60ch; }
+.pi-ami__img { flex: 0 0 auto; width: 136px; height: auto; }
+.pi-ami__texte { margin: 0; font-size: .95rem; color: var(--pi-encre-2); }
+.pi-ami__texte b { color: var(--s-niv); }
+.pi-amis { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.pi-amis li { display: grid; justify-items: center; gap: 2px; padding: 12px 10px 14px; text-align: center; background: var(--pi-carte); border: 2px solid var(--pi-trait); border-radius: var(--pi-r); }
+.pi-amis img { width: 120px; height: auto; margin-bottom: 4px; }
+.pi-amis b { font: 700 1.2rem/1.1 "Fredoka", sans-serif; }
+.pi-amis span { font-size: .875rem; color: var(--pi-encre-2); }
+.pi-amis__intro { margin: -8px 0 16px; color: var(--pi-encre-2); max-width: 60ch; }
+@media (max-width: 760px) { .pi-amis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .pi-ami__img { width: 120px; } .pi-amis img { width: 104px; } }
+@media (prefers-color-scheme: dark) {
+  .pi-ami__img, .pi-amis img { background: #fff8ec; border-radius: 22px; padding: 8px; }
+}
+
 /* Page d'un chapitre. */
 .pi-ch { display: grid; gap: 20px; }
 .pi-ch__etape { padding: 18px 20px; background: var(--pi-carte); border: 2px solid var(--pi-trait); border-radius: var(--pi-r); box-shadow: var(--pi-ombre); }

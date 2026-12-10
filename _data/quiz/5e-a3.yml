@@ -1,0 +1,96 @@
+- q: Quelle fraction est égale à 2/3 ?
+  choix:
+  - 10/15
+  - 4/5
+  - 3/2
+  - 12/13
+  bonne: 0
+  explication: 'On multiplie le numérateur et le dénominateur par 5 : 2/3 = 10/15.'
+- q: Quelle est la forme simplifiée au maximum de 40/72 ?
+  choix:
+  - 20/36
+  - 10/18
+  - 5/9
+  - 4/7
+  bonne: 2
+  explication: '40 = 5 × 8 et 72 = 9 × 8 : on divise par 8 et on obtient 5/9.'
+- q: Comment s’écrit 17/5 comme somme d’un entier et d’une fraction inférieure à 1 ?
+  choix:
+  - 1 + 7/5
+  - 3 + 2/5
+  - 2 + 7/5
+  - 17 + 1/5
+  bonne: 1
+  explication: 17 = 5 × 3 + 2, donc 17/5 = 15/5 + 2/5 = 3 + 2/5.
+- q: Quelle fraction est la plus grande ?
+  choix:
+  - 8/21
+  - 8/12
+  - 8/15
+  - 8/30
+  bonne: 1
+  explication: 'Même numérateur : la plus grande fraction est celle qui a le plus petit dénominateur.'
+- q: Compare 7/18 et 5/12.
+  choix:
+  - 7/18 > 5/12
+  - 7/18 = 5/12
+  - on ne peut pas comparer
+  - 7/18 < 5/12
+  bonne: 3
+  explication: 'Avec le dénominateur commun 36 : 7/18 = 14/36 et 5/12 = 15/36.'
+- q: Combien vaut 5/7 + 11/7 ?
+  choix:
+  - 16/14
+  - 16/7
+  - 55/49
+  - 6/7
+  bonne: 1
+  explication: 'Même dénominateur : on additionne les numérateurs et on garde le dénominateur 7.'
+- q: Combien vaut 3/7 + 5/4 ?
+  choix:
+  - 8/11
+  - 15/28
+  - 47/28
+  - 8/28
+  bonne: 2
+  explication: '3/7 = 12/28 et 5/4 = 35/28 : la somme vaut 47/28. On n’additionne jamais les dénominateurs.'
+- q: Combien vaut 4/7 − 2/21 ?
+  choix:
+  - 2/14
+  - 10/21
+  - 2/21
+  - 12/21
+  bonne: 1
+  explication: 4/7 = 12/21, puis 12/21 − 2/21 = 10/21.
+- q: Combien vaut 3 + 5/7 ?
+  choix:
+  - 8/7
+  - 26/7
+  - 15/7
+  - 35/7
+  bonne: 1
+  explication: 3 = 21/7, donc 3 + 5/7 = 21/7 + 5/7 = 26/7.
+- q: Combien valent les 2/3 de 18 ?
+  choix:
+  - '12'
+  - '6'
+  - '27'
+  - '9'
+  bonne: 0
+  explication: Un tiers de 18 vaut 6, donc deux tiers valent 12.
+- q: Combien vaut 25 % de 12 € ?
+  choix:
+  - 2,5 €
+  - 3 €
+  - 4 €
+  - 6 €
+  bonne: 1
+  explication: 25 % = 1/4 ; le quart de 12 € est 3 €.
+- q: Sarah a lu 1/6 puis 5/8 de son roman. Quelle fraction lui reste-t-il à lire ?
+  choix:
+  - 5/24
+  - 6/14
+  - 19/24
+  - 8/14
+  bonne: 0
+  explication: 1/6 + 5/8 = 4/24 + 15/24 = 19/24, et 1 − 19/24 = 5/24.

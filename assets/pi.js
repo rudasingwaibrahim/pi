@@ -1,7 +1,9 @@
 /* assets/pi.js — π Pi : progression sur l'appareil (localStorage « pi-prog », rien n'est envoyé) et jeu-quiz des chapitres.
    Page de chapitre : cases des étapes, objectifs « Je sais… », quiz avec Nomi (étoiles, meilleur score),
    rappel du QCM final réussi (clé « qf », écrite par assets/pi-quiz.js, qui envoie l'événement « pi-prog »).
-   Page de niveau : rappel discret de l'avancement de chaque chapitre prêt. */
+   Page de niveau : rappel discret de l'avancement de chaque chapitre prêt.
+   Sons (facultatifs) : le quiz envoie l'événement document « pi-son » ({ type: 'ok' | 'ko' | 'bravo' }) ; assets/pi-musique.js
+   les joue si l'élève a allumé la musique ou les sons. Sans lui, l'événement est simplement ignoré. */
 (function () {
   'use strict';
   var CLE = 'pi-prog', d = document;
@@ -9,6 +11,7 @@
   function ecrire(o) { try { localStorage.setItem(CLE, JSON.stringify(o)); } catch (e) { /* stockage indisponible : on continue sans */ } }
   function chap(url) { var o = lire(); return o[url] || {}; }
   function majChap(url, f) { var o = lire(); o[url] = o[url] || {}; f(o[url]); ecrire(o); }
+  function son(t) { try { d.dispatchEvent(new CustomEvent('pi-son', { detail: { type: t } })); } catch (e) { /* navigateur ancien : sans son */ } }
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   /* ---------- Page de niveau ---------- */
@@ -70,6 +73,7 @@
         [].forEach.call(reps, function (r) { r.disabled = true; });
         reps[q.bonne].classList.add('est-juste'); if (!ok) b.classList.add('est-faux');
         if (ok) score++;
+        son(ok ? 'ok' : 'ko');
         fb.innerHTML = '<b>Nomi : ' + (ok ? BRAVO[score % BRAVO.length] : ENCORE[i % ENCORE.length]) + '</b> ' + esc(q.explication || '') +
           ' <button type="button" class="pi-btn pi-btn--suite">' + (i + 1 < Q.length ? 'Question suivante' : 'Voir mon score') + '</button>';
         var s = fb.querySelector('.pi-btn--suite'); s.focus({ preventScroll: true });
@@ -80,6 +84,7 @@
   function fin() {
     var m = chap(url).jq || 0, rec = score > m;
     majChap(url, function (c) { if (rec) c.jq = score; if (score >= Math.ceil(Q.length * 0.7)) c.j = 1; });
+    if (score >= Math.ceil(Q.length * 0.7)) son('bravo');
     var msg = score === Q.length ? 'Sans faute ! Tu es un champion ou une championne.' : score >= Math.ceil(Q.length * 0.7) ? 'Très bien joué ! Tu maîtrises ce chapitre.' : 'Bel effort ! Relis le cours et rejoue : tu vas progresser.';
     box.innerHTML = '<p class="pi-quiz__fin"><span class="pi-quiz__etoiles">' + '★'.repeat(score) + '<span class="pi-quiz__vides">' + '★'.repeat(Q.length - score) + '</span></span><b>' + score + ' sur ' + Q.length + '</b>' +
       (rec && m ? ' · nouveau record !' : '') + '</p><p>' + msg + '</p><button type="button" class="pi-btn" data-pi-quiz-go>Rejouer</button>';

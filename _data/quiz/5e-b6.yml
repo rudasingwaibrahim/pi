@@ -1,0 +1,96 @@
+- q: 'En perspective cavalière, les arêtes cachées sont dessinées :'
+  choix:
+  - en gras
+  - en pointillés
+  - en couleur
+  - on ne les dessine pas
+  bonne: 1
+  explication: Les arêtes cachées sont en pointillés.
+- q: Combien de petits cubes de 1 cm faut-il pour faire un cube de 3 cm d’arête ?
+  choix:
+  - '9'
+  - '27'
+  - '12'
+  - '6'
+  bonne: 1
+  explication: 3 × 3 × 3 = 27 cubes.
+- q: Quel est le volume d’un pavé droit de 5 m sur 2 m sur 3,5 m ?
+  choix:
+  - 10,5 m³
+  - 35 m³
+  - 17 m³
+  - 70 m³
+  bonne: 1
+  explication: Volume = longueur × largeur × hauteur = 5 × 2 × 3,5 = 35 m³.
+- q: 'Les faces latérales d’un prisme droit sont des :'
+  choix:
+  - triangles
+  - disques
+  - rectangles
+  - losanges
+  bonne: 2
+  explication: Les bases sont des polygones, les faces latérales sont des rectangles.
+- q: 'Le patron d’un cylindre est formé de deux disques et :'
+  choix:
+  - d’un rectangle
+  - d’un triangle
+  - d’un carré de côté le rayon
+  - d’un autre disque
+  bonne: 0
+  explication: Le rectangle a pour longueur le périmètre du disque de base.
+- q: '1 dm³ est égal à :'
+  choix:
+  - 10 cm³
+  - 100 cm³
+  - 1 000 cm³
+  - 10 000 cm³
+  bonne: 2
+  explication: Entre deux unités de volume voisines, on multiplie par 1 000.
+- q: '1 L est égal à :'
+  choix:
+  - 1 dm³
+  - 1 cm³
+  - 1 m³
+  - 10 dm³
+  bonne: 0
+  explication: Un litre est le contenu d’un cube de 1 dm d’arête.
+- q: Combien de litres dans 1 m³ ?
+  choix:
+  - 10 L
+  - 100 L
+  - 1 000 L
+  - 10 000 L
+  bonne: 2
+  explication: 1 m³ = 1 000 dm³ = 1 000 L.
+- q: 'L’aire d’un disque de rayon 4 cm vaut environ :'
+  choix:
+  - 25,1 cm²
+  - 12,6 cm²
+  - 50,3 cm²
+  - 16 cm²
+  bonne: 2
+  explication: π × 4 × 4 = 16π ≈ 50,3 cm² (25,1 cm est le périmètre).
+- q: 'Le volume d’un cylindre de rayon 2 cm et de hauteur 6 cm vaut environ :'
+  choix:
+  - 75,4 cm³
+  - 37,7 cm³
+  - 24 cm³
+  - 226,2 cm³
+  bonne: 0
+  explication: π × 2 × 2 × 6 = 24π ≈ 75,4 cm³.
+- q: 'Le volume d’un prisme droit se calcule par :'
+  choix:
+  - périmètre de la base × hauteur
+  - aire d’une base × hauteur
+  - aire d’une base ÷ 2
+  - somme des arêtes
+  bonne: 1
+  explication: Volume = aire d’une base × hauteur, comme pour le cylindre.
+- q: Une figure de 6 carrés en bloc de 2 sur 3 est-elle un patron de cube ?
+  choix:
+  - oui
+  - non
+  - oui, si on la plie bien
+  - seulement pour un pavé
+  bonne: 1
+  explication: 'Non : au pliage, des faces se superposent.'

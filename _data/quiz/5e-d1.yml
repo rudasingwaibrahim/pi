@@ -1,0 +1,96 @@
+- q: 'Le tableau : 1 séance → 8 € ; 4 séances → 32 € ; 14 séances → 112 €. Le tarif est-il proportionnel au nombre de séances ?'
+  choix:
+  - Non
+  - Oui, le coefficient est 8
+  - Oui, le coefficient est 4
+  - On ne peut pas savoir
+  bonne: 1
+  explication: '8 ÷ 1 = 32 ÷ 4 = 112 ÷ 14 = 8 : tous les quotients sont égaux.'
+- q: 4 yaourts coûtent 1,70 €, 8 yaourts 3,40 € et 16 yaourts 6,20 €. Le prix est-il proportionnel ?
+  choix:
+  - Oui, car le prix augmente
+  - Oui, car 1,70 × 2 = 3,40
+  - Non, car 3,40 × 2 = 6,80
+  - Oui, le coefficient est 2
+  bonne: 2
+  explication: De 8 à 16 yaourts, on multiplie par 2, mais 3,40 × 2 = 6,80 et non 6,20.
+- q: Une peinture couvre 15 m² avec 5 L. Quelle surface couvre-t-on avec 13 L ?
+  choix:
+  - 39 m²
+  - 23 m²
+  - 45 m²
+  - 65 m²
+  bonne: 0
+  explication: 'Retour à l’unité : 1 L couvre 3 m², donc 13 L couvrent 39 m².'
+- q: 5 baguettes coûtent 4,25 € et 7 baguettes 5,95 €. Combien coûtent 12 baguettes ?
+  choix:
+  - 8,50 €
+  - 11,90 €
+  - 12,75 €
+  - 10,20 €
+  bonne: 3
+  explication: 12 = 5 + 7, donc 4,25 + 5,95 = 10,20 € (linéarité additive).
+- q: Un collège de 620 élèves compte 372 demi-pensionnaires. Quel pourcentage ?
+  choix:
+  - 60 %
+  - 37,2 %
+  - 62 %
+  - 40 %
+  bonne: 0
+  explication: '372 ÷ 620 = 0,6 = 60/100 : 60 %.'
+- q: Un article à 230 € bénéficie d’un rabais de 15 %. Quel est le nouveau prix ?
+  choix:
+  - 215 €
+  - 34,50 €
+  - 195,50 €
+  - 264,50 €
+  bonne: 2
+  explication: 'Rabais : 0,15 × 230 = 34,50 €. Nouveau prix : 230 − 34,50 = 195,50 €.'
+- q: 'Sur un plan à l’échelle 1/50, une salle de 18 m de long mesure :'
+  choix:
+  - 36 cm
+  - 9 m
+  - 3,6 cm
+  - 90 cm
+  bonne: 0
+  explication: 18 m = 1 800 cm et 1 800 ÷ 50 = 36 cm.
+- q: 'Une échelle de 1/25 000 signifie que 1 cm sur la carte représente :'
+  choix:
+  - 25 m
+  - 250 m
+  - 2,5 km
+  - 25 km
+  bonne: 1
+  explication: 25 000 cm = 250 m.
+- q: Un cycliste parcourt 4 km en 10 min. Quelle est sa vitesse moyenne ?
+  choix:
+  - 40 km/h
+  - 14 km/h
+  - 24 km/h
+  - 0,4 km/h
+  bonne: 2
+  explication: 'En 60 min, il parcourt 6 × 4 = 24 km : 24 km/h.'
+- q: Marcel réussit 102 tirs sur 120 et Simon 64 sur 80. Qui a le meilleur pourcentage de réussite ?
+  choix:
+  - Simon
+  - Ils sont à égalité
+  - On ne peut pas comparer
+  - Marcel
+  bonne: 3
+  explication: 'Marcel : 85 % ; Simon : 80 %. On compare des proportions, pas des nombres de tirs.'
+- q: 'Sur un graphique, une situation de proportionnalité est représentée par :'
+  choix:
+  - des points alignés sur une droite qui passe par l’origine
+  - des points alignés sur n’importe quelle droite
+  - une courbe qui monte
+  - des points éparpillés
+  bonne: 0
+  explication: C’est la propriété graphique de la proportionnalité.
+- q: Mathieu marque 2 buts en 45 minutes. Combien en marquera-t-il en 90 minutes ?
+  choix:
+  - '4'
+  - On ne peut pas savoir
+  - '2'
+  - '90'
+  bonne: 1
+  explication: Le nombre de buts n’est pas proportionnel au temps de jeu.

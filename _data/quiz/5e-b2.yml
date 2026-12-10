@@ -1,0 +1,96 @@
+- q: A′ est le symétrique de A par rapport au point O. Alors…
+  choix:
+  - (AA′) est perpendiculaire à une droite passant par O
+  - O est le milieu de [AA′]
+  - OA = 2 × OA′
+  - A et A′ sont sur un cercle de centre A
+  bonne: 1
+  explication: 'C’est la définition : O est le milieu du segment [AA′].'
+- q: Une symétrie centrale revient à faire…
+  choix:
+  - un demi-tour autour du centre
+  - un quart de tour
+  - un pliage le long d’une droite
+  - un agrandissement
+  bonne: 0
+  explication: La symétrie de centre O est un demi-tour autour de O.
+- q: Quel est le symétrique du point O par rapport à O ?
+  choix:
+  - il n’existe pas
+  - le milieu de [OA]
+  - O lui-même
+  - un point quelconque
+  bonne: 2
+  explication: Le centre de symétrie est son propre symétrique.
+- q: Sur un quadrillage, pour aller de A à O, on fait 2 carreaux à droite et 1 vers le haut. Pour aller de O au symétrique A′ de A, on fait…
+  choix:
+  - 2 à gauche et 1 vers le bas
+  - 1 à droite et 2 vers le haut
+  - 4 à droite et 2 vers le haut
+  - 2 à droite et 1 vers le haut
+  bonne: 3
+  explication: On refait le même déplacement à partir de O, car O est le milieu de [AA′].
+- q: '[AB] mesure 5 cm. Son symétrique par rapport à un point mesure…'
+  choix:
+  - 10 cm
+  - 2,5 cm
+  - 5 cm
+  - on ne peut pas savoir
+  bonne: 2
+  explication: La symétrie centrale conserve les longueurs.
+- q: Deux droites symétriques par rapport à un point sont…
+  choix:
+  - parallèles
+  - perpendiculaires
+  - sécantes en O
+  - toujours confondues
+  bonne: 0
+  explication: La symétrie centrale transforme une droite en une droite parallèle.
+- q: Un angle mesure 87°. Son symétrique par rapport à un point mesure…
+  choix:
+  - 93°
+  - 87°
+  - 174°
+  - 180°
+  bonne: 1
+  explication: La symétrie centrale conserve les mesures des angles.
+- q: Le symétrique d’un cercle de rayon 4 cm par rapport à un point est…
+  choix:
+  - un cercle de rayon 8 cm
+  - un cercle de rayon 2 cm
+  - un segment
+  - un cercle de rayon 4 cm
+  bonne: 3
+  explication: Deux cercles symétriques par rapport à un point ont le même rayon.
+- q: Quel est le centre de symétrie d’un parallélogramme ?
+  choix:
+  - un de ses sommets
+  - le point d’intersection de ses diagonales
+  - le milieu d’un côté
+  - il n’en a pas
+  bonne: 1
+  explication: 'Les diagonales se coupent en leur milieu : ce point est le centre de symétrie.'
+- q: Sur une droite, M, A, T, H, E sont régulièrement espacés dans cet ordre. Le symétrique de M par rapport à T est…
+  choix:
+  - E
+  - H
+  - A
+  - T
+  bonne: 0
+  explication: 'T est au milieu de [ME] : deux intervalles de chaque côté.'
+- q: Une rosace a 5 pétales identiques régulièrement disposés. A-t-elle un centre de symétrie ?
+  choix:
+  - Oui
+  - Seulement si elle est grande
+  - Non
+  - Elle en a 5
+  bonne: 2
+  explication: 'Avec un nombre impair de pétales, un demi-tour envoie un pétale entre deux autres : pas de centre de symétrie.'
+- q: Un triangle a une aire de 6 cm². Son symétrique par rapport à un point a pour aire…
+  choix:
+  - 12 cm²
+  - 3 cm²
+  - 36 cm²
+  - 6 cm²
+  bonne: 3
+  explication: Deux figures symétriques ont la même aire et le même périmètre.

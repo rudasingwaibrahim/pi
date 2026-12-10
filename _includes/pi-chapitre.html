@@ -5,6 +5,8 @@
   Entraînement interactif (moteur assets/pi-quiz.js, repris de Sigma) : affiché seulement si /assets/quiz/<niveau>/<chapitre>.json
   existe (détection par site.static_files ; clé facultative « entrainement » pour donner une autre adresse).
   Progression enregistrée seulement sur l'appareil (localStorage « pi-prog »), par assets/pi.js ; scores de l'entraînement dans « pi-quiz-v1 ».
+  L'ami de Nomi du chapitre (dessin /assets/amis/<id>.svg) vient de _data/amis.yml : table « chapitres » (niveau court, code en minuscules),
+  sinon « prefixes » (première lettre du code). Clé facultative « ami » dans le front matter pour forcer un personnage.
 {%- endcomment -%}
 {%- assign _niv = include.niv -%}
 {%- assign _lvl = site.pages | where: "url", _niv.url | first -%}
@@ -21,12 +23,22 @@
 {%- assign _qch = page.chapitre | downcase -%}
 {%- if page.entrainement -%}{%- assign _qf = page.entrainement -%}{%- else -%}{%- capture _qf -%}/assets/quiz/{{ _qdir }}/{{ _qch }}.json{%- endcapture -%}{%- endif -%}
 {%- assign _qfile = site.static_files | where: "path", _qf | first -%}
+{%- assign _amis = site.data.amis -%}
+{%- if page.ami -%}{%- assign _ami_id = page.ami -%}{%- else -%}{%- assign _ami_id = _amis.chapitres[_qdir][_qch] -%}{%- endif -%}
+{%- unless _ami_id -%}{%- assign _qpre = _qch | slice: 0 -%}{%- assign _ami_id = _amis.prefixes[_qdir][_qpre] -%}{%- endunless -%}
+{%- assign _ami = _amis.personnages | where: "id", _ami_id | first -%}
     <section class="pi-entete">
       <div class="pi-cadre pi-entete__grille">
         <div>
           <p class="pi-fil"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <a href="{{ _niv.url }}">{{ _niv.nom }}</a> <span aria-hidden="true">›</span> <span aria-current="page">Chapitre {{ page.num }}</span></p>
           <h1 class="pi-entete__titre"><span class="pi-entete__niv">{{ page.chapitre }}</span> {{ page.titre }}</h1>
           <p class="pi-programme">{{ _niv.nom }} · chapitre {{ page.num }}. D’après le Cahier Sésamath 6<sup>e</sup> (édition 2025, licence libre).</p>
+          {%- if _ami %}
+          <div class="pi-ami">
+            <img class="pi-ami__img" src="/assets/amis/{{ _ami.id }}.svg" alt="" width="136" height="147">
+            <p class="pi-ami__texte"><b>{{ _ami.nom }}</b>, {{ _ami.espece }}, t’accompagne dans ce chapitre. {{ _ami.phrase }}</p>
+          </div>
+          {%- endif %}
         </div>
         <div class="pi-nomi">
           <div class="pi-nomi__perso">{% include pi-nomi.html n=page.nomi %}</div>
@@ -138,5 +150,5 @@
       <p class="pi-note">Ta progression est enregistrée seulement sur cet appareil. Rien n’est envoyé.</p>
     </div>
 {%- if _qfile %}
-    <script src="/assets/pi-quiz.js?v=1" defer></script>
+    <script src="/assets/pi-quiz.js?v=2" defer></script>
 {%- endif %}

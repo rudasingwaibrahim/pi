@@ -1,0 +1,782 @@
+{
+ "chapitre": 5,
+ "titre": "Calcul littéral",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Calcule $5y+3$ pour $y=10$.",
+    "type": "saisie",
+    "rep": [
+     "53"
+    ],
+    "mode": "num",
+    "expl": "$5\\times10+3=50+3=53$.",
+    "src": "Cahier Sésamath 5e, A5 série 2 ex. 13 b"
+   },
+   {
+    "q": "Calcule $20x$ pour $x=5$.",
+    "type": "saisie",
+    "rep": [
+     "100"
+    ],
+    "mode": "num",
+    "expl": "$20x=20\\times x=20\\times5=100$.",
+    "src": "Cahier Sésamath 5e, A5 série 2 ex. 13 a"
+   },
+   {
+    "q": "Calcule $8y-25$ pour $y=10$.",
+    "type": "saisie",
+    "rep": [
+     "55"
+    ],
+    "mode": "num",
+    "expl": "$8\\times10-25=80-25=55$.",
+    "src": "Cahier Sésamath 5e, A5 série 2 ex. 13 b"
+   },
+   {
+    "q": "Calcule $7a+3b-3$ pour $a=2$ et $b=3$.",
+    "type": "saisie",
+    "rep": [
+     "20"
+    ],
+    "mode": "num",
+    "expl": "$7\\times2+3\\times3-3=14+9-3=20$.",
+    "src": "Cahier Sésamath 5e, A5 série 2 ex. 14"
+   },
+   {
+    "q": "Calcule $5(x+9)$ pour $x=11$.",
+    "type": "saisie",
+    "rep": [
+     "100"
+    ],
+    "mode": "num",
+    "expl": "$5\\times(11+9)=5\\times20=100$.",
+    "src": "Cahier Sésamath 5e, A5 série 2 ex. 15"
+   },
+   {
+    "q": "Calcule $x^2+1$ pour $x=4$.",
+    "type": "saisie",
+    "rep": [
+     "17"
+    ],
+    "mode": "num",
+    "expl": "$4^2+1=16+1=17$.",
+    "src": "Cahier Sésamath 5e, A5 série 2 ex. 18"
+   },
+   {
+    "q": "Calcule $(x+1)(x-1)$ pour $x=3$.",
+    "type": "saisie",
+    "rep": [
+     "8"
+    ],
+    "mode": "num",
+    "expl": "$(3+1)\\times(3-1)=4\\times2=8$.",
+    "src": "Cahier Sésamath 5e, A5 série 2 ex. 18"
+   },
+   {
+    "q": "Développe $3(x+2)$.",
+    "type": "saisie",
+    "rep": [
+     "3x+6"
+    ],
+    "mode": "dev",
+    "aff": "$3x+6$",
+    "expl": "On multiplie chaque terme par $3$ : $3\\times x+3\\times2=3x+6$.",
+    "src": "Cahier Sésamath 5e, A5 série 4 ex. 6"
+   },
+   {
+    "q": "Développe $4(n-2)$.",
+    "type": "saisie",
+    "rep": [
+     "4n-8"
+    ],
+    "mode": "dev",
+    "aff": "$4n-8$",
+    "expl": "$4\\times n-4\\times2=4n-8$.",
+    "src": "Cahier Sésamath 5e, A5 série 4 ex. 7"
+   },
+   {
+    "q": "Développe $5(t-1)$.",
+    "type": "saisie",
+    "rep": [
+     "5t-5"
+    ],
+    "mode": "dev",
+    "aff": "$5t-5$",
+    "expl": "$5\\times t-5\\times1=5t-5$.",
+    "src": "Cahier Sésamath 5e, A5 série 4 ex. 6"
+   },
+   {
+    "q": "Factorise $3x+12$.",
+    "type": "saisie",
+    "rep": [
+     "3(x+4)"
+    ],
+    "mode": "fact",
+    "aff": "$3(x+4)$",
+    "expl": "$3x+12=3\\times x+3\\times4=3(x+4)$.",
+    "src": "Cahier Sésamath 5e, A5 série 4 ex. 14"
+   },
+   {
+    "q": "Factorise $5y-10$.",
+    "type": "saisie",
+    "rep": [
+     "5(y-2)"
+    ],
+    "mode": "fact",
+    "aff": "$5(y-2)$",
+    "expl": "$5y-10=5\\times y-5\\times2=5(y-2)$.",
+    "src": "Cahier Sésamath 5e, A5 série 4 ex. 12"
+   },
+   {
+    "q": "Réduis $8n+12n$.",
+    "type": "saisie",
+    "rep": [
+     "20n"
+    ],
+    "mode": "dev",
+    "aff": "$20n$",
+    "expl": "$8n+12n=(8+12)n=20n$.",
+    "src": "Cahier Sésamath 5e, A5 série 4 ex. 13"
+   },
+   {
+    "q": "Réduis $2x+5x$.",
+    "type": "saisie",
+    "rep": [
+     "7x"
+    ],
+    "mode": "dev",
+    "aff": "$7x$",
+    "expl": "$2x+5x=(2+5)x=7x$.",
+    "src": "Cahier Sésamath 5e, A5 série 4 ex. 22"
+   },
+   {
+    "q": "Réduis $2(x+3)+x$.",
+    "type": "saisie",
+    "rep": [
+     "3x+6"
+    ],
+    "mode": "dev",
+    "aff": "$3x+6$",
+    "expl": "$2x+6+x=3x+6$ : on développe, puis on regroupe les termes en $x$.",
+    "src": "Cahier Sésamath 5e, A5 série 5 ex. 2"
+   },
+   {
+    "q": "Résous $x+4=11$.",
+    "type": "saisie",
+    "rep": [
+     "7",
+     "x=7"
+    ],
+    "mode": "num",
+    "expl": "On soustrait $4$ : $x=11-4=7$.",
+    "src": "Cahier Sésamath 5e, A5 série 6 ex. 6"
+   },
+   {
+    "q": "Résous $6x=12$.",
+    "type": "saisie",
+    "rep": [
+     "2",
+     "x=2"
+    ],
+    "mode": "num",
+    "expl": "On divise par $6$ : $x=12\\div6=2$.",
+    "src": "Cahier Sésamath 5e, A5 série 6 ex. 6"
+   },
+   {
+    "q": "Résous $x-9=12$.",
+    "type": "saisie",
+    "rep": [
+     "21",
+     "x=21"
+    ],
+    "mode": "num",
+    "expl": "On ajoute $9$ : $x=12+9=21$.",
+    "src": "Cahier Sésamath 5e, A5 série 6 ex. 13 d"
+   },
+   {
+    "q": "Résous $x\\div3=4$.",
+    "type": "saisie",
+    "rep": [
+     "12",
+     "x=12"
+    ],
+    "mode": "num",
+    "expl": "On multiplie par $3$ : $x=4\\times3=12$.",
+    "src": "Cahier Sésamath 5e, A5 série 6 ex. 6 d"
+   },
+   {
+    "q": "Résous $5y=3$ (donne la valeur décimale).",
+    "type": "saisie",
+    "rep": [
+     "0,6",
+     "0.6",
+     "y=0,6",
+     "y=0.6"
+    ],
+    "mode": "num",
+    "aff": "$0{,}6$",
+    "expl": "$y=3\\div5=0{,}6$.",
+    "src": "Cahier Sésamath 5e, A5 série 6 ex. 12 b"
+   },
+   {
+    "q": "Une suite commence par $1$ ; $3$ ; $5$ ; $7$. Quel est le dixième nombre ?",
+    "type": "saisie",
+    "rep": [
+     "19"
+    ],
+    "mode": "num",
+    "expl": "On ajoute $2$ à chaque fois : $1+9\\times2=19$.",
+    "src": "Cahier Sésamath 5e, A5 série 1 ex. 2"
+   },
+   {
+    "q": "Le motif L$_1$ a $3$ boules, et chaque figure a $2$ boules de plus que la précédente. Combien de boules a L$_8$ ?",
+    "type": "saisie",
+    "rep": [
+     "17"
+    ],
+    "mode": "num",
+    "expl": "L$_n$ a $2n+1$ boules : $2\\times8+1=17$.",
+    "src": "Cahier Sésamath 5e, A5 série 1 ex. 8"
+   },
+   {
+    "q": "$2x+3x$ est…",
+    "type": "choix",
+    "choix": [
+     "une somme",
+     "un produit"
+    ],
+    "bonne": 0,
+    "expl": "La dernière opération est l’addition : c’est une somme (termes $2x$ et $3x$).",
+    "src": "Cahier Sésamath 5e, A5 série 4 ex. 8 a"
+   },
+   {
+    "q": "$4(x+5)$ est…",
+    "type": "choix",
+    "choix": [
+     "une somme",
+     "un produit"
+    ],
+    "bonne": 1,
+    "expl": "La dernière opération est la multiplication par $4$ : c’est un produit.",
+    "src": "Cahier Sésamath 5e, A5 série 4 ex. 8 b"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Comment s’écrit plus simplement $3\\times x$ ?",
+    "choix": [
+     "$3x$",
+     "$x3$",
+     "$3+x$",
+     "$x^3$"
+    ],
+    "bonne": 0,
+    "expl": "On peut enlever le signe $\\times$ devant une lettre.",
+    "src": "Cahier Sésamath 5e, A5 À retenir"
+   },
+   {
+    "q": "$n$ est un nombre entier. Son prédécesseur est…",
+    "choix": [
+     "$n-1$",
+     "$n+1$",
+     "$2n$",
+     "$\\dfrac{n}{2}$"
+    ],
+    "bonne": 0,
+    "expl": "Le prédécesseur est l’entier qui précède : $n-1$.",
+    "src": "Cahier Sésamath 5e, A5 série 2 ex. 1 f"
+   },
+   {
+    "q": "Quelle expression traduit « le triple du successeur de $n$ » ?",
+    "choix": [
+     "$3(n+1)$",
+     "$3n+1$",
+     "$n+3$",
+     "$3n-1$"
+    ],
+    "bonne": 0,
+    "expl": "Le successeur est $n+1$ ; on prend son triple : $3(n+1)$, avec des parenthèses.",
+    "src": "Cahier Sésamath 5e, A5 série 2 ex. 2 b"
+   },
+   {
+    "q": "Quelle expression traduit « la moitié de $n$ » ?",
+    "choix": [
+     "$\\dfrac{n}{2}$",
+     "$2n$",
+     "$n-2$",
+     "$n^2$"
+    ],
+    "bonne": 0,
+    "expl": "La moitié de $n$ est $n\\div2=\\dfrac{n}{2}$.",
+    "src": "Cahier Sésamath 5e, A5 série 2 ex. 1 a"
+   },
+   {
+    "q": "Le carré de $x$ s’écrit…",
+    "choix": [
+     "$x^2$",
+     "$2x$",
+     "$x+2$",
+     "$x\\times2$"
+    ],
+    "bonne": 0,
+    "expl": "Le carré de $x$ est $x\\times x=x^2$ ; $2x$ est le double.",
+    "src": "Cahier Sésamath 5e, A5 À retenir"
+   },
+   {
+    "q": "Quelle est la valeur de $9x$ pour $x=5$ ?",
+    "choix": [
+     "$45$",
+     "$95$",
+     "$14$",
+     "$4$"
+    ],
+    "bonne": 0,
+    "expl": "$9x=9\\times5=45$.",
+    "src": "Cahier Sésamath 5e, A5 série 2 ex. 13 a"
+   },
+   {
+    "q": "Quelle est la valeur de $5x-2$ pour $x=3$ ?",
+    "choix": [
+     "$13$",
+     "$51$",
+     "$9$",
+     "$15$"
+    ],
+    "bonne": 0,
+    "expl": "$5\\times3-2=15-2=13$.",
+    "src": "Cahier Sésamath 5e, A5 série 2 ex. 18"
+   },
+   {
+    "q": "L’égalité $3(x+4)=3x+4$ est-elle vraie pour $x=1$ ?",
+    "choix": [
+     "Non : $15$ et $7$",
+     "Oui : les deux valent $15$",
+     "Oui : les deux valent $7$",
+     "On ne peut pas savoir"
+    ],
+    "bonne": 0,
+    "expl": "$3\\times(1+4)=15$ et $3\\times1+4=7$ : les deux membres sont différents.",
+    "src": "Cahier Sésamath 5e, A5 série 3 ex. 2 c"
+   },
+   {
+    "q": "Quelle est la forme développée de $6(4-a)$ ?",
+    "choix": [
+     "$24-6a$",
+     "$24-a$",
+     "$6a-24$",
+     "$10-a$"
+    ],
+    "bonne": 0,
+    "expl": "$6\\times4-6\\times a=24-6a$.",
+    "src": "Cahier Sésamath 5e, A5 série 4 ex. 6 E"
+   },
+   {
+    "q": "Quelle est la forme développée de $(x+5)\\times5$ ?",
+    "choix": [
+     "$5x+25$",
+     "$5x+5$",
+     "$x+25$",
+     "$10x$"
+    ],
+    "bonne": 0,
+    "expl": "$5\\times x+5\\times5=5x+25$.",
+    "src": "Cahier Sésamath 5e, A5 série 4 ex. 7 a"
+   },
+   {
+    "q": "Quelle est la forme factorisée de $7a+7$ ?",
+    "choix": [
+     "$7(a+1)$",
+     "$7a$",
+     "$14a$",
+     "$7(a+7)$"
+    ],
+    "bonne": 0,
+    "expl": "$7a+7=7\\times a+7\\times1=7(a+1)$.",
+    "src": "Cahier Sésamath 5e, A5 série 4 ex. 12 D"
+   },
+   {
+    "q": "Quelle est la forme factorisée de $4x+6$ ?",
+    "choix": [
+     "$2(2x+3)$",
+     "$4(x+6)$",
+     "$10x$",
+     "$2(2x+6)$"
+    ],
+    "bonne": 0,
+    "expl": "$4x=2\\times2x$ et $6=2\\times3$ : $4x+6=2(2x+3)$.",
+    "src": "Cahier Sésamath 5e, A5 série 4 ex. 12 B"
+   },
+   {
+    "q": "Quelle est la forme réduite de $1{,}7m-0{,}7m$ ?",
+    "choix": [
+     "$m$",
+     "$1m^2$",
+     "$2{,}4m$",
+     "$0$"
+    ],
+    "bonne": 0,
+    "expl": "$(1{,}7-0{,}7)m=1m=m$.",
+    "src": "Cahier Sésamath 5e, A5 série 4 ex. 13 c"
+   },
+   {
+    "q": "Quelle est la solution de $3x=9$ ?",
+    "choix": [
+     "$3$",
+     "$27$",
+     "$6$",
+     "$12$"
+    ],
+    "bonne": 0,
+    "expl": "$x=9\\div3=3$.",
+    "src": "Cahier Sésamath 5e, A5 série 6 ex. 12 a"
+   },
+   {
+    "q": "Quelle est la solution de $x+3=8$ ?",
+    "choix": [
+     "$5$",
+     "$11$",
+     "$24$",
+     "$\\dfrac{8}{3}$"
+    ],
+    "bonne": 0,
+    "expl": "$x=8-3=5$.",
+    "src": "Cahier Sésamath 5e, A5 série 6 ex. 13 a"
+   },
+   {
+    "q": "Trois petits tubes pèsent autant qu’une masse de $75$ g. Combien pèse un tube ?",
+    "choix": [
+     "$25$ g",
+     "$72$ g",
+     "$78$ g",
+     "$225$ g"
+    ],
+    "bonne": 0,
+    "expl": "$3x=75$, donc $x=75\\div3=25$ g.",
+    "src": "Cahier Sésamath 5e, A5 série 6 ex. 4 a"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Expression littérale",
+    "texte": "Une expression {{littérale|litterale}} contient des lettres qui représentent des {{nombres}}. On peut enlever le signe $\\times$ : $2\\times a$ s’écrit {{2a}}.",
+    "expl": "Exemple : l’aire d’un rectangle est $L\\times\\ell$.",
+    "src": "Cours A5 §1.1 (Cahier Sésamath 5e, A5 À retenir)"
+   },
+   {
+    "titre": "Double, carré, successeur",
+    "texte": "Si $x$ est un nombre, son double est {{2x}} et son carré est {{x²|x^2|x*x}}. Si $n$ est un entier, son successeur est {{n+1}}.",
+    "expl": "Le double : $2\\times x$ ; le carré : $x\\times x$ ; le successeur : l’entier qui suit.",
+    "src": "Cours A5 §1.1 (Cahier Sésamath 5e, A5 À retenir)"
+   },
+   {
+    "titre": "Tester une égalité",
+    "texte": "Pour tester une égalité, je calcule {{séparément|separement}} chacun des deux membres en remplaçant la lettre par sa valeur. Pour montrer qu’une égalité est fausse, il suffit d’un {{contre-exemple|contre exemple}}.",
+    "expl": "Si une lettre apparaît plusieurs fois, je la remplace par la même valeur à chaque fois.",
+    "src": "Cours A5 §2 (Cahier Sésamath 5e, A5 À retenir ; série 3)"
+   },
+   {
+    "titre": "Somme ou produit",
+    "texte": "Pour connaître la nature d’une expression, je cherche la {{dernière|derniere}} opération. $7x+3$ est une {{somme}} ; $2(x+3)$ est un {{produit}}.",
+    "expl": "Dans $2(x+3)$, on calcule d’abord $x+3$, puis on multiplie par $2$.",
+    "src": "Cours A5 §3.1 (Cahier Sésamath 5e, A5 série 4 ex. 1 et 2)"
+   },
+   {
+    "titre": "Distributivité",
+    "texte": "Pour tous nombres $k$, $a$ et $b$ : $k(a+b)=$ {{ka+kb}}. Transformer un produit en somme, c’est {{développer|developper}} ; transformer une somme en produit, c’est {{factoriser}}.",
+    "expl": "Exemple : $3(x+2)=3x+6$ et $5x+10=5(x+2)$.",
+    "src": "Cours A5 §3.2 (Cahier Sésamath 5e, A5 À retenir)"
+   },
+   {
+    "titre": "Réduire",
+    "texte": "Réduire une expression, c’est l’écrire avec le moins de {{termes}} possible : $4x+3x=$ {{7x}}.",
+    "expl": "$4x+3x=(4+3)x=7x$.",
+    "src": "Cours A5 §3.3 (Cahier Sésamath 5e, A5 À retenir)"
+   },
+   {
+    "titre": "Résoudre une équation",
+    "texte": "Une valeur de l’inconnue qui rend l’égalité vraie est une {{solution}}. Pour résoudre $x+b=c$, je calcule $x=c-b$ ; pour $ax=c$, je calcule $x=c$ {{÷|:|/}} $a$. La solution de $x+4=11$ est {{7}}.",
+    "expl": "J’utilise l’opération inverse, puis je vérifie : $7+4=11$.",
+    "src": "Cours A5 §5.1 (Cahier Sésamath 5e, A5 À retenir ; série 6 ex. 6)"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Une suite commence par $2$ ; $5$ ; $8$ ; $11$. Quel est le centième nombre ?",
+    "choix": [
+     "$299$",
+     "$300$",
+     "$302$",
+     "$203$"
+    ],
+    "bonne": 0,
+    "expl": "On ajoute $3$ quatre-vingt-dix-neuf fois : $2+99\\times3=299$.",
+    "src": "DS blanc 1 ex. 1 (A5 série 1 ex. 2, nombres modifiés)"
+   },
+   {
+    "q": "Combien de briques au $12^{\\text{e}}$ niveau d’une pyramide dont le niveau $n$ a $n^2$ briques ?",
+    "choix": [
+     "$144$",
+     "$24$",
+     "$121$",
+     "$36$"
+    ],
+    "bonne": 0,
+    "expl": "$12^2=12\\times12=144$.",
+    "src": "Cahier Sésamath 5e, A5 série 1 ex. 7"
+   },
+   {
+    "q": "Calcule $T=7a+3b-3$ pour $a=5$ et $b=1$.",
+    "choix": [
+     "$35$",
+     "$41$",
+     "$29$",
+     "$38$"
+    ],
+    "bonne": 0,
+    "expl": "$35+3-3=35$.",
+    "src": "DS blanc 1 ex. 2 (A5 série 2 ex. 14, nombres modifiés)"
+   },
+   {
+    "q": "Calcule $M=7m+10n+mn$ pour $m=5$ et $n=9$.",
+    "choix": [
+     "$170$",
+     "$125$",
+     "$1\\,594$",
+     "$215$"
+    ],
+    "bonne": 0,
+    "expl": "$35+90+45=170$.",
+    "src": "Cahier Sésamath 5e, A5 série 2 ex. 16"
+   },
+   {
+    "q": "Calcule $R=(255-5x)(7x+33)$ pour $x=11$.",
+    "choix": [
+     "$22\\,000$",
+     "$2\\,200$",
+     "$310$",
+     "$28\\,050$"
+    ],
+    "bonne": 0,
+    "expl": "$(255-55)\\times(77+33)=200\\times110=22\\,000$.",
+    "src": "Cahier Sésamath 5e, A5 série 2 ex. 15"
+   },
+   {
+    "q": "Dans une assemblée, il y a $x$ Luxembourgeois, deux fois plus de Belges, et $48$ Néerlandais de plus que de Luxembourgeois. Le nombre total de personnes est…",
+    "choix": [
+     "$4x+48$",
+     "$3x+48$",
+     "$2x+48$",
+     "$4x+96$"
+    ],
+    "bonne": 0,
+    "expl": "$x+2x+(x+48)=4x+48$.",
+    "src": "Cahier Sésamath 5e, A5 série 2 ex. 10"
+   },
+   {
+    "q": "Au cinéma, un billet enfant coûte $5$ € de moins qu’un billet adulte, qui coûte $p$ €. Combien paie-t-on pour $2$ adultes et $2$ enfants ?",
+    "choix": [
+     "$4p-10$",
+     "$4p-5$",
+     "$2p-10$",
+     "$4p+10$"
+    ],
+    "bonne": 0,
+    "expl": "$2p+2(p-5)=2p+2p-10=4p-10$.",
+    "src": "Cahier Sésamath 5e, A5 série 2 ex. 9"
+   },
+   {
+    "q": "Pour quelle valeur de $x$ a-t-on $2x-1=5$ ?",
+    "choix": [
+     "$3$",
+     "$2$",
+     "$4$",
+     "$6$"
+    ],
+    "bonne": 0,
+    "expl": "$2\\times3-1=5$.",
+    "src": "Cahier Sésamath 5e, A5 série 3 ex. 4"
+   },
+   {
+    "q": "L’égalité $3y=4x-3$ est-elle vérifiée pour $y=4$ et $x=3$ ?",
+    "choix": [
+     "Non : $12$ et $9$",
+     "Oui : $12$ et $12$",
+     "Oui : $9$ et $9$",
+     "Non : $7$ et $9$"
+    ],
+    "bonne": 0,
+    "expl": "$3\\times4=12$ et $4\\times3-3=9$.",
+    "src": "Cahier Sésamath 5e, A5 série 3 ex. 6 b"
+   },
+   {
+    "q": "Pour montrer que « $2(x+5)=2x+5$ pour tout $x$ » est faux, il suffit…",
+    "choix": [
+     "d’un seul contre-exemple",
+     "de tester trois valeurs",
+     "de tester toutes les valeurs",
+     "de développer $2x+5$"
+    ],
+    "bonne": 0,
+    "expl": "Pour $x=4$ : $18\\neq13$. Un seul contre-exemple suffit à prouver qu’une affirmation est fausse.",
+    "src": "DS blanc 2 ex. 1 (A5 série 3)"
+   },
+   {
+    "q": "Margaux a écrit $2(x+3)=2x+3$. Quelle est la bonne réponse ?",
+    "choix": [
+     "$2x+6$",
+     "$2x+5$",
+     "$5x$",
+     "$2x+3$"
+    ],
+    "bonne": 0,
+    "expl": "On multiplie chaque terme : $2\\times x+2\\times3=2x+6$.",
+    "src": "Cahier Sésamath 5e, A5 série 4 ex. 9 a"
+   },
+   {
+    "q": "Quelle est la forme réduite de $3(x-2)+x+1$ ?",
+    "choix": [
+     "$4x-5$",
+     "$4x-1$",
+     "$3x-5$",
+     "$4x+7$"
+    ],
+    "bonne": 0,
+    "expl": "$3x-6+x+1=4x-5$.",
+    "src": "Cahier Sésamath 5e, A5 série 5 ex. 4"
+   },
+   {
+    "q": "Quelle est la forme développée et réduite de $2k+7(3-k)$ ?",
+    "choix": [
+     "$21-5k$",
+     "$21+5k$",
+     "$9k+21$",
+     "$2k+21-k$"
+    ],
+    "bonne": 0,
+    "expl": "$2k+21-7k=21-5k$.",
+    "src": "Cahier Sésamath 5e, A5 série 4 ex. 6 F"
+   },
+   {
+    "q": "Avec le plus grand facteur commun entier, $21a-14b$ se factorise en…",
+    "choix": [
+     "$7(3a-2b)$",
+     "$7(3a-14b)$",
+     "$21(a-14b)$",
+     "$3(7a-14b)$"
+    ],
+    "bonne": 0,
+    "expl": "$21a=7\\times3a$ et $14b=7\\times2b$.",
+    "src": "Cahier Sésamath 5e, A5 série 4 ex. 19 D"
+   },
+   {
+    "q": "Calcule astucieusement $5{,}2\\times3+0{,}8\\times3$.",
+    "choix": [
+     "$18$",
+     "$15{,}8$",
+     "$6$",
+     "$24$"
+    ],
+    "bonne": 0,
+    "expl": "$(5{,}2+0{,}8)\\times3=6\\times3=18$.",
+    "src": "Cahier Sésamath 5e, A5 série 4 ex. 11"
+   },
+   {
+    "q": "La somme de trois entiers consécutifs $n$, $n+1$, $n+2$ est égale à…",
+    "choix": [
+     "$3(n+1)$",
+     "$3n+2$",
+     "$n+3$",
+     "$3n+1$"
+    ],
+    "bonne": 0,
+    "expl": "$n+n+1+n+2=3n+3=3(n+1)$ : un multiple de $3$.",
+    "src": "Cahier Sésamath 5e, A5 série 2 ex. 12 b"
+   },
+   {
+    "q": "Le produit d’un entier pair $2n$ et d’un entier impair $2m+1$ est…",
+    "choix": [
+     "toujours pair",
+     "toujours impair",
+     "parfois pair, parfois impair",
+     "toujours un multiple de 4"
+    ],
+    "bonne": 0,
+    "expl": "$2n(2m+1)=2\\times n(2m+1)$ : c’est le double d’un entier.",
+    "src": "Cahier Sésamath 5e, A5 série 5 ex. 8"
+   },
+   {
+    "q": "Quelle est la solution exacte de $3x=7$ ?",
+    "choix": [
+     "$\\dfrac{7}{3}$",
+     "$2{,}33$",
+     "$4$",
+     "$21$"
+    ],
+    "bonne": 0,
+    "expl": "$x=7\\div3=\\dfrac{7}{3}$ ; $2{,}33$ n’est qu’une valeur arrondie.",
+    "src": "Cahier Sésamath 5e, A5 série 6 ex. 5 b"
+   },
+   {
+    "q": "Quelle est la solution de $x-7=-28$ ?",
+    "choix": [
+     "$-21$",
+     "$-35$",
+     "$21$",
+     "$4$"
+    ],
+    "bonne": 0,
+    "expl": "On ajoute $7$ : $x=-28+7=-21$.",
+    "src": "Cahier Sésamath 5e, A5 série 6 ex. 14 d"
+   },
+   {
+    "q": "Quelle est la solution de $\\dfrac{x}{7}=2$ ?",
+    "choix": [
+     "$14$",
+     "$\\dfrac{2}{7}$",
+     "$9$",
+     "$5$"
+    ],
+    "bonne": 0,
+    "expl": "On multiplie par $7$ : $x=2\\times7=14$.",
+    "src": "Cahier Sésamath 5e, A5 série 6 ex. 14 f"
+   },
+   {
+    "q": "$1$ carte, puis $2$ cartes, puis $3$ cartes de même valeur coûtent $60$ € en tout. Quelle équation traduit le problème ?",
+    "choix": [
+     "$6x=60$",
+     "$x+6=60$",
+     "$3x=60$",
+     "$x+2x=60$"
+    ],
+    "bonne": 0,
+    "expl": "Il y a $1+2+3=6$ cartes de valeur $x$ : $6x=60$, donc $x=10$ €.",
+    "src": "Cahier Sésamath 5e, A5 série 6 ex. 3"
+   },
+   {
+    "q": "Parts d’héritage : $x$, $x+70$ et $2x-70$ dirhams, pour $800$ dirhams en tout. Que vaut $x$ ?",
+    "choix": [
+     "$200$",
+     "$160$",
+     "$270$",
+     "$400$"
+    ],
+    "bonne": 0,
+    "expl": "$x+x+70+2x-70=4x=800$, donc $x=200$.",
+    "src": "Cahier Sésamath 5e, A5 série 7 ex. 3"
+   }
+  ]
+ }
+}

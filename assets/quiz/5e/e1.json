@@ -1,0 +1,787 @@
+{
+ "chapitre": 16,
+ "titre": "La pensée informatique",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Le lutin va en $(0\\,;0)$, s’oriente à $90$ puis avance de $80$ pas. Quelles sont ses coordonnées ? (écris par exemple (10 ; 20))",
+    "type": "saisie",
+    "rep": [
+     "(80 ; 0)",
+     "(80;0)",
+     "80 ; 0",
+     "80;0",
+     "(80,0)"
+    ],
+    "aff": "$(80\\,;0)$",
+    "expl": "Orientation $90$ : vers la droite. Il arrive en $(80\\,;0)$.",
+    "src": "Pi 5e E1, cours 1.2 ; Cahier Sésamath 5e, E1 série 1 ex. 3 A"
+   },
+   {
+    "q": "Le lutin va en $(0\\,;0)$, s’oriente à $0$ puis avance de $50$ pas. Quelles sont ses coordonnées ? (écris par exemple (10 ; 20))",
+    "type": "saisie",
+    "rep": [
+     "(0 ; 50)",
+     "(0;50)",
+     "0 ; 50",
+     "0;50",
+     "(0,50)"
+    ],
+    "aff": "$(0\\,;50)$",
+    "expl": "Orientation $0$ : vers le haut. Il arrive en $(0\\,;50)$.",
+    "src": "Pi 5e E1, cours 1.2 ; Cahier Sésamath 5e, E1 série 1 ex. 3 B"
+   },
+   {
+    "q": "Le lutin va en $(0\\,;0)$, s’oriente à $-90$ puis avance de $200$ pas. Quelles sont ses coordonnées ? (écris par exemple (10 ; 20))",
+    "type": "saisie",
+    "rep": [
+     "(-200 ; 0)",
+     "(-200;0)",
+     "-200 ; 0",
+     "-200;0",
+     "(-200,0)",
+     "(−200 ; 0)",
+     "(−200;0)",
+     "−200 ; 0",
+     "−200;0",
+     "(−200,0)"
+    ],
+    "aff": "$(-200\\,;0)$",
+    "expl": "Orientation $-90$ : vers la gauche. Il arrive en $(-200\\,;0)$.",
+    "src": "Pi 5e E1, cours 1.2 ; Cahier Sésamath 5e, E1 série 1 ex. 3 C"
+   },
+   {
+    "q": "Le lutin va en $(0\\,;0)$, s’oriente à $180$ puis avance de $150$ pas. Quelles sont ses coordonnées ? (écris par exemple (10 ; 20))",
+    "type": "saisie",
+    "rep": [
+     "(0 ; -150)",
+     "(0;-150)",
+     "0 ; -150",
+     "0;-150",
+     "(0,-150)",
+     "(0 ; −150)",
+     "(0;−150)",
+     "0 ; −150",
+     "0;−150",
+     "(0,−150)"
+    ],
+    "aff": "$(0\\,;-150)$",
+    "expl": "Orientation $180$ : vers le bas. Il arrive en $(0\\,;-150)$.",
+    "src": "Pi 5e E1, cours 1.2 ; Cahier Sésamath 5e, E1 série 1 ex. 3 D"
+   },
+   {
+    "q": "Le lutin va en $(50\\,;20)$, s’oriente à $90$ et avance de $100$ pas. Quelles sont ses coordonnées ?",
+    "type": "saisie",
+    "rep": [
+     "(150 ; 20)",
+     "(150;20)",
+     "150 ; 20",
+     "150;20",
+     "(150,20)"
+    ],
+    "aff": "$(150\\,;20)$",
+    "expl": "Vers la droite : l’abscisse augmente de $100$.",
+    "src": "Pi 5e E1, DM 1 ex. 1 B"
+   },
+   {
+    "q": "Script : mettre ma variable à $3+5$ ; mettre ma variable à $5\\times$ ma variable ; mettre ma variable à ma variable $-3$ ; dire ma variable. Que dit le lutin ?",
+    "type": "saisie",
+    "rep": [
+     "37"
+    ],
+    "mode": "num",
+    "expl": "$3+5=8$ ; $5\\times8=40$ ; $40-3=37$.",
+    "src": "Cahier Sésamath 5e, E1 série 1 ex. 2"
+   },
+   {
+    "q": "Programme : multiplier le nombre choisi par $2$, ajouter $5$, multiplier par $4$. Résultat pour $5$ ?",
+    "type": "saisie",
+    "rep": [
+     "60"
+    ],
+    "mode": "num",
+    "expl": "$5\\times2=10$ ; $10+5=15$ ; $15\\times4=60$.",
+    "src": "Pi 5e E1, cours 3.1 ; Cahier Sésamath 5e, E1 série 1 ex. 5"
+   },
+   {
+    "q": "Programme : multiplier par $3$, ajouter $4$, multiplier par $2$. Résultat pour $5$ ?",
+    "type": "saisie",
+    "rep": [
+     "38"
+    ],
+    "mode": "num",
+    "expl": "$15$ ; $19$ ; $38$.",
+    "src": "Pi 5e E1, DM 1 ex. 2"
+   },
+   {
+    "q": "Quelle valeur donne le bloc $12$ + ($5$ * $3$) ? (les parenthèses indiquent les blocs emboîtés)",
+    "type": "saisie",
+    "rep": [
+     "27"
+    ],
+    "mode": "num",
+    "expl": "$12+(5\\times3)=27$ : le bloc emboîté est calculé en premier.",
+    "src": "Cahier Sésamath 5e, E1 série 2 ex. 4 a"
+   },
+   {
+    "q": "Quelle valeur donne le bloc ($6$ * $3$) / ($20$ − $2$) ? (les parenthèses indiquent les blocs emboîtés)",
+    "type": "saisie",
+    "rep": [
+     "1"
+    ],
+    "mode": "num",
+    "expl": "$(6\\times3)\\div(20-2)=1$ : le bloc emboîté est calculé en premier.",
+    "src": "Cahier Sésamath 5e, E1 série 2 ex. 4 b"
+   },
+   {
+    "q": "Quelle valeur donne le bloc ($6$ * $3$) + ($15$ / $5$) ? (les parenthèses indiquent les blocs emboîtés)",
+    "type": "saisie",
+    "rep": [
+     "21"
+    ],
+    "mode": "num",
+    "expl": "$(6\\times3)+(15\\div5)=21$ : le bloc emboîté est calculé en premier.",
+    "src": "Cahier Sésamath 5e, E1 série 2 ex. 4 c"
+   },
+   {
+    "q": "Quelle valeur donne le bloc $5$ + ($8$ − $4$) ? (les parenthèses indiquent les blocs emboîtés)",
+    "type": "saisie",
+    "rep": [
+     "9"
+    ],
+    "mode": "num",
+    "expl": "$5+(8-4)=9$ : le bloc emboîté est calculé en premier.",
+    "src": "Cahier Sésamath 5e, E1 série 2 ex. 2 c"
+   },
+   {
+    "q": "Quelle valeur donne le bloc ($5$ + $2$) * ($8$ − $4$) ? (les parenthèses indiquent les blocs emboîtés)",
+    "type": "saisie",
+    "rep": [
+     "28"
+    ],
+    "mode": "num",
+    "expl": "$(5+2)\\times(8-4)=28$ : le bloc emboîté est calculé en premier.",
+    "src": "Cahier Sésamath 5e, E1 série 2 ex. 2 e"
+   },
+   {
+    "q": "Quelle valeur donne le bloc ($3$ + $9$) / ($6$ − $4$) ? (les parenthèses indiquent les blocs emboîtés)",
+    "type": "saisie",
+    "rep": [
+     "6"
+    ],
+    "mode": "num",
+    "expl": "$(3+9)\\div(6-4)=6$ : le bloc emboîté est calculé en premier.",
+    "src": "Cahier Sésamath 5e, E1 série 2 ex. 2 f"
+   },
+   {
+    "q": "Quelle valeur donne le bloc $3$ + ($3$ * $2$) ? (les parenthèses indiquent les blocs emboîtés)",
+    "type": "saisie",
+    "rep": [
+     "9"
+    ],
+    "mode": "num",
+    "expl": "$3+(3\\times2)=9$ : le bloc emboîté est calculé en premier.",
+    "src": "Cahier Sésamath 5e, E1 série 2 ex. 1"
+   },
+   {
+    "q": "Quelle valeur donne le bloc ($3$ + $3$) * $2$ ? (les parenthèses indiquent les blocs emboîtés)",
+    "type": "saisie",
+    "rep": [
+     "12"
+    ],
+    "mode": "num",
+    "expl": "$(3+3)\\times2=12$ : le bloc emboîté est calculé en premier.",
+    "src": "Cahier Sésamath 5e, E1 série 2 ex. 1"
+   },
+   {
+    "q": "Le bloc vaut ma variable / ($8{,}7$ + $11{,}3$). Que vaut-il pour ma variable $=160$ ?",
+    "type": "saisie",
+    "rep": [
+     "8"
+    ],
+    "mode": "num",
+    "expl": "$160\\div(8{,}7+11{,}3)=160\\div20=8$.",
+    "src": "Cahier Sésamath 5e, E1 série 2 ex. 6 b"
+   },
+   {
+    "q": "Le bloc vaut $7$ + (ma variable * $1{,}5$). Que vaut-il pour ma variable $=7$ ?",
+    "type": "saisie",
+    "rep": [
+     "17,5",
+     "17.5"
+    ],
+    "mode": "num",
+    "expl": "$7+7\\times1{,}5=7+10{,}5=17{,}5$.",
+    "src": "Cahier Sésamath 5e, E1 série 2 ex. 6 a"
+   },
+   {
+    "q": "Combien de fois faut-il répéter « avancer de $50$ ; tourner de $90$ degrés » pour tracer un carré ?",
+    "type": "saisie",
+    "rep": [
+     "4",
+     "quatre"
+    ],
+    "mode": "num",
+    "expl": "Un carré a $4$ côtés et $4\\times90=360$.",
+    "src": "Pi 5e E1, cours 4.1 ; Cahier Sésamath 5e, E1 série 3 ex. 1"
+   },
+   {
+    "q": "Pour tracer un triangle équilatéral avec une boucle « répéter 3 fois », de combien de degrés le lutin doit-il tourner ?",
+    "type": "saisie",
+    "rep": [
+     "120"
+    ],
+    "mode": "num",
+    "expl": "$360\\div3=120$ degrés.",
+    "src": "Cahier Sésamath 5e, E1 série 3 ex. 2 b"
+   },
+   {
+    "q": "Le programme « répéter 6 fois : avancer de $50$, tourner de $60$ degrés » trace un polygone à combien de côtés ?",
+    "type": "saisie",
+    "rep": [
+     "6",
+     "six"
+    ],
+    "mode": "num",
+    "expl": "Il trace un hexagone : $6$ côtés, $6\\times60=360$.",
+    "src": "Cahier Sésamath 5e, E1 série 3 ex. 2 a"
+   },
+   {
+    "q": "Le bloc « demander … et attendre » est une instruction…",
+    "type": "choix",
+    "choix": [
+     "d’entrée",
+     "de sortie"
+    ],
+    "bonne": 0,
+    "expl": "Il demande une information à l’utilisateur : c’est une entrée.",
+    "src": "Pi 5e E1, cours 2.1"
+   },
+   {
+    "q": "Le bloc « dire Bonjour ! » est une instruction…",
+    "type": "choix",
+    "choix": [
+     "d’entrée",
+     "de sortie"
+    ],
+    "bonne": 1,
+    "expl": "Il affiche quelque chose à l’écran : c’est une sortie.",
+    "src": "Pi 5e E1, cours 2.1"
+   },
+   {
+    "q": "Le bloc « touche espace pressée ? » est une instruction…",
+    "type": "choix",
+    "choix": [
+     "d’entrée",
+     "de sortie"
+    ],
+    "bonne": 0,
+    "expl": "Il teste une action de l’utilisateur : c’est une entrée.",
+    "src": "Cahier Sésamath 5e, E1 série 1 ex. 9"
+   },
+   {
+    "q": "Le bloc « jouer le son Meow jusqu’au bout » est une instruction…",
+    "type": "choix",
+    "choix": [
+     "d’entrée",
+     "de sortie"
+    ],
+    "bonne": 1,
+    "expl": "Émettre un son, c’est une sortie.",
+    "src": "Cahier Sésamath 5e, E1 série 1 ex. 9"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Une instruction, c’est :",
+    "choix": [
+     "une action élémentaire que le lutin peut exécuter",
+     "un ensemble de programmes",
+     "le personnage qui se déplace",
+     "la scène"
+    ],
+    "bonne": 0,
+    "expl": "Dans Scratch, chaque instruction est un bloc.",
+    "src": "Pi 5e E1, cours 1.1"
+   },
+   {
+    "q": "Dans un programme Scratch, les instructions sont exécutées :",
+    "choix": [
+     "dans l’ordre, de haut en bas",
+     "toutes en même temps",
+     "de bas en haut",
+     "dans un ordre au hasard"
+    ],
+    "bonne": 0,
+    "expl": "L’ordre des blocs compte.",
+    "src": "Pi 5e E1, cours 1.1"
+   },
+   {
+    "q": "Dans Scratch, l’orientation $0$ correspond à :",
+    "choix": [
+     "vers le haut",
+     "vers la droite",
+     "vers le bas",
+     "vers la gauche"
+    ],
+    "bonne": 0,
+    "expl": "$90$ : droite ; $0$ : haut ; $-90$ : gauche ; $180$ : bas.",
+    "src": "Pi 5e E1, cours 1.2"
+   },
+   {
+    "q": "Le centre de la scène Scratch a pour coordonnées :",
+    "choix": [
+     "$(0\\,;0)$",
+     "$(240\\,;180)$",
+     "$(-240\\,;-180)$",
+     "$(100\\,;100)$"
+    ],
+    "bonne": 0,
+    "expl": "$x$ va de $-240$ à $240$ et $y$ de $-180$ à $180$.",
+    "src": "Pi 5e E1, cours 1.2"
+   },
+   {
+    "q": "Le lutin, orienté vers la droite, exécute « tourner ↻ de $90$ degrés ». Vers où regarde-t-il ?",
+    "choix": [
+     "vers le bas",
+     "vers le haut",
+     "vers la gauche",
+     "toujours vers la droite"
+    ],
+    "bonne": 0,
+    "expl": "↻ : sens des aiguilles d’une montre ; depuis la droite, on arrive vers le bas.",
+    "src": "Pi 5e E1, planche 1 ex. 3"
+   },
+   {
+    "q": "Où est rangée la réponse de l’utilisateur après le bloc « demander … et attendre » ?",
+    "choix": [
+     "dans la variable « réponse »",
+     "dans « ma variable »",
+     "dans le bloc « dire »",
+     "nulle part"
+    ],
+    "bonne": 0,
+    "expl": "La réponse est stockée dans la variable spéciale « réponse ».",
+    "src": "Pi 5e E1, cours 2.1 ; Cahier Sésamath 5e, E1 À retenir p. 167"
+   },
+   {
+    "q": "Comment faire dire « Hello world ! » au lutin qui dit « Bonjour ! » ?",
+    "choix": [
+     "changer le texte du bloc « dire »",
+     "ajouter une boucle",
+     "changer d’orientation",
+     "ajouter le bloc « demander »"
+    ],
+    "bonne": 0,
+    "expl": "On modifie le paramètre du bloc.",
+    "src": "Cahier Sésamath 5e, E1 série 1 ex. 7"
+   },
+   {
+    "q": "Quelle expression correspond au bloc $3$ * ($5$ + $2$) (l’addition est emboîtée) ?",
+    "choix": [
+     "$3\\times(5+2)$",
+     "$3\\times5+2$",
+     "$(3\\times5)+2$",
+     "$3+5\\times2$"
+    ],
+    "bonne": 0,
+    "expl": "Le bloc emboîté joue le rôle des parenthèses.",
+    "src": "Cahier Sésamath 5e, E1 série 2 ex. 1"
+   },
+   {
+    "q": "Avec quel emboîtement écrit-on $5+3\\times2$ ?",
+    "choix": [
+     "$5$ + ($3$ * $2$)",
+     "($5$ + $3$) * $2$",
+     "$5$ * ($3$ + $2$)",
+     "($5$ * $3$) + $2$"
+    ],
+    "bonne": 0,
+    "expl": "La multiplication est prioritaire : elle doit être emboîtée.",
+    "src": "Cahier Sésamath 5e, E1 série 2 ex. 3 b"
+   },
+   {
+    "q": "Que vaut $87$ − ($12$ + ($4$ * $0{,}5$)) ?",
+    "choix": [
+     "$73$",
+     "$77{,}5$",
+     "$71$",
+     "$40{,}5$"
+    ],
+    "bonne": 0,
+    "expl": "$4\\times0{,}5=2$ ; $12+2=14$ ; $87-14=73$.",
+    "src": "Cahier Sésamath 5e, E1 série 2 ex. 4 e"
+   },
+   {
+    "q": "Quelle expression correspond au bloc ($10$ + ma variable) * $3$, si $n$ est la valeur de ma variable ?",
+    "choix": [
+     "$(10+n)\\times3$",
+     "$10+n\\times3$",
+     "$10-n\\times3$",
+     "$10\\times n+3$"
+    ],
+    "bonne": 0,
+    "expl": "L’addition est emboîtée : elle se calcule d’abord.",
+    "src": "Cahier Sésamath 5e, E1 série 2 ex. 5"
+   },
+   {
+    "q": "Une boucle « répéter $4$ fois » permet :",
+    "choix": [
+     "de répéter un nombre précis de fois une séquence d’instructions",
+     "de répéter sans fin",
+     "de demander une information",
+     "de choisir un nombre au hasard"
+    ],
+    "bonne": 0,
+    "expl": "C’est une boucle inconditionnelle simple.",
+    "src": "Pi 5e E1, cours 4.1"
+   },
+   {
+    "q": "« répéter $2$ fois : avancer de $80$, tourner de $90$, avancer de $40$, tourner de $90$ » trace :",
+    "choix": [
+     "un rectangle de $80$ sur $40$",
+     "un carré de côté $80$",
+     "un carré de côté $40$",
+     "un triangle"
+    ],
+    "bonne": 0,
+    "expl": "Deux fois une longueur et une largeur : un rectangle.",
+    "src": "Pi 5e E1, DM 2 ex. 3"
+   },
+   {
+    "q": "Le programme « avancer de $20$ pas puis dire Bonjour ! » et le programme « dire Bonjour ! puis avancer de $20$ pas » :",
+    "choix": [
+     "ne font pas la même chose dans le même ordre",
+     "sont identiques",
+     "ne font rien",
+     "tracent un carré"
+    ],
+    "bonne": 0,
+    "expl": "L’ordre des instructions compte.",
+    "src": "Cahier Sésamath 5e, E1 série 1 ex. 10"
+   },
+   {
+    "q": "« avancer de $-100$ pas » :",
+    "choix": [
+     "fait reculer le lutin de $100$ pas",
+     "ne fait rien",
+     "fait tourner le lutin",
+     "fait avancer de $100$ pas"
+    ],
+    "bonne": 0,
+    "expl": "Un nombre négatif fait reculer.",
+    "src": "Cahier Sésamath 5e, E1 série 1 ex. 4"
+   },
+   {
+    "q": "Combien d’instructions « avancer » sont exécutées par « répéter $6$ fois : avancer de $50$ ; tourner de $60$ » ?",
+    "choix": [
+     "$6$",
+     "$1$",
+     "$60$",
+     "$12$"
+    ],
+    "bonne": 0,
+    "expl": "La boucle répète $6$ fois le bloc « avancer ».",
+    "src": "Cahier Sésamath 5e, E1 série 3 ex. 2"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Programme",
+    "texte": "Un {{programme}} est un ensemble d’{{instructions}} organisées qui réalise une tâche. Le {{lutin}} l’exécute dans l’ordre.",
+    "expl": "Dans Scratch, chaque instruction est un bloc.",
+    "src": "Pi 5e E1, cours 1.1"
+   },
+   {
+    "titre": "Entrées et sorties",
+    "texte": "Le bloc « demander » est une instruction d’{{entrée|entree}} ; le bloc « dire » est une instruction de {{sortie}}.",
+    "expl": "Entrée : on demande une information ; sortie : on affiche ou on joue un son.",
+    "src": "Pi 5e E1, cours 2.1"
+   },
+   {
+    "titre": "La scène",
+    "texte": "Le centre de la scène a pour coordonnées $(0\\,;0)$. L’orientation $90$ fait regarder vers la {{droite}}, l’orientation $0$ vers le {{haut}}.",
+    "expl": "$-90$ : gauche ; $180$ : bas.",
+    "src": "Pi 5e E1, cours 1.2"
+   },
+   {
+    "titre": "Blocs emboîtés",
+    "texte": "Un bloc emboîté dans un autre est calculé en {{premier}} : il joue le rôle des {{parenthèses|parentheses}}.",
+    "expl": "$12+(5\\times3)=27$.",
+    "src": "Pi 5e E1, cours 3.1"
+   },
+   {
+    "titre": "Variable réponse",
+    "texte": "Après « demander … et attendre », ce que l’utilisateur tape est rangé dans la variable {{réponse|reponse}}. Le bloc « dire » est une instruction de {{sortie}}.",
+    "expl": "La variable « réponse » sert à lire une donnée saisie.",
+    "src": "Pi 5e E1, cours 3.1"
+   },
+   {
+    "titre": "Boucle",
+    "texte": "Une {{boucle}} permet de répéter un nombre précis de fois des instructions. Pour un carré, on répète {{4|quatre}} fois « avancer ; tourner de {{90}} degrés ».",
+    "expl": "$4\\times90=360$.",
+    "src": "Pi 5e E1, cours 4.1"
+   },
+   {
+    "titre": "Polygones",
+    "texte": "Pour un triangle équilatéral, on répète $3$ fois et on tourne de {{120}} degrés ; pour un hexagone, on répète $6$ fois et on tourne de {{60}} degrés.",
+    "expl": "On divise $360$ par le nombre de côtés.",
+    "src": "Cahier Sésamath 5e, E1 série 3 ex. 2"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Depuis $(0\\,;0)$ orienté à $90$ : avancer de $100$, tourner ↻ de $90$, avancer de $100$, tourner ↻ de $90$, avancer de $200$. Où arrive le lutin ?",
+    "choix": [
+     "$(-100\\,;-100)$",
+     "$(100\\,;-100)$",
+     "$(-100\\,;100)$",
+     "$(200\\,;0)$"
+    ],
+    "bonne": 0,
+    "expl": "$(100\\,;0)$ puis $(100\\,;-100)$ puis $(-100\\,;-100)$.",
+    "src": "Pi 5e E1, planche 1 ex. 3 ; Cahier Sésamath 5e, E1 série 1 ex. 4"
+   },
+   {
+    "q": "Orienté à $90$ depuis $(0\\,;0)$ : avancer de $100$, tourner de $180$, avancer de $200$, tourner de $180$, avancer de $100$. Où finit le lutin ?",
+    "choix": [
+     "$(0\\,;0)$",
+     "$(100\\,;0)$",
+     "$(-100\\,;0)$",
+     "$(400\\,;0)$"
+    ],
+    "bonne": 0,
+    "expl": "Il va en $(100\\,;0)$, recule jusqu’à $(-100\\,;0)$ puis revient au centre.",
+    "src": "Cahier Sésamath 5e, E1 série 1 ex. 1"
+   },
+   {
+    "q": "Depuis $(-100\\,;50)$ orienté à $90$ : avancer de $200$, tourner ↻ de $90$, avancer de $100$, tourner ↻ de $90$, avancer de $200$. Où arrive le lutin ?",
+    "choix": [
+     "$(-100\\,;-50)$",
+     "$(100\\,;-50)$",
+     "$(-100\\,;50)$",
+     "$(100\\,;50)$"
+    ],
+    "bonne": 0,
+    "expl": "$(100\\,;50)$, puis $(100\\,;-50)$, puis $(-100\\,;-50)$.",
+    "src": "Pi 5e E1, DS blanc 2 ex. 2"
+   },
+   {
+    "q": "Quelle formule correspond au programme « multiplier $x$ par $3$, ajouter $4$, multiplier le résultat par $2$ » ?",
+    "choix": [
+     "$2\\times(3\\times x+4)$",
+     "$3\\times x+4\\times2$",
+     "$2\\times3\\times x+4$",
+     "$3\\times(x+4)\\times2$"
+    ],
+    "bonne": 0,
+    "expl": "Le résultat de $3\\times x+4$ est entièrement multiplié par $2$.",
+    "src": "Pi 5e E1, DM 1 ex. 2"
+   },
+   {
+    "q": "Le programme du cours (multiplier par $2$, ajouter $5$, multiplier par $4$) appliqué à $2{,}5$ donne :",
+    "choix": [
+     "$40$",
+     "$30$",
+     "$25$",
+     "$20$"
+    ],
+    "bonne": 0,
+    "expl": "$2{,}5\\times2=5$ ; $5+5=10$ ; $10\\times4=40$.",
+    "src": "Pi 5e E1, cours 3.1"
+   },
+   {
+    "q": "Que vaut ($12{,}5$ * $6$) − ($16$ + $4$) ?",
+    "choix": [
+     "$55$",
+     "$71$",
+     "$35$",
+     "$91$"
+    ],
+    "bonne": 0,
+    "expl": "$75-20=55$.",
+    "src": "Cahier Sésamath 5e, E1 série 2 ex. 4 d"
+   },
+   {
+    "q": "Quel emboîtement représente $9\\times(7-5)\\div3$ ?",
+    "choix": [
+     "($9$ * ($7$ − $5$)) / $3$",
+     "$9$ * ($7$ − ($5$ / $3$))",
+     "($9$ * $7$) − ($5$ / $3$)",
+     "$9$ * $7$ − $5$ / $3$"
+    ],
+    "bonne": 0,
+    "expl": "On calcule $7-5$, puis $9\\times2$, puis on divise par $3$.",
+    "src": "Cahier Sésamath 5e, E1 série 2 ex. 3 f"
+   },
+   {
+    "q": "Que vaut (ma variable + $15$) * ($7$ − ma variable) pour ma variable $=5$ ?",
+    "choix": [
+     "$40$",
+     "$22$",
+     "$100$",
+     "$-40$"
+    ],
+    "bonne": 0,
+    "expl": "$(5+15)\\times(7-5)=20\\times2=40$.",
+    "src": "Cahier Sésamath 5e, E1 série 2 ex. 6 d"
+   },
+   {
+    "q": "Que vaut $15$ − (ma variable * $0{,}01$) pour ma variable $=150$ ?",
+    "choix": [
+     "$13{,}5$",
+     "$0{,}15$",
+     "$148{,}5$",
+     "$1{,}5$"
+    ],
+    "bonne": 0,
+    "expl": "$150\\times0{,}01=1{,}5$ ; $15-1{,}5=13{,}5$.",
+    "src": "Cahier Sésamath 5e, E1 série 2 ex. 6 c"
+   },
+   {
+    "q": "Que vaut (ma variable / $5$) / ma variable pour ma variable $=10$ ?",
+    "choix": [
+     "$0{,}2$",
+     "$2$",
+     "$20$",
+     "$0{,}5$"
+    ],
+    "bonne": 0,
+    "expl": "$10\\div5=2$ ; $2\\div10=0{,}2$.",
+    "src": "Cahier Sésamath 5e, E1 série 2 ex. 7 b"
+   },
+   {
+    "q": "Que vaut ma variable * (ma variable * (ma variable + $1{,}1$)) pour ma variable $=5$ ?",
+    "choix": [
+     "$152{,}5$",
+     "$30{,}5$",
+     "$26{,}1$",
+     "$126{,}1$"
+    ],
+    "bonne": 0,
+    "expl": "$5+1{,}1=6{,}1$ ; $5\\times6{,}1=30{,}5$ ; $5\\times30{,}5=152{,}5$.",
+    "src": "Cahier Sésamath 5e, E1 série 2 ex. 7 f"
+   },
+   {
+    "q": "Que vaut $2$ − (ma variable + $3{,}4$) pour ma variable $=10$ ?",
+    "choix": [
+     "$-11{,}4$",
+     "$11{,}4$",
+     "$-4{,}6$",
+     "$15{,}4$"
+    ],
+    "bonne": 0,
+    "expl": "$10+3{,}4=13{,}4$ ; $2-13{,}4=-11{,}4$.",
+    "src": "Cahier Sésamath 5e, E1 série 2 ex. 7 e"
+   },
+   {
+    "q": "Que vaut ma variable / ($2{,}1$ + ma variable) pour ma variable $=7{,}9$ ?",
+    "choix": [
+     "$0{,}79$",
+     "$10$",
+     "$3{,}76$",
+     "$7{,}9$"
+    ],
+    "bonne": 0,
+    "expl": "$2{,}1+7{,}9=10$ ; $7{,}9\\div10=0{,}79$.",
+    "src": "Cahier Sésamath 5e, E1 série 2 ex. 7 d"
+   },
+   {
+    "q": "Pour tracer un octogone régulier avec une boucle, il faut :",
+    "choix": [
+     "répéter $8$ fois et tourner de $45$ degrés",
+     "répéter $8$ fois et tourner de $90$ degrés",
+     "répéter $6$ fois et tourner de $45$ degrés",
+     "répéter $45$ fois et tourner de $8$ degrés"
+    ],
+    "bonne": 0,
+    "expl": "$360\\div8=45$.",
+    "src": "Pi 5e E1, DM 2 ex. 2"
+   },
+   {
+    "q": "Que trace « répéter $5$ fois : avancer de $60$, tourner de $72$ degrés » ?",
+    "choix": [
+     "un pentagone régulier",
+     "un hexagone régulier",
+     "un carré",
+     "une étoile à $72$ branches"
+    ],
+    "bonne": 0,
+    "expl": "$5$ côtés et $5\\times72=360$.",
+    "src": "Pi 5e E1, DM 2 ex. 2"
+   },
+   {
+    "q": "Après « répéter $4$ fois : avancer de $50$, tourner de $90$ », le lutin :",
+    "choix": [
+     "est revenu à son point de départ, dans la même orientation",
+     "est à $200$ pas de son départ",
+     "regarde dans le sens opposé",
+     "est à $50$ pas de son départ"
+    ],
+    "bonne": 0,
+    "expl": "Il a parcouru un carré complet et fait un tour entier.",
+    "src": "Cahier Sésamath 5e, E1 série 3 ex. 1 b"
+   },
+   {
+    "q": "Pour tracer trois carrés accolés de côté $50$ avec la boucle du carré, on répète $3$ fois :",
+    "choix": [
+     "la boucle du carré, puis avancer de $50$",
+     "la boucle du carré, puis avancer de $100$",
+     "avancer de $150$",
+     "la boucle du carré, puis tourner de $90$"
+    ],
+    "bonne": 0,
+    "expl": "Après chaque carré, le lutin avance de $50$ pour commencer le suivant.",
+    "src": "Cahier Sésamath 5e, E1 série 3 ex. 1 b"
+   },
+   {
+    "q": "Avec des blocs « aller à », un carré de côté $150$ partant de $(0\\,;0)$ vers la droite et vers le haut passe par :",
+    "choix": [
+     "$(150\\,;0)$, $(150\\,;150)$, $(0\\,;150)$",
+     "$(150\\,;0)$, $(0\\,;150)$, $(150\\,;150)$",
+     "$(150\\,;150)$, $(0\\,;0)$, $(150\\,;0)$",
+     "$(0\\,;150)$, $(150\\,;0)$, $(0\\,;0)$"
+    ],
+    "bonne": 0,
+    "expl": "On suit les sommets dans l’ordre du tour du carré.",
+    "src": "Cahier Sésamath 5e, E1 série 3 ex. 3 a"
+   },
+   {
+    "q": "Le bloc « dire Quel est ton nom ? pendant $2$ secondes » est :",
+    "choix": [
+     "une sortie : il affiche une phrase, il ne demande rien",
+     "une entrée car il pose une question",
+     "une boucle",
+     "une variable"
+    ],
+    "bonne": 0,
+    "expl": "Seul « demander … et attendre » attend une réponse.",
+    "src": "Cahier Sésamath 5e, E1 série 1 ex. 9"
+   },
+   {
+    "q": "Pour que le lutin dise $23$, quel script convient ?",
+    "choix": [
+     "mettre ma variable à $4+6$ ; puis à ma variable $\\times3$ ; puis à ma variable $-7$ ; dire",
+     "mettre ma variable à $4+6\\times3-7$ ; dire",
+     "mettre ma variable à $4\\times6$ ; puis à ma variable $-7$ ; dire",
+     "mettre ma variable à $(4+6)\\times(3-7)$ ; dire"
+    ],
+    "bonne": 0,
+    "expl": "$(4+6)\\times3-7=30-7=23$.",
+    "src": "Pi 5e E1, DS blanc 1 ex. 2"
+   }
+  ]
+ }
+}

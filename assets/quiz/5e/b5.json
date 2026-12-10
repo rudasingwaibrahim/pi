@@ -1,0 +1,776 @@
+{
+ "chapitre": 10,
+ "titre": "Parallélogrammes",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "ABCD est un parallélogramme et AB $= 4$ cm. Combien mesure CD, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "4",
+     "4 cm"
+    ],
+    "mode": "num",
+    "aff": "$4$ cm",
+    "expl": "Les côtés opposés d’un parallélogramme ont la même longueur.",
+    "src": "Cahier Sésamath 5e, B5 À retenir, p. 109"
+   },
+   {
+    "q": "ABCD est un parallélogramme et AB $= 7{,}5$ cm. Combien mesure CD, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "7,5",
+     "7.5",
+     "7,5 cm",
+     "7.5 cm"
+    ],
+    "mode": "num",
+    "aff": "$7{,}5$ cm",
+    "expl": "Côtés opposés de même longueur : CD $=$ AB.",
+    "src": "Cahier Sésamath 5e, B5 série 2 ex. 14, nombres modifiés"
+   },
+   {
+    "q": "ABCD est un parallélogramme et $\\widehat{\\mathrm{ABC}}$ $= 85^\\circ$. Combien mesure $\\widehat{\\mathrm{CDA}}$, en degrés ?",
+    "type": "saisie",
+    "rep": [
+     "85",
+     "85 °"
+    ],
+    "mode": "num",
+    "aff": "$85^\\circ$",
+    "expl": "Les angles opposés d’un parallélogramme ont la même mesure.",
+    "src": "Cahier Sésamath 5e, B5 série 2 ex. 14 b"
+   },
+   {
+    "q": "ABCD est un parallélogramme et $\\widehat{\\mathrm{ABC}}$ $= 85^\\circ$. Combien mesure $\\widehat{\\mathrm{BAD}}$, en degrés ?",
+    "type": "saisie",
+    "rep": [
+     "95",
+     "95 °"
+    ],
+    "mode": "num",
+    "aff": "$95^\\circ$",
+    "expl": "Deux angles consécutifs sont supplémentaires : $180 - 85 = 95$.",
+    "src": "Cahier Sésamath 5e, B5 série 2 ex. 14 b"
+   },
+   {
+    "q": "ABCD est un parallélogramme et $\\widehat{\\mathrm{ABC}}$ $= 112^\\circ$. Combien mesure $\\widehat{\\mathrm{BCD}}$, en degrés ?",
+    "type": "saisie",
+    "rep": [
+     "68",
+     "68 °"
+    ],
+    "mode": "num",
+    "aff": "$68^\\circ$",
+    "expl": "$\\widehat{\\mathrm{ABC}}$ et $\\widehat{\\mathrm{BCD}}$ sont consécutifs : $180 - 112 = 68$.",
+    "src": "Cahier Sésamath 5e, B5 série 2 ex. 14, nombres modifiés"
+   },
+   {
+    "q": "ABCD est un parallélogramme de centre I et AI $= 6$ cm. Combien mesure AC, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "12",
+     "12 cm"
+    ],
+    "mode": "num",
+    "aff": "$12$ cm",
+    "expl": "I est le milieu de la diagonale [AC] : AC $= 2 \\times 6 = 12$.",
+    "src": "Cahier Sésamath 5e, B5 série 2 ex. 14 c"
+   },
+   {
+    "q": "BLEU est un parallélogramme de centre S et BE $= 8$ cm. Combien mesure BS, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "4",
+     "4 cm"
+    ],
+    "mode": "num",
+    "aff": "$4$ cm",
+    "expl": "Les diagonales se coupent en leur milieu : BS $= 8 \\div 2 = 4$.",
+    "src": "Cahier Sésamath 5e, B5 série 2 ex. 5"
+   },
+   {
+    "q": "Un parallélogramme a un côté de $6$ cm et la hauteur relative à ce côté mesure $4$ cm. Quelle est son aire, en cm² ?",
+    "type": "saisie",
+    "rep": [
+     "24",
+     "24 cm²",
+     "24 cm2"
+    ],
+    "mode": "num",
+    "aff": "$24$ cm²",
+    "expl": "Aire $=$ côté $\\times$ hauteur $= 6 \\times 4 = 24$ (on ne divise pas par 2).",
+    "src": "Cahier Sésamath 5e, B5 série 4 ex. 2"
+   },
+   {
+    "q": "Côté $24$ cm, hauteur relative $8$ cm. Quelle est l’aire du parallélogramme, en cm² ?",
+    "type": "saisie",
+    "rep": [
+     "192",
+     "192 cm²",
+     "192 cm2"
+    ],
+    "mode": "num",
+    "aff": "$192$ cm²",
+    "expl": "$24 \\times 8 = 192$.",
+    "src": "Cahier Sésamath 5e, B5 série 4 ex. 4"
+   },
+   {
+    "q": "Un parallélogramme a pour aire $64$ mm² et un côté de $16$ mm. Combien mesure la hauteur relative à ce côté, en mm ?",
+    "type": "saisie",
+    "rep": [
+     "4",
+     "4 mm"
+    ],
+    "mode": "num",
+    "aff": "$4$ mm",
+    "expl": "$64 \\div 16 = 4$.",
+    "src": "Cahier Sésamath 5e, B5 série 4 ex. 4"
+   },
+   {
+    "q": "Un parallélogramme a pour aire $14{,}4$ m² et un côté de $4{,}5$ m. Combien mesure la hauteur relative, en m ?",
+    "type": "saisie",
+    "rep": [
+     "3,2",
+     "3.2",
+     "3,2 m",
+     "3.2 m"
+    ],
+    "mode": "num",
+    "aff": "$3{,}2$ m",
+    "expl": "$14{,}4 \\div 4{,}5 = 3{,}2$.",
+    "src": "Cahier Sésamath 5e, B5 série 4 ex. 4"
+   },
+   {
+    "q": "Côté $132$ m et hauteur relative $0{,}5$ hm. Quelle est l’aire du parallélogramme, en m² ?",
+    "type": "saisie",
+    "rep": [
+     "6600",
+     "6600 m²",
+     "6600 m2"
+    ],
+    "mode": "num",
+    "aff": "$6\\,600$ m²",
+    "expl": "$0{,}5$ hm $= 50$ m, puis $132 \\times 50 = 6\\,600$.",
+    "src": "Cahier Sésamath 5e, B5 série 4 ex. 4"
+   },
+   {
+    "q": "Convertis $1$ m² en cm².",
+    "type": "saisie",
+    "rep": [
+     "10000",
+     "10000 cm²",
+     "10000 cm2"
+    ],
+    "mode": "num",
+    "aff": "$10\\,000$ cm²",
+    "expl": "$1$ m² $= 100$ dm² $= 10\\,000$ cm² : on multiplie par $100$ à chaque rang.",
+    "src": "Cahier Sésamath 5e, B5 série 4 ex. 4"
+   },
+   {
+    "q": "Convertis $0{,}5$ dm² en cm².",
+    "type": "saisie",
+    "rep": [
+     "50",
+     "50 cm²",
+     "50 cm2"
+    ],
+    "mode": "num",
+    "aff": "$50$ cm²",
+    "expl": "$1$ dm² $= 100$ cm², donc $0{,}5$ dm² $= 50$ cm².",
+    "src": "Cahier Sésamath 5e, B5 série 4 ex. 4"
+   },
+   {
+    "q": "Un parallélogramme a pour côtés consécutifs $5$ cm et $7$ cm. Quel est son périmètre, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "24",
+     "24 cm"
+    ],
+    "mode": "num",
+    "aff": "$24$ cm",
+    "expl": "$2 \\times (5 + 7) = 24$.",
+    "src": "Cahier Sésamath 5e, B5 série 4 ex. 5"
+   },
+   {
+    "q": "Un parallélogramme a un côté de $5$ cm, une hauteur relative de $6{,}5$ cm et une diagonale de $10$ cm. Quelle est son aire, en cm² ?",
+    "type": "saisie",
+    "rep": [
+     "32,5",
+     "32.5",
+     "32,5 cm²",
+     "32,5 cm2",
+     "32.5 cm²",
+     "32.5 cm2"
+    ],
+    "mode": "num",
+    "aff": "$32{,}5$ cm²",
+    "expl": "$5 \\times 6{,}5 = 32{,}5$ ; la diagonale ne sert pas.",
+    "src": "Cahier Sésamath 5e, B5 série 4 ex. 5"
+   },
+   {
+    "q": "Une hauteur relative mesure $250$ cm et l’aire du parallélogramme vaut $7{,}5$ m². Combien mesure le côté, en m ?",
+    "type": "saisie",
+    "rep": [
+     "3",
+     "3 m"
+    ],
+    "mode": "num",
+    "aff": "$3$ m",
+    "expl": "$250$ cm $= 2{,}5$ m et $7{,}5 \\div 2{,}5 = 3$.",
+    "src": "Cahier Sésamath 5e, B5 série 4 ex. 4"
+   },
+   {
+    "q": "Combien de parallélogrammes forment 3 droites parallèles coupées par 3 autres droites parallèles entre elles ?",
+    "type": "saisie",
+    "rep": [
+     "9"
+    ],
+    "mode": "num",
+    "expl": "On choisit 2 droites parmi les 3 de chaque famille : $3 \\times 3 = 9$.",
+    "src": "Cahier Sésamath 5e, B5 série 1 ex. 3"
+   },
+   {
+    "q": "Côté $9$ cm, hauteur relative $5$ cm, autre côté $6$ cm. Quelle est l’aire du parallélogramme, en cm² ?",
+    "type": "saisie",
+    "rep": [
+     "45",
+     "45 cm²",
+     "45 cm2"
+    ],
+    "mode": "num",
+    "aff": "$45$ cm²",
+    "expl": "$9 \\times 5 = 45$ ; le côté de $6$ cm sert au périmètre, pas à l’aire.",
+    "src": "Cahier Sésamath 5e, B5 série 4 ex. 5, nombres modifiés"
+   },
+   {
+    "q": "Un parallélogramme de centre O a une diagonale [RT] de $7$ cm. Combien mesure RO, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "3,5",
+     "3.5",
+     "3,5 cm",
+     "3.5 cm"
+    ],
+    "mode": "num",
+    "aff": "$3{,}5$ cm",
+    "expl": "O est le milieu de [RT] : $7 \\div 2 = 3{,}5$.",
+    "src": "Cahier Sésamath 5e, B5 série 2 ex. 3, nombres modifiés"
+   },
+   {
+    "q": "Un parallélogramme qui a un angle droit est-il un rectangle ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 0,
+    "expl": "Oui : c’est une propriété caractéristique du rectangle.",
+    "src": "Cahier Sésamath 5e, B5 À retenir, p. 110"
+   },
+   {
+    "q": "Un quadrilatère qui a deux côtés opposés parallèles est-il toujours un parallélogramme ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "expl": "Non : ce peut être un trapèze. Il faut deux paires de côtés opposés parallèles.",
+    "src": "Cahier Sésamath 5e, B5 série 1 ex. 4 a"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Un parallélogramme est un quadrilatère :",
+    "choix": [
+     "dont les côtés opposés sont parallèles deux à deux",
+     "qui a quatre angles droits",
+     "qui a quatre côtés de même longueur",
+     "qui a deux côtés parallèles"
+    ],
+    "bonne": 0,
+    "expl": "C’est la définition.",
+    "src": "Cahier Sésamath 5e, B5 À retenir, p. 109"
+   },
+   {
+    "q": "Dans un parallélogramme, les diagonales :",
+    "choix": [
+     "se coupent en leur milieu",
+     "ont toujours la même longueur",
+     "sont toujours perpendiculaires",
+     "ne se coupent pas"
+    ],
+    "bonne": 0,
+    "expl": "Elles se coupent en leur milieu (même longueur : rectangle ; perpendiculaires : losange).",
+    "src": "Cahier Sésamath 5e, B5 À retenir, p. 109"
+   },
+   {
+    "q": "Dans un parallélogramme, deux angles consécutifs sont :",
+    "choix": [
+     "supplémentaires",
+     "égaux",
+     "complémentaires",
+     "droits"
+    ],
+    "bonne": 0,
+    "expl": "Leur somme vaut $180^\\circ$.",
+    "src": "Cahier Sésamath 5e, B5 À retenir, p. 109"
+   },
+   {
+    "q": "Le centre de symétrie d’un parallélogramme est :",
+    "choix": [
+     "le point d’intersection de ses diagonales",
+     "un de ses sommets",
+     "le milieu d’un côté",
+     "il n’en a pas"
+    ],
+    "bonne": 0,
+    "expl": "Les diagonales se coupent en leur milieu : ce point est le centre de symétrie.",
+    "src": "Cahier Sésamath 5e, B5 À retenir, p. 109"
+   },
+   {
+    "q": "Un parallélogramme dont les diagonales ont la même longueur est :",
+    "choix": [
+     "un rectangle",
+     "un losange",
+     "un trapèze",
+     "quelconque"
+    ],
+    "bonne": 0,
+    "expl": "Diagonales de même longueur : rectangle.",
+    "src": "Cahier Sésamath 5e, B5 À retenir, p. 110"
+   },
+   {
+    "q": "Un parallélogramme dont les diagonales sont perpendiculaires est :",
+    "choix": [
+     "un losange",
+     "un rectangle",
+     "un trapèze",
+     "toujours un carré"
+    ],
+    "bonne": 0,
+    "expl": "Diagonales perpendiculaires : losange (carré seulement si elles ont aussi la même longueur).",
+    "src": "Cahier Sésamath 5e, B5 À retenir, p. 110"
+   },
+   {
+    "q": "Un parallélogramme qui a deux côtés consécutifs de même longueur est :",
+    "choix": [
+     "un losange",
+     "un rectangle",
+     "un carré",
+     "un trapèze"
+    ],
+    "bonne": 0,
+    "expl": "Deux côtés consécutifs égaux : losange.",
+    "src": "Cahier Sésamath 5e, B5 série 3 ex. 3 a"
+   },
+   {
+    "q": "Un parallélogramme qui est à la fois un rectangle et un losange est :",
+    "choix": [
+     "un carré",
+     "un trapèze",
+     "un losange seulement",
+     "un hexagone"
+    ],
+    "bonne": 0,
+    "expl": "C’est la définition du carré.",
+    "src": "Cahier Sésamath 5e, B5 À retenir, p. 110"
+   },
+   {
+    "q": "Un quadrilatère a ses côtés opposés de même longueur deux à deux. Alors :",
+    "choix": [
+     "c’est un parallélogramme",
+     "c’est un rectangle",
+     "c’est un losange",
+     "on ne peut rien dire"
+    ],
+    "bonne": 0,
+    "expl": "C’est une propriété caractéristique du parallélogramme.",
+    "src": "Cahier Sésamath 5e, B5 À retenir, p. 109"
+   },
+   {
+    "q": "Pour l’aire d’un parallélogramme, on calcule :",
+    "choix": [
+     "côté × hauteur relative à ce côté",
+     "côté × côté consécutif",
+     "côté × hauteur ÷ 2",
+     "la somme des quatre côtés"
+    ],
+    "bonne": 0,
+    "expl": "Pas de division par 2, et on utilise la hauteur, pas l’autre côté.",
+    "src": "Cahier Sésamath 5e, B5 À retenir, p. 110"
+   },
+   {
+    "q": "Un polygone à 6 côtés s’appelle :",
+    "choix": [
+     "un hexagone",
+     "un pentagone",
+     "un octogone",
+     "un trapèze"
+    ],
+    "bonne": 0,
+    "expl": "Penta : 5 ; hexa : 6.",
+    "src": "Cahier Sésamath 5e, B5 série 1 (automatismes)"
+   },
+   {
+    "q": "Un trapèze est un quadrilatère qui a :",
+    "choix": [
+     "deux côtés opposés parallèles",
+     "quatre côtés égaux",
+     "quatre angles droits",
+     "des diagonales perpendiculaires"
+    ],
+    "bonne": 0,
+    "expl": "Un trapèze a (au moins) deux côtés opposés parallèles.",
+    "src": "Cahier Sésamath 5e, B5 série 1 ex. 5"
+   },
+   {
+    "q": "GRIS est un parallélogramme tel que GI $=$ RS. GRIS est :",
+    "choix": [
+     "un rectangle",
+     "un losange",
+     "un carré",
+     "un trapèze non parallélogramme"
+    ],
+    "bonne": 0,
+    "expl": "[GI] et [RS] sont ses diagonales : elles ont la même longueur.",
+    "src": "Cahier Sésamath 5e, B5 série 3 ex. 3 b"
+   },
+   {
+    "q": "Peut-on construire un parallélogramme ABCD avec AD $= 4$ cm, AB $= 2{,}8$ cm et BD $= 7$ cm ?",
+    "choix": [
+     "Non, car $4 + 2{,}8 < 7$",
+     "Oui, toujours",
+     "Oui, car $4 + 2{,}8 > 7$",
+     "Non, car $7$ est un nombre impair"
+    ],
+    "bonne": 0,
+    "expl": "Le triangle ABD n’existe pas : $4 + 2{,}8 = 6{,}8 < 7$.",
+    "src": "Cahier Sésamath 5e, B5 série 2 ex. 13"
+   },
+   {
+    "q": "Quel nombre de m² vaut $1$ hm² ?",
+    "choix": [
+     "$10\\,000$",
+     "$100$",
+     "$1\\,000$",
+     "$10$"
+    ],
+    "bonne": 0,
+    "expl": "$1$ hm² $= 100$ dam² $= 10\\,000$ m².",
+    "src": "Cahier Sésamath 5e, B5 série 4 ex. 4"
+   },
+   {
+    "q": "Le point S doit être placé pour que RSTU soit un parallélogramme. Au compas, on trace :",
+    "choix": [
+     "l’arc de centre R de rayon UT et l’arc de centre T de rayon UR",
+     "l’arc de centre U de rayon RT",
+     "l’arc de centre R de rayon UR",
+     "un cercle de centre U"
+    ],
+    "bonne": 0,
+    "expl": "Côtés opposés de même longueur : RS $=$ UT et TS $=$ UR.",
+    "src": "Cahier Sésamath 5e, B5 série 2 ex. 9"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Définition",
+    "texte": "Un parallélogramme est un quadrilatère dont les côtés {{opposés|opposes}} sont {{parallèles|paralleles}} deux à deux.",
+    "expl": "C’est la définition.",
+    "src": "Cahier Sésamath 5e, B5 À retenir, p. 109"
+   },
+   {
+    "titre": "Propriétés",
+    "texte": "Dans un parallélogramme, les côtés opposés ont la même {{longueur}}, les angles opposés ont la même {{mesure}} et les diagonales se coupent en leur {{milieu}}.",
+    "expl": "Trois propriétés à connaître.",
+    "src": "Cahier Sésamath 5e, B5 À retenir, p. 109"
+   },
+   {
+    "titre": "Angles consécutifs",
+    "texte": "Dans un parallélogramme, deux angles consécutifs ont pour somme {{180|180°}} degrés.",
+    "expl": "Ils sont supplémentaires.",
+    "src": "Cahier Sésamath 5e, B5 À retenir, p. 109"
+   },
+   {
+    "titre": "Rectangle",
+    "texte": "Un parallélogramme qui a un angle {{droit}}, ou dont les diagonales ont la même {{longueur}}, est un rectangle.",
+    "expl": "Deux façons de reconnaître un rectangle.",
+    "src": "Cahier Sésamath 5e, B5 À retenir, p. 110"
+   },
+   {
+    "titre": "Losange",
+    "texte": "Un parallélogramme qui a deux côtés {{consécutifs|consecutifs}} de même longueur, ou dont les diagonales sont {{perpendiculaires}}, est un losange.",
+    "expl": "Deux façons de reconnaître un losange.",
+    "src": "Cahier Sésamath 5e, B5 À retenir, p. 110"
+   },
+   {
+    "titre": "Carré",
+    "texte": "Un parallélogramme qui est à la fois un rectangle et un {{losange}} est un {{carré|carre}}.",
+    "expl": "Le carré cumule les propriétés.",
+    "src": "Cahier Sésamath 5e, B5 À retenir, p. 110"
+   },
+   {
+    "titre": "Aire",
+    "texte": "L’aire d’un parallélogramme est le produit de la longueur d’un {{côté|cote}} par la {{hauteur}} relative à ce côté.",
+    "expl": "Aire = côté × hauteur.",
+    "src": "Cahier Sésamath 5e, B5 À retenir, p. 110"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "RSTU est un parallélogramme et $\\widehat{\\mathrm{RST}}$ $= 110^\\circ$. Combien mesure $\\widehat{\\mathrm{SRU}}$ ?",
+    "choix": [
+     "$70^\\circ$",
+     "$110^\\circ$",
+     "$250^\\circ$",
+     "$90^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "Angles consécutifs supplémentaires : $180 - 110 = 70$.",
+    "src": "Cahier Sésamath 5e, B5 série 2 ex. 2, nombres modifiés"
+   },
+   {
+    "q": "MATH est un parallélogramme tel que MT $=$ AH. MATH est :",
+    "choix": [
+     "un rectangle",
+     "un losange",
+     "un carré",
+     "un trapèze"
+    ],
+    "bonne": 0,
+    "expl": "[MT] et [AH] sont les diagonales : même longueur, donc rectangle.",
+    "src": "Cahier Sésamath 5e, B5 série 3 ex. 3, noms modifiés"
+   },
+   {
+    "q": "NUIT est un parallélogramme de centre S avec SN $=$ SU et (IN) $\\perp$ (UT). NUIT est :",
+    "choix": [
+     "un carré",
+     "un rectangle seulement",
+     "un losange seulement",
+     "un trapèze"
+    ],
+    "bonne": 0,
+    "expl": "Diagonales de même longueur (rectangle) et perpendiculaires (losange) : carré.",
+    "src": "Cahier Sésamath 5e, B5 série 3 ex. 3 c"
+   },
+   {
+    "q": "Un quadrilatère a trois angles de $90^\\circ$, $89^\\circ$ et $90^\\circ$. Est-ce un rectangle ?",
+    "choix": [
+     "Non, un angle mesure $89^\\circ$",
+     "Oui, presque tous les angles sont droits",
+     "Oui, car les côtés opposés sont parallèles",
+     "On ne peut pas savoir"
+    ],
+    "bonne": 0,
+    "expl": "Un rectangle a quatre angles droits.",
+    "src": "Cahier Sésamath 5e, B5 série 3 ex. 2 b"
+   },
+   {
+    "q": "Un quadrilatère a des diagonales qui se coupent en leur milieu, de longueurs différentes. C’est :",
+    "choix": [
+     "un parallélogramme non rectangle",
+     "un rectangle",
+     "un carré",
+     "pas un parallélogramme"
+    ],
+    "bonne": 0,
+    "expl": "Même milieu : parallélogramme ; longueurs différentes : pas un rectangle.",
+    "src": "Cahier Sésamath 5e, B5 série 3 ex. 2 a"
+   },
+   {
+    "q": "On croise deux bandes de papier de même largeur, non perpendiculaires. L’intersection est :",
+    "choix": [
+     "un losange",
+     "un rectangle",
+     "un carré",
+     "un trapèze non parallélogramme"
+    ],
+    "bonne": 0,
+    "expl": "Côtés opposés parallèles et côtés consécutifs égaux : losange.",
+    "src": "Cahier Sésamath 5e, B5 série 2 ex. 1"
+   },
+   {
+    "q": "Le quadrilatère non croisé LEIR a (EL) // (IR) et EL $=$ IR. Alors LEIR est :",
+    "choix": [
+     "un parallélogramme",
+     "un rectangle",
+     "un losange",
+     "un trapèze non parallélogramme"
+    ],
+    "bonne": 0,
+    "expl": "Deux côtés opposés parallèles et de même longueur.",
+    "src": "Cahier Sésamath 5e, B5 série 2 ex. 12"
+   },
+   {
+    "q": "Dans ABCD (parallélogramme), $\\widehat{\\mathrm{OAD}} = \\widehat{\\mathrm{ODA}}$ avec O le centre. Que peut-on dire de OA et OD ?",
+    "choix": [
+     "OA $=$ OD",
+     "OA $=$ 2 OD",
+     "OA $<$ OD",
+     "rien"
+    ],
+    "bonne": 0,
+    "expl": "Le triangle AOD a deux angles égaux : il est isocèle en O.",
+    "src": "Cahier Sésamath 5e, B5 série 3 ex. 4"
+   },
+   {
+    "q": "Un parallélogramme a un côté de $11$ cm, l’autre de $13$ cm, une hauteur relative au premier de $12$ cm. Son aire et son périmètre :",
+    "choix": [
+     "$132$ cm² et $48$ cm",
+     "$143$ cm² et $48$ cm",
+     "$132$ cm² et $24$ cm",
+     "$66$ cm² et $48$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$11 \\times 12 = 132$ ; $2 \\times (11 + 13) = 48$.",
+    "src": "Cahier Sésamath 5e, B5 série 4 ex. 5, nombres modifiés"
+   },
+   {
+    "q": "Côté $80$ m, hauteur relative $0{,}3$ hm. Aire du parallélogramme :",
+    "choix": [
+     "$2\\,400$ m²",
+     "$24$ m²",
+     "$240$ m²",
+     "$24\\,000$ m²"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}3$ hm $= 30$ m ; $80 \\times 30 = 2\\,400$.",
+    "src": "Cahier Sésamath 5e, B5 série 4 ex. 4, nombres modifiés"
+   },
+   {
+    "q": "Hauteur $150$ cm, aire $6$ m². Longueur du côté :",
+    "choix": [
+     "$4$ m",
+     "$0{,}04$ m",
+     "$9$ m",
+     "$40$ m"
+    ],
+    "bonne": 0,
+    "expl": "$150$ cm $= 1{,}5$ m ; $6 \\div 1{,}5 = 4$.",
+    "src": "Cahier Sésamath 5e, B5 série 4 ex. 4, nombres modifiés"
+   },
+   {
+    "q": "Aire $8{,}5$ m², côté $2{,}5$ m. Hauteur relative :",
+    "choix": [
+     "$3{,}4$ m",
+     "$6$ m",
+     "$21{,}25$ m",
+     "$0{,}34$ m"
+    ],
+    "bonne": 0,
+    "expl": "$8{,}5 \\div 2{,}5 = 3{,}4$.",
+    "src": "Cahier Sésamath 5e, B5 série 4 ex. 4, nombres modifiés"
+   },
+   {
+    "q": "Sur quadrillage, un parallélogramme a un côté horizontal de 6 carreaux et une hauteur de 2 carreaux. Son aire :",
+    "choix": [
+     "$12$ carreaux",
+     "$6$ carreaux",
+     "$8$ carreaux",
+     "$16$ carreaux"
+    ],
+    "bonne": 0,
+    "expl": "$6 \\times 2 = 12$.",
+    "src": "Cahier Sésamath 5e, B5 série 4 ex. 1"
+   },
+   {
+    "q": "Une flèche est formée de deux parallélogrammes de côté 1 carreau et de hauteur 2 carreaux. Son aire :",
+    "choix": [
+     "$4$ carreaux",
+     "$2$ carreaux",
+     "$6$ carreaux",
+     "$8$ carreaux"
+    ],
+    "bonne": 0,
+    "expl": "$2 \\times (1 \\times 2) = 4$.",
+    "src": "Cahier Sésamath 5e, B5 série 4 ex. 1 d"
+   },
+   {
+    "q": "ABCD de centre I : BI $= 3{,}5$ cm. Alors BD mesure :",
+    "choix": [
+     "$7$ cm",
+     "$3{,}5$ cm",
+     "$1{,}75$ cm",
+     "$14$ cm"
+    ],
+    "bonne": 0,
+    "expl": "I est le milieu de [BD].",
+    "src": "Cahier Sésamath 5e, B5 série 2 ex. 14, nombres modifiés"
+   },
+   {
+    "q": "ABCD est un parallélogramme, $\\widehat{\\mathrm{ABC}}$ $= 72^\\circ$. Que vaut $\\widehat{\\mathrm{BAD}}$ ?",
+    "choix": [
+     "$108^\\circ$",
+     "$72^\\circ$",
+     "$18^\\circ$",
+     "$288^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "$180 - 72 = 108$.",
+    "src": "Cahier Sésamath 5e, B5 série 2 ex. 14, nombres modifiés"
+   },
+   {
+    "q": "Dans un rectangle ABCD de centre O, $\\widehat{\\mathrm{AOD}} = 50^\\circ$. Combien mesure $\\widehat{\\mathrm{OAD}}$ ?",
+    "choix": [
+     "$65^\\circ$",
+     "$50^\\circ$",
+     "$130^\\circ$",
+     "$40^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "OA $=$ OD : AOD est isocèle en O, $(180 - 50) \\div 2 = 65$.",
+    "src": "Cahier Sésamath 5e, B5 série 3 ex. 4, données modifiées"
+   },
+   {
+    "q": "Un parallélogramme EFGH a EF $= 2$ cm, EH $= 4{,}5$ cm, EG $= 3{,}5$ cm. Pour le construire, on commence par :",
+    "choix": [
+     "le triangle EFG avec FG $= 4{,}5$ cm",
+     "le triangle EFH avec FH $= 3{,}5$ cm",
+     "un rectangle de côtés $2$ et $4{,}5$",
+     "un cercle de rayon $3{,}5$ cm"
+    ],
+    "bonne": 0,
+    "expl": "FG $=$ EH (côtés opposés) : le triangle EFG a ses trois longueurs connues.",
+    "src": "Cahier Sésamath 5e, B5 série 2 ex. 11 b"
+   },
+   {
+    "q": "Trois droites parallèles coupées par trois autres droites parallèles : combien de parallélogrammes ?",
+    "choix": [
+     "$9$",
+     "$4$",
+     "$6$",
+     "$3$"
+    ],
+    "bonne": 0,
+    "expl": "$3 \\times 3 = 9$.",
+    "src": "Cahier Sésamath 5e, B5 série 1 ex. 3"
+   },
+   {
+    "q": "Côté $18$ cm et hauteur relative $5$ cm : l’aire du parallélogramme est :",
+    "choix": [
+     "$90$ cm²",
+     "$45$ cm²",
+     "$46$ cm²",
+     "$23$ cm²"
+    ],
+    "bonne": 0,
+    "expl": "$18 \\times 5 = 90$.",
+    "src": "Cahier Sésamath 5e, B5 série 4 ex. 4, nombres modifiés"
+   }
+  ]
+ }
+}

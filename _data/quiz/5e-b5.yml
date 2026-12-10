@@ -1,0 +1,96 @@
+- q: ABCD est un parallélogramme avec AB = 4 cm et AD = 3 cm. Combien mesure CD ?
+  choix:
+  - 3 cm
+  - 4 cm
+  - 7 cm
+  - 8 cm
+  bonne: 1
+  explication: 'Les côtés opposés d’un parallélogramme ont la même longueur : CD = AB = 4 cm.'
+- q: 'Dans un parallélogramme, les diagonales :'
+  choix:
+  - ont toujours la même longueur
+  - sont toujours perpendiculaires
+  - se coupent en leur milieu
+  - sont parallèles
+  bonne: 2
+  explication: 'Elles se coupent en leur milieu : c’est le centre de symétrie du parallélogramme.'
+- q: Dans un parallélogramme, un angle mesure 85°. Combien mesure un angle consécutif ?
+  choix:
+  - 85°
+  - 95°
+  - 5°
+  - 275°
+  bonne: 1
+  explication: 'Deux angles consécutifs sont supplémentaires : 180 − 85 = 95°.'
+- q: 'Un quadrilatère a deux côtés opposés parallèles. C’est forcément :'
+  choix:
+  - un parallélogramme
+  - un rectangle
+  - un losange
+  - un trapèze
+  bonne: 3
+  explication: Avec une seule paire de côtés parallèles, c’est un trapèze, pas forcément un parallélogramme.
+- q: 'Un parallélogramme dont les diagonales ont la même longueur est :'
+  choix:
+  - un losange
+  - un rectangle
+  - un trapèze
+  - quelconque
+  bonne: 1
+  explication: 'Diagonales de même longueur : rectangle.'
+- q: 'Un parallélogramme dont les diagonales sont perpendiculaires est :'
+  choix:
+  - un losange
+  - un rectangle
+  - un pentagone
+  - un trapèze
+  bonne: 0
+  explication: 'Diagonales perpendiculaires : losange.'
+- q: 'Un parallélogramme qui a deux côtés consécutifs de même longueur est :'
+  choix:
+  - un rectangle
+  - un trapèze
+  - un losange
+  - un hexagone
+  bonne: 2
+  explication: 'Deux côtés consécutifs égaux : losange.'
+- q: 'Un carré est :'
+  choix:
+  - un rectangle et un losange
+  - seulement un rectangle
+  - seulement un losange
+  - un trapèze qui n’est pas un parallélogramme
+  bonne: 0
+  explication: 'Le carré est à la fois un rectangle et un losange : il a toutes leurs propriétés.'
+- q: 'Un parallélogramme a un côté de 6 cm et une hauteur relative de 4 cm. Son aire est :'
+  choix:
+  - 12 cm²
+  - 20 cm²
+  - 24 cm²
+  - 10 cm²
+  bonne: 2
+  explication: Aire = côté × hauteur = 6 × 4 = 24 cm² (sans diviser par 2).
+- q: 'Côté 5 cm, autre côté 7 cm, hauteur relative au côté de 5 cm : 6,5 cm. Quelle est l’aire ?'
+  choix:
+  - 35 cm²
+  - 32,5 cm²
+  - 24 cm²
+  - 45,5 cm²
+  bonne: 1
+  explication: 'On utilise la hauteur, pas l’autre côté : 5 × 6,5 = 32,5 cm².'
+- q: '1 m² est égal à :'
+  choix:
+  - 100 cm²
+  - 1 000 cm²
+  - 10 cm²
+  - 10 000 cm²
+  bonne: 3
+  explication: '1 m² = 100 dm² = 10 000 cm² : on multiplie par 100 à chaque rang.'
+- q: 'Un polygone à 5 côtés s’appelle :'
+  choix:
+  - un hexagone
+  - un pentagone
+  - un losange
+  - un trapèze
+  bonne: 1
+  explication: Penta veut dire 5, hexa veut dire 6.

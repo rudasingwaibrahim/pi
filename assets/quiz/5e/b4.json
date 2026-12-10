@@ -1,0 +1,815 @@
+{
+ "chapitre": 9,
+ "titre": "Triangles",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "PIF est un triangle tel que $\\widehat{\\mathrm{IFP}}$ $= 44^\\circ$ et $\\widehat{\\mathrm{FPI}}$ $= 40^\\circ$. Combien mesure $\\widehat{\\mathrm{PIF}}$, en degrés ?",
+    "type": "saisie",
+    "rep": [
+     "96",
+     "96 °"
+    ],
+    "mode": "num",
+    "aff": "$96^\\circ$",
+    "expl": "La somme des angles d’un triangle vaut $180^\\circ$ : $180 - (44 + 40) = 96$.",
+    "src": "Cahier Sésamath 5e, B4 série 2 ex. 3 a"
+   },
+   {
+    "q": "COL est un triangle tel que $\\widehat{\\mathrm{CLO}}$ $= 5{,}5^\\circ$ et $\\widehat{\\mathrm{LCO}}$ $= 160{,}5^\\circ$. Combien mesure $\\widehat{\\mathrm{COL}}$, en degrés ?",
+    "type": "saisie",
+    "rep": [
+     "14",
+     "14 °"
+    ],
+    "mode": "num",
+    "aff": "$14^\\circ$",
+    "expl": "$5{,}5 + 160{,}5 = 166$ et $180 - 166 = 14$.",
+    "src": "Cahier Sésamath 5e, B4 série 2 ex. 3 b"
+   },
+   {
+    "q": "Dans le triangle EFU, $\\widehat{\\mathrm{FEU}}$ $= 14^\\circ$ et $\\widehat{\\mathrm{EUF}}$ $= 61^\\circ$. Combien mesure $\\widehat{\\mathrm{EFU}}$, en degrés ?",
+    "type": "saisie",
+    "rep": [
+     "105",
+     "105 °"
+    ],
+    "mode": "num",
+    "aff": "$105^\\circ$",
+    "expl": "$180 - (14 + 61) = 180 - 75 = 105$.",
+    "src": "Cahier Sésamath 5e, B4 série 2 ex. 2 a"
+   },
+   {
+    "q": "Dans le triangle SKI, $\\widehat{\\mathrm{KSI}}$ $= 71^\\circ$ et $\\widehat{\\mathrm{SIK}}$ $= 23^\\circ$. Combien mesure $\\widehat{\\mathrm{SKI}}$, en degrés ?",
+    "type": "saisie",
+    "rep": [
+     "86",
+     "86 °"
+    ],
+    "mode": "num",
+    "aff": "$86^\\circ$",
+    "expl": "$180 - (71 + 23) = 180 - 94 = 86$.",
+    "src": "Cahier Sésamath 5e, B4 série 2 ex. 2 b"
+   },
+   {
+    "q": "Dans le triangle LAP, $\\widehat{\\mathrm{ALP}}$ $= 45{,}5^\\circ$ et $\\widehat{\\mathrm{APL}}$ $= 13{,}5^\\circ$. Combien mesure $\\widehat{\\mathrm{LAP}}$, en degrés ?",
+    "type": "saisie",
+    "rep": [
+     "121",
+     "121 °"
+    ],
+    "mode": "num",
+    "aff": "$121^\\circ$",
+    "expl": "$45{,}5 + 13{,}5 = 59$ et $180 - 59 = 121$.",
+    "src": "Cahier Sésamath 5e, B4 série 2 ex. 2 c"
+   },
+   {
+    "q": "OUI est rectangle en I et $\\widehat{\\mathrm{IOU}}$ $= 58^\\circ$. Combien mesure $\\widehat{\\mathrm{OUI}}$, en degrés ?",
+    "type": "saisie",
+    "rep": [
+     "32",
+     "32 °"
+    ],
+    "mode": "num",
+    "aff": "$32^\\circ$",
+    "expl": "L’angle droit mesure $90^\\circ$ : $180 - (90 + 58) = 32$.",
+    "src": "Cahier Sésamath 5e, B4 série 2 ex. 4 a"
+   },
+   {
+    "q": "OUI est isocèle en I et $\\widehat{\\mathrm{IOU}}$ $= 58^\\circ$. Combien mesure $\\widehat{\\mathrm{OUI}}$, en degrés ?",
+    "type": "saisie",
+    "rep": [
+     "58",
+     "58 °"
+    ],
+    "mode": "num",
+    "aff": "$58^\\circ$",
+    "expl": "Isocèle en I : les angles à la base sont en O et en U, ils sont égaux. Donc $58^\\circ$.",
+    "src": "Cahier Sésamath 5e, B4 série 2 ex. 4 b"
+   },
+   {
+    "q": "OUI est isocèle en O et $\\widehat{\\mathrm{IOU}}$ $= 58^\\circ$. Combien mesure $\\widehat{\\mathrm{OUI}}$, en degrés ?",
+    "type": "saisie",
+    "rep": [
+     "61",
+     "61 °"
+    ],
+    "mode": "num",
+    "aff": "$61^\\circ$",
+    "expl": "Isocèle en O : les angles à la base sont en I et en U. $(180 - 58) \\div 2 = 61$.",
+    "src": "Cahier Sésamath 5e, B4 série 2 ex. 4 c"
+   },
+   {
+    "q": "MNP est isocèle en P et $\\widehat{\\mathrm{MNP}}$ $= 35^\\circ$. Combien mesure $\\widehat{\\mathrm{NPM}}$, en degrés ?",
+    "type": "saisie",
+    "rep": [
+     "110",
+     "110 °"
+    ],
+    "mode": "num",
+    "aff": "$110^\\circ$",
+    "expl": "Les angles à la base mesurent $35^\\circ$ chacun : $180 - (35 + 35) = 110$.",
+    "src": "Cahier Sésamath 5e, B4 série 1 ex. 6 a"
+   },
+   {
+    "q": "MNP est isocèle en P et $\\widehat{\\mathrm{NPM}}$ $= 47^\\circ$. Combien mesure $\\widehat{\\mathrm{MNP}}$, en degrés ?",
+    "type": "saisie",
+    "rep": [
+     "66,5",
+     "66.5",
+     "66,5 °",
+     "66.5 °"
+    ],
+    "mode": "num",
+    "aff": "$66{,}5^\\circ$",
+    "expl": "Les deux angles à la base sont égaux : $(180 - 47) \\div 2 = 133 \\div 2 = 66{,}5$.",
+    "src": "Cahier Sésamath 5e, B4 série 1 ex. 6 c"
+   },
+   {
+    "q": "MNP est isocèle en P et $\\widehat{\\mathrm{PMN}}$ $= 52{,}7^\\circ$. Combien mesure $\\widehat{\\mathrm{NPM}}$, en degrés ?",
+    "type": "saisie",
+    "rep": [
+     "74,6",
+     "74.6",
+     "74,6 °",
+     "74.6 °"
+    ],
+    "mode": "num",
+    "aff": "$74{,}6^\\circ$",
+    "expl": "$\\widehat{\\mathrm{MNP}} = 52{,}7^\\circ$ aussi : $180 - 2 \\times 52{,}7 = 74{,}6$.",
+    "src": "Cahier Sésamath 5e, B4 série 1 ex. 6 b"
+   },
+   {
+    "q": "Combien mesure chaque angle d’un triangle équilatéral, en degrés ?",
+    "type": "saisie",
+    "rep": [
+     "60",
+     "60 °"
+    ],
+    "mode": "num",
+    "aff": "$60^\\circ$",
+    "expl": "Ses trois angles sont égaux et leur somme vaut $180^\\circ$ : $180 \\div 3 = 60$.",
+    "src": "Cahier Sésamath 5e, B4 série 1 ex. 4 a"
+   },
+   {
+    "q": "ERC est rectangle en C et $\\widehat{\\mathrm{CER}}$ $= 55^\\circ$. Combien mesure $\\widehat{\\mathrm{ERC}}$, en degrés ?",
+    "type": "saisie",
+    "rep": [
+     "35",
+     "35 °"
+    ],
+    "mode": "num",
+    "aff": "$35^\\circ$",
+    "expl": "$180 - (90 + 55) = 35$.",
+    "src": "Cahier Sésamath 5e, B4 série 1 ex. 4 c"
+   },
+   {
+    "q": "Un côté d’un triangle mesure $5$ cm et la hauteur associée $4{,}5$ cm. Quelle est son aire, en cm² ?",
+    "type": "saisie",
+    "rep": [
+     "11,25",
+     "11.25",
+     "11,25 cm²",
+     "11,25 cm2",
+     "11.25 cm²",
+     "11.25 cm2"
+    ],
+    "mode": "num",
+    "aff": "$11{,}25$ cm²",
+    "expl": "$\\dfrac{5 \\times 4{,}5}{2} = \\dfrac{22{,}5}{2} = 11{,}25$.",
+    "src": "Cahier Sésamath 5e, B4 série 4 ex. 3"
+   },
+   {
+    "q": "MNP a pour hauteur [MH] avec NP $= 7{,}2$ cm et MH $= 4{,}8$ cm. Quelle est son aire, en cm² ?",
+    "type": "saisie",
+    "rep": [
+     "17,28",
+     "17.28",
+     "17,28 cm²",
+     "17,28 cm2",
+     "17.28 cm²",
+     "17.28 cm2"
+    ],
+    "mode": "num",
+    "aff": "$17{,}28$ cm²",
+    "expl": "$\\dfrac{7{,}2 \\times 4{,}8}{2} = \\dfrac{34{,}56}{2} = 17{,}28$.",
+    "src": "Cahier Sésamath 5e, B4 série 4 ex. 7"
+   },
+   {
+    "q": "Les côtés de l’angle droit d’un triangle rectangle mesurent $9$ cm et $16$ cm. Quelle est son aire, en cm² ?",
+    "type": "saisie",
+    "rep": [
+     "72",
+     "72 cm²",
+     "72 cm2"
+    ],
+    "mode": "num",
+    "aff": "$72$ cm²",
+    "expl": "Un côté de l’angle droit est la hauteur relative à l’autre : $\\dfrac{16 \\times 9}{2} = 72$.",
+    "src": "Cahier Sésamath 5e, B4 série 4 ex. 11 a"
+   },
+   {
+    "q": "Un triangle a pour aire $16{,}25$ cm² et l’un de ses côtés mesure $6{,}5$ cm. Quelle est la hauteur relative à ce côté, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "5",
+     "5 cm"
+    ],
+    "mode": "num",
+    "aff": "$5$ cm",
+    "expl": "$6{,}5 \\times \\text{hauteur} = 2 \\times 16{,}25 = 32{,}5$, donc la hauteur vaut $32{,}5 \\div 6{,}5 = 5$.",
+    "src": "Cahier Sésamath 5e, B4 série 4 ex. 9"
+   },
+   {
+    "q": "Dans le triangle SOU d’aire $7{,}3$ cm², R est le milieu de [US]. Quelle est l’aire du triangle ORS, en cm² ?",
+    "type": "saisie",
+    "rep": [
+     "3,65",
+     "3.65",
+     "3,65 cm²",
+     "3,65 cm2",
+     "3.65 cm²",
+     "3.65 cm2"
+    ],
+    "mode": "num",
+    "aff": "$3{,}65$ cm²",
+    "expl": "(OR) est une médiane : elle partage SOU en deux triangles de même aire. $7{,}3 \\div 2 = 3{,}65$.",
+    "src": "Cahier Sésamath 5e, B4 série 5 ex. 11"
+   },
+   {
+    "q": "REC est rectangle en E avec ER $= 4$ cm et EC $= 3$ cm ; J est le milieu de [RC]. Quelle est l’aire de EJC, en cm² ?",
+    "type": "saisie",
+    "rep": [
+     "3",
+     "3 cm²",
+     "3 cm2"
+    ],
+    "mode": "num",
+    "aff": "$3$ cm²",
+    "expl": "Aire de REC : $\\dfrac{4 \\times 3}{2} = 6$. La médiane (EJ) la partage en deux : $3$.",
+    "src": "Cahier Sésamath 5e, B4 série 5 ex. 9"
+   },
+   {
+    "q": "KPE est rectangle et isocèle en K avec KP $= 4{,}5$ cm. Quelle est son aire, en cm² ?",
+    "type": "saisie",
+    "rep": [
+     "10,125",
+     "10.125",
+     "10,125 cm²",
+     "10,125 cm2",
+     "10.125 cm²",
+     "10.125 cm2"
+    ],
+    "mode": "num",
+    "aff": "$10{,}125$ cm²",
+    "expl": "KE $=$ KP $= 4{,}5$ cm : $\\dfrac{4{,}5 \\times 4{,}5}{2} = 10{,}125$.",
+    "src": "Cahier Sésamath 5e, B4 série 4 ex. 1"
+   },
+   {
+    "q": "Dans le triangle ABC, AB $= 12{,}5$ cm et la hauteur relative à [AB] mesure $18{,}72$ cm. Quelle est son aire, en cm² ?",
+    "type": "saisie",
+    "rep": [
+     "117",
+     "117 cm²",
+     "117 cm2"
+    ],
+    "mode": "num",
+    "aff": "$117$ cm²",
+    "expl": "$\\dfrac{12{,}5 \\times 18{,}72}{2} = \\dfrac{234}{2} = 117$.",
+    "src": "Cahier Sésamath 5e, B4 série 4 ex. 5"
+   },
+   {
+    "q": "Une médiane d’un triangle est-elle toujours perpendiculaire au côté opposé ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "expl": "Non : elle passe par le milieu du côté opposé, mais elle ne lui est en général pas perpendiculaire.",
+    "src": "Cahier Sésamath 5e, B4 série 5 ex. 1 et ex. 5"
+   },
+   {
+    "q": "Un triangle peut-il avoir des angles de $50^\\circ$, $60^\\circ$ et $70^\\circ$ ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 0,
+    "expl": "Oui, car $50 + 60 + 70 = 180$.",
+    "src": "Cahier Sésamath 5e, B4 série 2 ex. 2"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "La médiatrice d’un segment est :",
+    "choix": [
+     "la droite perpendiculaire au segment qui passe par son milieu",
+     "n’importe quelle droite perpendiculaire au segment",
+     "n’importe quelle droite qui passe par son milieu",
+     "le segment qui joint une extrémité au milieu"
+    ],
+    "bonne": 0,
+    "expl": "Elle est à la fois perpendiculaire au segment et passe par son milieu.",
+    "src": "Cahier Sésamath 5e, B4 À retenir, p. 95"
+   },
+   {
+    "q": "Le centre du cercle circonscrit à un triangle est le point de concours :",
+    "choix": [
+     "des trois médiatrices",
+     "des trois hauteurs",
+     "des trois médianes",
+     "des trois côtés"
+    ],
+    "bonne": 0,
+    "expl": "Chaque point d’une médiatrice est à égale distance des extrémités du côté : le point commun est à égale distance des trois sommets.",
+    "src": "Cahier Sésamath 5e, B4 série 1 ex. 9"
+   },
+   {
+    "q": "Dans un triangle rectangle, le centre du cercle circonscrit est :",
+    "choix": [
+     "le milieu de l’hypoténuse",
+     "le sommet de l’angle droit",
+     "à l’extérieur du triangle",
+     "le milieu du plus petit côté"
+    ],
+    "bonne": 0,
+    "expl": "Un triangle rectangle est inscrit dans le cercle qui a pour diamètre son hypoténuse.",
+    "src": "Cahier Sésamath 5e, B4 série 3 ex. 6"
+   },
+   {
+    "q": "Une hauteur d’un triangle est une droite qui :",
+    "choix": [
+     "passe par un sommet et est perpendiculaire au côté opposé",
+     "passe par un sommet et par le milieu du côté opposé",
+     "est perpendiculaire à un côté en son milieu",
+     "est parallèle à un côté"
+    ],
+    "bonne": 0,
+    "expl": "Hauteur : un sommet et l’angle droit avec le côté opposé (ou son prolongement).",
+    "src": "Cahier Sésamath 5e, B4 À retenir, p. 95"
+   },
+   {
+    "q": "Une médiane d’un triangle est une droite qui :",
+    "choix": [
+     "passe par un sommet et par le milieu du côté opposé",
+     "passe par un sommet et est perpendiculaire au côté opposé",
+     "est perpendiculaire à un côté en son milieu",
+     "joint les milieux de deux côtés"
+    ],
+    "bonne": 0,
+    "expl": "Médiane : un sommet et le milieu du côté opposé.",
+    "src": "Cahier Sésamath 5e, B4 série 5 ex. 1"
+   },
+   {
+    "q": "Les trois hauteurs d’un triangle :",
+    "choix": [
+     "sont concourantes",
+     "sont parallèles",
+     "sont toujours à l’intérieur du triangle",
+     "passent par les milieux des côtés"
+    ],
+    "bonne": 0,
+    "expl": "Elles se coupent en un même point, l’orthocentre (parfois à l’extérieur du triangle).",
+    "src": "Cahier Sésamath 5e, B4 À retenir, p. 95"
+   },
+   {
+    "q": "Le point de concours des trois hauteurs d’un triangle s’appelle :",
+    "choix": [
+     "l’orthocentre",
+     "le centre du cercle circonscrit",
+     "le milieu",
+     "le sommet principal"
+    ],
+    "bonne": 0,
+    "expl": "C’est l’orthocentre ; le centre du cercle circonscrit est le point commun des médiatrices.",
+    "src": "Cahier Sésamath 5e, B4 À retenir, p. 95"
+   },
+   {
+    "q": "Deux angles d’un triangle mesurent chacun $45^\\circ$. Ce triangle est :",
+    "choix": [
+     "rectangle et isocèle",
+     "équilatéral",
+     "quelconque",
+     "rectangle, mais pas isocèle"
+    ],
+    "bonne": 0,
+    "expl": "Le troisième angle mesure $180 - 90 = 90^\\circ$ et deux angles sont égaux.",
+    "src": "Cahier Sésamath 5e, B4 série 1 ex. 3 b"
+   },
+   {
+    "q": "Deux angles d’un triangle mesurent $98^\\circ$ et $41^\\circ$. Ce triangle est :",
+    "choix": [
+     "isocèle",
+     "rectangle",
+     "équilatéral",
+     "quelconque"
+    ],
+    "bonne": 0,
+    "expl": "Le troisième angle mesure $180 - 139 = 41^\\circ$ : deux angles égaux, il est isocèle.",
+    "src": "Cahier Sésamath 5e, B4 série 1 ex. 3 d"
+   },
+   {
+    "q": "Pour calculer l’aire d’un triangle, on calcule :",
+    "choix": [
+     "côté × hauteur associée ÷ 2",
+     "côté × hauteur associée",
+     "(côté + hauteur) ÷ 2",
+     "la somme des trois côtés"
+    ],
+    "bonne": 0,
+    "expl": "L’aire est la moitié du produit d’un côté par la hauteur associée.",
+    "src": "Cahier Sésamath 5e, B4 À retenir, p. 95"
+   },
+   {
+    "q": "Un triangle a un angle obtus. Combien de ses hauteurs sont à l’extérieur du triangle ?",
+    "choix": [
+     "$2$",
+     "$0$",
+     "$1$",
+     "$3$"
+    ],
+    "bonne": 0,
+    "expl": "Les hauteurs issues des deux sommets aigus coupent le prolongement des côtés : elles sont extérieures.",
+    "src": "Cahier Sésamath 5e, B4 À retenir, p. 95"
+   },
+   {
+    "q": "On veut construire EFG avec EF $= 7{,}5$ cm, $\\widehat{\\mathrm{EFG}}$ $= 49^\\circ$ et $\\widehat{\\mathrm{EGF}}$ $= 72^\\circ$. Quel angle faut-il d’abord calculer ?",
+    "choix": [
+     "$\\widehat{\\mathrm{FEG}}$ $= 59^\\circ$",
+     "$\\widehat{\\mathrm{FEG}}$ $= 121^\\circ$",
+     "$\\widehat{\\mathrm{FEG}}$ $= 72^\\circ$",
+     "$\\widehat{\\mathrm{FEG}}$ $= 49^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "Les angles adjacents à [EF] sont en E et en F : $180 - (49 + 72) = 59$.",
+    "src": "Cahier Sésamath 5e, B4 série 2 ex. 9 a"
+   },
+   {
+    "q": "La médiane issue de A partage un triangle ABC d’aire $12$ cm² en deux triangles d’aires :",
+    "choix": [
+     "$6$ cm² et $6$ cm²",
+     "$4$ cm² et $8$ cm²",
+     "$12$ cm² et $12$ cm²",
+     "cela dépend du triangle"
+    ],
+    "bonne": 0,
+    "expl": "Une médiane partage toujours un triangle en deux triangles de même aire.",
+    "src": "Cahier Sésamath 5e, B4 série 5 ex. 11, nombres modifiés"
+   },
+   {
+    "q": "ABC est isocèle en A. La médiatrice de [BC] :",
+    "choix": [
+     "passe par A",
+     "passe par B",
+     "est parallèle à (BC)",
+     "ne coupe pas le triangle"
+    ],
+    "bonne": 0,
+    "expl": "AB $=$ AC : A est à égale distance de B et de C, donc A est sur la médiatrice de [BC].",
+    "src": "Cahier Sésamath 5e, B4 série 3 ex. 4"
+   },
+   {
+    "q": "Quelles données ne permettent pas de construire un triangle en vraie grandeur ?",
+    "choix": [
+     "les mesures des trois angles",
+     "les longueurs des trois côtés",
+     "un angle et les longueurs des deux côtés adjacents",
+     "une longueur et les mesures des deux angles adjacents"
+    ],
+    "bonne": 0,
+    "expl": "Avec seulement les trois angles, on connaît la forme mais pas la taille : il y a une infinité de triangles.",
+    "src": "Cahier Sésamath 5e, B4 À retenir, p. 96"
+   },
+   {
+    "q": "DEF a pour aire $8{,}4$ cm² et EF $= 5$ cm. Combien mesure la hauteur DK relative à [EF] ?",
+    "choix": [
+     "$3{,}36$ cm",
+     "$1{,}68$ cm",
+     "$4{,}2$ cm",
+     "$42$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$5 \\times \\mathrm{DK} = 2 \\times 8{,}4 = 16{,}8$, donc DK $= 3{,}36$ cm.",
+    "src": "Cahier Sésamath 5e, B4 série 4 ex. 6"
+   },
+   {
+    "q": "Dans un triangle équilatéral, chaque médiatrice :",
+    "choix": [
+     "passe par le sommet opposé",
+     "est parallèle à un côté",
+     "est à l’extérieur du triangle",
+     "passe par deux sommets"
+    ],
+    "bonne": 0,
+    "expl": "Chaque sommet est à égale distance des deux autres : il est sur la médiatrice du côté opposé.",
+    "src": "Cahier Sésamath 5e, B4 série 3 ex. 5"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Somme des angles",
+    "texte": "Dans un triangle, la somme des mesures des angles est égale à {{180|180°}} degrés.",
+    "expl": "C’est la propriété démontrée avec la droite parallèle et les angles alternes-internes.",
+    "src": "Cahier Sésamath 5e, B4 À retenir, p. 96"
+   },
+   {
+    "titre": "Médiatrice",
+    "texte": "La médiatrice d’un segment est la droite {{perpendiculaire}} à ce segment qui passe par son {{milieu}}.",
+    "expl": "Les deux conditions sont nécessaires.",
+    "src": "Cahier Sésamath 5e, B4 À retenir, p. 95"
+   },
+   {
+    "titre": "Cercle circonscrit",
+    "texte": "Les trois médiatrices d’un triangle sont {{concourantes}} en un point : le centre du cercle {{circonscrit}} au triangle.",
+    "expl": "Ce cercle passe par les trois sommets.",
+    "src": "Cahier Sésamath 5e, B4 À retenir, p. 95"
+   },
+   {
+    "titre": "Hauteurs",
+    "texte": "Une hauteur d’un triangle passe par un {{sommet}} et est {{perpendiculaire}} au côté opposé. Les trois hauteurs se coupent en un point appelé {{orthocentre}}.",
+    "expl": "Si un angle est obtus, la hauteur peut couper le prolongement du côté.",
+    "src": "Cahier Sésamath 5e, B4 À retenir, p. 95"
+   },
+   {
+    "titre": "Médianes",
+    "texte": "Une médiane d’un triangle passe par un sommet et par le {{milieu}} du côté opposé. Elle partage le triangle en deux triangles de même {{aire}}.",
+    "expl": "Les deux triangles ont la même hauteur et des bases de même longueur.",
+    "src": "Cahier Sésamath 5e, B4 À retenir, p. 96"
+   },
+   {
+    "titre": "Aire d’un triangle",
+    "texte": "L’aire d’un triangle est égale à la moitié du produit d’un {{côté|cote}} par la {{hauteur}} associée à ce côté.",
+    "expl": "Aire = côté × hauteur ÷ 2.",
+    "src": "Cahier Sésamath 5e, B4 À retenir, p. 95"
+   },
+   {
+    "titre": "Triangles particuliers",
+    "texte": "Si un triangle est isocèle, ses deux angles à la {{base}} ont la même mesure. Les angles d’un triangle équilatéral mesurent {{60|60°}} degrés.",
+    "expl": "180 ÷ 3 = 60.",
+    "src": "Cahier Sésamath 5e, B4 À retenir, p. 96"
+   },
+   {
+    "titre": "Triangle rectangle",
+    "texte": "Le centre du cercle circonscrit à un triangle rectangle est le {{milieu}} de son {{hypoténuse|hypotenuse}}.",
+    "expl": "L’hypoténuse est un diamètre de ce cercle.",
+    "src": "Cahier Sésamath 5e, B4 À retenir, p. 95"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "ABC est isocèle en A et $\\widehat{\\mathrm{BAC}}$ $= 40^\\circ$. Combien mesure $\\widehat{\\mathrm{ABC}}$ ?",
+    "choix": [
+     "$70^\\circ$",
+     "$40^\\circ$",
+     "$140^\\circ$",
+     "$50^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "Les angles à la base sont égaux : $(180 - 40) \\div 2 = 70$.",
+    "src": "Cahier Sésamath 5e, B4 série 1 ex. 6, nombres modifiés"
+   },
+   {
+    "q": "XER est rectangle en E. S est le milieu de [XR], ES $=$ SR et $\\widehat{\\mathrm{ESR}}$ $= 110^\\circ$. Combien mesure $\\widehat{\\mathrm{EXR}}$ ?",
+    "choix": [
+     "$55^\\circ$",
+     "$35^\\circ$",
+     "$70^\\circ$",
+     "$20^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "ESR est isocèle en S : $\\widehat{\\mathrm{SRE}} = (180 - 110) \\div 2 = 35$. Puis $180 - (90 + 35) = 55$.",
+    "src": "Cahier Sésamath 5e, B4 série 2 ex. 6 a"
+   },
+   {
+    "q": "On sait que $\\widehat{\\mathrm{DEC}}$ $= 84{,}38^\\circ$, $\\widehat{\\mathrm{CEB}}$ $= 60^\\circ$ et $\\widehat{\\mathrm{BEA}}$ $= 35{,}62^\\circ$, ces trois angles étant placés côte à côte (C et B du même côté de la droite (DE)). Les points D, E et A sont-ils alignés ?",
+    "choix": [
+     "Oui, car la somme des trois angles vaut $180^\\circ$",
+     "Non, car la somme vaut $190^\\circ$",
+     "On ne peut pas savoir sans mesurer",
+     "Non, car aucun angle ne mesure $90^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "$84{,}38 + 60 + 35{,}62 = 180$ : l’angle $\\widehat{\\mathrm{DEA}}$ est plat.",
+    "src": "Cahier Sésamath 5e, B4 série 2 ex. 8"
+   },
+   {
+    "q": "A, D, B sont alignés ; $\\widehat{\\mathrm{CDA}}$ $= 85^\\circ$, $\\widehat{\\mathrm{CAD}}$ $= 35^\\circ$ et (CD) partage $\\widehat{\\mathrm{ACB}}$ en deux angles égaux. Combien mesure $\\widehat{\\mathrm{ABC}}$ ?",
+    "choix": [
+     "$25^\\circ$",
+     "$35^\\circ$",
+     "$60^\\circ$",
+     "$95^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "$\\widehat{\\mathrm{ACD}} = 180 - (35 + 85) = 60 = \\widehat{\\mathrm{BCD}}$ ; $\\widehat{\\mathrm{BDC}} = 95$ ; $180 - (95 + 60) = 25$.",
+    "src": "Cahier Sésamath 5e, B4 série 2 ex. 10"
+   },
+   {
+    "q": "Dans le triangle COX, $\\widehat{\\mathrm{OCX}}$ $= 60^\\circ$ et $\\widehat{\\mathrm{CXO}}$ $= 66^\\circ$. La droite (ON) partage $\\widehat{\\mathrm{COX}}$ en deux angles égaux. Combien mesure $\\widehat{\\mathrm{NOC}}$ ?",
+    "choix": [
+     "$27^\\circ$",
+     "$54^\\circ$",
+     "$33^\\circ$",
+     "$30^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "$\\widehat{\\mathrm{COX}} = 180 - (60 + 66) = 54$, et $54 \\div 2 = 27$.",
+    "src": "Cahier Sésamath 5e, B4 série 2 ex. 7 c"
+   },
+   {
+    "q": "MNP a pour hauteur [MH] avec MH $= 3{,}5$ m et une aire de $5{,}6$ m². Combien mesure NP ?",
+    "choix": [
+     "$3{,}2$ m",
+     "$1{,}6$ m",
+     "$9{,}8$ m",
+     "$19{,}6$ m"
+    ],
+    "bonne": 0,
+    "expl": "$\\mathrm{NP} \\times 3{,}5 = 2 \\times 5{,}6 = 11{,}2$, donc NP $= 3{,}2$ m.",
+    "src": "Cahier Sésamath 5e, B4 série 4 ex. 7"
+   },
+   {
+    "q": "MNP a pour aire $0{,}5$ dm² et NP $= 16$ cm. Combien mesure la hauteur MH ?",
+    "choix": [
+     "$6{,}25$ cm",
+     "$0{,}062\\,5$ cm",
+     "$3{,}125$ cm",
+     "$62{,}5$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}5$ dm² $= 50$ cm². $16 \\times \\mathrm{MH} = 100$, donc MH $= 6{,}25$ cm.",
+    "src": "Cahier Sésamath 5e, B4 série 4 ex. 7"
+   },
+   {
+    "q": "Dans ABC, AC $= 19{,}5$ cm et l’aire vaut $117$ cm². Combien mesure la hauteur BK relative à [AC] ?",
+    "choix": [
+     "$12$ cm",
+     "$6$ cm",
+     "$24$ cm",
+     "$97{,}5$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$19{,}5 \\times \\mathrm{BK} = 234$, donc BK $= 234 \\div 19{,}5 = 12$ cm.",
+    "src": "Cahier Sésamath 5e, B4 série 4 ex. 5"
+   },
+   {
+    "q": "DEF a pour aire $8{,}4$ cm² et la hauteur EJ relative à [DF] mesure $4{,}2$ cm. Combien mesure DF ?",
+    "choix": [
+     "$4$ cm",
+     "$2$ cm",
+     "$35{,}28$ cm",
+     "$17{,}64$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$\\mathrm{DF} \\times 4{,}2 = 16{,}8$, donc DF $= 4$ cm.",
+    "src": "Cahier Sésamath 5e, B4 série 4 ex. 6"
+   },
+   {
+    "q": "Un parterre rectangulaire de $50$ m sur $25$ m contient deux triangles plantés : l’un de base $25$ m et de hauteur $25$ m, l’autre de base $25$ m et de hauteur $31{,}25$ m. Quelle surface est plantée ?",
+    "choix": [
+     "$703{,}125$ m²",
+     "$625$ m²",
+     "$1\\,250$ m²",
+     "$1\\,406{,}25$ m²"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{25 \\times 25}{2} + \\dfrac{25 \\times 31{,}25}{2} = 312{,}5 + 390{,}625 = 703{,}125$.",
+    "src": "Cahier Sésamath 5e, B4 série 4 ex. 13"
+   },
+   {
+    "q": "Les diagonales [AC] et [BD] d’un cerf-volant sont perpendiculaires en O, AC $= 6$ cm et OB $=$ OD $= 3$ cm. Quelle est son aire ?",
+    "choix": [
+     "$18$ cm²",
+     "$9$ cm²",
+     "$36$ cm²",
+     "$15$ cm²"
+    ],
+    "bonne": 0,
+    "expl": "Deux triangles de côté AC $= 6$ et de hauteur $3$ : $9 + 9 = 18$.",
+    "src": "Cahier Sésamath 5e, B4 série 6 ex. 4"
+   },
+   {
+    "q": "Deux triangles rouges ont la même hauteur $16$ cm et des bases de $2$ cm et $5$ cm. Quelle est l’aire totale rouge ?",
+    "choix": [
+     "$56$ cm²",
+     "$112$ cm²",
+     "$28$ cm²",
+     "$128$ cm²"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{2 \\times 16}{2} + \\dfrac{5 \\times 16}{2} = 16 + 40 = 56$.",
+    "src": "Cahier Sésamath 5e, B4 série 6 ex. 6"
+   },
+   {
+    "q": "Un trapèze rectangle a pour hauteur $4$ cm et ses côtés parallèles mesurent $5$ cm et $8$ cm. Quelle est son aire ?",
+    "choix": [
+     "$26$ cm²",
+     "$52$ cm²",
+     "$160$ cm²",
+     "$17$ cm²"
+    ],
+    "bonne": 0,
+    "expl": "Une diagonale le partage en deux triangles : $\\dfrac{8 \\times 4}{2} + \\dfrac{5 \\times 4}{2} = 16 + 10 = 26$.",
+    "src": "Cahier Sésamath 5e, B4 série 6 ex. 2"
+   },
+   {
+    "q": "Les diagonales d’un losange mesurent $4{,}8$ cm et $8{,}6$ cm. Quelle est son aire ?",
+    "choix": [
+     "$20{,}64$ cm²",
+     "$41{,}28$ cm²",
+     "$10{,}32$ cm²",
+     "$13{,}4$ cm²"
+    ],
+    "bonne": 0,
+    "expl": "Deux triangles de côté $8{,}6$ et de hauteur $2{,}4$ : $2 \\times \\dfrac{8{,}6 \\times 2{,}4}{2} = 20{,}64$.",
+    "src": "Cahier Sésamath 5e, B4 série 6 ex. 1"
+   },
+   {
+    "q": "Le triangle DEF a un angle obtus en F. Où est le centre de son cercle circonscrit ?",
+    "choix": [
+     "à l’extérieur du triangle",
+     "à l’intérieur du triangle",
+     "au milieu de [DE]",
+     "en F"
+    ],
+    "bonne": 0,
+    "expl": "Quand un triangle a un angle obtus, le point commun des médiatrices est à l’extérieur.",
+    "src": "Cahier Sésamath 5e, B4 série 3 ex. 3"
+   },
+   {
+    "q": "AYB est isocèle et rectangle en Y. Combien mesure $\\widehat{\\mathrm{YAB}}$ ?",
+    "choix": [
+     "$45^\\circ$",
+     "$90^\\circ$",
+     "$60^\\circ$",
+     "$30^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "Les deux angles à la base sont égaux : $(180 - 90) \\div 2 = 45$.",
+    "src": "Cahier Sésamath 5e, B4 série 2 ex. 9 b"
+   },
+   {
+    "q": "OCI est isocèle en I et $\\widehat{\\mathrm{CIO}}$ $= 30^\\circ$. Combien mesure $\\widehat{\\mathrm{ICO}}$ ?",
+    "choix": [
+     "$75^\\circ$",
+     "$150^\\circ$",
+     "$30^\\circ$",
+     "$60^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "$(180 - 30) \\div 2 = 75$.",
+    "src": "Cahier Sésamath 5e, B4 série 2 ex. 9 c"
+   },
+   {
+    "q": "Dans MNP, I est le milieu de [NP] et [MH] la hauteur issue de M. Pourquoi les triangles MNI et MIP ont-ils la même aire ?",
+    "choix": [
+     "ils ont la même hauteur MH et NI $=$ IP",
+     "MH $=$ MI",
+     "ils sont rectangles",
+     "MN $=$ MP"
+    ],
+    "bonne": 0,
+    "expl": "Aire de MNI $= \\dfrac{\\mathrm{NI} \\times \\mathrm{MH}}{2}$ et aire de MIP $= \\dfrac{\\mathrm{IP} \\times \\mathrm{MH}}{2}$, avec NI $=$ IP.",
+    "src": "Cahier Sésamath 5e, B4 série 5 ex. 10"
+   },
+   {
+    "q": "Le triangle KLM a pour côtés $5$ cm, $7{,}8$ cm et $11{,}2$ cm ; la hauteur relative à [KM] (le côté de $11{,}2$ cm) mesure $3$ cm. Son périmètre et son aire sont :",
+    "choix": [
+     "$24$ cm et $16{,}8$ cm²",
+     "$24$ cm et $33{,}6$ cm²",
+     "$16{,}8$ cm et $24$ cm²",
+     "$27$ cm et $16{,}8$ cm²"
+    ],
+    "bonne": 0,
+    "expl": "$5 + 7{,}8 + 11{,}2 = 24$ et $\\dfrac{11{,}2 \\times 3}{2} = 16{,}8$.",
+    "src": "Cahier Sésamath 5e, B4 série 4 ex. 2"
+   },
+   {
+    "q": "Dans ABC, AB $= 12{,}5$ cm, BC $= 20$ cm, la hauteur relative à [AB] mesure $18{,}72$ cm. Combien mesure la hauteur AJ relative à [BC] ?",
+    "choix": [
+     "$11{,}7$ cm",
+     "$23{,}4$ cm",
+     "$5{,}85$ cm",
+     "$14{,}976$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Aire $= 117$ cm², donc $20 \\times \\mathrm{AJ} = 234$ et AJ $= 11{,}7$ cm.",
+    "src": "Cahier Sésamath 5e, B4 série 4 ex. 5"
+   }
+  ]
+ }
+}

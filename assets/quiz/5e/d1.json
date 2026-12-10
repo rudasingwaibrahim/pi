@@ -1,0 +1,882 @@
+{
+ "chapitre": 14,
+ "titre": "Proportionnalité",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Un cordage coûte $3{,}50$ € le mètre. Combien coûtent $5$ m de cordage ? (en €)",
+    "type": "saisie",
+    "rep": [
+     "17,5",
+     "17.5",
+     "17,50",
+     "17.50",
+     "17,5 €",
+     "17,5€",
+     "17.5 €",
+     "17.5€",
+     "17,50 €",
+     "17,50€",
+     "17.50 €",
+     "17.50€"
+    ],
+    "mode": "num",
+    "expl": "$5\\times3{,}50=17{,}50$ €.",
+    "src": "Pi 5e D1, cours 2.1 ; Cahier Sésamath 5e, D1 série 1 ex. 4 a"
+   },
+   {
+    "q": "Une peinture couvre $15$ m² avec $5$ L. Quelle surface couvre-t-on avec $13$ L ? (en m²)",
+    "type": "saisie",
+    "rep": [
+     "39",
+     "39 m²",
+     "39m²",
+     "39 m2",
+     "39m2"
+    ],
+    "mode": "num",
+    "expl": "Retour à l’unité : $1$ L couvre $15\\div5=3$ m², donc $13\\times3=39$ m².",
+    "src": "Cahier Sésamath 5e, D1 série 1 ex. 5 b"
+   },
+   {
+    "q": "Julie parcourt $3$ km en $10$ min. À la même vitesse, combien de minutes lui faut-il pour $4{,}5$ km ?",
+    "type": "saisie",
+    "rep": [
+     "15",
+     "15 min",
+     "15min",
+     "15 minutes",
+     "15minutes"
+    ],
+    "mode": "num",
+    "expl": "$4{,}5=3\\times1{,}5$, donc $10\\times1{,}5=15$ min.",
+    "src": "Cahier Sésamath 5e, D1 série 1 ex. 6"
+   },
+   {
+    "q": "Pour $20$ repas, on utilise $4$ kg de viande (proportionnalité). Combien de kg pour $150$ repas ?",
+    "type": "saisie",
+    "rep": [
+     "30",
+     "30 kg",
+     "30kg"
+    ],
+    "mode": "num",
+    "expl": "$4\\div20=0{,}2$ kg par repas ; $150\\times0{,}2=30$ kg.",
+    "src": "Cahier Sésamath 5e, D1 série 1 ex. 9"
+   },
+   {
+    "q": "$5$ baguettes coûtent $4{,}25$ € et $7$ baguettes $5{,}95$ €. Combien coûtent $12$ baguettes ? (en €)",
+    "type": "saisie",
+    "rep": [
+     "10,2",
+     "10.2",
+     "10,20",
+     "10.20",
+     "10,2 €",
+     "10,2€",
+     "10.2 €",
+     "10.2€",
+     "10,20 €",
+     "10,20€",
+     "10.20 €",
+     "10.20€"
+    ],
+    "mode": "num",
+    "expl": "$12=5+7$ : $4{,}25+5{,}95=10{,}20$ €.",
+    "src": "Pi 5e D1, cours 2.1 ; Cahier Sésamath 5e, D1 série 3 ex. 8 a"
+   },
+   {
+    "q": "$5$ baguettes coûtent $4{,}25$ € et $7$ baguettes $5{,}95$ €. Combien coûtent $2$ baguettes ? (en €)",
+    "type": "saisie",
+    "rep": [
+     "1,7",
+     "1.7",
+     "1,70",
+     "1.70",
+     "1,7 €",
+     "1,7€",
+     "1.7 €",
+     "1.7€",
+     "1,70 €",
+     "1,70€",
+     "1.70 €",
+     "1.70€"
+    ],
+    "mode": "num",
+    "expl": "$2=7-5$ : $5{,}95-4{,}25=1{,}70$ €.",
+    "src": "Pi 5e D1, cours 2.1 ; Cahier Sésamath 5e, D1 série 3 ex. 8 b"
+   },
+   {
+    "q": "Écris $\\dfrac{9}{20}$ sous la forme d’une fraction de dénominateur $100$. Quel est le numérateur ?",
+    "type": "saisie",
+    "rep": [
+     "45"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{9}{20}=\\dfrac{9\\times5}{20\\times5}=\\dfrac{45}{100}$.",
+    "src": "Cahier Sésamath 5e, D1 série 2 ex. 1 b"
+   },
+   {
+    "q": "Combien vaut $60\\,\\%$ de $8\\,500$ L ? (en L)",
+    "type": "saisie",
+    "rep": [
+     "5100",
+     "5100 L",
+     "5100L",
+     "5 100",
+     "5 100 L"
+    ],
+    "mode": "num",
+    "aff": "$5\\,100$ L",
+    "expl": "$0{,}6\\times8\\,500=5\\,100$ L.",
+    "src": "Pi 5e D1, cours 3.1 ; Cahier Sésamath 5e, D1 série 2 ex. 2 a"
+   },
+   {
+    "q": "Un collège de $620$ élèves compte $372$ demi-pensionnaires. Quel pourcentage cela représente-t-il ?",
+    "type": "saisie",
+    "rep": [
+     "60 %",
+     "60%",
+     "60 %",
+     "60%",
+     "60",
+     "60 pour cent"
+    ],
+    "aff": "$60\\,\\%$",
+    "expl": "$\\dfrac{372}{620}=0{,}6=60\\,\\%$.",
+    "src": "Pi 5e D1, cours 3.1 ; Cahier Sésamath 5e, D1 série 2 ex. 5"
+   },
+   {
+    "q": "Quel est le montant d’une réduction de $15\\,\\%$ sur un manteau à $158$ € ? (en €)",
+    "type": "saisie",
+    "rep": [
+     "23,7",
+     "23.7",
+     "23,70",
+     "23.70",
+     "23,7 €",
+     "23,7€",
+     "23.7 €",
+     "23.7€",
+     "23,70 €",
+     "23,70€",
+     "23.70 €",
+     "23.70€"
+    ],
+    "mode": "num",
+    "expl": "$0{,}15\\times158=23{,}70$ €.",
+    "src": "Cahier Sésamath 5e, D1 série 2 ex. 6"
+   },
+   {
+    "q": "Un article à $180$ € est soldé avec un rabais de $15\\,\\%$. Quel est le nouveau prix ? (en €)",
+    "type": "saisie",
+    "rep": [
+     "153",
+     "153 €",
+     "153€"
+    ],
+    "mode": "num",
+    "expl": "Rabais : $0{,}15\\times180=27$ € ; nouveau prix : $180-27=153$ €.",
+    "src": "Cahier Sésamath 5e, D1 série 2 ex. 8 a"
+   },
+   {
+    "q": "Un rabais de $69$ € sur un article à $230$ €, c’est quel pourcentage ?",
+    "type": "saisie",
+    "rep": [
+     "30 %",
+     "30%",
+     "30 %",
+     "30%",
+     "30",
+     "30 pour cent"
+    ],
+    "aff": "$30\\,\\%$",
+    "expl": "$\\dfrac{69}{230}=0{,}3=30\\,\\%$.",
+    "src": "Cahier Sésamath 5e, D1 série 2 ex. 8 b"
+   },
+   {
+    "q": "« Quatre élèves sur cinq » : quel pourcentage cela représente-t-il ?",
+    "type": "saisie",
+    "rep": [
+     "80 %",
+     "80%",
+     "80 %",
+     "80%",
+     "80",
+     "80 pour cent"
+    ],
+    "aff": "$80\\,\\%$",
+    "expl": "$\\dfrac{4}{5}=\\dfrac{80}{100}=80\\,\\%$.",
+    "src": "Cahier Sésamath 5e, D1 série 2 ex. 10"
+   },
+   {
+    "q": "Sur une carte à l’échelle $\\dfrac{1}{100\\,000}$, deux villages sont à $6{,}5$ cm. Quelle est la distance réelle en km ?",
+    "type": "saisie",
+    "rep": [
+     "6,5",
+     "6.5",
+     "6,5 km",
+     "6,5km",
+     "6.5 km",
+     "6.5km"
+    ],
+    "mode": "num",
+    "expl": "$6{,}5\\times100\\,000=650\\,000$ cm $=6{,}5$ km.",
+    "src": "Cahier Sésamath 5e, D1 série 3 ex. 12 b"
+   },
+   {
+    "q": "Une salle mesure $18$ m de long. Quelle est sa longueur sur un plan à l’échelle $\\dfrac{1}{50}$ ? (en cm)",
+    "type": "saisie",
+    "rep": [
+     "36",
+     "36 cm",
+     "36cm"
+    ],
+    "mode": "num",
+    "expl": "$18$ m $=1\\,800$ cm et $1\\,800\\div50=36$ cm.",
+    "src": "Pi 5e D1, cours 4.1 ; Cahier Sésamath 5e, D1 série 3 ex. 12 a"
+   },
+   {
+    "q": "Sur un plan à l’échelle $\\dfrac{1}{100}$, une pièce mesure $8$ cm de long. Quelle est sa longueur réelle en m ?",
+    "type": "saisie",
+    "rep": [
+     "8",
+     "8 m",
+     "8m"
+    ],
+    "mode": "num",
+    "expl": "$8\\times100=800$ cm $=8$ m.",
+    "src": "Pi 5e D1, DM 1 ex. 4 ; Cahier Sésamath 5e, D1 série 4 ex. 3"
+   },
+   {
+    "q": "Un cycliste parcourt $24$ km en $30$ min. Quelle est sa vitesse moyenne en km/h ?",
+    "type": "saisie",
+    "rep": [
+     "48",
+     "48 km/h",
+     "48km/h",
+     "48 km par heure",
+     "48km par heure"
+    ],
+    "mode": "num",
+    "expl": "En $1$ h (deux fois $30$ min), il parcourt $2\\times24=48$ km : $48$ km/h.",
+    "src": "Pi 5e D1, cours 4.2 ; Cahier Sésamath 5e, D1 série 3 ex. 9 a"
+   },
+   {
+    "q": "Un cycliste parcourt $4$ km en $10$ min. Quelle est sa vitesse moyenne en km/h ?",
+    "type": "saisie",
+    "rep": [
+     "24",
+     "24 km/h",
+     "24km/h",
+     "24 km par heure",
+     "24km par heure"
+    ],
+    "mode": "num",
+    "expl": "En $60$ min (six fois $10$ min) : $6\\times4=24$ km, soit $24$ km/h.",
+    "src": "Cahier Sésamath 5e, D1 série 4 ex. 9 f"
+   },
+   {
+    "q": "Une automobile roule à $85$ km/h. Quelle distance parcourt-elle en $3$ h ? (en km)",
+    "type": "saisie",
+    "rep": [
+     "255",
+     "255 km",
+     "255km"
+    ],
+    "mode": "num",
+    "expl": "$85\\times3=255$ km.",
+    "src": "Pi 5e D1, DM 1 ex. 1 ; Cahier Sésamath 5e, D1 série 3 ex. 6"
+   },
+   {
+    "q": "Deux beignets pèsent $300$ g. Combien pèsent $5$ beignets identiques ? (en g)",
+    "type": "saisie",
+    "rep": [
+     "750",
+     "750 g",
+     "750g"
+    ],
+    "mode": "num",
+    "expl": "Un beignet : $150$ g ; $5\\times150=750$ g.",
+    "src": "Cahier Sésamath 5e, D1 série 4 ex. 1"
+   },
+   {
+    "q": "Sur une carte, $5$ cm représentent $15$ km. Combien de km représente $1$ cm ?",
+    "type": "saisie",
+    "rep": [
+     "3",
+     "3 km",
+     "3km"
+    ],
+    "mode": "num",
+    "expl": "$15\\div5=3$ km.",
+    "src": "Cahier Sésamath 5e, D1 série 4 ex. 4"
+   },
+   {
+    "q": "$4$ tickets coûtent $6$ € et $10$ tickets coûtent $12$ €. Le prix est-il proportionnel au nombre de tickets ?",
+    "type": "choix",
+    "choix": [
+     "oui",
+     "non"
+    ],
+    "bonne": 1,
+    "expl": "$6\\div4=1{,}50$ € et $12\\div10=1{,}20$ € : les prix unitaires diffèrent.",
+    "src": "Cahier Sésamath 5e, D1 série 3 ex. 1"
+   },
+   {
+    "q": "Le périmètre d’un carré est-il proportionnel à la longueur de son côté ?",
+    "type": "choix",
+    "choix": [
+     "oui",
+     "non"
+    ],
+    "bonne": 0,
+    "expl": "Le périmètre est toujours égal à $4$ fois le côté.",
+    "src": "Cahier Sésamath 5e, D1 série 1 ex. 12 a"
+   },
+   {
+    "q": "L’aire d’un carré est-elle proportionnelle à la longueur de son côté ?",
+    "type": "choix",
+    "choix": [
+     "oui",
+     "non"
+    ],
+    "bonne": 1,
+    "expl": "Côté $2$ : aire $4$ ; côté $3$ : aire $9$. $4\\div2=2$ mais $9\\div3=3$.",
+    "src": "Cahier Sésamath 5e, D1 série 1 ex. 12 b"
+   },
+   {
+    "q": "Des points alignés sur une droite qui ne passe pas par l’origine représentent-ils une situation de proportionnalité ?",
+    "type": "choix",
+    "choix": [
+     "oui",
+     "non"
+    ],
+    "bonne": 1,
+    "expl": "Il faut des points alignés avec l’origine du repère.",
+    "src": "Pi 5e D1, cours 5.1"
+   },
+   {
+    "q": "Des points alignés sur une droite qui passe par l’origine représentent-ils une situation de proportionnalité ?",
+    "type": "choix",
+    "choix": [
+     "oui",
+     "non"
+    ],
+    "bonne": 0,
+    "expl": "C’est la propriété graphique de la proportionnalité.",
+    "src": "Pi 5e D1, cours 5.1"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Deux grandeurs sont proportionnelles quand :",
+    "choix": [
+     "on obtient les valeurs de l’une en multipliant celles de l’autre par un même nombre",
+     "elles augmentent toutes les deux",
+     "on obtient les valeurs de l’une en ajoutant un même nombre à celles de l’autre",
+     "leurs valeurs sont égales"
+    ],
+    "bonne": 0,
+    "expl": "Ce même nombre est le coefficient de proportionnalité.",
+    "src": "Pi 5e D1, cours 1.1"
+   },
+   {
+    "q": "Le tableau : $1$ séance → $8$ € ; $4$ séances → $32$ € ; $14$ séances → $112$ €. Quel est le coefficient de proportionnalité ?",
+    "choix": [
+     "$8$",
+     "$4$",
+     "$14$",
+     "$32$"
+    ],
+    "bonne": 0,
+    "expl": "$8\\div1=32\\div4=112\\div14=8$.",
+    "src": "Pi 5e D1, cours 1.1 ; Cahier Sésamath 5e, D1 série 1 ex. 1"
+   },
+   {
+    "q": "$4$ yaourts : $1{,}70$ € ; $8$ yaourts : $3{,}40$ € ; $16$ yaourts : $6{,}20$ €. Le prix est-il proportionnel ?",
+    "choix": [
+     "Non, car $3{,}40\\times2=6{,}80$ et non $6{,}20$",
+     "Oui, car le prix augmente",
+     "Oui, car $1{,}70\\times2=3{,}40$",
+     "On ne peut pas savoir sans le prix d’un yaourt"
+    ],
+    "bonne": 0,
+    "expl": "Un seul rapport faux suffit pour dire « non ».",
+    "src": "Pi 5e D1, cours 1.1 ; Cahier Sésamath 5e, D1 série 1 ex. 8"
+   },
+   {
+    "q": "Quelle situation est une situation de proportionnalité ?",
+    "choix": [
+     "Le prix payé et la masse de pommes à $2$ € le kg",
+     "La taille d’un enfant et son âge",
+     "La pointure et l’âge",
+     "Le prix avec un abonnement de $10$ € plus $5{,}80$ € la place"
+    ],
+    "bonne": 0,
+    "expl": "Le prix des pommes est toujours $2$ fois la masse.",
+    "src": "Pi 5e D1, cours 1.1"
+   },
+   {
+    "q": "Mathieu marque $2$ buts en $45$ minutes. Combien en $90$ minutes ?",
+    "choix": [
+     "On ne peut pas savoir",
+     "$4$",
+     "$2$",
+     "$45$"
+    ],
+    "bonne": 0,
+    "expl": "Le nombre de buts n’est pas proportionnel au temps de jeu.",
+    "src": "Cahier Sésamath 5e, D1 série 1 ex. 7"
+   },
+   {
+    "q": "Prendre $20\\,\\%$ d’une quantité, c’est la multiplier par :",
+    "choix": [
+     "$0{,}2$",
+     "$20$",
+     "$0{,}02$",
+     "$2$"
+    ],
+    "bonne": 0,
+    "expl": "$20\\,\\%=\\dfrac{20}{100}=0{,}2$.",
+    "src": "Pi 5e D1, cours 3.1"
+   },
+   {
+    "q": "$40$ foyers sur $200$ ont des panneaux solaires. Quel pourcentage ?",
+    "choix": [
+     "$20\\,\\%$",
+     "$40\\,\\%$",
+     "$5\\,\\%$",
+     "$80\\,\\%$"
+    ],
+    "bonne": 0,
+    "expl": "De $200$ à $100$, on divise par $2$ : $40\\div2=20$.",
+    "src": "Pi 5e D1, cours 3.1"
+   },
+   {
+    "q": "Marcel réussit $102$ tirs sur $120$, Simon $64$ sur $80$. Qui a le meilleur pourcentage de réussite ?",
+    "choix": [
+     "Marcel ($85\\,\\%$)",
+     "Simon ($80\\,\\%$)",
+     "Marcel, car il a réussi plus de tirs",
+     "Ils sont à égalité"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{102}{120}=0{,}85$ et $\\dfrac{64}{80}=0{,}8$.",
+    "src": "Cahier Sésamath 5e, D1 série 2 ex. 11"
+   },
+   {
+    "q": "Une échelle de $\\dfrac{1}{25\\,000}$ signifie que $1$ cm sur la carte représente :",
+    "choix": [
+     "$250$ m",
+     "$25$ m",
+     "$2{,}5$ km",
+     "$25$ km"
+    ],
+    "bonne": 0,
+    "expl": "$25\\,000$ cm $=250$ m.",
+    "src": "Pi 5e D1, cours 4.1"
+   },
+   {
+    "q": "L’échelle d’un plan est :",
+    "choix": [
+     "la longueur sur le plan divisée par la longueur réelle, dans la même unité",
+     "la longueur réelle divisée par la longueur sur le plan",
+     "la longueur sur le plan en cm",
+     "la différence entre la longueur réelle et celle du plan"
+    ],
+    "bonne": 0,
+    "expl": "Longueur sur le plan $=$ longueur réelle $\\times$ échelle.",
+    "src": "Pi 5e D1, cours 4.1"
+   },
+   {
+    "q": "Une porte de $90$ cm est représentée par $1{,}2$ cm sur un plan. Quelle est l’échelle ?",
+    "choix": [
+     "$\\dfrac{1}{75}$",
+     "$\\dfrac{1}{90}$",
+     "$\\dfrac{1}{108}$",
+     "$\\dfrac{1}{12}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{1{,}2}{90}=\\dfrac{12}{900}=\\dfrac{1}{75}$.",
+    "src": "Cahier Sésamath 5e, D1 série 4 ex. 6"
+   },
+   {
+    "q": "À vitesse constante, la distance parcourue est :",
+    "choix": [
+     "proportionnelle à la durée",
+     "toujours égale à la vitesse",
+     "proportionnelle à la vitesse au carré",
+     "indépendante de la durée"
+    ],
+    "bonne": 0,
+    "expl": "Distance $=$ durée $\\times$ vitesse.",
+    "src": "Pi 5e D1, cours 4.2"
+   },
+   {
+    "q": "Graphiquement, une situation de proportionnalité se reconnaît à :",
+    "choix": [
+     "des points alignés sur une droite qui passe par l’origine",
+     "des points alignés sur n’importe quelle droite",
+     "une courbe qui monte",
+     "des points au-dessus de l’axe des abscisses"
+    ],
+    "bonne": 0,
+    "expl": "Propriété du cours.",
+    "src": "Pi 5e D1, cours 5.1"
+   },
+   {
+    "q": "Un rectangle de $4$ cm sur $3$ cm est agrandi $1{,}5$ fois. Quelles sont ses nouvelles dimensions ?",
+    "choix": [
+     "$6$ cm sur $4{,}5$ cm",
+     "$5{,}5$ cm sur $4{,}5$ cm",
+     "$6$ cm sur $4$ cm",
+     "$8$ cm sur $6$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$4\\times1{,}5=6$ et $3\\times1{,}5=4{,}5$.",
+    "src": "Cahier Sésamath 5e, D1 série 1 ex. 11"
+   },
+   {
+    "q": "Marque A : $2{,}04$ € pour $1{,}5$ L. Marque B : $2{,}69$ € pour $2$ L. Laquelle est la plus chère au litre ?",
+    "choix": [
+     "A ($1{,}36$ € le litre)",
+     "B, car la bouteille coûte plus cher",
+     "B ($1{,}345$ € le litre)",
+     "Elles ont le même prix au litre"
+    ],
+    "bonne": 0,
+    "expl": "A : $2{,}04\\div1{,}5=1{,}36$ ; B : $2{,}69\\div2=1{,}345$.",
+    "src": "Cahier Sésamath 5e, D1 série 3 ex. 10"
+   },
+   {
+    "q": "Le blé donne $80\\,\\%$ de sa masse en farine. Quelle masse de blé faut-il pour $480$ g de farine ?",
+    "choix": [
+     "$600$ g",
+     "$384$ g",
+     "$560$ g",
+     "$400$ g"
+    ],
+    "bonne": 0,
+    "expl": "$480\\div0{,}8=600$ g.",
+    "src": "Cahier Sésamath 5e, D1 série 1 ex. 13 c"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Grandeurs proportionnelles",
+    "texte": "Deux grandeurs sont proportionnelles quand on obtient les valeurs de l’une en {{multipliant}} toutes les valeurs de l’autre par un même nombre, appelé le {{coefficient}} de proportionnalité.",
+    "expl": "Pommes à $2$ € le kg : le coefficient est $2$.",
+    "src": "Pi 5e D1, cours 1.1"
+   },
+   {
+    "titre": "Vérifier",
+    "texte": "Pour vérifier une proportionnalité, je calcule les quotients. S’ils sont tous {{égaux|egaux}}, les grandeurs sont proportionnelles. Si un seul est {{différent|different}}, elles ne le sont pas.",
+    "expl": "Cinéma : $8\\div1=32\\div4=112\\div14=8$.",
+    "src": "Pi 5e D1, cours 1.1"
+   },
+   {
+    "titre": "Retour à l’unité",
+    "texte": "Une peinture couvre $15$ m² avec $5$ L. Avec $1$ L, elle couvre {{3|trois}} m², donc avec $13$ L, elle couvre {{39}} m².",
+    "expl": "On divise d’abord par $5$, puis on multiplie par $13$.",
+    "src": "Cahier Sésamath 5e, D1 série 1 ex. 5"
+   },
+   {
+    "titre": "Linéarité additive",
+    "texte": "$5$ baguettes coûtent $4{,}25$ € et $7$ baguettes $5{,}95$ €. Comme $12=5+7$, $12$ baguettes coûtent {{10,20|10,2|10.20|10.2}} €.",
+    "expl": "On additionne les deux colonnes du tableau.",
+    "src": "Pi 5e D1, cours 2.1"
+   },
+   {
+    "titre": "Pourcentage",
+    "texte": "Un pourcentage traduit une situation de proportionnalité où la quantité totale est ramenée à {{100|cent}}. Prendre $60\\,\\%$ d’une quantité, c’est la multiplier par {{0,6|0.6|60/100|0,60}}.",
+    "expl": "$60\\,\\%$ de $8\\,500$ L : $5\\,100$ L.",
+    "src": "Pi 5e D1, cours 3.1"
+   },
+   {
+    "titre": "Échelle",
+    "texte": "Sur un plan, la longueur sur le plan est égale à la longueur {{réelle|reelle}} multipliée par l’{{échelle|echelle}}, les deux longueurs étant dans la même unité.",
+    "expl": "À l’échelle $\\dfrac{1}{50}$, $18$ m deviennent $36$ cm.",
+    "src": "Pi 5e D1, cours 4.1"
+   },
+   {
+    "titre": "Vitesse",
+    "texte": "À vitesse constante, la distance parcourue est {{proportionnelle|proportionelle}} à la durée. Le coefficient est la {{vitesse}}. Un cycliste qui parcourt $24$ km en $30$ min roule à {{48}} km/h.",
+    "expl": "$24\\times2=48$ km en $1$ h.",
+    "src": "Pi 5e D1, cours 4.2"
+   },
+   {
+    "titre": "Graphique",
+    "texte": "Deux grandeurs proportionnelles sont représentées par des points {{alignés|alignes}} sur une droite qui passe par l’{{origine}} du repère.",
+    "expl": "Une droite qui ne passe pas par l’origine ne convient pas.",
+    "src": "Pi 5e D1, cours 5.1"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Une canette à $0{,}65$ € est taxée à $20\\,\\%$ (TVA). Quel est le prix affiché ?",
+    "choix": [
+     "$0{,}78$ €",
+     "$0{,}85$ €",
+     "$0{,}13$ €",
+     "$0{,}67$ €"
+    ],
+    "bonne": 0,
+    "expl": "TVA : $0{,}2\\times0{,}65=0{,}13$ € ; prix : $0{,}65+0{,}13=0{,}78$ €.",
+    "src": "Cahier Sésamath 5e, D1 série 2 ex. 12, 1 a"
+   },
+   {
+    "q": "Le FSE paie $40\\,\\%$ d’un voyage dans un collège ; dans un autre, il paie $71$ € sur $180$ €. Lequel participe le plus, en proportion ?",
+    "choix": [
+     "Celui qui paie $40\\,\\%$",
+     "Celui qui paie $71$ € sur $180$ €",
+     "Ils participent autant",
+     "On ne peut pas comparer"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{71}{180}\\approx0{,}394$, soit moins de $40\\,\\%$.",
+    "src": "Cahier Sésamath 5e, D1 série 2 ex. 7 b"
+   },
+   {
+    "q": "Sur $300$ t, on vend un quart en France, $50\\,\\%$ en Europe, $10\\,\\%$ en Amérique et le reste en Asie. Combien en Asie ?",
+    "choix": [
+     "$45$ t",
+     "$15$ t",
+     "$30$ t",
+     "$75$ t"
+    ],
+    "bonne": 0,
+    "expl": "$300-75-150-30=45$ t.",
+    "src": "Cahier Sésamath 5e, D1 série 2 ex. 9"
+   },
+   {
+    "q": "Céline va $3$ fois au cinéma. Tarif C : $10$ € d’abonnement et $5{,}80$ € la place. Combien paie-t-elle ?",
+    "choix": [
+     "$27{,}40$ €",
+     "$17{,}40$ €",
+     "$27$ €",
+     "$47{,}40$ €"
+    ],
+    "bonne": 0,
+    "expl": "$10+3\\times5{,}80=10+17{,}40=27{,}40$ €.",
+    "src": "Cahier Sésamath 5e, D1 série 1 ex. 3 a"
+   },
+   {
+    "q": "Lequel de ces tarifs est proportionnel au nombre de séances ?",
+    "choix": [
+     "$9$ € la séance",
+     "$20$ € par mois, séances illimitées",
+     "$10$ € d’abonnement et $5{,}80$ € la place",
+     "aucun"
+    ],
+    "bonne": 0,
+    "expl": "Avec $9$ € la séance, le prix est toujours $9$ fois le nombre de séances.",
+    "src": "Cahier Sésamath 5e, D1 série 1 ex. 3 b"
+   },
+   {
+    "q": "Les compotes : $4$ pour $1{,}70$ € ; $10$ pour $4{,}25$ € ; $18$ pour $7{,}65$ €. Le prix est-il proportionnel ?",
+    "choix": [
+     "Oui",
+     "Non, car $18$ n’est pas un multiple de $4$",
+     "Non, car $7{,}65$ n’est pas le double de $4{,}25$",
+     "On ne peut pas savoir"
+    ],
+    "bonne": 0,
+    "expl": "$1{,}70\\times2{,}5=4{,}25$ et $4{,}25+1{,}70+1{,}70=7{,}65$.",
+    "src": "Cahier Sésamath 5e, D1 série 3 ex. 3"
+   },
+   {
+    "q": "Justin : $2$ h → $50$ km ; $3$ h → $75$ km ; $5$ h → $110$ km. La distance est-elle proportionnelle à la durée ?",
+    "choix": [
+     "Non",
+     "Oui, le coefficient est $25$",
+     "Oui, le coefficient est $22$",
+     "Oui, car la distance augmente avec la durée"
+    ],
+    "bonne": 0,
+    "expl": "$110\\div5=22$, différent de $25$.",
+    "src": "Cahier Sésamath 5e, D1 série 3 ex. 4"
+   },
+   {
+    "q": "Sur une carte, $0{,}5$ cm représente $2\\,000$ m. Quelle est l’échelle ?",
+    "choix": [
+     "$\\dfrac{1}{400\\,000}$",
+     "$\\dfrac{1}{4\\,000}$",
+     "$\\dfrac{1}{2\\,000}$",
+     "$\\dfrac{1}{200\\,000}$"
+    ],
+    "bonne": 0,
+    "expl": "$1$ cm $\\to4\\,000$ m $=400\\,000$ cm.",
+    "src": "Cahier Sésamath 5e, D1 série 3 ex. 11"
+   },
+   {
+    "q": "Une galerie de $73$ m de long est reproduite à l’échelle $\\dfrac{1}{200}$. Quelle longueur sur la maquette ?",
+    "choix": [
+     "$36{,}5$ cm",
+     "$3{,}65$ cm",
+     "$14\\,600$ cm",
+     "$0{,}365$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$7\\,300$ cm $\\div200=36{,}5$ cm.",
+    "src": "Cahier Sésamath 5e, D1 série 3 ex. 13"
+   },
+   {
+    "q": "À l’échelle $\\dfrac{1}{500\\,000}$, combien de cm sur la carte pour $15$ km ?",
+    "choix": [
+     "$3$ cm",
+     "$30$ cm",
+     "$0{,}3$ cm",
+     "$7{,}5$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$15$ km $=1\\,500\\,000$ cm et $1\\,500\\,000\\div500\\,000=3$.",
+    "src": "Cahier Sésamath 5e, D1 série 4 ex. 2 b"
+   },
+   {
+    "q": "Un horloger dessine un mécanisme avec un coefficient d’agrandissement de $10$. Une pièce de $1{,}2$ cm mesure sur le plan :",
+    "choix": [
+     "$12$ cm",
+     "$0{,}12$ cm",
+     "$11{,}2$ cm",
+     "$1{,}2$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$1{,}2\\times10=12$ cm.",
+    "src": "Cahier Sésamath 5e, D1 série 4 ex. 7 b"
+   },
+   {
+    "q": "Un cycliste parcourt $4$ km en $10$ min. Combien de temps pour $13$ km ?",
+    "choix": [
+     "$32$ min $30$ s",
+     "$32{,}5$ s",
+     "$30$ min",
+     "$35$ min"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}4$ km par minute : $13\\div0{,}4=32{,}5$ min.",
+    "src": "Cahier Sésamath 5e, D1 série 4 ex. 9 c"
+   },
+   {
+    "q": "Louise roule à $2$ km/h et doit encore parcourir $20$ m. Combien de temps lui faut-il ?",
+    "choix": [
+     "$36$ s",
+     "$10$ min",
+     "$10$ s",
+     "$1$ min"
+    ],
+    "bonne": 0,
+    "expl": "$2$ km/h $=2\\,000$ m en $3\\,600$ s ; $20$ m : $\\dfrac{1}{100}$ h $=36$ s.",
+    "src": "Cahier Sésamath 5e, D1 série 4 ex. 8"
+   },
+   {
+    "q": "Le lièvre court à $50$ km/h sur $500$ m ; la tortue, à $2$ km/h, est à $20$ m de l’arrivée. Que se passe-t-il ?",
+    "choix": [
+     "Ils arrivent en même temps",
+     "Le lièvre gagne largement",
+     "La tortue gagne largement",
+     "Le lièvre n’arrive jamais"
+    ],
+    "bonne": 0,
+    "expl": "Chacun met $\\dfrac{1}{100}$ h, soit $36$ s.",
+    "src": "Cahier Sésamath 5e, D1 série 4 ex. 8"
+   },
+   {
+    "q": "$3$ sacs de gazon pour $375$ m², $4$ sacs pour $500$ m². Combien de sacs pour $3\\,875$ m² ?",
+    "choix": [
+     "$31$",
+     "$30$",
+     "$12$",
+     "$32$"
+    ],
+    "bonne": 0,
+    "expl": "Un sac : $125$ m² ; $3\\,875\\div125=31$.",
+    "src": "Cahier Sésamath 5e, D1 série 5 ex. 1"
+   },
+   {
+    "q": "Tarif 1 de location : $30$ € plus $0{,}20$ € par km. Ce tarif est-il proportionnel au kilométrage ?",
+    "choix": [
+     "Non, sa droite ne passe pas par l’origine",
+     "Oui, car c’est une droite",
+     "Oui, le coefficient est $0{,}20$",
+     "Oui, le coefficient est $30$"
+    ],
+    "bonne": 0,
+    "expl": "Avec $0$ km, on paie déjà $30$ € : la droite coupe l’axe des ordonnées en $30$.",
+    "src": "Cahier Sésamath 5e, D1 série 5 ex. 4"
+   },
+   {
+    "q": "La taille de Rémi : $2$ ans → $80$ cm ; $5$ ans → $100$ cm. Sa taille est-elle proportionnelle à son âge ?",
+    "choix": [
+     "Non, car $80\\div2\\neq100\\div5$",
+     "Oui, car il grandit",
+     "Oui, le coefficient est $40$",
+     "Oui, le coefficient est $20$"
+    ],
+    "bonne": 0,
+    "expl": "$80\\div2=40$ mais $100\\div5=20$.",
+    "src": "Cahier Sésamath 5e, D1 série 5 ex. 5"
+   },
+   {
+    "q": "Carottes $0{,}35$ €/kg, tomates $1{,}30$ €/kg, pommes de terre $0{,}40$ €/kg. Combien coûte un plat de $1{,}2$ kg à parts égales ?",
+    "choix": [
+     "$0{,}82$ €",
+     "$2{,}05$ €",
+     "$2{,}46$ €",
+     "$0{,}68$ €"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}4$ kg de chaque : $0{,}14+0{,}52+0{,}16=0{,}82$ €.",
+    "src": "Cahier Sésamath 5e, D1 série 1 ex. 14"
+   },
+   {
+    "q": "$\\dfrac{18}{5}$ est égal à :",
+    "choix": [
+     "$\\dfrac{360}{100}$",
+     "$\\dfrac{36}{100}$",
+     "$\\dfrac{90}{100}$",
+     "$\\dfrac{180}{100}$"
+    ],
+    "bonne": 0,
+    "expl": "On multiplie numérateur et dénominateur par $20$.",
+    "src": "Cahier Sésamath 5e, D1 série 2 ex. 1 d"
+   },
+   {
+    "q": "Le sel représente $0{,}9\\,\\%$ du volume d’un flacon de $2$ L. Quel volume de sel ?",
+    "choix": [
+     "$18$ mL",
+     "$1{,}8$ L",
+     "$0{,}18$ L",
+     "$180$ mL"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{0{,}9}{100}\\times2=0{,}018$ L $=18$ mL.",
+    "src": "Cahier Sésamath 5e, D1 série 2 ex. 3"
+   },
+   {
+    "q": "Nora parcourt $2$ km en $8$ min. Quelle est sa vitesse moyenne ?",
+    "choix": [
+     "$15$ km/h",
+     "$16$ km/h",
+     "$25$ km/h",
+     "$4$ km/h"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}25$ km par min, donc $60\\times0{,}25=15$ km en $1$ h.",
+    "src": "Pi 5e D1, DS blanc 2 ex. 1"
+   }
+  ]
+ }
+}

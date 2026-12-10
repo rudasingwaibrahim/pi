@@ -8,8 +8,14 @@ permalink: /
       <div class="pi-cadre pi-hero__grille">
         <div class="pi-hero__texte">
           <p class="pi-surtitre">Le site du collège · de la 6<sup>e</sup> à la 3<sup>e</sup></p>
-          <h1 class="pi-hero__titre">Les maths du collège, <span class="pi-surligne">à ton rythme</span>.</h1>
+          <h1 class="pi-hero__titre">Les maths du collège, <span class="pi-surligne">à&nbsp;ton rythme</span>.</h1>
           <p class="pi-hero__sous">Des cours clairs, des exercices qui montent en douceur et des jeux pour retenir. Sans compte, rien à installer.</p>
+          <div class="pi-hero__actions">
+            <a class="pi-btn" href="#t-classe">Choisir ma classe</a>
+            <button class="pi-btn pi-btn--ghost" type="button" data-pi-cherche-ouvrir aria-haspopup="dialog">Rechercher une notion</button>
+          </div>
+          {%- comment -%} Reprise : rempli par assets/pi-nav.js avec le dernier chapitre ouvert sur cet appareil (localStorage « pi-dernier »). {%- endcomment %}
+          <p class="pi-reprise" data-pi-reprise hidden><a href="/"><span class="pi-reprise__fleche" aria-hidden="true">›</span><span><small>Reprendre où tu en étais</small><b data-pi-reprise-t></b><small data-pi-reprise-n></small></span></a></p>
         </div>
         <div class="pi-nomi pi-nomi--hero">
           <div class="pi-nomi__perso">{% include pi-nomi.html n=1 %}</div>
@@ -27,7 +33,8 @@ permalink: /
           <a class="pi-classe pi--{{ c.id }}" href="{{ c.url }}">
             <span class="pi-classe__perso">{% include pi-nomi.html n=forloop.index %}</span>
             <span class="pi-classe__nom">{{ c.nom }}</span>
-            <span class="pi-classe__meta">{{ _p.chapitres | size }} chapitres · en préparation</span>
+            {%- assign _prets = 0 -%}{%- for ch in _p.chapitres -%}{%- if ch.url -%}{%- assign _prets = _prets | plus: 1 -%}{%- endif -%}{%- endfor %}
+            <span class="pi-classe__meta">{% if _prets == _p.chapitres.size %}{{ _prets }} chapitres prêts{% elsif _prets > 0 %}{{ _prets }} chapitres prêts sur {{ _p.chapitres | size }}{% else %}{{ _p.chapitres | size }} chapitres · en préparation{% endif %}</span>
           </a>
         </li>
         {%- endfor %}
@@ -39,10 +46,29 @@ permalink: /
       {% include pi-etapes.html %}
     </section>
 
+    <section class="pi-cadre pi-section" aria-labelledby="t-amis">
+      <h2 class="pi-h2" id="t-amis">Les amis de Nomi</h2>
+      <p class="pi-amis__intro">Dans chaque chapitre, un ami de Nomi t’accompagne. Chacun a son domaine.</p>
+      <ul class="pi-amis">
+        {%- for a in site.data.amis.personnages %}
+        <li><img src="/assets/amis/{{ a.id }}.svg" alt="" width="120" height="130" loading="lazy"><b>{{ a.nom }}</b><span>{{ a.espece }}</span><span>{{ a.domaine }}</span></li>
+        {%- endfor %}
+      </ul>
+    </section>
+
     <section class="pi-cadre pi-section" aria-labelledby="t-jeux">
       <h2 class="pi-h2" id="t-jeux">Déjà prêt&#8239;: un jeu</h2>
       <a class="pi-jeu" href="https://ibrahim-rudasingwa.fr/sigma-arcade/rally/">
         <img class="pi-jeu__img" src="/assets/images/rally.webp" alt="" width="160" height="90" loading="lazy">
         <span class="pi-jeu__texte"><b>Rally, la course aux tables</b><span>Pilote ta voiture et passe par la bonne porte&#8239;: tes tables de multiplication deviennent automatiques.</span></span>
       </a>
+    </section>
+
+    <section class="pi-cadre pi-section" aria-labelledby="t-lycee">
+      <h2 class="pi-h2" id="t-lycee">Et après le collège&#8239;?</h2>
+      <div class="pi-lycee">
+        <span class="pi-lycee__sigma" aria-hidden="true">Σ</span>
+        <p><b>Σ Sigma, le grand frère de Pi</b>Les maths du lycée, de la Seconde au BTS&#8239;: mêmes quatre étapes, mêmes principes, sans compte.</p>
+        <a class="pi-btn" href="https://ibrahim-rudasingwa.fr/">Aller sur Sigma</a>
+      </div>
     </section>

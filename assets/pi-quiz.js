@@ -5,6 +5,7 @@
    Vanilla, sans dépendance ; KaTeX local (/assets/lib/katex) chargé à la demande.
    Scores gardés sur l'appareil (localStorage « pi-quiz-v1 »), sans compte, rien n'est envoyé.
    QCM final réussi : clé « qf » du chapitre dans « pi-prog » (progression de assets/pi.js), puis événement « pi-prog ».
+   Sons facultatifs : événement document « pi-son » ({ type: 'ok' | 'ko' | 'bravo' }), joué par assets/pi-musique.js si l'élève l'a permis.
    ═══════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -312,6 +313,8 @@
       b.classList.toggle('is-done', !!r);
     });
   }
+  /* Petit son de réussite ou d'erreur : simple événement, aucune dépendance (assets/pi-musique.js l'écoute s'il est chargé). */
+  function son(t) { try { doc.dispatchEvent(new CustomEvent('pi-son', { detail: { type: t } })); } catch (e) {} }
   function gcount(act) {
     var gc = window.goatcounter;
     if (!gc || typeof gc.count !== 'function') return;
@@ -563,6 +566,7 @@
     function finishQ(ok, rep, fb, inp) {
       var q = qs[i];
       answers.push({ q: q, ok: ok, rep: rep });
+      son(ok ? 'ok' : 'ko');
       if (inp) { inp.disabled = true; inp.classList.add(ok ? 'is-ok' : 'is-ko'); var pd = $body.querySelector('.qz-pad'); if (pd) pd.hidden = true; }
       var good = q.type === 'saisie' ? (q.aff || q.rep[0]) : q.choix[q.bonne];
       fb.hidden = false; fb.className = 'qz-fb ' + (ok ? 'qz-fb--ok' : 'qz-fb--ko');
@@ -664,6 +668,7 @@
           }
         });
         good += ok; total += inputs.length; pad.hidden = true;
+        son(ok === inputs.length ? 'ok' : 'ko');
         if (ok < inputs.length) wrong.push({ T: T, ok: ok, n: inputs.length });
         fb.hidden = false; fb.className = 'qz-fb ' + (ok === inputs.length ? 'qz-fb--ok' : 'qz-fb--ko');
         var ph = nomi(ok === inputs.length);
@@ -689,6 +694,7 @@
 
   function bilan(act, score, n, extra, passMsg, record, review, isFinal, passed) {
     setProgress(n, n, 'Bilan');
+    if (isFinal ? passed : n && score / n >= .7) son('bravo');
     var r = n ? score / n : 0;
     var msg = r >= .9 ? 'Excellent' + FI + '! Tu maîtrises ce chapitre.' : r >= .7 ? 'Très bien' + FI + '! Encore un petit effort et tu réussis tout.' :
       r >= .5 ? 'Tu es en bonne voie. Regarde les corrections, puis recommence.' : 'Bel effort' + FI + '! Relis le cours, puis recommence' + FI + ': chaque essai te fait progresser.';

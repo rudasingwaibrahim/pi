@@ -1,0 +1,713 @@
+{
+ "chapitre": 7,
+ "titre": "Transformations géométriques",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Sur une droite graduée, O a pour abscisse $3$ et A pour abscisse $1$. Quelle est l’abscisse du symétrique de A par rapport à O ?",
+    "type": "saisie",
+    "rep": [
+     "5"
+    ],
+    "mode": "num",
+    "expl": "O est le milieu de [AA’] : $3+2=5$.",
+    "src": "Cahier Sésamath 5e, B2 À retenir"
+   },
+   {
+    "q": "O a pour abscisse $0$ et A pour abscisse $-4$. Quelle est l’abscisse du symétrique de A par rapport à O ?",
+    "type": "saisie",
+    "rep": [
+     "4"
+    ],
+    "mode": "num",
+    "expl": "Le symétrique par rapport à l’origine a l’abscisse opposée.",
+    "src": "Cahier Sésamath 5e, B2 À retenir"
+   },
+   {
+    "q": "A a pour abscisse $2$ et son symétrique A’ par rapport à O a pour abscisse $10$. Quelle est l’abscisse de O ?",
+    "type": "saisie",
+    "rep": [
+     "6"
+    ],
+    "mode": "num",
+    "expl": "O est le milieu de [AA’] : $(2+10)\\div2=6$.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 12"
+   },
+   {
+    "q": "Sur un quadrillage, de A à O on fait $3$ carreaux à droite. Combien de carreaux séparent A de son symétrique A’ par rapport à O ?",
+    "type": "saisie",
+    "rep": [
+     "6"
+    ],
+    "mode": "num",
+    "expl": "OA’ = OA : $3+3=6$ carreaux.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 4"
+   },
+   {
+    "q": "[AB] mesure $5$ cm. Combien mesure (en cm) son symétrique par rapport à un point ?",
+    "type": "saisie",
+    "rep": [
+     "5",
+     "5 cm",
+     "5cm"
+    ],
+    "mode": "num",
+    "expl": "La symétrie centrale conserve les longueurs.",
+    "src": "Cahier Sésamath 5e, B2 À retenir"
+   },
+   {
+    "q": "Un angle mesure $87°$. Combien mesure (en degrés) son symétrique par rapport à un point ?",
+    "type": "saisie",
+    "rep": [
+     "87",
+     "87°"
+    ],
+    "mode": "num",
+    "expl": "La symétrie centrale conserve les mesures des angles.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 15 a"
+   },
+   {
+    "q": "Un cercle a pour rayon $4$ cm. Quel est le rayon (en cm) de son symétrique par rapport à un point ?",
+    "type": "saisie",
+    "rep": [
+     "4",
+     "4 cm",
+     "4cm"
+    ],
+    "mode": "num",
+    "expl": "Deux cercles symétriques ont le même rayon.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 15 c"
+   },
+   {
+    "q": "Un triangle a une aire de $6$ cm². Quelle est l’aire (en cm²) de son symétrique par rapport à un point ?",
+    "type": "saisie",
+    "rep": [
+     "6",
+     "6 cm²",
+     "6cm²"
+    ],
+    "mode": "num",
+    "expl": "Deux figures symétriques ont la même aire.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 15 c"
+   },
+   {
+    "q": "Un quadrilatère a un périmètre de $13$ cm. Quel est le périmètre (en cm) de son symétrique par rapport à un point ?",
+    "type": "saisie",
+    "rep": [
+     "13",
+     "13 cm",
+     "13cm"
+    ],
+    "mode": "num",
+    "expl": "Deux figures symétriques ont le même périmètre.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 15"
+   },
+   {
+    "q": "Une rosace régulière a $4$ pétales. Combien a-t-elle d’axes de symétrie ?",
+    "type": "saisie",
+    "rep": [
+     "4"
+    ],
+    "mode": "num",
+    "expl": "$2$ axes passent par deux pétales opposés, $2$ passent entre deux pétales voisins : $4$ axes au total.",
+    "src": "Cahier Sésamath 5e, B2 série 3 ex. 2 a"
+   },
+   {
+    "q": "Une rosace régulière a $5$ pétales. Combien a-t-elle d’axes de symétrie ?",
+    "type": "saisie",
+    "rep": [
+     "5"
+    ],
+    "mode": "num",
+    "expl": "Chaque axe passe par un pétale et entre les deux pétales opposés.",
+    "src": "Cahier Sésamath 5e, B2 série 3 ex. 2"
+   },
+   {
+    "q": "La rosace mérovingienne a $6$ pétales. Combien a-t-elle d’axes de symétrie ?",
+    "type": "saisie",
+    "rep": [
+     "6"
+    ],
+    "mode": "num",
+    "expl": "$3$ axes passent par des pointes de pétales, $3$ passent entre les pétales.",
+    "src": "Cahier Sésamath 5e, B2 série 3 ex. 1"
+   },
+   {
+    "q": "M, A, T, H, E, N, P, O, C sont régulièrement espacés dans cet ordre. Quel est le symétrique de H par rapport à N ?",
+    "type": "saisie",
+    "rep": [
+     "O"
+    ],
+    "expl": "H est $2$ intervalles avant N, donc son symétrique est $2$ intervalles après : O.",
+    "src": "Cahier Sésamath 5e, B2 série 1 ex. 1 c"
+   },
+   {
+    "q": "Même droite : quel point est le centre de la symétrie qui transforme T en C ?",
+    "type": "saisie",
+    "rep": [
+     "N"
+    ],
+    "expl": "N est le milieu de [TC].",
+    "src": "Cahier Sésamath 5e, B2 série 1 ex. 1 d"
+   },
+   {
+    "q": "Dans un quadrillage $5\\times5$ de lettres (A B C D E sur la première ligne, F à J sur la deuxième, etc.), quelle est l’image de H par la symétrie de centre N ?",
+    "type": "saisie",
+    "rep": [
+     "T"
+    ],
+    "expl": "De H à N : $1$ à droite, $1$ en bas ; on refait ce déplacement depuis N.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 3 a"
+   },
+   {
+    "q": "Même quadrillage : quelle est l’image de U par la symétrie de centre R ?",
+    "type": "saisie",
+    "rep": [
+     "O"
+    ],
+    "expl": "De U à R : $2$ à droite, $1$ en haut ; depuis R, on arrive en O.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 3 b"
+   },
+   {
+    "q": "Même quadrillage : quelle est l’image de D par la symétrie de centre M ?",
+    "type": "saisie",
+    "rep": [
+     "V"
+    ],
+    "expl": "M est au centre : D (en haut, 4e colonne) va en V (en bas, 2e colonne).",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 3 d"
+   },
+   {
+    "q": "Dans un repère, A$(1\\,;\\,3)$ et C$(3\\,;\\,4)$. Quelle est l’abscisse du symétrique D de A par rapport à C ?",
+    "type": "saisie",
+    "rep": [
+     "5"
+    ],
+    "mode": "num",
+    "expl": "De A à C, l’abscisse augmente de $2$ ; de C à D aussi : $3+2=5$.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 4"
+   },
+   {
+    "q": "Même figure : quelle est l’ordonnée de D ?",
+    "type": "saisie",
+    "rep": [
+     "5"
+    ],
+    "mode": "num",
+    "expl": "De A à C, l’ordonnée augmente de $1$ ; donc $4+1=5$.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 4"
+   },
+   {
+    "q": "Les diagonales d’un quadrilatère se coupent en I avec CI = $1{,}4$ cm et IU = $1{,}5$ cm. Est-ce un parallélogramme (oui ou non) ?",
+    "type": "saisie",
+    "rep": [
+     "non"
+    ],
+    "expl": "I n’est pas le milieu de [CU] : les diagonales n’ont pas le même milieu.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 14"
+   },
+   {
+    "q": "Le symétrique d’un point par rapport à une droite se construit avec…",
+    "type": "choix",
+    "choix": [
+     "l’équerre et le compas",
+     "le rapporteur seulement"
+    ],
+    "bonne": 0,
+    "expl": "Perpendiculaire à l’équerre, report de distance au compas.",
+    "src": "Cahier Sésamath 5e, B2 série 1 ex. 6"
+   },
+   {
+    "q": "Deux droites symétriques par rapport à un point sont…",
+    "type": "choix",
+    "choix": [
+     "sécantes",
+     "parallèles"
+    ],
+    "bonne": 1,
+    "expl": "La symétrie centrale transforme une droite en une droite parallèle.",
+    "src": "Cahier Sésamath 5e, B2 À retenir"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "A’ est le symétrique de A par rapport au point O signifie que…",
+    "choix": [
+     "O est le milieu de [AA’]",
+     "OA’ = 2OA",
+     "(AA’) est perpendiculaire en O à une droite",
+     "A, O et A’ forment un triangle"
+    ],
+    "bonne": 0,
+    "expl": "Définition du cours.",
+    "src": "Cahier Sésamath 5e, B2 À retenir"
+   },
+   {
+    "q": "La symétrie centrale de centre O, c’est…",
+    "choix": [
+     "un demi-tour autour de O",
+     "un pliage le long d’une droite passant par O",
+     "un quart de tour autour de O",
+     "un tour complet autour de O"
+    ],
+    "bonne": 0,
+    "expl": "Les deux figures se superposent après un demi-tour.",
+    "src": "Cahier Sésamath 5e, B2 À retenir"
+   },
+   {
+    "q": "Le symétrique de [AC] par rapport à un point B est…",
+    "choix": [
+     "un segment parallèle à [AC] et de même longueur",
+     "un segment perpendiculaire à [AC]",
+     "un segment deux fois plus long",
+     "le segment [AC] lui-même"
+    ],
+    "bonne": 0,
+    "expl": "Longueurs conservées, droites parallèles.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 10"
+   },
+   {
+    "q": "Pour construire le symétrique de A par rapport à O avec le compas seul (la droite (AO) étant tracée), on…",
+    "choix": [
+     "reporte la longueur OA de l’autre côté de O",
+     "trace le cercle de centre A passant par O",
+     "trace la perpendiculaire à (AO) en O",
+     "reporte la longueur OA du même côté que A"
+    ],
+    "bonne": 0,
+    "expl": "O doit être le milieu de [AA’].",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 8"
+   },
+   {
+    "q": "Avec deux symétries axiales d’axes perpendiculaires (d$_1$) et (d$_2$), on passe d’une figure à…",
+    "choix": [
+     "sa symétrique par rapport au point d’intersection des axes",
+     "une figure deux fois plus grande",
+     "sa symétrique par rapport à (d$_1$)",
+     "la même figure, sans changement"
+    ],
+    "bonne": 0,
+    "expl": "Le triangle 1 et le triangle 3 se correspondent par un demi-tour.",
+    "src": "Cahier Sésamath 5e, B2 série 1 ex. 2"
+   },
+   {
+    "q": "Quelle est l’image du triangle QUV par la symétrie de centre R (quadrillage de lettres A à Y) ?",
+    "choix": [
+     "SON",
+     "SNO",
+     "TON",
+     "QUV"
+    ],
+    "bonne": 0,
+    "expl": "Q donne S, U donne O, V donne N.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 3 b"
+   },
+   {
+    "q": "Quelle est l’image du segment [HR] par la symétrie de centre N ?",
+    "choix": [
+     "[TJ]",
+     "[HR]",
+     "[ST]",
+     "[IO]"
+    ],
+    "bonne": 0,
+    "expl": "H donne T et R donne J.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 3 a"
+   },
+   {
+    "q": "La symétrie centrale ne conserve pas…",
+    "choix": [
+     "la position des figures",
+     "les longueurs",
+     "les angles",
+     "les aires"
+    ],
+    "bonne": 0,
+    "expl": "Elle déplace les figures, mais conserve longueurs, angles, aires, alignement et parallélisme.",
+    "src": "Cahier Sésamath 5e, B2 À retenir"
+   },
+   {
+    "q": "Si trois points sont alignés, leurs symétriques par rapport à un point sont…",
+    "choix": [
+     "alignés",
+     "sur un cercle",
+     "les sommets d’un triangle",
+     "confondus"
+    ],
+    "bonne": 0,
+    "expl": "La symétrie centrale conserve l’alignement.",
+    "src": "Cahier Sésamath 5e, B2 À retenir"
+   },
+   {
+    "q": "Un point O est centre de symétrie d’une figure lorsque…",
+    "choix": [
+     "la figure est sa propre image par la symétrie de centre O",
+     "O est un sommet de la figure",
+     "O est sur un axe de symétrie",
+     "la figure est un cercle de centre O"
+    ],
+    "bonne": 0,
+    "expl": "Définition du cours.",
+    "src": "Cahier Sésamath 5e, B2 À retenir"
+   },
+   {
+    "q": "Dans le parallélogramme LION de centre R, l’image de I par la symétrie de centre R est…",
+    "choix": [
+     "N",
+     "L",
+     "O",
+     "R"
+    ],
+    "bonne": 0,
+    "expl": "R est le milieu de la diagonale [IN].",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 13"
+   },
+   {
+    "q": "Dans le parallélogramme LION de centre R, l’image du segment [IL] est…",
+    "choix": [
+     "[NO]",
+     "[LO]",
+     "[IN]",
+     "[IO]"
+    ],
+    "bonne": 0,
+    "expl": "I donne N et L donne O.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 13 b"
+   },
+   {
+    "q": "Pour placer le centre O de la symétrie qui envoie A sur B, avec une règle graduée…",
+    "choix": [
+     "je place le milieu de [AB]",
+     "je trace la perpendiculaire à (AB) en A",
+     "je prolonge [AB] de sa longueur",
+     "je place O au hasard sur (AB)"
+    ],
+    "bonne": 0,
+    "expl": "O est le milieu de [AB].",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 12"
+   },
+   {
+    "q": "Antoine a obtenu, comme symétrique d’un carré de $3$ cm de côté, un carré de $2$ cm de côté. Sa construction est…",
+    "choix": [
+     "fausse : les longueurs doivent être conservées",
+     "juste",
+     "juste si le centre est un sommet",
+     "fausse : il fallait un rectangle"
+    ],
+    "bonne": 0,
+    "expl": "Le symétrique d’un carré est un carré de même côté.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 7 b"
+   },
+   {
+    "q": "Une rosace régulière à $3$ pétales…",
+    "choix": [
+     "a $3$ axes et pas de centre de symétrie",
+     "a $6$ axes et un centre",
+     "a $3$ axes et un centre",
+     "n’a aucun axe"
+    ],
+    "bonne": 0,
+    "expl": "Nombre impair de pétales : pas de centre de symétrie.",
+    "src": "Cahier Sésamath 5e, B2 série 3 ex. 2 b"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Symétrie axiale",
+    "texte": "Le symétrique de A par rapport à la droite (d) est le point A’ tel que (d) soit la {{médiatrice|mediatrice}} du segment [AA’].",
+    "expl": "(d) est perpendiculaire à [AA’] et passe par son milieu.",
+    "src": "Cours B2 §1.1 (Cahier Sésamath 5e, B2 série 1)"
+   },
+   {
+    "titre": "Demi-tour",
+    "texte": "Deux figures sont symétriques par rapport à un point O lorsqu’elles se superposent en effectuant un {{demi-tour|demi tour}} autour de O. On parle de symétrie {{centrale}}.",
+    "expl": "O est le centre de la symétrie.",
+    "src": "Cours B2 §2.1 (Cahier Sésamath 5e, B2 À retenir)"
+   },
+   {
+    "titre": "Symétrique d’un point",
+    "texte": "A’ est le symétrique de A par rapport à O lorsque O est le {{milieu}} du segment [AA’]. Le point O est son propre {{symétrique|symetrique}}.",
+    "expl": "On dit aussi que A’ est l’image de A.",
+    "src": "Cours B2 §2.1 (Cahier Sésamath 5e, B2 À retenir)"
+   },
+   {
+    "titre": "Propriétés",
+    "texte": "La symétrie centrale conserve les {{longueurs}}, les aires, les mesures d’{{angles}}, l’alignement et le parallélisme.",
+    "expl": "Deux figures symétriques ont même périmètre et même aire.",
+    "src": "Cours B2 §3.1 (Cahier Sésamath 5e, B2 À retenir)"
+   },
+   {
+    "titre": "Droites et cercles",
+    "texte": "Deux droites symétriques par rapport à un point sont {{parallèles|paralleles}}. Deux cercles symétriques par rapport à un point ont le même {{rayon}}.",
+    "expl": "Conséquences des propriétés de conservation.",
+    "src": "Cours B2 §3.1 (Cahier Sésamath 5e, B2 À retenir)"
+   },
+   {
+    "titre": "Centre de symétrie",
+    "texte": "Un point O est {{centre}} de symétrie d’une figure si cette figure est sa propre image par la symétrie de centre O. Le centre de symétrie d’un parallélogramme est le point d’intersection de ses {{diagonales}}.",
+    "expl": "Chaque sommet a pour symétrique le sommet opposé.",
+    "src": "Cours B2 §3.2 (Cahier Sésamath 5e, B2 À retenir)"
+   },
+   {
+    "titre": "Sur quadrillage",
+    "texte": "De A à O, on fait $3$ carreaux à droite et $2$ vers le bas. Pour aller de O à A’, on fait $3$ carreaux à {{droite}} et $2$ vers le {{bas}}.",
+    "expl": "On refait le même déplacement à partir de O.",
+    "src": "Cours B2 §2.2 (Cahier Sésamath 5e, B2 série 2 ex. 4)"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "E et M sont des points d’une droite où M, A, T, H, E, N, P, O, C sont régulièrement espacés. Le symétrique de M par rapport à T est…",
+    "choix": [
+     "E",
+     "H",
+     "N",
+     "A"
+    ],
+    "bonne": 0,
+    "expl": "T est au milieu de [ME].",
+    "src": "Cahier Sésamath 5e, B2 série 1 ex. 1 a"
+   },
+   {
+    "q": "Sur cette même droite, dans la symétrie de centre N, l’image de E’ (situé deux intervalles après C) est…",
+    "choix": [
+     "M",
+     "A",
+     "T",
+     "H"
+    ],
+    "bonne": 0,
+    "expl": "E’ est $5$ intervalles après N ; son image est $5$ intervalles avant : M.",
+    "src": "Cahier Sésamath 5e, B2 série 1 ex. 1 e"
+   },
+   {
+    "q": "Le triangle 1 a pour sommets $(1\\,;\\,2)$, $(3\\,;\\,3)$ et $(4\\,;\\,1)$. Son symétrique par rapport à l’origine a pour sommets…",
+    "choix": [
+     "$(-1\\,;\\,-2)$, $(-3\\,;\\,-3)$, $(-4\\,;\\,-1)$",
+     "$(1\\,;\\,-2)$, $(3\\,;\\,-3)$, $(4\\,;\\,-1)$",
+     "$(-1\\,;\\,2)$, $(-3\\,;\\,3)$, $(-4\\,;\\,1)$",
+     "$(2\\,;\\,1)$, $(3\\,;\\,3)$, $(1\\,;\\,4)$"
+    ],
+    "bonne": 0,
+    "expl": "Par rapport à l’origine, les deux coordonnées changent de signe.",
+    "src": "Cahier Sésamath 5e, B2 série 1 ex. 2"
+   },
+   {
+    "q": "Quelle est l’image du triangle QUV par la symétrie de centre L ?",
+    "choix": [
+     "GCB",
+     "GBC",
+     "SON",
+     "FAB"
+    ],
+    "bonne": 0,
+    "expl": "Q donne G, U donne C, V donne B.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 3 c"
+   },
+   {
+    "q": "Quelle est l’image du quadrilatère DEJH par la symétrie de centre M ?",
+    "choix": [
+     "VUPR",
+     "UVRP",
+     "VUQR",
+     "DEJH"
+    ],
+    "bonne": 0,
+    "expl": "D donne V, E donne U, J donne P, H donne R.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 3 d"
+   },
+   {
+    "q": "C$(3\\,;\\,4)$ et B$(5\\,;\\,2)$. Le symétrique E de C par rapport à B est…",
+    "choix": [
+     "$\\mathrm{E}(7\\,;\\,0)$",
+     "$\\mathrm{E}(1\\,;\\,6)$",
+     "$\\mathrm{E}(4\\,;\\,3)$",
+     "$\\mathrm{E}(8\\,;\\,6)$"
+    ],
+    "bonne": 0,
+    "expl": "B est le milieu de [CE] : $2\\times5-3=7$ et $2\\times2-4=0$.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 4"
+   },
+   {
+    "q": "K$(1\\,;\\,5)$ et O$(3\\,;\\,4)$. Pour que KLMN soit un parallélogramme de centre O, M est…",
+    "choix": [
+     "$(5\\,;\\,3)$",
+     "$(2\\,;\\,4{,}5)$",
+     "$(5\\,;\\,7)$",
+     "$(-1\\,;\\,6)$"
+    ],
+    "bonne": 0,
+    "expl": "M est le symétrique de K par rapport à O.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 16"
+   },
+   {
+    "q": "ABCD a pour image EFGH par une symétrie centrale (A donne E, B donne F…). Si $\\widehat{\\mathrm{ABD}}=87°$, alors…",
+    "choix": [
+     "$\\widehat{\\mathrm{EFH}}=87°$",
+     "$\\widehat{\\mathrm{EFH}}=93°$",
+     "$\\widehat{\\mathrm{EFH}}=174°$",
+     "on ne peut rien dire"
+    ],
+    "bonne": 0,
+    "expl": "Les mesures d’angles sont conservées ; D donne H.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 15 a"
+   },
+   {
+    "q": "Le cercle de centre K a pour rayon $4$ cm. Son symétrique par rapport à O a pour centre Y. Que vaut YS si S est sur ce nouveau cercle ?",
+    "choix": [
+     "$4$ cm",
+     "$8$ cm",
+     "$2$ cm",
+     "on ne peut pas savoir"
+    ],
+    "bonne": 0,
+    "expl": "Deux cercles symétriques ont le même rayon.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 15 c"
+   },
+   {
+    "q": "Quelle propriété justifie que deux figures symétriques par rapport à un point ont la même aire ?",
+    "choix": [
+     "la symétrie centrale conserve les aires",
+     "la symétrie centrale conserve l’alignement",
+     "la symétrie centrale transforme une droite en une droite parallèle",
+     "deux cercles symétriques ont le même rayon"
+    ],
+    "bonne": 0,
+    "expl": "Deux figures symétriques par rapport à un point ont la même aire et le même périmètre.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 15"
+   },
+   {
+    "q": "Les diagonales de CRUE se coupent en I : RI = IE = $2{,}8$ cm, CI = $1{,}4$ cm et IU = $1{,}5$ cm. CRUE…",
+    "choix": [
+     "n’est pas un parallélogramme",
+     "est un parallélogramme",
+     "est un rectangle",
+     "est un losange"
+    ],
+    "bonne": 0,
+    "expl": "Les diagonales n’ont pas le même milieu.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 14"
+   },
+   {
+    "q": "Les diagonales de PQRS se coupent en I : PI = IR = $2{,}1$ cm et QI = IS = $1{,}6$ cm. PQRS…",
+    "choix": [
+     "est un parallélogramme",
+     "n’est pas un parallélogramme",
+     "est un carré",
+     "est un triangle"
+    ],
+    "bonne": 0,
+    "expl": "I est le milieu des deux diagonales : c’est un centre de symétrie.",
+    "src": "DM 2 ex. 4 (B2 série 2 ex. 14, nombres modifiés)"
+   },
+   {
+    "q": "Gustave a tracé l’image d’un triangle en le « retournant » par rapport à une droite horizontale passant par O. Pour une symétrie de centre O, c’est…",
+    "choix": [
+     "faux : il a fait une symétrie axiale",
+     "juste",
+     "juste si le triangle est isocèle",
+     "faux : il fallait agrandir le triangle"
+    ],
+    "bonne": 0,
+    "expl": "Le demi-tour échange aussi la gauche et la droite.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 7 c"
+   },
+   {
+    "q": "Léna a fait tourner une figure d’un demi-tour autour de O : la bande noire, en bas, est passée en haut. Sa construction est…",
+    "choix": [
+     "juste",
+     "fausse : la bande devait rester en bas",
+     "fausse : la figure devait être plus petite",
+     "fausse : il fallait un quart de tour"
+    ],
+    "bonne": 0,
+    "expl": "Un demi-tour échange le haut et le bas.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 7 d"
+   },
+   {
+    "q": "Pour réaliser un pavage avec un quadrilatère et des symétries centrales, on prend comme centres…",
+    "choix": [
+     "les milieux des côtés",
+     "les sommets",
+     "un point au hasard",
+     "le point d’intersection des diagonales seulement"
+    ],
+    "bonne": 0,
+    "expl": "Le symétrique par rapport au milieu d’un côté partage ce côté avec le quadrilatère de départ.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 19"
+   },
+   {
+    "q": "La rosace mérovingienne (6 pétales)…",
+    "choix": [
+     "a $6$ axes et un centre de symétrie",
+     "a $3$ axes et pas de centre",
+     "a $6$ axes et pas de centre",
+     "a $12$ axes"
+    ],
+    "bonne": 0,
+    "expl": "Nombre pair de pétales : centre de symétrie.",
+    "src": "Cahier Sésamath 5e, B2 série 3 ex. 1"
+   },
+   {
+    "q": "Une rosace régulière à $8$ pétales a…",
+    "choix": [
+     "$8$ axes et un centre de symétrie",
+     "$4$ axes et un centre",
+     "$8$ axes et pas de centre",
+     "$16$ axes"
+    ],
+    "bonne": 0,
+    "expl": "$8$ est pair.",
+    "src": "Cahier Sésamath 5e, B2 série 3 ex. 2 c"
+   },
+   {
+    "q": "Quel nombre de pétales donne une rosace régulière SANS centre de symétrie ?",
+    "choix": [
+     "$5$",
+     "$4$",
+     "$6$",
+     "$8$"
+    ],
+    "bonne": 0,
+    "expl": "Il faut un nombre impair de pétales.",
+    "src": "Cahier Sésamath 5e, B2 série 3 ex. 2"
+   },
+   {
+    "q": "Sur un quadrillage, A$(1\\,;\\,3)$ a pour symétrique A$'(5\\,;\\,1)$ par rapport à O. Les coordonnées de O sont…",
+    "choix": [
+     "$(3\\,;\\,2)$",
+     "$(6\\,;\\,4)$",
+     "$(4\\,;\\,-2)$",
+     "$(2\\,;\\,1)$"
+    ],
+    "bonne": 0,
+    "expl": "O est le milieu de [AA’] : de A à A’, on fait $4$ à droite et $2$ vers le bas ; O est à mi-chemin, soit $2$ à droite et $1$ vers le bas depuis A.",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 12, nombres modifiés"
+   },
+   {
+    "q": "Par la symétrie de centre O, la droite (AB) a pour image (A’B’). Si (AB) est horizontale, (A’B’) est…",
+    "choix": [
+     "horizontale",
+     "verticale",
+     "oblique",
+     "confondue avec (AB) dans tous les cas"
+    ],
+    "bonne": 0,
+    "expl": "(A’B’) est parallèle à (AB).",
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 15 b"
+   }
+  ]
+ }
+}

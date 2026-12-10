@@ -1,0 +1,16 @@
+---
+layout: null
+permalink: /sitemap.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in site.pages %}
+  {%- assign _skip = false -%}
+  {%- if p.sitemap == false or p.layout == nil -%}{%- assign _skip = true -%}{%- endif -%}
+  {%- if p.url contains ".json" or p.url contains ".xml" or p.url contains ".txt" or p.url contains "404" -%}{%- assign _skip = true -%}{%- endif -%}
+  {%- unless _skip %}
+  <url><loc>{{ site.url }}{{ p.url | replace: "index.html", "" }}</loc>{% if p.url == "/" %}<priority>1.0</priority>{% elsif p.niveau and p.chapitre == nil %}<priority>0.9</priority>{% endif %}</url>
+  {%- endunless -%}
+{%- endfor %}
+</urlset>

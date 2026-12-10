@@ -1,0 +1,736 @@
+{
+ "chapitre": 8,
+ "titre": "Angles",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Combien de degrés mesure un angle droit ?",
+    "type": "saisie",
+    "rep": [
+     "90",
+     "90°"
+    ],
+    "mode": "num",
+    "expl": "Un angle droit mesure $90°$.",
+    "src": "Cahier Sésamath 5e, B3 À retenir"
+   },
+   {
+    "q": "Combien de degrés mesure un angle plat ?",
+    "type": "saisie",
+    "rep": [
+     "180",
+     "180°"
+    ],
+    "mode": "num",
+    "expl": "Ses côtés forment une droite : $180°$.",
+    "src": "Cahier Sésamath 5e, B3 À retenir"
+   },
+   {
+    "q": "Combien de degrés mesure un angle plein ?",
+    "type": "saisie",
+    "rep": [
+     "360",
+     "360°"
+    ],
+    "mode": "num",
+    "expl": "Un tour complet : $360°$.",
+    "src": "Cahier Sésamath 5e, B3 série 1 ex. 2 b"
+   },
+   {
+    "q": "Un angle mesure $65°$. Combien mesure (en degrés) son angle supplémentaire ?",
+    "type": "saisie",
+    "rep": [
+     "115",
+     "115°"
+    ],
+    "mode": "num",
+    "expl": "$180-65=115$.",
+    "src": "Cahier Sésamath 5e, B3 série 1 ex. 4"
+   },
+   {
+    "q": "Un angle mesure $35°$. Combien mesure l’angle opposé par le sommet ?",
+    "type": "saisie",
+    "rep": [
+     "35",
+     "35°"
+    ],
+    "mode": "num",
+    "expl": "Deux angles opposés par le sommet ont la même mesure.",
+    "src": "Cahier Sésamath 5e, B3 série 1 ex. 3"
+   },
+   {
+    "q": "La bissectrice d’un angle de $70°$ le partage en deux angles. Combien mesure chacun d’eux ?",
+    "type": "saisie",
+    "rep": [
+     "35",
+     "35°"
+    ],
+    "mode": "num",
+    "expl": "$70\\div2=35$.",
+    "src": "Cahier Sésamath 5e, B3 À retenir"
+   },
+   {
+    "q": "Un angle de l’équerre mesure $30°$, un autre $90°$. Combien mesure le troisième ?",
+    "type": "saisie",
+    "rep": [
+     "60",
+     "60°"
+    ],
+    "mode": "num",
+    "expl": "Équerre $30°$ – $60°$ – $90°$.",
+    "src": "Cahier Sésamath 5e, B3 À retenir (programme)"
+   },
+   {
+    "q": "Deux droites parallèles sont coupées par une sécante. Un angle mesure $72°$. Combien mesure l’angle qui lui est correspondant ?",
+    "type": "saisie",
+    "rep": [
+     "72",
+     "72°"
+    ],
+    "mode": "num",
+    "expl": "Droites parallèles : angles correspondants égaux.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 4"
+   },
+   {
+    "q": "Deux droites parallèles sont coupées par une sécante. Un angle mesure $49°$. Combien mesure l’angle alterne-interne ?",
+    "type": "saisie",
+    "rep": [
+     "49",
+     "49°"
+    ],
+    "mode": "num",
+    "expl": "Droites parallèles : angles alternes-internes égaux.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 5"
+   },
+   {
+    "q": "Avec des parallèles, $\\widehat{\\mathrm{zGt}}=58°$. Combien mesure l’angle $\\widehat{\\mathrm{tGw}}$, qui lui est adjacent et forme avec lui un angle plat ?",
+    "type": "saisie",
+    "rep": [
+     "122",
+     "122°"
+    ],
+    "mode": "num",
+    "expl": "Supplémentaires : $180-58=122$.",
+    "src": "DM 1 ex. 2 (B3 série 2 ex. 4, nombres modifiés)"
+   },
+   {
+    "q": "Les droites (NO) et (LA) sont parallèles, coupées par la sécante (OL), et $\\widehat{\\mathrm{ALR}}=71°$. Combien mesure l’angle alterne-interne $\\widehat{\\mathrm{NOR}}$ ?",
+    "type": "saisie",
+    "rep": [
+     "71",
+     "71°"
+    ],
+    "mode": "num",
+    "expl": "Droites parallèles : angles alternes-internes égaux.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 11 b"
+   },
+   {
+    "q": "$\\widehat{\\mathrm{ADB}}=42°$ et $\\widehat{\\mathrm{CDE}}=67°$ ; A, D, E sont alignés. Combien mesure $\\widehat{\\mathrm{BDC}}$ ?",
+    "type": "saisie",
+    "rep": [
+     "71",
+     "71°"
+    ],
+    "mode": "num",
+    "expl": "Angle plat : $180-42-67=71$.",
+    "src": "DS blanc 2 ex. 2 c (B3 série 2 ex. 6, nombres modifiés)"
+   },
+   {
+    "q": "Un angle mesure $119°$. Combien mesure l’angle adjacent qui forme avec lui un angle plat ?",
+    "type": "saisie",
+    "rep": [
+     "61",
+     "61°"
+    ],
+    "mode": "num",
+    "expl": "$180-119=61$.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 10 a"
+   },
+   {
+    "q": "Deux angles correspondants mesurent $64°$ et $65°$. Les droites sont-elles parallèles (oui ou non) ?",
+    "type": "saisie",
+    "rep": [
+     "non"
+    ],
+    "expl": "Les mesures sont différentes.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 10 c"
+   },
+   {
+    "q": "Deux angles alternes-internes mesurent tous les deux $52°$. Les droites sont-elles parallèles (oui ou non) ?",
+    "type": "saisie",
+    "rep": [
+     "oui"
+    ],
+    "expl": "Alternes-internes de même mesure : droites parallèles.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 7"
+   },
+   {
+    "q": "Deux droites sont perpendiculaires à une même troisième droite. Sont-elles parallèles (oui ou non) ?",
+    "type": "saisie",
+    "rep": [
+     "oui"
+    ],
+    "expl": "C’est le cas particulier du cours.",
+    "src": "Cahier Sésamath 5e, B3 À retenir"
+   },
+   {
+    "q": "Combien de paires d’angles alternes-internes forment deux droites coupées par une sécante ?",
+    "type": "saisie",
+    "rep": [
+     "2",
+     "deux"
+    ],
+    "mode": "num",
+    "expl": "Deux paires, entre les droites.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 1"
+   },
+   {
+    "q": "Combien de paires d’angles correspondants forment deux droites coupées par une sécante ?",
+    "type": "saisie",
+    "rep": [
+     "4",
+     "quatre"
+    ],
+    "mode": "num",
+    "expl": "Quatre paires, une par position.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 2"
+   },
+   {
+    "q": "Combien de paires d’angles opposés par le sommet forment deux droites sécantes ?",
+    "type": "saisie",
+    "rep": [
+     "2",
+     "deux"
+    ],
+    "mode": "num",
+    "expl": "Deux paires.",
+    "src": "Cahier Sésamath 5e, B3 À retenir"
+   },
+   {
+    "q": "$\\widehat{\\mathrm{sFr}}=35°$ et $\\widehat{\\mathrm{rFx}}=90°$ ; $\\widehat{\\mathrm{rFy}}=145°$. Combien mesure $\\widehat{\\mathrm{xFy}}$ ?",
+    "type": "saisie",
+    "rep": [
+     "55",
+     "55°"
+    ],
+    "mode": "num",
+    "expl": "$145-90=55$.",
+    "src": "DM 1 ex. 1 (B3 série 1 ex. 3, mesures ajoutées)"
+   },
+   {
+    "q": "Un angle de $95°$ est…",
+    "type": "choix",
+    "choix": [
+     "aigu",
+     "obtus"
+    ],
+    "bonne": 1,
+    "expl": "Plus grand que $90°$ et plus petit que $180°$ : obtus.",
+    "src": "Cahier Sésamath 5e, B3 série 1 ex. 1"
+   },
+   {
+    "q": "Deux angles adjacents ont…",
+    "type": "choix",
+    "choix": [
+     "le même sommet et un côté commun",
+     "des sommets différents"
+    ],
+    "bonne": 0,
+    "expl": "Définition : même sommet, côté commun, de part et d’autre.",
+    "src": "Cahier Sésamath 5e, B3 série 1 ex. 5"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Un angle de $0°$ est un angle…",
+    "choix": [
+     "nul",
+     "plat",
+     "plein",
+     "aigu"
+    ],
+    "bonne": 0,
+    "expl": "Ses deux côtés sont confondus.",
+    "src": "Cahier Sésamath 5e, B3 série 1 ex. 1"
+   },
+   {
+    "q": "Un angle de $45°$ est…",
+    "choix": [
+     "aigu",
+     "obtus",
+     "droit",
+     "plat"
+    ],
+    "bonne": 0,
+    "expl": "Entre $0°$ et $90°$.",
+    "src": "Cahier Sésamath 5e, B3 série 1 ex. 1"
+   },
+   {
+    "q": "Les angles $\\widehat{\\mathrm{AEB}}$ et $\\widehat{\\mathrm{BDC}}$ sont-ils adjacents ?",
+    "choix": [
+     "Non : ils n’ont pas le même sommet",
+     "Oui : ils ont le point B en commun",
+     "Oui, toujours",
+     "Non : ils sont opposés"
+    ],
+    "bonne": 0,
+    "expl": "Des angles adjacents ont le même sommet.",
+    "src": "Cahier Sésamath 5e, B3 série 1 ex. 5 b"
+   },
+   {
+    "q": "Deux angles opposés par le sommet sont formés par…",
+    "choix": [
+     "deux droites sécantes",
+     "deux droites parallèles",
+     "trois demi-droites quelconques",
+     "un cercle et une droite"
+    ],
+    "bonne": 0,
+    "expl": "Deux droites sécantes définissent deux paires d’angles opposés par le sommet.",
+    "src": "Cahier Sésamath 5e, B3 À retenir"
+   },
+   {
+    "q": "$\\widehat{\\mathrm{zAr}}$ et $\\widehat{\\mathrm{rAt}}$ forment l’angle plat $\\widehat{\\mathrm{zAt}}$. Ils sont…",
+    "choix": [
+     "supplémentaires",
+     "opposés par le sommet",
+     "alternes-internes",
+     "égaux"
+    ],
+    "bonne": 0,
+    "expl": "Leur somme vaut $180°$.",
+    "src": "Cahier Sésamath 5e, B3 série 1 ex. 2"
+   },
+   {
+    "q": "Quel est l’angle opposé par le sommet à l’angle $\\widehat{\\mathrm{xFr}}$ (droites (xt), (ys), (wr)) ?",
+    "choix": [
+     "$\\widehat{\\mathrm{tFw}}$",
+     "$\\widehat{\\mathrm{xFt}}$",
+     "$\\widehat{\\mathrm{rFs}}$",
+     "$\\widehat{\\mathrm{yFr}}$"
+    ],
+    "bonne": 0,
+    "expl": "On prend les demi-droites opposées [Ft) et [Fw).",
+    "src": "Cahier Sésamath 5e, B3 série 1 ex. 3"
+   },
+   {
+    "q": "La bissectrice d’un angle…",
+    "choix": [
+     "le partage en deux angles adjacents de même mesure",
+     "est perpendiculaire à un côté",
+     "passe par le milieu d’un côté",
+     "double l’angle"
+    ],
+    "bonne": 0,
+    "expl": "Définition du cours.",
+    "src": "Cahier Sésamath 5e, B3 À retenir"
+   },
+   {
+    "q": "Deux angles alternes-internes…",
+    "choix": [
+     "n’ont pas le même sommet",
+     "ont le même sommet",
+     "sont adjacents",
+     "sont toujours égaux"
+    ],
+    "bonne": 0,
+    "expl": "Ils ont deux sommets différents, sur chacune des deux droites.",
+    "src": "Cahier Sésamath 5e, B3 À retenir"
+   },
+   {
+    "q": "Deux angles correspondants sont…",
+    "choix": [
+     "du même côté de la sécante",
+     "de part et d’autre de la sécante",
+     "tous les deux entre les droites",
+     "tous les deux à l’extérieur des droites"
+    ],
+    "bonne": 0,
+    "expl": "Un seul des deux est entre les droites.",
+    "src": "Cahier Sésamath 5e, B3 À retenir"
+   },
+   {
+    "q": "La sécante (zt) coupe (wr) en A et (ys) en B ; z est au-dessus, t en dessous, r et s à droite, w et y à gauche. Les angles $\\widehat{\\mathrm{rAt}}$ et $\\widehat{\\mathrm{yBz}}$ sont…",
+    "choix": [
+     "alternes-internes",
+     "correspondants",
+     "opposés par le sommet",
+     "adjacents"
+    ],
+    "bonne": 0,
+    "expl": "Entre les droites, de part et d’autre de la sécante.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 3 a"
+   },
+   {
+    "q": "La sécante (zt) coupe (wr) en A et (ys) en B ; z est au-dessus, t en dessous, r et s à droite, w et y à gauche. Les angles $\\widehat{\\mathrm{zAr}}$ et $\\widehat{\\mathrm{zBs}}$ sont…",
+    "choix": [
+     "correspondants",
+     "alternes-internes",
+     "opposés par le sommet",
+     "supplémentaires"
+    ],
+    "bonne": 0,
+    "expl": "Même côté de la sécante, un seul entre les droites.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 3"
+   },
+   {
+    "q": "(vt) // (uy) ; la sécante (zw) coupe (vt) en G et $\\widehat{\\mathrm{zGt}}=72°$. Combien mesure $\\widehat{\\mathrm{vGw}}$ ?",
+    "choix": [
+     "$72°$",
+     "$108°$",
+     "$18°$",
+     "$144°$"
+    ],
+    "bonne": 0,
+    "expl": "Opposé par le sommet à $\\widehat{\\mathrm{zGt}}$.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 4"
+   },
+   {
+    "q": "(AD) // (EG) et $\\widehat{\\mathrm{EFB}}=49°$ ; $\\widehat{\\mathrm{FBD}}$ lui est alterne-interne. $\\widehat{\\mathrm{FBD}}$ mesure…",
+    "choix": [
+     "$49°$",
+     "$131°$",
+     "$41°$",
+     "$98°$"
+    ],
+    "bonne": 0,
+    "expl": "Droites parallèles : alternes-internes égaux.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 5"
+   },
+   {
+    "q": "Deux angles correspondants mesurent $102°$ et $102°$. Les droites sont…",
+    "choix": [
+     "parallèles",
+     "perpendiculaires",
+     "sécantes",
+     "on ne peut pas savoir"
+    ],
+    "bonne": 0,
+    "expl": "Correspondants de même mesure.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 8"
+   },
+   {
+    "q": "Deux angles correspondants mesurent $102°$ et $103°$. Les droites sont…",
+    "choix": [
+     "non parallèles",
+     "parallèles",
+     "perpendiculaires",
+     "confondues"
+    ],
+    "bonne": 0,
+    "expl": "Les mesures sont différentes.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 9"
+   },
+   {
+    "q": "Qui a démontré ces propriétés dans « Les Éléments », vers $300$ avant J.-C. ?",
+    "choix": [
+     "Euclide",
+     "Pythagore",
+     "Thalès",
+     "Al-Khwârizmî"
+    ],
+    "bonne": 0,
+    "expl": "Propositions 27 et 28 du livre I.",
+    "src": "Cahier Sésamath 5e, B3 série 3"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Les angles particuliers",
+    "texte": "Un angle droit mesure {{90|90°}}°, un angle plat mesure {{180|180°}}° et un angle plein mesure {{360|360°}}°.",
+    "expl": "Un angle aigu mesure moins de $90°$, un angle obtus entre $90°$ et $180°$.",
+    "src": "Cours B3 §1.1 (Cahier Sésamath 5e, B3 À retenir)"
+   },
+   {
+    "titre": "Angles opposés",
+    "texte": "Deux droites sécantes définissent deux paires d’angles opposés par le {{sommet}}. Deux angles opposés par le sommet ont la même {{mesure}}.",
+    "expl": "Propriété du cours.",
+    "src": "Cours B3 §1.2 (Cahier Sésamath 5e, B3 À retenir)"
+   },
+   {
+    "titre": "Supplémentaires et bissectrice",
+    "texte": "Deux angles sont supplémentaires si la somme de leurs mesures est {{180|180°}}°. La {{bissectrice}} d’un angle le partage en deux angles adjacents de même mesure.",
+    "expl": "Exemple : $65°$ et $115°$ sont supplémentaires.",
+    "src": "Cours B3 §1.2 (Cahier Sésamath 5e, B3 À retenir)"
+   },
+   {
+    "titre": "Alternes-internes",
+    "texte": "Deux angles alternes-internes n’ont pas le même sommet, sont {{entre}} les deux droites et de part et d’{{autre}} de la sécante.",
+    "expl": "Définition du cours.",
+    "src": "Cours B3 §2.1 (Cahier Sésamath 5e, B3 À retenir)"
+   },
+   {
+    "titre": "Correspondants",
+    "texte": "Deux angles correspondants n’ont pas le même sommet ; un seul est entre les deux droites, et ils sont du même {{côté|cote}} de la sécante.",
+    "expl": "Définition du cours.",
+    "src": "Cours B3 §2.1 (Cahier Sésamath 5e, B3 À retenir)"
+   },
+   {
+    "titre": "Droites parallèles",
+    "texte": "Si deux droites {{parallèles|paralleles}} sont coupées par une sécante, alors deux angles alternes-internes ont la même mesure.",
+    "expl": "Propriété du cours.",
+    "src": "Cours B3 §2.2 (Cahier Sésamath 5e, B3 À retenir)"
+   },
+   {
+    "titre": "Prouver le parallélisme",
+    "texte": "Si deux angles correspondants ont la même mesure, alors les droites sont {{parallèles|paralleles}}. Deux droites perpendiculaires à une même droite sont aussi {{parallèles|paralleles}}.",
+    "expl": "Propriétés réciproques et cas particulier.",
+    "src": "Cours B3 §2.3 (Cahier Sésamath 5e, B3 À retenir)"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "L’angle $\\widehat{\\mathrm{PAG}}$, où P et G sont sur la même demi-droite d’origine A, est…",
+    "choix": [
+     "nul",
+     "plat",
+     "droit",
+     "aigu"
+    ],
+    "bonne": 0,
+    "expl": "Ses deux côtés sont confondus.",
+    "src": "Cahier Sésamath 5e, B3 série 1 ex. 1"
+   },
+   {
+    "q": "L’angle $\\widehat{\\mathrm{RFH}}$, avec F entre R et H sur une droite, est…",
+    "choix": [
+     "plat",
+     "nul",
+     "obtus",
+     "plein"
+    ],
+    "bonne": 0,
+    "expl": "R, F et H sont alignés, F entre les deux.",
+    "src": "Cahier Sésamath 5e, B3 série 1 ex. 1"
+   },
+   {
+    "q": "Les angles $\\widehat{\\mathrm{vUx}}$ et $\\widehat{\\mathrm{wUv}}$, où [Uw) est entre [Uv) et [Ux), sont-ils adjacents ?",
+    "choix": [
+     "Non, ils se chevauchent",
+     "Oui",
+     "Oui, ils sont opposés",
+     "Non, ils n’ont pas le même sommet"
+    ],
+    "bonne": 0,
+    "expl": "Le second est à l’intérieur du premier.",
+    "src": "Cahier Sésamath 5e, B3 série 1 ex. 5 c"
+   },
+   {
+    "q": "$\\widehat{\\mathrm{sFr}}=35°$, et $\\widehat{\\mathrm{sFy}}$ est plat. Combien mesure $\\widehat{\\mathrm{rFy}}$ ?",
+    "choix": [
+     "$145°$",
+     "$35°$",
+     "$55°$",
+     "$325°$"
+    ],
+    "bonne": 0,
+    "expl": "Supplémentaires : $180-35=145$.",
+    "src": "DM 1 ex. 1 (B3 série 1 ex. 4, mesures ajoutées)"
+   },
+   {
+    "q": "(vt) // (uy) et $\\widehat{\\mathrm{zGv}}=112°$. Combien mesure $\\widehat{\\mathrm{zGt}}$ ?",
+    "choix": [
+     "$68°$",
+     "$112°$",
+     "$22°$",
+     "$78°$"
+    ],
+    "bonne": 0,
+    "expl": "Supplémentaires : $180-112=68$.",
+    "src": "DS blanc 1 ex. 4 (B3 série 2 ex. 4, nombres modifiés)"
+   },
+   {
+    "q": "(vt) // (uy) et $\\widehat{\\mathrm{zGv}}=112°$. Combien mesure son correspondant $\\widehat{\\mathrm{zEu}}$ ?",
+    "choix": [
+     "$112°$",
+     "$68°$",
+     "$56°$",
+     "$248°$"
+    ],
+    "bonne": 0,
+    "expl": "Correspondants, droites parallèles.",
+    "src": "DS blanc 1 ex. 4"
+   },
+   {
+    "q": "(AD) // (FG) ; $\\widehat{\\mathrm{FGD}}=42°$. L’angle $\\widehat{\\mathrm{GDE}}$ lui est alterne-interne. Il mesure…",
+    "choix": [
+     "$42°$",
+     "$138°$",
+     "$48°$",
+     "$84°$"
+    ],
+    "bonne": 0,
+    "expl": "Alternes-internes égaux.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 6 a"
+   },
+   {
+    "q": "(AD) // (FG) ; $\\widehat{\\mathrm{DFG}}=67°$. Combien mesure l’angle correspondant $\\widehat{\\mathrm{CDE}}$ ?",
+    "choix": [
+     "$67°$",
+     "$113°$",
+     "$23°$",
+     "$42°$"
+    ],
+    "bonne": 0,
+    "expl": "Correspondants égaux.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 6 b"
+   },
+   {
+    "q": "Deux angles correspondants mesurent $61°$ et $61°$. Les droites (d’) et (d’’) sont…",
+    "choix": [
+     "parallèles",
+     "sécantes",
+     "perpendiculaires",
+     "on ne peut pas savoir"
+    ],
+    "bonne": 0,
+    "expl": "Correspondants de même mesure.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 10 a"
+   },
+   {
+    "q": "Une sécante coupe (d’) en B et (d’’) en E. Au-dessus de chaque droite et à droite de la sécante, les angles mesurent $89°$ et $91°$. Les droites (d’) et (d’’) sont…",
+    "choix": [
+     "non parallèles",
+     "parallèles",
+     "perpendiculaires",
+     "confondues"
+    ],
+    "bonne": 0,
+    "expl": "Ce sont deux angles correspondants de mesures différentes : les droites ne sont pas parallèles.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 10 b"
+   },
+   {
+    "q": "Deux angles correspondants mesurent $64°$ et $65°$. Les droites sont…",
+    "choix": [
+     "non parallèles",
+     "parallèles",
+     "perpendiculaires",
+     "confondues"
+    ],
+    "bonne": 0,
+    "expl": "Mesures différentes.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 10 c"
+   },
+   {
+    "q": "$\\widehat{\\mathrm{ONR}}=\\widehat{\\mathrm{LAR}}=38°$, angles alternes-internes (sécante (NA)). On en déduit…",
+    "choix": [
+     "(NO) // (LA)",
+     "(NO) ⊥ (LA)",
+     "NO = LA",
+     "rien"
+    ],
+    "bonne": 0,
+    "expl": "Alternes-internes de même mesure : droites parallèles.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 11 a"
+   },
+   {
+    "q": "(NO) // (LA) et $\\widehat{\\mathrm{ALR}}=71°$ ; $\\widehat{\\mathrm{NOR}}$ lui est alterne-interne (sécante (OL)). $\\widehat{\\mathrm{NOR}}$ mesure…",
+    "choix": [
+     "$71°$",
+     "$38°$",
+     "$109°$",
+     "$142°$"
+    ],
+    "bonne": 0,
+    "expl": "Droites parallèles : angles alternes-internes égaux.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 11 b"
+   },
+   {
+    "q": "$\\widehat{\\mathrm{ORN}}$ et $\\widehat{\\mathrm{ARL}}$ sont opposés par le sommet et $\\widehat{\\mathrm{ARL}}=71°$. $\\widehat{\\mathrm{ORN}}$ mesure…",
+    "choix": [
+     "$71°$",
+     "$109°$",
+     "$19°$",
+     "$142°$"
+    ],
+    "bonne": 0,
+    "expl": "Deux angles opposés par le sommet ont la même mesure.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 11 c"
+   },
+   {
+    "q": "I est le milieu de [AB]. Par la symétrie de centre I, la droite (AC) a pour image une droite passant par B et…",
+    "choix": [
+     "parallèle à (AC)",
+     "perpendiculaire à (AC)",
+     "passant par C",
+     "confondue avec (AB)"
+    ],
+    "bonne": 0,
+    "expl": "Deux droites symétriques par rapport à un point sont parallèles.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 13 c"
+   },
+   {
+    "q": "On a démontré : si deux angles alternes-internes sont formés par deux droites parallèles et une sécante, alors leurs mesures sont…",
+    "choix": [
+     "égales",
+     "supplémentaires",
+     "complémentaires",
+     "doubles"
+    ],
+    "bonne": 0,
+    "expl": "Propriété du cours.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 13 f"
+   },
+   {
+    "q": "On a démontré : si deux angles alternes-internes ont la même mesure, alors ils sont formés par deux droites…",
+    "choix": [
+     "parallèles",
+     "perpendiculaires",
+     "sécantes",
+     "confondues"
+    ],
+    "bonne": 0,
+    "expl": "Propriété réciproque.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 14 f"
+   },
+   {
+    "q": "Une sécante coupe (AB) en H et (CD) en T. Les angles $\\widehat{\\mathrm{AHT}}$ et $\\widehat{\\mathrm{HTD}}$ sont entre les deux droites, de part et d’autre de la sécante. Ils sont…",
+    "choix": [
+     "alternes-internes",
+     "correspondants",
+     "opposés par le sommet",
+     "supplémentaires"
+    ],
+    "bonne": 0,
+    "expl": "C’est la définition des angles alternes-internes (démonstration d’Euclide, proposition 28).",
+    "src": "Cahier Sésamath 5e, B3 série 3 ex. 2"
+   },
+   {
+    "q": "Deux angles droits correspondants sont formés par (d), (d’) et une sécante ($\\Delta$). On en déduit que…",
+    "choix": [
+     "(d) // (d’)",
+     "(d) ⊥ (d’)",
+     "($\\Delta$) // (d)",
+     "rien"
+    ],
+    "bonne": 0,
+    "expl": "Correspondants de même mesure ($90°$).",
+    "src": "DM 2 ex. 3 (B3 À retenir)"
+   },
+   {
+    "q": "A, D et E alignés, $\\widehat{\\mathrm{ADB}}=46°$ et $\\widehat{\\mathrm{CDE}}=72°$. $\\widehat{\\mathrm{BDC}}$ mesure…",
+    "choix": [
+     "$62°$",
+     "$118°$",
+     "$26°$",
+     "$108°$"
+    ],
+    "bonne": 0,
+    "expl": "$180-46-72=62$.",
+    "src": "DS blanc 2 ex. 2 c"
+   }
+  ]
+ }
+}

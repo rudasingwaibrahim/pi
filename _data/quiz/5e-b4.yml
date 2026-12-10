@@ -1,0 +1,96 @@
+- q: Dans un triangle, deux angles mesurent 44° et 40°. Combien mesure le troisième ?
+  choix:
+  - 84°
+  - 96°
+  - 136°
+  - 104°
+  bonne: 1
+  explication: 'La somme des angles d’un triangle vaut 180° : 180 − (44 + 40) = 96°.'
+- q: Un triangle est isocèle en P et l’angle au sommet P mesure 110°. Combien mesure chaque angle à la base ?
+  choix:
+  - 110°
+  - 70°
+  - 35°
+  - 55°
+  bonne: 2
+  explication: 'Les deux angles à la base sont égaux : (180 − 110) ÷ 2 = 35°.'
+- q: 'Deux angles d’un triangle mesurent 45° chacun. Ce triangle est :'
+  choix:
+  - rectangle et isocèle
+  - équilatéral
+  - quelconque
+  - obtus
+  bonne: 0
+  explication: 'Le troisième angle mesure 180 − 90 = 90° : le triangle est rectangle, et il a deux angles égaux, donc il est aussi isocèle.'
+- q: 'La médiatrice d’un segment est la droite :'
+  choix:
+  - qui passe par une extrémité du segment
+  - perpendiculaire au segment en son milieu
+  - parallèle au segment
+  - qui coupe le segment n’importe où
+  bonne: 1
+  explication: Elle est perpendiculaire au segment ET passe par son milieu.
+- q: 'Le centre du cercle circonscrit à un triangle est le point commun :'
+  choix:
+  - des trois hauteurs
+  - des trois médianes
+  - des trois médiatrices
+  - des trois côtés
+  bonne: 2
+  explication: 'Chaque point d’une médiatrice est à égale distance des deux extrémités du côté : le point commun est à égale distance des trois sommets.'
+- q: 'Dans un triangle rectangle, le centre du cercle circonscrit est :'
+  choix:
+  - le milieu de l’hypoténuse
+  - le sommet de l’angle droit
+  - à l’extérieur du triangle
+  - le milieu du plus petit côté
+  bonne: 0
+  explication: L’hypoténuse est un diamètre du cercle circonscrit.
+- q: 'Une hauteur d’un triangle passe par un sommet et :'
+  choix:
+  - par le milieu du côté opposé
+  - coupe le côté opposé en son milieu
+  - est perpendiculaire au côté opposé
+  - est parallèle au côté opposé
+  bonne: 2
+  explication: Elle est perpendiculaire au côté opposé (ou à son prolongement). Les trois hauteurs se coupent en l’orthocentre.
+- q: Un côté d’un triangle mesure 6 cm et la hauteur associée 4 cm. Quelle est son aire ?
+  choix:
+  - 24 cm²
+  - 12 cm²
+  - 10 cm²
+  - 20 cm²
+  bonne: 1
+  explication: Aire = côté × hauteur ÷ 2 = 6 × 4 ÷ 2 = 12 cm².
+- q: Un triangle a pour aire 16,25 cm² et un côté de 6,5 cm. Combien mesure la hauteur associée ?
+  choix:
+  - 2,5 cm
+  - 10 cm
+  - 5 cm
+  - 105,625 cm
+  bonne: 2
+  explication: 6,5 × hauteur = 2 × 16,25 = 32,5, donc la hauteur mesure 32,5 ÷ 6,5 = 5 cm.
+- q: 'Une médiane d’un triangle passe par un sommet et :'
+  choix:
+  - par le milieu du côté opposé
+  - perpendiculairement au côté opposé
+  - par le centre du cercle circonscrit
+  - par l’orthocentre
+  bonne: 0
+  explication: 'Médiane : un sommet et le milieu du côté opposé. Elle n’est en général pas perpendiculaire à ce côté.'
+- q: Le triangle SOU a une aire de 7,3 cm². R est le milieu de [US]. Quelle est l’aire du triangle ORS ?
+  choix:
+  - 7,3 cm²
+  - 14,6 cm²
+  - 2,43 cm²
+  - 3,65 cm²
+  bonne: 3
+  explication: '(OR) est une médiane : elle partage SOU en deux triangles de même aire, donc 7,3 ÷ 2 = 3,65 cm².'
+- q: Avec quelles données ne peut-on pas construire un triangle en vraie grandeur ?
+  choix:
+  - les trois longueurs
+  - les trois angles
+  - un angle et ses deux côtés adjacents
+  - un côté et ses deux angles adjacents
+  bonne: 1
+  explication: 'Les trois angles donnent la forme, mais pas la taille : il existe une infinité de triangles avec ces angles.'

@@ -1,0 +1,96 @@
+- q: 'Dans Scratch, une instruction, c’est :'
+  choix:
+  - un programme entier
+  - une action élémentaire que le lutin exécute (un bloc)
+  - la scène
+  - le drapeau vert
+  bonne: 1
+  explication: Chaque bloc est une instruction ; un programme est un ensemble d’instructions organisées.
+- q: 'Le bloc « demander … et attendre » est une instruction :'
+  choix:
+  - de sortie
+  - de boucle
+  - d’entrée
+  - de mouvement
+  bonne: 2
+  explication: 'Il demande une information à l’utilisateur : c’est une entrée. La réponse est rangée dans « réponse ».'
+- q: 'Le bloc « dire Bonjour ! » est une instruction :'
+  choix:
+  - de sortie
+  - d’entrée
+  - de capteur
+  - de variable
+  bonne: 0
+  explication: 'Il affiche quelque chose à l’écran : c’est une sortie.'
+- q: Le lutin est en (0 ; 0), s’oriente à −90 et avance de 200 pas. Où arrive-t-il ?
+  choix:
+  - (200 ; 0)
+  - (0 ; 200)
+  - (0 ; −200)
+  - (−200 ; 0)
+  bonne: 3
+  explication: '−90, c’est vers la gauche : l’abscisse diminue de 200.'
+- q: Que vaut le bloc 12 + (5 * 3), où (5 * 3) est emboîté ?
+  choix:
+  - '51'
+  - '27'
+  - '20'
+  - '15'
+  bonne: 1
+  explication: 'Le bloc emboîté se calcule d’abord : 5 × 3 = 15, puis 12 + 15 = 27.'
+- q: Avec quel emboîtement écrit-on 5 + 3 × 2 ?
+  choix:
+  - 5 + (3 * 2)
+  - (5 + 3) * 2
+  - 5 * (3 + 2)
+  - (5 * 3) + 2
+  bonne: 0
+  explication: 'La multiplication est prioritaire : c’est elle qu’on emboîte.'
+- q: 'Script : mettre ma variable à 3 + 5 ; à 5 * ma variable ; à ma variable − 3 ; dire ma variable. Que dit le lutin ?'
+  choix:
+  - '13'
+  - '40'
+  - '37'
+  - '22'
+  bonne: 2
+  explication: 8, puis 40, puis 37.
+- q: 'Pour tracer un carré avec une boucle, on répète :'
+  choix:
+  - 4 fois « avancer ; tourner de 90 degrés »
+  - 4 fois « avancer ; tourner de 45 degrés »
+  - 90 fois « avancer »
+  - 2 fois « avancer ; tourner de 90 degrés »
+  bonne: 0
+  explication: 4 côtés et 4 × 90 = 360 degrés.
+- q: 'Que trace « répéter 6 fois : avancer de 50, tourner de 60 degrés » ?'
+  choix:
+  - un carré
+  - un triangle
+  - un hexagone régulier
+  - une droite
+  bonne: 2
+  explication: 6 côtés et 6 × 60 = 360.
+- q: 'Pour un triangle équilatéral avec « répéter 3 fois », le lutin doit tourner de :'
+  choix:
+  - 60 degrés
+  - 90 degrés
+  - 180 degrés
+  - 120 degrés
+  bonne: 3
+  explication: 360 ÷ 3 = 120.
+- q: 'Les programmes « dire Bonjour ! puis avancer de 20 » et « avancer de 20 puis dire Bonjour ! » :'
+  choix:
+  - sont identiques
+  - n’exécutent pas les actions dans le même ordre
+  - ne font rien
+  - tracent un carré
+  bonne: 1
+  explication: L’ordre des instructions compte.
+- q: Comment faire dire « Hello world ! » au lutin qui dit « Bonjour ! » ?
+  choix:
+  - Changer le texte du bloc « dire »
+  - Ajouter une boucle
+  - Changer l’orientation
+  - Ajouter « demander »
+  bonne: 0
+  explication: On modifie un paramètre du programme.

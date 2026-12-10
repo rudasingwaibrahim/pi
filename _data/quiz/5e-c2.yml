@@ -1,0 +1,96 @@
+- q: 'Une probabilité est toujours un nombre compris :'
+  choix:
+  - entre 0 et 100
+  - entre 0 et 1
+  - entre 1 et 10
+  - entre −1 et 1
+  bonne: 1
+  explication: 'Un événement impossible a pour probabilité 0, un événement certain a pour probabilité 1 : toutes les probabilités sont entre les deux.'
+- q: On lance un dé équilibré à six faces. Quelle est la probabilité d’obtenir un nombre pair ?
+  choix:
+  - 1/6
+  - 2/6
+  - 3/6
+  - 6/3
+  bonne: 2
+  explication: 'Les issues 2, 4 et 6 réalisent l’événement : 3 issues sur 6, soit 3/6 = 1/2.'
+- q: '« Une chance sur quatre » se traduit par la probabilité :'
+  choix:
+  - 0,4
+  - 25 %
+  - '4'
+  - 1,4
+  bonne: 1
+  explication: Une chance sur quatre, c’est 1/4 = 0,25 = 25 %.
+- q: Une urne contient 5 boules rouges, 2 vertes et 3 bleues. Quelle est la probabilité de tirer une boule verte ?
+  choix:
+  - 2/10
+  - 2/8
+  - 2/5
+  - 1/3
+  bonne: 0
+  explication: 'Il y a 5 + 2 + 3 = 10 boules, dont 2 vertes : 2/10. On divise par le nombre TOTAL de boules.'
+- q: 'Obtenir 10 fois de suite la valeur 1 en lançant un dé est un événement :'
+  choix:
+  - certain
+  - impossible
+  - très probable
+  - très peu probable
+  bonne: 3
+  explication: 'C’est possible, mais extrêmement rare : sa probabilité est très proche de 0, sans être nulle.'
+- q: 'Avec un dé à six faces, l’événement « obtenir un multiple de 3 » est réalisé par les issues :'
+  choix:
+  - 3 et 6
+  - 3 seulement
+  - 1, 2 et 3
+  - 3, 6 et 9
+  bonne: 0
+  explication: Sur un dé, les multiples de 3 sont 3 et 6 (9 n’est pas sur le dé).
+- q: Sarah a 10 billes rouges et 15 noires, Héloïse a 100 rouges et 60 noires. Qui a la plus grande probabilité de tirer une rouge ?
+  choix:
+  - Sarah
+  - Elles ont la même chance
+  - Héloïse
+  - On ne peut pas savoir
+  bonne: 2
+  explication: 'Sarah : 10/25 = 0,4. Héloïse : 100/160 = 0,625. C’est la proportion qui compte.'
+- q: Pedro obtient 13 « Pile » en 20 lancers. Quelle est la fréquence de « Pile » ?
+  choix:
+  - 0,13
+  - 0,65
+  - 0,5
+  - '13'
+  bonne: 1
+  explication: Fréquence = effectif ÷ nombre total = 13 ÷ 20 = 0,65.
+- q: Pedro obtient 13 « Pile » et 7 « Face » en 20 lancers. Quelle est la fréquence de « Face » ?
+  choix:
+  - 0,35
+  - 0,7
+  - '7'
+  - 0,65
+  bonne: 0
+  explication: Fréquence = effectif ÷ nombre total = 7 ÷ 20 = 0,35.
+- q: Un sac contient 20 jetons numérotés de 1 à 20. Quelle est la probabilité de tirer un multiple de 5 ?
+  choix:
+  - 1/20
+  - 1/4
+  - 1/10
+  - 1/5
+  bonne: 3
+  explication: '5, 10, 15 et 20 : 4 jetons sur 20, soit 4/20 = 1/5.'
+- q: Un sac contient 200 billes, dont 60 jaunes. Quelle est la probabilité de ne PAS tirer une bille jaune ?
+  choix:
+  - 0,3
+  - 0,6
+  - 0,7
+  - '140'
+  bonne: 2
+  explication: '200 − 60 = 140 billes ne sont pas jaunes : 140/200 = 0,7.'
+- q: 'Une pièce équilibrée est tombée 5 fois de suite sur Pile. Au lancer suivant, la probabilité d’obtenir Pile est :'
+  choix:
+  - plus petite que 1/2
+  - 1/2
+  - plus grande que 1/2
+  - '0'
+  bonne: 1
+  explication: 'La pièce n’a pas de mémoire : à chaque lancer, Pile a toujours une chance sur deux.'

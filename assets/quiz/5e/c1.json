@@ -1,0 +1,748 @@
+{
+ "chapitre": 12,
+ "titre": "Statistiques",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Une classe de $30$ élèves compte $12$ filles. Quelle est la fréquence des filles, en pourcentage ?",
+    "type": "saisie",
+    "rep": [
+     "40",
+     "40 %",
+     "40%"
+    ],
+    "mode": "num",
+    "aff": "$40\\,\\%$",
+    "expl": "$\\dfrac{12}{30} = 0{,}4 = 40\\,\\%$.",
+    "src": "Cahier Sésamath 5e, C1 À retenir, p. 131"
+   },
+   {
+    "q": "Une classe de $30$ élèves compte $12$ filles. Écris la fréquence des filles sous forme décimale.",
+    "type": "saisie",
+    "rep": [
+     "0,4",
+     "0.4"
+    ],
+    "mode": "num",
+    "aff": "$0{,}4$",
+    "expl": "$12 \\div 30 = 0{,}4$.",
+    "src": "Cahier Sésamath 5e, C1 À retenir, p. 131"
+   },
+   {
+    "q": "Sur $250$ élèves, $52$ jouent au football. Quelle est la fréquence en pourcentage ?",
+    "type": "saisie",
+    "rep": [
+     "20,8",
+     "20.8",
+     "20,8 %",
+     "20.8 %"
+    ],
+    "mode": "num",
+    "aff": "$20{,}8\\,\\%$",
+    "expl": "$\\dfrac{52}{250} = 0{,}208 = 20{,}8\\,\\%$.",
+    "src": "Cahier Sésamath 5e, C1 série 1 ex. 4"
+   },
+   {
+    "q": "Effectifs des sports : $52$ ; $48$ ; $35$ ; $27$ ; $46$ ; équitation ? Total $250$. Effectif de l’équitation ?",
+    "type": "saisie",
+    "rep": [
+     "42"
+    ],
+    "mode": "num",
+    "expl": "$250 - 208 = 42$.",
+    "src": "Cahier Sésamath 5e, C1 série 1 ex. 4"
+   },
+   {
+    "q": "Un dé lancé $60$ fois donne $20$ fois le 2. Fréquence du 2 en pourcentage arrondi à l’unité ?",
+    "type": "saisie",
+    "rep": [
+     "33",
+     "33 %"
+    ],
+    "mode": "num",
+    "aff": "$33\\,\\%$",
+    "expl": "$20 \\div 60 \\approx 0{,}333$, soit environ $33\\,\\%$.",
+    "src": "Cahier Sésamath 5e, C1 série 1 ex. 1 c"
+   },
+   {
+    "q": "Un dé lancé $60$ fois donne $11$ fois le 5. Fréquence du 5 sous forme de fraction ?",
+    "type": "saisie",
+    "rep": [
+     "11/60"
+    ],
+    "mode": "num",
+    "aff": "$\\dfrac{11}{60}$",
+    "expl": "Effectif $\\div$ effectif total : $\\dfrac{11}{60}$.",
+    "src": "Cahier Sésamath 5e, C1 série 1 ex. 1 b"
+   },
+   {
+    "q": "Effectifs des temps de trajet : $5$ ; $7$ ; $6$ ; $3$ ; $4$ ; $1$ ; $2$. Effectif total ?",
+    "type": "saisie",
+    "rep": [
+     "28"
+    ],
+    "mode": "num",
+    "expl": "$5 + 7 + 6 + 3 + 4 + 1 + 2 = 28$.",
+    "src": "Cahier Sésamath 5e, C1 série 1 ex. 2 b"
+   },
+   {
+    "q": "Moyenne de la série : $156$ ; $75$ ; $89$ ; $142$ ; $27$ ; $98$ ; $12$ ; $48$ ; $55$ ?",
+    "type": "saisie",
+    "rep": [
+     "78"
+    ],
+    "mode": "num",
+    "expl": "Somme $702$, effectif $9$ : $702 \\div 9 = 78$.",
+    "src": "Cahier Sésamath 5e, C1 série 4 ex. 1"
+   },
+   {
+    "q": "Moyenne des SMS : $42$ ; $27$ ; $35$ ; $41$ ; $21$ ?",
+    "type": "saisie",
+    "rep": [
+     "33,2",
+     "33.2"
+    ],
+    "mode": "num",
+    "aff": "$33{,}2$",
+    "expl": "$166 \\div 5 = 33{,}2$.",
+    "src": "Cahier Sésamath 5e, C1 série 4 ex. 2"
+   },
+   {
+    "q": "Moyenne de Sophie : $62$ ; $57$ ; $110$ ; $60$ ; $46$ ; $122$ ; $131$ minutes ?",
+    "type": "saisie",
+    "rep": [
+     "84",
+     "84 min"
+    ],
+    "mode": "num",
+    "aff": "$84$ min",
+    "expl": "$588 \\div 7 = 84$.",
+    "src": "Cahier Sésamath 5e, C1 À retenir, p. 132"
+   },
+   {
+    "q": "Points marqués : $35$ ; $24$ ; $31$ ; $32$ ; $33$ ; $27$ ; $3$ ; $0$ ; $22$. Moyenne ?",
+    "type": "saisie",
+    "rep": [
+     "23"
+    ],
+    "mode": "num",
+    "expl": "$207 \\div 9 = 23$.",
+    "src": "Cahier Sésamath 5e, C1 série 4 ex. 4 b"
+   },
+   {
+    "q": "Moyenne des points : $187$ ; $236$ ; $192$ ?",
+    "type": "saisie",
+    "rep": [
+     "205"
+    ],
+    "mode": "num",
+    "expl": "$615 \\div 3 = 205$.",
+    "src": "Cahier Sésamath 5e, C1 série 4 ex. 6 d"
+   },
+   {
+    "q": "Score final : moyenne de $175$ et $205$ ?",
+    "type": "saisie",
+    "rep": [
+     "190"
+    ],
+    "mode": "num",
+    "expl": "$(175 + 205) \\div 2 = 190$.",
+    "src": "Cahier Sésamath 5e, C1 série 4 ex. 6 e"
+   },
+   {
+    "q": "Tours de piste : $35$ ; $45$ ; $36$ ; $23$ ; $75$ ; $32$ ; $15$ ; $33$ ; $35$ ; $28$. Moyenne ?",
+    "type": "saisie",
+    "rep": [
+     "35,7",
+     "35.7"
+    ],
+    "mode": "num",
+    "aff": "$35{,}7$",
+    "expl": "$357 \\div 10 = 35{,}7$.",
+    "src": "Cahier Sésamath 5e, C1 série 4 ex. 5 a"
+   },
+   {
+    "q": "Une fréquence de $50\\,\\%$ correspond à quel angle dans un diagramme circulaire (en degrés) ?",
+    "type": "saisie",
+    "rep": [
+     "180",
+     "180 °"
+    ],
+    "mode": "num",
+    "aff": "$180^\\circ$",
+    "expl": "$0{,}5 \\times 360 = 180$.",
+    "src": "Cahier Sésamath 5e, C1 série 3 ex. 6"
+   },
+   {
+    "q": "Une fréquence de $20\\,\\%$ correspond à quel angle (en degrés) ?",
+    "type": "saisie",
+    "rep": [
+     "72",
+     "72 °"
+    ],
+    "mode": "num",
+    "aff": "$72^\\circ$",
+    "expl": "$0{,}2 \\times 360 = 72$.",
+    "src": "Cahier Sésamath 5e, C1 série 3 ex. 6"
+   },
+   {
+    "q": "Un secteur de $40^\\circ$ représente quel pourcentage, arrondi à l’unité ?",
+    "type": "saisie",
+    "rep": [
+     "11",
+     "11 %"
+    ],
+    "mode": "num",
+    "aff": "$11\\,\\%$",
+    "expl": "$\\dfrac{40}{360} \\times 100 \\approx 11$.",
+    "src": "Cahier Sésamath 5e, C1 série 3 ex. 5"
+   },
+   {
+    "q": "$60\\,\\%$ d’un régime alimentaire : quel angle (en degrés) ?",
+    "type": "saisie",
+    "rep": [
+     "216",
+     "216 °"
+    ],
+    "mode": "num",
+    "aff": "$216^\\circ$",
+    "expl": "$0{,}6 \\times 360 = 216$.",
+    "src": "Cahier Sésamath 5e, C1 série 3 ex. 5"
+   },
+   {
+    "q": "$25\\,\\%$ de $2\\,000$ licenciés font un sport collectif. Combien ?",
+    "type": "saisie",
+    "rep": [
+     "500"
+    ],
+    "mode": "num",
+    "expl": "$0{,}25 \\times 2\\,000 = 500$.",
+    "src": "Cahier Sésamath 5e, C1 série 2 ex. 5"
+   },
+   {
+    "q": "$20\\,\\%$ de $3\\,000$ licenciés font un sport collectif. Combien ?",
+    "type": "saisie",
+    "rep": [
+     "600"
+    ],
+    "mode": "num",
+    "expl": "$0{,}2 \\times 3\\,000 = 600$.",
+    "src": "Cahier Sésamath 5e, C1 série 2 ex. 5"
+   },
+   {
+    "q": "La moyenne d’une série est-elle toujours l’une des valeurs de la série ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "expl": "Non : la moyenne de $42$ ; $27$ ; $35$ ; $41$ ; $21$ est $33{,}2$.",
+    "src": "Cahier Sésamath 5e, C1 série 4 ex. 2"
+   },
+   {
+    "q": "La somme des fréquences d’une série, en pourcentage, vaut-elle toujours $100\\,\\%$ ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 0,
+    "expl": "Oui : chaque donnée est comptée une fois.",
+    "src": "Cahier Sésamath 5e, C1 À retenir, p. 131"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "La fréquence d’une valeur est :",
+    "choix": [
+     "l’effectif de la valeur divisé par l’effectif total",
+     "l’effectif total divisé par l’effectif de la valeur",
+     "l’effectif de la valeur",
+     "la valeur la plus fréquente"
+    ],
+    "bonne": 0,
+    "expl": "Fréquence $=$ effectif $\\div$ effectif total.",
+    "src": "Cahier Sésamath 5e, C1 À retenir, p. 131"
+   },
+   {
+    "q": "La moyenne d’une série est :",
+    "choix": [
+     "la somme des données divisée par l’effectif total",
+     "la valeur du milieu",
+     "la plus grande valeur moins la plus petite",
+     "la valeur la plus fréquente"
+    ],
+    "bonne": 0,
+    "expl": "C’est la définition de la moyenne.",
+    "src": "Cahier Sésamath 5e, C1 À retenir, p. 132"
+   },
+   {
+    "q": "Pour montrer l’évolution d’une température jour après jour, on choisit plutôt :",
+    "choix": [
+     "un graphique cartésien",
+     "un diagramme circulaire",
+     "un tableau à double entrée",
+     "une liste de données"
+    ],
+    "bonne": 0,
+    "expl": "Un graphique cartésien montre une évolution.",
+    "src": "Cahier Sésamath 5e, C1 série 3 ex. 2"
+   },
+   {
+    "q": "Pour montrer la répartition d’un budget en parts, on choisit plutôt :",
+    "choix": [
+     "un diagramme circulaire",
+     "un graphique cartésien",
+     "une liste",
+     "un diagramme sans légende"
+    ],
+    "bonne": 0,
+    "expl": "Le diagramme circulaire montre une répartition.",
+    "src": "Cahier Sésamath 5e, C1 À retenir, p. 132"
+   },
+   {
+    "q": "Dans un diagramme circulaire, les angles des secteurs sont :",
+    "choix": [
+     "proportionnels aux effectifs",
+     "tous égaux",
+     "égaux aux effectifs",
+     "proportionnels aux valeurs du caractère"
+    ],
+    "bonne": 0,
+    "expl": "Le disque entier ($360^\\circ$) représente l’effectif total.",
+    "src": "Cahier Sésamath 5e, C1 À retenir, p. 132"
+   },
+   {
+    "q": "Le « sport pratiqué » est un caractère :",
+    "choix": [
+     "qualitatif",
+     "quantitatif",
+     "numérique",
+     "continu"
+    ],
+    "bonne": 0,
+    "expl": "On ne peut pas le mesurer par un nombre.",
+    "src": "Cahier Sésamath 5e, C1 À retenir, p. 131"
+   },
+   {
+    "q": "L’âge des élèves est un caractère :",
+    "choix": [
+     "quantitatif",
+     "qualitatif",
+     "une population",
+     "une fréquence"
+    ],
+    "bonne": 0,
+    "expl": "C’est un nombre.",
+    "src": "Cahier Sésamath 5e, C1 À retenir, p. 131"
+   },
+   {
+    "q": "La fréquence $\\dfrac{12}{30}$ s’écrit aussi :",
+    "choix": [
+     "$40\\,\\%$",
+     "$12\\,\\%$",
+     "$30\\,\\%$",
+     "$2{,}5\\,\\%$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{12}{30} = \\dfrac{40}{100}$.",
+    "src": "Cahier Sésamath 5e, C1 À retenir, p. 131"
+   },
+   {
+    "q": "Un diagramme en barres dont l’axe vertical commence à $120$ au lieu de $0$ :",
+    "choix": [
+     "exagère les différences entre les barres",
+     "est toujours correct",
+     "montre une répartition",
+     "cache les petites valeurs"
+    ],
+    "bonne": 0,
+    "expl": "Les barres paraissent beaucoup plus différentes qu’en réalité.",
+    "src": "Cahier Sésamath 5e, C1 série 3 ex. 1"
+   },
+   {
+    "q": "Distances : Berlin–Lisbonne $2\\,312$ km dans une case et $2\\,315$ km dans l’autre. Que dire ?",
+    "choix": [
+     "il y a une erreur : le tableau devrait être symétrique",
+     "les deux sont justes",
+     "c’est un aller-retour",
+     "il faut faire la moyenne"
+    ],
+    "bonne": 0,
+    "expl": "La distance de A à B est la même que de B à A.",
+    "src": "Cahier Sésamath 5e, C1 série 2 ex. 6 f"
+   },
+   {
+    "q": "Les secteurs d’un diagramme circulaire valent $216^\\circ$, $65^\\circ$, $40^\\circ$, $14^\\circ$ et un dernier. Lequel ?",
+    "choix": [
+     "$25^\\circ$",
+     "$35^\\circ$",
+     "$15^\\circ$",
+     "$45^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "$360 - (216 + 65 + 40 + 14) = 25$.",
+    "src": "Cahier Sésamath 5e, C1 série 3 ex. 5"
+   },
+   {
+    "q": "Effectifs : 18 ; 14 ; 42 ; 9 canapés. Angle du secteur « 42 », au degré près :",
+    "choix": [
+     "$182^\\circ$",
+     "$42^\\circ$",
+     "$151^\\circ$",
+     "$166^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{42}{83} \\times 360 \\approx 182$.",
+    "src": "Cahier Sésamath 5e, C1 série 3 ex. 3"
+   },
+   {
+    "q": "Une boutique vend pour $440$ € de bibelots et $160$ € de montres. L’écart est :",
+    "choix": [
+     "$280$ €",
+     "$600$ €",
+     "$2{,}75$ €",
+     "$160$ €"
+    ],
+    "bonne": 0,
+    "expl": "$440 - 160 = 280$.",
+    "src": "Cahier Sésamath 5e, C1 série 3 ex. 1"
+   },
+   {
+    "q": "Un couple et deux enfants de 5 et 8 ans visitent le phare (adulte 3 €, enfant 2 €). Prix :",
+    "choix": [
+     "$10$ €",
+     "$8$ €",
+     "$6$ €",
+     "$12$ €"
+    ],
+    "bonne": 0,
+    "expl": "$3 + 3 + 2 + 2 = 10$.",
+    "src": "Cahier Sésamath 5e, C1 série 2 ex. 1 b"
+   },
+   {
+    "q": "Fréquence des nombres pairs sur 60 lancers ($20$ fois le 2, $14$ fois le 4, $3$ fois le 6), au centième :",
+    "choix": [
+     "$0{,}62$",
+     "$0{,}37$",
+     "$0{,}6$",
+     "$37$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{37}{60} \\approx 0{,}62$.",
+    "src": "Cahier Sésamath 5e, C1 série 1 ex. 1 d"
+   },
+   {
+    "q": "Dans la série 35 ; 45 ; 36 ; 23 ; 75 ; 32 ; 15 ; 33 ; 35 ; 28, les valeurs extrêmes sont :",
+    "choix": [
+     "$15$ et $75$",
+     "$23$ et $45$",
+     "$35$ et $35$",
+     "$28$ et $36$"
+    ],
+    "bonne": 0,
+    "expl": "La plus petite et la plus grande valeur.",
+    "src": "Cahier Sésamath 5e, C1 série 4 ex. 5 b"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Effectif",
+    "texte": "L’effectif d’une valeur est le nombre de {{données|donnees}} qui prennent cette valeur. L’effectif {{total}} est le nombre de toutes les données.",
+    "expl": "On compte les données.",
+    "src": "Cahier Sésamath 5e, C1 À retenir, p. 131"
+   },
+   {
+    "titre": "Fréquence",
+    "texte": "La fréquence d’une valeur est le quotient de son {{effectif}} par l’effectif total. Elle peut s’écrire en {{pourcentage}}.",
+    "expl": "Exemple : 12 filles sur 30 élèves, fréquence 40 %.",
+    "src": "Cahier Sésamath 5e, C1 À retenir, p. 131"
+   },
+   {
+    "titre": "Caractère",
+    "texte": "Le caractère étudié est {{quantitatif}} s’il s’exprime par un nombre et {{qualitatif}} sinon.",
+    "expl": "L’âge est quantitatif, le sport pratiqué est qualitatif.",
+    "src": "Cahier Sésamath 5e, C1 À retenir, p. 131"
+   },
+   {
+    "titre": "Diagramme circulaire",
+    "texte": "Dans un diagramme circulaire, les angles des secteurs sont {{proportionnels}} aux effectifs ; le disque entier mesure {{360|360°}} degrés.",
+    "expl": "Angle = fréquence × 360.",
+    "src": "Cahier Sésamath 5e, C1 À retenir, p. 132"
+   },
+   {
+    "titre": "Diagramme en barres",
+    "texte": "Dans un diagramme en barres, la {{hauteur}} des barres est proportionnelle aux effectifs.",
+    "expl": "Les barres ont la même largeur.",
+    "src": "Cahier Sésamath 5e, C1 À retenir, p. 131"
+   },
+   {
+    "titre": "Moyenne",
+    "texte": "La moyenne d’une série est égale à la {{somme}} de toutes les données divisée par l’{{effectif}} total.",
+    "expl": "Exemple : 588 ÷ 7 = 84.",
+    "src": "Cahier Sésamath 5e, C1 À retenir, p. 132"
+   },
+   {
+    "titre": "Graphique cartésien",
+    "texte": "Un graphique cartésien permet de visualiser une {{évolution|evolution}} entre deux grandeurs.",
+    "expl": "Par exemple une température jour après jour.",
+    "src": "Cahier Sésamath 5e, C1 À retenir, p. 132"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Deux classes ont la même moyenne $10{,}5$ ; les notes de l’une vont de 3 à 20, celles de l’autre de 7 à 15. On peut dire :",
+    "choix": [
+     "elles ont la même moyenne mais pas le même profil",
+     "elles ont exactement les mêmes notes",
+     "la première classe est meilleure",
+     "la moyenne est fausse"
+    ],
+    "bonne": 0,
+    "expl": "La moyenne ne dit rien de la dispersion des notes.",
+    "src": "Cahier Sésamath 5e, C1 série 1 ex. 3"
+   },
+   {
+    "q": "Alpha : $25\\,\\%$ de $2\\,000$ ; Bêta : $20\\,\\%$ de $3\\,000$ pratiquent un sport collectif. Alors :",
+    "choix": [
+     "il y en a plus à Bêta",
+     "il y en a plus à Alpha",
+     "il y en a autant",
+     "on ne peut pas savoir"
+    ],
+    "bonne": 0,
+    "expl": "$500 < 600$.",
+    "src": "Cahier Sésamath 5e, C1 série 2 ex. 5"
+   },
+   {
+    "q": "Temps de 400 m : $42{,}25$ ; $45{,}12$ ; $45{,}49$ ; $46{,}09$ ; $44{,}69$ ; $46{,}19$ ; $45{,}89$. Moyenne au centième :",
+    "choix": [
+     "$45{,}10$ s",
+     "$45{,}49$ s",
+     "$315{,}72$ s",
+     "$46{,}05$ s"
+    ],
+    "bonne": 0,
+    "expl": "$315{,}72 \\div 7 \\approx 45{,}10$.",
+    "src": "Cahier Sésamath 5e, C1 série 4 ex. 3"
+   },
+   {
+    "q": "Taille moyenne de 9 joueurs dont la somme des tailles est $17{,}03$ m, au cm :",
+    "choix": [
+     "$1{,}89$ m",
+     "$1{,}90$ m",
+     "$1{,}70$ m",
+     "$2{,}13$ m"
+    ],
+    "bonne": 0,
+    "expl": "$17{,}03 \\div 9 \\approx 1{,}892$.",
+    "src": "Cahier Sésamath 5e, C1 série 4 ex. 4 a"
+   },
+   {
+    "q": "Moyenne de 35 ; 45 ; 36 ; 23 ; 75 ; 32 ; 15 ; 33 ; 35 ; 28 sans les valeurs extrêmes, au dixième :",
+    "choix": [
+     "$33{,}4$",
+     "$35{,}7$",
+     "$26{,}7$",
+     "$45$"
+    ],
+    "bonne": 0,
+    "expl": "$(357 - 90) \\div 8 = 33{,}375$.",
+    "src": "Cahier Sésamath 5e, C1 série 4 ex. 5 c"
+   },
+   {
+    "q": "Trois descentes : 2 min 45 s ; 3 min 1 s ; 2 min 41 s. Temps moyen :",
+    "choix": [
+     "2 min 49 s",
+     "2 min 82 s",
+     "3 min",
+     "2 min 50 s"
+    ],
+    "bonne": 0,
+    "expl": "$507 \\div 3 = 169$ s.",
+    "src": "Cahier Sésamath 5e, C1 série 4 ex. 6 b"
+   },
+   {
+    "q": "Alice : 12 ; 24 ; 22 ; 16 ; 34 ; 23. Sébastien : 14 ; 17 ; 23 ; 15 ; 32 ; 26. Qui a la meilleure moyenne ?",
+    "choix": [
+     "Alice",
+     "Sébastien",
+     "ils sont à égalité",
+     "on ne peut pas savoir"
+    ],
+    "bonne": 0,
+    "expl": "$131 \\div 6 \\approx 21{,}83$ contre $127 \\div 6 \\approx 21{,}17$.",
+    "src": "Cahier Sésamath 5e, C1 série 4 ex. 7"
+   },
+   {
+    "q": "Prospectus reçus chaque mois : la somme sur l’année vaut $540$. Moyenne mensuelle :",
+    "choix": [
+     "$45$",
+     "$54$",
+     "$540$",
+     "$90$"
+    ],
+    "bonne": 0,
+    "expl": "$540 \\div 12 = 45$.",
+    "src": "Cahier Sésamath 5e, C1 série 4 ex. 8"
+   },
+   {
+    "q": "Une classe de 27 élèves (tarif groupe $3{,}50$ €) et 3 adultes (tarif réduit 7 €, un gratuit). Coût total :",
+    "choix": [
+     "$108{,}50$ €",
+     "$115{,}50$ €",
+     "$94{,}50$ €",
+     "$111{,}50$ €"
+    ],
+    "bonne": 0,
+    "expl": "$27 \\times 3{,}50 + 2 \\times 7 = 94{,}50 + 14$.",
+    "src": "Cahier Sésamath 5e, C1 série 2 ex. 1 c"
+   },
+   {
+    "q": "Fréquence des trajets d’au moins 20 min (effectifs 3, 4, 1, 2 sur 28 élèves), arrondie à l’unité :",
+    "choix": [
+     "$36\\,\\%$",
+     "$10\\,\\%$",
+     "$21\\,\\%$",
+     "$64\\,\\%$"
+    ],
+    "bonne": 0,
+    "expl": "$10 \\div 28 \\approx 0{,}357$.",
+    "src": "Cahier Sésamath 5e, C1 série 1 ex. 2 d"
+   },
+   {
+    "q": "Sur $1\\,300$ œufs, $396$ sont « gros ». Fréquence au dixième :",
+    "choix": [
+     "$30{,}5\\,\\%$",
+     "$39{,}6\\,\\%$",
+     "$3{,}3\\,\\%$",
+     "$13\\,\\%$"
+    ],
+    "bonne": 0,
+    "expl": "$396 \\div 1\\,300 \\approx 0{,}304\\,6$.",
+    "src": "Cahier Sésamath 5e, C1 série 1 ex. 5"
+   },
+   {
+    "q": "Une école a $37\\,\\%$ d’albums, $22\\,\\%$ de contes, $8\\,\\%$ de poésies, $5\\,\\%$ de BD, $28\\,\\%$ de documentaires. Quelle part de romans ?",
+    "choix": [
+     "$0\\,\\%$",
+     "$15\\,\\%$",
+     "$5\\,\\%$",
+     "$100\\,\\%$"
+    ],
+    "bonne": 0,
+    "expl": "$37 + 22 + 8 + 5 + 28 = 100$.",
+    "src": "Cahier Sésamath 5e, C1 série 2 ex. 3"
+   },
+   {
+    "q": "Écarts à la moyenne $33{,}2$ des valeurs 42 ; 27 ; 35 ; 41 ; 21 : le plus grand écart est :",
+    "choix": [
+     "$12{,}2$",
+     "$8{,}8$",
+     "$21$",
+     "$9$"
+    ],
+    "bonne": 0,
+    "expl": "$33{,}2 - 21 = 12{,}2$.",
+    "src": "Cahier Sésamath 5e, C1 série 4 ex. 2 c"
+   },
+   {
+    "q": "Orientation : $50\\,\\%$, $20\\,\\%$, $15\\,\\%$, $15\\,\\%$. Les angles sont :",
+    "choix": [
+     "$180^\\circ$ ; $72^\\circ$ ; $54^\\circ$ ; $54^\\circ$",
+     "$50^\\circ$ ; $20^\\circ$ ; $15^\\circ$ ; $15^\\circ$",
+     "$180^\\circ$ ; $70^\\circ$ ; $55^\\circ$ ; $55^\\circ$",
+     "$90^\\circ$ ; $36^\\circ$ ; $27^\\circ$ ; $27^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "Fréquence $\\times 360$.",
+    "src": "Cahier Sésamath 5e, C1 série 3 ex. 6"
+   },
+   {
+    "q": "Pour comparer les ventes de cinq types d’articles, la représentation la plus adaptée est :",
+    "choix": [
+     "un diagramme en barres",
+     "un graphique cartésien",
+     "un patron",
+     "aucune"
+    ],
+    "bonne": 0,
+    "expl": "Le diagramme en barres permet de comparer.",
+    "src": "Cahier Sésamath 5e, C1 série 3 ex. 1"
+   },
+   {
+    "q": "Un graphique a des barres en dégradé et une catégorie sans barre. Le défaut principal :",
+    "choix": [
+     "on lit mal les effectifs",
+     "il y a trop de couleurs",
+     "il n’a pas d’axe horizontal",
+     "il est circulaire"
+    ],
+    "bonne": 0,
+    "expl": "Le dégradé empêche de lire la hauteur des barres.",
+    "src": "Cahier Sésamath 5e, C1 série 2 ex. 4"
+   },
+   {
+    "q": "Effectif total des élèves : $200$ ; $22$ font de l’équitation. Fréquence :",
+    "choix": [
+     "$11\\,\\%$",
+     "$22\\,\\%$",
+     "$0{,}22$",
+     "$9\\,\\%$"
+    ],
+    "bonne": 0,
+    "expl": "$22 \\div 200 = 0{,}11$.",
+    "src": "Cahier Sésamath 5e, C1 série 1 ex. 4, nombres modifiés"
+   },
+   {
+    "q": "Moyenne de 12 ; 18 ; 15 ; 3 ; 17 ; 14 ; 16 ; 41 :",
+    "choix": [
+     "$17$",
+     "$15{,}3$",
+     "$16$",
+     "$136$"
+    ],
+    "bonne": 0,
+    "expl": "$136 \\div 8 = 17$.",
+    "src": "Cahier Sésamath 5e, C1 série 4 ex. 5, nombres modifiés"
+   },
+   {
+    "q": "Dans le tableau des distances, on lit : Athènes–Bucarest $743$ km, Paris–Dublin $781$ km, Paris–Berlin $877$ km, Dublin–Berlin $1\\,317$ km. Quelles sont les deux villes les plus proches ?",
+    "choix": [
+     "Athènes et Bucarest",
+     "Paris et Dublin",
+     "Paris et Berlin",
+     "Dublin et Berlin"
+    ],
+    "bonne": 0,
+    "expl": "$743$ km est la plus petite distance du tableau, devant $781$ km.",
+    "src": "Cahier Sésamath 5e, C1 série 2 ex. 6 d"
+   },
+   {
+    "q": "Un pourcentage de $11\\,\\%$ et un angle de $40^\\circ$ : sont-ils cohérents ?",
+    "choix": [
+     "oui, à peu près",
+     "non, il faudrait $11^\\circ$",
+     "non, il faudrait $110^\\circ$",
+     "non, il faudrait $4^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}11 \\times 360 \\approx 39{,}6 \\approx 40$.",
+    "src": "Cahier Sésamath 5e, C1 série 3 ex. 5"
+   }
+  ]
+ }
+}

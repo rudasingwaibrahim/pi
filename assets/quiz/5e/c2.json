@@ -1,0 +1,756 @@
+{
+ "chapitre": 13,
+ "titre": "Probabilités",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "On lance un dé équilibré à six faces. Quelle est la probabilité d’obtenir $4$ ? (fraction)",
+    "type": "saisie",
+    "rep": [
+     "1/6"
+    ],
+    "mode": "num",
+    "expl": "Six faces de même chance, une seule porte le $4$ : $\\dfrac{1}{6}$.",
+    "src": "Pi 5e C2, cours 2.1 ; Cahier Sésamath 5e, C2 À retenir p. 141"
+   },
+   {
+    "q": "On lance une pièce équilibrée. Quelle est la probabilité d’obtenir Pile ? (écriture décimale)",
+    "type": "saisie",
+    "rep": [
+     "0,5",
+     "0.5",
+     "1/2"
+    ],
+    "mode": "num",
+    "expl": "Deux issues de même chance, Pile et Face : $\\dfrac{1}{2}=0{,}5$.",
+    "src": "Cahier Sésamath 5e, C2 série 1 ex. 3 c"
+   },
+   {
+    "q": "Une urne contient $3$ boules rouges, $1$ verte et $2$ bleues. On tire une boule au hasard. Quelle est la probabilité de tirer une boule rouge ? (fraction)",
+    "type": "saisie",
+    "rep": [
+     "1/2",
+     "0,5",
+     "0.5"
+    ],
+    "mode": "num",
+    "expl": "$3+1+2=6$ boules dont $3$ rouges : $\\dfrac{3}{6}=\\dfrac{1}{2}$.",
+    "src": "Pi 5e C2, cours 2.1 ; Cahier Sésamath 5e, C2 série 1 ex. 9 c"
+   },
+   {
+    "q": "« Une chance sur quatre » : quelle est cette probabilité en écriture décimale ?",
+    "type": "saisie",
+    "rep": [
+     "0,25",
+     "0.25"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{1}{4}=0{,}25$.",
+    "src": "Cahier Sésamath 5e, C2 série 1 ex. 8 b"
+   },
+   {
+    "q": "Écris la probabilité $\\dfrac{1}{4}$ sous la forme d’un pourcentage.",
+    "type": "saisie",
+    "rep": [
+     "25 %",
+     "25%",
+     "25",
+     "25 pour cent"
+    ],
+    "aff": "$25\\,\\%$",
+    "expl": "$\\dfrac{1}{4}=\\dfrac{25}{100}=25\\,\\%$.",
+    "src": "Pi 5e C2, cours 2.1"
+   },
+   {
+    "q": "Quelle est la probabilité d’un événement impossible ?",
+    "type": "saisie",
+    "rep": [
+     "0",
+     "zéro",
+     "zero"
+    ],
+    "mode": "num",
+    "expl": "Un événement impossible ne se produit jamais : sa probabilité est $0$.",
+    "src": "Pi 5e C2, cours 1.2"
+   },
+   {
+    "q": "Quelle est la probabilité d’un événement certain ?",
+    "type": "saisie",
+    "rep": [
+     "1",
+     "un"
+    ],
+    "mode": "num",
+    "expl": "Un événement certain se produit toujours : sa probabilité est $1$.",
+    "src": "Pi 5e C2, cours 1.2"
+   },
+   {
+    "q": "Mini-loto : il faut trouver le bon chiffre parmi $10$ chiffres (de $0$ à $9$). Quelle est la probabilité de gagner ? (fraction)",
+    "type": "saisie",
+    "rep": [
+     "1/10",
+     "0,1",
+     "0.1"
+    ],
+    "mode": "num",
+    "expl": "Un seul chiffre gagnant sur $10$ : $\\dfrac{1}{10}=0{,}1$.",
+    "src": "Cahier Sésamath 5e, C2 série 1 ex. 10 c"
+   },
+   {
+    "q": "Mini-loto à $10$ chiffres : quelle est la probabilité de ne pas gagner ? (fraction)",
+    "type": "saisie",
+    "rep": [
+     "9/10",
+     "0,9",
+     "0.9"
+    ],
+    "mode": "num",
+    "expl": "$9$ chiffres sur $10$ font perdre : $\\dfrac{9}{10}$.",
+    "src": "Cahier Sésamath 5e, C2 série 1 ex. 10 e"
+   },
+   {
+    "q": "Un sac contient $50$ billes bleues, $45$ rouges, $45$ vertes et $60$ jaunes. Quelle est la probabilité de tirer une bille jaune ? (écriture décimale)",
+    "type": "saisie",
+    "rep": [
+     "0,3",
+     "0.3",
+     "60/200",
+     "3/10"
+    ],
+    "mode": "num",
+    "expl": "$200$ billes dont $60$ jaunes : $\\dfrac{60}{200}=0{,}3$.",
+    "src": "Pi 5e C2, cours 2.1 ; Cahier Sésamath 5e, C2 série 2 ex. 3 c"
+   },
+   {
+    "q": "Un dé équilibré a $6$ faces : une bleue, une rouge, une jaune, une verte et deux noires. Quelle est la probabilité d’obtenir une face noire ? (fraction)",
+    "type": "saisie",
+    "rep": [
+     "2/6",
+     "1/3"
+    ],
+    "mode": "num",
+    "expl": "Deux faces noires sur $6$ : $\\dfrac{2}{6}=\\dfrac{1}{3}$.",
+    "src": "Cahier Sésamath 5e, C2 série 2 ex. 5 e"
+   },
+   {
+    "q": "On tire au hasard un jeton parmi $26$ jetons marqués chacun d’une lettre différente. Quelle est la probabilité d’obtenir le Z ? (fraction)",
+    "type": "saisie",
+    "rep": [
+     "1/26"
+    ],
+    "mode": "num",
+    "expl": "Un seul jeton Z sur $26$ : $\\dfrac{1}{26}$.",
+    "src": "Cahier Sésamath 5e, C2 série 1 ex. 5"
+   },
+   {
+    "q": "Pedro obtient $13$ fois Pile en $20$ lancers. Quelle est la fréquence de Pile ? (écriture décimale)",
+    "type": "saisie",
+    "rep": [
+     "0,65",
+     "0.65",
+     "13/20"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{13}{20}=0{,}65$.",
+    "src": "Pi 5e C2, cours 3.1 ; Cahier Sésamath 5e, C2 série 3 ex. 1 a"
+   },
+   {
+    "q": "Sur $20$ lancers, on obtient $11$ fois Pile. Quelle est la fréquence de Pile ? (écriture décimale)",
+    "type": "saisie",
+    "rep": [
+     "0,55",
+     "0.55",
+     "11/20"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{11}{20}=0{,}55$.",
+    "src": "Cahier Sésamath 5e, C2 À retenir p. 141"
+   },
+   {
+    "q": "On lance un dé équilibré à six faces. Quelle est la probabilité d’obtenir un nombre pair ? (fraction)",
+    "type": "saisie",
+    "rep": [
+     "3/6",
+     "1/2",
+     "0,5",
+     "0.5"
+    ],
+    "mode": "num",
+    "expl": "$2$, $4$ et $6$ : $3$ issues sur $6$, soit $\\dfrac{3}{6}=\\dfrac{1}{2}$.",
+    "src": "Pi 5e C2, DS blanc 1 ex. 1 d"
+   },
+   {
+    "q": "On lance un dé équilibré à six faces. Quelle est la probabilité d’obtenir un diviseur de $6$ ? (fraction)",
+    "type": "saisie",
+    "rep": [
+     "4/6",
+     "2/3"
+    ],
+    "mode": "num",
+    "expl": "Les diviseurs de $6$ sont $1$, $2$, $3$ et $6$ : $\\dfrac{4}{6}=\\dfrac{2}{3}$.",
+    "src": "Cahier Sésamath 5e, C2 série 1 ex. 2 H"
+   },
+   {
+    "q": "Sur $1\\,000$ lancers de deux dés, la somme $7$ est sortie $170$ fois. Quelle est sa fréquence en pourcentage ?",
+    "type": "saisie",
+    "rep": [
+     "17 %",
+     "17%",
+     "17",
+     "17 pour cent"
+    ],
+    "aff": "$17\\,\\%$",
+    "expl": "$\\dfrac{170}{1\\,000}=0{,}17=17\\,\\%$.",
+    "src": "Cahier Sésamath 5e, C2 série 3 ex. 3 partie 2"
+   },
+   {
+    "q": "Une roue a $8$ secteurs égaux portant $100$ ; $10$ ; $5$ ; $100$ ; $5\\,000$ ; $0$ ; $5$ ; $0$. Quelle est la probabilité d’obtenir un nombre supérieur ou égal à $100$ ? (fraction)",
+    "type": "saisie",
+    "rep": [
+     "3/8",
+     "0,375",
+     "0.375"
+    ],
+    "mode": "num",
+    "expl": "Les secteurs $100$, $100$ et $5\\,000$ : $3$ sur $8$, soit $\\dfrac{3}{8}$.",
+    "src": "Cahier Sésamath 5e, C2 série 2 ex. 2 e"
+   },
+   {
+    "q": "Lancer un dé est-il une expérience aléatoire ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 0,
+    "expl": "On connaît les résultats possibles, mais on ne peut pas prévoir lequel sortira.",
+    "src": "Pi 5e C2, cours 1.1"
+   },
+   {
+    "q": "« La fête nationale aura lieu le 14 juillet » relève-t-il du hasard ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "expl": "La date est fixée à l’avance : il n’y a pas de hasard, c’est certain.",
+    "src": "Cahier Sésamath 5e, C2 série 1 ex. 4 B"
+   },
+   {
+    "q": "Avec un dé à six faces, « obtenir $7$ » est un événement…",
+    "type": "choix",
+    "choix": [
+     "certain",
+     "impossible"
+    ],
+    "bonne": 1,
+    "expl": "Aucune face ne porte $7$ : l’événement est impossible, sa probabilité est $0$.",
+    "src": "Pi 5e C2, DS blanc 1 ex. 4 A"
+   },
+   {
+    "q": "Obtenir $10$ fois de suite la valeur $1$ en lançant un dé, c’est…",
+    "type": "choix",
+    "choix": [
+     "très peu probable",
+     "très probable"
+    ],
+    "bonne": 0,
+    "expl": "C’est possible, mais extrêmement rare : la probabilité est très proche de $0$.",
+    "src": "Pi 5e C2, cours 1.2 (automatisme du programme)"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "On lance un dé à six faces. Quelles sont les issues possibles ?",
+    "choix": [
+     "$1$, $2$, $3$, $4$, $5$, $6$",
+     "pair et impair",
+     "seulement $6$",
+     "$1$ et $6$"
+    ],
+    "bonne": 0,
+    "expl": "Les issues sont tous les résultats possibles : les six faces.",
+    "src": "Pi 5e C2, cours 1.1"
+   },
+   {
+    "q": "Avec un dé, l’événement « obtenir un nombre pair » est réalisé par :",
+    "choix": [
+     "$2$, $4$ et $6$",
+     "$1$, $3$ et $5$",
+     "$2$ et $4$",
+     "$6$ seulement"
+    ],
+    "bonne": 0,
+    "expl": "Un événement est un ensemble d’issues : ici $2$, $4$ et $6$.",
+    "src": "Pi 5e C2, cours 1.1"
+   },
+   {
+    "q": "Une probabilité est toujours un nombre :",
+    "choix": [
+     "compris entre $0$ et $1$",
+     "compris entre $0$ et $100$",
+     "entier",
+     "plus grand que $1$"
+    ],
+    "bonne": 0,
+    "expl": "Impossible : $0$ ; certain : $1$ ; tout le reste entre les deux.",
+    "src": "Pi 5e C2, cours 1.2"
+   },
+   {
+    "q": "Obtenir $10$ fois de suite la valeur $1$ en lançant un dé à six faces est :",
+    "choix": [
+     "très peu probable",
+     "impossible",
+     "certain",
+     "une chance sur deux"
+    ],
+    "bonne": 0,
+    "expl": "C’est possible mais extrêmement rare : probabilité très proche de $0$.",
+    "src": "Pi 5e C2, cours 1.2 (automatisme du programme)"
+   },
+   {
+    "q": "Ne pas trouver la bonne combinaison au loto est :",
+    "choix": [
+     "très probable",
+     "impossible",
+     "peu probable",
+     "une chance sur deux"
+    ],
+    "bonne": 0,
+    "expl": "Il y a énormément de combinaisons et une seule gagnante : perdre est presque certain.",
+    "src": "Pi 5e C2, cours 1.2 ; Cahier Sésamath 5e, C2 série 1 ex. 4 E"
+   },
+   {
+    "q": "« Une chance sur quatre » correspond à la probabilité :",
+    "choix": [
+     "$0{,}25$",
+     "$0{,}4$",
+     "$4$",
+     "$1{,}4$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{1}{4}=0{,}25$.",
+    "src": "Cahier Sésamath 5e, C2 série 1 ex. 8 b"
+   },
+   {
+    "q": "Une urne contient $5$ boules rouges, $2$ vertes et $3$ bleues. Quelle est la probabilité de tirer une boule verte ?",
+    "choix": [
+     "$\\dfrac{2}{10}$",
+     "$\\dfrac{2}{8}$",
+     "$\\dfrac{2}{5}$",
+     "$\\dfrac{1}{2}$"
+    ],
+    "bonne": 0,
+    "expl": "$5+2+3=10$ boules dont $2$ vertes. On divise par le nombre total de boules, pas par le nombre des autres.",
+    "src": "Pi 5e C2, DM 1 ex. 1 b"
+   },
+   {
+    "q": "Sarah : $10$ billes rouges et $15$ noires. Capucine : $15$ rouges et $35$ noires. Héloïse : $100$ rouges et $60$ noires. Qui a la plus grande probabilité de tirer une rouge ?",
+    "choix": [
+     "Héloïse",
+     "Sarah",
+     "Capucine",
+     "Elles ont toutes la même chance"
+    ],
+    "bonne": 0,
+    "expl": "Sarah : $\\dfrac{10}{25}=0{,}4$ ; Capucine : $\\dfrac{15}{50}=0{,}3$ ; Héloïse : $\\dfrac{100}{160}=0{,}625$.",
+    "src": "Cahier Sésamath 5e, C2 série 2 ex. 6"
+   },
+   {
+    "q": "La fréquence d’un résultat, c’est :",
+    "choix": [
+     "son effectif divisé par le nombre total d’expériences",
+     "le nombre de fois où il apparaît",
+     "sa probabilité",
+     "le nombre total d’expériences divisé par son effectif"
+    ],
+    "bonne": 0,
+    "expl": "Fréquence $=\\dfrac{\\text{effectif}}{\\text{nombre total}}$ : c’est un nombre entre $0$ et $1$.",
+    "src": "Pi 5e C2, cours 3.1"
+   },
+   {
+    "q": "Pedro obtient $13$ Pile et $7$ Face. Quelle est la fréquence de Face ?",
+    "choix": [
+     "$0{,}35$",
+     "$0{,}7$",
+     "$7$",
+     "$0{,}65$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{7}{20}=0{,}35$.",
+    "src": "Cahier Sésamath 5e, C2 série 3 ex. 1 a"
+   },
+   {
+    "q": "Une pièce équilibrée vient de tomber $5$ fois de suite sur Pile. Quelle est la probabilité d’obtenir Pile au lancer suivant ?",
+    "choix": [
+     "$\\dfrac{1}{2}$",
+     "plus de $\\dfrac{1}{2}$",
+     "moins de $\\dfrac{1}{2}$",
+     "$0$"
+    ],
+    "bonne": 0,
+    "expl": "La pièce n’a pas de mémoire : chaque lancer a toujours une chance sur deux.",
+    "src": "Cahier Sésamath 5e, C2 série 3 ex. 4 e"
+   },
+   {
+    "q": "Une situation d’équiprobabilité est une expérience où :",
+    "choix": [
+     "toutes les issues ont la même probabilité",
+     "il n’y a que deux issues",
+     "tous les événements sont certains",
+     "la probabilité vaut toujours $0{,}5$"
+    ],
+    "bonne": 0,
+    "expl": "Exemples : dé équilibré, pièce équilibrée, boules identiques au toucher.",
+    "src": "Pi 5e C2, cours 2.1"
+   },
+   {
+    "q": "On lance un dé à six faces numérotées de $1$ à $6$. Quel événement est impossible ?",
+    "choix": [
+     "Obtenir $7$",
+     "Obtenir $6$",
+     "Obtenir un nombre pair",
+     "Obtenir $1$"
+    ],
+    "bonne": 0,
+    "expl": "Aucune face ne porte $7$.",
+    "src": "Pi 5e C2, DS blanc 1 ex. 4 A"
+   },
+   {
+    "q": "Une roue porte les nombres $0$ ; $5$ ; $10$ ; $100$ et $5\\,000$. Quel événement est certain ?",
+    "choix": [
+     "Obtenir un nombre inférieur ou égal à $5\\,000$",
+     "Obtenir $100$",
+     "Obtenir $0$",
+     "Obtenir un nombre supérieur à $5$"
+    ],
+    "bonne": 0,
+    "expl": "Tous les nombres de la roue sont inférieurs ou égaux à $5\\,000$.",
+    "src": "Cahier Sésamath 5e, C2 série 2 ex. 2 c"
+   },
+   {
+    "q": "Quelle est l’écriture en pourcentage de la probabilité $\\dfrac{1}{2}$ ?",
+    "choix": [
+     "$50\\,\\%$",
+     "$12\\,\\%$",
+     "$2\\,\\%$",
+     "$0{,}5\\,\\%$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{1}{2}=\\dfrac{50}{100}=50\\,\\%$.",
+    "src": "Pi 5e C2, cours 2.1"
+   },
+   {
+    "q": "Un dé équilibré a $3$ faces rouges, $2$ bleues et $1$ verte. Quelle couleur est la moins probable ?",
+    "choix": [
+     "vert",
+     "bleu",
+     "rouge",
+     "elles ont la même probabilité"
+    ],
+    "bonne": 0,
+    "expl": "Vert : $\\dfrac{1}{6}$ ; bleu : $\\dfrac{2}{6}$ ; rouge : $\\dfrac{3}{6}$.",
+    "src": "Pi 5e C2, DM 1 ex. 3"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Expérience aléatoire",
+    "texte": "Une expérience {{aléatoire|aleatoire}} est une expérience que l’on peut recommencer, dont on connaît les résultats possibles, appelés les {{issues}}, sans pouvoir prévoir lequel se produira.",
+    "expl": "Exemples : lancer un dé, tirer une boule dans une urne.",
+    "src": "Pi 5e C2, cours 1.1 ; Cahier Sésamath 5e, C2 À retenir p. 141"
+   },
+   {
+    "titre": "Événement",
+    "texte": "Un {{événement|evenement|évènement}} est un ensemble d’issues. Avec un dé à six faces, « obtenir un nombre pair » est réalisé par {{3|trois}} issues.",
+    "expl": "Les issues $2$, $4$ et $6$.",
+    "src": "Pi 5e C2, cours 1.1"
+   },
+   {
+    "titre": "Entre 0 et 1",
+    "texte": "Une probabilité est un nombre compris entre $0$ et $1$. Un événement impossible a une probabilité égale à {{0|zéro|zero}} ; un événement {{certain}} a une probabilité égale à $1$.",
+    "expl": "Plus la probabilité est proche de $1$, plus l’événement a de chances de se produire.",
+    "src": "Pi 5e C2, cours 1.2"
+   },
+   {
+    "titre": "Équiprobabilité",
+    "texte": "Quand toutes les issues ont la même probabilité, on parle d’{{équiprobabilité|equiprobabilite}}. La probabilité d’un événement est alors le nombre d’issues qui le réalisent divisé par le nombre d’issues {{possibles}}.",
+    "expl": "Dé : « obtenir un nombre pair » a pour probabilité $\\dfrac{3}{6}$.",
+    "src": "Pi 5e C2, cours 2.1"
+   },
+   {
+    "titre": "Plusieurs écritures",
+    "texte": "« Une chance sur quatre » se traduit par la probabilité $\\dfrac{1}{4}$, soit {{0,25|0.25}} en écriture décimale, ou {{25 %|25%|25 pour cent}} en pourcentage.",
+    "expl": "$\\dfrac{1}{4}=\\dfrac{25}{100}$.",
+    "src": "Pi 5e C2, cours 2.1"
+   },
+   {
+    "titre": "Fréquence",
+    "texte": "La fréquence d’un résultat est son {{effectif}} divisé par le nombre total d’expériences. Sur $20$ lancers, $13$ Pile donnent une fréquence de {{0,65|0.65|13/20}}.",
+    "expl": "$13\\div20=0{,}65$.",
+    "src": "Pi 5e C2, cours 3.1"
+   },
+   {
+    "titre": "Le dé",
+    "texte": "Avec un dé équilibré à six faces, la probabilité d’obtenir $3$ est une chance sur {{6|six}}. La probabilité d’obtenir un multiple de $3$ est deux chances sur {{6|six}}.",
+    "expl": "Les multiples de $3$ sur un dé : $3$ et $6$.",
+    "src": "Cahier Sésamath 5e, C2 série 1 ex. 2 C"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Un sac contient $50$ billes bleues, $45$ rouges, $45$ vertes et $60$ jaunes. Quelle est la probabilité de tirer une bille bleue ou verte ?",
+    "choix": [
+     "$\\dfrac{95}{200}$",
+     "$\\dfrac{95}{100}$",
+     "$\\dfrac{50}{200}$",
+     "$\\dfrac{2}{4}$"
+    ],
+    "bonne": 0,
+    "expl": "$50+45=95$ billes sur $200$ : $\\dfrac{95}{200}=0{,}475$.",
+    "src": "Pi 5e C2, cours 2.1 ; Cahier Sésamath 5e, C2 série 2 ex. 3 e"
+   },
+   {
+    "q": "Même sac ($200$ billes, dont $60$ jaunes). Quelle est la probabilité que la bille ne soit pas jaune ?",
+    "choix": [
+     "$0{,}7$",
+     "$0{,}3$",
+     "$0{,}6$",
+     "$1{,}3$"
+    ],
+    "bonne": 0,
+    "expl": "$200-60=140$ billes : $\\dfrac{140}{200}=0{,}7$.",
+    "src": "Pi 5e C2, cours 2.1 ; Cahier Sésamath 5e, C2 série 2 ex. 3 d"
+   },
+   {
+    "q": "Roue de $8$ secteurs égaux : $100$ ; $10$ ; $5$ ; $100$ ; $5\\,000$ ; $0$ ; $5$ ; $0$. Quelle est la probabilité d’obtenir un nombre strictement inférieur à $100$ ?",
+    "choix": [
+     "$\\dfrac{5}{8}$",
+     "$\\dfrac{3}{8}$",
+     "$\\dfrac{3}{5}$",
+     "$\\dfrac{4}{8}$"
+    ],
+    "bonne": 0,
+    "expl": "Secteurs $10$, $5$, $0$, $5$, $0$ : $5$ sur $8$.",
+    "src": "Cahier Sésamath 5e, C2 série 2 ex. 2 f"
+   },
+   {
+    "q": "Urne : boules rouges $1$, $3$, $4$, $8$ ; bleues $2$, $2$ ; vertes $5$, $6$. Quelle est la probabilité de tirer une boule portant le numéro $2$ ?",
+    "choix": [
+     "$\\dfrac{2}{8}$",
+     "$\\dfrac{1}{8}$",
+     "$\\dfrac{1}{7}$",
+     "$\\dfrac{2}{7}$"
+    ],
+    "bonne": 0,
+    "expl": "Deux boules sur $8$ portent le $2$ : $\\dfrac{2}{8}=\\dfrac{1}{4}$. On compte les boules, pas les numéros différents.",
+    "src": "Cahier Sésamath 5e, C2 série 2 ex. 1"
+   },
+   {
+    "q": "Sami : $6$ billes rouges et $4$ noires. Inès : $12$ rouges et $18$ noires. Noé : $35$ rouges et $15$ noires. Qui a la plus grande probabilité de tirer une rouge ?",
+    "choix": [
+     "Noé",
+     "Sami",
+     "Inès",
+     "Sami et Noé, à égalité"
+    ],
+    "bonne": 0,
+    "expl": "Sami : $0{,}6$ ; Inès : $0{,}4$ ; Noé : $\\dfrac{35}{50}=0{,}7$.",
+    "src": "Pi 5e C2, DM 2 ex. 2"
+   },
+   {
+    "q": "Amir : $8$ billes rouges et $12$ noires. Bilal : $15$ rouges et $10$ noires. Chloé : $45$ rouges et $45$ noires. Qui a la plus grande probabilité de tirer une rouge ?",
+    "choix": [
+     "Bilal",
+     "Chloé",
+     "Amir",
+     "Ils ont la même chance"
+    ],
+    "bonne": 0,
+    "expl": "Amir : $0{,}4$ ; Bilal : $0{,}6$ ; Chloé : $0{,}5$. Chloé a le plus de rouges, mais pas la meilleure proportion.",
+    "src": "Pi 5e C2, DS blanc 2 ex. 3"
+   },
+   {
+    "q": "On lance un dé à six faces. Quelle est la probabilité d’obtenir un multiple de $2$ et de $3$ ?",
+    "choix": [
+     "$\\dfrac{1}{6}$",
+     "$\\dfrac{5}{6}$",
+     "$\\dfrac{2}{6}$",
+     "$0$"
+    ],
+    "bonne": 0,
+    "expl": "Seul $6$ est à la fois multiple de $2$ et de $3$.",
+    "src": "Cahier Sésamath 5e, C2 série 1 ex. 2 F"
+   },
+   {
+    "q": "On tire un jeton parmi $26$ jetons-lettres ($6$ voyelles). Quelle est la probabilité d’obtenir une consonne ?",
+    "choix": [
+     "$\\dfrac{20}{26}$",
+     "$\\dfrac{6}{26}$",
+     "$\\dfrac{20}{6}$",
+     "$\\dfrac{1}{20}$"
+    ],
+    "bonne": 0,
+    "expl": "$26-6=20$ consonnes sur $26$ jetons.",
+    "src": "Cahier Sésamath 5e, C2 série 1 ex. 5 B"
+   },
+   {
+    "q": "À une tombola, il faut trouver le bon nombre parmi les entiers de $1$ à $20$. Quelle est la probabilité de ne pas gagner ?",
+    "choix": [
+     "$95\\,\\%$",
+     "$5\\,\\%$",
+     "$19\\,\\%$",
+     "$90\\,\\%$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{19}{20}=\\dfrac{95}{100}=95\\,\\%$.",
+    "src": "Pi 5e C2, DM 1 ex. 4 e"
+   },
+   {
+    "q": "Urne : rouges numérotées $1$, $2$, $3$ ; vertes $1$, $2$, $3$, $4$ ; une bleue $5$. Quelle est la probabilité de tirer le numéro $1$ ?",
+    "choix": [
+     "$\\dfrac{1}{4}$",
+     "$\\dfrac{1}{8}$",
+     "$\\dfrac{1}{5}$",
+     "$\\dfrac{1}{3}$"
+    ],
+    "bonne": 0,
+    "expl": "Deux boules sur $8$ portent le $1$ : $\\dfrac{2}{8}=\\dfrac{1}{4}$.",
+    "src": "Pi 5e C2, DS blanc 1 ex. 2 d"
+   },
+   {
+    "q": "Dé : $3$ faces rouges, $2$ bleues, $1$ verte. Quelle est la probabilité de ne pas obtenir une face rouge ?",
+    "choix": [
+     "$\\dfrac{1}{2}$",
+     "$\\dfrac{1}{3}$",
+     "$\\dfrac{1}{6}$",
+     "$\\dfrac{2}{3}$"
+    ],
+    "bonne": 0,
+    "expl": "Bleue ou verte : $2+1=3$ faces sur $6$.",
+    "src": "Pi 5e C2, DM 1 ex. 3 c"
+   },
+   {
+    "q": "Quel événement a la plus grande probabilité ?",
+    "choix": [
+     "Tirer une boule rouge dans une urne de $3$ rouges et $1$ verte",
+     "Obtenir Pile avec une pièce",
+     "Obtenir $6$ avec un dé",
+     "Obtenir $7$ avec un dé"
+    ],
+    "bonne": 0,
+    "expl": "Rouge : $\\dfrac{3}{4}=0{,}75$ ; Pile : $0{,}5$ ; $6$ : $\\dfrac{1}{6}$ ; $7$ : $0$.",
+    "src": "Pi 5e C2, DS blanc 1 ex. 4"
+   },
+   {
+    "q": "On lance un dé équilibré à douze faces numérotées de $1$ à $12$. Quelle est la probabilité d’obtenir un multiple de $4$ ?",
+    "choix": [
+     "$\\dfrac{1}{4}$",
+     "$\\dfrac{1}{12}$",
+     "$\\dfrac{1}{3}$",
+     "$\\dfrac{3}{4}$"
+    ],
+    "bonne": 0,
+    "expl": "$4$, $8$ et $12$ : $3$ issues sur $12$, soit $\\dfrac{3}{12}=\\dfrac{1}{4}$.",
+    "src": "Pi 5e C2, DM 2 ex. 4"
+   },
+   {
+    "q": "Même dé à douze faces. Quelle est la probabilité d’obtenir un diviseur de $12$ ?",
+    "choix": [
+     "$\\dfrac{1}{2}$",
+     "$\\dfrac{5}{12}$",
+     "$\\dfrac{1}{3}$",
+     "$\\dfrac{1}{12}$"
+    ],
+    "bonne": 0,
+    "expl": "$1$, $2$, $3$, $4$, $6$ et $12$ : $\\dfrac{6}{12}=\\dfrac{1}{2}$.",
+    "src": "Pi 5e C2, DM 2 ex. 4"
+   },
+   {
+    "q": "Un sac contient $20$ jetons numérotés de $1$ à $20$. Quelle est la probabilité de tirer un multiple de $5$ ?",
+    "choix": [
+     "$20\\,\\%$",
+     "$5\\,\\%$",
+     "$25\\,\\%$",
+     "$4\\,\\%$"
+    ],
+    "bonne": 0,
+    "expl": "$5$, $10$, $15$, $20$ : $\\dfrac{4}{20}=0{,}2=20\\,\\%$.",
+    "src": "Pi 5e C2, DS blanc 2 ex. 2"
+   },
+   {
+    "q": "Même sac de $20$ jetons. Quelle est la probabilité de tirer un nombre strictement supérieur à $17$ ?",
+    "choix": [
+     "$0{,}15$",
+     "$0{,}2$",
+     "$0{,}17$",
+     "$0{,}3$"
+    ],
+    "bonne": 0,
+    "expl": "$18$, $19$, $20$ : $\\dfrac{3}{20}=0{,}15$.",
+    "src": "Pi 5e C2, DS blanc 2 ex. 2"
+   },
+   {
+    "q": "Nora obtient $62$ Pile en $125$ lancers. Combien de Face, et quelle fréquence de Face (au centième) ?",
+    "choix": [
+     "$63$ ; $0{,}50$",
+     "$62$ ; $0{,}50$",
+     "$63$ ; $0{,}63$",
+     "$125$ ; $1$"
+    ],
+    "bonne": 0,
+    "expl": "$125-62=63$ et $\\dfrac{63}{125}=0{,}504\\approx0{,}50$.",
+    "src": "Pi 5e C2, DS blanc 2 ex. 1 c"
+   },
+   {
+    "q": "Lina obtient $21$ Pile en $40$ lancers. Quelle est la fréquence de Face ?",
+    "choix": [
+     "$0{,}475$",
+     "$0{,}525$",
+     "$19$",
+     "$0{,}19$"
+    ],
+    "bonne": 0,
+    "expl": "$40-21=19$ Face : $\\dfrac{19}{40}=0{,}475$.",
+    "src": "Pi 5e C2, DM 2 ex. 3 c"
+   },
+   {
+    "q": "Une roue a $10$ secteurs égaux : $4$ bleus, $3$ verts, $2$ jaunes et $1$ rouge. Quelle est la probabilité d’obtenir vert ?",
+    "choix": [
+     "$\\dfrac{3}{10}$",
+     "$\\dfrac{1}{4}$",
+     "$\\dfrac{3}{7}$",
+     "$\\dfrac{1}{3}$"
+    ],
+    "bonne": 0,
+    "expl": "$3$ secteurs verts sur $10$.",
+    "src": "Pi 5e C2, DM 2 ex. 1"
+   },
+   {
+    "q": "Sur $30$ lancers d’un dé, le $6$ sort $4$ fois. Quelle est sa fréquence, arrondie au centième ?",
+    "choix": [
+     "$0{,}13$",
+     "$0{,}17$",
+     "$0{,}4$",
+     "$4$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{4}{30}=0{,}133\\ldots\\approx0{,}13$.",
+    "src": "Pi 5e C2, DM 1 ex. 5 b"
+   }
+  ]
+ }
+}

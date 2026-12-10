@@ -1,0 +1,801 @@
+{
+ "chapitre": 15,
+ "titre": "Fonctions",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Le périmètre d’un carré de côté $3$ cm, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "12",
+     "12 cm",
+     "12cm"
+    ],
+    "mode": "num",
+    "expl": "$\\mathcal{P}=4\\times c=4\\times3=12$ cm.",
+    "src": "Pi 5e D2, cours 1.1 ; Cahier Sésamath 5e, D2 série 2 ex. 1"
+   },
+   {
+    "q": "L’aire d’un carré de côté $10$ cm, en cm² ?",
+    "type": "saisie",
+    "rep": [
+     "100",
+     "100 cm²",
+     "100cm²",
+     "100 cm2",
+     "100cm2"
+    ],
+    "mode": "num",
+    "expl": "$\\mathcal{A}=c\\times c=10\\times10=100$ cm².",
+    "src": "Pi 5e D2, cours 1.1 ; Cahier Sésamath 5e, D2 série 2 ex. 1"
+   },
+   {
+    "q": "Deux kilogrammes de pommes coûtent $5$ €. Quel est le prix d’un kilogramme ? (en €)",
+    "type": "saisie",
+    "rep": [
+     "2,5",
+     "2.5",
+     "2,50",
+     "2.50",
+     "2,5 €",
+     "2,5€",
+     "2.5 €",
+     "2.5€",
+     "2,50 €",
+     "2,50€",
+     "2.50 €",
+     "2.50€"
+    ],
+    "mode": "num",
+    "expl": "$5\\div2=2{,}50$ €.",
+    "src": "Pi 5e D2, cours 2.1 ; Cahier Sésamath 5e, D2 série 2 ex. 2 a"
+   },
+   {
+    "q": "Le prix est $y=2{,}5\\times x$ ($x$ en kg). Combien coûtent $5$ kg ? (en €)",
+    "type": "saisie",
+    "rep": [
+     "12,5",
+     "12.5",
+     "12,50",
+     "12.50",
+     "12,5 €",
+     "12,5€",
+     "12.5 €",
+     "12.5€",
+     "12,50 €",
+     "12,50€",
+     "12.50 €",
+     "12.50€"
+    ],
+    "mode": "num",
+    "expl": "$2{,}5\\times5=12{,}50$ €.",
+    "src": "Pi 5e D2, cours 2.1 ; Cahier Sésamath 5e, D2 série 2 ex. 2 e"
+   },
+   {
+    "q": "Avec $T_R=1{,}38\\times T-8{,}77$, calcule $T_R$ pour $T=10$.",
+    "type": "saisie",
+    "rep": [
+     "5,03",
+     "5.03"
+    ],
+    "mode": "num",
+    "expl": "$1{,}38\\times10-8{,}77=13{,}8-8{,}77=5{,}03$.",
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 3 b"
+   },
+   {
+    "q": "Avec $T_R=1{,}38\\times T-8{,}77$, calcule $T_R$ pour $T=0$.",
+    "type": "saisie",
+    "rep": [
+     "-8,77",
+     "-8.77",
+     "−8,77"
+    ],
+    "mode": "num",
+    "expl": "$1{,}38\\times0-8{,}77=-8{,}77$.",
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 3 b"
+   },
+   {
+    "q": "Programme : multiplier un nombre par lui-même, puis soustraire le triple du nombre. Résultat pour $4$ ?",
+    "type": "saisie",
+    "rep": [
+     "4"
+    ],
+    "mode": "num",
+    "expl": "$4\\times4-3\\times4=16-12=4$.",
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 4 c"
+   },
+   {
+    "q": "Même programme ($x\\times x-3\\times x$). Résultat pour $1$ ?",
+    "type": "saisie",
+    "rep": [
+     "-2",
+     "−2"
+    ],
+    "mode": "num",
+    "expl": "$1\\times1-3\\times1=1-3=-2$.",
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 4 d"
+   },
+   {
+    "q": "Programme $x\\times x+2\\times x$. Résultat pour $3$ ?",
+    "type": "saisie",
+    "rep": [
+     "15"
+    ],
+    "mode": "num",
+    "expl": "$3\\times3+2\\times3=9+6=15$.",
+    "src": "Pi 5e D2, planche 2 ex. 2"
+   },
+   {
+    "q": "Avec $P=0{,}25\\times D\\times D$, calcule $P$ pour $D=50$.",
+    "type": "saisie",
+    "rep": [
+     "625"
+    ],
+    "mode": "num",
+    "expl": "$0{,}25\\times50\\times50=0{,}25\\times2\\,500=625$.",
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 6 a"
+   },
+   {
+    "q": "Avec $P=0{,}25\\times D\\times D$, calcule $P$ pour $D=10$.",
+    "type": "saisie",
+    "rep": [
+     "25"
+    ],
+    "mode": "num",
+    "expl": "$0{,}25\\times100=25$.",
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 6 b"
+   },
+   {
+    "q": "Des rectangles ont un côté de $3$ cm. Aire, en cm², si l’autre côté mesure $4{,}5$ cm ?",
+    "type": "saisie",
+    "rep": [
+     "13,5",
+     "13.5",
+     "13,5 cm²",
+     "13,5cm²",
+     "13,5 cm2",
+     "13,5cm2",
+     "13.5 cm²",
+     "13.5cm²",
+     "13.5 cm2",
+     "13.5cm2"
+    ],
+    "mode": "num",
+    "expl": "$3\\times4{,}5=13{,}5$ cm².",
+    "src": "Cahier Sésamath 5e, D2 série 2 ex. 4 a"
+   },
+   {
+    "q": "Un cylindre de rayon $3$ cm a pour volume $9\\pi\\times h$. Pour $h=5$ cm, le volume exact vaut $\\ldots\\pi$ cm³. Quel est ce nombre ?",
+    "type": "saisie",
+    "rep": [
+     "45"
+    ],
+    "mode": "num",
+    "expl": "$9\\times5=45$ : $45\\pi$ cm³.",
+    "src": "Cahier Sésamath 5e, D2 série 2 ex. 3 b"
+   },
+   {
+    "q": "Un tee-shirt coûte $5$ €. Combien coûtent $7$ tee-shirts au prix normal ? (en €)",
+    "type": "saisie",
+    "rep": [
+     "35",
+     "35 €",
+     "35€"
+    ],
+    "mode": "num",
+    "expl": "$5\\times7=35$ €.",
+    "src": "Cahier Sésamath 5e, D2 série 2 ex. 5 a"
+   },
+   {
+    "q": "Soldes : lots de $3$ tee-shirts à $12$ €, tee-shirt seul à $5$ €. Prix de $4$ tee-shirts ? (en €)",
+    "type": "saisie",
+    "rep": [
+     "17",
+     "17 €",
+     "17€"
+    ],
+    "mode": "num",
+    "expl": "Un lot et un tee-shirt : $12+5=17$ €.",
+    "src": "Cahier Sésamath 5e, D2 série 2 ex. 5 a"
+   },
+   {
+    "q": "Un camion parcourt $140$ km de $10$ h à $13$ h. Combien d’heures dure le trajet ?",
+    "type": "saisie",
+    "rep": [
+     "3",
+     "3 h",
+     "3h",
+     "3 heures",
+     "3heures"
+    ],
+    "mode": "num",
+    "expl": "$13-10=3$ h.",
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 2 a"
+   },
+   {
+    "q": "Kyana parcourt $10$ km en $30$ min à vélo. Sa vitesse moyenne, en km/h ?",
+    "type": "saisie",
+    "rep": [
+     "20",
+     "20 km/h",
+     "20km/h"
+    ],
+    "mode": "num",
+    "expl": "$20$ km en $60$ min : $20$ km/h.",
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 7 c"
+   },
+   {
+    "q": "Sur la droite qui passe par l’origine et par le point $(2\\,;1)$, quelle est l’ordonnée du point d’abscisse $7$ ?",
+    "type": "saisie",
+    "rep": [
+     "3,5",
+     "3.5",
+     "7/2"
+    ],
+    "mode": "num",
+    "expl": "L’ordonnée est la moitié de l’abscisse : $7\\div2=3{,}5$.",
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 8 d"
+   },
+   {
+    "q": "Même droite : quelle est l’abscisse du point d’ordonnée $2{,}5$ ?",
+    "type": "saisie",
+    "rep": [
+     "5"
+    ],
+    "mode": "num",
+    "expl": "L’abscisse est le double de l’ordonnée : $2\\times2{,}5=5$.",
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 8 h"
+   },
+   {
+    "q": "Sur route mouillée, la distance de freinage est $75\\,\\%$ plus grande. Sur route sèche, elle vaut $10$ m. Sur route mouillée, en m ?",
+    "type": "saisie",
+    "rep": [
+     "17,5",
+     "17.5",
+     "17,5 m",
+     "17,5m",
+     "17.5 m",
+     "17.5m"
+    ],
+    "mode": "num",
+    "expl": "$10+0{,}75\\times10=17{,}5$ m.",
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 5 a"
+   },
+   {
+    "q": "Dans un repère, le point $(4\\,;1)$ a pour abscisse… ?",
+    "type": "saisie",
+    "rep": [
+     "4"
+    ],
+    "mode": "num",
+    "expl": "L’abscisse est le premier nombre, lu sur l’axe horizontal.",
+    "src": "Pi 5e D2, cours 3.1"
+   },
+   {
+    "q": "L’aire d’un carré est-elle proportionnelle à son côté ?",
+    "type": "choix",
+    "choix": [
+     "oui",
+     "non"
+    ],
+    "bonne": 1,
+    "expl": "Côté $2$ : aire $4$ ; côté $3$ : aire $9$ ; $4\\div2\\neq9\\div3$.",
+    "src": "Pi 5e D2, cours 1.1"
+   },
+   {
+    "q": "Le périmètre d’un carré est-il proportionnel à son côté ?",
+    "type": "choix",
+    "choix": [
+     "oui",
+     "non"
+    ],
+    "bonne": 0,
+    "expl": "$\\mathcal{P}=4\\times c$ : on multiplie toujours par $4$.",
+    "src": "Pi 5e D2, cours 1.1"
+   },
+   {
+    "q": "Une courbe qui n’est pas une droite peut-elle représenter une situation de proportionnalité ?",
+    "type": "choix",
+    "choix": [
+     "oui",
+     "non"
+    ],
+    "bonne": 1,
+    "expl": "Il faut des points alignés sur une droite qui passe par l’origine.",
+    "src": "Pi 5e D2, cours 3.1"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "« Le périmètre d’un carré s’exprime en fonction de… »",
+    "choix": [
+     "la longueur de son côté",
+     "son aire",
+     "sa couleur",
+     "rien du tout"
+    ],
+    "bonne": 0,
+    "expl": "Le périmètre dépend du côté : $\\mathcal{P}=4\\times c$.",
+    "src": "Pi 5e D2, cours 1.1"
+   },
+   {
+    "q": "Quelle formule donne l’aire $\\mathcal{A}$ d’un carré de côté $c$ ?",
+    "choix": [
+     "$\\mathcal{A}=c\\times c$",
+     "$\\mathcal{A}=4\\times c$",
+     "$\\mathcal{A}=2\\times c$",
+     "$\\mathcal{A}=c+c$"
+    ],
+    "bonne": 0,
+    "expl": "$4\\times c$ est le périmètre ; l’aire est $c\\times c$.",
+    "src": "Pi 5e D2, cours 1.1"
+   },
+   {
+    "q": "Deux kilogrammes de pommes coûtent $5$ €. Quelle relation lie le prix $y$ et la masse $x$ ?",
+    "choix": [
+     "$y=2{,}5\\times x$",
+     "$y=5\\times x$",
+     "$y=x+3$",
+     "$y=2\\times x$"
+    ],
+    "bonne": 0,
+    "expl": "Un kilogramme coûte $2{,}50$ € : on multiplie la masse par $2{,}5$.",
+    "src": "Pi 5e D2, cours 2.1"
+   },
+   {
+    "q": "Dans un repère, l’abscisse d’un point se lit :",
+    "choix": [
+     "sur l’axe horizontal",
+     "sur l’axe vertical",
+     "à l’origine",
+     "au milieu du repère"
+    ],
+    "bonne": 0,
+    "expl": "Abscisse : axe horizontal ; ordonnée : axe vertical.",
+    "src": "Pi 5e D2, cours 3.1"
+   },
+   {
+    "q": "Pour représenter le prix en fonction de la masse, on place :",
+    "choix": [
+     "la masse en abscisse et le prix en ordonnée",
+     "le prix en abscisse et la masse en ordonnée",
+     "les deux en abscisse",
+     "les deux en ordonnée"
+    ],
+    "bonne": 0,
+    "expl": "La grandeur « en fonction de laquelle » on exprime l’autre va en abscisse.",
+    "src": "Pi 5e D2, cours 3.1"
+   },
+   {
+    "q": "Sur le graphique de l’aire d’un carré en fonction de son côté, un carré d’aire $30$ cm² a un côté :",
+    "choix": [
+     "compris entre $5$ et $6$ cm",
+     "égal à $30$ cm",
+     "compris entre $3$ et $4$ cm",
+     "égal à $15$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$5\\times5=25$ et $6\\times6=36$.",
+    "src": "Pi 5e D2, cours 3.1 ; Cahier Sésamath 5e, D2 À retenir p. 161"
+   },
+   {
+    "q": "Kyana va chez son amie, y reste, puis rentre. Sur le graphique de la distance au domicile en fonction du temps, le séjour chez l’amie correspond à :",
+    "choix": [
+     "un segment horizontal",
+     "un segment qui monte",
+     "un segment qui descend",
+     "un point isolé"
+    ],
+    "bonne": 0,
+    "expl": "Pendant le séjour, la distance au domicile ne change pas.",
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 7"
+   },
+   {
+    "q": "Le camion roule de $10$ h à $11$ h, s’arrête jusqu’à $12$ h $15$, puis repart. Combien de temps dure l’arrêt ?",
+    "choix": [
+     "$1$ h $15$ min",
+     "$2$ h $15$ min",
+     "$15$ min",
+     "$1$ h"
+    ],
+    "bonne": 0,
+    "expl": "De $11$ h à $12$ h $15$ : $1$ h $15$ min.",
+    "src": "Pi 5e D2, planche 1 ex. 2"
+   },
+   {
+    "q": "Avec $T_R=1{,}38\\times T-8{,}77$, que vaut $T_R$ pour $T=5$ ?",
+    "choix": [
+     "$-1{,}87$",
+     "$1{,}87$",
+     "$6{,}9$",
+     "$-8{,}77$"
+    ],
+    "bonne": 0,
+    "expl": "$1{,}38\\times5=6{,}9$ et $6{,}9-8{,}77=-1{,}87$.",
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 3 a"
+   },
+   {
+    "q": "Avec $P=0{,}25\\times D\\times D$, quel diamètre donne $P=64$ ?",
+    "choix": [
+     "$16$",
+     "$256$",
+     "$8$",
+     "$32$"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}25\\times16\\times16=0{,}25\\times256=64$.",
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 6 d"
+   },
+   {
+    "q": "Les rectangles de côté $3$ cm : l’aire est-elle proportionnelle à l’autre côté ?",
+    "choix": [
+     "Oui, coefficient $3$",
+     "Non",
+     "Oui, coefficient $6$",
+     "Seulement pour les grands rectangles"
+    ],
+    "bonne": 0,
+    "expl": "$\\mathcal{A}=3\\times\\ell$ ; les points sont alignés avec l’origine.",
+    "src": "Cahier Sésamath 5e, D2 série 2 ex. 4"
+   },
+   {
+    "q": "Le volume d’un cylindre de rayon $3$ cm et de hauteur $h$ est :",
+    "choix": [
+     "$9\\pi\\times h$",
+     "$3\\pi\\times h$",
+     "$6\\pi\\times h$",
+     "$9\\times h$"
+    ],
+    "bonne": 0,
+    "expl": "$\\pi\\times3\\times3\\times h=9\\pi\\times h$.",
+    "src": "Cahier Sésamath 5e, D2 série 2 ex. 3 a"
+   },
+   {
+    "q": "Les points du prix normal des tee-shirts ($5$ € l’unité) sont :",
+    "choix": [
+     "alignés avec l’origine",
+     "alignés, mais pas avec l’origine",
+     "non alignés",
+     "tous sur l’axe des abscisses"
+    ],
+    "bonne": 0,
+    "expl": "Le prix normal est proportionnel au nombre de tee-shirts.",
+    "src": "Cahier Sésamath 5e, D2 série 2 ex. 5 d"
+   },
+   {
+    "q": "Les points du prix soldé ($12$ € le lot de $3$, $5$ € l’unité) sont :",
+    "choix": [
+     "non alignés",
+     "alignés avec l’origine",
+     "alignés sur une droite horizontale",
+     "confondus avec ceux du prix normal"
+    ],
+    "bonne": 0,
+    "expl": "$1$ : $5$ € ; $2$ : $10$ € ; $3$ : $12$ € : ce n’est pas proportionnel.",
+    "src": "Cahier Sésamath 5e, D2 série 2 ex. 5 e"
+   },
+   {
+    "q": "Le résultat du programme $x\\times x-3\\times x$ est-il proportionnel au nombre de départ ?",
+    "choix": [
+     "Non",
+     "Oui, coefficient $3$",
+     "Oui, coefficient $-3$",
+     "Oui, coefficient $1$"
+    ],
+    "bonne": 0,
+    "expl": "Avec $4$ on obtient $4$, avec $1$ on obtient $-2$.",
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 4 e"
+   },
+   {
+    "q": "Sur route sèche, la distance de freinage est-elle proportionnelle à la vitesse ?",
+    "choix": [
+     "Non, les points ne sont pas alignés",
+     "Oui, coefficient $0{,}5$",
+     "Oui, car elle augmente",
+     "Oui, coefficient $2$"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}5\\div10=0{,}05$ mais $2{,}5\\div20=0{,}125$.",
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 5 c"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "En fonction de",
+    "texte": "Quand deux grandeurs dépendent l’une de l’autre, on dit que l’une s’exprime en {{fonction}} de l’autre. Le périmètre d’un carré s’exprime en fonction de la longueur de son {{côté|cote}}.",
+    "expl": "Exemple : $\\mathcal{P}=4\\times c$.",
+    "src": "Pi 5e D2, cours 1.1 ; Cahier Sésamath 5e, D2 À retenir p. 161"
+   },
+   {
+    "titre": "Trois représentations",
+    "texte": "On peut représenter une dépendance par une {{formule}}, par un {{tableau}} de valeurs ou par un {{graphique}}.",
+    "expl": "Formule $\\mathcal{A}=c\\times c$, tableau des aires, courbe.",
+    "src": "Pi 5e D2, cours 1.1"
+   },
+   {
+    "titre": "Formule et tableau",
+    "texte": "Avec la formule $\\mathcal{A}=c\\times c$, un carré de côté $6$ cm a une aire de {{36}} cm², et un carré de côté $7$ cm une aire de {{49}} cm².",
+    "expl": "$6\\times6=36$ ; $7\\times7=49$.",
+    "src": "Pi 5e D2, cours 3.1"
+   },
+   {
+    "titre": "Coordonnées",
+    "texte": "Un point est repéré par ses coordonnées : son {{abscisse}}, lue sur l’axe horizontal, puis son {{ordonnée|ordonnee}}, lue sur l’axe vertical.",
+    "expl": "Le point $(4\\,;2)$ a pour abscisse $4$ et pour ordonnée $2$.",
+    "src": "Pi 5e D2, cours 3.1"
+   },
+   {
+    "titre": "Lire un graphique",
+    "texte": "Pour lire une information sur un graphique, je trace des droites {{parallèles|paralleles}} aux axes.",
+    "expl": "Aire $30$ cm² : côté entre $5$ et $6$ cm.",
+    "src": "Pi 5e D2, cours 3.1"
+   },
+   {
+    "titre": "Proportionnalité",
+    "texte": "Si deux grandeurs sont proportionnelles, les points sont {{alignés|alignes}} sur une droite qui passe par l’{{origine}} du repère.",
+    "expl": "Le périmètre du carré : oui ; l’aire : non.",
+    "src": "Pi 5e D2, cours 3.1"
+   },
+   {
+    "titre": "Les pommes",
+    "texte": "Deux kilogrammes de pommes coûtent $5$ €. Un kilogramme coûte {{2,5|2,50|2.5|2.50}} €, et le prix $y$ s’exprime en fonction de la masse $x$ par $y=$ {{2,5x|2,5*x|2,5×x|2.5x|2.5*x|2,5 × x}}.",
+    "expl": "On multiplie la masse par $2{,}5$.",
+    "src": "Pi 5e D2, cours 2.1 ; Cahier Sésamath 5e, D2 série 2 ex. 2"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Le camion parcourt $140$ km en $3$ h. Quelle est sa vitesse moyenne, environ ?",
+    "choix": [
+     "$46{,}7$ km/h",
+     "$70$ km/h",
+     "$140$ km/h",
+     "$60$ km/h"
+    ],
+    "bonne": 0,
+    "expl": "$140\\div3\\approx46{,}7$ km/h.",
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 2 b"
+   },
+   {
+    "q": "Avec $T_R=1{,}38\\times T-8{,}77$, que vaut $T_R$ pour $T=20$ ?",
+    "choix": [
+     "$18{,}83$",
+     "$27{,}6$",
+     "$36{,}37$",
+     "$11{,}23$"
+    ],
+    "bonne": 0,
+    "expl": "$1{,}38\\times20=27{,}6$ ; $27{,}6-8{,}77=18{,}83$.",
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 3 b"
+   },
+   {
+    "q": "Un carré a un côté de $4{,}2$ cm. Son aire vaut environ :",
+    "choix": [
+     "$18$ cm²",
+     "$16$ cm²",
+     "$8{,}4$ cm²",
+     "$4{,}2$ cm²"
+    ],
+    "bonne": 0,
+    "expl": "$4{,}2\\times4{,}2=17{,}64$, soit environ $18$ cm² (on le lit aussi sur le graphique du cours).",
+    "src": "Pi 5e D2, cours 3.1 ; Cahier Sésamath 5e, D2 À retenir p. 161"
+   },
+   {
+    "q": "Avec $P=0{,}25\\times D\\times D$, que vaut $P$ pour $D=25$ ?",
+    "choix": [
+     "$156{,}25$",
+     "$12{,}5$",
+     "$625$",
+     "$6{,}25$"
+    ],
+    "bonne": 0,
+    "expl": "$25\\times25=625$ et $0{,}25\\times625=156{,}25$.",
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 6 b"
+   },
+   {
+    "q": "Quand on double le diamètre d’une éolienne (de $20$ m à $40$ m), la puissance $P=0{,}25\\times D\\times D$ est :",
+    "choix": [
+     "multipliée par $4$",
+     "doublée",
+     "inchangée",
+     "multipliée par $8$"
+    ],
+    "bonne": 0,
+    "expl": "Pour $D=20$, $P=100$ ; pour $D=40$, $P=400$ : c’est $4$ fois plus.",
+    "src": "Pi 5e D2, DM 2 ex. 1"
+   },
+   {
+    "q": "Programme : multiplier par lui-même, ajouter $5$. Quelle formule donne le résultat en fonction de $x$ ?",
+    "choix": [
+     "$x\\times x+5$",
+     "$x\\times5+5$",
+     "$2\\times x+5$",
+     "$x+x+5$"
+    ],
+    "bonne": 0,
+    "expl": "« Multiplier par lui-même » donne $x\\times x$.",
+    "src": "Pi 5e D2, DM 2 ex. 3"
+   },
+   {
+    "q": "Le programme $x\\times x+2\\times x$ appliqué à $0{,}5$ donne :",
+    "choix": [
+     "$1{,}25$",
+     "$2$",
+     "$1{,}5$",
+     "$0{,}75$"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}25+1=1{,}25$.",
+    "src": "Pi 5e D2, planche 2 ex. 2"
+   },
+   {
+    "q": "Avec $T_R=1{,}38\\times T-8{,}77$, que vaut $T_R$ pour $T=30$ ?",
+    "choix": [
+     "$32{,}63$",
+     "$41{,}4$",
+     "$21{,}23$",
+     "$30{,}77$"
+    ],
+    "bonne": 0,
+    "expl": "$1{,}38\\times30=41{,}4$ ; $41{,}4-8{,}77=32{,}63$.",
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 3 b"
+   },
+   {
+    "q": "Une droite passe par l’origine et par $(2\\,;3)$. Quelle est l’ordonnée de son point d’abscisse $4$ ?",
+    "choix": [
+     "$6$",
+     "$5$",
+     "$3$",
+     "$8$"
+    ],
+    "bonne": 0,
+    "expl": "Quand l’abscisse double (de $2$ à $4$), l’ordonnée double aussi : $2\\times3=6$.",
+    "src": "Pi 5e D2, DM 1 ex. 4"
+   },
+   {
+    "q": "Le volume d’un cylindre de rayon $2$ cm et de hauteur $10$ cm, arrondi au centième, vaut :",
+    "choix": [
+     "$125{,}66$ cm³",
+     "$62{,}83$ cm³",
+     "$40$ cm³",
+     "$12{,}57$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "$\\pi\\times2\\times2\\times10=40\\pi\\approx125{,}66$.",
+    "src": "Pi 5e D2, DM 2 ex. 4"
+   },
+   {
+    "q": "Le volume d’un cylindre de rayon donné est-il proportionnel à sa hauteur ?",
+    "choix": [
+     "Oui",
+     "Non",
+     "Seulement si le rayon vaut $1$",
+     "On ne peut pas savoir"
+    ],
+    "bonne": 0,
+    "expl": "On multiplie toujours la hauteur par le même nombre ($\\pi\\times r\\times r$).",
+    "src": "Cahier Sésamath 5e, D2 série 2 ex. 3 d"
+   },
+   {
+    "q": "Lots de $4$ stylos à $6$ €, stylo seul à $2$ €. Combien coûtent $7$ stylos ?",
+    "choix": [
+     "$12$ €",
+     "$14$ €",
+     "$10{,}50$ €",
+     "$8$ €"
+    ],
+    "bonne": 0,
+    "expl": "Un lot et $3$ stylos : $6+3\\times2=12$ €.",
+    "src": "Pi 5e D2, DM 2 ex. 2"
+   },
+   {
+    "q": "Tom va à $1$ km de chez lui en $10$ min. Sa vitesse à l’aller est :",
+    "choix": [
+     "$6$ km/h",
+     "$10$ km/h",
+     "$1$ km/h",
+     "$0{,}1$ km/h"
+    ],
+    "bonne": 0,
+    "expl": "$1$ km en $10$ min, donc $6$ km en $60$ min.",
+    "src": "Pi 5e D2, DS blanc 1 ex. 1"
+   },
+   {
+    "q": "Une randonneuse parcourt $10$ km en $2$ h $30$ min (pause comprise). Sa vitesse moyenne est :",
+    "choix": [
+     "$4$ km/h",
+     "$5$ km/h",
+     "$2{,}5$ km/h",
+     "$4{,}5$ km/h"
+    ],
+    "bonne": 0,
+    "expl": "$10\\div2{,}5=4$.",
+    "src": "Pi 5e D2, planche 2 ex. 6"
+   },
+   {
+    "q": "Trois kilogrammes de poires coûtent $6$ €. Quelle masse achète-t-on avec $15$ € ?",
+    "choix": [
+     "$7{,}5$ kg",
+     "$5$ kg",
+     "$9$ kg",
+     "$30$ kg"
+    ],
+    "bonne": 0,
+    "expl": "$y=2\\times x$ ; $15\\div2=7{,}5$ kg.",
+    "src": "Pi 5e D2, DS blanc 1 ex. 3"
+   },
+   {
+    "q": "Graphique de la distance au domicile : Kyana arrive chez son amie au bout de $30$ min et repart à $75$ min. Combien de temps reste-t-elle ?",
+    "choix": [
+     "$45$ min",
+     "$75$ min",
+     "$30$ min",
+     "$105$ min"
+    ],
+    "bonne": 0,
+    "expl": "$75-30=45$ min.",
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 7 b"
+   },
+   {
+    "q": "Lequel de ces graphiques représente une situation de proportionnalité ?",
+    "choix": [
+     "Des points alignés sur une droite passant par l’origine",
+     "Une courbe qui passe par l’origine",
+     "Une droite qui coupe l’axe vertical en $30$",
+     "Des paliers horizontaux"
+    ],
+    "bonne": 0,
+    "expl": "C’est la caractérisation graphique de la proportionnalité.",
+    "src": "Pi 5e D2, cours 3.1"
+   },
+   {
+    "q": "Sur route mouillée, la distance de freinage à $50$ km/h ($15{,}5$ m sur route sèche, $+75\\,\\%$) arrondie au demi-mètre vaut :",
+    "choix": [
+     "$27$ m",
+     "$27{,}5$ m",
+     "$15{,}5$ m",
+     "$90{,}5$ m"
+    ],
+    "bonne": 0,
+    "expl": "$15{,}5+0{,}75\\times15{,}5=27{,}125\\approx27$.",
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 5 a"
+   },
+   {
+    "q": "La distance de freinage sur la neige est $3$ fois celle sur route sèche ($4$ m à $20$ km/h). Sur la neige, à $20$ km/h :",
+    "choix": [
+     "$12$ m",
+     "$7$ m",
+     "$4$ m",
+     "$1{,}33$ m"
+    ],
+    "bonne": 0,
+    "expl": "$4\\times3=12$ m.",
+    "src": "Pi 5e D2, DS blanc 2 ex. 2"
+   },
+   {
+    "q": "Pour des rectangles de côté $4$ cm, quelle formule donne l’aire en fonction de l’autre côté $\\ell$ ?",
+    "choix": [
+     "$\\mathcal{A}=4\\times\\ell$",
+     "$\\mathcal{A}=4+\\ell$",
+     "$\\mathcal{A}=\\ell\\times\\ell$",
+     "$\\mathcal{A}=2\\times(4+\\ell)$"
+    ],
+    "bonne": 0,
+    "expl": "Aire d’un rectangle : longueur $\\times$ largeur. $2\\times(4+\\ell)$ serait le périmètre.",
+    "src": "Pi 5e D2, DM 1 ex. 3"
+   }
+  ]
+ }
+}

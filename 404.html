@@ -2,5 +2,24 @@
 layout: pi
 title: "Page introuvable"
 permalink: /404.html
+sitemap: false
 ---
-    <section class="pi-hero"><div class="pi-cadre"><h1 class="pi-hero__titre">Oups, cette page n’existe pas.</h1><p class="pi-hero__sous"><a href="/">Retour à l’accueil de Pi</a></p></div></section>
+    <section class="pi-cadre pi-page">
+      <div class="pi-oups">
+        <div>
+          <p class="pi-surtitre">Erreur 404</p>
+          <h1 class="pi-page__titre">Oups, cette page n’existe pas.</h1>
+          <p class="pi-page__sous">L’adresse est peut-être mal tapée, ou la page a changé de place. Pas de panique&#8239;: Nomi t’aide à retrouver ton chemin.</p>
+          <div class="pi-hero__actions">
+            <a class="pi-btn" href="/">Retour à l’accueil de Pi</a>
+            <button class="pi-btn pi-btn--ghost" type="button" data-pi-cherche-ouvrir aria-haspopup="dialog">Rechercher</button>
+            <a class="pi-btn pi-btn--ghost" href="/plan/">Plan du site</a>
+          </div>
+          <p class="pi-reprise" data-pi-reprise hidden><a href="/"><span class="pi-reprise__fleche" aria-hidden="true">›</span><span><small>Reprendre où tu en étais</small><b data-pi-reprise-t></b><small data-pi-reprise-n></small></span></a></p>
+        </div>
+        <div class="pi-nomi">
+          <div class="pi-nomi__perso">{% include pi-nomi.html n=1 %}</div>
+          <p class="pi-nomi__bulle"><b>Nomi</b> J’ai cherché partout, même sous la virgule&#8239;! Choisis ta classe en haut de la page.</p>
+        </div>
+      </div>
+    </section>

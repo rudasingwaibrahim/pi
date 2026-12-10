@@ -1,0 +1,96 @@
+- q: Quel est l’opposé de −8,1 ?
+  choix:
+  - −8,1
+  - 8,1
+  - '0'
+  - −1,8
+  bonne: 1
+  explication: 'Deux nombres opposés ont la même distance à zéro et des signes contraires : −8,1 + 8,1 = 0.'
+- q: Quelle est la distance à zéro de −8,75 ?
+  choix:
+  - −8,75
+  - '0'
+  - 8,75
+  - −0,75
+  bonne: 2
+  explication: 'La distance à zéro (ou valeur absolue) est toujours positive : celle de −8,75 est 8,75.'
+- q: Quelle comparaison est juste ?
+  choix:
+  - −4 < −3
+  - −4 > −3
+  - −8 > 5
+  - −5 < −12
+  bonne: 0
+  explication: 'Deux négatifs sont rangés dans l’ordre contraire de leurs distances à zéro : 4 > 3, donc −4 < −3.'
+- q: 'Range dans l’ordre croissant : 3 ; −7 ; −8 ; 7.'
+  choix:
+  - −7 < −8 < 3 < 7
+  - 3 < 7 < −7 < −8
+  - −8 < −7 < 3 < 7
+  - −8 < 3 < −7 < 7
+  bonne: 2
+  explication: 'Les négatifs d’abord : −8 < −7 car 8 > 7 ; puis les positifs 3 < 7.'
+- q: Combien vaut (−5) + (−7) ?
+  choix:
+  - '2'
+  - −2
+  - '12'
+  - −12
+  bonne: 3
+  explication: 'Même signe : on garde le signe − et on additionne les distances à zéro : 5 + 7 = 12.'
+- q: Combien vaut (−8) + 3 ?
+  choix:
+  - −5
+  - '5'
+  - −11
+  - '11'
+  bonne: 0
+  explication: 'Signes contraires : on prend le signe de −8 (plus grande distance à zéro) et on soustrait : 8 − 3 = 5.'
+- q: Combien vaut (−1,1) + (+8,1) ?
+  choix:
+  - −9,2
+  - '7'
+  - −7
+  - 9,2
+  bonne: 1
+  explication: 'Signes contraires : 8,1 − 1,1 = 7, et le signe est celui de +8,1.'
+- q: Combien vaut 5 − (−7) ?
+  choix:
+  - −2
+  - '2'
+  - '12'
+  - −12
+  bonne: 2
+  explication: 'Soustraire −7, c’est ajouter son opposé 7 : 5 + 7 = 12.'
+- q: Combien vaut −2 − 3 ?
+  choix:
+  - −5
+  - '1'
+  - −1
+  - '5'
+  bonne: 0
+  explication: −2 − 3 = −2 + (−3) = −5.
+- q: Quelle est l’écriture simplifiée de 4 + (−11) − (−3) ?
+  choix:
+  - 4 + 11 − 3
+  - 4 − 11 − 3
+  - 4 − 11 + 3
+  - −4 − 11 + 3
+  bonne: 2
+  explication: + (−11) devient − 11 et − (−3) devient + 3.
+- q: Césarius est né en l’an −47 et mort en l’an 24. Combien de temps a-t-il vécu ?
+  choix:
+  - 23 ans
+  - 71 ans
+  - −23 ans
+  - 47 ans
+  bonne: 1
+  explication: Durée = arrivée − départ = 24 − (−47) = 24 + 47 = 71 ans.
+- q: Il fait 0 °C et la température baisse de 2 °C par heure. Quelle température fera-t-il dans 8 heures ?
+  choix:
+  - −16 °C
+  - 16 °C
+  - −10 °C
+  - −8 °C
+  bonne: 0
+  explication: '8 fois (−2) : 0 + (−16) = −16 °C.'

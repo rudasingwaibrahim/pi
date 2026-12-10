@@ -1,0 +1,753 @@
+{
+ "chapitre": 4,
+ "titre": "Puissances",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Calcule $5^2$.",
+    "type": "saisie",
+    "rep": [
+     "25"
+    ],
+    "mode": "num",
+    "expl": "$5^2 = 5 \\times 5 = 25$.",
+    "src": "Cahier Sésamath 5e, A4 série 2 ex. 5"
+   },
+   {
+    "q": "Calcule $4^3$.",
+    "type": "saisie",
+    "rep": [
+     "64"
+    ],
+    "mode": "num",
+    "expl": "$4^3 = 4 \\times 4 \\times 4 = 64$.",
+    "src": "Cahier Sésamath 5e, A4 série 2 ex. 11"
+   },
+   {
+    "q": "Calcule $2^3$.",
+    "type": "saisie",
+    "rep": [
+     "8"
+    ],
+    "mode": "num",
+    "expl": "$2 \\times 2 \\times 2 = 8$.",
+    "src": "Cahier Sésamath 5e, A4 série 2 ex. 11"
+   },
+   {
+    "q": "Calcule $10^3$.",
+    "type": "saisie",
+    "rep": [
+     "1000",
+     "1 000"
+    ],
+    "mode": "num",
+    "aff": "$1\\,000$",
+    "expl": "$10 \\times 10 \\times 10 = 1\\,000$.",
+    "src": "Cahier Sésamath 5e, A4 À retenir"
+   },
+   {
+    "q": "Calcule $12^2$.",
+    "type": "saisie",
+    "rep": [
+     "144"
+    ],
+    "mode": "num",
+    "expl": "Carré à connaître : $12 \\times 12 = 144$.",
+    "src": "Cahier Sésamath 5e, A4 À retenir"
+   },
+   {
+    "q": "Calcule $11^2$.",
+    "type": "saisie",
+    "rep": [
+     "121"
+    ],
+    "mode": "num",
+    "expl": "$11 \\times 11 = 121$.",
+    "src": "Cahier Sésamath 5e, A4 À retenir"
+   },
+   {
+    "q": "Calcule $7^2$.",
+    "type": "saisie",
+    "rep": [
+     "49"
+    ],
+    "mode": "num",
+    "expl": "$7 \\times 7 = 49$.",
+    "src": "Cahier Sésamath 5e, A4 À retenir"
+   },
+   {
+    "q": "Calcule $20^2$.",
+    "type": "saisie",
+    "rep": [
+     "400"
+    ],
+    "mode": "num",
+    "expl": "$20 \\times 20 = 400$.",
+    "src": "Cahier Sésamath 5e, A4 série 2 ex. 5"
+   },
+   {
+    "q": "Calcule $0{,}5 \\times 0{,}5$.",
+    "type": "saisie",
+    "rep": [
+     "0,25",
+     "0.25"
+    ],
+    "mode": "num",
+    "aff": "$0{,}25$",
+    "expl": "$5 \\times 5 = 25$ et deux chiffres après la virgule.",
+    "src": "Cahier Sésamath 5e, A4 série 1 ex. 1"
+   },
+   {
+    "q": "Calcule $1{,}5^2$.",
+    "type": "saisie",
+    "rep": [
+     "2,25",
+     "2.25"
+    ],
+    "mode": "num",
+    "aff": "$2{,}25$",
+    "expl": "$1{,}5 \\times 1{,}5 = 2{,}25$.",
+    "src": "Cahier Sésamath 5e, A4 série 1 ex. 1"
+   },
+   {
+    "q": "Calcule $0{,}1^3$.",
+    "type": "saisie",
+    "rep": [
+     "0,001",
+     "0.001"
+    ],
+    "mode": "num",
+    "aff": "$0{,}001$",
+    "expl": "$0{,}1 \\times 0{,}1 \\times 0{,}1 = 0{,}001$.",
+    "src": "Cahier Sésamath 5e, A4 série 2 ex. 5"
+   },
+   {
+    "q": "Écris $81$ sous la forme d’un carré.",
+    "type": "saisie",
+    "rep": [
+     "9^2",
+     "9²"
+    ],
+    "aff": "$9^2$",
+    "expl": "$81 = 9 \\times 9 = 9^2$.",
+    "src": "Cahier Sésamath 5e, A4 série 3 ex. 1"
+   },
+   {
+    "q": "Écris $125$ sous la forme d’un cube.",
+    "type": "saisie",
+    "rep": [
+     "5^3",
+     "5³"
+    ],
+    "aff": "$5^3$",
+    "expl": "$125 = 5 \\times 5 \\times 5 = 5^3$.",
+    "src": "Cahier Sésamath 5e, A4 série 3 ex. 2"
+   },
+   {
+    "q": "Écris $7 \\times 7 \\times 7$ avec un exposant.",
+    "type": "saisie",
+    "rep": [
+     "7^3",
+     "7³"
+    ],
+    "aff": "$7^3$",
+    "expl": "Trois facteurs égaux à $7$ : $7^3$.",
+    "src": "Cahier Sésamath 5e, A4 série 2 ex. 2"
+   },
+   {
+    "q": "Calcule $3 \\times 5^2$.",
+    "type": "saisie",
+    "rep": [
+     "75"
+    ],
+    "mode": "num",
+    "expl": "La puissance d’abord : $3 \\times 25 = 75$.",
+    "src": "Cahier Sésamath 5e, A4 À retenir"
+   },
+   {
+    "q": "Calcule $(3 \\times 5)^2$.",
+    "type": "saisie",
+    "rep": [
+     "225"
+    ],
+    "mode": "num",
+    "expl": "La parenthèse d’abord : $15^2 = 225$.",
+    "src": "Cahier Sésamath 5e, A4 À retenir"
+   },
+   {
+    "q": "Calcule $3 \\times 5 + 4^2$.",
+    "type": "saisie",
+    "rep": [
+     "31"
+    ],
+    "mode": "num",
+    "expl": "$15 + 16 = 31$.",
+    "src": "Cahier Sésamath 5e, A4 série 3 ex. 7"
+   },
+   {
+    "q": "Calcule $20 - 2^3$.",
+    "type": "saisie",
+    "rep": [
+     "12"
+    ],
+    "mode": "num",
+    "expl": "$20 - 8 = 12$.",
+    "src": "Cahier Sésamath 5e, A4 série 3 ex. 10"
+   },
+   {
+    "q": "Calcule $5x^2$ pour $x = 2$.",
+    "type": "saisie",
+    "rep": [
+     "20"
+    ],
+    "mode": "num",
+    "expl": "$5 \\times 2^2 = 5 \\times 4 = 20$.",
+    "src": "Cahier Sésamath 5e, A4 série 4 ex. 2"
+   },
+   {
+    "q": "Calcule $x^2$ pour $x = 2{,}5$.",
+    "type": "saisie",
+    "rep": [
+     "6,25",
+     "6.25"
+    ],
+    "mode": "num",
+    "aff": "$6{,}25$",
+    "expl": "$2{,}5 \\times 2{,}5 = 6{,}25$.",
+    "src": "Cahier Sésamath 5e, A4 série 4 ex. 2"
+   },
+   {
+    "q": "Quelle est l’aire, en cm², d’un carré de côté $9$ cm ?",
+    "type": "saisie",
+    "rep": [
+     "81",
+     "81 cm²",
+     "81 cm2"
+    ],
+    "mode": "num",
+    "expl": "$9^2 = 81$ cm².",
+    "src": "Cahier Sésamath 5e, A4 À retenir"
+   },
+   {
+    "q": "Quel est le volume, en cm³, d’un cube d’arête $5$ cm ?",
+    "type": "saisie",
+    "rep": [
+     "125",
+     "125 cm³",
+     "125 cm3"
+    ],
+    "mode": "num",
+    "expl": "$5^3 = 125$ cm³.",
+    "src": "Cahier Sésamath 5e, A4 À retenir"
+   },
+   {
+    "q": "$4^2$ est-il égal à $8$ ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "expl": "$4^2 = 4 \\times 4 = 16$.",
+    "src": "Cahier Sésamath 5e, A4 série 2 ex. 11"
+   },
+   {
+    "q": "$6^3$ est-il égal à $216$ ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 0,
+    "expl": "$6 \\times 6 \\times 6 = 216$.",
+    "src": "Cahier Sésamath 5e, A4 série 2 ex. 11"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Dans $5^3$, comment s’appelle le nombre $3$ ?",
+    "choix": [
+     "l’exposant",
+     "le facteur",
+     "la base",
+     "le produit"
+    ],
+    "bonne": 0,
+    "expl": "$3$ est l’exposant : il indique le nombre de facteurs égaux à $5$.",
+    "src": "Cahier Sésamath 5e, A4 série 2 ex. 1"
+   },
+   {
+    "q": "Que signifie $a^2$ ?",
+    "choix": [
+     "$a \\times a$",
+     "$a \\times 2$",
+     "$a + a$",
+     "$2 + a$"
+    ],
+    "bonne": 0,
+    "expl": "Le carré de $a$ est $a$ multiplié par lui-même.",
+    "src": "Cahier Sésamath 5e, A4 À retenir"
+   },
+   {
+    "q": "Que signifie $c^3$ ?",
+    "choix": [
+     "$c \\times c \\times c$",
+     "$c \\times 3$",
+     "$c + c + c$",
+     "$3 \\times c \\times c$"
+    ],
+    "bonne": 0,
+    "expl": "Trois facteurs égaux à $c$.",
+    "src": "Cahier Sésamath 5e, A4 À retenir"
+   },
+   {
+    "q": "Quel est le bon calcul pour $4^3$ ?",
+    "choix": [
+     "$4 \\times 4 \\times 4$",
+     "$4 \\times 3$",
+     "$4 + 4 + 4$",
+     "$3 \\times 3 \\times 3 \\times 3$"
+    ],
+    "bonne": 0,
+    "expl": "$4^3$ : trois facteurs égaux à $4$.",
+    "src": "Cahier Sésamath 5e, A4 série 2 ex. 13"
+   },
+   {
+    "q": "Quel nombre est un carré ?",
+    "choix": [
+     "$196$",
+     "$190$",
+     "$200$",
+     "$125$"
+    ],
+    "bonne": 0,
+    "expl": "$196 = 14 \\times 14 = 14^2$.",
+    "src": "Cahier Sésamath 5e, A4 série 3 ex. 1"
+   },
+   {
+    "q": "Comment écrire $8\\,000$ avec un cube ?",
+    "choix": [
+     "$20^3$",
+     "$80^3$",
+     "$200^3$",
+     "$8^3$"
+    ],
+    "bonne": 0,
+    "expl": "$20 \\times 20 \\times 20 = 8\\,000$.",
+    "src": "Cahier Sésamath 5e, A4 série 3 ex. 2"
+   },
+   {
+    "q": "Comment écrire $0{,}027$ avec un cube ?",
+    "choix": [
+     "$0{,}3^3$",
+     "$0{,}03^3$",
+     "$0{,}9^3$",
+     "$0{,}027^3$"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}3 \\times 0{,}3 \\times 0{,}3 = 0{,}027$.",
+    "src": "Cahier Sésamath 5e, A4 série 3 ex. 5"
+   },
+   {
+    "q": "Combien vaut $\\left(\\dfrac{1}{2}\\right)^3$ ?",
+    "choix": [
+     "$\\dfrac{1}{8}$",
+     "$\\dfrac{1}{6}$",
+     "$\\dfrac{3}{2}$",
+     "$\\dfrac{3}{6}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{1 \\times 1 \\times 1}{2 \\times 2 \\times 2} = \\dfrac{1}{8}$.",
+    "src": "Cahier Sésamath 5e, A4 série 2 ex. 5"
+   },
+   {
+    "q": "Comment s’écrit $r \\times r \\times t \\times t \\times t$ ?",
+    "choix": [
+     "$r^2 \\times t^3$",
+     "$r^3 \\times t^2$",
+     "$(r \\times t)^5$",
+     "$2r \\times 3t$"
+    ],
+    "bonne": 0,
+    "expl": "Deux facteurs $r$ et trois facteurs $t$.",
+    "src": "Cahier Sésamath 5e, A4 série 3 ex. 3"
+   },
+   {
+    "q": "Combien vaut $12 \\times 4^2 + 20$ ?",
+    "choix": [
+     "$212$",
+     "$2\\,324$",
+     "$116$",
+     "$116^2$"
+    ],
+    "bonne": 0,
+    "expl": "$12 \\times 16 + 20 = 192 + 20 = 212$.",
+    "src": "Cahier Sésamath 5e, A4 série 3 ex. 7"
+   },
+   {
+    "q": "Combien vaut $4 \\times (5 + 2^2)$ ?",
+    "choix": [
+     "$36$",
+     "$24$",
+     "$49$",
+     "$196$"
+    ],
+    "bonne": 0,
+    "expl": "$5 + 4 = 9$ et $4 \\times 9 = 36$.",
+    "src": "Cahier Sésamath 5e, A4 série 3 ex. 10"
+   },
+   {
+    "q": "Pour $x = 2$, combien vaut $3x^2$ ?",
+    "choix": [
+     "$12$",
+     "$36$",
+     "$18$",
+     "$9$"
+    ],
+    "bonne": 0,
+    "expl": "$3 \\times 2^2 = 3 \\times 4 = 12$.",
+    "src": "Cahier Sésamath 5e, A4 série 4 ex. 1"
+   },
+   {
+    "q": "Pour $x = 2$, combien vaut $(3x)^2$ ?",
+    "choix": [
+     "$36$",
+     "$12$",
+     "$18$",
+     "$6$"
+    ],
+    "bonne": 0,
+    "expl": "$(3 \\times 2)^2 = 6^2 = 36$.",
+    "src": "Cahier Sésamath 5e, A4 série 4 ex. 1"
+   },
+   {
+    "q": "Pour $a = 5$, quelle égalité est juste ?",
+    "choix": [
+     "$a^2 = 25$",
+     "$2a = 25$",
+     "$a^2 = 10$",
+     "$a^3 = 15$"
+    ],
+    "bonne": 0,
+    "expl": "$a^2 = 5 \\times 5 = 25$ ; $2a = 10$ ; $a^3 = 125$.",
+    "src": "Cahier Sésamath 5e, A4 série 2 ex. 12"
+   },
+   {
+    "q": "Quel calcul donne une aire de $16$ m² ?",
+    "choix": [
+     "$4$ m $\\times$ $4$ m",
+     "$8$ m $\\times$ $8$ m",
+     "$4$ m $\\times$ $4$ m $\\times$ $4$ m",
+     "$2$ m $\\times$ $8$ m $\\times$ $1$ m"
+    ],
+    "bonne": 0,
+    "expl": "Deux longueurs en m : $4 \\times 4 = 16$ m².",
+    "src": "Cahier Sésamath 5e, A4 série 1 ex. 6"
+   },
+   {
+    "q": "Combien faut-il de petits cubes pour un grand cube de $4$ petits cubes par arête ?",
+    "choix": [
+     "$64$",
+     "$16$",
+     "$12$",
+     "$48$"
+    ],
+    "bonne": 0,
+    "expl": "$4^3 = 64$.",
+    "src": "Cahier Sésamath 5e, A4 série 3 ex. 13"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Carré",
+    "texte": "Le carré d’un nombre est le produit de ce nombre par {{lui-même|lui meme|lui même}}. On note $5 \\times 5 = 5^2$ et on lit « $5$ au {{carré|carre}} ».",
+    "expl": "L’exposant $2$ indique deux facteurs égaux.",
+    "src": "Cours A4 §1.1 (Cahier Sésamath 5e, A4 À retenir)"
+   },
+   {
+    "titre": "Cube",
+    "texte": "Le cube d’un nombre est le produit de {{trois|3}} facteurs égaux à ce nombre : $4^3 = 4 \\times 4 \\times 4 = {{64}}$.",
+    "expl": "$4 \\times 4 = 16$ et $16 \\times 4 = 64$.",
+    "src": "Cours A4 §1.1 (Cahier Sésamath 5e, A4 À retenir)"
+   },
+   {
+    "titre": "Carrés à connaître",
+    "texte": "$8^2 = {{64}}$ ; $9^2 = {{81}}$ ; $11^2 = {{121}}$ ; $10^3 = {{1000|1 000}}$.",
+    "expl": "Les carrés de $0$ à $12$ et le cube de $10$ sont à connaître par cœur.",
+    "src": "Cours A4 §1.1 (Cahier Sésamath 5e, A4 À retenir)"
+   },
+   {
+    "titre": "Priorités",
+    "texte": "En l’absence de parenthèses, on calcule les {{puissances}} en premier : $2 + 3 \\times 5^2 = 2 + 3 \\times 25 = {{77}}$.",
+    "expl": "Puis le produit, puis la somme.",
+    "src": "Cours A4 §2.1 (Cahier Sésamath 5e, A4 À retenir)"
+   },
+   {
+    "titre": "Aire et volume",
+    "texte": "L’aire d’un carré de côté $c$ est $c^2$ ; le volume d’un cube d’arête $c$ est $c$ à la puissance {{3|trois}}. Un cube d’arête $5$ cm a un volume de {{125}} cm³.",
+    "expl": "$5 \\times 5 \\times 5 = 125$.",
+    "src": "Cours A4 §2.2 (Cahier Sésamath 5e, A4 À retenir)"
+   },
+   {
+    "titre": "Expression littérale",
+    "texte": "Pour calculer $5x^2$ quand $x = 2$, je remplace $x$ par $2$ : $5 \\times 2^2 = 5 \\times {{4}} = {{20}}$.",
+    "expl": "La puissance d’abord, puis le produit.",
+    "src": "Cours A4 §2.3 (Cahier Sésamath 5e, A4 série 4 ex. 2)"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Combien vaut $(3 \\times 5)^2 - 7$ ?",
+    "choix": [
+     "$218$",
+     "$68$",
+     "$23$",
+     "$225$"
+    ],
+    "bonne": 0,
+    "expl": "$15^2 - 7 = 225 - 7 = 218$.",
+    "src": "Cahier Sésamath 5e, A4 série 3 ex. 8"
+   },
+   {
+    "q": "Combien vaut $3 \\times 5^2 - 7$ ?",
+    "choix": [
+     "$68$",
+     "$218$",
+     "$8$",
+     "$75$"
+    ],
+    "bonne": 0,
+    "expl": "$3 \\times 25 - 7 = 75 - 7 = 68$.",
+    "src": "Cahier Sésamath 5e, A4 série 3 ex. 8"
+   },
+   {
+    "q": "Combien vaut $11^2 - 2 \\times 5^2$ ?",
+    "choix": [
+     "$71$",
+     "$21$",
+     "$22$",
+     "$11$"
+    ],
+    "bonne": 0,
+    "expl": "$121 - 50 = 71$.",
+    "src": "Cahier Sésamath 5e, A4 série 3 ex. 8"
+   },
+   {
+    "q": "Combien vaut $4^3 + (2 \\times 3)^2$ ?",
+    "choix": [
+     "$100$",
+     "$82$",
+     "$48$",
+     "$24$"
+    ],
+    "bonne": 0,
+    "expl": "$64 + 36 = 100$.",
+    "src": "Cahier Sésamath 5e, A4 série 3 ex. 11"
+   },
+   {
+    "q": "Combien vaut $(2 \\times 4)^2 - 2 \\times 4^2$ ?",
+    "choix": [
+     "$32$",
+     "$0$",
+     "$48$",
+     "$96$"
+    ],
+    "bonne": 0,
+    "expl": "$64 - 32 = 32$.",
+    "src": "Cahier Sésamath 5e, A4 série 3 ex. 11"
+   },
+   {
+    "q": "Combien vaut $3 \\times 2^2 + 4 \\times 5^2 - 3^2 \\times 2^3$ ?",
+    "choix": [
+     "$40$",
+     "$112$",
+     "$184$",
+     "$-60$"
+    ],
+    "bonne": 0,
+    "expl": "$12 + 100 - 72 = 40$.",
+    "src": "Cahier Sésamath 5e, A4 série 3 ex. 14"
+   },
+   {
+    "q": "Combien vaut $(7 \\times 7)^3$ ?",
+    "choix": [
+     "$117\\,649$",
+     "$2\\,401$",
+     "$343$",
+     "$147$"
+    ],
+    "bonne": 0,
+    "expl": "$49^3 = 117\\,649$ ; ne pas confondre avec $7 \\times 7^3 = 2\\,401$.",
+    "src": "Cahier Sésamath 5e, A4 série 2 ex. 7"
+   },
+   {
+    "q": "Pour $x = 3$, combien vaut $2x^3 - 7$ ?",
+    "choix": [
+     "$47$",
+     "$209$",
+     "$11$",
+     "$29$"
+    ],
+    "bonne": 0,
+    "expl": "$2 \\times 27 - 7 = 47$.",
+    "src": "Cahier Sésamath 5e, A4 série 4 ex. 3"
+   },
+   {
+    "q": "Pour $x = 5$, combien vaut $5x^2 + 3x^3 - 10$ ?",
+    "choix": [
+     "$490$",
+     "$115$",
+     "$340$",
+     "$640$"
+    ],
+    "bonne": 0,
+    "expl": "$125 + 375 - 10 = 490$.",
+    "src": "Cahier Sésamath 5e, A4 série 4 ex. 3"
+   },
+   {
+    "q": "Pour $x = 5$, quelle égalité est vraie ?",
+    "choix": [
+     "$x^2 - 5 = 4x$",
+     "$x^2 = 10$",
+     "$3x - 7 = x^2 + 1$",
+     "$x^3 = 15$"
+    ],
+    "bonne": 0,
+    "expl": "$25 - 5 = 20$ et $4 \\times 5 = 20$.",
+    "src": "Cahier Sésamath 5e, A4 série 4 ex. 5"
+   },
+   {
+    "q": "Pour $x = 3$, l’égalité $2x^2 = 6x$ est-elle vraie ?",
+    "choix": [
+     "Oui : les deux membres valent $18$.",
+     "Non : $36 \\neq 18$.",
+     "Non : $12 \\neq 18$.",
+     "Oui : les deux membres valent $36$."
+    ],
+    "bonne": 0,
+    "expl": "$2 \\times 9 = 18$ et $6 \\times 3 = 18$.",
+    "src": "Cahier Sésamath 5e, A4 série 4 ex. 4"
+   },
+   {
+    "q": "Pour $y = 6$, combien vaut $3y^3 + 5y - 4$ ?",
+    "choix": [
+     "$674$",
+     "$134$",
+     "$5\\,858$",
+     "$350$"
+    ],
+    "bonne": 0,
+    "expl": "$3 \\times 216 + 30 - 4 = 674$.",
+    "src": "Cahier Sésamath 5e, A4 série 4 ex. 8"
+   },
+   {
+    "q": "Pour $y = 4$ et $x = 2$, combien vaut $y(x + 4) + 7y^2 + 5$ ?",
+    "choix": [
+     "$141$",
+     "$813$",
+     "$85$",
+     "$253$"
+    ],
+    "bonne": 0,
+    "expl": "$4 \\times 6 + 7 \\times 16 + 5 = 24 + 112 + 5 = 141$.",
+    "src": "Cahier Sésamath 5e, A4 série 4 ex. 8"
+   },
+   {
+    "q": "Pour $a = 4$, combien vaut $(3a)^2 - 7$ ?",
+    "choix": [
+     "$137$",
+     "$41$",
+     "$17$",
+     "$65$"
+    ],
+    "bonne": 0,
+    "expl": "$12^2 - 7 = 144 - 7 = 137$.",
+    "src": "Cahier Sésamath 5e, A4 série 4 ex. 9"
+   },
+   {
+    "q": "Pour $b = 0{,}6$, combien vaut $(2b)^2 - 4b + 1$ ?",
+    "choix": [
+     "$0{,}04$",
+     "$-0{,}68$",
+     "$1{,}44$",
+     "$0{,}4$"
+    ],
+    "bonne": 0,
+    "expl": "$1{,}2^2 - 2{,}4 + 1 = 1{,}44 - 2{,}4 + 1 = 0{,}04$.",
+    "src": "Cahier Sésamath 5e, A4 série 4 ex. 9"
+   },
+   {
+    "q": "Programme : choisir un nombre, le mettre au carré, soustraire le double du nombre de départ. Que donne $1$ ?",
+    "choix": [
+     "$-1$",
+     "$1$",
+     "$0$",
+     "$3$"
+    ],
+    "bonne": 0,
+    "expl": "$1^2 - 2 \\times 1 = 1 - 2 = -1$.",
+    "src": "Cahier Sésamath 5e, A4 série 4 ex. 7"
+   },
+   {
+    "q": "Je suis un entier non nul et mon cube est égal au carré de mon double. Qui suis-je ?",
+    "choix": [
+     "$4$",
+     "$2$",
+     "$8$",
+     "$1$"
+    ],
+    "bonne": 0,
+    "expl": "$4^3 = 64$ et $(2 \\times 4)^2 = 64$.",
+    "src": "Cahier Sésamath 5e, A4 série 3 ex. 9"
+   },
+   {
+    "q": "Une feuille carrée de $5$ cm de côté est agrandie : son côté est multiplié par $3$. Par combien son aire est-elle multipliée ?",
+    "choix": [
+     "$9$",
+     "$3$",
+     "$6$",
+     "$27$"
+    ],
+    "bonne": 0,
+    "expl": "$15^2 = 225$ et $225 \\div 25 = 9 = 3^2$.",
+    "src": "Cahier Sésamath 5e, A4 série 3 ex. 16"
+   },
+   {
+    "q": "Quatre petits carrés identiques forment un grand carré d’aire $81$ cm². Quel est le côté d’un petit carré ?",
+    "choix": [
+     "$4{,}5$ cm",
+     "$9$ cm",
+     "$20{,}25$ cm",
+     "$3$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Le grand carré a pour côté $9$ cm ($9^2 = 81$) ; un petit carré a pour côté $9 \\div 2 = 4{,}5$ cm.",
+    "src": "Cahier Sésamath 5e, A4 série 2 ex. 14"
+   },
+   {
+    "q": "Comment écrire $72$ avec des puissances ?",
+    "choix": [
+     "$2^3 \\times 3^2$",
+     "$2^2 \\times 3^3$",
+     "$3^2 \\times 2^2$",
+     "$6^3$"
+    ],
+    "bonne": 0,
+    "expl": "$72 = 8 \\times 9 = 2^3 \\times 3^2$.",
+    "src": "Cahier Sésamath 5e, A4 série 2 ex. 6"
+   }
+  ]
+ }
+}

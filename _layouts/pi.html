@@ -16,20 +16,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fff8ec" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#16132b" media="(prefers-color-scheme: dark)">
+  {%- comment -%} Thème avant tout affichage (pas de flash) : choix mémorisé « pi-theme », sinon réglage de l'appareil. Logique : assets/pi-theme.js. {%- endcomment %}
+  <script>(function(){var t=null,d=document.documentElement;try{t=localStorage.getItem('pi-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);var m=document.querySelectorAll('meta[name="theme-color"]');for(var i=0;i<m.length;i++)m[i].content=t==='dark'?'#16132b':'#fff8ec'})();</script>
   <title>{{ _titre }}</title>
   <meta name="description" content="{{ page.description | default: 'π Pi, le site de mathématiques du collège de M. Rudasingwa, petit frère de Σ Sigma : cours, exercices et jeux de la 6e à la 3e. Sans compte, sans donnée personnelle.' | escape }}">
+  {%- unless page.url == "/404.html" %}
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  {%- endunless %}
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="π Pi — M. Ibrahim Rudasingwa">
   <meta property="og:title" content="{{ _titre | escape }}">
+  {%- unless page.url == "/404.html" %}
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  {%- endunless %}
+  <meta property="og:description" content="{{ page.description | default: 'π Pi, le site de mathématiques du collège de M. Rudasingwa : cours, exercices et jeux de la 6e à la 3e.' | escape }}">
+  <meta property="og:image" content="{{ site.url }}/assets/images/pi-partage.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="π Pi, les maths du collège, avec Nomi">
+  <meta name="twitter:card" content="summary_large_image">
+  {%- if page.url == "/404.html" %}
+  <meta name="robots" content="noindex">
+  {%- endif %}
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" href="/assets/polices/fredoka-latin-700-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/polices/nunito-latin-400-normal.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/pi.css?v=5">
+  <link rel="stylesheet" href="/assets/pi.css?v=6">
+  <link rel="stylesheet" href="/assets/pi-theme.css?v=2">
   {%- if site.goatcounter_code and site.goatcounter_code != "" and page.stats != false %}
   <script data-goatcounter="https://{{ site.goatcounter_code }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   {%- endif %}
@@ -38,14 +54,27 @@
   <a class="pi-saut" href="#contenu">Aller au contenu</a>
   <header class="pi-tete">
     <div class="pi-cadre pi-tete__barre">
+      <button class="pi-regl pi-menu-btn" type="button" aria-expanded="false" aria-controls="pi-menu" data-pi-menu><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pi-menu-btn__traits" d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path class="pi-menu-btn__croix" d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="pi-sr">Menu</span></button>
       <a class="pi-logo" href="/"><span class="pi-logo__ecusson" aria-hidden="true">{% include logo-pi.html %}</span><span class="pi-logo__nom">Pi<span class="pi-sr"> — accueil</span></span></a>
       <nav class="pi-niveaux" aria-label="Classes">
         {%- for c in _college %}
-        <a class="pi-puce pi--{{ c.id }}" href="{{ c.url }}"{% if page.url == c.url %} aria-current="page"{% endif %}>{{ c.court }}</a>
+        <a class="pi-puce pi--{{ c.id }}" href="{{ c.url }}"{% if page.url == c.url %} aria-current="page"{% elsif _niv and _niv.id == c.id %} aria-current="true"{% endif %}>{{ c.court }}</a>
         {%- endfor %}
       </nav>
-      <a class="pi-frere" href="https://ibrahim-rudasingwa.fr/" title="Le site du lycée"><span aria-hidden="true">Σ</span> Sigma<span class="pi-sr"> : le site du lycée, grand frère de Pi</span></a>
+      <a class="pi-frere" href="https://ibrahim-rudasingwa.fr/" title="Le site du lycée"><span aria-hidden="true">Σ</span> <span class="pi-frere__mot">Sigma</span><span class="pi-sr"> : le site du lycée, grand frère de Pi</span></a>
+      <div class="pi-reglages">
+        <button class="pi-regl pi-cherche-btn" type="button" data-pi-cherche-ouvrir aria-haspopup="dialog" aria-keyshortcuts="/" aria-label="Rechercher dans Pi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="pi-cherche-btn__mot">Rechercher</span><kbd aria-hidden="true">/</kbd></button>
+        <button class="pi-regl pi-ciel" type="button" id="pi-theme" aria-pressed="false" aria-label="Mode nuit" title="Mode jour ou nuit">
+          <span class="pi-ciel__etoile pi-ciel__etoile--1" aria-hidden="true"></span><span class="pi-ciel__etoile pi-ciel__etoile--2" aria-hidden="true"></span>
+          <svg class="pi-ciel__astre pi-ciel__soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg>
+          <svg class="pi-ciel__astre pi-ciel__lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+          <span class="pi-ciel__horizon" aria-hidden="true"></span>
+        </button>
+        <button class="pi-regl pi-musique-btn" type="button" id="pi-musique" aria-pressed="false" aria-label="Musique" title="Musique douce (coupée par défaut)"><span class="pi-regl__note" aria-hidden="true">♪</span></button>
+        <button class="pi-regl pi-sons-btn" type="button" id="pi-sons" aria-pressed="false" aria-label="Sons des quiz" title="Petits sons de réussite et d’erreur dans les quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path class="pi-regl__onde" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="pi-regl__barre" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button>
+      </div>
     </div>
+    {% include pi-menu.html niv=_niv %}
   </header>
 
   <main id="contenu" tabindex="-1">
@@ -102,15 +131,36 @@
       <p class="pi-pied__mot"><span class="pi-logo__ecusson pi-logo__ecusson--petit" aria-hidden="true">{% include logo-pi.html %}</span> <b>Pi</b>, le site du collège, petit frère de <a href="https://ibrahim-rudasingwa.fr/">Σ Sigma</a>. Sans compte, sans donnée personnelle.</p>
       <nav aria-label="Pied de page">
         <ul class="pi-pied__liens">
+          {%- for c in _college %}
+          <li><a href="{{ c.url }}">Maths en {{ c.nom }}</a></li>
+          {%- endfor %}
+          <li><a href="/plan/">Plan du site</a></li>
           <li><a href="https://ibrahim-rudasingwa.fr/sigma-arcade/">Jeux Sigma Arcade</a></li>
           <li><a href="https://ibrahim-rudasingwa.fr/contact/">Contact</a></li>
-          <li><a href="https://ibrahim-rudasingwa.fr/mentions-legales/">Mentions légales</a></li>
-          <li><a href="https://ibrahim-rudasingwa.fr/confidentialite/">Confidentialité</a></li>
+          <li><a href="/mentions-legales/">Mentions légales</a></li>
+          <li><a href="/confidentialite/">Confidentialité</a></li>
         </ul>
       </nav>
       <p class="pi-pied__bas">© {{ site.time | date: "%Y" }} π Pi — M. Ibrahim Rudasingwa, professeur de mathématiques. Polices Fredoka et Nunito (licence SIL OFL).</p>
     </div>
   </footer>
-  <script src="/assets/pi.js?v=2" defer></script>
+  {%- comment -%} Recherche : fenêtre remplie par assets/pi-nav.js à partir de /assets/data/recherche.json (sur le site, aucun service externe). {%- endcomment %}
+  <div class="pi-cherche" id="pi-cherche" role="dialog" aria-modal="true" aria-labelledby="pi-cherche-t" hidden>
+    <div class="pi-cherche__boite">
+      <div class="pi-cherche__haut">
+        <h2 class="pi-cherche__titre" id="pi-cherche-t">Rechercher dans Pi</h2>
+        <button class="pi-regl" type="button" data-pi-cherche-fermer><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="pi-sr">Fermer la recherche</span></button>
+      </div>
+      <label class="pi-sr" for="pi-cherche-q">Chapitre, notion, document ou quiz</label>
+      <input class="pi-cherche__champ" id="pi-cherche-q" type="search" autocomplete="off" spellcheck="false" placeholder="Fractions, aire, DS blanc, quiz…" aria-describedby="pi-cherche-aide" aria-controls="pi-cherche-res">
+      <p class="pi-cherche__aide" id="pi-cherche-aide">Flèches ↑ ↓ pour parcourir, Entrée pour ouvrir, Échap pour fermer.</p>
+      <p class="pi-sr" id="pi-cherche-statut" role="status" aria-live="polite"></p>
+      <ul class="pi-cherche__res" id="pi-cherche-res" aria-label="Résultats"></ul>
+    </div>
+  </div>
+  <script src="/assets/pi-theme.js?v=2" defer></script>
+  <script src="/assets/pi-nav.js?v=2" defer></script>
+  <script src="/assets/pi-musique.js?v=2" defer></script>
+  <script src="/assets/pi.js?v=3" defer></script>
 </body>
 </html>

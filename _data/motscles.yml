@@ -1,0 +1,35 @@
+# Mots-clés de la recherche de π Pi (assets/data/recherche.json, champ « x » : cherchés, jamais affichés).
+# Un bloc par classe (nom court), une ligne par numéro de chapitre (celui de « chapitres » dans la page de niveau).
+# Vaut aussi pour les chapitres en préparation : la recherche les trouve et les classe après les contenus prêts.
+# Clé facultative « motscles » dans le front matter d'un chapitre : ajoutée à ces mots.
+6e:
+  1: "nombre décimal entier virgule chiffre rang unité dizaine centaine millier dixième centième millième fraction décimale demi-droite graduée abscisse comparer ranger encadrer intercaler arrondi ordre de grandeur calcul posé addition soustraction multiplication division euclidienne quotient reste problème"
+  2: "fraction numérateur dénominateur quotient partage fraction égale simplifier comparer fractions demi tiers quart addition soustraction de fractions pourcentage proportion"
+  3: "algèbre schéma en barres inconnue balance équilibre égalité suite motif régularité programme de calcul"
+  4: "longueur périmètre mètre kilomètre centimètre millimètre conversion unité tableau de conversion compas cercle diamètre rayon pi polygone carré rectangle"
+  5: "aire surface cm² m² dm² conversion d'aire quadrillage carré rectangle formule aire et périmètre"
+  6: "volume cube cm³ pavé droit boîte remplissage contenance"
+  7: "durée heure minute seconde horaire horloge calendrier année bissextile conversion de durée"
+  8: "géométrie figure codage carré rectangle losange triangle cercle droite segment milieu droites parallèles perpendiculaires distance angle rapporteur symétrie axiale axe de symétrie symétrique médiatrice bissectrice somme des angles construction équerre compas"
+  9: "espace solide cube pavé prisme pyramide cylindre cône boule polyèdre face arête sommet perspective cavalière patron vue de face vue de dessus"
+  10: "données statistiques enquête tableau effectif tableau à double entrée diagramme en bâtons diagramme circulaire graphique courbe lecture de graphique"
+  11: "probabilité hasard chance événement impossible certain issue dé pièce fréquence expérience aléatoire"
+  12: "proportionnalité coefficient tableau de proportionnalité linéarité passage à l'unité règle de trois échelle plan carte double moitié fois plus fois moins"
+  13: "informatique algorithme programmation scratch blocs instruction séquence boucle répéter déplacement script"
+5e:
+  1: "opérations priorités calcul parenthèses addition soustraction multiplication division"
+  2: "nombres relatifs négatif positif signe opposé repère droite graduée comparer addition soustraction"
+  3: "fraction fractions égales comparer addition soustraction multiplication quotient"
+  4: "puissance exposant puissances de 10 carré cube"
+  5: "calcul littéral expression lettre développer distributivité réduire"
+  6: "repérage repère coordonnées abscisse ordonnée plan"
+  7: "transformation symétrie centrale symétrie axiale frise"
+  8: "angle angles alternes-internes correspondants droites parallèles sécante somme des angles"
+  9: "triangle inégalité triangulaire construction somme des angles hauteur médiatrice"
+  10: "parallélogramme losange rectangle carré diagonales côtés opposés droites parallèles"
+  11: "espace prisme cylindre patron volume perspective"
+  12: "statistiques moyenne effectif fréquence diagramme tableau"
+  13: "probabilité issue événement hasard fréquence expérience aléatoire"
+  14: "proportionnalité coefficient pourcentage échelle vitesse tableau"
+  15: "fonction tableau de valeurs graphique programme de calcul image"
+  16: "pensée informatique algorithme scratch programmation variable boucle condition"

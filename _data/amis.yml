@@ -1,0 +1,81 @@
+# Les amis de Nomi : un personnage par domaine (création originale du site, dessins dans /assets/amis/<id>.svg).
+# Utilisé par _includes/pi-chapitre.html (en-tête de chaque chapitre) et par la page d'accueil.
+# Correspondance : d'abord « chapitres » (niveau court, code en minuscules), sinon « prefixes » (première lettre du code).
+personnages:
+  - id: tikou
+    nom: Tikou
+    espece: le crabe
+    domaine: Nombres et calcul
+    phrase: "Il compte sur ses dix pattes, et ne s’arrête jamais à neuf."
+  - id: moka
+    nom: Moka
+    espece: l’ourson
+    domaine: Fractions et proportionnalité
+    phrase: "Il a mangé 3 parts sur 8 de sa pizza et te demande combien il en reste."
+  - id: filou
+    nom: Filou
+    espece: le renard
+    domaine: Géométrie
+    phrase: "Perfectionniste joyeux : ses cercles se referment toujours pile au bon endroit."
+  - id: lino
+    nom: Lino
+    espece: l’escargot
+    domaine: Angles
+    phrase: "Lent mais sûr : sa coquille est un rapporteur, il mesure chaque angle en passant."
+  - id: pitou
+    nom: Pitou
+    espece: le hibou
+    domaine: Grandeurs et mesures
+    phrase: "Il se mesure toujours sur la pointe des pieds. Surveille-le !"
+  - id: zelie
+    nom: Zélie
+    espece: la girafe
+    domaine: Statistiques et graphiques
+    phrase: "Elle voit tout d’en haut et lit un diagramme d’un seul coup d’œil."
+  - id: didi
+    nom: Didi
+    espece: le pingouin
+    domaine: Probabilités
+    phrase: "Optimiste : le prochain lancer sera un six, c’est sûr. Enfin, probable."
+  - id: kame
+    nom: Kamé
+    espece: le caméléon
+    domaine: Pensée informatique
+    phrase: "Un œil sur l’écran, l’autre sur toi : il change de couleur à chaque tour de boucle."
+
+chapitres:
+  6e:
+    n1: tikou
+    n2: moka
+    n3: tikou
+    m1: pitou
+    m2: pitou
+    m3: pitou
+    m4: pitou
+    g1: filou
+    g2: filou
+    d1: zelie
+    d2: didi
+    p1: moka
+    i1: kame
+  5e:
+    a1: tikou
+    a2: tikou
+    a3: moka
+    a4: tikou
+    a5: tikou
+    b1: filou
+    b2: filou
+    b3: lino
+    b4: filou
+    b5: filou
+    b6: filou
+    c1: zelie
+    c2: didi
+    d1: moka
+    d2: zelie
+    e1: kame
+
+prefixes:
+  6e: { n: tikou, m: pitou, g: filou, d: zelie, p: moka, i: kame }
+  5e: { a: tikou, b: filou, c: zelie, d: moka, e: kame }

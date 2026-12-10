@@ -1,0 +1,81 @@
+---
+layout: null
+permalink: /assets/data/recherche.json
+sitemap: false
+---
+{%- comment -%}
+  Index de la recherche de π Pi, lu par assets/pi-nav.js (une seule fois, puis tout se passe dans la page : aucun service externe).
+  Généré par Liquid à chaque publication, à partir des pages elles-mêmes : rien à tenir à jour à la main.
+  Entrée : t = titre, u = adresse, k = type (Classe, Chapitre, Bientôt = chapitre en préparation, Objectif, Piège, PDF, Quiz, Entraînement, Jeu, Page), c = contexte affiché, x = mots en plus (cherchés, non affichés).
+  Mots-clés : _data/motscles.yml (par classe et numéro de chapitre) et clé facultative « motscles » du front matter.
+  Seuls les fichiers d'entraînement réellement présents (/assets/quiz/<niveau>/<chapitre>.json) sont indexés.
+{%- endcomment -%}
+[
+{"t":"Accueil de Pi","u":"/","k":"Page","c":"Choisir sa classe, reprendre son dernier chapitre","x":"accueil pi college nomi"},
+{"t":"Plan du site","u":"/plan/","k":"Page","c":"Toutes les pages et tous les chapitres","x":"plan sitemap"},
+{"t":"Mentions légales","u":"/mentions-legales/","k":"Page","c":"Éditeur, hébergement","x":"mentions legales editeur hebergement"},
+{"t":"Confidentialité","u":"/confidentialite/","k":"Page","c":"Aucune donnée personnelle, progression sur l’appareil","x":"confidentialite donnees rgpd vie privee cookies statistiques"},
+{"t":"Les amis de Nomi","u":"/#t-amis","k":"Page","c":"Un ami de Nomi par domaine","x":"amis nomi personnages mascotte"},
+{%- for a in site.data.amis.personnages %}
+{"t":{{ a.nom | jsonify }},"u":"/#t-amis","k":"Page","c":{{ a.espece | append: " · " | append: a.domaine | jsonify }},"x":"ami nomi"},
+{%- endfor %}
+{"t":"Σ Sigma, le site du lycée","u":"https://ibrahim-rudasingwa.fr/","k":"Page","c":"Le grand frère de Pi : Seconde, Première, Terminale, BTS","x":"sigma lycee seconde"},
+{"t":"GeoGebra","u":"https://www.geogebra.org/classic","k":"Outil","c":"Géométrie dynamique, graphiques (site externe)","x":"outil geometrie figure construction"},
+{"t":"Scratch","u":"https://scratch.mit.edu/projects/editor/","k":"Outil","c":"Programmer avec des blocs (site externe)","x":"outil programmation informatique algorithme blocs"},
+{"t":"Calculatrice","u":"https://maclasseti.fr/calculatrice","k":"Outil","c":"Calculatrice en ligne (site externe)","x":"outil calcul calculette"},
+{"t":"Jeux Sigma Arcade","u":"https://ibrahim-rudasingwa.fr/sigma-arcade/","k":"Jeu","c":"Tables, calcul mental et autres jeux","x":"arcade jeux"},
+{%- for c in site.data.classes %}
+{%- assign _p = site.pages | where: "url", c.url | first %}
+{"t":{{ "Mathématiques en " | append: c.nom | jsonify }},"u":{{ c.url | jsonify }},"k":"Classe","c":{{ _p.chapitres | size | append: " chapitres" | jsonify }},"x":{{ c.court | append: " " | append: c.id | jsonify }}},
+{%- for ch in _p.chapitres %}
+{%- assign _mc = site.data.motscles[c.court][ch.num] | default: "" %}
+{%- if ch.url %}
+{%- assign cp = site.pages | where: "url", ch.url | first %}
+{%- capture _ctx %}{{ c.nom }} · chapitre {{ ch.num }} · {{ ch.titre }}{% endcapture %}
+{"t":{{ cp.chapitre | append: " — " | append: ch.titre | jsonify }},"u":{{ ch.url | jsonify }},"k":"Chapitre","c":{{ c.nom | append: " · chapitre " | append: ch.num | jsonify }},"x":{{ cp.objectifs | join: " " | append: " " | append: c.court | append: " " | append: _mc | append: " " | append: cp.motscles | jsonify }}},
+{%- for o in cp.objectifs %}
+{"t":{{ o | jsonify }},"u":{{ ch.url | append: "#e4" | jsonify }},"k":"Objectif","c":{{ _ctx | jsonify }}},
+{%- endfor %}
+{%- for e in cp.erreurs %}
+{"t":{{ e | jsonify }},"u":{{ ch.url | append: "#e1" | jsonify }},"k":"Piège","c":{{ _ctx | jsonify }},"x":"erreur frequente piege"},
+{%- endfor %}
+{%- if cp.docs.cours_eleve %}
+{"t":"Le cours à compléter","u":{{ cp.docs.cours_eleve | jsonify }},"k":"PDF","c":{{ _ctx | jsonify }},"x":"cours lecon pdf eleve"},
+{%- endif %}
+{%- if cp.docs.cours_complet %}
+{"t":"Le cours complété","u":{{ cp.docs.cours_complet | jsonify }},"k":"PDF","c":{{ _ctx | jsonify }},"x":"cours lecon pdf complet correction"},
+{%- endif %}
+{%- for pl in cp.planches %}
+{"t":{{ "Planche d’exercices " | append: pl.num | jsonify }},"u":{{ pl.pdf | jsonify }},"k":"PDF","c":{{ _ctx | jsonify }},"x":"exercices planche entrainement"},
+{%- if pl.corrige %}
+{"t":{{ "Corrigé de la planche " | append: pl.num | jsonify }},"u":{{ pl.corrige | jsonify }},"k":"PDF","c":{{ _ctx | jsonify }},"x":"corrige correction exercices planche"},
+{%- endif %}
+{%- endfor %}
+{%- for x in cp.dm %}
+{"t":{{ "DM " | append: x.num | append: " — " | append: x.contenu | jsonify }},"u":{{ x.pdf | jsonify }},"k":"PDF","c":{{ _ctx | jsonify }},"x":"devoir maison dm"},
+{%- endfor %}
+{%- for x in cp.ds_blancs %}
+{"t":{{ "DS blanc " | append: x.num | append: " — " | append: x.contenu | jsonify }},"u":{{ x.pdf | jsonify }},"k":"PDF","c":{{ _ctx | jsonify }},"x":"ds blanc devoir surveille controle evaluation"},
+{%- if x.corrige %}
+{"t":{{ "Corrigé du DS blanc " | append: x.num | jsonify }},"u":{{ x.corrige | jsonify }},"k":"PDF","c":{{ _ctx | jsonify }},"x":"corrige correction ds blanc controle"},
+{%- endif %}
+{%- endfor %}
+{%- if cp.quiz %}
+{"t":{{ "Quiz de Nomi — " | append: ch.titre | jsonify }},"u":{{ ch.url | append: "#e3" | jsonify }},"k":"Quiz","c":{{ _ctx | jsonify }},"x":"quiz jeu nomi etoiles jouer"},
+{%- endif %}
+{%- assign _qch = cp.chapitre | downcase -%}
+{%- if cp.entrainement -%}{%- assign _qf = cp.entrainement -%}{%- else -%}{%- capture _qf -%}/assets/quiz/{{ c.court }}/{{ _qch }}.json{%- endcapture -%}{%- endif -%}
+{%- assign _qfile = site.static_files | where: "path", _qf | first %}
+{%- if _qfile %}
+{"t":{{ "Entraînement interactif — " | append: ch.titre | jsonify }},"u":{{ ch.url | append: "#e4" | jsonify }},"k":"Entraînement","c":{{ _ctx | jsonify }},"x":"questions flash qcm intermediaire texte a trous qcm final entrainement interactif"},
+{%- endif %}
+{%- if cp.jeu %}
+{"t":{{ cp.jeu.titre | jsonify }},"u":{{ cp.jeu.url | jsonify }},"k":"Jeu","c":{{ _ctx | jsonify }},"x":{{ cp.jeu.texte | jsonify }}},
+{%- endif %}
+{%- else %}
+{"t":{{ ch.titre | jsonify }},"u":{{ c.url | jsonify }},"k":"Bientôt","c":{{ c.nom | append: " · chapitre " | append: ch.num | append: " · en préparation" | jsonify }},"x":{{ _mc | append: " " | append: ch.motscles | jsonify }}},
+{%- endif %}
+{%- endfor %}
+{%- endfor %}
+{"k":"Fin"}
+]

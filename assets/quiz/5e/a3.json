@@ -1,0 +1,729 @@
+{
+ "chapitre": 3,
+ "titre": "Fractions",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Donne l’écriture décimale de $\\dfrac{1}{4}$.",
+    "type": "saisie",
+    "rep": [
+     "0,25",
+     "0.25"
+    ],
+    "mode": "num",
+    "aff": "$0{,}25$",
+    "expl": "$\\dfrac{1}{4} = \\dfrac{25}{100} = 0{,}25$.",
+    "src": "Cahier Sésamath 5e, A3 série 1 ex. 3"
+   },
+   {
+    "q": "Donne l’écriture décimale de $\\dfrac{12}{3}$.",
+    "type": "saisie",
+    "rep": [
+     "4"
+    ],
+    "mode": "num",
+    "expl": "$12 \\div 3 = 4$.",
+    "src": "Cahier Sésamath 5e, A3 série 1 ex. 3"
+   },
+   {
+    "q": "Complète : $3 \\times \\dfrac{7}{3} = \\ldots$",
+    "type": "saisie",
+    "rep": [
+     "7"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{7}{3}$ est le nombre qui, multiplié par $3$, donne $7$.",
+    "src": "Cahier Sésamath 5e, A3 série 1 ex. 5"
+   },
+   {
+    "q": "Complète : $\\dfrac{2}{3} = \\dfrac{\\ldots}{24}$.",
+    "type": "saisie",
+    "rep": [
+     "16"
+    ],
+    "mode": "num",
+    "expl": "$24 = 3 \\times 8$, donc on multiplie aussi $2$ par $8$.",
+    "src": "Cahier Sésamath 5e, A3 série 1 ex. 8"
+   },
+   {
+    "q": "Complète : $\\dfrac{9}{7} = \\dfrac{\\ldots}{49}$.",
+    "type": "saisie",
+    "rep": [
+     "63"
+    ],
+    "mode": "num",
+    "expl": "$49 = 7 \\times 7$ et $9 \\times 7 = 63$.",
+    "src": "Cahier Sésamath 5e, A3 série 1 ex. 8"
+   },
+   {
+    "q": "Complète : $7 = \\dfrac{\\ldots}{8}$.",
+    "type": "saisie",
+    "rep": [
+     "56"
+    ],
+    "mode": "num",
+    "expl": "$7 = \\dfrac{7 \\times 8}{8} = \\dfrac{56}{8}$.",
+    "src": "Cahier Sésamath 5e, A3 série 1 ex. 8"
+   },
+   {
+    "q": "Simplifie au maximum $\\dfrac{15}{35}$.",
+    "type": "saisie",
+    "rep": [
+     "3/7"
+    ],
+    "aff": "$\\dfrac{3}{7}$",
+    "expl": "$15 = 3 \\times 5$ et $35 = 7 \\times 5$.",
+    "src": "Cahier Sésamath 5e, A3 série 3 ex. 2"
+   },
+   {
+    "q": "Simplifie au maximum $\\dfrac{52}{39}$.",
+    "type": "saisie",
+    "rep": [
+     "4/3"
+    ],
+    "aff": "$\\dfrac{4}{3}$",
+    "expl": "$52 = 4 \\times 13$ et $39 = 3 \\times 13$.",
+    "src": "Cahier Sésamath 5e, A3 série 3 ex. 2"
+   },
+   {
+    "q": "Calcule $\\dfrac{4}{9} + \\dfrac{3}{9}$.",
+    "type": "saisie",
+    "rep": [
+     "7/9"
+    ],
+    "mode": "num",
+    "aff": "$\\dfrac{7}{9}$",
+    "expl": "Même dénominateur : $\\dfrac{4 + 3}{9}$.",
+    "src": "Cahier Sésamath 5e, A3 série 1 ex. 13"
+   },
+   {
+    "q": "Calcule $\\dfrac{13}{17} - \\dfrac{2}{17}$.",
+    "type": "saisie",
+    "rep": [
+     "11/17"
+    ],
+    "mode": "num",
+    "aff": "$\\dfrac{11}{17}$",
+    "expl": "On soustrait les numérateurs et on garde $17$.",
+    "src": "Cahier Sésamath 5e, A3 série 1 ex. 13"
+   },
+   {
+    "q": "Calcule $\\dfrac{17}{18} + \\dfrac{19}{18}$ (résultat simplifié).",
+    "type": "saisie",
+    "rep": [
+     "2"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{36}{18} = 2$.",
+    "src": "Cahier Sésamath 5e, A3 série 1 ex. 14"
+   },
+   {
+    "q": "Calcule $\\dfrac{7}{6} + \\dfrac{2}{3}$.",
+    "type": "saisie",
+    "rep": [
+     "11/6"
+    ],
+    "mode": "num",
+    "aff": "$\\dfrac{11}{6}$",
+    "expl": "$\\dfrac{2}{3} = \\dfrac{4}{6}$, donc $\\dfrac{7}{6} + \\dfrac{4}{6} = \\dfrac{11}{6}$.",
+    "src": "Cahier Sésamath 5e, A3 série 3 ex. 1"
+   },
+   {
+    "q": "Calcule $\\dfrac{8}{9} - \\dfrac{1}{3}$.",
+    "type": "saisie",
+    "rep": [
+     "5/9"
+    ],
+    "mode": "num",
+    "aff": "$\\dfrac{5}{9}$",
+    "expl": "$\\dfrac{1}{3} = \\dfrac{3}{9}$ ; $\\dfrac{8}{9} - \\dfrac{3}{9} = \\dfrac{5}{9}$.",
+    "src": "Cahier Sésamath 5e, A3 série 3 ex. 1"
+   },
+   {
+    "q": "Calcule $1 - \\dfrac{2}{3}$.",
+    "type": "saisie",
+    "rep": [
+     "1/3"
+    ],
+    "mode": "num",
+    "aff": "$\\dfrac{1}{3}$",
+    "expl": "$1 = \\dfrac{3}{3}$, donc $\\dfrac{3}{3} - \\dfrac{2}{3} = \\dfrac{1}{3}$.",
+    "src": "Cahier Sésamath 5e, A3 série 1 ex. 15"
+   },
+   {
+    "q": "Calcule $5 + \\dfrac{3}{2}$.",
+    "type": "saisie",
+    "rep": [
+     "13/2",
+     "6,5",
+     "6.5"
+    ],
+    "mode": "num",
+    "aff": "$\\dfrac{13}{2}$",
+    "expl": "$5 = \\dfrac{10}{2}$ ; $\\dfrac{10}{2} + \\dfrac{3}{2} = \\dfrac{13}{2}$.",
+    "src": "Cahier Sésamath 5e, A3 série 3 ex. 1"
+   },
+   {
+    "q": "Calcule $\\dfrac{1}{4} \\times 12$.",
+    "type": "saisie",
+    "rep": [
+     "3"
+    ],
+    "mode": "num",
+    "expl": "Le quart de $12$ est $3$.",
+    "src": "Cahier Sésamath 5e, A3 série 1 ex. 16"
+   },
+   {
+    "q": "Calcule le dixième de $58$.",
+    "type": "saisie",
+    "rep": [
+     "5,8",
+     "5.8"
+    ],
+    "mode": "num",
+    "aff": "$5{,}8$",
+    "expl": "$58 \\div 10 = 5{,}8$.",
+    "src": "Cahier Sésamath 5e, A3 série 1 ex. 16"
+   },
+   {
+    "q": "Calcule $75\\,\\%$ de $28$ min.",
+    "type": "saisie",
+    "rep": [
+     "21",
+     "21 min"
+    ],
+    "mode": "num",
+    "expl": "$75\\,\\% = \\dfrac{3}{4}$ ; $28 \\div 4 \\times 3 = 21$.",
+    "src": "Cahier Sésamath 5e, A3 série 1 ex. 17"
+   },
+   {
+    "q": "Calcule $5\\,\\%$ de $48$ km.",
+    "type": "saisie",
+    "rep": [
+     "2,4",
+     "2.4",
+     "2,4 km"
+    ],
+    "mode": "num",
+    "aff": "$2{,}4$",
+    "expl": "$5\\,\\% = \\dfrac{1}{20}$ ; $48 \\div 20 = 2{,}4$.",
+    "src": "Cahier Sésamath 5e, A3 série 1 ex. 17"
+   },
+   {
+    "q": "Par quel nombre faut-il multiplier $5$ pour obtenir $3$ ?",
+    "type": "saisie",
+    "rep": [
+     "3/5",
+     "0,6",
+     "0.6"
+    ],
+    "mode": "num",
+    "aff": "$\\dfrac{3}{5}$",
+    "expl": "$5 \\times \\dfrac{3}{5} = 3$.",
+    "src": "Cahier Sésamath 5e, A3 série 1 ex. 4"
+   },
+   {
+    "q": "$\\dfrac{41}{51}$ est-il plus grand que $\\dfrac{41}{49}$ ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "expl": "Même numérateur : la plus grande est celle qui a le plus petit dénominateur, donc $\\dfrac{41}{49}$.",
+    "src": "Cahier Sésamath 5e, A3 série 1 ex. 11"
+   },
+   {
+    "q": "$\\dfrac{12}{19}$ est-il plus grand que $\\dfrac{1}{2}$ ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 0,
+    "expl": "La moitié de $19$ est $9{,}5$ et $12 > 9{,}5$.",
+    "src": "Cahier Sésamath 5e, A3 série 2 ex. 4"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Quelle fraction est égale à $\\dfrac{7}{4}$ ?",
+    "choix": [
+     "$\\dfrac{21}{12}$",
+     "$\\dfrac{14}{6}$",
+     "$\\dfrac{7}{8}$",
+     "$\\dfrac{11}{8}$"
+    ],
+    "bonne": 0,
+    "expl": "On multiplie le numérateur et le dénominateur par $3$.",
+    "src": "Cahier Sésamath 5e, A3 série 1 ex. 9"
+   },
+   {
+    "q": "Quelle fraction n’est pas égale à $\\dfrac{5}{2}$ ?",
+    "choix": [
+     "$\\dfrac{21}{24}$",
+     "$\\dfrac{30}{12}$",
+     "$\\dfrac{25}{10}$",
+     "$\\dfrac{10}{4}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{21}{24} = \\dfrac{7}{8}$ ; les autres valent $\\dfrac{5}{2}$.",
+    "src": "Cahier Sésamath 5e, A3 série 1 ex. 9"
+   },
+   {
+    "q": "Comment s’écrit $\\dfrac{25}{4}$ ?",
+    "choix": [
+     "$6 + \\dfrac{1}{4}$",
+     "$5 + \\dfrac{1}{4}$",
+     "$2 + \\dfrac{5}{4}$",
+     "$6 + \\dfrac{4}{1}$"
+    ],
+    "bonne": 0,
+    "expl": "$25 = 4 \\times 6 + 1$.",
+    "src": "Cahier Sésamath 5e, A3 série 1 ex. 12"
+   },
+   {
+    "q": "Quelle écriture n’est pas égale à $1{,}2$ ?",
+    "choix": [
+     "$12\\,\\%$",
+     "$\\dfrac{6}{5}$",
+     "$1 + \\dfrac{1}{5}$",
+     "$\\dfrac{120}{100}$"
+    ],
+    "bonne": 0,
+    "expl": "$1{,}2 = 120\\,\\%$ ; $12\\,\\% = 0{,}12$.",
+    "src": "Cahier Sésamath 5e, A3 série 1 ex. 19"
+   },
+   {
+    "q": "Quel quotient est supérieur à $1$ ?",
+    "choix": [
+     "$\\dfrac{38}{33}$",
+     "$\\dfrac{17}{21}$",
+     "$\\dfrac{231}{450}$",
+     "$\\dfrac{103}{103}$"
+    ],
+    "bonne": 0,
+    "expl": "Le numérateur $38$ est plus grand que le dénominateur $33$.",
+    "src": "Cahier Sésamath 5e, A3 série 2 ex. 3"
+   },
+   {
+    "q": "Quel quotient est égal à $\\dfrac{1}{2}$ ?",
+    "choix": [
+     "$\\dfrac{51}{102}$",
+     "$\\dfrac{50}{91}$",
+     "$\\dfrac{23}{60}$",
+     "$\\dfrac{7}{16}$"
+    ],
+    "bonne": 0,
+    "expl": "$51$ est la moitié de $102$.",
+    "src": "Cahier Sésamath 5e, A3 série 2 ex. 4"
+   },
+   {
+    "q": "Compare $\\dfrac{5}{13}$ et $\\dfrac{7}{13}$.",
+    "choix": [
+     "$\\dfrac{5}{13} < \\dfrac{7}{13}$",
+     "$\\dfrac{5}{13} > \\dfrac{7}{13}$",
+     "$\\dfrac{5}{13} = \\dfrac{7}{13}$",
+     "on ne peut pas comparer"
+    ],
+    "bonne": 0,
+    "expl": "Même dénominateur : on compare les numérateurs.",
+    "src": "Cahier Sésamath 5e, A3 série 2 ex. 2"
+   },
+   {
+    "q": "Quel est le plus petit multiple commun non nul à $12$ et $18$ ?",
+    "choix": [
+     "$36$",
+     "$216$",
+     "$6$",
+     "$72$"
+    ],
+    "bonne": 0,
+    "expl": "Multiples de $18$ : $18$ ; $36$ ; et $36 = 12 \\times 3$.",
+    "src": "Cahier Sésamath 5e, A3 série 2 ex. 9"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{3}{5} + \\dfrac{11}{10}$ ?",
+    "choix": [
+     "$\\dfrac{17}{10}$",
+     "$\\dfrac{14}{15}$",
+     "$\\dfrac{14}{10}$",
+     "$\\dfrac{33}{50}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{3}{5} = \\dfrac{6}{10}$ ; $\\dfrac{6}{10} + \\dfrac{11}{10} = \\dfrac{17}{10}$.",
+    "src": "Cahier Sésamath 5e, A3 série 3 ex. 1"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{1}{6} + \\dfrac{3}{6}$, simplifié ?",
+    "choix": [
+     "$\\dfrac{2}{3}$",
+     "$\\dfrac{4}{12}$",
+     "$\\dfrac{1}{3}$",
+     "$\\dfrac{1}{2}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{4}{6} = \\dfrac{2}{3}$.",
+    "src": "Cahier Sésamath 5e, A3 série 1 ex. 14"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{1}{5} + \\dfrac{2}{7}$ ?",
+    "choix": [
+     "$\\dfrac{17}{35}$",
+     "$\\dfrac{3}{12}$",
+     "$\\dfrac{3}{35}$",
+     "$\\dfrac{2}{35}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{7}{35} + \\dfrac{10}{35} = \\dfrac{17}{35}$.",
+    "src": "Cahier Sésamath 5e, A3 série 3 ex. 3"
+   },
+   {
+    "q": "Combien valent les $\\dfrac{3}{4}$ de $2$ L ?",
+    "choix": [
+     "$1{,}5$ L",
+     "$0{,}75$ L",
+     "$2{,}75$ L",
+     "$1{,}25$ L"
+    ],
+    "bonne": 0,
+    "expl": "Un quart vaut $0{,}5$ L ; trois quarts valent $1{,}5$ L.",
+    "src": "Cahier Sésamath 5e, A3 série 4 ex. 3"
+   },
+   {
+    "q": "Combien vaut $10\\,\\%$ de $160$ g ?",
+    "choix": [
+     "$16$ g",
+     "$1{,}6$ g",
+     "$150$ g",
+     "$10$ g"
+    ],
+    "bonne": 0,
+    "expl": "$10\\,\\%$, c’est le dixième : $160 \\div 10 = 16$.",
+    "src": "Cahier Sésamath 5e, A3 série 1 ex. 17"
+   },
+   {
+    "q": "Steven mange $\\dfrac{1}{8}$ d’une tarte et Alice $\\dfrac{2}{8}$. Quelle fraction reste-t-il ?",
+    "choix": [
+     "$\\dfrac{5}{8}$",
+     "$\\dfrac{3}{8}$",
+     "$\\dfrac{3}{16}$",
+     "$\\dfrac{13}{16}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{1}{8} + \\dfrac{2}{8} = \\dfrac{3}{8}$ et $1 - \\dfrac{3}{8} = \\dfrac{5}{8}$.",
+    "src": "Cahier Sésamath 5e, A3 série 4 ex. 8"
+   },
+   {
+    "q": "Quelle égalité est juste ?",
+    "choix": [
+     "$\\dfrac{2}{5} + \\dfrac{1}{4} = \\dfrac{13}{20}$",
+     "$\\dfrac{2}{5} + \\dfrac{1}{4} = \\dfrac{3}{9}$",
+     "$\\dfrac{2}{5} + \\dfrac{1}{4} = \\dfrac{3}{20}$",
+     "$\\dfrac{2}{5} + \\dfrac{1}{4} = \\dfrac{2}{20}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{8}{20} + \\dfrac{5}{20} = \\dfrac{13}{20}$.",
+    "src": "Cahier Sésamath 5e, A3 série 1 ex. 15"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Fractions égales",
+    "texte": "Un quotient ne change pas si on multiplie le numérateur et le {{dénominateur|denominateur}} par un même nombre. Ainsi $\\dfrac{2}{3}$ est égal à la fraction de numérateur $10$ et de dénominateur {{15|quinze}}.",
+    "expl": "$2 \\times 5 = 10$ et $3 \\times 5 = 15$.",
+    "src": "Cours A3 §1.1 (Cahier Sésamath 5e, A3 À retenir)"
+   },
+   {
+    "titre": "Simplifier",
+    "texte": "Simplifier une fraction, c’est trouver une fraction {{égale|egale}} avec des nombres plus petits : en divisant par $5$, $\\dfrac{35}{45}$ devient une fraction de numérateur $7$ et de dénominateur {{9|neuf}}.",
+    "expl": "On divise $35$ et $45$ par $5$.",
+    "src": "Cours A3 §1.1 (Cahier Sésamath 5e, A3 À retenir)"
+   },
+   {
+    "titre": "Entier et fraction",
+    "texte": "$17 = 5 \\times 3 + 2$, donc $\\dfrac{17}{5}$ est égal à {{3|trois}} plus la fraction de numérateur {{2|deux}} et de dénominateur $5$.",
+    "expl": "$\\dfrac{15}{5} = 3$.",
+    "src": "Cours A3 §1.2 (Cahier Sésamath 5e, A3 série 1 ex. 12)"
+   },
+   {
+    "titre": "Comparer",
+    "texte": "À dénominateur égal, la plus grande fraction est celle qui a le plus {{grand}} numérateur. À numérateur égal, c’est celle qui a le plus {{petit}} dénominateur.",
+    "expl": "$\\dfrac{2}{7} < \\dfrac{5}{7}$ et $\\dfrac{8}{12} > \\dfrac{8}{21}$.",
+    "src": "Cours A3 §2.1 (Cahier Sésamath 5e, A3 À retenir)"
+   },
+   {
+    "titre": "Additionner",
+    "texte": "Pour additionner deux fractions, on les écrit d’abord avec le même {{dénominateur|denominateur}}, puis on additionne les {{numérateurs|numerateurs}}. $\\dfrac{3}{7} + \\dfrac{5}{4} = \\dfrac{12}{28} + \\dfrac{35}{28}$ : la somme a pour numérateur {{47}} et pour dénominateur $28$.",
+    "expl": "On n’additionne jamais les dénominateurs.",
+    "src": "Cours A3 §3.1 (Cahier Sésamath 5e, A3 À retenir)"
+   },
+   {
+    "titre": "Fraction d’un nombre",
+    "texte": "Prendre les $\\dfrac{2}{3}$ de $18$, c’est diviser $18$ par {{3|trois}} puis multiplier par $2$ : on obtient {{12|douze}}.",
+    "expl": "$18 \\div 3 = 6$ et $6 \\times 2 = 12$.",
+    "src": "Cours A3 §4.1 (Cahier Sésamath 5e, A3 À retenir)"
+   },
+   {
+    "titre": "Le roman de Sarah",
+    "texte": "Sarah a lu $\\dfrac{19}{24}$ de son roman ; la fraction qui reste a pour dénominateur $24$ et pour numérateur {{5|cinq}}. Si ces pages restantes sont $15$ pages, le roman compte {{72}} pages.",
+    "expl": "$\\dfrac{5}{24} = \\dfrac{15}{72}$.",
+    "src": "Cours A3 §4.2 (Cahier Sésamath 5e, A3 À retenir, exemple)"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Range dans l’ordre croissant : $\\dfrac{3}{2}$ ; $\\dfrac{5}{3}$ ; $\\dfrac{4}{12}$ ; $\\dfrac{10}{24}$.",
+    "choix": [
+     "$\\dfrac{4}{12} < \\dfrac{10}{24} < \\dfrac{3}{2} < \\dfrac{5}{3}$",
+     "$\\dfrac{10}{24} < \\dfrac{4}{12} < \\dfrac{3}{2} < \\dfrac{5}{3}$",
+     "$\\dfrac{4}{12} < \\dfrac{10}{24} < \\dfrac{5}{3} < \\dfrac{3}{2}$",
+     "$\\dfrac{3}{2} < \\dfrac{5}{3} < \\dfrac{4}{12} < \\dfrac{10}{24}$"
+    ],
+    "bonne": 0,
+    "expl": "Avec le dénominateur $24$ : $8$, $10$, $36$, $40$.",
+    "src": "Cahier Sésamath 5e, A3 série 2 ex. 5"
+   },
+   {
+    "q": "Compare $\\dfrac{12}{7}$ et $\\dfrac{13}{9}$.",
+    "choix": [
+     "$\\dfrac{12}{7} > \\dfrac{13}{9}$",
+     "$\\dfrac{12}{7} < \\dfrac{13}{9}$",
+     "$\\dfrac{12}{7} = \\dfrac{13}{9}$",
+     "on ne peut pas comparer"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{108}{63} > \\dfrac{91}{63}$.",
+    "src": "Cahier Sésamath 5e, A3 série 2 ex. 7"
+   },
+   {
+    "q": "Compare $\\dfrac{8}{15}$ et $\\dfrac{6}{25}$.",
+    "choix": [
+     "$\\dfrac{8}{15} > \\dfrac{6}{25}$",
+     "$\\dfrac{8}{15} < \\dfrac{6}{25}$",
+     "$\\dfrac{8}{15} = \\dfrac{6}{25}$",
+     "on ne peut pas comparer"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{40}{75} > \\dfrac{18}{75}$.",
+    "src": "Cahier Sésamath 5e, A3 série 2 ex. 7"
+   },
+   {
+    "q": "Compare $\\dfrac{8}{11}$ et $\\dfrac{10}{13}$.",
+    "choix": [
+     "$\\dfrac{8}{11} < \\dfrac{10}{13}$",
+     "$\\dfrac{8}{11} > \\dfrac{10}{13}$",
+     "$\\dfrac{8}{11} = \\dfrac{10}{13}$",
+     "on ne peut pas comparer"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{104}{143} < \\dfrac{110}{143}$.",
+    "src": "Cahier Sésamath 5e, A3 série 2 ex. 9"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{14}{2} + \\dfrac{20}{7}$ ?",
+    "choix": [
+     "$\\dfrac{69}{7}$",
+     "$\\dfrac{34}{9}$",
+     "$\\dfrac{34}{14}$",
+     "$\\dfrac{27}{7}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{14}{2} = 7 = \\dfrac{49}{7}$ ; $\\dfrac{49}{7} + \\dfrac{20}{7} = \\dfrac{69}{7}$.",
+    "src": "Cahier Sésamath 5e, A3 série 3 ex. 3"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{4}{11} + \\dfrac{5}{10}$, simplifié ?",
+    "choix": [
+     "$\\dfrac{19}{22}$",
+     "$\\dfrac{9}{21}$",
+     "$\\dfrac{9}{20}$",
+     "$\\dfrac{20}{110}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{40}{110} + \\dfrac{55}{110} = \\dfrac{95}{110} = \\dfrac{19}{22}$.",
+    "src": "Cahier Sésamath 5e, A3 série 3 ex. 3"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{9}{11} - \\dfrac{4}{121}$ ?",
+    "choix": [
+     "$\\dfrac{95}{121}$",
+     "$\\dfrac{5}{110}$",
+     "$\\dfrac{5}{121}$",
+     "$\\dfrac{85}{121}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{9}{11} = \\dfrac{99}{121}$.",
+    "src": "Cahier Sésamath 5e, A3 série 3 ex. 4"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{10}{24} + \\dfrac{21}{36}$ ?",
+    "choix": [
+     "$1$",
+     "$\\dfrac{31}{60}$",
+     "$\\dfrac{31}{36}$",
+     "$\\dfrac{11}{12}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{5}{12} + \\dfrac{7}{12} = \\dfrac{12}{12} = 1$.",
+    "src": "Cahier Sésamath 5e, A3 série 3 ex. 4"
+   },
+   {
+    "q": "Combien vaut $9 - \\dfrac{15}{2} - \\dfrac{3}{2}$ ?",
+    "choix": [
+     "$0$",
+     "$6$",
+     "$\\dfrac{9}{2}$",
+     "$3$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{15}{2} + \\dfrac{3}{2} = \\dfrac{18}{2} = 9$, et $9 - 9 = 0$.",
+    "src": "Cahier Sésamath 5e, A3 série 3 ex. 4"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{7}{18} + \\dfrac{2}{6} + \\dfrac{5}{9}$ ?",
+    "choix": [
+     "$\\dfrac{23}{18}$",
+     "$\\dfrac{14}{33}$",
+     "$\\dfrac{23}{33}$",
+     "$\\dfrac{13}{18}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{7}{18} + \\dfrac{6}{18} + \\dfrac{10}{18} = \\dfrac{23}{18}$.",
+    "src": "Cahier Sésamath 5e, A3 série 3 ex. 6"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{8}{5} - \\left(\\dfrac{1}{10} + \\dfrac{2}{10}\\right)$ ?",
+    "choix": [
+     "$\\dfrac{13}{10}$",
+     "$\\dfrac{5}{5}$",
+     "$\\dfrac{19}{10}$",
+     "$\\dfrac{1}{2}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{16}{10} - \\dfrac{3}{10} = \\dfrac{13}{10}$.",
+    "src": "Cahier Sésamath 5e, A3 série 3 ex. 6"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{1}{8} + \\dfrac{5}{4} - \\dfrac{7}{6}$ ?",
+    "choix": [
+     "$\\dfrac{5}{24}$",
+     "$\\dfrac{1}{6}$",
+     "$\\dfrac{11}{24}$",
+     "$\\dfrac{7}{24}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{3}{24} + \\dfrac{30}{24} - \\dfrac{28}{24} = \\dfrac{5}{24}$.",
+    "src": "Cahier Sésamath 5e, A3 série 3 ex. 10"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{5}{8} + \\dfrac{7}{6}$ ?",
+    "choix": [
+     "$\\dfrac{43}{24}$",
+     "$\\dfrac{12}{14}$",
+     "$\\dfrac{12}{48}$",
+     "$\\dfrac{35}{48}$"
+    ],
+    "bonne": 0,
+    "expl": "$24$ est le plus petit multiple commun : $\\dfrac{15}{24} + \\dfrac{28}{24}$.",
+    "src": "Cahier Sésamath 5e, A3 série 3 ex. 7"
+   },
+   {
+    "q": "Un sachet contient $\\dfrac{1}{3}$ de caramels, $\\dfrac{2}{9}$ de bonbons aux fruits et le reste en chocolat. Quelle fraction de chocolat ?",
+    "choix": [
+     "$\\dfrac{4}{9}$",
+     "$\\dfrac{5}{9}$",
+     "$\\dfrac{3}{12}$",
+     "$\\dfrac{1}{3}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{3}{9} + \\dfrac{2}{9} = \\dfrac{5}{9}$ ; il reste $\\dfrac{4}{9}$.",
+    "src": "Cahier Sésamath 5e, A3 série 4 ex. 1"
+   },
+   {
+    "q": "La chaîne A a réuni $\\dfrac{7}{17}$ des téléspectateurs et la chaîne B $\\dfrac{20}{51}$. Que peut-on dire ?",
+    "choix": [
+     "A a la meilleure audience.",
+     "B a la meilleure audience.",
+     "Elles sont à égalité.",
+     "On ne peut pas savoir."
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{7}{17} = \\dfrac{21}{51} > \\dfrac{20}{51}$.",
+    "src": "Cahier Sésamath 5e, A3 série 4 ex. 2"
+   },
+   {
+    "q": "Yanis gagne $2\\,860$ € ; il dépense $\\dfrac{3}{5}$ pour le loyer et $\\dfrac{1}{4}$ pour la nourriture. Combien lui reste-t-il ?",
+    "choix": [
+     "$429$ €",
+     "$715$ €",
+     "$1\\,144$ €",
+     "$2\\,431$ €"
+    ],
+    "bonne": 0,
+    "expl": "Il reste $1 - \\dfrac{17}{20} = \\dfrac{3}{20}$ du revenu : $2\\,860 \\div 20 \\times 3 = 429$.",
+    "src": "Cahier Sésamath 5e, A3 série 4 ex. 4"
+   },
+   {
+    "q": "Trois frères ont $\\dfrac{3}{5}$, $\\dfrac{4}{15}$ et $\\dfrac{1}{3}$ du prix d’un jeu. Ensemble, ils ont :",
+    "choix": [
+     "plus que le prix du jeu",
+     "exactement le prix du jeu",
+     "moins que le prix du jeu",
+     "deux fois le prix du jeu"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{9}{15} + \\dfrac{4}{15} + \\dfrac{5}{15} = \\dfrac{18}{15} > 1$.",
+    "src": "Cahier Sésamath 5e, A3 série 4 ex. 13"
+   },
+   {
+    "q": "Un parking de $600$ places a $10$ places réservées. La loi en impose au moins $1$ sur $50$. Combien en faudrait-il au minimum ?",
+    "choix": [
+     "$12$",
+     "$10$",
+     "$50$",
+     "$60$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{1}{50}$ de $600$, c’est $600 \\div 50 = 12$.",
+    "src": "Cahier Sésamath 5e, A3 série 4 ex. 7"
+   },
+   {
+    "q": "Sur un segment [AB] de $63$ mm, on place C tel que AC mesure les $\\dfrac{5}{7}$ de AB. Combien mesure AC ?",
+    "choix": [
+     "$45$ mm",
+     "$9$ mm",
+     "$35$ mm",
+     "$18$ mm"
+    ],
+    "bonne": 0,
+    "expl": "$63 \\div 7 = 9$ et $5 \\times 9 = 45$.",
+    "src": "Cahier Sésamath 5e, A3 série 4 ex. 6"
+   },
+   {
+    "q": "Un primeur a vendu $\\dfrac{2}{3}$ de ses salades le matin. Quelle fraction lui reste-t-il à midi ?",
+    "choix": [
+     "$\\dfrac{1}{3}$",
+     "$\\dfrac{2}{3}$",
+     "$\\dfrac{3}{2}$",
+     "$\\dfrac{1}{2}$"
+    ],
+    "bonne": 0,
+    "expl": "$1 - \\dfrac{2}{3} = \\dfrac{1}{3}$.",
+    "src": "Cahier Sésamath 5e, A3 série 4 ex. 5"
+   }
+  ]
+ }
+}

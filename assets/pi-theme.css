@@ -1,0 +1,325 @@
+/* assets/pi-theme.css — π Pi : mode jour / nuit choisi par l'élève, et réglages de l'en-tête (thème, musique, sons).
+   Logique reprise de Σ Sigma (attribut data-theme sur <html>, choix mémorisé), esthétique propre à Pi.
+   - Le petit script en tête de _layouts/pi.html pose data-theme="light" ou "dark" avant l'affichage (pas de flash) :
+     choix mémorisé (localStorage « pi-theme ») sinon réglage de l'appareil.
+   - Sans JavaScript, data-theme est absent : les règles @media (prefers-color-scheme) de pi.css s'appliquent seules.
+   - Ce fichier, chargé après pi.css, impose le thème choisi même quand il contredit le réglage de l'appareil
+     (sélecteurs html[data-theme] plus spécifiques que :root et .pi--niveau).
+   Contrastes vérifiés (WCAG AA) : texte ≥ 4,5:1, contours des commandes ≥ 3:1, en clair comme en sombre. */
+
+/* ───────── Jetons : thème clair imposé (réinitialise les valeurs sombres de pi.css si l'appareil est en sombre) ───────── */
+html[data-theme="light"] {
+  color-scheme: light;
+  --pi-papier: #fff8ec; --pi-carte: #ffffff; --pi-encre: #1d1b3a; --pi-encre-2: #3d3a5c; --pi-trait: #1d1b3a;
+  --pi-rose-texte: #c2264a; --pi-grille: rgba(29, 27, 58, .06);
+  --s-niv: #c2264a; --pi-teinte: #ffe9ee;
+  --pi-ok: #0b6b3c; --pi-ok-bg: #d5f5e3; --pi-ko: #b3261e; --pi-ko-bg: #fde2e2; --pi-voile: rgba(29, 27, 58, .55);
+  --pi-ombre: 4px 4px 0 var(--pi-trait);
+}
+html[data-theme="light"] .pi--sixieme { --s-niv: #0b6b3c; --pi-teinte: #e3f5ea; }
+html[data-theme="light"] .pi--cinquieme { --s-niv: #07597d; --pi-teinte: #e2f2fb; }
+html[data-theme="light"] .pi--quatrieme { --s-niv: #5a2bb0; --pi-teinte: #efe8fc; }
+html[data-theme="light"] .pi--troisieme { --s-niv: #9a3f06; --pi-teinte: #fdeee2; }
+html[data-theme="light"] .pi-surligne { background: linear-gradient(transparent 58%, var(--pi-jaune) 58%, var(--pi-jaune) 92%, transparent 92%); }
+html[data-theme="light"] .pi-ami__img, html[data-theme="light"] .pi-amis img { background: none; border-radius: 0; padding: 0; aspect-ratio: auto; }
+html[data-theme="light"] .qz-score.is-fail { background: #fff4d6; color: #3a2a00; }
+
+/* ───────── Jetons : thème sombre « ciel de nuit » ─────────
+   Papier violet nuit, cartes un peu plus claires ; les contours deviennent lavande pour garder l'effet « autocollant » visible. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --pi-papier: #16132b; --pi-carte: #221e40; --pi-encre: #f6f3ff; --pi-encre-2: #d3cdef; --pi-trait: #7b70c9;
+  --pi-rose-texte: #ff8fa5; --pi-grille: rgba(255, 255, 255, .045);
+  --s-niv: #ff8fa5; --pi-teinte: #3a1d2c;
+  --pi-ok: #6fdca6; --pi-ok-bg: #12301f; --pi-ko: #ff9b94; --pi-ko-bg: #3a1a1f; --pi-voile: rgba(5, 4, 14, .72);
+  --pi-ombre: 4px 4px 0 #0a0818;
+}
+html[data-theme="dark"] .pi--sixieme { --s-niv: #6fdca6; --pi-teinte: #12301f; }
+html[data-theme="dark"] .pi--cinquieme { --s-niv: #86d3f7; --pi-teinte: #0f2a3a; }
+html[data-theme="dark"] .pi--quatrieme { --s-niv: #c6adff; --pi-teinte: #241b42; }
+html[data-theme="dark"] .pi--troisieme { --s-niv: #ffb57a; --pi-teinte: #36200f; }
+
+/* Un ciel discret : quelques étoiles fixes par-dessus la grille du cahier. */
+html[data-theme="dark"] body.pi {
+  background-image:
+    radial-gradient(1.4px 1.4px at 22px 34px, rgba(255, 244, 200, .55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 150px 90px, rgba(255, 255, 255, .45) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 96px 180px, rgba(255, 211, 77, .4) 50%, transparent 51%),
+    radial-gradient(1px 1px at 200px 220px, rgba(255, 255, 255, .35) 50%, transparent 51%),
+    linear-gradient(var(--pi-grille) 1px, transparent 1px), linear-gradient(90deg, var(--pi-grille) 1px, transparent 1px);
+  background-size: 236px 236px, 236px 236px, 236px 236px, 236px 236px, 28px 28px, 28px 28px;
+}
+
+/* Ombres « autocollant » : en sombre, une ombre nuit profonde sous un contour lavande. */
+html[data-theme="dark"] .pi-classe:hover, html[data-theme="dark"] .pi-jeu:hover { box-shadow: 6px 6px 0 #0a0818; }
+html[data-theme="dark"] .pi-classe:active { box-shadow: 2px 2px 0 #0a0818; }
+html[data-theme="dark"] .pi-chap--pret, html[data-theme="dark"] .qz-card { box-shadow: 3px 3px 0 #0a0818; }
+html[data-theme="dark"] .pi-chap--pret:hover, html[data-theme="dark"] .qz-card:hover { box-shadow: 5px 5px 0 #0a0818; }
+html[data-theme="dark"] .pi-doc:hover { box-shadow: 4px 4px 0 #0a0818; }
+html[data-theme="dark"] .qz-choice { box-shadow: 2px 2px 0 #0a0818; }
+html[data-theme="dark"] .qz-choice:disabled { box-shadow: none; }
+html[data-theme="dark"] .pi-chap { border-color: color-mix(in srgb, var(--pi-encre) 50%, transparent); }
+html[data-theme="dark"] .pi-chap--pret { border-color: var(--pi-trait); }
+html[data-theme="dark"] .pi-btn { box-shadow: 3px 3px 0 #0a0818; border-color: #0a0818; }
+html[data-theme="dark"] .pi-btn:active { box-shadow: 1px 1px 0 #0a0818; }
+html[data-theme="dark"] .pi-btn--ghost { color: var(--pi-encre); border-color: var(--pi-trait); box-shadow: none; }
+@media (min-width: 760px) { html[data-theme="dark"] .qz-box { box-shadow: 6px 6px 0 #0a0818; } }
+
+/* Accueil et bulles. */
+html[data-theme="dark"] .pi-surligne { background: linear-gradient(transparent 62%, rgba(255, 211, 77, .42) 62%, rgba(255, 211, 77, .42) 92%, transparent 92%); }
+html[data-theme="dark"] .pi-frere { color: var(--pi-encre-2); border-color: var(--pi-encre-2); }
+html[data-theme="dark"] .pi-puce { background: var(--pi-carte); }
+html[data-theme="dark"] .pi-etape__n, html[data-theme="dark"] .qz-ico { border-color: #0a0818; }
+/* Les amis de Nomi (dessins prévus pour fond clair) : posés sur une pastille crème. */
+html[data-theme="dark"] .pi-ami__img, html[data-theme="dark"] .pi-amis img { background: #fff8ec; border-radius: 22px; padding: 8px; }
+/* Nomi reste jaune ; un léger halo le détache du fond nuit. */
+html[data-theme="dark"] .nomi { filter: drop-shadow(0 0 10px rgba(255, 211, 77, .18)); }
+
+/* Quiz avec Nomi (pi.js). */
+html[data-theme="dark"] .pi-quiz__haut span:last-child, html[data-theme="dark"] .pi-quiz__etoiles { color: #ffd34d; }
+html[data-theme="dark"] .pi-quiz__rep.est-juste { background: var(--pi-ok-bg); border-color: var(--pi-ok); color: #d9fbe8; }
+html[data-theme="dark"] .pi-quiz__rep.est-faux { background: var(--pi-ko-bg); border-color: var(--pi-ko); color: #ffe1de; }
+html[data-theme="dark"] .pi-quiz__rep:hover:not(:disabled) { background: #2c2752; }
+
+/* Pièges à éviter et bilans d'entraînement. */
+html[data-theme="dark"] .pi-pieges { background: #3a2f10; color: #fff1cc; border-color: #c9a227; }
+html[data-theme="dark"] .qz-score.is-fail { background: #3a2f10; color: var(--pi-encre); }
+html[data-theme="dark"] .qz-score.is-fail .qz-record { color: #ffb3c2; }
+html[data-theme="dark"] .qz-timer.is-over { background: #ffc98f; }
+html[data-theme="dark"] .qz-choice:hover:not(:disabled) { background: #2c2752; }
+html[data-theme="dark"] .qz-input:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--s-niv) 55%, transparent); }
+
+/* Transition douce des couleurs, seulement pendant la bascule (classe posée 600 ms par pi-theme.js). */
+@media (prefers-reduced-motion: no-preference) {
+  html.pi-bascule body, html.pi-bascule body *:not(.nomi *) {
+    transition: background-color .45s ease, color .45s ease, border-color .45s ease, box-shadow .45s ease, fill .45s ease !important;
+  }
+}
+
+/* ───────── Réglages de l'en-tête : soleil/lune, musique, sons ───────── */
+.pi-reglages { display: flex; align-items: center; gap: 6px; flex: none; }
+.pi-regl { position: relative; display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; flex: none; cursor: pointer;
+  font: 700 1.15rem/1 "Fredoka", "Nunito", system-ui, sans-serif; color: var(--pi-encre); background: var(--pi-carte);
+  border: 2px solid var(--pi-trait); border-radius: 50%; box-shadow: 2px 2px 0 var(--pi-trait); -webkit-tap-highlight-color: transparent; }
+.pi-regl:active { transform: translate(2px, 2px); box-shadow: none; }
+.pi-regl svg { display: block; width: 20px; height: 20px; }
+html[data-theme="dark"] .pi-regl { box-shadow: 2px 2px 0 #0a0818; }
+/* Musique et sons : allumés = jaune Pi. */
+.pi-regl[aria-pressed="true"]:not(.pi-ciel) { background: var(--pi-jaune); color: #1d1b3a; border-color: #1d1b3a; }
+.pi-regl__barre { stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.pi-regl[aria-pressed="true"] .pi-regl__barre { display: none; }
+.pi-regl[aria-pressed="false"] .pi-regl__onde { display: none; }
+.pi-regl[aria-pressed="false"] .pi-regl__note { opacity: .75; }
+
+/* Le bouton soleil / lune : un petit ciel rond avec horizon. Jour : le soleil est haut, la lune sous l'horizon ;
+   nuit : le soleil se couche, la lune se lève (et deux étoiles s'allument). */
+.pi-ciel { overflow: hidden; background: linear-gradient(#bfe6ff, #fff1c9); }
+html[data-theme="dark"] .pi-ciel { background: linear-gradient(#0d0b22, #2c2560); }
+.pi-ciel__astre { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; }
+.pi-ciel__soleil { color: #e89b00; }
+.pi-ciel__lune { color: #fff3c4; transform: translateY(26px) rotate(-40deg); opacity: 0; }
+.pi-ciel__etoile { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: 0; }
+.pi-ciel__etoile--1 { left: 8px; top: 9px; } .pi-ciel__etoile--2 { right: 8px; top: 13px; width: 2px; height: 2px; }
+.pi-ciel__horizon { position: absolute; left: -2px; right: -2px; bottom: -1px; height: 8px; background: #8ee6b4; border-top: 1.5px solid #1d1b3a; }
+html[data-theme="dark"] .pi-ciel__horizon { background: #1f4a3a; border-top-color: #0a0818; }
+html[data-theme="dark"] .pi-ciel__soleil { transform: translateY(26px) rotate(60deg); opacity: 0; }
+html[data-theme="dark"] .pi-ciel__lune { transform: none; opacity: 1; }
+html[data-theme="dark"] .pi-ciel__etoile { opacity: .9; }
+@media (prefers-reduced-motion: no-preference) {
+  .pi-ciel__soleil, .pi-ciel__lune { transition: transform .6s cubic-bezier(.5, -.3, .4, 1.3), opacity .45s ease; }
+  /* Le soleil part d'abord, la lune se lève ensuite (et inversement). */
+  html[data-theme="dark"] .pi-ciel__lune, html[data-theme="light"] .pi-ciel__soleil { transition-delay: .18s; }
+  .pi-ciel__etoile { transition: opacity .4s ease .45s; }
+  .pi-regl[aria-pressed="true"] .pi-regl__note { animation: pi-note 1.6s ease-in-out infinite; transform-origin: 50% 80%; }
+  .pi-ciel:hover .pi-ciel__astre { scale: 1.08; }
+}
+@keyframes pi-note { 0%, 100% { rotate: 0deg; } 30% { rotate: -10deg; } 70% { rotate: 8deg; } }
+
+/* Mobile : les réglages restent sur la première ligne, le lien Sigma se fait compact. */
+@media (max-width: 560px) {
+  .pi-reglages { gap: 6px; }
+  .pi-frere { padding: 0 10px; }
+}
+@media (max-width: 380px) {
+  .pi-frere__mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media print { .pi-reglages { display: none; } }
+
+/* ═════════ Interface commune à toutes les pages : en-tête, menu, recherche (pi-nav.js) ═════════ */
+.pi-tete__barre { gap: 10px; }
+.pi-niveaux { margin-left: auto; }
+.pi-menu-btn__croix { display: none; }
+.pi-menu-btn[aria-expanded="true"] .pi-menu-btn__traits { display: none; }
+.pi-menu-btn[aria-expanded="true"] .pi-menu-btn__croix { display: inline; }
+.pi-menu-btn[aria-expanded="true"] { background: var(--pi-jaune); color: #1d1b3a; border-color: #1d1b3a; }
+.pi-cherche-btn { width: auto; min-width: 40px; border-radius: 999px; gap: 8px; padding: 0 9px; grid-auto-flow: column; font-size: .95rem; }
+.pi-cherche-btn__mot, .pi-cherche-btn kbd { display: none; }
+.pi-cherche-btn kbd { font: 700 .8rem/1 "Nunito", sans-serif; padding: 3px 6px; border: 1.5px solid currentColor; border-radius: 6px; opacity: .8; }
+@media (min-width: 1000px) {
+  .pi-cherche-btn { padding: 0 12px 0 10px; }
+  .pi-cherche-btn__mot, .pi-cherche-btn kbd { display: inline; }
+}
+@media (max-width: 720px) { .pi-frere { display: none; } .pi-reglages { margin-left: auto; } }
+@media (max-width: 560px) {
+  .pi-tete__barre { gap: 8px; }
+  .pi-logo__ecusson { width: 40px; height: 40px; }
+}
+body.pi-menu-ouvert, body.pi-cherche-ouverte { overflow: hidden; }
+
+/* Menu : panneau sous l'en-tête. */
+.pi-tete { z-index: 20; }
+.pi-menu { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100vh - 66px); max-height: calc(100dvh - 66px); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--pi-papier); border-bottom: 2px solid var(--pi-trait); box-shadow: 0 18px 30px -18px rgba(10, 8, 24, .45); }
+.pi-menu[hidden] { display: none; }
+.pi-menu__dedans { padding: 16px 0 22px; display: grid; gap: 16px; }
+.pi-menu__rapide { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.pi-menu__vite { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 12px; text-align: left; text-decoration: none; cursor: pointer;
+  font: inherit; color: var(--pi-encre); background: var(--pi-carte); border: 2px solid var(--pi-trait); border-radius: 16px; box-shadow: 3px 3px 0 var(--pi-trait); }
+html[data-theme="dark"] .pi-menu__vite { box-shadow: 3px 3px 0 #0a0818; }
+.pi-menu__vite:hover { transform: translate(-1px, -1px); }
+.pi-menu__vite > span:last-child { font: 700 1.05rem/1.2 "Fredoka", sans-serif; }
+.pi-menu__vite small, .pi-menu__ouvrir small, .pi-menu__titre small { display: block; font: 400 .85rem/1.3 "Nunito", sans-serif; color: var(--pi-encre-2); }
+.pi-menu__ico { display: inline-grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 12px; border: 2px solid #1d1b3a;
+  font: 700 1.2rem/1 "Fredoka", sans-serif; color: #1d1b3a; background: var(--pi-rose); }
+.pi-menu__ico--bleu { background: #8fd3ff; } .pi-menu__ico--violet { background: #c9b5ff; } .pi-menu__ico--vert { background: #8ee6b4; }
+.pi-menu__classes { display: grid; gap: 10px; }
+.pi-menu__groupe { background: var(--pi-carte); border: 2px solid var(--pi-trait); border-radius: 16px; overflow: hidden; }
+.pi-menu__ouvrir, .pi-menu__titre a { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 12px; text-align: left; cursor: pointer;
+  font: 700 1.1rem/1.2 "Fredoka", sans-serif; color: var(--pi-encre); background: var(--pi-teinte); border: 0; text-decoration: none; }
+.pi-menu__ouvrir > span:nth-child(2) { flex: 1; }
+.pi-menu__chevron { flex: none; transition: transform .2s ease; }
+.pi-menu__ouvrir[aria-expanded="true"] .pi-menu__chevron { transform: rotate(180deg); }
+.pi-menu__titre { display: none; margin: 0; }
+.pi-menu__niv { display: inline-grid; place-items: center; min-width: 40px; height: 34px; padding: 0 6px; border-radius: 10px; flex: none;
+  background: var(--s-niv); color: var(--pi-papier); font: 700 1rem/1 "Fredoka", sans-serif; }
+.pi-menu__liste { list-style: none; margin: 0; padding: 6px; display: grid; gap: 2px; }
+.pi-menu__lien { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 8px; border-radius: 10px; text-decoration: none; color: var(--pi-encre); font-weight: 700; line-height: 1.25; }
+a.pi-menu__lien:hover { background: var(--pi-teinte); }
+.pi-menu__lien[aria-current="page"] { background: var(--pi-teinte); box-shadow: inset 4px 0 0 var(--s-niv); }
+.pi-menu__num { display: inline-grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 8px; font: 700 .9rem/1 "Fredoka", sans-serif;
+  background: var(--s-niv); color: var(--pi-papier); }
+.pi-menu__tout .pi-menu__lien { color: var(--s-niv); text-decoration: underline; text-underline-offset: 3px; }
+.pi-menu__lien--bientot { color: var(--pi-encre-2); font-weight: 400; }
+.pi-menu__lien--bientot .pi-menu__num { background: transparent; color: var(--pi-encre-2); border: 1.5px dashed currentColor; }
+.pi-menu__lien small { display: inline; margin-left: 6px; font-size: .8rem; font-style: italic; }
+.pi-menu__pied { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.pi-menu__pied a { display: inline-flex; align-items: center; min-height: 36px; color: var(--pi-rose-texte); font-weight: 700; }
+@media (min-width: 900px) {
+  .pi-menu__classes { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
+  .pi-menu__ouvrir { display: none; }
+  .pi-menu__titre { display: block; }
+  .pi-menu__liste[hidden] { display: grid; }
+  .pi-menu__lien { font-size: .95rem; }
+}
+@media (prefers-reduced-motion: reduce) { .pi-menu__chevron { transition: none; } .pi-menu__vite:hover { transform: none; } }
+
+/* Recherche : fenêtre centrée (plein écran sur téléphone). */
+.pi-cherche { position: fixed; inset: 0; z-index: 120; display: flex; justify-content: center; align-items: flex-start; padding: 8vh 12px 12px; background: var(--pi-voile); }
+.pi-cherche[hidden] { display: none; }
+.pi-cherche__boite { width: min(700px, 100%); max-height: 84vh; display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 16px; background: var(--pi-papier);
+  border: 2px solid var(--pi-trait); border-radius: var(--pi-r); box-shadow: 6px 6px 0 var(--pi-trait); }
+html[data-theme="dark"] .pi-cherche__boite { box-shadow: 6px 6px 0 #0a0818; }
+.pi-cherche__haut { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pi-cherche__titre { margin: 0; font-size: 1.3rem; }
+.pi-cherche__champ { width: 100%; min-height: 52px; padding: 10px 14px; font: 700 1.1rem/1.2 "Nunito", sans-serif; color: var(--pi-encre); background: var(--pi-carte);
+  border: 2px solid var(--pi-trait); border-radius: 14px; }
+.pi-cherche__champ:focus-visible { outline: 3px solid var(--pi-rose-texte); outline-offset: 2px; }
+.pi-cherche__aide { margin: 0; font-size: .85rem; color: var(--pi-encre-2); }
+.pi-cherche__res { list-style: none; margin: 0; padding: 2px 4px 4px 2px; display: grid; gap: 8px; overflow-y: auto; overscroll-behavior: contain; }
+.pi-cherche__res:empty { display: none; }
+.pi-cherche__lien { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; align-items: baseline; padding: 10px 12px; text-decoration: none; color: var(--pi-encre);
+  background: var(--pi-carte); border: 2px solid var(--pi-trait); border-radius: 14px; }
+.pi-cherche__lien:hover, .pi-cherche__lien:focus-visible { background: var(--pi-teinte); }
+.pi-cherche__t { font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.pi-cherche__c { grid-column: 2; font-size: .85rem; color: var(--pi-encre-2); }
+.pi-cherche__t mark { background: rgba(255, 211, 77, .6); color: inherit; border-radius: 3px; padding: 0 1px; }
+html[data-theme="dark"] .pi-cherche__t mark { background: rgba(255, 211, 77, .32); }
+.pi-cherche__type { justify-self: start; padding: 2px 8px; border-radius: 999px; font: 700 .75rem/1.4 "Fredoka", sans-serif; color: #1d1b3a; background: #ffd34d; border: 1.5px solid #1d1b3a; white-space: nowrap; }
+.pi-cherche__type--chapitre, .pi-cherche__type--classe { background: #ff9fb2; }
+.pi-cherche__type--pdf { background: #8fd3ff; }
+.pi-cherche__type--quiz, .pi-cherche__type--jeu, .pi-cherche__type--entrainement { background: #8ee6b4; }
+.pi-cherche__type--objectif { background: #c9b5ff; }
+.pi-cherche__type--piege { background: #ffc98f; }
+.pi-cherche__type--page { background: #e8e4f7; }
+.pi-cherche__vide { padding: 12px; color: var(--pi-encre-2); }
+.pi-cherche__vide a { color: var(--pi-rose-texte); font-weight: 700; }
+@media (max-width: 560px) {
+  .pi-cherche { padding: 0; }
+  .pi-cherche__boite { width: 100%; height: 100%; max-height: none; border-radius: 0; border: 0; box-shadow: none; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); }
+  .pi-cherche__lien { grid-template-columns: minmax(0, 1fr); }
+  .pi-cherche__c { grid-column: 1; }
+}
+
+/* ═════════ Accueil : reprise, accès directs, Sigma ═════════ */
+.pi-reprise { margin: 18px 0 0; }
+.pi-reprise[hidden] { display: none; }
+.pi-reprise a { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; padding: 10px 16px 10px 10px; text-decoration: none; color: var(--pi-encre);
+  background: var(--pi-carte); border: 2px solid var(--pi-trait); border-radius: 18px; box-shadow: var(--pi-ombre); }
+.pi-reprise a:hover { transform: translate(-1px, -1px); }
+.pi-reprise__fleche { display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--s-niv); color: var(--pi-papier); font: 700 1.3rem/1 "Fredoka", sans-serif; }
+.pi-reprise b { display: block; font-size: 1.05rem; line-height: 1.25; }
+.pi-reprise small { display: block; font-size: .85rem; color: var(--pi-encre-2); }
+.pi-hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+.pi-lycee { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px 18px; align-items: center; padding: 16px 18px; background: var(--pi-carte);
+  border: 2px dashed var(--pi-encre-2); border-radius: var(--pi-r); }
+.pi-lycee__sigma { display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: #1d1b3a; color: #ffd34d; font: 700 2rem/1 "Fredoka", serif; border: 2px solid #1d1b3a; }
+html[data-theme="dark"] .pi-lycee__sigma { border-color: var(--pi-trait); }
+.pi-lycee p { margin: 0; color: var(--pi-encre-2); }
+.pi-lycee b { display: block; color: var(--pi-encre); font-size: 1.15rem; }
+@media (max-width: 560px) { .pi-lycee { grid-template-columns: auto minmax(0, 1fr); } .pi-lycee .pi-btn { grid-column: 1 / -1; justify-self: start; } }
+
+/* ═════════ Pages simples : plan du site, mentions, confidentialité, 404 ═════════ */
+.pi-page { padding: 28px 0 8px; }
+.pi-page__titre { margin: 0 0 8px; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.1; }
+.pi-page__sous { margin: 0 0 20px; font-size: 1.1rem; color: var(--pi-encre-2); max-width: 60ch; }
+.pi-cartes { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.pi-carte { padding: 16px 18px; background: var(--pi-carte); border: 2px solid var(--pi-trait); border-radius: var(--pi-r); }
+.pi-carte h2 { margin: 0 0 8px; font-size: 1.25rem; }
+.pi-carte p, .pi-carte li { color: var(--pi-encre-2); }
+.pi-carte p { margin: 0 0 8px; }
+.pi-carte a, .pi-plan a { color: var(--pi-rose-texte); font-weight: 700; }
+.pi-plan { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.pi-plan ul { margin: 0; padding-left: 1.1em; }
+.pi-plan li { margin: 0 0 4px; }
+.pi-plan h2 a { color: var(--s-niv); }
+.pi-plan .pi-bientot { color: var(--pi-encre-2); font-style: italic; }
+.pi-oups { display: grid; gap: 20px; align-items: center; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+@media (max-width: 760px) { .pi-oups { grid-template-columns: 1fr; } }
+
+/* Liens en forme de bouton : texte foncé sur jaune dans les deux thèmes (« .pi a » hérite sinon de la couleur du texte). */
+.pi a.pi-btn { color: #1d1b3a; text-decoration: none; }
+.pi a.pi-btn--ghost { color: var(--pi-encre); }
+/* Pastilles des classes : couleur du niveau (« .pi a » l'écrasait), classe de la page en plein. */
+.pi a.pi-puce { color: var(--s-niv); }
+.pi a.pi-puce[aria-current] { background: var(--s-niv); color: var(--pi-papier); border-color: var(--s-niv); }
+
+/* ═════════ Corrections du verdict PI-SITE-1 ═════════ */
+/* M1 : lien d'évitement au-dessus de l'en-tête (z-index 20) et lisible dans les deux thèmes (« .pi a » l'écrasait). */
+.pi a.pi-saut { color: #1d1b3a; z-index: 40; }
+/* M3 : bas du menu au-dessus de la barre système (la hauteur maximale est posée en JS à l'ouverture). */
+.pi-menu__dedans { padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
+/* m3 : texte indicatif de la recherche lisible en sombre. */
+.pi-cherche__champ::placeholder { color: var(--pi-encre-2); opacity: 1; }
+/* m4 : chapitres à venir dans les résultats. */
+.pi-cherche__type--bientot { background: #e8e4f7; }
+/* m9 : en-tête sur deux lignes même à 320 px. */
+@media (max-width: 359px) { .pi-regl { width: 36px; height: 36px; } .pi-reglages { gap: 4px; } .pi-tete__barre { gap: 6px; } .pi-logo__ecusson { width: 36px; height: 36px; } }
+/* m10 : en-tête de chapitre plus court sur téléphone (ami et Nomi réduits, bulle à côté de Nomi). */
+@media (max-width: 560px) {
+  .pi-entete { padding-top: 18px; }
+  .pi-entete__grille { gap: 12px; }
+  .pi-ami { margin-top: 10px; gap: 10px; }
+  .pi-ami__img { width: 88px; }
+  .pi-entete .pi-nomi__perso { width: 84px; }
+  .pi-entete .pi-nomi__bulle { margin-bottom: 18px; padding: 10px 12px; font-size: .95rem; }
+  .pi-entete__niv { min-width: 68px; height: 58px; font-size: 2.1rem; border-radius: 16px; }
+}
+/* m11 : accès « Outils » du menu (sites externes, nouvel onglet). */
+.pi-menu__outils { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 12px; background: var(--pi-carte); border: 2px dashed var(--pi-encre-2); border-radius: 16px; }
+.pi-menu__outils-t { margin: 0; font-size: 1.05rem; }
+.pi-menu__outils ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pi-menu__outils a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; text-decoration: none; font: 700 .95rem/1 "Fredoka", sans-serif;
+  color: var(--pi-encre); background: var(--pi-teinte); border: 2px solid var(--pi-trait); }
+.pi-menu__outils a:hover { background: var(--pi-papier); }
+.pi-cherche__type--outil { background: #8fd3ff; }
+.pi-carte ul { margin: 0 0 8px; padding-left: 1.2em; }

@@ -1,0 +1,96 @@
+- q: Une droite graduée est définie par…
+  choix:
+  - une origine, un sens et une unité
+  - deux points
+  - une flèche
+  - un repère
+  bonne: 0
+  explication: Il faut une origine (le 0), un sens (la flèche) et une unité (la distance entre 0 et 1).
+- q: Il y a 5 intervalles égaux entre 0 et 1. Quelle est l’abscisse du point situé 2 intervalles après 0 ?
+  choix:
+  - 0,2
+  - '2'
+  - 0,4
+  - 0,5
+  bonne: 2
+  explication: Un intervalle vaut 1 ÷ 5 = 0,2 ; deux intervalles font 0,4.
+- q: Il y a 4 intervalles égaux entre 800 et 1 000. Combien vaut un intervalle ?
+  choix:
+  - '200'
+  - '50'
+  - '25'
+  - '100'
+  bonne: 1
+  explication: De 800 à 1 000, il y a 200 ; 200 ÷ 4 = 50.
+- q: Entre −8 et 4, il y a 3 intervalles égaux. Combien vaut un intervalle ?
+  choix:
+  - '4'
+  - −4
+  - '12'
+  - '3'
+  bonne: 0
+  explication: 'De −8 à 4, il y a 12 unités : 12 ÷ 3 = 4.'
+- q: R a pour abscisse 2. Quelle est l’abscisse de son symétrique par rapport à l’origine ?
+  choix:
+  - '0'
+  - '2'
+  - 1/2
+  - −2
+  bonne: 3
+  explication: 'Deux points symétriques par rapport à l’origine ont des abscisses opposées : 2 et −2.'
+- q: Sur une droite graduée, A(−4) et C(2). Quelle est l’abscisse du milieu de [AC] ?
+  choix:
+  - −1
+  - −3
+  - '1'
+  - '3'
+  bonne: 0
+  explication: '[AC] mesure 6 : le milieu est à 3 unités de A, donc à −4 + 3 = −1.'
+- q: Dans A(2 ; 3), quel nombre est l’ordonnée ?
+  choix:
+  - '2'
+  - '3'
+  - '5'
+  - A
+  bonne: 1
+  explication: 'On écrit toujours l’abscisse en premier, puis l’ordonnée : l’ordonnée est 3.'
+- q: Je pars de O, je vais de 2 vers la gauche puis de 1,5 vers le bas. Où suis-je ?
+  choix:
+  - (2 ; 1,5)
+  - (1,5 ; −2)
+  - (−2 ; −1,5)
+  - (−2 ; 1,5)
+  bonne: 2
+  explication: 'Vers la gauche : abscisse −2. Vers le bas : ordonnée −1,5.'
+- q: Le point F(−5 ; 0) est…
+  choix:
+  - sur l’axe des ordonnées
+  - à l’origine
+  - en haut à gauche
+  - sur l’axe des abscisses
+  bonne: 3
+  explication: 'Son ordonnée est 0 : il est sur l’axe des abscisses.'
+- q: Un point a une abscisse positive et une ordonnée négative. Il est…
+  choix:
+  - en haut à gauche
+  - en bas à droite
+  - en haut à droite
+  - en bas à gauche
+  bonne: 1
+  explication: 'Abscisse positive : à droite. Ordonnée négative : en bas.'
+- q: Quel est le symétrique de M(−2 ; 1) par rapport à l’axe des abscisses ?
+  choix:
+  - (2 ; 1)
+  - (−2 ; 1)
+  - (−2 ; −1)
+  - (1 ; −2)
+  bonne: 2
+  explication: 'On garde l’abscisse −2 et on prend l’opposé de l’ordonnée : (−2 ; −1).'
+- q: Il y a 2 intervalles égaux entre 0 et 0,01. Combien vaut un intervalle ?
+  choix:
+  - 0,005
+  - 0,05
+  - 0,02
+  - 0,5
+  bonne: 0
+  explication: 0,01 ÷ 2 = 0,005.

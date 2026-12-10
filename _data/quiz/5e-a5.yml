@@ -1,0 +1,96 @@
+- q: Comment s’écrit plus simplement 3 × x ?
+  choix:
+  - x3
+  - 3 + x
+  - 3x
+  - x + x
+  bonne: 2
+  explication: 'On peut enlever le signe × devant une lettre : 3 × x = 3x (le triple de x).'
+- q: n est un nombre entier. Quel est le successeur de n ?
+  choix:
+  - n + 1
+  - n − 1
+  - 2n
+  - n × 1
+  bonne: 0
+  explication: 'Le successeur de n est l’entier qui le suit : n + 1.'
+- q: Quelle est la valeur de 5y + 3 pour y = 10 ?
+  choix:
+  - '18'
+  - '513'
+  - '8'
+  - '53'
+  bonne: 3
+  explication: 'On remplace y par 10 : 5 × 10 + 3 = 50 + 3 = 53.'
+- q: Le carré de x s’écrit…
+  choix:
+  - 2x
+  - x²
+  - x + 2
+  - 4x
+  bonne: 1
+  explication: Le carré de x est x × x = x². Ne confonds pas avec le double, 2x = x + x.
+- q: L’égalité 2x + 3 = 5x − 6 est-elle vraie pour x = 3 ?
+  choix:
+  - Non, car 9 ≠ 15
+  - On ne peut pas savoir
+  - Oui, les deux membres valent 9
+  - Non, car 2 ≠ 5
+  bonne: 2
+  explication: '2 × 3 + 3 = 9 et 5 × 3 − 6 = 9 : les deux membres sont égaux, l’égalité est vraie pour x = 3.'
+- q: L’expression 2(x + 3) est…
+  choix:
+  - une somme
+  - un produit
+  - un quotient
+  - une différence
+  bonne: 1
+  explication: 'La dernière opération est la multiplication par 2 : c’est un produit de facteurs 2 et x + 3.'
+- q: Quelle est la forme développée de 3(x + 2) ?
+  choix:
+  - 3x + 2
+  - 3x + 5
+  - 5x
+  - 3x + 6
+  bonne: 3
+  explication: 'On multiplie chaque terme par 3 : 3 × x + 3 × 2 = 3x + 6.'
+- q: Quelle est la forme factorisée de 5x + 10 ?
+  choix:
+  - 5(x + 10)
+  - 5(x + 2)
+  - 15x
+  - x(5 + 10)
+  bonne: 1
+  explication: '5x = 5 × x et 10 = 5 × 2 : le facteur commun est 5, donc 5x + 10 = 5(x + 2).'
+- q: Quelle est la forme réduite de 4x + 3x ?
+  choix:
+  - 7x
+  - 12x
+  - 7x²
+  - 4x + 3
+  bonne: 0
+  explication: 'On regroupe les termes en x : 4x + 3x = (4 + 3)x = 7x.'
+- q: Quelle est la solution de l’équation x + 4 = 11 ?
+  choix:
+  - '44'
+  - '15'
+  - 2,75
+  - '7'
+  bonne: 3
+  explication: 'Pour neutraliser + 4, on soustrait 4 : x = 11 − 4 = 7. Vérification : 7 + 4 = 11.'
+- q: Quelle est la solution exacte de l’équation 3x = 5 ?
+  choix:
+  - 1,67
+  - '2'
+  - 5/3
+  - '15'
+  bonne: 2
+  explication: 'x = 5 ÷ 3 = 5/3, le nombre qui multiplié par 3 donne 5. 1,67 n’est qu’une valeur arrondie : 3 × 1,67 = 5,01.'
+- q: La somme de deux entiers consécutifs n et n + 1 s’écrit…
+  choix:
+  - 2n
+  - 2n + 1
+  - n + 2
+  - 2n + 2
+  bonne: 1
+  explication: 'n + (n + 1) = 2n + 1 : c’est toujours un nombre impair.'

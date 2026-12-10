@@ -1,0 +1,96 @@
+- q: « Le périmètre d’un carré s’exprime en fonction de… »
+  choix:
+  - son aire
+  - la longueur de son côté
+  - sa couleur
+  - rien
+  bonne: 1
+  explication: 'Le périmètre dépend du côté : P = 4 × c.'
+- q: Quelle formule donne l’aire A d’un carré de côté c ?
+  choix:
+  - A = 4 × c
+  - A = c + c
+  - A = c × c
+  - A = 2 × c
+  bonne: 2
+  explication: 4 × c est le périmètre ; l’aire est c × c.
+- q: Deux kilogrammes de pommes coûtent 5 €. Quelle relation lie le prix y et la masse x ?
+  choix:
+  - y = 2,5 × x
+  - y = 5 × x
+  - y = x + 3
+  - y = 2 × x
+  bonne: 0
+  explication: 'Un kilogramme coûte 2,50 € : on multiplie la masse par 2,5.'
+- q: Avec la formule TR = 1,38 × T − 8,77, que vaut TR pour T = 5 ?
+  choix:
+  - 1,87
+  - 6,9
+  - −8,77
+  - −1,87
+  bonne: 3
+  explication: 1,38 × 5 = 6,9 et 6,9 − 8,77 = −1,87.
+- q: 'Dans un repère, l’abscisse d’un point se lit :'
+  choix:
+  - sur l’axe vertical
+  - sur l’axe horizontal
+  - à l’origine
+  - sur la courbe
+  bonne: 1
+  explication: 'Abscisse : axe horizontal ; ordonnée : axe vertical.'
+- q: 'Le programme « multiplier par lui-même, puis soustraire le triple » appliqué à 4 donne :'
+  choix:
+  - '4'
+  - '28'
+  - −8
+  - '12'
+  bonne: 0
+  explication: 4 × 4 = 16 et 16 − 12 = 4.
+- q: Avec P = 0,25 × D × D, que vaut P pour D = 50 ?
+  choix:
+  - 12,5
+  - '25'
+  - '625'
+  - 2 500
+  bonne: 2
+  explication: 50 × 50 = 2 500 et 0,25 × 2 500 = 625.
+- q: 'Sur le graphique de la distance au domicile en fonction du temps, un séjour chez une amie se voit par :'
+  choix:
+  - un segment qui monte
+  - un segment qui descend
+  - un point isolé
+  - un segment horizontal
+  bonne: 3
+  explication: Pendant le séjour, la distance au domicile ne change pas.
+- q: 'Kyana parcourt 10 km en 30 min. Sa vitesse moyenne est :'
+  choix:
+  - 20 km/h
+  - 10 km/h
+  - 30 km/h
+  - 3 km/h
+  bonne: 0
+  explication: 10 km en 30 min, donc 20 km en 60 min.
+- q: 'Graphiquement, deux grandeurs proportionnelles donnent :'
+  choix:
+  - une courbe qui monte
+  - des points alignés sur une droite passant par l’origine
+  - des paliers horizontaux
+  - une droite qui coupe l’axe vertical en 30
+  bonne: 1
+  explication: C’est la caractérisation graphique de la proportionnalité.
+- q: L’aire d’un carré est-elle proportionnelle à son côté ?
+  choix:
+  - Oui, coefficient 4
+  - Oui, coefficient 2
+  - Non
+  - Seulement pour les petits carrés
+  bonne: 2
+  explication: 'Côté 2 : aire 4 ; côté 3 : aire 9 ; 4 ÷ 2 ≠ 9 ÷ 3.'
+- q: 'Le volume d’un cylindre de rayon 3 cm et de hauteur h vaut 9π × h. Pour h = 5 cm, il vaut :'
+  choix:
+  - 45π cm³
+  - 15π cm³
+  - 14π cm³
+  - 45 cm³
+  bonne: 0
+  explication: 9 × 5 = 45, donc 45π cm³ (environ 141,37 cm³).

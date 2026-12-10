@@ -1,0 +1,96 @@
+- q: Combien vaut 3 + 6 × 7 ?
+  choix:
+  - '63'
+  - '45'
+  - '27'
+  - '51'
+  bonne: 1
+  explication: 'La multiplication est prioritaire : 6 × 7 = 42, puis 3 + 42 = 45.'
+- q: Dans l’expression (12 − 2,4) × 2,4, quelle est la dernière opération effectuée ?
+  choix:
+  - une soustraction
+  - une addition
+  - une multiplication
+  - une division
+  bonne: 2
+  explication: 'On calcule d’abord la parenthèse, puis on multiplie : l’expression est un produit.'
+- q: Combien vaut 17 − (5 + 3) + 5 ?
+  choix:
+  - '14'
+  - '4'
+  - '22'
+  - '9'
+  bonne: 0
+  explication: 'D’abord la parenthèse : 5 + 3 = 8. Puis de gauche à droite : 17 − 8 = 9, et 9 + 5 = 14.'
+- q: Quelle égalité utilise correctement la distributivité ?
+  choix:
+  - 13 × 103 = 13 × 100 + 3
+  - 13 × 103 = 13 × 100 + 13 × 3
+  - 13 × 103 = 13 + 100 × 3
+  - 13 × 103 = 1 300 × 3
+  bonne: 1
+  explication: 'On distribue 13 aux deux termes de 100 + 3 : 13 × 100 + 13 × 3 = 1 300 + 39 = 1 339.'
+- q: Combien vaut 108 × 26 − 8 × 26 ?
+  choix:
+  - 2 600
+  - 2 808
+  - '208'
+  - 2 392
+  bonne: 0
+  explication: '26 est un facteur commun : (108 − 8) × 26 = 100 × 26 = 2 600.'
+- q: Combien vaut 4,8 ÷ 0,8 ?
+  choix:
+  - 0,6
+  - '60'
+  - '6'
+  - 3,84
+  bonne: 2
+  explication: 'On multiplie les deux nombres par 10 : 4,8 ÷ 0,8 = 48 ÷ 8 = 6.'
+- q: Une bande de tissu de 8,1 m est coupée en rubans de 0,3 m. Combien de rubans obtient-on ?
+  choix:
+  - 2,7
+  - '24'
+  - '270'
+  - '27'
+  bonne: 3
+  explication: '8,1 ÷ 0,3 = 81 ÷ 3 = 27 rubans. Contrôle : 27 × 0,3 = 8,1.'
+- q: Quel nombre est divisible par 9 ?
+  choix:
+  - 6 678
+  - 3 090
+  - '673'
+  - '91'
+  bonne: 0
+  explication: 6 + 6 + 7 + 8 = 27, qui est un multiple de 9. Pour 3 090, la somme des chiffres vaut 12.
+- q: Quelle phrase est vraie ?
+  choix:
+  - 9 est un multiple de 36.
+  - 36 est un diviseur de 9.
+  - 9 est un diviseur de 36.
+  - 9 est divisible par 36.
+  bonne: 2
+  explication: '36 = 9 × 4 : 36 est un multiple de 9, et 9 est un diviseur de 36.'
+- q: Dans la division euclidienne de 955 par 15, quel est le reste ?
+  choix:
+  - '63'
+  - '10'
+  - '0'
+  - '5'
+  bonne: 1
+  explication: '955 = 15 × 63 + 10 avec 10 < 15. Le reste n’est pas nul : 15 n’est pas un diviseur de 955.'
+- q: 6 798 supporters partent en cars de 55 places. Combien de cars faut-il réserver ?
+  choix:
+  - '123'
+  - '33'
+  - '124'
+  - '125'
+  bonne: 2
+  explication: '6 798 = 55 × 123 + 33 : 123 cars sont pleins et il reste 33 personnes, donc il faut 124 cars.'
+- q: Quels sont tous les diviseurs de 42 ?
+  choix:
+  - 1 ; 2 ; 3 ; 6 ; 7 ; 14 ; 21 ; 42
+  - 2 ; 3 ; 6 ; 7 ; 14 ; 21
+  - 1 ; 2 ; 4 ; 6 ; 7 ; 21 ; 42
+  - 42 ; 84 ; 126
+  bonne: 0
+  explication: '42 = 1 × 42 = 2 × 21 = 3 × 14 = 6 × 7. Attention : 1 et 42 sont aussi des diviseurs de 42.'
