@@ -1,0 +1,80 @@
+- q: Laquelle de ces instructions est un déplacement relatif ?
+  choix:
+  - avance de trois pas vers l’est
+  - tourne à droite
+  - va vers le nord
+  - monte d’une case
+  bonne: 1
+  explication: '« Tourne à droite » dépend de l’orientation de celui qui reçoit l’instruction : c’est un déplacement relatif.'
+- q: 'Un chat est en B4 sur un quadrillage (colonnes A à F, lignes 1 à 6, la ligne 1 en haut). Où arrive-t-il après : Droite, Droite, Haut, Gauche, Haut, Gauche ?'
+  choix:
+  - B2
+  - C2
+  - D3
+  - B3
+  bonne: 0
+  explication: B4 → C4 → D4 → D3 → C3 → C2 → B2.
+- q: Combien de déplacements fait-on avec « Répéter 3 fois « Droite – Haut » » ?
+  choix:
+  - '3'
+  - '5'
+  - '6'
+  - '9'
+  bonne: 2
+  explication: 'La séquence contient 2 instructions, répétée 3 fois : 3 × 2 = 6 déplacements.'
+- q: 'Programme : choisir un nombre, le tripler, ajouter 5, doubler le résultat. Quel est le résultat pour 4 ?'
+  choix:
+  - '24'
+  - '34'
+  - '29'
+  - '17'
+  bonne: 1
+  explication: 4 × 3 = 12 ; 12 + 5 = 17 ; 17 × 2 = 34.
+- q: 'Programme : choisir un nombre, additionner 3, multiplier par 4, ajouter 2. Quel est le résultat pour 3 ?'
+  choix:
+  - '20'
+  - '17'
+  - '48'
+  - '26'
+  bonne: 3
+  explication: 3 + 3 = 6 ; 6 × 4 = 24 ; 24 + 2 = 26. L’ordre des instructions compte.
+- q: Dans la suite 580 ; 780 ; 980 ; …, on ajoute toujours le même nombre. Quel est le nombre suivant ?
+  choix:
+  - 1 000
+  - 1 180
+  - 1 080
+  - '990'
+  bonne: 1
+  explication: 'On ajoute 200 à chaque fois : 980 + 200 = 1 180.'
+- q: Une grenouille regarde vers la droite. Elle exécute « Tourner à gauche de 90° » puis « Avancer ». Dans quelle direction se déplace-t-elle ?
+  choix:
+  - vers le bas
+  - vers la gauche
+  - vers le haut
+  - vers la droite
+  bonne: 2
+  explication: Un quart de tour à gauche, quand on regarde vers la droite, fait regarder vers le haut.
+- q: 'Une grenouille regarde vers le haut. Elle exécute : Tourner à droite de 90°, Avancer, Tourner à droite de 90°, Avancer. Vers où regarde-t-elle à la fin ?'
+  choix:
+  - vers le haut
+  - vers la droite
+  - vers la gauche
+  - vers le bas
+  bonne: 3
+  explication: 'Premier quart de tour à droite : elle regarde vers la droite. Deuxième quart de tour à droite : elle regarde vers le bas.'
+- q: 'Miloud a calculé : 6 × 7 = 42 ; 42 − 14 = 28 ; 28 ÷ 2 = 14 ; 14 + 5 = 19. Avec le programme « multiplier par 7, soustraire 14, diviser par 2, ajouter 5 », quel résultat obtient-on pour 2 ?'
+  choix:
+  - '19'
+  - '5'
+  - '9'
+  - '14'
+  bonne: 1
+  explication: 2 × 7 = 14 ; 14 − 14 = 0 ; 0 ÷ 2 = 0 ; 0 + 5 = 5.
+- q: 'Une séquence d’instructions s’exécute :'
+  choix:
+  - dans l’ordre, une instruction après l’autre
+  - toutes en même temps
+  - dans n’importe quel ordre
+  - de la dernière à la première
+  bonne: 0
+  explication: Les instructions d’une séquence sont exécutées dans l’ordre où elles sont écrites.

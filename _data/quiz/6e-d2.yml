@@ -1,0 +1,88 @@
+- q: 'Une probabilité est toujours un nombre compris :'
+  choix:
+  - entre 0 et 10
+  - entre 0 et 1
+  - entre 0 et 100
+  - entre −1 et 1
+  bonne: 1
+  explication: Une probabilité est comprise entre 0 (impossible) et 1 (certain).
+- q: Quelle est la probabilité d’un événement impossible ?
+  choix:
+  - '1'
+  - 0,5
+  - '0'
+  - '100'
+  bonne: 2
+  explication: 'Un événement impossible ne se produit jamais : sa probabilité est 0.'
+- q: On lance un dé à six faces non truqué. Quelle est la probabilité d’obtenir 6 ?
+  choix:
+  - 1/2
+  - '6'
+  - 5/6
+  - 1/6
+  bonne: 3
+  explication: 'Il y a 6 faces qui ont la même chance, et une seule porte le 6 : 1 chance sur 6.'
+- q: Un sac contient 4 jetons bleus, 5 verts et 6 rouges. On tire un jeton au hasard. Quelle couleur est la plus probable ?
+  choix:
+  - bleu
+  - vert
+  - rouge
+  - elles ont toutes la même chance
+  bonne: 2
+  explication: Il y a plus de jetons rouges (6) que de verts (5) et de bleus (4).
+- q: '« Trois chances sur quatre » se traduit par une probabilité égale à :'
+  choix:
+  - 0,34
+  - 3/4
+  - 4/3
+  - 34 %
+  bonne: 1
+  explication: 'a chances sur b se traduit par a/b : ici 3/4 (soit 0,75 ou 75 %).'
+- q: Quelle est l’écriture en pourcentage de la probabilité 1/4 ?
+  choix:
+  - 14 %
+  - 40 %
+  - 4 %
+  - 25 %
+  bonne: 3
+  explication: 1/4 = 25/100 = 0,25 = 25 %.
+- q: Une urne contient 2 boules rouges, 5 vertes et 3 bleues. Quelle est la probabilité de tirer une boule rouge ?
+  choix:
+  - 2/10
+  - 2/8
+  - 1/2
+  - 5/10
+  bonne: 0
+  explication: 'Il y a 2 + 5 + 3 = 10 boules, dont 2 rouges : 2/10 (soit 1/5).'
+- q: 'Une roulette a 37 cases : 1 verte, 18 rouges et 18 noires. Quelle est la probabilité que la bille s’arrête sur une case noire ?'
+  choix:
+  - 1/2
+  - 18/36
+  - 18/37
+  - 1/37
+  bonne: 2
+  explication: '18 cases noires sur 37 cases en tout : 18/37, un peu moins que 1/2 à cause de la case verte.'
+- q: On lance deux pièces. Quelle est la probabilité d’obtenir Face et Face ?
+  choix:
+  - 1/2
+  - 1/4
+  - 1/3
+  - 2/3
+  bonne: 1
+  explication: 'Il y a 4 résultats possibles de même chance : (P ; P), (P ; F), (F ; P), (F ; F). Un seul convient : 1/4.'
+- q: On lance un dé à six faces 1 000 fois. Combien de fois peut-on s’attendre, environ, à obtenir 6 ?
+  choix:
+  - '600'
+  - 1 000
+  - '6'
+  - '167'
+  bonne: 3
+  explication: 'La probabilité est 1/6 ≈ 0,167 : sur 1 000 lancers, on obtient 6 environ 167 fois (pas exactement, c’est le hasard).'
+- q: La probabilité de perdre à un jeu est 0,3. Quelle est la probabilité de gagner ?
+  choix:
+  - 0,3
+  - 1,3
+  - 0,7
+  - 0,03
+  bonne: 2
+  explication: 'Gagner ou perdre, c’est sûr : 0,3 + 0,7 = 1.'

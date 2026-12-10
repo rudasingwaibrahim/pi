@@ -1,0 +1,88 @@
+- q: Qu’est-ce que 1 cm³ ?
+  choix:
+  - l’aire d’un carré de 1 cm de côté
+  - le volume d’un cube d’arête 1 cm
+  - la longueur de l’arête d’un cube
+  - le volume d’un cube d’arête 3 cm
+  bonne: 1
+  explication: '1 cm³ est le volume d’un cube d’arête 1 cm : 1 cm³ = 1 cm × 1 cm × 1 cm.'
+- q: Que mesure le volume d’un solide ?
+  choix:
+  - la longueur de son contour
+  - la surface de ses faces
+  - l’espace qu’il occupe
+  - le nombre de ses arêtes
+  bonne: 2
+  explication: Le volume est une mesure de l’espace occupé par le solide.
+- q: Un pavé est formé de 2 couches de 9 petits cubes. Combien de cubes contient-il ?
+  choix:
+  - '11'
+  - '18'
+  - '81'
+  - '27'
+  bonne: 1
+  explication: '2 couches de 9 cubes : 9 × 2 = 18 cubes.'
+- q: Combien de cubes de 1 cm faut-il pour construire un cube de 5 cm de côté ?
+  choix:
+  - '25'
+  - '15'
+  - '125'
+  - '60'
+  bonne: 2
+  explication: 'Une couche contient 5 × 5 = 25 cubes, et il y a 5 couches : 25 × 5 = 125.'
+- q: Quel est le volume d’un pavé droit de 5 cm, 6 cm et 2 cm ?
+  choix:
+  - 60 cm³
+  - 13 cm³
+  - 30 cm³
+  - 60 cm²
+  bonne: 0
+  explication: '5 × 6 = 30 cubes par couche, 2 couches : 30 × 2 = 60 cm³.'
+- q: Une boîte mesure 5 cm sur 4 cm et 3 cm de haut. Combien de cubes de 1 cm faut-il pour remplir le fond ?
+  choix:
+  - '12'
+  - '15'
+  - '60'
+  - '20'
+  bonne: 3
+  explication: 'Le fond mesure 5 cm sur 4 cm : il faut 5 × 4 = 20 cubes.'
+- q: Un pavé de 40 petits cubes a une première couche de 2 × 4 cubes. Quelle est sa hauteur ?
+  choix:
+  - 5 cubes
+  - 8 cubes
+  - 10 cubes
+  - 20 cubes
+  bonne: 0
+  explication: 'Une couche contient 8 cubes et 40 ÷ 8 = 5 : il y a 5 couches.'
+- q: Un cube d’arête 6 cm et un pavé de 13 cm, 4 cm et 4 cm ont-ils le même volume ?
+  choix:
+  - oui
+  - non, le pavé est plus grand
+  - non, le cube est plus grand
+  - on ne peut pas savoir
+  bonne: 2
+  explication: 'Cube : 6 × 6 × 6 = 216 cm³. Pavé : 13 × 4 × 4 = 208 cm³. Le cube a le plus grand volume.'
+- q: Quel pavé droit a un volume de 120 cm³ ?
+  choix:
+  - 4 cm, 5 cm et 6 cm
+  - 10 cm, 10 cm et 2 cm
+  - 3 cm, 4 cm et 5 cm
+  - 12 cm, 10 cm et 10 cm
+  bonne: 0
+  explication: 4 × 5 × 6 = 120. Les autres donnent 200, 60 et 1 200.
+- q: Un cube de 10 cm de côté est percé de part en part par un trou de section 1 cm × 1 cm. Quel est son volume ?
+  choix:
+  - 1 000 cm³
+  - 999 cm³
+  - 900 cm³
+  - 990 cm³
+  bonne: 3
+  explication: 'Le cube plein fait 1 000 cm³ et le trou enlève une rangée de 10 cubes de 1 cm³ : 1 000 − 10 = 990 cm³.'
+- q: 'Pour comparer les volumes de deux assemblages de cubes identiques, on peut :'
+  choix:
+  - comparer leurs hauteurs
+  - compter les cubes de chacun
+  - comparer leurs périmètres
+  - mesurer une seule arête
+  bonne: 1
+  explication: 'On dénombre les cubes qui composent chaque assemblage : un cube représente l’unité de volume.'

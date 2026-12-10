@@ -1,0 +1,88 @@
+- q: Combien vaut le tiers de 75 ?
+  choix:
+  - '225'
+  - '25'
+  - '35'
+  - '15'
+  bonne: 1
+  explication: 'Le tiers, c’est diviser par 3 : 75 ÷ 3 = 25.'
+- q: '« 5 fois moins » se traduit par l’opération :'
+  choix:
+  - × 5
+  - + 5
+  - ÷ 5
+  - − 5
+  bonne: 2
+  explication: '« fois moins » se traduit par une division : on divise par 5.'
+- q: Amandine a payé 14,40 € pour 3 kg de pommes. Quel est le prix au kilogramme ?
+  choix:
+  - 4,80 €
+  - 43,20 €
+  - 4,40 €
+  - 11,40 €
+  bonne: 0
+  explication: 'Pour 1 kg, trois fois moins : 14,40 ÷ 3 = 4,80 €.'
+- q: Un fleuriste vend 3 roses pour 7,20 € et 7 roses pour 17,50 €. Le prix est-il proportionnel au nombre de roses ?
+  choix:
+  - Oui, une rose coûte 2,40 €
+  - Non, car 7,20 ÷ 3 = 2,40 et 17,50 ÷ 7 = 2,50
+  - Oui, une rose coûte 2,50 €
+  - On ne peut pas savoir
+  bonne: 1
+  explication: 'Les prix d’une rose sont différents (2,40 € et 2,50 €) : ce n’est pas proportionnel.'
+- q: Nassim a 11 ans et chausse du 35. Quelle sera sa pointure à 22 ans ?
+  choix:
+  - '70'
+  - '35'
+  - 'On ne peut pas savoir : ce n’est pas proportionnel'
+  - '46'
+  bonne: 2
+  explication: 'La pointure n’est pas proportionnelle à l’âge : on ne peut pas répondre par un calcul.'
+- q: 10 objets identiques coûtent 22 €. Combien coûtent 15 objets ?
+  choix:
+  - 32 €
+  - 37 €
+  - 27 €
+  - 33 €
+  bonne: 3
+  explication: '1 objet coûte 2,20 € ; 15 × 2,20 = 33 €. Ou : 10 objets + 5 objets = 22 € + 11 €.'
+- q: 'Le montant d’une réduction est proportionnel au prix : 6 € donne 1,80 € de réduction. Quelle réduction pour 5 € ?'
+  choix:
+  - 1,50 €
+  - 0,80 €
+  - 2,10 €
+  - 1,80 €
+  bonne: 0
+  explication: 'Coefficient : 1,8 ÷ 6 = 0,3. Donc 5 × 0,3 = 1,5 : 1,50 €.'
+- q: Un plan est à l’échelle 1/15 000. Que représente 1 cm sur le plan ?
+  choix:
+  - 15 m
+  - 150 m
+  - 1 500 m
+  - 15 000 m
+  bonne: 1
+  explication: 1 cm représente 15 000 cm, soit 150 m.
+- q: Les yaourts sont vendus par lots de 6 à 1,10 € le lot. Combien coûtent 18 yaourts ?
+  choix:
+  - 6,60 €
+  - 19,80 €
+  - 3,30 €
+  - 1,10 €
+  bonne: 2
+  explication: '18 yaourts = 3 lots : 3 × 1,10 = 3,30 €.'
+- q: Une moto consomme 4 L pour 100 km. Combien consomme-t-elle pour 350 km ?
+  choix:
+  - 35 L
+  - 8 L
+  - 1,4 L
+  - 14 L
+  bonne: 3
+  explication: '350 km = 3,5 × 100 km : 4 × 3,5 = 14 L.'
+- q: Une fourmi mesure 6 mm. Quelle est sa taille sur un schéma à l’échelle 4 ?
+  choix:
+  - 1,5 mm
+  - 10 mm
+  - 24 mm
+  - 64 mm
+  bonne: 2
+  explication: 'À l’échelle 4, les longueurs sont 4 fois plus grandes : 6 × 4 = 24 mm.'

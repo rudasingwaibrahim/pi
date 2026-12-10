@@ -1,0 +1,96 @@
+- q: Qu’est-ce que 1 cm² ?
+  choix:
+  - la longueur d’un segment de 1 cm
+  - l’aire d’un carré de 1 cm de côté
+  - le périmètre d’un carré de 1 cm de côté
+  - l’aire d’un carré de 10 cm de côté
+  bonne: 1
+  explication: 1 cm² est l’aire d’un carré de 1 cm de côté.
+- q: Combien de cm² y a-t-il dans 1 dm² ?
+  choix:
+  - '10'
+  - 1 000
+  - '100'
+  - 0,01
+  bonne: 2
+  explication: 1 dm² = 10 cm × 10 cm = 100 cm².
+- q: 'Complète : 5 cm² = … dm²'
+  choix:
+  - 0,05
+  - 0,5
+  - '500'
+  - '50'
+  bonne: 0
+  explication: 'Pour passer des cm² aux dm², on divise par 100 : 5 ÷ 100 = 0,05.'
+- q: 'Complète : 3 m² = … dm²'
+  choix:
+  - '30'
+  - 3 000
+  - 0,03
+  - '300'
+  bonne: 3
+  explication: 'Pour passer des m² aux dm², on multiplie par 100 : 3 × 100 = 300.'
+- q: Quelle est l’aire d’un rectangle de longueur 8 cm et de largeur 5 cm ?
+  choix:
+  - 26 cm²
+  - 40 cm²
+  - 13 cm²
+  - 40 cm
+  bonne: 1
+  explication: Aire = L × ℓ = 8 × 5 = 40 cm². Attention, 26 cm est le périmètre.
+- q: Quelle est l’aire d’un carré de côté 9 cm ?
+  choix:
+  - 36 cm²
+  - 18 cm²
+  - 81 cm²
+  - 81 cm
+  bonne: 2
+  explication: Aire = c × c = 9 × 9 = 81 cm².
+- q: Un rectangle mesure 6,5 dm sur 11 cm. Quelle est son aire ?
+  choix:
+  - 71,5 cm²
+  - 715 cm²
+  - 7 150 cm²
+  - 17,5 cm²
+  bonne: 1
+  explication: 'On convertit d’abord : 6,5 dm = 65 cm. Puis 65 × 11 = 715 cm².'
+- q: Deux figures ont la même aire. Ont-elles forcément le même périmètre ?
+  choix:
+  - Oui, toujours
+  - Oui, si ce sont des rectangles
+  - Non, pas forcément
+  - Non, jamais
+  bonne: 2
+  explication: 'Un carré de 4 sur 4 (aire 16) et un rectangle de 2 sur 8 (aire 16) ont des périmètres différents : 16 et 20.'
+- q: Une figure est formée de 6 carrés de côté 3 cm. Quelle est son aire ?
+  choix:
+  - 18 cm²
+  - 54 cm²
+  - 36 cm²
+  - 9 cm²
+  bonne: 1
+  explication: Un carré a pour aire 3 × 3 = 9 cm². Donc 6 × 9 = 54 cm².
+- q: Un carré a pour aire 1,21 m². Combien mesure son côté ?
+  choix:
+  - 0,11 m
+  - 1,21 m
+  - 0,605 m
+  - 1,1 m
+  bonne: 3
+  explication: 1,1 × 1,1 = 1,21, donc le côté mesure 1,1 m.
+- q: 'Complète : 150 cm² = … dm²'
+  choix:
+  - '15'
+  - 1,5
+  - 1 500
+  - 0,15
+  bonne: 1
+  explication: 'On divise par 100 : 150 ÷ 100 = 1,5 dm².'
+- q: Un triangle du tangram est le quart du grand carré. Combien en faut-il pour recouvrir le grand carré ?
+  choix:
+  - '2'
+  - '8'
+  - '4'
+  - '16'
+  bonne: 2
+  explication: Une pièce qui représente le quart du carré le recouvre exactement 4 fois.

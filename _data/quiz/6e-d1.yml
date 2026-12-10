@@ -1,0 +1,80 @@
+- q: 'Au Tournoi des Six Nations 2024 : pays de Galles 13 essais, Angleterre 13, Irlande 19, France 13, Italie 9, Écosse 12. Quelle équipe a marqué le plus d’essais ?'
+  choix:
+  - Irlande
+  - France
+  - Italie
+  - Écosse
+  bonne: 0
+  explication: 'Dans la ligne des essais, la plus grande valeur est 19 : c’est l’Irlande.'
+- q: 'Un tableau à double entrée présente des données classées selon :'
+  choix:
+  - un seul critère
+  - deux critères
+  - trois critères
+  - aucun critère
+  bonne: 1
+  explication: Un tableau simple utilise un critère ; un tableau à double entrée en utilise deux (un pour les lignes, un pour les colonnes).
+- q: 'Voici les lettres obtenues par 20 élèves : B, C, A, A, D, C, B, B, E, C, B, D, B, D, C, C, B, A, D, A. Quel est l’effectif de la lettre B ?'
+  choix:
+  - '4'
+  - '5'
+  - '6'
+  - '20'
+  bonne: 2
+  explication: 'On compte les B : il y en a 6. Contrôle : 4 A + 6 B + 5 C + 4 D + 1 E = 20.'
+- q: Dans un diagramme en bâtons, le bâton du 8e quatrain monte jusqu’à la graduation 20. Combien y a-t-il de e dans ce quatrain ?
+  choix:
+  - '24'
+  - '20'
+  - '26'
+  - '17'
+  bonne: 1
+  explication: 'On lit la hauteur du bâton sur l’axe vertical : 20.'
+- q: 'Dans un diagramme circulaire, les angles des parts sont :'
+  choix:
+  - proportionnels aux quantités représentées
+  - tous égaux
+  - toujours de 90°
+  - choisis au hasard
+  bonne: 0
+  explication: 'Plus la quantité est grande, plus la part est grande : les angles sont proportionnels aux quantités.'
+- q: Dans le diagramme du ski de fond, la part du Jura est marquée 22,7 %. Que représente 22,7 % ?
+  choix:
+  - Le nombre de skieurs du Jura
+  - La part du Jura dans le chiffre d’affaires du ski de fond
+  - L’altitude du Jura
+  - La part des Alpes du Nord
+  bonne: 1
+  explication: 'Le titre du diagramme indique qu’il s’agit de la répartition du chiffre d’affaires : 22,7 % de ce chiffre d’affaires est réalisé dans le Jura.'
+- q: Sur route sèche, une voiture freine sur 12,3 m à 50 km/h. Sur route mouillée, la distance est doublée. Quelle est-elle ?
+  choix:
+  - 12,3 m
+  - 14,3 m
+  - 24,6 m
+  - 6,15 m
+  bonne: 2
+  explication: 'Doubler, c’est multiplier par 2 : 2 × 12,3 = 24,6 m.'
+- q: Un site propose 345 films, dont 125 films français. Combien de films étrangers propose-t-il ?
+  choix:
+  - '220'
+  - '230'
+  - '125'
+  - '470'
+  bonne: 0
+  explication: 345 − 125 = 220 films étrangers.
+- q: Nadia court l’étape 1 en 6 min 24 s et l’étape 2 en 12 min 48 s. Quelle est la durée totale ?
+  choix:
+  - 18 min 12 s
+  - 20 min 12 s
+  - 19 min 2 s
+  - 19 min 12 s
+  bonne: 3
+  explication: '6 min 24 s + 12 min 48 s = 18 min 72 s, et 72 s = 1 min 12 s : 19 min 12 s.'
+- q: Pour comparer le nombre de jours de pluie de plusieurs villes, quel diagramme est le plus approprié ?
+  choix:
+  - un graphique (courbe)
+  - un diagramme en bâtons
+  - un tableau à double entrée
+  - aucun
+  bonne: 1
+  explication: Un diagramme en bâtons permet de comparer facilement des quantités.

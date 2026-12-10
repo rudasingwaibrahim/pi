@@ -1,0 +1,96 @@
+- q: Combien de mètres y a-t-il dans 1 km ?
+  choix:
+  - '10'
+  - '100'
+  - 1 000
+  - 0,001
+  bonne: 2
+  explication: 'Le préfixe kilo- signifie mille : 1 km = 1 000 m.'
+- q: 'Complète : 1 cm = … m'
+  choix:
+  - 0,1
+  - 0,01
+  - '100'
+  - '10'
+  bonne: 1
+  explication: 'Centi- signifie centième : 1 cm est le centième du mètre, donc 1 cm = 0,01 m.'
+- q: Combien vaut 7,5 km en mètres ?
+  choix:
+  - 750 m
+  - 75 m
+  - 7 500 m
+  - 75 000 m
+  bonne: 2
+  explication: 'Pour passer des km aux m, on multiplie par 1 000 : 7,5 × 1 000 = 7 500.'
+- q: Quelle égalité est juste ?
+  choix:
+  - 5 dm = 50 mm
+  - 5 dm = 500 mm
+  - 5 dm = 0,5 mm
+  - 5 dm = 5 000 mm
+  bonne: 1
+  explication: 1 dm = 10 cm = 100 mm, donc 5 dm = 500 mm.
+- q: Quelle unité est la plus adaptée pour mesurer la longueur d’un stylo ?
+  choix:
+  - le kilomètre
+  - le mètre
+  - le centimètre
+  - le décamètre
+  bonne: 2
+  explication: 'Un stylo mesure environ 15 cm : le centimètre est l’unité la plus adaptée.'
+- q: Quel est le périmètre d’un rectangle de longueur 6 cm et de largeur 3 cm ?
+  choix:
+  - 18 cm
+  - 9 cm
+  - 18 cm²
+  - 12 cm
+  bonne: 0
+  explication: P = 2 × 6 + 2 × 3 = 12 + 6 = 18 cm.
+- q: Quel est le périmètre d’un carré de côté 3,7 cm ?
+  choix:
+  - 7,4 cm
+  - 13,69 cm
+  - 11,1 cm
+  - 14,8 cm
+  bonne: 3
+  explication: 'Un carré a 4 côtés de même longueur : P = 4 × 3,7 = 14,8 cm.'
+- q: Le périmètre d’un triangle est 17 cm. Deux côtés mesurent 4 cm et 6,3 cm. Combien mesure le troisième ?
+  choix:
+  - 6,7 cm
+  - 7,3 cm
+  - 10,3 cm
+  - 27,3 cm
+  bonne: 0
+  explication: 4 + 6,3 = 10,3 et 17 − 10,3 = 6,7. Le troisième côté mesure 6,7 cm.
+- q: Quelle formule donne le périmètre P d’un cercle de diamètre d ?
+  choix:
+  - P = π + d
+  - P = 2 × d
+  - P = d × d
+  - P = π × d
+  bonne: 3
+  explication: 'Le périmètre d’un cercle est proportionnel à son diamètre : P = π × d (ou P = 2 × π × r).'
+- q: Quelle est la valeur arrondie au centième du nombre π ?
+  choix:
+  - 3,14
+  - 3,1
+  - 3,15
+  - 3,41
+  bonne: 0
+  explication: π = 3,141 59… est plus proche de 3,14 que de 3,15.
+- q: Quelle est la longueur d’un cercle de rayon 3 cm, au dixième près ?
+  choix:
+  - 9,4 cm
+  - 18,8 cm
+  - 28,3 cm
+  - 6,3 cm
+  bonne: 1
+  explication: 'P = 2 × π × 3 = 6π ≈ 18,8 cm. Attention : 9,4 cm est la longueur pour un diamètre de 3 cm.'
+- q: Une figure est formée d’un rectangle et de deux demi-cercles. Que faut-il additionner pour son périmètre ?
+  choix:
+  - toutes les longueurs tracées, même à l’intérieur
+  - seulement les longueurs du contour
+  - les aires des morceaux
+  - seulement les deux demi-cercles
+  bonne: 1
+  explication: 'Le périmètre est la longueur du contour : les traits à l’intérieur de la figure ne comptent pas.'
