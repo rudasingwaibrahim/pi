@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Copie générée par pi-jeux-sync.py depuis sigma-arcade/ascenseur-relatifs/ (ne pas modifier ici : relancer coord/pi-jeux-sync.py). -->
+<script>window.PI_JEU={"jeu":"ascenseur-relatifs","base":1,"niveaux":[],"classes":{},"natif":false,"cacher":[]};</script>
+<script src="/jeux/commun/pi-niveaux.js?v=3"></script>
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('pi-theme')}catch(e){}if(t!=='light'&&t!=='dark'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)t='light';if(t==='light')d.setAttribute('data-theme','light');d.classList.add('sg-barre')})();</script>
+<script src="/jeux/commun/sigma-progression.js?v=3"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Les étages au-dessus du sol sont positifs, les sous-sols négatifs : l’ascenseur fait chaque calcul sous tes yeux. Additionne, soustrais, compare.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<title>L'ascenseur des nombres relatifs · Les jeux de π Pi</title>
+<link rel="preload" as="font" type="font/woff2" href="/jeux/commun/polices/outfit/outfit-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/jeux/commun/polices/outfit/outfit-latin-600-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/jeux/commun/polices/outfit/outfit-latin-800-normal.woff2" crossorigin>
+<link rel="stylesheet" href="/jeux/commun/css/fonts.css?v=2">
+<link rel="stylesheet" href="/jeux/commun/css/jetons.css?v=2">
+<link rel="stylesheet" href="/jeux/commun/sigma-theme.css?v=3">
+<style>
+/* VOICE : clair, scolaire, lisible au fond de la classe.
+   IDEA : la coupe d'un immeuble et le panneau lumineux d'une cabine.
+   PICTURE : l'immeuble en coupe, la cabine orange qui joue chaque calcul.
+   COLOUR and TYPE : ciel de nuit (positifs), sous-sol (négatifs), cabine orange ; Outfit, thème sombre Sigma.
+   LAYOUT : immeuble à gauche sur toute la hauteur, afficheur et activités à droite. */
+:root{color-scheme:dark;
+--bg:var(--sg-bg2);--ink:var(--sg-text);--mut:var(--sg-muted);--panel:var(--sg-panel);--line:var(--sg-border-strong);--line2:var(--sg-border);
+--or:var(--sg-accent);--orsoft:var(--sg-accent-soft);--gold:var(--sg-gold);--goldb:var(--sg-gold-bright);
+--pos:var(--sg-pos);--neg:var(--sg-neg);--ok:var(--sg-ok);--ko:var(--sg-coral);--dep:#b79cff;
+--sky:#0a1628;--earth:#2b2119;--wall:#1b2740;--wallu:#1d1a1f;--win:#2e4f7a;
+--sk1:#040a17;--sk2:#16294d;--so1:#3a2a20;--so2:#150f0b;
+--sh1:#0c121b;--sh2:#2a3546;--gl1:#1c3358;--gl2:#0d182b;
+--lit:#f3cf6a;--sun1:#e9edf7;--sunc:#eef1f8;--star:#ffffff;
+--cloud:#1d2d4a;--hill:#15301f;--rock:#4a382b;--bedrock:#100b08;
+--metal:#3c4a5e;--frame:#7f8fa8;--pillar:#2e2a2c;--slab:#3b4658;
+--lampoff:#33405a;--railc:#5f6f88;--halo:rgba(6,13,26,.88)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--sg-font);overflow-x:clip}
+header{max-width:1320px;margin:auto;padding:18px max(3vw,16px) 4px}
+h1{font-size:clamp(30px,3.8vw,44px);font-weight:800;letter-spacing:-.01em;line-height:1.08;margin:2px 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--mut);max-width:70ch}
+.back{display:inline-flex;align-items:center;min-height:44px;margin:0 0 6px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--or)}
+.app{max-width:1320px;margin:auto;padding:12px max(3vw,16px) 32px;display:grid;grid-template-columns:minmax(220px,38%) minmax(0,1fr);gap:clamp(18px,2.6vw,36px);align-items:start}
+.side{position:sticky;top:10px}
+#imm{display:block;width:100%;height:auto;max-height:max(calc(100vh - 40px),480px);user-select:none}
+.sky{fill:var(--sky)}.earth{fill:var(--earth)}.wall{fill:var(--wall)}.wallu{fill:var(--wallu)}.roof{fill:var(--ink)}
+.win{fill:var(--win)}.fl{stroke:var(--line);stroke-width:1}.edge{fill:none;stroke:#6d7fa3;stroke-width:1.4}
+.lab{font:700 14px var(--sg-font)}.lab.p{fill:var(--pos)}.lab.n{fill:var(--neg)}.lab.z{fill:var(--ink);font-weight:700}
+.hl{fill:var(--or);opacity:.22}.shaft{fill:var(--shaft)}.grass{stroke:#3f9b3a;stroke-width:3.5}
+.soltxt{font:600 9px var(--sg-font);fill:#6fbf7a}
+.tgt{fill:none;stroke:var(--goldb);stroke-width:2.2;stroke-dasharray:4 3;opacity:0}.tgt.on{opacity:1}
+.cable{stroke:var(--ink);stroke-width:1.3}.cab{fill:var(--or);stroke:#a94300;stroke-width:1.6}.door{stroke:#a94300;stroke-width:1.2}
+.cabin-in{fill:#ffe2c2;opacity:.9}
+.kid .shirt{fill:#2e9e5b}.kid .bag{fill:#1e5fa8}.kid .skin{fill:#8d5a3b}.kid .hair{fill:#1d1410}
+.kid .limb{stroke:#253041;stroke-width:1.6;stroke-linecap:round}.kid .arm{stroke:#2e9e5b;stroke-width:1.5;stroke-linecap:round}
+.kid .eye{fill:#1d1410}.kid .smile{fill:none;stroke:#1d1410;stroke-width:.5;stroke-linecap:round}
+.kid .wave{transform-box:fill-box;transform-origin:100% 100%;animation:waveh 1.6s ease-in-out infinite}
+@keyframes waveh{0%,60%,100%{transform:rotate(0)}70%,90%{transform:rotate(-18deg)}80%{transform:rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){.kid .wave{animation:none}}
+#cab{touch-action:none}#grab{cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}body.dragging #grab{cursor:grabbing}
+body.dragging{-webkit-user-select:none;user-select:none}
+.bub rect{fill:var(--ink)}.bub text{fill:var(--bg);font:700 14px var(--sg-font)}
+.row{fill:transparent;cursor:pointer}.row:hover{fill:var(--or);fill-opacity:.14}
+
+.display{background:linear-gradient(150deg,#10213d,#081224 75%);border:1px solid var(--line2);color:var(--ink);border-radius:16px;padding:12px 14px 12px 22px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;box-shadow:var(--sg-shadow-card)}
+.led{font:800 clamp(50px,6.5vw,82px)/1 var(--sg-font);font-variant-numeric:tabular-nums;min-width:2.4ch;text-align:center;color:#9fb4ff;text-shadow:0 0 22px var(--sg-glow)}
+.dlab{font-size:14px;color:var(--mut);letter-spacing:.04em;text-transform:uppercase;font-weight:600}.dsub{font-size:clamp(17px,1.8vw,20px);margin:2px 0 0;color:var(--ink);max-width:32ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px var(--sg-font);cursor:pointer;transition:background .15s,border-color .15s}
+.tabs button:hover{background:var(--sg-hover);border-color:var(--or)}
+.tabs .snd{margin-left:auto;border-style:dashed}.tabs .snd[aria-pressed=true]{border-color:var(--or);color:var(--ink);background:var(--orsoft)}
+.tabs button[aria-selected=true]{background:var(--or);color:var(--sg-on-accent);border-color:var(--or);box-shadow:0 6px 20px -10px var(--sg-glow)}
+.tab{background:var(--panel);border:1px solid var(--line2);box-shadow:var(--sg-shadow-card);border-radius:16px;padding:20px clamp(16px,2.4vw,28px)}
+.tab h2{font-size:22px;line-height:1.2;margin:0 0 4px}.hint{color:var(--mut);margin:0 0 10px}
+.btn{min-height:48px;padding:0 20px;border-radius:12px;border:1.5px solid var(--line);background:var(--sg-raise);color:var(--ink);font:600 16px var(--sg-font);cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.btn:hover:not(:disabled){border-color:var(--or);background:#18305a}.btn:active:not(:disabled){transform:translateY(1px)}
+.btn.or{background:var(--or);color:var(--sg-on-accent);border-color:var(--or);box-shadow:0 6px 20px -8px var(--sg-glow)}.btn.or:hover:not(:disabled){background:#86a2ff;border-color:#86a2ff}.btn.gh{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.btn.gh:hover:not(:disabled){background:var(--sg-hover)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+body.busy .ctl{pointer-events:none;opacity:.55}
+.field{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0}
+.field>span:first-child{width:7.5em;font-weight:600}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.step button:hover{background:var(--sg-hover)}
+.step button{width:48px;height:48px;font:600 24px var(--sg-font);border:0;background:transparent;color:var(--ink);cursor:pointer}
+.step output{min-width:3.3ch;text-align:center;font:700 26px var(--sg-font);font-variant-numeric:tabular-nums}
+.ktxt{color:var(--mut)}
+.eq{font:700 clamp(26px,3.4vw,40px)/1.25 var(--sg-font);margin:14px 0 6px;white-space:nowrap;overflow-x:auto}
+.p{color:var(--pos)}.n{color:var(--neg)}.z{color:var(--ink)}
+.rule{border-left:4px solid var(--gold);padding-left:12px;margin:10px 0}
+.warn{color:var(--neg);font-weight:600;min-height:1.5em;margin:4px 0}
+.ideas{margin:14px 0 0;padding-left:1.2em}.ideas li{margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px var(--sg-font);cursor:pointer;white-space:nowrap}
+.chips button:hover,.chips button.on{border-color:var(--or);background:var(--orsoft)}
+input.txt{height:52px;font:700 22px var(--sg-font);padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:min(100%,360px)}
+
+/* expressions */
+.tm{border-radius:10px;padding:0 .08em;transition:background .2s,box-shadow .2s}
+.tm.act{background:var(--orsoft);box-shadow:0 0 0 5px var(--orsoft)}
+.op{color:var(--mut);font-weight:600}
+.slot{display:inline-block;min-width:1.5em;padding:0 .15em;border-bottom:4px solid var(--or);text-align:center;color:var(--mut);line-height:1.1}
+.slot.okv{color:var(--ok);border-color:var(--ok)}.slot.kov{color:var(--ko);border-color:var(--ko)}
+.slot.rv{color:var(--ink);border-color:var(--or)}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.chip{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--bg);border:1.5px solid var(--line);font-weight:700}
+.mv{font-size:14px;font-weight:600;padding:2px 8px;border-radius:6px}
+.mv.up{color:var(--pos)}.mv.dn{color:var(--neg)}
+
+/* exercices */
+.lvls{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px;margin-top:12px}
+.lvl{text-align:left;padding:16px;border-radius:16px;box-shadow:var(--sg-shadow-card);border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:156px;font:inherit;transition:border-color .15s,transform .15s}
+.lvl:hover{border-color:var(--or);transform:translateY(-2px);background:#0f1f3a}
+.lvl .lx{font:700 25px/1.15 var(--sg-font);white-space:nowrap}
+.lvl b{font-size:17px}.lvl .ld{font-size:14px;color:var(--mut);line-height:1.4}
+.lvl .best{font-size:13px;color:var(--goldb);font-weight:600;margin-top:auto;font-variant-numeric:tabular-nums}
+.lvl .tag{align-self:flex-start;font-size:12px;font-weight:600;color:#b9c8ff;background:var(--orsoft);padding:2px 10px;border-radius:999px}
+.runtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.runtop .ttl{font-weight:700}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dot.c{background:var(--or);box-shadow:0 0 0 3px var(--orsoft)}.dot.g{background:var(--ok)}.dot.r{background:var(--ko)}
+.card{background:var(--bg);border-radius:16px;padding:16px 20px;margin:12px 0;border:1.5px solid var(--line)}
+.consigne{font-size:15px;color:var(--mut);font-weight:600}
+.stmt{font:700 clamp(34px,4.6vw,58px)/1.25 var(--sg-font);white-space:nowrap;overflow-x:auto;padding:6px 4px}
+.work{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:22px;align-items:start}
+.pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pad button,.cpad button{height:54px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font:600 22px var(--sg-font);color:var(--ink);cursor:pointer}
+.pad button:hover,.cpad button:hover{border-color:var(--or)}
+.pad .val{grid-column:span 2;background:var(--or);color:var(--sg-on-accent);border:0;font-size:17px}.pad .val:hover{background:#86a2ff}.pad .w2{grid-column:span 2}
+.cpad{display:flex;gap:10px}.cpad button{flex:1;height:76px;font-size:38px;font-weight:700}
+#inp{width:100%;height:54px;margin-bottom:8px;font:700 26px var(--sg-font);text-align:center;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.fb .verdict{font-size:22px;font-weight:700;margin:0 0 4px}
+.fb .verdict.ok{color:var(--ok)}.fb .verdict.ko{color:var(--ko)}
+.dots{font-variant-numeric:tabular-nums}
+.fb .eq-s{font:700 clamp(22px,2.4vw,28px)/1.3 var(--sg-font);white-space:nowrap;overflow-x:auto}
+.fb p{margin:6px 0}
+.wait{color:var(--mut)}
+.endhead{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.bigscore{font:800 clamp(56px,7vw,84px)/1 var(--sg-font);font-variant-numeric:tabular-nums;color:var(--goldb)}
+.bigscore small{font-size:.45em;color:var(--mut)}
+.endmsg{font-size:22px;font-weight:700}
+table{border-collapse:collapse;width:100%;margin-top:12px;font-size:16px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--mut);font-weight:600}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--sg-hover)}
+.ok-c{color:var(--ok);font-weight:700}.ko-c{color:var(--ko);font-weight:700}
+.scroll{overflow-x:auto}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.tcard{display:flex;gap:12px;align-items:baseline;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 clamp(21px,2.3vw,30px)/1.3 var(--sg-font);text-align:left;cursor:pointer;white-space:nowrap;overflow-x:auto}
+.tcard:hover{border-color:var(--or)}.tcard.on{border-color:var(--or);box-shadow:0 0 0 3px var(--orsoft)}
+.tcard .tl{color:var(--mut);font-size:.6em;font-weight:600}
+.tcard .slot{border-bottom-width:3px}
+.calcout{min-height:90px}
+.sk1{stop-color:var(--sk1)}.sk2{stop-color:var(--sk2)}.so1{stop-color:var(--so1)}.so2{stop-color:var(--so2)}
+.sh1{stop-color:var(--sh1)}.sh2{stop-color:var(--sh2)}.gl1{stop-color:var(--gl1)}.gl2{stop-color:var(--gl2)}
+.sun1{stop-color:var(--sun1)}.sun2{stop-color:var(--sun1);stop-opacity:0}.sunc{fill:var(--sunc)}
+.star{fill:var(--star)}.cloud{fill:var(--cloud);animation:drift 36s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(26px)}}
+.bird{fill:none;stroke:#9fb0d0;stroke-width:.9;opacity:.35}.hill{fill:var(--hill)}
+.seaw{fill:none;stroke:#bfe6ff;stroke-width:.7;opacity:.45}.boat{animation:rock 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes rock{50%{transform:rotate(3deg) translateY(.6px)}}
+.rock{fill:var(--rock)}.bedrock{fill:var(--bedrock)}.grass{fill:#2e6b3a}.sand{fill:#8a7a58}
+.trunk{fill:none;stroke:#5e4630;stroke-width:4;stroke-linecap:round}.palm path{fill:#1f5a33}.coco{fill:#4a3220}
+.wall{fill:var(--wall)}.wallu{fill:var(--wallu)}.roof{fill:#33415a}
+.tank{fill:var(--metal)}.leg{stroke:#7f8fa8;stroke-width:1.4;fill:none}
+.blink{fill:#e53935;animation:blink 1.4s steps(2) infinite}@keyframes blink{50%{opacity:.15}}
+.mroom{fill:var(--metal);stroke:#7f8fa8;stroke-width:1}.mwin{fill:var(--lit)}
+.glass{fill:url(#gGlass)}.lit{fill:var(--lit)}.wf{stroke:var(--frame);stroke-width:1;fill:none}.sill{fill:var(--frame)}
+.plant{fill:#2f7a45}.planter{fill:#6b4d33}.door{fill:var(--frame);opacity:.55}.awning{fill:var(--gold)}
+.pipe{stroke:#8d99a3;stroke-width:1.6;fill:none}.pillar{fill:var(--pillar)}
+.cwin{fill:#9fc3e6;opacity:.7}.tyre{fill:#20262c}.psign{font:700 9px var(--sg-font);fill:#fff}
+.slab{fill:var(--slab)}.sdoor{fill:var(--frame)}
+.lamp{fill:var(--lampoff);transition:fill .2s}.lamp.on{fill:var(--goldb);filter:drop-shadow(0 0 3px var(--goldb))}
+.rail{stroke:var(--railc);stroke-width:1.2}
+.cwb{fill:#59636c;stroke:#2b3137;stroke-width:.8}.cws{stroke:#2b3137;stroke-width:.6}
+.pulley circle{fill:#9aa6af;stroke:#2b3137;stroke-width:1.2}.pulley path{stroke:#2b3137;stroke-width:1.2}
+.belt{stroke:#2b3137;stroke-width:1.2}
+.cablamp{fill:#fff6c8}
+.dl,.dr{fill:rgba(205,232,255,.42);stroke:#b05000;stroke-width:.7;transition:transform .35s ease}
+#cab.open .dl{transform:translateX(-27px)}#cab.open .dr{transform:translateX(27px)}
+.trail{opacity:0;transition:opacity .25s}#cab.mv-up .trail.up,#cab.mv-dn .trail.dn{opacity:1}
+.ping{fill:none;stroke:var(--or);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.ping.go{animation:ping .7s ease-out}@keyframes ping{0%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(1.35,1.9)}}
+.lab{paint-order:stroke;stroke:var(--halo);stroke-width:3px;stroke-linejoin:round}
+.cam{position:relative;width:250px;height:140px;border-radius:12px;overflow:hidden;background:#000;margin-left:auto;box-shadow:inset 0 0 0 1px var(--line)}
+.cam svg{width:100%;height:100%;display:block;pointer-events:none}
+.rec{position:absolute;left:8px;top:6px;font-size:11px;font-weight:600;color:#fff;background:rgba(0,0,0,.55);padding:1px 8px 1px 18px;border-radius:999px}
+.rec::before{content:"";position:absolute;left:7px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#ff3b30;animation:blink 1.2s steps(2) infinite}
+@media(max-width:700px){.cam{width:100%;height:150px;margin:0}}
+@media(prefers-reduced-motion:reduce){.cloud,.boat,.blink,.rec::before{animation:none}}
+
+/* repères et mesure sur l'immeuble */
+.mk{fill:none;stroke-width:2.2;stroke-dasharray:4 3;opacity:0;transition:opacity .2s}.mk.on{opacity:1}
+.mk.d{stroke:var(--dep)}.mk.a{stroke:var(--goldb)}
+.mkt{font:700 12px var(--sg-font);opacity:0;paint-order:stroke;stroke:var(--wall);stroke-width:4px;stroke-linejoin:round}.mkt.on{opacity:1}.mkt.d{fill:var(--dep)}.mkt.a{fill:var(--goldb)}
+.meas{opacity:0;transition:opacity .25s}.meas.on{opacity:1}
+.meas line{stroke:var(--dep);stroke-width:2}.meas rect{fill:var(--dep)}.meas text{fill:#140b2e;font:700 12px var(--sg-font)}
+#arrowhead path{fill:var(--dep)}
+/* explication pas à pas */
+.xp{background:var(--bg);border:1px solid var(--line2);border-radius:16px;padding:16px 18px;margin-top:12px}
+.xp-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.xp-step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:17px;opacity:.55}
+.xp-step:first-child{border-top:0}.xp-step.cur{opacity:1}
+.xp-num{width:30px;height:30px;border-radius:50%;background:var(--sg-raise);display:grid;place-items:center;font-weight:700;font-size:15px}
+.xp-step.cur .xp-num{background:var(--or);color:var(--sg-on-accent)}
+.xp-t .eq-s{margin-top:6px}
+.xp-body:empty::before{content:"Clique sur « Commencer » : l'ascenseur montre chaque étape.";color:var(--mut)}
+.bigcalc{font:700 clamp(32px,4.4vw,52px)/1.2 var(--sg-font);white-space:nowrap;margin:8px 0}
+.leg{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mut);margin-right:14px}
+.leg i{width:16px;height:12px;border:2px dashed;border-radius:3px;display:inline-block}
+@media(max-width:1100px){.work{grid-template-columns:minmax(0,1fr)}.pad,.cpad{max-width:340px}}
+@media(max-width:900px){.tgrid{grid-template-columns:minmax(0,1fr)}.cam{display:none}}
+.hintphone{display:none;text-align:center;font-size:14px;color:var(--mut);margin:0 0 6px}
+@media(max-width:560px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static}#imm{max-height:78vh;margin:0 auto}.cam{display:none}.hintphone{display:block}}
+/* clavier : aide (ordinateur seulement), focus visible, réglage choisi */
+.kbh{margin:-4px 0 12px;color:var(--mut);font-size:14px;line-height:1.9}
+.kbh:empty{display:none}
+.kbh kbd{display:inline-block;min-width:1.8em;padding:0 .4em;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--bg);color:var(--ink);font:600 13px/1.5 var(--sg-font);text-align:center}
+@media (hover:none),(pointer:coarse),(max-width:560px){.kbh{display:none}}
+main.app:focus,.side:focus,#v-run:focus{outline:none}
+.side:focus-visible{outline:3px solid var(--or);outline-offset:4px;border-radius:14px}
+#v-run:focus-visible{outline:2px dashed var(--or);outline-offset:6px;border-radius:12px}
+summary:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+body.kbuse .field.kbsel .step{box-shadow:0 0 0 3px var(--or)}
+/* épreuve Platine (servie par le kit) : écritures insécables */
+.m{white-space:nowrap}
+/* le kit masque « Épreuves » sur téléphone par un style en ligne : on le rétablit ici */
+@media(max-width:520px){.sk-final-btn .s{display:inline!important}}
+</style>
+</head>
+<body>
+<header>
+<a class="back" href="/jeux/">← Les jeux de π Pi</a>
+<h1>L'ascenseur des nombres relatifs</h1>
+<p>Les étages au-dessus du sol sont positifs, les sous-sols négatifs : l’ascenseur fait chaque calcul sous tes yeux. Additionne, soustrais, compare.</p>
+</header>
+
+<main class="app">
+<div class="side"><p class="hintphone" aria-hidden="true">Pose le pouce dans la gaine grise et glisse vers le haut ou le bas.</p><svg id="imm" role="img" aria-label="Coupe d'un immeuble de l'étage −6 à l'étage +10 avec une cabine d'ascenseur"></svg></div>
+
+<section>
+<div class="display" aria-live="polite">
+<div class="led" id="led">0</div>
+<div><div class="dlab">Étage actuel</div><p class="dsub" id="dsub"></p></div>
+<div class="cam" aria-hidden="true"><svg id="zoom" viewBox="148 0 186 104" preserveAspectRatio="xMidYMid slice"><use href="#scene"/></svg><span class="rec">Caméra cabine</span></div>
+</div>
+
+<div class="tabs">
+<div class="sg-tablist" role="tablist" aria-label="Rubriques du jeu">
+<button role="tab" data-tab="explorer" id="tab-explorer" aria-controls="t-explorer" aria-selected="true">Se repérer</button>
+<button role="tab" data-tab="ajouter" id="tab-ajouter" aria-controls="t-ajouter" aria-selected="false">Ajouter</button>
+<button role="tab" data-tab="ecart" id="tab-ecart" aria-controls="t-ecart" aria-selected="false">Soustraire</button>
+<button role="tab" data-tab="comp" id="tab-comp" aria-controls="t-comp" aria-selected="false">Pourquoi − (−) ?</button>
+<button role="tab" data-tab="calc" id="tab-calc" aria-controls="t-calc" aria-selected="false">Calculer</button>
+<button role="tab" data-tab="exo" id="tab-exo" aria-controls="t-exo" aria-selected="false">Exercices</button>
+<button role="tab" data-tab="tableau" id="tab-tableau" aria-controls="t-tableau" aria-selected="false">Au tableau</button>
+</div>
+<button type="button" class="snd" id="snd" aria-pressed="true">♪ Bruitages : oui</button>
+</div>
+<p class="kbh" id="kbh"></p>
+
+<!-- SE REPÉRER -->
+<div class="tab" id="t-explorer" role="tabpanel" aria-labelledby="tab-explorer">
+<h2>Se repérer dans l'immeuble</h2>
+<p class="hint">Fais glisser la cabine orange, clique sur un étage ou utilise les boutons.</p>
+<div class="btns ctl">
+<button class="btn" id="up">▲ Monter d'un étage</button>
+<button class="btn" id="down">▼ Descendre d'un étage</button>
+<button class="btn or" id="rdc">Retour au RDC</button>
+</div>
+<ul class="ideas">
+<li>Au-dessus du sol : les nombres <span class="p">positifs</span> (+3). Sous le sol : les nombres <span class="n">négatifs</span> (−3).</li>
+<li>Plus on est bas, plus le nombre est petit : <span class="n">−7</span> &lt; <span class="n">−2</span> &lt; 0 &lt; <span class="p">+5</span>.</li>
+<li>La distance à zéro est le nombre d'étages entre la cabine et le RDC : −4 et +4 sont tous deux à 4 étages du RDC.</li>
+</ul>
+</div>
+
+<!-- AJOUTER -->
+<div class="tab" id="t-ajouter" role="tabpanel" aria-labelledby="tab-ajouter" hidden>
+<h2>Ajouter un nombre relatif</h2>
+<p class="hint">Ajouter un positif, c'est monter. Ajouter un négatif, c'est descendre.</p>
+<div class="field ctl"><span>Départ</span>
+<div class="step" data-step="dep"><button data-d="-1" aria-label="Descendre la cabine">−</button><output id="dep-a">0</output><button data-d="1" aria-label="Monter la cabine">+</button></div></div>
+<div class="field ctl"><span>On ajoute</span>
+<div class="step" data-step="k"><button data-d="-1" aria-label="Diminuer">−</button><output id="k-v">+3</output><button data-d="1" aria-label="Augmenter">+</button></div>
+<span class="ktxt" id="k-t"></span></div>
+<div class="btns ctl"><button class="btn or" id="go-a">Lancer l'ascenseur</button></div>
+<p class="warn" id="warn-a"></p>
+<div id="res-a"></div>
+</div>
+
+<!-- SOUSTRAIRE -->
+<div class="tab" id="t-ecart" role="tabpanel" aria-labelledby="tab-ecart" hidden>
+<h2>Soustraire : de combien se déplace-t-on ?</h2>
+<p class="hint">Déplacement = arrivée − départ. Positif si on monte, négatif si on descend.</p>
+<div class="field ctl"><span>Départ</span>
+<div class="step" data-step="dep"><button data-d="-1" aria-label="Descendre la cabine">−</button><output id="dep-e">0</output><button data-d="1" aria-label="Monter la cabine">+</button></div></div>
+<div class="field ctl"><span>Arrivée</span>
+<div class="step" data-step="arr"><button data-d="-1" aria-label="Arrivée plus bas">−</button><output id="arr-v">+5</output><button data-d="1" aria-label="Arrivée plus haut">+</button></div>
+<span class="ktxt">repérée en pointillés</span></div>
+<div class="btns ctl"><button class="btn or" id="go-e">Lancer l'ascenseur</button></div>
+<div id="res-e"></div>
+</div>
+
+<!-- COMPRENDRE -->
+<div class="tab" id="t-comp" role="tabpanel" aria-labelledby="tab-comp" hidden>
+<h2>Pourquoi soustraire un négatif fait-il monter ?</h2>
+<p class="hint">Choisis une soustraction : l'ascenseur l'explique en six étapes, de l'écart entre deux étages jusqu'à la règle.</p>
+<div class="bigcalc" id="xc"></div>
+<div class="field ctl"><span>Premier terme</span>
+<div class="step" data-step="xa"><button data-d="-1" aria-label="Diminuer">−</button><output id="xa-v">−3</output><button data-d="1" aria-label="Augmenter">+</button></div></div>
+<div class="field ctl"><span>On soustrait</span>
+<div class="step" data-step="xb"><button data-d="-1" aria-label="Diminuer">−</button><output id="xb-v">−9</output><button data-d="1" aria-label="Augmenter">+</button></div></div>
+<div class="chips ctl" id="xc-ex"></div>
+<div><span class="leg"><i style="color:var(--dep)"></i>départ</span><span class="leg"><i style="color:var(--goldb)"></i>arrivée</span></div>
+<div id="xp-c"></div>
+</div>
+
+<!-- CALCULER -->
+<div class="tab" id="t-calc" role="tabpanel" aria-labelledby="tab-calc" hidden>
+<h2>Calculer avec l'ascenseur</h2>
+<p class="hint">Écris un calcul : l'ascenseur le joue terme par terme.</p>
+<form class="field ctl" id="f-calc">
+<input class="txt" id="cx" autocomplete="off" value="−2 + 12 − 5" aria-label="Calcul">
+<button class="btn or" type="submit">Lancer</button>
+</form>
+<div class="chips ctl" id="cx-ex"></div>
+<p class="warn" id="cx-w"></p>
+<div class="calcout" id="cx-out"></div>
+</div>
+
+<!-- EXERCICES -->
+<div class="tab" id="t-exo" role="tabpanel" aria-labelledby="tab-exo" hidden>
+<div id="v-lvl">
+<h2>Exercices</h2>
+<p class="hint">Choisis un niveau : une série de 10 questions, corrigées avec l'ascenseur.</p>
+<div class="lvls ctl" id="lvls"></div>
+</div>
+
+<div id="v-run" hidden>
+<div class="runtop"><span class="ttl" id="run-t"></span><span class="ktxt" id="run-n"></span></div>
+<div class="dots" id="dots"></div>
+<div class="card">
+<div class="consigne" id="consigne"></div>
+<div class="stmt" id="stmt"></div>
+</div>
+<div class="work">
+<div class="ctl">
+<form id="f-num"><input id="inp" autocomplete="off" inputmode="none" aria-label="Ta réponse" placeholder="?"></form>
+<div class="pad" id="pad"></div>
+<div class="cpad" id="cpad" hidden>
+<button data-c="<">&lt;</button><button data-c="=">=</button><button data-c=">">&gt;</button>
+</div>
+</div>
+<div>
+<div class="fb" id="fb"><div id="fbp"><p class="wait">Tape la réponse puis valide.</p></div></div>
+<div class="btns ctl">
+<button class="btn or" id="see" disabled>Voir avec l'ascenseur</button>
+<button class="btn" id="nxt" hidden>Question suivante →</button>
+</div>
+</div>
+</div>
+<div class="btns"><button class="btn gh ctl" id="quit">← Changer de niveau</button></div>
+</div>
+
+<div id="v-end" hidden>
+<div class="endhead">
+<div class="bigscore" id="end-s"></div>
+<div><div class="endmsg" id="end-m"></div><div class="ktxt" id="end-l"></div></div>
+</div>
+<div class="btns ctl">
+<button class="btn or" id="again">Refaire une série</button>
+<button class="btn gh" id="back">Changer de niveau</button>
+</div>
+<p class="ktxt">Clique sur une ligne pour la rejouer avec l'ascenseur.</p>
+<div class="scroll"><table><thead><tr><th>N°</th><th>Énoncé</th><th>Ta réponse</th><th>Correction</th><th></th></tr></thead><tbody id="end-t"></tbody></table></div>
+</div>
+</div>
+
+<!-- AU TABLEAU -->
+<div class="tab" id="t-tableau" role="tabpanel" aria-labelledby="tab-tableau" hidden>
+<h2>Au tableau : série pour toute la classe</h2>
+<p class="hint">Les élèves cherchent sur l'ardoise ou le cahier, puis on corrige ensemble. Clique sur un calcul pour le jouer avec l'ascenseur.</p>
+<div class="chips ctl" id="tb-l"></div>
+<div class="btns ctl">
+<button class="btn or" id="tb-r">Afficher les réponses</button>
+<button class="btn gh" id="tb-n">Nouvelle série</button>
+</div>
+<div class="tgrid ctl" id="tb-g"></div>
+</div>
+</section>
+</main>
+
+<script>
+{
+const MIN=-6,MAX=10,FH=36,TOP=80,W=440;
+const yTop=f=>TOP+(MAX-f)*FH;
+const GROUND=yTop(0)+FH,BOT=yTop(MIN)+FH,H=BOT+42;
+const $=id=>document.getElementById(id);
+const sgn=n=>n>0?'+'+n:n<0?'−'+(-n):'0';
+const plain=n=>n<0?'−'+(-n):String(n);
+const par=n=>n===0?'0':'('+sgn(n)+')';
+const pl=(n,w)=>n+' '+w+(n>1?'s':'');
+const cls=n=>n>0?'p':n<0?'n':'z';
+const eq=n=>`<span class="${cls(n)}">${par(n)}</span>`;
+const rs=n=>`<span class="${cls(n)}">${sgn(n)}</span>`;
+const esc=c=>c==='<'?'&lt;':c==='>'?'&gt;':c;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const inB=f=>f>=MIN&&f<=MAX;
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const nz=(a,b)=>{let v;do{v=ri(a,b)}while(v===0);return v};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pause=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const verb=d=>d>0?`on monte de ${pl(d,'étage')}`:d<0?`on descend de ${pl(-d,'étage')}`:'on ne bouge pas';
+
+/* ================= immeuble ================= */
+const svg=$('imm');
+svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const rnd=(()=>{let q=11;return()=>(q=q*16807%2147483647)/2147483647})();
+const CARS=['#e53935','#1e88e5','#43a047','#fdd835','#8e24aa','#fb8c00','#546e7a','#00897b'];
+const car=(x,yb,c)=>`<g transform="translate(${x} ${yb})"><path d="M0 -3Q0 -7 5 -7L9 -11Q10 -12 13 -12L24 -12Q27 -12 29 -9L32 -7Q37 -7 37 -3L37 -1L0 -1Z" fill="${c}"/><rect x="11" y="-11" width="7" height="3.5" rx="1" class="cwin"/><rect x="20" y="-11" width="7" height="3.5" rx="1" class="cwin"/><circle cx="8" cy="-1" r="2.6" class="tyre"/><circle cx="29" cy="-1" r="2.6" class="tyre"/></g>`;
+const cloud=(x,y,k)=>`<g class="cloud" style="animation-duration:${30+k*12}s"><ellipse cx="${x}" cy="${y}" rx="16" ry="7"/><ellipse cx="${x+12}" cy="${y-5}" rx="12" ry="8"/><ellipse cx="${x+24}" cy="${y}" rx="14" ry="6"/></g>`;
+let s=`<defs>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sk1"/><stop offset="1" class="sk2"/></linearGradient>
+<linearGradient id="gSoil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="so1"/><stop offset="1" class="so2"/></linearGradient>
+<linearGradient id="gShaft" x1="0" x2="1"><stop offset="0" class="sh1"/><stop offset=".5" class="sh2"/><stop offset="1" class="sh1"/></linearGradient>
+<linearGradient id="gCab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb04d"/><stop offset="1" stop-color="#f06400"/></linearGradient>
+<linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="gl1"/><stop offset="1" class="gl2"/></linearGradient>
+<linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6f8a"/><stop offset="1" stop-color="#0b3550"/></linearGradient>
+<linearGradient id="gTrU" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a1e" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a1e" stop-opacity="0"/></linearGradient>
+<linearGradient id="gTrD" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff8a1e" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a1e" stop-opacity="0"/></linearGradient>
+<radialGradient id="gSun"><stop offset="0" class="sun1"/><stop offset="1" class="sun2"/></radialGradient>
+<clipPath id="cpCab"><rect x="206" y="2" width="61" height="${FH-7}"/></clipPath>
+<marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker>
+</defs>
+<rect x="0" y="0" width="${W}" height="${GROUND}" fill="url(#gSky)"/>`;
+for(let i=0;i<34;i++)s+=`<circle class="star" cx="${(rnd()*W).toFixed(1)}" cy="${(rnd()*(TOP+30)).toFixed(1)}" r="${(.4+rnd()*.6).toFixed(2)}"/>`;
+s+=`<circle cx="34" cy="38" r="30" fill="url(#gSun)"/><circle class="sunc" cx="34" cy="38" r="11"/>
+${cloud(120,26,0)}${cloud(300,44,1)}${cloud(395,20,2)}
+<path class="bird" d="M168 40q3-3 6 0q3-3 6 0"/><path class="bird" d="M184 30q2.5-2.5 5 0q2.5-2.5 5 0"/><path class="bird" d="M352 76q2.5-2.5 5 0q2.5-2.5 5 0"/>
+<path class="hill" d="M330 ${GROUND-6}Q362 ${GROUND-46} 392 ${GROUND-26}T${W} ${GROUND-34}V${GROUND}H330Z"/>
+<rect x="330" y="${GROUND-8}" width="${W-330}" height="8" fill="url(#gSea)"/>
+<path class="seaw" d="M336 ${GROUND-5}q4-2 8 0t8 0t8 0t8 0t8 0t8 0t8 0"/>
+<g class="boat"><path d="M346 ${GROUND-9}Q358 ${GROUND-4} 370 ${GROUND-9}L368 ${GROUND-7}Q358 ${GROUND-2.5} 348 ${GROUND-7}Z" fill="#6d4c2f"/><path d="M350 ${GROUND-8}l-2 4M366 ${GROUND-8}l2 4" stroke="#6d4c2f" stroke-width=".8"/><path d="M358 ${GROUND-9}V${GROUND-22}L366 ${GROUND-11}Z" fill="#f4efe3"/></g>
+<rect x="0" y="${GROUND}" width="${W}" height="${H-GROUND}" fill="url(#gSoil)"/>`;
+for(let i=0;i<46;i++){const left=rnd()<.4,x=left?rnd()*56:333+rnd()*(W-336),y=GROUND+8+rnd()*(H-GROUND-26);
+  s+=`<ellipse class="rock" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(1.5+rnd()*3.5).toFixed(1)}" ry="${(1+rnd()*2).toFixed(1)}"/>`}
+s+=`<path class="bedrock" d="M0 ${H-14}q20-6 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V${H}H0Z"/>
+<rect class="grass" x="0" y="${GROUND-2}" width="60" height="4"/><rect class="sand" x="330" y="${GROUND-1}" width="${W-330}" height="3"/>
+<path class="trunk" d="M424 ${GROUND}Q426 ${GROUND-36} 414 ${GROUND-66}"/>
+<g class="palm" transform="translate(414 ${GROUND-66})">
+<path d="M0 0Q-14-10-30-2Q-15-4 0 0Z"/><path d="M0 0Q-8-16-22-18Q-10-10 0 0Z"/><path d="M0 0Q6-18 22-16Q8-10 0 0Z"/><path d="M0 0Q16-6 28 4Q14-1 0 0Z"/><path d="M0 0Q-4 10-16 18Q-6 6 0 0Z"/>
+<circle class="coco" cx="-2" cy="3" r="2.2"/><circle class="coco" cx="2.5" cy="3.5" r="2.2"/></g>
+<rect class="wall" x="60" y="${TOP}" width="270" height="${GROUND-TOP}"/>
+<rect class="wallu" x="60" y="${GROUND}" width="270" height="${BOT-GROUND}"/>
+<rect class="tank" x="80" y="${TOP-28}" width="34" height="18" rx="5"/><path class="leg" d="M86 ${TOP-10}V${TOP-6}M108 ${TOP-10}V${TOP-6}"/>
+<path class="leg" d="M150 ${TOP-6}V${TOP-44}M144 ${TOP-34}h12M146 ${TOP-40}h8"/><circle class="blink" cx="150" cy="${TOP-46}" r="2"/>
+<rect class="mroom" x="210" y="${TOP-38}" width="92" height="32" rx="2"/><rect class="mwin" x="290" y="${TOP-30}" width="8" height="10" rx="1"/>
+<rect class="roof" x="55" y="${TOP-6}" width="280" height="6" rx="1"/>`;
+for(let e=MIN;e<=MAX;e++){
+  const y=yTop(e);
+  if(e>0){
+    for(let i=0;i<4;i++){const x=68+i*33,lit=((e*7+i*3)%5===0);
+      s+=`<rect class="${lit?'lit':'glass'}" x="${x}" y="${y+6}" width="25" height="22" rx="1.5"/><path class="wf" d="M${x+12.5} ${y+6}v22M${x} ${y+14}h25"/><rect class="sill" x="${x-1.5}" y="${y+28}" width="28" height="2"/>`;
+      if((e+i)%5===2)s+=`<rect class="planter" x="${x+3}" y="${y+24}" width="8" height="4" rx="1"/><circle class="plant" cx="${x+5.5}" cy="${y+22}" r="3"/><circle class="plant" cx="${x+9}" cy="${y+21}" r="2.6"/>`}
+  }else if(e===0){
+    s+=`<rect class="glass" x="66" y="${y+6}" width="128" height="${FH-8}"/>`;
+    for(let x=92;x<194;x+=26)s+=`<path class="wf" d="M${x} ${y+6}v${FH-8}"/>`;
+    s+=`<rect class="door" x="116" y="${y+10}" width="30" height="${FH-12}"/><path class="wf" d="M131 ${y+10}v${FH-12}"/>
+    <path class="awning" d="M106 ${y+2}h50l-5 7h-40z"/><rect class="planter" x="70" y="${y+FH-9}" width="14" height="7" rx="1"/><circle class="plant" cx="77" cy="${y+FH-12}" r="5.5"/>
+    <rect class="planter" x="176" y="${y+FH-9}" width="14" height="7" rx="1"/><circle class="plant" cx="183" cy="${y+FH-12}" r="5.5"/>`;
+  }else{
+    s+=`<path class="pipe" d="M62 ${y+4}H198"/><rect class="pillar" x="184" y="${y}" width="7" height="${FH}"/>`;
+    s+=`<g transform="translate(66 ${y+FH-5}) scale(1.45)">${car(0,0,CARS[(e+30)%CARS.length])}</g>`;
+    if(e%2===0)s+=`<g transform="translate(124 ${y+FH-5}) scale(1.45)">${car(0,0,CARS[(e+33)%CARS.length])}</g>`;
+    if(e===-1)s+=`<rect x="167" y="${y+7}" width="14" height="14" rx="2" fill="#1e63c8"/><text x="174" y="${y+18}" text-anchor="middle" class="psign">P</text>`;
+  }
+  s+=`<rect class="slab" x="60" y="${y+FH-1.5}" width="270" height="3"/>`;
+  s+=`<rect class="sdoor" x="196" y="${y+3}" width="4" height="${FH-6}"/><circle id="lamp${e}" class="lamp" cx="296" cy="${y+9}" r="3"/>`;
+  s+=`<text class="lab ${cls(e)}" x="55" y="${y+FH/2+5}" text-anchor="end">${e===0?'RDC 0':sgn(e)}</text>`;
+}
+s+=`<rect id="hl" class="hl" x="60" y="0" width="270" height="${FH}"/>
+<rect x="200" y="${TOP}" width="90" height="${BOT-TOP}" fill="url(#gShaft)"/>
+<path class="rail" d="M203.5 ${TOP}V${BOT}M269.5 ${TOP}V${BOT}M273.5 ${TOP}V${BOT}M288.5 ${TOP}V${BOT}"/>
+<rect class="edge" x="60" y="${TOP}" width="270" height="${BOT-TOP}"/>
+<text class="soltxt" x="${W-4}" y="${GROUND+12}" text-anchor="end">sol</text>`;
+for(let e=MIN;e<=MAX;e++)s+=`<rect class="row" data-f="${e}" x="0" y="${yTop(e)}" width="200" height="${FH}"/>`;
+s+=`<rect id="mD" class="mk d" x="201" y="0" width="88" height="${FH-2}" rx="3"/>
+<rect id="mA" class="mk a" x="201" y="0" width="88" height="${FH-2}" rx="3"/>
+<text id="tD" class="mkt d" x="194" y="0" text-anchor="end">départ</text>
+<text id="tA" class="mkt a" x="194" y="0" text-anchor="end">arrivée</text>
+<g id="meas" class="meas"><line x1="310" x2="310" y1="0" y2="0" marker-end="url(#arrowhead)"/><rect x="292" y="0" width="36" height="20" rx="10"/><text x="310" y="0" text-anchor="middle"></text></g>
+<rect id="tgt" class="tgt" x="201" y="0" width="88" height="${FH-2}" rx="3"/>
+<line id="cwc" class="cable" x1="281" x2="281" y1="${TOP-16}" y2="${TOP}"/>
+<g id="cw"><rect class="cwb" x="275" y="0" width="12" height="32" rx="1.5"/><path class="cws" d="M275 6h12M275 12h12M275 18h12M275 24h12"/></g>
+<line id="cable" class="cable" x1="236.5" x2="236.5" y1="${TOP-16}" y2="${TOP}"/>
+<g id="pul1" class="pulley"><circle cx="236.5" cy="${TOP-16}" r="9"/><path d="M236.5 ${TOP-25}v18M227.5 ${TOP-16}h18"/></g>
+<g id="pul2" class="pulley"><circle cx="281" cy="${TOP-16}" r="6"/><path d="M281 ${TOP-22}v12M275 ${TOP-16}h12"/></g>
+<path class="belt" d="M236.5 ${TOP-25}L281 ${TOP-22}"/>
+<g id="cab" class="open">
+<rect class="trail up" x="214" y="${FH-1}" width="45" height="44" fill="url(#gTrU)"/>
+<rect class="trail dn" x="214" y="-45" width="45" height="44" fill="url(#gTrD)"/>
+<rect x="203" y="0" width="67" height="${FH-3}" rx="3" fill="url(#gCab)" stroke="#a94300" stroke-width="1.4"/>
+<rect class="cabin-in" x="206" y="2" width="61" height="${FH-7}" rx="1.5"/>
+<rect class="cablamp" x="226" y="2.4" width="21" height="1.6" rx=".8"/>
+<g transform="translate(-151.2 1.9) scale(1.6)"><g class="kid">
+<line class="limb" x1="241" y1="14.5" x2="240" y2="18.5"/><line class="limb" x1="244" y1="14.5" x2="245" y2="18.5"/>
+<rect class="bag" x="245.5" y="8.6" width="3" height="5.4" rx="1"/>
+<rect class="shirt" x="238.6" y="8" width="7.8" height="7" rx="2.4"/>
+<g class="wave"><line class="arm" x1="239.6" y1="9.6" x2="235.6" y2="5.4"/><circle class="skin" cx="235.4" cy="5.1" r="1.1"/></g>
+<line class="arm" x1="245.6" y1="9.8" x2="247" y2="13.2"/>
+<circle class="skin" cx="242.5" cy="4.6" r="3.6"/>
+<path class="hair" d="M238.9 4.2Q239.4 .4 242.6 .8Q246 .6 246.2 4Q244.6 2.4 242.6 2.6Q240.4 2.4 238.9 4.2Z"/>
+<circle class="eye" cx="241.3" cy="4.6" r=".45"/><circle class="eye" cx="243.8" cy="4.6" r=".45"/>
+<path class="smile" d="M241.2 6.2Q242.5 7.4 243.8 6.2"/>
+</g></g>
+<g clip-path="url(#cpCab)"><rect class="dl" x="206" y="2" width="30.5" height="${FH-7}"/><rect class="dr" x="236.5" y="2" width="30.5" height="${FH-7}"/></g>
+<rect id="ping" class="ping" x="203" y="0" width="67" height="${FH-3}" rx="3"/>
+</g>
+<rect id="grab" x="194" y="${TOP}" width="102" height="${BOT-TOP}" fill="transparent"/>
+<g id="bub" class="bub" opacity="0"><rect x="333" y="-13" width="54" height="26" rx="13"/><text x="360" y="5" text-anchor="middle"></text></g>`;
+svg.innerHTML=`<g id="scene">${s}</g>`;
+
+/* ================= état, affichage, mouvement ================= */
+let cur=0,busy=false,k=3,arr=5;
+/* ---------- son : Ode à la joie (Beethoven, 9e symphonie), une note par étage ---------- */
+const NF={g:196,C:261.63,D:293.66,E:329.63,F:349.23,G:392};
+const ODE='E E F G G F E D C C D E E D D E E F G G F E D C C D E D C C D D E C D E F E C D E F E D C D g E E F G G F E D C C D E D C C'.split(' ').map(n=>NF[n]);
+let actx=null,noteI=0,soundOn=true;
+try{const f=localStorage.getItem('sigma-fanfare');soundOn=f!==null?f!=='0':localStorage.getItem('asc-son')!=='0'}catch(e){}
+function ac(){
+  if(!actx){try{actx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}
+  if(actx.state==='suspended')actx.resume();return actx}
+function tone(f,dur,vol,type,when=0){
+  const a=ac();if(!a)return;const t=a.currentTime+when,o=a.createOscillator(),g=a.createGain();
+  o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.015);
+  g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.05)}
+function note(sec){if(!soundOn)return;const f=ODE[noteI++%ODE.length],d=clamp(sec*1.6,.22,.7);
+  tone(f,d,.17,'triangle');tone(f*2,d*.55,.035,'sine')}
+function ding(){if(!soundOn)return;tone(1318.5,1,.09,'sine');tone(1046.5,1.2,.09,'sine',.2)}
+function renderSnd(){const b=$('snd');b.setAttribute('aria-pressed',soundOn);b.textContent=soundOn?'♪ Bruitages : oui':'♪ Bruitages : non'}
+$('snd').onclick=()=>{soundOn=!soundOn;try{localStorage.setItem('sigma-fanfare',soundOn?'1':'0');localStorage.setItem('asc-son',soundOn?'1':'0')}catch(e){}renderSnd();if(soundOn){noteI=0;note(.3)}};
+document.addEventListener('pointerdown',()=>{if(soundOn)ac()},{once:true});
+renderSnd();
+
+const CWSUM=yTop(MIN)+yTop(MAX)+3;
+function place(f){
+  const y=yTop(f)+1.5,yc=CWSUM-y;
+  $('cab').setAttribute('transform',`translate(0 ${y})`);$('cable').setAttribute('y2',y);
+  $('cw').setAttribute('transform',`translate(0 ${yc})`);$('cwc').setAttribute('y2',yc);
+  $('pul1').setAttribute('transform',`rotate(${f*55} 236.5 ${TOP-16})`);$('pul2').setAttribute('transform',`rotate(${f*80} 281 ${TOP-16})`);
+  $('zoom').setAttribute('viewBox',`150 ${(y+FH/2-50).toFixed(1)} 178 100`);
+}
+let lampOn=null;
+function doors(open){$('cab').classList.toggle('open',open)}
+function ping(){const p=$('ping');p.classList.remove('go');p.getBoundingClientRect();p.classList.add('go')}
+function bub(t,f){const b=$('bub');if(t==null){b.setAttribute('opacity',0);return}
+  b.setAttribute('opacity',1);b.setAttribute('transform',`translate(0 ${yTop(f)+FH/2})`);b.querySelector('text').textContent=t}
+function show(){
+  $('hl').setAttribute('y',yTop(cur));
+  if(lampOn!==cur){if(lampOn!=null)$('lamp'+lampOn).classList.remove('on');$('lamp'+cur).classList.add('on');lampOn=cur}
+  $('led').textContent=sgn(cur);
+  $('dsub').textContent=cur>0?`${pl(cur,'étage')} au-dessus du rez-de-chaussée`:cur<0?`${pl(-cur,'étage')} sous le rez-de-chaussée`:'Rez-de-chaussée : le niveau zéro';
+  $('dep-a').textContent=sgn(cur);$('dep-e').textContent=sgn(cur);
+  checkA();
+}
+const tween=(a,b,d)=>new Promise(r=>{
+  if(d<=0){place(b);return r()}
+  const t0=performance.now();
+  const st=t=>{const u=Math.min(1,(t-t0)/d),e=u<.5?2*u*u:1-((2-2*u)**2)/2;place(a+(b-a)*e);u<1?requestAnimationFrame(st):r()};
+  requestAnimationFrame(st);
+});
+async function go(target,count=true){
+  const n=target-cur,dir=Math.sign(n),m=Math.abs(n);
+  const d=reduce?0:count?clamp(4200/m,140,380):30;
+  if(!m)return;
+  if(count&&window.SigmaMusic)SigmaMusic.duck(true);
+  const cab=$('cab');doors(false);await pause(count?380:140);
+  cab.classList.add(dir>0?'mv-up':'mv-dn');
+  for(let i=1;i<=m;i++){
+    if(count)note(d/1000);
+    await tween(cur,cur+dir,d);cur+=dir;show();
+    if(count)bub((dir>0?'+':'−')+i,cur);
+  }
+  cab.classList.remove('mv-up','mv-dn');doors(true);ping();if(count)ding();
+  if(count&&window.SigmaMusic)SigmaMusic.duck(false);
+}
+async function run(fn){
+  if(busy)return;busy=true;document.body.classList.add('busy');
+  try{await fn()}finally{busy=false;document.body.classList.remove('busy')}
+}
+
+/* ================= expressions ================= */
+// un terme : {v, paren, op}. Premier terme : op null, v signé.
+// Terme suivant sans parenthèses : v entier naturel, op porte le signe.
+const T=(v,paren=false,op=null)=>({v,paren,op});
+function parts(ex){const p=[ex[0].v];for(let i=1;i<ex.length;i++)p.push(p[i-1]+(ex[i].op==='+'?ex[i].v:-ex[i].v));return p}
+const okEx=ex=>parts(ex).every(inB);
+const hasNeg=ex=>ex.some(t=>t.v<0)||parts(ex).some(x=>x<0);
+const tTxt=(t,i)=>t.paren?par(t.v):i===0?plain(t.v):String(t.v);
+const tCls=(t,i)=>t.paren||i===0?cls(t.v):'z';
+const exHTML=ex=>ex.map((t,i)=>(i?` <span class="op">${t.op}</span> `:'')+`<span class="tm ${tCls(t,i)}" data-i="${i}">${tTxt(t,i)}</span>`).join('');
+const exTXT=ex=>ex.map((t,i)=>(i?` ${t.op} `:'')+tTxt(t,i)).join('');
+function hlT(root,i){if(root)for(const e of root.querySelectorAll('.tm'))e.classList.toggle('act',+e.dataset.i===i)}
+async function playEx(ex,root){
+  const p=parts(ex);
+  hlT(root,0);await go(p[0],false);
+  for(let i=1;i<ex.length;i++){await pause(420);bub(null);hlT(root,i);await go(p[i])}
+  await pause(900);hlT(root,-1);
+}
+function corrEx(ex){
+  const p=parts(ex),r=p[p.length-1];
+  let h=`<div class="eq-s">${exHTML(ex)} = ${rs(r)}</div>`;
+  if(ex.some((t,i)=>i&&t.paren&&t.op==='−')){
+    const ex2=ex.map((t,i)=>i&&t.paren&&t.op==='−'?T(-t.v,true,'+'):t);
+    h+=`<p class="rule">Soustraire, c'est ajouter l'opposé : ${exHTML(ex2)} = ${rs(r)}</p>`;
+  }
+  h+=`<div class="path"><span class="chip">départ ${rs(p[0])}</span>`;
+  for(let i=1;i<p.length;i++){const m=p[i]-p[i-1];
+    h+=`<span class="mv ${m>0?'up':'dn'}">${m>0?'▲ monte de '+m:'▼ descend de '+(-m)}</span><span class="chip">${rs(p[i])}</span>`}
+  return h+'</div>';
+}
+
+/* ================= générateurs d'exercices ================= */
+const SLOT='<span class="slot">?</span>';
+function qCalc(ex){
+  const p=parts(ex),ans=p[p.length-1];
+  return{kind:'calc',ans,consigne:'Calculer.',txt:exTXT(ex),
+    stmt:(sl=SLOT)=>`${exHTML(ex)} <span class="op">=</span> ${sl}`,
+    ansTxt:sgn(ans),play:root=>playEx(ex,root),
+    corr:()=>corrEx(ex)+(ex.length===2&&ex[1].op==='−'&&inB(ex[1].v)?xpBtn(ex[0].v,ex[1].v):'')};
+}
+const G={
+  simple(){for(;;){const a=ri(MIN,MAX-1),b=ri(1,12),op=pick(['+','−']),ex=[T(a),T(b,false,op)];
+    if(okEx(ex)&&hasNeg(ex))return qCalc(ex)}},
+  paren(){for(;;){const a=nz(MIN,8),b=nz(-10,10),ex=[T(a,true),T(b,true,'+')];
+    if(okEx(ex)&&(a<0||b<0))return qCalc(ex)}},
+  sub(){for(;;){const a=nz(MIN,8),b=nz(-10,10),ex=[T(a,Math.random()<.55),T(b,true,'−')];
+    if(okEx(ex)&&(a<0||b<0))return qCalc(ex)}},
+  chain(){for(;;){const n=pick([3,3,4]);let ex;
+    if(Math.random()<.35){ex=[T(nz(-6,6),true)];for(let i=1;i<n;i++)ex.push(T(nz(-7,7),true,pick(['+','−'])))}
+    else{ex=[T(ri(MIN,8))];for(let i=1;i<n;i++)ex.push(T(ri(1,9),false,pick(['+','−'])))}
+    if(okEx(ex)&&hasNeg(ex))return qCalc(ex)}},
+  miss(){for(;;){const a=ri(MIN,8),r=ri(MIN,MAX),form=pick(['+','−']),x=form==='+'?r-a:a-r;
+    if(r===a||Math.abs(x)>12||!(a<0||r<0||x<0))continue;
+    return{kind:'miss',ans:x,consigne:'Compléter par le nombre relatif manquant.',
+      txt:`${par(a)} ${form} … = ${par(r)}`,
+      stmt:(sl=SLOT)=>`${eq(a)} <span class="op">${form}</span> ${sl} <span class="op">=</span> ${eq(r)}`,
+      ansTxt:par(x),
+      corr:()=>form==='+'
+        ?`<div class="eq-s">${eq(a)} + ${eq(x)} = ${rs(r)}</div><p>Pour aller de l'étage ${rs(a)} à l'étage ${rs(r)}, ${verb(r-a)} : le nombre manquant est ${rs(x)}.</p>`
+        :`<div class="eq-s">${eq(a)} − ${eq(x)} = ${rs(r)}</div><p class="rule">${eq(a)} − ${eq(x)} = ${eq(a)} + ${eq(-x)} : de ${rs(a)} à ${rs(r)}, on ajoute ${rs(r-a)}. On soustrait donc son opposé ${rs(x)}.</p>`,
+      play:async()=>{await go(a,false);await pause(450);await go(r)}}}},
+  cmp(){for(;;){const a=ri(MIN,MAX),b=ri(MIN,MAX);
+    if(a===b||(a>=0&&b>=0))continue;
+    const ans=a<b?'<':'>',lo=Math.min(a,b),hi=Math.max(a,b);
+    return{kind:'cmp',ans,consigne:'Compléter par <, > ou =.',
+      txt:`${sgn(a)} … ${sgn(b)}`,
+      stmt:(sl=SLOT)=>`${rs(a)} ${sl} ${rs(b)}`,ansTxt:esc(ans),
+      corr:()=>`<div class="eq-s">${rs(a)} ${esc(ans)} ${rs(b)}</div><p>L'étage ${rs(lo)} est plus bas que l'étage ${rs(hi)}, donc ${rs(lo)} &lt; ${rs(hi)}.</p>`,
+      play:async()=>{await go(a,false);await pause(450);await go(b)}}}},
+  mix(){return G[pick(['simple','paren','sub','chain','miss','cmp'])]()}
+};
+const LV=[
+  {id:'simple',t:'Écriture simplifiée',x:'−2 + 12',d:'Additions et soustractions sans parenthèses.',tag:'5e'},
+  {id:'paren',t:'Somme de relatifs',x:'(−6) + (+4)',d:'Additionner deux nombres relatifs.',tag:'5e'},
+  {id:'sub',t:'Différence de relatifs',x:'(+3) − (−4)',d:'Soustraire, c\'est ajouter l\'opposé.',tag:'5e'},
+  {id:'chain',t:'Enchaînements',x:'−3 + 8 − 6',d:'Trois ou quatre termes à la suite.',tag:'5e · 4e'},
+  {id:'miss',t:'Nombre manquant',x:'(−4) + … = (+3)',d:'Retrouver le terme inconnu.',tag:'5e · 4e'},
+  {id:'cmp',t:'Comparer',x:'−7 … −2',d:'Ranger deux nombres avec <, > ou =.',tag:'5e'},
+  {id:'mix',t:'Grand mélange',x:'tous les types',d:'Une série qui mélange les six niveaux.',tag:'Bilan'}
+];
+const LVid=Object.fromEntries(LV.map(l=>[l.id,l]));
+function series(id,n){const out=[],seen=new Set();let g=0;
+  while(out.length<n&&g++<500){const q=G[id]();if(!seen.has(q.txt)){seen.add(q.txt);out.push(q)}}return out}
+const getBest=id=>{try{return localStorage.getItem('asc-best-'+id)}catch(e){return null}};
+const setBest=(id,v)=>{try{const b=+getBest(id)||0;if(v>b)localStorage.setItem('asc-best-'+id,v)}catch(e){}};
+
+/* ================= se repérer ================= */
+$('up').onclick=()=>run(async()=>{bub(null);if(cur<MAX)await go(cur+1)});
+$('down').onclick=()=>run(async()=>{bub(null);if(cur>MIN)await go(cur-1)});
+$('rdc').onclick=()=>run(async()=>{bub(null);await go(0)});
+svg.addEventListener('click',e=>{const r=e.target.closest('.row');if(r)run(async()=>{bub(null);await go(+r.dataset.f)})});
+// Glisser la cabine : souris, doigt ou stylet, n'importe où dans la gaine.
+let drag=false;const grab=$('grab');
+const floorAt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
+  const q=p.matrixTransform(svg.getScreenCTM().inverse());return clamp(MAX-(q.y-TOP-FH/2)/FH,MIN,MAX)};
+const follow=e=>{const f=floorAt(e);place(f);const c=Math.round(f);
+  if(c!==cur){cur=c;show();note(.25);if(e.pointerType==='touch'&&navigator.vibrate)try{navigator.vibrate(8)}catch(_){}}
+  bub(sgn(c),f)};
+grab.addEventListener('pointerdown',e=>{
+  if(busy)return;drag=true;document.body.classList.add('dragging');
+  try{grab.setPointerCapture(e.pointerId)}catch(_){}
+  bub(null);doors(false);follow(e);e.preventDefault()});
+grab.addEventListener('pointermove',e=>{if(drag){follow(e);e.preventDefault()}});
+const drop=()=>{if(!drag)return;drag=false;document.body.classList.remove('dragging');place(cur);bub(sgn(cur),cur);doors(true);ping()};
+grab.addEventListener('pointerup',drop);grab.addEventListener('pointercancel',drop);grab.addEventListener('lostpointercapture',drop);
+// Sur téléphone : empêcher la page de défiler pendant qu'on fait glisser la cabine.
+grab.addEventListener('touchstart',e=>{if(!busy)e.preventDefault()},{passive:false});
+grab.addEventListener('touchmove',e=>{if(drag)e.preventDefault()},{passive:false});
+
+/* ================= ajouter / soustraire ================= */
+function renderK(){
+  $('k-v').textContent=sgn(k);
+  $('k-t').textContent=k>0?`on monte de ${pl(k,'étage')}`:k<0?`on descend de ${pl(-k,'étage')}`:'on reste sur place';
+  checkA();
+}
+function checkA(){const r=cur+k,ok=inB(r);$('go-a').disabled=!ok;
+  $('warn-a').textContent=ok?'':`L'étage ${sgn(r)} n'existe pas : l'immeuble va de ${sgn(MIN)} à ${sgn(MAX)}.`}
+function renderArr(){$('arr-v').textContent=sgn(arr);$('tgt').setAttribute('y',yTop(arr)+1)}
+for(const st of document.querySelectorAll('[data-step]'))
+  for(const b of st.querySelectorAll('button'))
+    b.addEventListener('click',()=>{
+      const d=+b.dataset.d,name=st.dataset.step;
+      if(name==='dep')run(async()=>{bub(null);if(inB(cur+d))await go(cur+d,false)});
+      else if(name==='k'){k=clamp(k+d,-30,30);renderK()}
+      else if(name==='xa'){xa=clamp(xa+d,MIN,MAX);renderX()}
+      else if(name==='xb'){xb=clamp(xb+d,MIN,MAX);renderX()}
+      else{arr=clamp(arr+d,MIN,MAX);renderArr()}
+    });
+$('go-a').onclick=()=>run(async()=>{
+  bub(null);const d0=cur,kk=k;$('res-a').innerHTML='';
+  await go(d0+kk);
+  $('res-a').innerHTML=`<div class="eq">${eq(d0)} + ${eq(kk)} = ${rs(d0+kk)}</div><p>Départ à l'étage ${rs(d0)}, ${verb(kk)} : on arrive à l'étage ${rs(d0+kk)}.</p>`;
+});
+$('go-e').onclick=()=>run(async()=>{
+  bub(null);const d0=cur,a=arr;$('res-e').innerHTML='';
+  await go(a);const df=a-d0;
+  $('res-e').innerHTML=`<div class="eq">${eq(a)} − ${eq(d0)} = ${rs(df)}</div>
+  <p class="rule">Soustraire, c'est ajouter l'opposé : ${eq(a)} + ${eq(-d0)} = ${rs(df)}</p>
+  <p>De l'étage ${rs(d0)} à l'étage ${rs(a)}, ${verb(df)}.</p>${xpBtn(a,d0)}`;
+});
+
+/* ================= calculer (saisie libre) ================= */
+function parse(str){
+  const s=str.replace(/[−–]/g,'-').replace(/\s+/g,'');let i=0;const ex=[];
+  const num=()=>{const j=i;while(i<s.length&&/\d/.test(s[i]))i++;if(i===j)throw 0;return parseInt(s.slice(j,i),10)};
+  const sign=()=>{if(s[i]==='+'||s[i]==='-'){const g=s[i]==='-'?-1:1;i++;return g}return 1};
+  const term=(first,op)=>{
+    if(s[i]==='('){i++;const v=sign()*num();if(s[i]!==')')throw 0;i++;return T(v,true,op)}
+    return first?T(sign()*num()):T(num(),false,op)};
+  if(!s)throw 0;
+  ex.push(term(true,null));
+  while(i<s.length){const c=s[i];if(c!=='+'&&c!=='-')throw 0;i++;ex.push(term(false,c==='+'?'+':'−'))}
+  if(ex.length>8)throw 0;
+  return ex;
+}
+['−2 + 12','8 − 13','(−3) + (−2)','(+3) − (−4)','−3 + 8 − 6','5 − (−4) + (−9)'].forEach(x=>{
+  const b=document.createElement('button');b.type='button';b.textContent=x;
+  b.onclick=()=>{$('cx').value=x;calc()};$('cx-ex').appendChild(b)});
+function calc(){
+  let ex;$('cx-w').textContent='';
+  try{ex=parse($('cx').value)}catch(e){$('cx-w').textContent='Écriture non reconnue. Exemples : −2 + 12 − 5 ou (−3) − (−4).';return}
+  const out=$('cx-out'),p=parts(ex);
+  out.innerHTML=`<div class="stmt">${exHTML(ex)} <span class="op">=</span> <span class="slot">?</span></div>`;
+  if(!okEx(ex)){$('cx-w').textContent=`Ce calcul sort de l'immeuble (de ${sgn(MIN)} à ${sgn(MAX)}) : résultat sans animation.`;
+    out.innerHTML=`<div class="fb">${corrEx(ex)}</div>`;return}
+  run(async()=>{bub(null);await playEx(ex,out);
+    out.innerHTML=`<div class="stmt">${exHTML(ex)} <span class="op">=</span> ${rs(p[p.length-1])}</div><div class="fb">${corrEx(ex)}${ex.length===2&&ex[1].op==='−'&&inB(ex[0].v)&&inB(ex[1].v)?xpBtn(ex[0].v,ex[1].v):''}</div>`});
+}
+$('f-calc').addEventListener('submit',e=>{e.preventDefault();calc()});
+
+/* ================= exercices ================= */
+const N=10;let ser=null,locked=false;
+function view(v){for(const x of ['lvl','run','end'])$('v-'+x).hidden=x!==v}
+function renderLevels(){
+  $('lvls').innerHTML=LV.map(l=>{const b=getBest(l.id);
+    return `<button class="lvl" data-l="${l.id}"><span class="tag">${l.tag}</span><span class="lx">${l.x}</span><b>${l.t}</b><span class="ld">${l.d}</span><span class="best">${b?`Meilleur score : ${b} / ${N}`:''}</span></button>`}).join('');
+}
+$('lvls').addEventListener('click',e=>{const b=e.target.closest('.lvl');if(b)start(b.dataset.l)});
+function start(id){ser={id,qs:series(id,N),i:0,res:[]};view('run');renderRun()}
+function dots(){$('dots').innerHTML=ser.qs.map((_,j)=>`<span class="dot ${j<ser.res.length?(ser.res[j].ok?'g':'r'):j===ser.i?'c':''}"></span>`).join('')}
+function renderRun(){
+  const q=ser.qs[ser.i];locked=false;bub(null);
+  $('run-t').textContent=LVid[ser.id].t;$('run-n').textContent=`Question ${ser.i+1} sur ${N}`;dots();
+  $('consigne').textContent=q.consigne;$('stmt').innerHTML=q.stmt();
+  const c=q.kind==='cmp';$('f-num').hidden=c;$('pad').hidden=c;$('cpad').hidden=!c;
+  $('inp').value='';$('fb').classList.remove('ok','rv');$('fbp').innerHTML=`<p class="wait">${c?'Choisis le bon symbole.':'Tape la réponse puis valide.'}</p>`;
+  $('see').disabled=true;$('nxt').hidden=true;
+}
+function slotSet(t,c=''){const sl=$('stmt').querySelector('.slot');sl.innerHTML=t;sl.className='slot '+c}
+function typed(){const v=$('inp').value.replace(/-/g,'−').replace(/[^0-9+−]/g,'');$('inp').value=v;slotSet(v||'?')}
+$('inp').addEventListener('input',typed);
+const PAD=['7','8','9','⌫','4','5','6','−','1','2','3','+','0','C','OK'];
+$('pad').innerHTML=PAD.map(x=>`<button type="button" data-k="${x}" class="${x==='OK'?'val':''}" aria-label="${x==='⌫'?'Effacer':x==='C'?'Tout effacer':x}">${x==='OK'?'Valider':x}</button>`).join('');
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||locked)return;const x=b.dataset.k,inp=$('inp');
+  if(x==='OK')return answer();
+  if(x==='⌫')inp.value=inp.value.slice(0,-1);else if(x==='C')inp.value='';else inp.value+=x;typed()});
+$('f-num').addEventListener('submit',e=>{e.preventDefault();answer()});
+$('cpad').addEventListener('click',e=>{const b=e.target.closest('button');if(b)answer(b.dataset.c)});
+document.addEventListener('keydown',e=>{
+  if($('t-exo').hidden||$('v-run').hidden||locked||!ser||document.querySelector('.sk-ov'))return;
+  if(ser.qs[ser.i].kind==='cmp'&&['<','>','='].includes(e.key)){e.preventDefault();answer(e.key)}
+});
+function answer(c){
+  if(locked||!ser)return;const q=ser.qs[ser.i];let given,ok;
+  if(q.kind==='cmp'){if(!c)return;given=esc(c);ok=c===q.ans}
+  else{const v=$('inp').value.replace(/−/g,'-');
+    if(!/^[+-]?\d+$/.test(v)){$('fbp').innerHTML='<p class="wait">Écris un nombre entier, par exemple −3 ou +5.</p>';return}
+    const n=parseInt(v,10);ok=n===q.ans;given=q.kind==='miss'?par(n):sgn(n)}
+  locked=true;ser.res.push({q,given,ok});
+  slotSet(given,ok?'okv':'kov');dots();
+  $('fb').classList.toggle('ok',ok);$('fb').classList.toggle('rv',!ok);
+  $('fbp').innerHTML=`<p class="verdict ${ok?'ok':'ko'}">${ok?pick(['Bravo !','Exact !','Parfait !','Très bien !']):'Pas tout à fait…'}</p>${ok?'':`<p>Tu as répondu ${given}. La bonne réponse :</p>`}${q.corr()}`;
+  // phrase d'encouragement : réussite ici (#fb.ok, ignoré par le suivi du kit), erreur ajoutée par le kit après #fbp
+  if(ok&&window.SigmaKit&&SigmaKit.encourage)SigmaKit.encourage(true,{after:$('fbp')});
+  $('see').disabled=false;$('nxt').hidden=false;
+  $('nxt').textContent=ser.i===N-1?'Voir le bilan →':'Question suivante →';$('nxt').focus();
+}
+$('see').onclick=()=>run(async()=>{bub(null);await ser.qs[ser.i].play($('stmt'))});
+$('nxt').onclick=()=>{ser.i++;if(ser.i>=N)renderEnd();else renderRun()};
+$('quit').onclick=()=>{renderLevels();view('lvl')};
+function renderEnd(){
+  view('end');const sc=ser.res.filter(r=>r.ok).length;setBest(ser.id,sc);
+  $('end-s').innerHTML=`${sc}<small> / ${N}</small>`;
+  $('end-m').textContent=sc===N?'Sans faute, bravo !':sc>=8?'Excellent travail !':sc>=6?'Bien, encore un petit effort.':sc>=4?'Ça vient : on recommence ?':'On s\'entraîne encore avec l\'ascenseur.';
+  $('end-l').textContent=`Niveau : ${LVid[ser.id].t}`;
+  $('end-t').innerHTML=ser.res.map((r,j)=>`<tr data-j="${j}"><td>${j+1}</td><td>${r.q.stmt('<span class="slot">…</span>')}</td><td class="${r.ok?'ok-c':'ko-c'}">${r.given}</td><td>${r.q.ansTxt}</td><td class="${r.ok?'ok-c':'ko-c'}">${r.ok?'✓':'✗'}</td></tr>`).join('');
+  // écran commun Sigma Arcade (le bilan détaillé reste affiché dessous)
+  const li=LV.findIndex(l=>l.id===ser.id);
+  if(window.SigmaKit)SigmaKit.levelComplete({level:li+1,score:sc,total:N}).then(v=>{
+    if(v==='next'&&LV[li+1])start(LV[li+1].id);else if(v==='replay')start(LV[li].id)});
+}
+$('end-t').addEventListener('click',e=>{const tr=e.target.closest('tr');if(tr)run(async()=>{bub(null);await ser.qs[+tr.dataset.j].play(tr)})});
+$('again').onclick=()=>start(ser.id);
+$('back').onclick=()=>{renderLevels();view('lvl')};
+
+/* ================= au tableau ================= */
+let tb={id:'mix',qs:[],rev:false,on:-1};
+$('tb-l').innerHTML=LV.filter(l=>G[l.id]).map(l=>`<button type="button" data-l="${l.id}">${l.t}</button>`).join('');
+$('tb-l').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tb.id=b.dataset.l;newBoard()}});
+function newBoard(){tb.qs=series(tb.id,8);tb.rev=false;tb.on=-1;drawBoard()}
+function drawBoard(){
+  for(const b of $('tb-l').children)b.classList.toggle('on',b.dataset.l===tb.id);
+  $('tb-r').textContent=tb.rev?'Masquer les réponses':'Afficher les réponses';
+  $('tb-g').innerHTML=tb.qs.map((q,j)=>`<button type="button" class="tcard${j===tb.on?' on':''}" data-j="${j}"><span class="tl">${'abcdefgh'[j]})</span><span>${q.stmt(tb.rev?`<span class="slot rv">${q.ansTxt}</span>`:'<span class="slot">…</span>')}</span></button>`).join('');
+}
+$('tb-r').onclick=()=>{tb.rev=!tb.rev;drawBoard()};
+$('tb-n').onclick=newBoard;
+$('tb-g').addEventListener('click',e=>{const c=e.target.closest('.tcard');if(!c)return;
+  tb.on=+c.dataset.j;drawBoard();const card=$('tb-g').children[tb.on];
+  run(async()=>{bub(null);await tb.qs[tb.on].play(card)})});
+
+/* ================= explication pas à pas d'une soustraction ================= */
+const mid=f=>yTop(f)+FH/2;
+function marks(d,a){
+  for(const [r,t,f] of [['mD','tD',d],['mA','tA',a]]){
+    const on=f!=null;$(r).classList.toggle('on',on);$(t).classList.toggle('on',on);
+    if(on){$(r).setAttribute('y',yTop(f)+1);$(t).setAttribute('y',yTop(f)+FH/2+4)}
+  }
+}
+function meas(d,a){
+  const g=$('meas');if(d==null||d===a){g.classList.remove('on');return}
+  const l=g.querySelector('line'),y1=mid(d),y2=mid(a)+(a>d?4:-4);
+  l.setAttribute('y1',y1);l.setAttribute('y2',y2);
+  const ym=(mid(d)+mid(a))/2;g.querySelector('rect').setAttribute('y',ym-10);
+  g.querySelector('text').setAttribute('y',ym+4.3);g.querySelector('text').textContent=sgn(a-d);
+  g.classList.add('on');
+}
+function clearMarks(){marks(null,null);meas(null)}
+function explainSub(a,b){
+  const r=a-b,n=Math.abs(b),cap=s=>s[0].toUpperCase()+s.slice(1);
+  const st=[
+    {t:`<b>Le sens du calcul.</b> ${eq(a)} − ${eq(b)}, c'est l'écart entre deux étages : <b>arrivée − départ</b>. L'arrivée est l'étage ${rs(a)}, le départ est l'étage ${rs(b)}.`,
+     act:async()=>{clearMarks();marks(b,a);await go(b,false)}},
+    {t:`<b>On compte le trajet.</b> On part de l'étage ${rs(b)} et on va jusqu'à l'étage ${rs(a)} en comptant les étages.`,
+     act:async()=>{await go(a);meas(b,a)}},
+    {t:`<b>Le résultat.</b> ${cap(verb(r))}, donc le déplacement vaut ${rs(r)} :<div class="eq-s">${eq(a)} − ${eq(b)} = ${rs(r)}</div>`},
+    {t:`<b>On vérifie par l'addition.</b> On part de ${rs(b)}, on ajoute ${eq(r)}, et on arrive bien à ${rs(a)} :<div class="eq-s">${eq(b)} + ${eq(r)} = ${rs(a)}</div>`,
+     act:async()=>{bub(null);await go(b,false);await pause(450);await go(a)}}
+  ];
+  if(b!==0)st.push({
+    t:`<b>Une autre façon de voir.</b> Ajouter ${eq(b)}, c'est ${b<0?'descendre':'monter'} de ${pl(n,'étage')}. Soustraire ${eq(b)}, c'est faire <b>le mouvement inverse</b> : ${b<0?'monter':'descendre'} de ${pl(n,'étage')}. On part de ${rs(a)} et on arrive à ${rs(r)}.${inB(r)?'':' <i>(Ce trajet sortirait de l\'immeuble : on le fait de tête.)</i>'}`,
+    act:async()=>{clearMarks();bub(null);if(!inB(r))return;marks(a,r);await go(a,false);await pause(450);await go(r);meas(a,r)}});
+  st.push({t:`<b>La règle.</b> Soustraire un nombre, c'est ajouter son opposé :<div class="eq-s">${eq(a)} − ${eq(b)} = ${eq(a)} + ${eq(-b)} = ${rs(r)}</div>`});
+  return st;
+}
+function explainer(root,steps){
+  let i=-1;
+  root.innerHTML=`<div class="xp"><div class="xp-top"><b>Explication pas à pas</b><span class="ktxt xp-n"></span></div>
+  <div class="xp-body"></div>
+  <div class="btns ctl"><button class="btn or xp-next" type="button">Commencer ▶</button><button class="btn gh xp-re" type="button">Recommencer</button></div></div>`;
+  const body=root.querySelector('.xp-body'),nx=root.querySelector('.xp-next');
+  const draw=()=>{
+    body.innerHTML=steps.slice(0,i+1).map((s,j)=>`<div class="xp-step${j===i?' cur':''}"><span class="xp-num">${j+1}</span><div class="xp-t">${s.t}</div></div>`).join('');
+    root.querySelector('.xp-n').textContent=i<0?`${steps.length} étapes`:`Étape ${i+1} sur ${steps.length}`;
+    nx.textContent=i<0?'Commencer ▶':i===steps.length-1?'Terminé':'Étape suivante ▶';nx.disabled=i===steps.length-1;
+  };
+  nx.onclick=()=>run(async()=>{if(i>=steps.length-1)return;i++;draw();if(steps[i].act)await steps[i].act()});
+  root.querySelector('.xp-re').onclick=()=>{if(busy)return;i=-1;clearMarks();bub(null);draw()};
+  draw();
+}
+// bouton « Comprendre pas à pas » placé dans les corrections
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.xp-open');if(!b||busy)return;
+  const box=b.nextElementSibling;b.remove();explainer(box,explainSub(+b.dataset.a,+b.dataset.b));
+});
+const xpBtn=(a,b)=>`<button class="btn gh xp-open ctl" type="button" data-a="${a}" data-b="${b}">Comprendre pas à pas</button><div></div>`;
+
+// onglet « Pourquoi − (−) ? »
+let xa=-3,xb=-6;
+function renderX(){
+  $('xa-v').textContent=sgn(xa);$('xb-v').textContent=sgn(xb);
+  $('xc').innerHTML=`${eq(xa)} <span class="op">−</span> ${eq(xb)} <span class="op">=</span> <span class="slot">?</span>`;
+  clearMarks();explainer($('xp-c'),explainSub(xa,xb));
+}
+[[-3,-6],[2,-4],[-5,3],[5,8],[-2,-6],[-6,-3]].forEach(([a,b])=>{
+  const t=document.createElement('button');t.type='button';t.innerHTML=`${par(a)} − ${par(b)}`;
+  t.onclick=()=>{if(busy)return;xa=a;xb=b;renderX()};$('xc-ex').appendChild(t)});
+
+/* ================= ajustement automatique de la taille des calculs ================= */
+function fit(el){
+  el.style.fontSize='';if(!el.clientWidth)return;
+  let fs=parseFloat(getComputedStyle(el).fontSize);
+  while(el.scrollWidth>el.clientWidth+1&&fs>15){fs*=.93;el.style.fontSize=fs+'px'}
+}
+let fitQ=0;
+const fitAll=()=>{cancelAnimationFrame(fitQ);fitQ=requestAnimationFrame(()=>document.querySelectorAll('.stmt,.tcard,.eq-s,.eq,.bigcalc').forEach(fit))};
+new MutationObserver(fitAll).observe(document.querySelector('main section'),{childList:true,subtree:true});
+addEventListener('resize',fitAll);
+
+/* ================= onglets ================= */
+for(const b of document.querySelectorAll('[data-tab]'))
+  b.addEventListener('click',()=>{
+    for(const o of document.querySelectorAll('[data-tab]')){const on=o===b;o.setAttribute('aria-selected',on);$('t-'+o.dataset.tab).hidden=!on}
+    $('tgt').classList.toggle('on',b.dataset.tab==='ecart');
+    clearMarks();bub(null);fitAll();
+  });
+
+/* ================= PLATINE · défi pour aller vers la démonstration ================= */
+const PL=(()=>{
+const PN=12;
+const fm=n=>n<0?'−'+(-n):String(n);              // écriture simple : −3, 5
+const pp=n=>n<0?'(−'+(-n)+')':String(n);         // après un signe d'opération : (−3), 5
+const V=s=>`<i>${s}</i>`;
+const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const uniq=a=>new Set(a).size===a.length;
+const nb=s=>s.replace(/ × /g,' × ');
+const B=(ok,bad,chk)=>({ok,bad,chk:chk||null});
+const ea=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ---------- 1. textes à trous de démonstration ---------- */
+const TROUS=[
+()=>({id:'T1',title:'Pourquoi (−1) × (−1) = 1 ?',
+  html:`<p>On veut démontrer que (−1) × (−1) = 1, sans utiliser la règle des signes.</p><ol>
+<li>1 + (−1) = {0}, donc (−1) × (1 + (−1)) = (−1) × 0 = 0.</li>
+<li>Par {1}, (−1) × (1 + (−1)) = (−1) × 1 + (−1) × (−1) = {2} + (−1) × (−1).</li>
+<li>D'après 1. et 2., −1 + (−1) × (−1) = 0 : le nombre (−1) × (−1) est donc {3} de −1.</li>
+<li>Conclusion : (−1) × (−1) = {4}.</li></ol>`,
+  blanks:[B('0',['2','−2'],{v:'1+(-1)'}),B('distributivité',['la règle des signes','la priorité de la multiplication']),
+    B('−1',['1','0'],{v:'(-1)*1'}),B("l'opposé",["l'inverse",'le double']),B('1',['−1','0'],{v:'(-1)*(-1)'})],
+  explain:`On part d'un calcul sûr, 1 + (−1) = 0, puis on développe (−1) × (1 + (−1)) par distributivité : −1 + (−1) × (−1) = 0. Ajouté à −1, le nombre (−1) × (−1) donne 0 : c'est l'opposé de −1, donc 1. La règle des signes ne pouvait pas servir de justification : c'est justement elle qu'on démontre.`,
+  chk:{eqs:[['1+(-1)','0'],['(-1)*(1+(-1))','(-1)*1+(-1)*(-1)'],['-1+(-1)*(-1)','0'],['(-1)*(-1)','1']]}}),
+()=>{let n,m;do{n=ri(2,9);m=ri(2,9)}while(n===m);const p=n*m;
+  return{id:'T2',title:`Pourquoi (−${n}) × (−${m}) = ${p} ?`,
+  html:`<p>On admet que (−1) × (−1) = 1. On veut en déduire la valeur de (−${n}) × (−${m}).</p><ol>
+<li>−${n} = (−1) × ${n} et −${m} = (−1) × ${m}.</li>
+<li>Donc (−${n}) × (−${m}) = (−1) × ${n} × (−1) × ${m} = (−1) × (−1) × ${n} × ${m}, car dans un produit on peut {0}.</li>
+<li>Or (−1) × (−1) = {1}, donc (−${n}) × (−${m}) = 1 × ${n} × ${m} = {2}.</li></ol>`,
+  blanks:[B("changer l'ordre des facteurs",['supprimer les signes −','changer le signe de chaque facteur']),B('1',['−1','2'],{v:'(-1)*(-1)'}),
+    B(String(p),['−'+p,String(n+m)],{v:`(-${n})*(-${m})`})],
+  explain:`Chaque nombre négatif s'écrit (−1) × sa distance à zéro. Dans un produit, on peut changer l'ordre des facteurs : on regroupe les deux (−1), dont le produit vaut 1. Il reste ${n} × ${m} = ${p}. C'est la preuve que le produit de deux nombres négatifs est positif.`,
+  chk:{eqs:[[`-${n}`,`(-1)*${n}`],[`(-${n})*(-${m})`,`(-1)*${n}*(-1)*${m}`],[`(-1)*${n}*(-1)*${m}`,`(-1)*(-1)*${n}*${m}`],[`(-${n})*(-${m})`,`${p}`]]}}},
+()=>{const k=ri(2,15);
+  return{id:'T3',title:`L'opposé de l'opposé`,
+  html:`<p>Rappel : l'opposé d'un nombre ${V('a')}, noté −${V('a')}, est le nombre qui, ajouté à ${V('a')}, donne 0.</p><ol>
+<li>(−${k}) + ${k} = {0}.</li>
+<li>Donc ${k} est le nombre qui, ajouté à −${k}, donne 0 : ${k} est {1} de −${k}.</li>
+<li>L'opposé de −${k} se note −(−${k}). Conclusion : −(−${k}) = {2}.</li>
+<li>Le même raisonnement vaut pour tout nombre ${V('a')} : (−${V('a')}) + ${V('a')} = 0, donc −(−${V('a')}) = {3}.</li></ol>`,
+  blanks:[B('0',['−'+2*k,String(2*k)],{v:`(-${k})+${k}`}),B("l'opposé",["l'inverse",'le carré']),B(String(k),['−'+k,'0'],{v:`-(-${k})`}),B('a',['−a','0'],{sym_a:1})],
+  explain:`Pour savoir quel nombre est l'opposé de −${k}, on cherche le nombre qui, ajouté à −${k}, donne 0 : c'est ${k}. Donc −(−${k}) = ${k}, et plus généralement −(−${V('a')}) = ${V('a')} : l'opposé de l'opposé d'un nombre est ce nombre.`,
+  chk:{eqs:[[`(-${k})+${k}`,'0'],[`-(-${k})`,`${k}`],['(-a)+a','0'],['-(-a)','a']]}}},
+()=>{let a,b;do{a=nz(-9,9);b=nz(-9,9)}while(a===b||a+b===0);
+  return{id:'T4',title:`Soustraire, c'est ajouter l'opposé`,
+  html:`<p>Par définition, ${fm(a)} − ${pp(b)} est le nombre qu'il faut ajouter à ${pp(b)} pour obtenir ${fm(a)}. On veut démontrer que ce nombre est ${fm(a)} + ${pp(-b)}.</p><ol>
+<li>On essaie le nombre ${V('d')} = ${fm(a)} + {0}, c'est-à-dire ${fm(a)} plus l'opposé de ${pp(b)}.</li>
+<li>Alors ${pp(b)} + ${V('d')} = ${pp(b)} + ${pp(a)} + ${pp(-b)} = ${fm(a)} + (${fm(b)} + ${pp(-b)}) = ${fm(a)} + {1} = ${fm(a)}.</li>
+<li>Donc ${V('d')} est bien le nombre qu'il faut ajouter à ${pp(b)} pour obtenir ${fm(a)} : ${fm(a)} − ${pp(b)} = ${fm(a)} + ${pp(-b)} = {2}.</li></ol>`,
+  blanks:[B(pp(-b),[pp(b),pp(-a)],{v:`-(${b})`}),B('0',[fm(2*b),fm(-2*b)],{v:`(${b})+(${-b})`}),B(fm(a-b),[fm(a+b),fm(b-a)],{v:`(${a})-(${b})`})],
+  explain:`On vérifie que ${fm(a)} + ${pp(-b)} « répond à la question » : ajouté à ${pp(b)}, il donne ${fm(a)}, car ${pp(b)} et ${pp(-b)} sont opposés (leur somme est 0). C'est pourquoi soustraire un nombre revient à ajouter son opposé : ${fm(a)} − ${pp(b)} = ${fm(a)} + ${pp(-b)} = ${fm(a-b)}.`,
+  chk:{eqs:[[`(${b})+(${a})+(${-b})`,`(${a})+((${b})+(${-b}))`],[`(${b})+((${a})+(${-b}))`,`${a}`],[`(${a})-(${b})`,`(${a})+(${-b})`]]}}},
+()=>{for(;;){const n=ri(4,5),c=ri(1,n),ab=Array.from({length:n},()=>ri(2,n===5?4:5));if(Math.random()<.4)ab[ri(0,n-1)]=1;
+  if(ab.filter(x=>x===1).length>1)continue;
+  const neg=sh([...Array(n).keys()]).slice(0,c),vals=ab.map((x,i)=>neg.includes(i)?-x:x),P=vals.reduce((s,x)=>s*x,1);
+  const cs=[c-1,c+1,n].filter(x=>x>=0&&x!==c);const bc=[...new Set(cs)].slice(0,2);
+  const S=ab.reduce((s,x)=>s+x,0)*(P<0?-1:1);if(bc.length<2||!uniq([P,-P,S]))continue;
+  const L=vals.map(pp).join(' × ');
+  return{id:'T5',title:`Le signe d'un produit`,
+  html:`<p>On veut trouver le signe, puis la valeur, de ${V('P')} = ${L}.</p><ol>
+<li>Le produit de deux nombres négatifs est {0} : on regroupe donc les facteurs négatifs deux par deux. S'il en reste un seul, le produit est négatif.</li>
+<li>Nombre de facteurs négatifs de ${V('P')} : {1}.</li>
+<li>Ce nombre est {2}.</li>
+<li>Donc ${V('P')} = {3}.</li></ol>`,
+  blanks:[B('positif',['négatif','nul']),B(String(c),bc.map(String),{v:`nneg(${vals.join(',')})`}),B(c%2?'impair':'pair',[c%2?'pair':'impair'],{par:`nneg(${vals.join(',')})`}),
+    B(fm(P),[fm(-P),fm(S)],{v:`prod(${vals.join(',')})`})],
+  explain:`${V('P')} a ${c} facteur${c>1?'s':''} négatif${c>1?'s':''}. ${c%2?`C'est un nombre impair : après avoir formé les paires, il reste un facteur négatif seul, donc ${V('P')} est négatif.`:`C'est un nombre pair : tous les facteurs négatifs forment des paires de produit positif, donc ${V('P')} est positif.`} Le produit des distances à zéro vaut ${ab.join(' × ')} = ${Math.abs(P)}, donc ${V('P')} = ${fm(P)}.`,
+  chk:{eqs:[[`prod(${vals.join(',')})`,`${P}`]]}}}},
+()=>{const k=ri(3,9),K=k*k;
+  return{id:'T6',title:`(−${k})² et −${k}² : les parenthèses changent tout`,
+  html:`<p>On compare (−${k})² et −${k}².</p><ol>
+<li>(−${k})² = (−${k}) × (−${k}) = {0}, car le produit de deux nombres négatifs est positif.</li>
+<li>Dans −${k}², on calcule d'abord {1}, puis on prend l'opposé : −${k}² = −(${k} × ${k}) = {2}.</li>
+<li>Conclusion : (−${k})² {3} −${k}².</li></ol>`,
+  blanks:[B(String(K),['−'+K,'−'+2*k],{v:`(-${k})**2`}),B('la puissance',["l'opposé"]),B('−'+K,[String(K),'−'+2*k],{v:`-${k}**2`}),
+    B('>',['<','='],{sym:[`(-${k})**2`,`-${k}**2`]})],
+  explain:`Dans (−${k})², les parenthèses indiquent que c'est −${k} qui est élevé au carré : (−${k}) × (−${k}) = ${K}. Dans −${k}², la puissance est calculée avant l'opposé : −${k}² = −${K}. Comme ${K} &gt; −${K}, on a (−${k})² &gt; −${k}² (de même, (−3)⁴ = 81 mais −3⁴ = −81).`,
+  chk:{eqs:[[`(-${k})**2`,`(-${k})*(-${k})`],[`-${k}**2`,`-(${k}*${k})`]]}}},
+()=>{let a,b,c;do{a=ri(2,12);b=ri(1,9);c=ri(1,12)}while(b===c);const A=a-b+c;
+  return{id:'T7',title:`Un signe − devant une parenthèse`,
+  html:`<p>On veut calculer ${V('A')} = ${a} − (${b} − ${c}) en supprimant la parenthèse.</p><ol>
+<li>Soustraire un nombre, c'est ajouter son {0} : ${V('A')} = ${a} + [l'opposé de (${b} − ${c})].</li>
+<li>L'opposé de ${b} − ${c} est −${b} + ${c}, car (${b} − ${c}) + (−${b} + ${c}) = {1}.</li>
+<li>Donc ${V('A')} = ${a} − ${b} + ${c} = {2}.</li></ol>`,
+  blanks:[B('opposé',['inverse','double']),B('0',[fm(2*(b-c)),fm(2*(c-b))],{v:`(${b}-${c})+(-${b}+${c})`}),B(fm(A),[fm(a-b-c),fm(a+b-c)],{v:`${a}-(${b}-${c})`})],
+  explain:`Soustraire (${b} − ${c}), c'est ajouter son opposé −${b} + ${c} (leur somme est nulle). Un signe − devant une parenthèse change donc le signe de chaque terme : ${a} − (${b} − ${c}) = ${a} − ${b} + ${c} = ${fm(A)}. Vérification : ${b} − ${c} = ${fm(b-c)} et ${a} − ${pp(b-c)} = ${fm(A)}.`,
+  chk:{eqs:[[`${a}-(${b}-${c})`,`${a}-${b}+${c}`],[`${a}-(${b-c})`,`${A}`]]}}}
+];
+
+/* ---------- 2. étapes à remettre dans l'ordre ---------- */
+const ORDRE=[
+()=>({id:'O1',title:'Démontrer que (−1) × (−1) = 1',intro:'Remettre les étapes de la démonstration dans l\'ordre.',
+  steps:['On part de l\'égalité 1 + (−1) = 0.',
+    'On multiplie par (−1) : (−1) × (1 + (−1)) = (−1) × 0 = 0.',
+    'On développe par distributivité : (−1) × 1 + (−1) × (−1) = 0.',
+    'Comme (−1) × 1 = −1, on obtient : −1 + (−1) × (−1) = 0.',
+    'Donc (−1) × (−1) est l\'opposé de −1 : (−1) × (−1) = 1.'],
+  explain:'Chaque étape utilise la précédente : l\'égalité de départ, la multiplication par (−1), la distributivité, le calcul de (−1) × 1, puis la définition de l\'opposé.',
+  chk:{eqs:[['1+(-1)','0'],['(-1)*(1+(-1))','0'],['(-1)*1+(-1)*(-1)','0'],['-1+(-1)*(-1)','0'],['(-1)*(-1)','1']]}}),
+()=>{for(;;){const a=nz(-9,9),b=ri(2,6),c=ri(1,9),d=ri(1,9);if(c===d)continue;const r=c-d,p=b*r,R=a-p;
+  const st=[`${V('A')} = ${fm(a)} − ${b} × (${c} − ${d})`,`${V('A')} = ${fm(a)} − ${b} × ${pp(r)}`,`${V('A')} = ${fm(a)} − ${pp(p)}`,`${V('A')} = ${fm(a)} + ${pp(-p)}`,`${V('A')} = ${fm(R)}`];
+  if(!uniq(st))continue;
+  return{id:'O2',title:'Les priorités de calcul',intro:'Remettre les étapes du calcul dans l\'ordre où on les effectue.',steps:st,
+  explain:`D'abord la parenthèse (${c} − ${d} = ${fm(r)}), ensuite le produit (${b} × ${pp(r)} = ${fm(p)}), puis on remplace la soustraction par l'addition de l'opposé et on termine : ${V('A')} = ${fm(R)}.`,
+  chk:{chain:[`${a}-${b}*(${c}-${d})`,`${a}-${b}*(${r})`,`${a}-(${p})`,`${a}+(${-p})`,`${R}`]}}}},
+()=>({id:'O3',title:'Démontrer que −(−a) = a',intro:'Remettre les étapes de la démonstration dans l\'ordre.',
+  steps:[`Par définition de l'opposé de ${V('a')} : ${V('a')} + (−${V('a')}) = 0.`,
+    `On change l'ordre des termes : (−${V('a')}) + ${V('a')} = 0.`,
+    `Donc ${V('a')} est le nombre qui, ajouté à −${V('a')}, donne 0 : ${V('a')} est l'opposé de −${V('a')}.`,
+    `Or l'opposé de −${V('a')} se note −(−${V('a')}). Donc −(−${V('a')}) = ${V('a')}.`],
+  explain:`On part de la définition de l'opposé, on lit l'égalité « dans l'autre sens » ((−${V('a')}) + ${V('a')} = 0), ce qui montre que ${V('a')} est l'opposé de −${V('a')}, et on conclut avec la notation −(−${V('a')}).`,
+  chk:{eqs:[['a+(-a)','0'],['(-a)+a','0'],['-(-a)','a']]}}),
+()=>{for(;;){const n=4,c=ri(1,4),ab=Array.from({length:n},()=>ri(2,5)),neg=sh([0,1,2,3]).slice(0,c),vals=ab.map((x,i)=>neg.includes(i)?-x:x),P=vals.reduce((s,x)=>s*x,1);
+  const st=[`On compte les facteurs négatifs de ${V('P')} : il y en a ${c}.`,`${c} est un nombre ${c%2?'impair':'pair'}.`,`Donc ${V('P')} est ${P<0?'négatif':'positif'}.`,
+    `Avec ce signe et ${ab.join(' × ')} = ${Math.abs(P)}, on conclut : ${V('P')} = ${fm(P)}.`];
+  return{id:'O4',title:`Le signe de ${V('P')} = ${vals.map(pp).join(' × ')}`,intro:'Remettre les étapes du raisonnement dans l\'ordre.',steps:st,
+  explain:`On compte les facteurs négatifs, on regarde si ce nombre est pair ou impair, on en déduit le signe, puis on multiplie les distances à zéro : ${V('P')} = ${fm(P)}.`,
+  chk:{eqs:[[`prod(${vals.join(',')})`,`${P}`],[`nneg(${vals.join(',')})`,`${c}`]]}}}},
+()=>{for(;;){const k=ri(2,6),m=ri(2,9),K=k*k,M=m*k,R=-K-M;
+  const st=[`On remplace ${V('x')} par −${k} : ${V('E')} = −(−${k})² + ${m} × (−${k}).`,`On calcule d'abord la puissance, (−${k})² = ${K} : ${V('E')} = −${K} + ${m} × (−${k}).`,
+    `Puis le produit, ${m} × (−${k}) = −${M} : ${V('E')} = −${K} + (−${M}).`,`Enfin la somme : ${V('E')} = ${fm(R)}.`];
+  return{id:'O5',title:`Calculer ${V('E')} = −${V('x')}² + ${m}${V('x')} pour ${V('x')} = −${k}`,intro:'Remettre les étapes du calcul dans l\'ordre.',steps:st,
+  explain:`On remplace ${V('x')} par (−${k}) avec des parenthèses, puis on respecte les priorités : puissance, produit, somme. Attention : −(−${k})² = −${K}, car le carré se calcule avant l'opposé.`,
+  chk:{chain:[`-(-${k})**2+${m}*(-${k})`,`-${K}+${m}*(-${k})`,`-${K}+(-${M})`,`${R}`]}}}},
+()=>({id:'O6',title:'Démontrer que a − b et b − a sont opposés',intro:'Remettre les étapes de la démonstration dans l\'ordre.',
+  steps:[`Soustraire, c'est ajouter l'opposé : (${V('a')} − ${V('b')}) + (${V('b')} − ${V('a')}) = ${V('a')} + (−${V('b')}) + ${V('b')} + (−${V('a')}).`,
+    `On change l'ordre des termes : la somme vaut ${V('a')} + (−${V('a')}) + ${V('b')} + (−${V('b')}).`,
+    `Deux nombres opposés ont pour somme 0 : la somme vaut 0 + 0 = 0.`,
+    `La somme de ${V('a')} − ${V('b')} et de ${V('b')} − ${V('a')} est nulle : ces deux nombres sont opposés.`],
+  explain:`On écrit les soustractions comme des additions d'opposés, on regroupe chaque nombre avec son opposé, on obtient 0 et on conclut avec la définition de deux nombres opposés.`,
+  chk:{eqs:[['(a-b)+(b-a)','a+(-b)+b+(-a)'],['a+(-b)+b+(-a)','a+(-a)+b+(-b)'],['a+(-a)+b+(-b)','0']]}})
+];
+
+/* ---------- 3. trouver l'étape fausse et dire pourquoi ---------- */
+const FAUTE=[
+()=>{for(;;){const a=ri(2,9),b=-ri(2,9),c=ri(2,6);if(a+b===0)continue;
+  return{id:'F1',title:'Priorités de calcul',lines:[`${V('A')} = ${a} + ${pp(b)} × ${c}`,`${V('A')} = ${fm(a+b)} × ${c}`,`${V('A')} = ${fm((a+b)*c)}`],
+  asc:[`${a}+(${b})*${c}`,`(${a+b})*${c}`,`${(a+b)*c}`],wrong:1,
+  reason:{ok:`La multiplication est prioritaire : il fallait d'abord calculer ${pp(b)} × ${c} = ${fm(b*c)}.`,
+    bad:[`${pp(b)} × ${c} est positif : il fallait écrire ${a} + ${-b*c}.`,`${a} + ${pp(b)} vaut ${a-b} et non ${fm(a+b)}.`]},
+  explain:`On ne calcule pas de gauche à droite quand il y a une multiplication : ${V('A')} = ${a} + ${pp(b)} × ${c} = ${a} + ${pp(b*c)} = ${fm(a+b*c)}.`}}},
+()=>{const k=ri(3,9),m=ri(2,20),K=k*k;
+  return{id:'F2',title:`−${k}² ou (−${k})² ?`,lines:[`${V('B')} = −${k}² + ${m}`,`${V('B')} = −(${k} × ${k}) + ${m}`,`${V('B')} = ${K} + ${m}`,`${V('B')} = ${K+m}`],
+  asc:[`-${k}**2+${m}`,`-(${k}*${k})+${m}`,`${K}+${m}`,`${K+m}`],wrong:2,
+  reason:{ok:`−(${k} × ${k}) est l'opposé de ${K} : il fallait écrire −${K} + ${m}.`,
+    bad:[`${k}² = ${k} × 2 = ${2*k} : il fallait écrire −${2*k} + ${m}.`,`Il fallait d'abord calculer ${k}² + ${m}, puis prendre l'opposé.`]},
+  explain:`Dans −${k}², la puissance est prioritaire sur le signe − : −${k}² = −${K}. Donc ${V('B')} = −${K} + ${m} = ${fm(m-K)}. Seul (−${k})² vaut ${K}.`}},
+()=>{let a,b,c;do{a=ri(5,15);b=ri(2,9);c=ri(2,9)}while(b===c);
+  return{id:'F3',title:'Un signe − devant une parenthèse',lines:[`${V('D')} = ${a} − (${b} − ${c})`,`${V('D')} = ${a} − ${b} − ${c}`,`${V('D')} = ${fm(a-b)} − ${c}`,`${V('D')} = ${fm(a-b-c)}`],
+  asc:[`${a}-(${b}-${c})`,`${a}-${b}-${c}`,`${a-b}-${c}`,`${a-b-c}`],wrong:1,
+  reason:{ok:`Le signe − devant la parenthèse change le signe de chaque terme : il fallait écrire ${a} − ${b} + ${c}.`,
+    bad:[`Il fallait écrire ${a} + ${b} − ${c}.`,`Une parenthèse précédée d'un signe − se supprime sans rien changer : l'erreur est plus loin.`]},
+  explain:`Soustraire (${b} − ${c}), c'est ajouter son opposé −${b} + ${c} : ${V('D')} = ${a} − ${b} + ${c} = ${fm(a-b+c)}. Vérification : ${b} − ${c} = ${fm(b-c)} et ${a} − ${pp(b-c)} = ${fm(a-b+c)}.`}},
+()=>{const a=ri(2,12),b=ri(1,8),c=b+ri(1,9),r=b-c;
+  return{id:'F4',title:'Soustraire un nombre négatif',lines:[`${V('E')} = ${a} − (${b} − ${c})`,`${V('E')} = ${a} − ${pp(r)}`,`${V('E')} = ${a} − ${-r}`,`${V('E')} = ${fm(a+r)}`],
+  asc:[`${a}-(${b}-${c})`,`${a}-(${r})`,`${a}-${-r}`,`${a+r}`],wrong:2,
+  reason:{ok:`Soustraire ${pp(r)}, c'est ajouter son opposé ${-r} : il fallait écrire ${a} + ${-r}.`,
+    bad:[`${b} − ${c} vaut ${c-b} et non ${fm(r)}.`,`Il fallait calculer ${a} − ${b} en premier.`]},
+  explain:`La parenthèse se calcule d'abord (${b} − ${c} = ${fm(r)}), puis soustraire ${pp(r)} revient à ajouter ${-r} : ${V('E')} = ${a} + ${-r} = ${a-r}.`}},
+()=>{const x=ri(2,6),y=ri(2,6),z=ri(2,6),p=x*y,P=p*z;
+  return{id:'F5',title:'Le signe d\'un produit',lines:[`${V('F')} = (−${x}) × (−${y}) × (−${z})`,`${V('F')} = ${p} × (−${z})`,`${V('F')} = ${P}`],
+  asc:[`(-${x})*(-${y})*(-${z})`,`${p}*(-${z})`,`${P}`],wrong:2,
+  reason:{ok:`${p} × (−${z}) est le produit d'un nombre positif et d'un nombre négatif : il est négatif, il fallait écrire −${P}.`,
+    bad:[`(−${x}) × (−${y}) est négatif : il fallait écrire −${p} à la ligne précédente.`,`Il fallait additionner : ${p} + (−${z}).`]},
+  explain:`Il y a trois facteurs négatifs, un nombre impair : le produit est négatif. ${V('F')} = ${p} × (−${z}) = −${P}.`}},
+()=>{const k=ri(2,4),m=ri(1,30),C=k**3;
+  return{id:'F6',title:'Puissance d\'un nombre négatif',lines:[`${V('G')} = (−${k})³ + ${m}`,`${V('G')} = (−${k}) × (−${k}) × (−${k}) + ${m}`,`${V('G')} = ${C} + ${m}`,`${V('G')} = ${C+m}`],
+  asc:[`(-${k})**3+${m}`,`(-${k})*(-${k})*(-${k})+${m}`,`${C}+${m}`,`${C+m}`],wrong:2,
+  reason:{ok:`Trois facteurs négatifs, c'est un nombre impair : (−${k})³ = −${C}. Il fallait écrire −${C} + ${m}.`,
+    bad:[`(−${k})³ = (−${k}) × 3 = −${3*k} : il fallait écrire −${3*k} + ${m}.`,`Une puissance d'un nombre négatif est toujours positive : l'erreur est ailleurs.`]},
+  explain:`(−${k})³ = (−${k}) × (−${k}) × (−${k}) : trois facteurs négatifs, donc un résultat négatif, −${C}. Ainsi ${V('G')} = −${C} + ${m} = ${fm(m-C)}.`}},
+()=>{const a=ri(5,15),b=ri(2,9),c=ri(2,9);
+  return{id:'F7',title:'De gauche à droite',lines:[`${V('H')} = ${a} − ${b} + ${c}`,`${V('H')} = ${a} + (−${b}) + ${c}`,`${V('H')} = ${a} − ${b+c}`,`${V('H')} = ${fm(a-b-c)}`],
+  asc:[`${a}-${b}+${c}`,`${a}+(-${b})+${c}`,`${a}-${b+c}`,`${a-b-c}`],wrong:2,
+  reason:{ok:`On ne peut pas regrouper ${b} et ${c} : ${b} est soustrait, ${c} est ajouté. Il fallait calculer ${a} + (−${b}) = ${fm(a-b)}, puis ${fm(a-b)} + ${c}.`,
+    bad:[`L'addition est prioritaire sur la soustraction : cette ligne est juste, l'erreur est à la ligne 1.`,`${a} − ${b} + ${c} n'est pas égal à ${a} + (−${b}) + ${c} : l'erreur est à la ligne 1.`]},
+  explain:`Additions et soustractions se calculent de gauche à droite (ou en remplaçant chaque soustraction par l'addition de l'opposé) : ${V('H')} = ${fm(a-b)} + ${c} = ${fm(a-b+c)}.`}},
+()=>{let k,a,b;do{k=ri(2,5);a=ri(2,9);b=ri(2,9)}while(a===b);const A=k*a,Bv=k*b;
+  return{id:'F8',title:'Distributivité et signes',lines:[`${V('K')} = (−${k}) × (${a} − ${b})`,`${V('K')} = (−${k}) × ${a} − (−${k}) × ${b}`,`${V('K')} = (−${A}) − (−${Bv})`,`${V('K')} = (−${A}) − ${Bv}`,`${V('K')} = ${fm(-A-Bv)}`],
+  asc:[`(-${k})*(${a}-${b})`,`(-${k})*${a}-(-${k})*${b}`,`(-${A})-(-${Bv})`,`(-${A})-${Bv}`,`${-A-Bv}`],wrong:3,
+  reason:{ok:`Soustraire (−${Bv}), c'est ajouter son opposé ${Bv} : il fallait écrire (−${A}) + ${Bv}.`,
+    bad:[`(−${k}) × ${b} est positif : il fallait écrire ${Bv} à la ligne précédente.`,`La distributivité donne (−${k}) × ${a} − ${b} : l'erreur est à la ligne 1.`]},
+  explain:`La distributivité est bien appliquée, mais à la fin : (−${A}) − (−${Bv}) = (−${A}) + ${Bv} = ${fm(-A+Bv)}. Vérification : ${a} − ${b} = ${fm(a-b)} et (−${k}) × ${pp(a-b)} = ${fm(-k*(a-b))}.`}}
+];
+
+/* ---------- 4. QCM de raisonnement ---------- */
+// vrai / faux avec contre-exemple : k = 'vrai' (affirmation vraie), 'ce' (vrai contre-exemple), 'bogus' (exemple qui ne contredit rien), 'calc' (calcul faux)
+const VF=[
+()=>{const k=ri(2,9),j=ri(2,9);
+  return{id:'V1',prompt:`${V('a')} désigne un nombre relatif. Affirmation : « −${V('a')} est un nombre négatif ».`,
+  choices:[{t:`Vrai : à cause du signe −, le nombre −${V('a')} est toujours négatif.`,k:'vrai'},
+    {t:`Faux : pour ${V('a')} = −${k}, on a −${V('a')} = ${k}, qui est positif.`,k:'ce',vals:{a:-k},claims:[['-a',k]]},
+    {t:`Faux : pour ${V('a')} = ${j}, on a −${V('a')} = −${j}.`,k:'bogus',vals:{a:j},claims:[['-a',-j]]}],
+  explain:`Le signe − veut dire « l'opposé de », pas « négatif » : si ${V('a')} est négatif, −${V('a')} est positif. Un seul contre-exemple suffit à prouver qu'une affirmation est fausse : ${V('a')} = −${k}. L'exemple ${V('a')} = ${j} ne prouve rien, car il vérifie l'affirmation.`,
+  chk:{pred:'-a<0',vars:['a'],dom:'nz',truth:false}}},
+()=>{const A=ri(1,9),Bn=ri(1,9),A2=ri(2,9),B2=ri(1,A2-1);
+  return{id:'V2',prompt:`${V('a')} et ${V('b')} désignent des nombres relatifs. Affirmation : « ${V('a')} − ${V('b')} &lt; ${V('a')} ».`,
+  choices:[{t:`Vrai : quand on soustrait un nombre, le résultat diminue toujours.`,k:'vrai'},
+    {t:`Faux : pour ${V('a')} = ${A} et ${V('b')} = −${Bn}, ${V('a')} − ${V('b')} = ${A} − (−${Bn}) = ${A+Bn}, et ${A+Bn} &gt; ${A}.`,k:'ce',vals:{a:A,b:-Bn},claims:[['a-b',A+Bn]]},
+    {t:`Faux : pour ${V('a')} = ${A2} et ${V('b')} = ${B2}, ${V('a')} − ${V('b')} = ${A2-B2}, et ${A2-B2} &lt; ${A2}.`,k:'bogus',vals:{a:A2,b:B2},claims:[['a-b',A2-B2]]}],
+  explain:`Soustraire un nombre négatif revient à ajouter un nombre positif : le résultat augmente. Le contre-exemple ${V('b')} = −${Bn} suffit. L'autre exemple vérifie l'affirmation : il ne contredit rien.`,
+  chk:{pred:'a-b<a',vars:['a','b'],dom:'nz',truth:false}}},
+()=>{const x=ri(2,9),y=ri(2,9);
+  return{id:'V3',prompt:`${V('a')} et ${V('b')} désignent des nombres relatifs. Affirmation : « si ${V('a')} × ${V('b')} &gt; 0, alors ${V('a')} &gt; 0 et ${V('b')} &gt; 0 ».`,
+  choices:[{t:`Vrai : un produit positif ne peut venir que de deux nombres positifs.`,k:'vrai'},
+    {t:`Faux : pour ${V('a')} = −${x} et ${V('b')} = −${y}, ${V('a')} × ${V('b')} = ${x*y} &gt; 0, mais ${V('a')} &lt; 0.`,k:'ce',vals:{a:-x,b:-y},claims:[['a*b',x*y]]},
+    {t:`Faux : pour ${V('a')} = −${x} et ${V('b')} = ${y}, ${V('a')} × ${V('b')} = −${x*y} et ${V('a')} &lt; 0.`,k:'bogus',vals:{a:-x,b:y},claims:[['a*b',-x*y]]}],
+  explain:`Un contre-exemple doit vérifier la condition (« ${V('a')} × ${V('b')} &gt; 0 ») sans vérifier la conclusion. Avec ${V('a')} = −${x} et ${V('b')} = ${y}, le produit est négatif : la condition n'est pas remplie, l'exemple ne prouve rien. Deux nombres négatifs ont un produit positif : c'est le bon contre-exemple.`,
+  chk:{pred:'not(a*b>0) or (a>0 and b>0)',vars:['a','b'],dom:'nz',truth:false}}},
+()=>{const x=ri(5,12),y=ri(1,x-1),y2=ri(1,9);
+  return{id:'V4',prompt:`${V('a')} et ${V('b')} désignent des nombres relatifs. Affirmation : « si ${V('a')} + ${V('b')} &lt; 0, alors ${V('a')} &lt; 0 et ${V('b')} &lt; 0 ».`,
+  choices:[{t:`Vrai : une somme négative ne peut venir que de deux nombres négatifs.`,k:'vrai'},
+    {t:`Faux : pour ${V('a')} = −${x} et ${V('b')} = ${y}, ${V('a')} + ${V('b')} = ${fm(y-x)} &lt; 0, mais ${V('b')} &gt; 0.`,k:'ce',vals:{a:-x,b:y},claims:[['a+b',y-x]]},
+    {t:`Faux : pour ${V('a')} = −${x} et ${V('b')} = −${y2}, ${V('a')} + ${V('b')} = −${x+y2}.`,k:'bogus',vals:{a:-x,b:-y2},claims:[['a+b',-x-y2]]}],
+  explain:`Il suffit que le nombre négatif soit plus loin de zéro que le positif : (−${x}) + ${y} = ${fm(y-x)}. L'exemple avec deux nombres négatifs vérifie l'affirmation : ce n'est pas un contre-exemple.`,
+  chk:{pred:'not(a+b<0) or (a<0 and b<0)',vars:['a','b'],dom:'nz',truth:false}}},
+()=>{const k=ri(2,9);
+  return{id:'V5',prompt:`${V('a')} désigne un nombre relatif non nul. Affirmation : « ${V('a')}² est positif ».`,
+  choices:[{t:`Vrai : ${V('a')}² = ${V('a')} × ${V('a')} est le produit de deux facteurs de même signe, donc il est positif.`,k:'vrai'},
+    {t:`Faux : pour ${V('a')} = −${k}, ${V('a')}² = −${k}² = −${k*k}.`,k:'calc',vals:{a:-k},claims:[['a**2',-k*k]]},
+    {t:`Faux : pour ${V('a')} = −1, ${V('a')}² = −1.`,k:'calc',vals:{a:-1},claims:[['a**2',-1]]}],
+  explain:`Si ${V('a')} = −${k}, alors ${V('a')}² = (−${k})² = (−${k}) × (−${k}) = ${k*k} : il faut des parenthèses quand on remplace ${V('a')} par un nombre négatif. Les deux facteurs de ${V('a')} × ${V('a')} ont le même signe, donc le carré d'un nombre non nul est toujours positif.`,
+  chk:{pred:'a**2>0',vars:['a'],dom:'nz',truth:true}}},
+()=>{let x,y;do{x=nz(-9,9);y=nz(-9,9)}while(x>=y);
+  return{id:'V6',prompt:`${V('a')} et ${V('b')} désignent des nombres relatifs. Affirmation : « si ${V('a')} &lt; ${V('b')}, alors −${V('a')} &lt; −${V('b')} ».`,
+  choices:[{t:`Vrai : on a seulement changé les deux signes, l'ordre ne change pas.`,k:'vrai'},
+    {t:`Faux : pour ${V('a')} = ${fm(x)} et ${V('b')} = ${fm(y)}, on a ${V('a')} &lt; ${V('b')}, mais −${V('a')} = ${fm(-x)} et −${V('b')} = ${fm(-y)}, avec ${fm(-x)} &gt; ${fm(-y)}.`,k:'ce',vals:{a:x,b:y},claims:[['-a',-x],['-b',-y]]},
+    {t:`Faux : pour ${V('a')} = ${fm(y)} et ${V('b')} = ${fm(x)}, on a −${V('a')} = ${fm(-y)} et −${V('b')} = ${fm(-x)}.`,k:'bogus',vals:{a:y,b:x},claims:[['-a',-y],['-b',-x]]}],
+  explain:`Prendre l'opposé, c'est faire le symétrique par rapport à zéro : l'ordre est inversé. Si ${V('a')} &lt; ${V('b')}, alors −${V('a')} &gt; −${V('b')}. Dans le dernier choix, ${V('a')} &gt; ${V('b')} : la condition n'est pas remplie, ce n'est pas un contre-exemple.`,
+  chk:{pred:'not(a<b) or (-a<-b)',vars:['a','b'],dom:'nz',truth:false}}},
+()=>{const k=ri(2,9);
+  return{id:'V7',prompt:`${V('a')} désigne un nombre relatif. Affirmation : « (−${V('a')})² = ${V('a')}² ».`,
+  choices:[{t:`Vrai : (−${V('a')})² = (−${V('a')}) × (−${V('a')}) = ${V('a')} × ${V('a')} = ${V('a')}².`,k:'vrai'},
+    {t:`Faux : pour ${V('a')} = ${k}, (−${k})² = −${k*k}.`,k:'calc',vals:{a:k},claims:[['(-a)**2',-k*k]]},
+    {t:`Faux : pour ${V('a')} = −${k}, (−${V('a')})² = ${k*k} mais ${V('a')}² = −${k*k}.`,k:'calc',vals:{a:-k},claims:[['(-a)**2',k*k],['a**2',-k*k]]}],
+  explain:`−${V('a')} = (−1) × ${V('a')} et (−1) × (−1) = 1, donc (−${V('a')}) × (−${V('a')}) = ${V('a')} × ${V('a')} : (−${V('a')})² = ${V('a')}² pour tout nombre ${V('a')}. Par exemple (−${k})² = ${k*k} et ${k}² = ${k*k}. Les deux autres choix contiennent des erreurs de calcul.`,
+  chk:{pred:'(-a)**2==a**2',vars:['a'],dom:'nz',truth:true}}},
+()=>{const k=ri(2,9),K=k*k;
+  return{id:'V8',prompt:`${V('a')} désigne un nombre relatif non nul. Affirmation : « −${V('a')}² = (−${V('a')})² ».`,
+  choices:[{t:`Vrai : dans les deux cas, on élève −${V('a')} au carré.`,k:'vrai'},
+    {t:`Faux : pour ${V('a')} = ${k}, −${V('a')}² = −${K}, alors que (−${V('a')})² = ${K}.`,k:'ce',vals:{a:k},claims:[['-a**2',-K],['(-a)**2',K]]},
+    {t:`Faux : pour ${V('a')} = ${k}, −${V('a')}² = ${K}, alors que (−${V('a')})² = −${K}.`,k:'calc',vals:{a:k},claims:[['-a**2',K],['(-a)**2',-K]]}],
+  explain:`Dans −${V('a')}², la puissance est calculée avant l'opposé : −${V('a')}² = −(${V('a')} × ${V('a')}), un nombre négatif. Dans (−${V('a')})², c'est −${V('a')} qui est élevé au carré : le résultat est positif. Le dernier choix inverse les deux calculs.`,
+  chk:{pred:'-a**2==(-a)**2',vars:['a'],dom:'nz',truth:false}}},
+()=>{const x=ri(2,9),y=ri(2,9);
+  return{id:'V9',prompt:`Affirmation : « le produit d'un nombre positif non nul et d'un nombre négatif non nul est négatif ».`,
+  choices:[{t:`Vrai : si ${V('a')} &gt; 0 et ${V('b')} &lt; 0, alors ${V('a')} × ${V('b')} = −(${V('a')} × (−${V('b')})), l'opposé d'un produit de deux nombres positifs.`,k:'vrai'},
+    {t:`Faux : pour ${V('a')} = ${x} et ${V('b')} = −${y}, ${V('a')} × ${V('b')} = ${x*y}.`,k:'calc',vals:{a:x,b:-y},claims:[['a*b',x*y]]},
+    {t:`Faux : pour ${V('a')} = −${x} et ${V('b')} = −${y}, ${V('a')} × ${V('b')} = ${x*y}, qui est positif.`,k:'bogus',vals:{a:-x,b:-y},claims:[['a*b',x*y]]}],
+  explain:`${x} × (−${y}) = −${x*y} : un facteur négatif seul rend le produit négatif. Le dernier exemple utilise deux nombres négatifs : il ne respecte pas la condition, il ne prouve rien.`,
+  chk:{pred:'not(a>0 and b<0) or a*b<0',vars:['a','b'],dom:'nz',truth:true}}}
+];
+// toujours / parfois / jamais
+const TPJ=[
+()=>{const a=ri(2,9),b=ri(1,9),c=ri(1,9);
+  return{id:'P1',prompt:`${V('a')} et ${V('b')} sont des nombres relatifs non nuls. « ${V('a')} − ${V('b')} &lt; ${V('a')} » est vrai :`,ans:'Parfois',
+  explain:`Vrai si ${V('b')} &gt; 0 : ${a} − ${b} = ${fm(a-b)} &lt; ${a}. Faux si ${V('b')} &lt; 0 : ${a} − (−${c}) = ${a+c} &gt; ${a}. C'est donc parfois vrai, parfois faux.`,
+  chk:{pred:'a-b<a',vars:['a','b'],dom:'nz',tpj:'parfois'}}},
+()=>{const k=ri(2,9);
+  return{id:'P2',prompt:`${V('a')} est un nombre relatif. « (−${V('a')})² = ${V('a')}² » est vrai :`,ans:'Toujours',
+  explain:`(−${V('a')})² = (−${V('a')}) × (−${V('a')}) = ${V('a')} × ${V('a')} = ${V('a')}², quel que soit ${V('a')}. Par exemple, pour ${V('a')} = ${k} : (−${k})² = ${k*k} et ${k}² = ${k*k}.`,
+  chk:{pred:'(-a)**2==a**2',vars:['a'],dom:'all',tpj:'toujours'}}},
+()=>{const k=ri(2,9);
+  return{id:'P3',prompt:`${V('a')} est un nombre relatif non nul. « −${V('a')}² est positif » est vrai :`,ans:'Jamais',
+  explain:`${V('a')}² est positif (et non nul), donc son opposé −${V('a')}² est négatif. Par exemple −${k}² = −${k*k} et, pour ${V('a')} = −${k}, −(−${k})² = −${k*k}. Ce n'est jamais vrai.`,
+  chk:{pred:'-a**2>=0',vars:['a'],dom:'nz',tpj:'jamais'}}},
+()=>{const k=ri(2,9);
+  return{id:'P4',prompt:`${V('a')} est un nombre relatif non nul. « ${V('a')} × (−${V('a')}) est négatif » est vrai :`,ans:'Toujours',
+  explain:`${V('a')} et −${V('a')} sont de signes contraires : leur produit est négatif. Par exemple ${k} × (−${k}) = −${k*k} et (−${k}) × ${k} = −${k*k}.`,
+  chk:{pred:'a*(-a)<0',vars:['a'],dom:'nz',tpj:'toujours'}}},
+()=>{const k=ri(2,9),j=ri(2,9);
+  return{id:'P5',prompt:`${V('a')} est un nombre relatif non nul. « −${V('a')} &lt; ${V('a')} » est vrai :`,ans:'Parfois',
+  explain:`Vrai si ${V('a')} est positif : −${k} &lt; ${k}. Faux si ${V('a')} est négatif : pour ${V('a')} = −${j}, −${V('a')} = ${j} et ${j} &gt; −${j}.`,
+  chk:{pred:'-a<a',vars:['a'],dom:'nz',tpj:'parfois'}}},
+()=>{const e=2*ri(1,5),o=2*ri(1,5)+1;
+  return{id:'P6',prompt:`${V('n')} est un nombre entier naturel non nul. « (−1)<sup>${V('n')}</sup> = 1 » est vrai :`,ans:'Parfois',
+  explain:`(−1)<sup>${V('n')}</sup> est un produit de ${V('n')} facteurs égaux à −1. Si ${V('n')} est pair, il est positif : (−1)<sup>${e}</sup> = 1. Si ${V('n')} est impair, il est négatif : (−1)<sup>${o}</sup> = −1.`,
+  chk:{pred:'(-1)**n==1',vars:['n'],dom:'n',tpj:'parfois',eqs:[[`(-1)**${e}`,'1'],[`(-1)**${o}`,'-1']]}}},
+()=>{const a=ri(2,9),b=ri(1,a-1);
+  return{id:'P7',prompt:`${V('a')} et ${V('b')} sont deux nombres relatifs différents. « ${V('a')} − ${V('b')} = ${V('b')} − ${V('a')} » est vrai :`,ans:'Jamais',
+  explain:`${V('a')} − ${V('b')} et ${V('b')} − ${V('a')} sont opposés. Deux nombres opposés ne sont égaux que s'ils valent 0, c'est-à-dire si ${V('a')} = ${V('b')}, ce qui est exclu. Par exemple ${a} − ${b} = ${a-b} et ${b} − ${a} = ${fm(b-a)}.`,
+  chk:{pred:'a-b==b-a',vars:['a','b'],dom:'distinct',tpj:'jamais'}}},
+()=>{const a=ri(2,9),b=nz(-9,9);
+  return{id:'P8',prompt:`${V('a')} et ${V('b')} sont des nombres relatifs. « ${V('a')} − ${V('b')} et ${V('b')} − ${V('a')} sont opposés » est vrai :`,ans:'Toujours',
+  explain:`(${V('a')} − ${V('b')}) + (${V('b')} − ${V('a')}) = ${V('a')} + (−${V('b')}) + ${V('b')} + (−${V('a')}) = 0 : leur somme est toujours nulle. Par exemple ${a} − ${pp(b)} = ${fm(a-b)} et ${fm(b)} − ${a} = ${fm(b-a)}.`,
+  chk:{pred:'(a-b)+(b-a)==0',vars:['a','b'],dom:'all',tpj:'toujours'}}},
+()=>{const x=ri(2,5),y=ri(2,5),z=ri(2,5);
+  return{id:'P9',prompt:`« Le produit de trois nombres négatifs non nuls est positif » est vrai :`,ans:'Jamais',
+  explain:`Trois facteurs négatifs, c'est un nombre impair : le produit est toujours négatif. Par exemple (−${x}) × (−${y}) × (−${z}) = ${x*y} × (−${z}) = −${x*y*z}.`,
+  chk:{pred:'a*b*c>0',vars:['a','b','c'],dom:'neg',tpj:'jamais',eqs:[[`(-${x})*(-${y})*(-${z})`,`${-x*y*z}`]]}}},
+()=>{const a=ri(2,9),b=ri(2,9);
+  return{id:'P10',prompt:`${V('a')} et ${V('b')} sont des nombres relatifs. « ${V('a')} − (−${V('b')}) = ${V('a')} + ${V('b')} » est vrai :`,ans:'Toujours',
+  explain:`Soustraire −${V('b')}, c'est ajouter son opposé, qui est ${V('b')} : ${V('a')} − (−${V('b')}) = ${V('a')} + ${V('b')}. Par exemple ${a} − (−${b}) = ${a+b}.`,
+  chk:{pred:'a-(-b)==a+b',vars:['a','b'],dom:'all',tpj:'toujours'}}}
+];
+// quelle règle justifie l'étape ?
+const RG={opp:`Soustraire un nombre, c'est ajouter son opposé.`,prio:`La multiplication est prioritaire sur l'addition et la soustraction.`,
+  dist:`La distributivité : ${V('k')} × (${V('a')} + ${V('b')}) = ${V('k')} × ${V('a')} + ${V('k')} × ${V('b')}.`,signe:`Le produit de deux nombres négatifs est positif.`,
+  oppopp:`L'opposé de l'opposé d'un nombre est ce nombre.`,paren:`Un signe − devant une parenthèse change le signe de chaque terme de la parenthèse.`,
+  puiss:`La puissance se calcule avant l'opposé : −${V('k')}² est l'opposé de ${V('k')}².`,pair:`Un produit qui a un nombre pair de facteurs négatifs est positif.`};
+const RGX={opp:['oppopp','paren'],oppopp:['opp','paren'],paren:['opp','oppopp'],prio:['puiss'],puiss:['prio'],signe:['pair'],pair:['signe'],dist:[]};
+const REGLE=[
+()=>{const x=ri(2,9),y=ri(2,9);return{id:'R1',r:'opp',l:`(−${x}) − (−${y})`,rr:`(−${x}) + ${y}`,chk:{eq:[`(-${x})-(-${y})`,`(-${x})+${y}`]}}},
+()=>{const c=ri(2,9),x=ri(2,9),y=ri(2,6);return{id:'R2',r:'prio',l:`${c} + (−${x}) × ${y}`,rr:`${c} + (−${x*y})`,chk:{eq:[`${c}+(-${x})*${y}`,`${c}+(-${x*y})`]}}},
+()=>{const k=ri(2,9),x=ri(2,9),y=ri(2,9);return{id:'R3',r:'dist',l:`(−${k}) × (${x} + ${y})`,rr:`(−${k}) × ${x} + (−${k}) × ${y}`,chk:{eq:[`(-${k})*(${x}+${y})`,`(-${k})*${x}+(-${k})*${y}`]}}},
+()=>{const x=ri(2,9),y=ri(2,9);return{id:'R4',r:'signe',l:`(−${x}) × (−${y})`,rr:`${x*y}`,chk:{eq:[`(-${x})*(-${y})`,`${x*y}`]}}},
+()=>{const c=ri(2,9),x=ri(2,9);return{id:'R5',r:'oppopp',l:`${c} × (−(−${x}))`,rr:`${c} × ${x}`,chk:{eq:[`${c}*(-(-${x}))`,`${c}*${x}`]}}},
+()=>{let c,x,y;do{c=ri(2,12);x=ri(2,9);y=ri(2,9)}while(x===y);return{id:'R6',r:'paren',l:`${c} − (${x} − ${y})`,rr:`${c} − ${x} + ${y}`,chk:{eq:[`${c}-(${x}-${y})`,`${c}-${x}+${y}`]}}},
+()=>{const k=ri(2,9),c=ri(2,20);return{id:'R7',r:'puiss',l:`−${k}² + ${c}`,rr:`−${k*k} + ${c}`,chk:{eq:[`-${k}**2+${c}`,`-${k*k}+${c}`]}}},
+()=>{const v=[ri(2,5),ri(2,5),ri(2,5),ri(2,5)];return{id:'R8',r:'pair',l:v.map(x=>`(−${x})`).join(' × '),rr:v.join(' × '),chk:{eq:[v.map(x=>`(-${x})`).join('*'),v.join('*')]}}}
+];
+
+const QCM_TAG={vf:'Vrai ou faux ?',tpj:'Toujours, parfois ou jamais ?',regle:'Quelle règle ?'};
+function mkVF(g){const q=g();const right=q.choices.findIndex(c=>c.k===(q.chk.truth?'vrai':'ce'));
+  return{kind:'qcm',sub:'vf',id:q.id,title:'Vrai ou faux ?',consigne:'Choisir la réponse correctement justifiée.',prompt:q.prompt,
+    choices:q.choices.map((c,i)=>({t:c.t,ok:i===right,k:c.k,vals:c.vals||null,claims:c.claims||null})),explain:q.explain,chk:q.chk}}
+function mkTPJ(g){const q=g();return{kind:'qcm',sub:'tpj',id:q.id,title:'Toujours, parfois ou jamais ?',consigne:'Choisir la bonne réponse.',prompt:q.prompt,
+  choices:['Toujours','Parfois','Jamais'].map(t=>({t,ok:t===q.ans})),fixed:true,explain:q.explain,chk:q.chk}}
+function mkRG(g){const q=g();const others=sh(Object.keys(RG).filter(k=>k!==q.r&&!RGX[q.r].includes(k))).slice(0,3);
+  return{kind:'qcm',sub:'regle',id:q.id,title:'Quelle règle justifie l\'étape ?',consigne:'Choisir la règle qui permet de passer de la première écriture à la seconde.',
+    prompt:`<div class="pl-eq"><span class="m">${q.l}</span> = <span class="m">${q.rr}</span></div>`,
+    choices:[{t:RG[q.r],ok:true,r:q.r}].concat(others.map(k=>({t:RG[k],ok:false,r:k}))),
+    explain:`Règle utilisée : ${RG[q.r]} On vérifie que les deux écritures sont égales : ${q.l} = ${q.rr}. Les autres règles ne décrivent pas la transformation effectuée.`,chk:q.chk,disp:[q.l,q.rr]}}
+
+/* ---------- tirage d'une partie de 12 questions ---------- */
+const PATTERN=['trous','vf','faute','ordre','tpj','trous','faute','regle','ordre','vf','trous','faute'];
+function gen(){
+  const bag={trous:sh([...TROUS]),ordre:sh([...ORDRE]),faute:sh([...FAUTE]),vf:sh([...VF]),tpj:sh([...TPJ]),regle:sh([...REGLE])};
+  return PATTERN.map(t=>{const g=bag[t].pop();
+    if(t==='vf')return mkVF(g);if(t==='tpj')return mkTPJ(g);if(t==='regle')return mkRG(g);
+    const q=g();q.kind=t;
+    if(t==='trous'){q.consigne='Compléter la démonstration : choisir la bonne réponse dans chaque case.'}
+    if(t==='ordre'){q.consigne=q.intro}
+    if(t==='faute'){q.consigne='Ce calcul contient une seule étape fausse. Trouver la ligne fausse, puis expliquer pourquoi.'}
+    return q});
+}
+
+const TAG={trous:'Démonstration à compléter',ordre:'Étapes à remettre dans l\'ordre',faute:'Trouver l\'étape fausse',qcm:''};
+let last=null;
+/* ---------- conversion au format de l'épreuve Platine du kit ---------- */
+const QTAG={vf:'Vrai ou faux ?',tpj:'Toujours, parfois ou jamais ?',regle:'Quelle règle justifie l\'étape ?'};
+function toKit(q){
+  const base={tag:q.kind==='qcm'?QTAG[q.sub]:TAG[q.kind],consigne:q.consigne,explain:nb(q.explain),id:q.id};
+  if(q.kind==='trous')return Object.assign(base,{type:'demo',title:nb(q.title||''),prompt:nb(q.html),blanks:q.blanks.map(b=>({ok:b.ok,bad:b.bad.slice()}))});
+  if(q.kind==='ordre')return Object.assign(base,{type:'ordre',title:nb(q.title||''),prompt:'',steps:q.steps.map(nb)});
+  if(q.kind==='faute')return Object.assign(base,{type:'faute',title:nb(q.title||''),prompt:'',lines:q.lines.map(nb),wrong:q.wrong,reasons:[q.reason.ok].concat(q.reason.bad).map(nb)});
+  const ch=q.fixed?q.choices:sh([...q.choices]);
+  return Object.assign(base,{type:'qcm',fixed:!!q.fixed,prompt:nb(q.prompt).replace(/class="pl-eq"/g,'class="sk-eq"'),choices:ch.map(c=>nb(c.t)),answer:ch.findIndex(c=>c.ok)});
+}
+function kit(){const qs=gen();last=qs;return qs.map(toKit)}
+return{gen,kit,toKit,PN,last:()=>last};
+})();
+window.__ascPlatine=PL.gen;window.__ascPlatineKit=PL.kit;window.__ascPlatineLast=PL.last;window.__ascPlatineToKit=PL.toKit;   // crochets de test
+
+/* ================= CLAVIER : en complément de la souris et du doigt (29/11) =================
+   Les touches n'agissent que si le jeu a le focus (clic dans le jeu ou Tab jusqu'à l'immeuble),
+   jamais quand un champ de saisie a le focus ni quand une fenêtre du kit (épreuve, bilan) est ouverte. */
+{
+const zone=document.querySelector('main.app'),side=document.querySelector('.side'),kbh=$('kbh');
+zone.tabIndex=-1;side.tabIndex=0;side.setAttribute('role','group');
+side.setAttribute('aria-label','Immeuble : avec le clavier, les flèches pilotent l\'ascenseur (aide sous les onglets)');
+$('v-run').tabIndex=-1;
+let engaged=false;
+const kbOn=()=>document.body.classList.contains('kbuse');
+const ovOpen=()=>!!document.querySelector('.sk-ov');
+document.addEventListener('pointerdown',e=>{document.body.classList.remove('kbuse');
+  const t=e.target;if(t.closest&&t.closest('.sk-ov'))return;engaged=!!(t.closest&&t.closest('main.app'))},true);
+document.addEventListener('focusin',e=>{const t=e.target;if(t.closest&&t.closest('.sk-ov'))return;engaged=zone.contains(t);help()});
+const typing=el=>!!el&&!!el.matches&&el.matches('input,textarea,select,[contenteditable]:not([contenteditable="false"])');
+const vis=el=>!!el&&el.offsetParent!==null&&!el.disabled;
+const tabNow=()=>{const b=document.querySelector('[data-tab][aria-selected="true"]');return b?b.dataset.tab:'explorer'};
+const exoView=()=>['lvl','run','end'].find(v=>!$('v-'+v).hidden);
+const fwd=k=>k==='ArrowRight'||k==='ArrowDown';
+function rove(box,d,sel='button'){const it=[...box.querySelectorAll(sel)].filter(vis);if(!it.length)return false;
+  const i=it.indexOf(document.activeElement),j=i<0?(d>0?0:it.length-1):(i+d+it.length)%it.length;it[j].focus();return true}
+// onglets à réglages : ← → choisissent le réglage, ↑ ↓ actionnent ses boutons + et −
+const FIELDS={ajouter:['dep','k'],ecart:['dep','arr'],comp:['xa','xb']},sel={ajouter:0,ecart:0,comp:0};
+const stepOf=t=>$('t-'+t).querySelector(`[data-step="${FIELDS[t][sel[t]]}"]`);
+function markSel(){for(const t in FIELDS)FIELDS[t].forEach((n,j)=>$('t-'+t).querySelector(`[data-step="${n}"]`).closest('.field').classList.toggle('kbsel',j===sel[t]))}
+// « Se repérer » : historique des trajets, pour annuler le dernier
+const hist=[];const keep=()=>{if(!busy){hist.push(cur);if(hist.length>60)hist.shift()}};
+$('up').addEventListener('click',()=>{if(cur<MAX)keep()},true);
+$('down').addEventListener('click',()=>{if(cur>MIN)keep()},true);
+$('rdc').addEventListener('click',()=>{if(cur!==0)keep()},true);
+svg.addEventListener('click',e=>{const r=e.target.closest('.row');if(r&&+r.dataset.f!==cur)keep()},true);
+grab.addEventListener('pointerdown',keep,true);
+function undo(){if(busy||!hist.length)return false;const f=hist.pop();run(async()=>{bub(null);await go(f)});return true}
+// cible du focus quand l'élément actif disparaît (question suivante, fenêtre refermée…)
+function target(){const t=tabNow();
+  if(t==='exo'){const v=exoView();if(v==='run')return $('v-run');if(v==='lvl')return $('lvls').querySelector('.lvl');if(v==='end')return $('again')}
+  return side}
+function refocus(){if(ovOpen())return;const a=document.activeElement;if(a&&a!==document.body&&zone.contains(a)&&vis(a))return;
+  const f=target();if(f)f.focus({preventScroll:!(f.id==='v-run')})}
+const later=()=>{if(kbOn())setTimeout(()=>{if(engaged)refocus();help()},30)};
+$('nxt').addEventListener('click',later);$('again').addEventListener('click',later);$('back').addEventListener('click',later);
+new MutationObserver(()=>{if(!ovOpen()&&kbOn()&&engaged)setTimeout(()=>{refocus();help()},150)}).observe(document.body,{childList:true});
+// petite aide, adaptée à l'écran en cours (masquée sur téléphone)
+const kb=s=>`<kbd>${s}</kbd>`;
+const UD=kb('↑')+' '+kb('↓'),LR=kb('←')+' '+kb('→'),AR=LR+' '+UD;
+function helpTxt(){const t=tabNow();
+  switch(t){
+  case'explorer':return`${kb('↑')} monter d'un étage · ${kb('↓')} descendre · ${kb('0')} retour au RDC · ${kb('⌫')} ou ${kb('Échap')} annuler le dernier trajet`;
+  case'ajouter':return`${LR} choisir le réglage (départ ou nombre ajouté) · ${UD} plus ou moins · ${kb('Entrée')} lancer l'ascenseur`;
+  case'ecart':return`${LR} choisir le réglage (départ ou arrivée) · ${UD} plus ou moins · ${kb('Entrée')} lancer l'ascenseur`;
+  case'comp':return`${LR} choisir le terme · ${UD} plus ou moins · ${kb('Entrée')} étape suivante · ${kb('Échap')} recommencer`;
+  case'calc':return`${kb('Tab')} jusqu'au champ, écris le calcul · ${kb('Entrée')} lancer l'ascenseur`;
+  case'tableau':return`${AR} choisir un calcul · ${kb('Entrée')} le jouer · ${kb('R')} réponses · ${kb('N')} nouvelle série`;
+  case'exo':{const v=exoView();
+    if(v==='lvl')return`${AR} choisir un niveau · ${kb('Entrée')} commencer · ${kb('1')} à ${kb('7')} niveau direct`;
+    if(v==='end')return`${kb('Entrée')} refaire une série · ${kb('Échap')} changer de niveau`;
+    if(locked)return`${kb('Entrée')} question suivante · ${kb('V')} voir avec l'ascenseur`;
+    if(ser&&ser.qs[ser.i].kind==='cmp')return`${kb('&lt;')} ${kb('=')} ${kb('&gt;')} répondre · ou ${LR} choisir le symbole et ${kb('Entrée')}`;
+    return`chiffres et ${kb('−')} écrire la réponse · ${UD} plus ou moins 1 · ${kb('⌫')} effacer · ${kb('Échap')} tout effacer · ${kb('Entrée')} valider`}}
+  return''}
+let hq=0;function help(){cancelAnimationFrame(hq);hq=requestAnimationFrame(()=>{const h=helpTxt();kbh.innerHTML=h?'Clavier : '+h:'';markSel()})}
+document.addEventListener('click',help);
+function act(e,a){
+  const k=e.key,t=tabNow();
+  // barre d'onglets : ← → passent d'un onglet à l'autre
+  if(a&&a.matches&&a.matches('[role="tab"]')&&(k==='ArrowLeft'||k==='ArrowRight')){
+    const tabs=[...document.querySelectorAll('[role="tab"]')],j=(tabs.indexOf(a)+(k==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+    tabs[j].focus();tabs[j].click();return true}
+  // Entrée et Espace sur un bouton : activation normale (sauf pavé du jeu et boutons − + des réglages : Entrée valide)
+  const onBtn=!!a&&!!a.matches&&a.matches('button,summary,a,[role="button"]');
+  if(k===' ')return false;
+  if(k==='Enter'&&onBtn&&!a.closest('#pad,.step'))return false;
+  if(e.shiftKey&&k.startsWith('Arrow'))return false;
+  if(t==='explorer'){
+    if(k==='ArrowUp'){$('up').click();return true}
+    if(k==='ArrowDown'){$('down').click();return true}
+    if(k==='0'||k==='Home'){$('rdc').click();return true}
+    if(k==='Backspace'||k==='Escape')return undo();
+    return false}
+  if(FIELDS[t]){
+    if(k==='ArrowLeft'||k==='ArrowRight'){sel[t]=k==='ArrowLeft'?0:1;markSel();return true}
+    if(k==='ArrowUp'||k==='ArrowDown'){if(!busy)stepOf(t).querySelector(`button[data-d="${k==='ArrowUp'?1:-1}"]`).click();return true}
+    if(k==='Enter'){const b=t==='ajouter'?$('go-a'):t==='ecart'?$('go-e'):$('xp-c').querySelector('.xp-next');if(b&&!b.disabled)b.click();return true}
+    if(t==='comp'&&(k==='Escape'||k==='Backspace')){const b=$('xp-c').querySelector('.xp-re');if(b&&!busy){b.click();return true}}
+    return false}
+  if(t==='calc'){if(k==='Enter'){calc();return true}return false}
+  if(t==='tableau'){
+    if(k.startsWith('Arrow'))return rove($('tb-g'),fwd(k)?1:-1,'.tcard');
+    if(k==='r'||k==='R'){$('tb-r').click();return true}
+    if(k==='n'||k==='N'){$('tb-n').click();return true}
+    return false}
+  if(t==='exo'){const v=exoView();
+    if(v==='lvl'){
+      if(/^[1-7]$/.test(k)&&LV[+k-1]){start(LV[+k-1].id);later();return true}
+      if(k.startsWith('Arrow'))return rove($('lvls'),fwd(k)?1:-1,'.lvl');
+      return false}
+    if(v==='end'){
+      if(k==='Enter'){$('again').click();return true}
+      if(k==='Escape'||k==='Backspace'){$('back').click();return true}
+      return false}
+    if(v==='run'&&ser){const q=ser.qs[ser.i],inp=$('inp');
+      if(k==='v'||k==='V'){if(!$('see').disabled)$('see').click();return true}
+      if(locked){if(k==='Enter'){$('nxt').click();return true}return false}
+      if(q.kind==='cmp'){if(k==='ArrowLeft'||k==='ArrowRight')return rove($('cpad'),k==='ArrowRight'?1:-1);return false}
+      if(/^[0-9]$/.test(k)||k==='-'||k==='−'||k==='+'){inp.value+=k;typed();return true}
+      if(k==='Backspace'){inp.value=inp.value.slice(0,-1);typed();return true}
+      if(k==='Escape'){inp.value='';typed();return true}
+      if(k==='ArrowUp'||k==='ArrowDown'){const s=inp.value.replace(/−/g,'-');let n=/^[+-]?\d+$/.test(s)?parseInt(s,10):0;
+        n+=k==='ArrowUp'?1:-1;inp.value=n<0?'−'+(-n):String(n);typed();return true}
+      if(k==='Enter'){answer();return true}
+      return false}
+  }
+  return false;
+}
+document.addEventListener('keydown',e=>{
+  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+  document.body.classList.add('kbuse');
+  if(ovOpen())return;
+  const a=document.activeElement,inZone=!!a&&a!==document.body&&zone.contains(a);
+  if(!inZone&&!(engaged&&(!a||a===document.body)))return;
+  if(typing(a))return;
+  if(act(e,a)){e.preventDefault();if(!inZone)refocus();help()}
+});
+markSel();help();
+window.__ascKb={get engaged(){return engaged},state:()=>({tab:tabNow(),view:exoView(),cur,busy,locked,hist:hist.length})};
+}
+place(0);show();renderK();renderArr();renderLevels();newBoard();renderX();
+// accès direct pour le professeur : ?niveau=1 à 7 ; ?niveau=platine (ou 8) ouvre l'épreuve Platine du kit
+{const qv=(new URLSearchParams(location.search).get('niveau')||'').toLowerCase().trim();
+ if(qv==='platine'||qv==='8'){try{history.replaceState(null,'',location.pathname+'?epreuve=platine'+location.hash)}catch(e){}}
+ else{const lv=/^[1-7]$/.test(qv)?LV[+qv-1]:LV.find(l=>l.id===qv);
+ if(lv){document.querySelector('[data-tab="exo"]').click();start(lv.id);requestAnimationFrame(()=>$('t-exo').scrollIntoView({block:'start'}))}}}
+}
+</script>
+
+<script>window.SIGMA_MUSIC_STYLE='aventure'</script>
+<script src="/jeux/commun/sigma-music.js?v=2"></script>
+<script src="/jeux/commun/sigma-kit.js?v=3"></script>
+<script>
+/* ===== Sigma Arcade : niveaux et Épreuve finale de l'ascenseur ===== */
+(function(){
+const P=n=>n<0?'−'+(-n):String(n), S=n=>n>0?'+'+n:P(n), Q=n=>'('+S(n)+')';
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const nz=(a,b)=>{let v;do{v=ri(a,b)}while(v===0);return v};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a};
+const A=Math.abs;
+// réponses acceptées : nombre seul (avec ou sans « + ») et, si demandé, entre parenthèses
+const AN=n=>n<0?['−'+(-n),'-'+(-n)]:n>0?[String(n),'+'+n]:['0'];
+const AP=n=>AN(n).concat(n<0?['('+P(n)+')']:['(+'+n+')','('+n+')']);
+function mk(level,prompt,right,wrongs,explain){
+  const seen=new Set([right]),w=[];
+  for(const x of wrongs)if(x!=null&&!seen.has(x)){seen.add(x);w.push(x)}
+  if(w.length<2)return null;
+  return{type:'qcm',level,prompt,choices:[right].concat(w.slice(0,3)),answer:0,explain};
+}
+const tr=(level,prompt,blanks,explain)=>({type:'trous',level,prompt,blanks,explain});
+const mv=(d)=>d>0?'monter de '+d:'descendre de '+(-d);
+
+/* 1. Écriture simplifiée : −2 + 12, 10 − 15 */
+function simple(m=15){for(;;){const a=nz(-m,m),b=ri(2,m),op=pick(['+','−']),r=op==='+'?a+b:a-b;
+  if((a<0||r<0)&&r!==0&&A(r)<=20)return{a,b,op,r,e:`${P(a)} ${op} ${b}`,
+    ex:`${P(a)} ${op} ${b} : en partant de ${P(a)}, ${op==='+'?'monter':'descendre'} de ${b} mène à ${P(r)}.`}}}
+const L1={
+  qcm(){const q=simple(),w=q.op==='+'?q.a-q.b:q.a+q.b;
+    return mk(1,`Calculer : ${q.e}`,P(q.r),[P(-q.r),P(w),P(-w)],q.ex)},
+  trous(){const q=simple();return tr(1,`${q.e} = {0}`,[{answers:AN(q.r),size:4}],q.ex)}
+};
+
+/* 2. Somme de deux relatifs : (−3) + (+5) */
+function somme(m=12){for(;;){const a=nz(-m,m),b=nz(-m,m),r=a+b;
+  if((a<0||b<0)&&r!==0)return{a,b,r,e:`${Q(a)} + ${Q(b)}`,
+    ex:(a<0)===(b<0)
+      ?`Même signe : on garde le signe et on ajoute les distances à zéro (${A(a)} + ${A(b)} = ${A(r)}), donc ${Q(a)} + ${Q(b)} = ${P(r)}.`
+      :`Signes contraires : on soustrait les distances à zéro (${Math.max(A(a),A(b))} − ${Math.min(A(a),A(b))} = ${A(r)}) et on garde le signe de celui qui est le plus loin de zéro, donc ${Q(a)} + ${Q(b)} = ${P(r)}.`}}}
+const L2={
+  qcm(){const q=somme();return mk(2,`Calculer : ${q.e}`,P(q.r),[P(-q.r),P(q.a-q.b),P(q.b-q.a)],q.ex)},
+  trous(){const q=somme();return tr(2,`${q.e} = {0}`,[{answers:AN(q.r),size:4}],q.ex)}
+};
+
+/* 3. Différence : soustraire, c'est ajouter l'opposé */
+function diff(m=10){for(;;){const a=nz(-m,m),b=nz(-m,m),r=a-b;
+  if((a<0||b<0)&&r!==0&&a+b!==0)return{a,b,r,e:`${Q(a)} − ${Q(b)}`,
+    ex:`Soustraire ${Q(b)}, c'est ajouter son opposé ${Q(-b)} : ${Q(a)} + ${Q(-b)} = ${P(r)}.`}}}
+const L3={
+  qcm(){if(Math.random()<.5){const q=diff();return mk(3,`Calculer : ${q.e}`,P(q.r),[P(q.a+q.b),P(-q.r),P(-(q.a+q.b))],q.ex)}
+    const q=diff();
+    return mk(3,`${q.e} est égal à :`,`${Q(q.a)} + ${Q(-q.b)}`,[`${Q(q.a)} + ${Q(q.b)}`,`${Q(-q.a)} + ${Q(-q.b)}`,`${Q(q.a)} − ${Q(-q.b)}`],
+      `Soustraire un nombre, c'est ajouter son opposé : seul le nombre soustrait change de signe, ${Q(q.a)} − ${Q(q.b)} = ${Q(q.a)} + ${Q(-q.b)}.`)},
+  trous(){const q=diff();return tr(3,`${q.e} = ${Q(q.a)} + {0} = {1}`,[{answers:AP(-q.b),size:4},{answers:AN(q.r),size:4}],q.ex)}
+};
+
+/* 4. Enchaînements : −3 + 8 − 6 ou (−2) − (+5) + (+4) */
+function chain(){for(;;){
+  if(Math.random()<.6){const a=nz(-12,12),b=ri(1,12),c=ri(1,12),o1=pick(['+','−']),o2=pick(['+','−']);
+    const p1=o1==='+'?a+b:a-b,r=o2==='+'?p1+c:p1-c;
+    if(!(a<0||p1<0||r<0)||r===0||p1===0||A(r)>20)continue;
+    return{r,e:`${P(a)} ${o1} ${b} ${o2} ${c}`,flip:o2==='+'?p1-c:p1+c,first:r-2*a,
+      ex:`On calcule de gauche à droite : ${P(a)} ${o1} ${b} = ${P(p1)}, puis ${P(p1)} ${o2} ${c} = ${P(r)}.`}}
+  const a=nz(-9,9),b=nz(-9,9),c=nz(-9,9),o1=pick(['+','−']),o2=pick(['+','−']);
+  const p1=o1==='+'?a+b:a-b,r=o2==='+'?p1+c:p1-c;
+  if(!(a<0||b<0||c<0)||r===0||p1===0||A(r)>20)continue;
+  return{r,e:`${Q(a)} ${o1} ${Q(b)} ${o2} ${Q(c)}`,flip:o2==='+'?p1-c:p1+c,first:r-2*a,
+    ex:`On calcule de gauche à droite (soustraire, c'est ajouter l'opposé) : ${Q(a)} ${o1} ${Q(b)} = ${P(p1)}, puis on ${o2==='+'?'ajoute':'soustrait'} ${Q(c)} : on obtient ${P(r)}.`}}}
+const L4={
+  qcm(){const q=chain();return mk(4,`Calculer : ${q.e}`,P(q.r),[P(-q.r),P(q.flip),P(q.first)],q.ex)},
+  trous(){const q=chain();return tr(4,`${q.e} = {0}`,[{answers:AN(q.r),size:4}],q.ex)}
+};
+
+/* 5. Nombre manquant : (−4) + … = (+3) */
+function miss(m=9,only){for(;;){const a=nz(-m,m),r=nz(-m,m),plus=only||Math.random()<.55,x=plus?r-a:a-r;
+  if(r===a||!(a<0||r<0||x<0))continue;
+  return{a,r,x,plus,
+    ex:plus?`${Q(a)} + ${Q(x)} = ${P(r)} : pour aller de ${P(a)} à ${P(r)}, il faut ${mv(x)}.`
+           :`${Q(a)} − ${Q(x)} = ${Q(a)} + ${Q(-x)} = ${P(r)} : soustraire ${Q(x)}, c'est ajouter ${Q(-x)}.`}}}
+const L5={
+  qcm(){const q=miss(),s=q.plus?q.r+q.a:q.a+q.r;
+    return mk(5,`Quel nombre manque ? ${Q(q.a)} ${q.plus?'+':'−'} … = ${Q(q.r)}`,Q(q.x),[Q(-q.x),s?Q(s):null,s?Q(-s):null],q.ex)},
+  trous(){const q=miss();return tr(5,`Compléter : ${Q(q.a)} ${q.plus?'+':'−'} {0} = ${Q(q.r)}`,[{answers:AP(q.x),size:4}],q.ex)}
+};
+
+/* 6. Se repérer et comparer */
+function distinct(n,f){const s=new Set();while(s.size<n)s.add(f());return[...s]}
+const L6={
+  qcm(){const k=ri(0,2);
+    if(k===0){const [n1,n2]=distinct(2,()=>ri(-15,-1)).sort((x,y)=>x-y),p=ri(1,9),L=shuf([n1,n2,0,p]);
+      return mk(6,`Quel est le plus petit des nombres suivants : ${L.map(S).join(' ; ')} ?`,S(n1),[S(n2),'0',S(p)],
+        `Plus un nombre négatif est loin de zéro, plus il est petit : ${P(n1)} &lt; ${P(n2)} &lt; 0 &lt; ${S(p)}.`)}
+    if(k===1){const L=distinct(4,()=>ri(-20,-1)),o=[...L].sort((x,y)=>x-y);
+      return mk(6,`Quel est le plus grand des nombres suivants : ${shuf([...L]).map(P).join(' ; ')} ?`,P(o[3]),[P(o[0]),P(o[1]),P(o[2])],
+        `Entre deux nombres négatifs, le plus grand est le plus proche de zéro : c'est ${P(o[3])}.`)}
+    const [n1,n2]=distinct(2,()=>ri(-12,-1)).sort((x,y)=>x-y),p=ri(1,9),L=[n1,n2,0,p],f=a=>a.map(S).join(' &lt; ');
+    return mk(6,`Ranger dans l'ordre croissant : ${shuf([...L]).map(S).join(' ; ')}.`,f([n1,n2,0,p]),
+      [f([n2,n1,0,p]),f([p,0,n2,n1]),f([0,n2,p,n1].sort((x,y)=>A(x)-A(y)||x-y))],
+      `Les négatifs d'abord, du plus éloigné de zéro au plus proche, puis 0, puis les positifs : ${f([n1,n2,0,p])}.`)},
+  trous(){if(Math.random()<.4){const a=nz(-15,15);
+      return tr(6,`L'opposé de ${P(a)} est {0}.`,[{answers:AN(-a),size:3}],`Deux nombres opposés ont la même distance à zéro et des signes contraires : l'opposé de ${P(a)} est ${P(-a)}.`)}
+    let a,b;do{a=ri(-15,15);b=ri(-15,15)}while(a===b||(a>=0&&b>=0));
+    const lt=a<b,lo=Math.min(a,b),hi=Math.max(a,b);
+    return tr(6,`Compléter par &lt; ou &gt; : ${P(a)} {0} ${P(b)}`,[{answers:lt?['&lt;','<']:['&gt;','>'],size:1}],
+      `Sur une droite graduée, ${P(lo)} est à gauche de ${P(hi)}, donc ${P(lo)} &lt; ${P(hi)}${lt?'':`, c'est-à-dire ${P(hi)} &gt; ${P(lo)}`}.`)}
+};
+
+/* 7. Grand mélange : problèmes */
+const L7={
+  qcm(){const k=ri(0,2);
+    if(k===0){const m=ri(-12,-1),p=ri(1,15),d=p-m;
+      return mk(7,`Ce matin, il faisait ${P(m)} °C. Cet après-midi, il fait ${p} °C. De combien de degrés la température a-t-elle augmenté ?`,
+        `${d} degrés`,[p+m?`${P(p+m)} degré${A(p+m)>1?'s':''}`:null,`${P(-d)} degrés`,`${p} degré${p>1?'s':''}`],
+        `Augmentation = arrivée − départ : ${p} − ${Q(m)} = ${p} + ${-m} = ${d} degrés.`)}
+    for(;;){const s=nz(-5,5),u=ri(2,9),d=ri(2,9),e=s+u-d;
+      if(e===0||u===d)continue;
+      if(k===1)return mk(7,`Un ascenseur part de l'étage ${P(s)}, monte de ${u} étages puis descend de ${d} étages. À quel étage arrive-t-il ?`,
+        P(e),[P(s-u+d),P(-e),P(s+u+d)],`${P(s)} + ${u} − ${d} = ${P(s+u)} − ${d} = ${P(e)}.`);
+      const a=s,b=e;if(a===b)continue;
+      return mk(7,`Un ascenseur va de l'étage ${S(a)} à l'étage ${S(b)}. Son déplacement (arrivée − départ) est :`,S(b-a),[S(a-b),S(b+a)!=='0'?S(b+a):null,S(-(b+a))!=='0'?S(-(b+a)):null],
+        `Déplacement = arrivée − départ : ${Q(b)} − ${Q(a)} = ${Q(b)} + ${Q(-a)} = ${S(b-a)}.`)}},
+  trous(){if(Math.random()<.5){const m=ri(-12,-1),k=ri(2,15),r=m+k;
+      return tr(7,`À 6 h, il fait ${P(m)} °C. À midi, il fait ${k} degrés de plus. À midi, il fait {0} °C.`,[{answers:AN(r),size:3}],`${P(m)} + ${k} = ${P(r)} : à midi, il fait ${P(r)} °C.`)}
+    for(;;){const z=-ri(3,20),u=ri(2,15),r=z+u;if(r>=0)continue;
+      return tr(7,`Un plongeur est à ${P(z)} m. Il remonte de ${u} m. Il se trouve alors à {0} m.`,[{answers:AN(r),size:3}],`Remonter, c'est ajouter : ${P(z)} + ${u} = ${P(r)}.`)}}
+};
+
+/* ================= BRONZE · Les bases : une seule étape, petits nombres ================= */
+const B1={
+  qcm(){const q=simple(9),w=q.op==='+'?q.a-q.b:q.a+q.b;return mk(1,`Calculer : ${q.e}`,P(q.r),[P(-q.r),P(w),P(-w)],q.ex)},
+  trous(){const q=simple(9);return tr(1,`${q.e} = {0}`,[{answers:AN(q.r),size:3}],q.ex)}};
+const B2={
+  qcm(){const q=somme(9);return mk(2,`Calculer : ${q.e}`,P(q.r),[P(-q.r),P(q.a-q.b),P(q.b-q.a)],q.ex)},
+  trous(){const q=somme(9);return tr(2,`${q.e} = {0}`,[{answers:AN(q.r),size:3}],q.ex)}};
+const B3={
+  qcm(){const q=diff(7);
+    return mk(3,`${q.e} est égal à :`,`${Q(q.a)} + ${Q(-q.b)}`,[`${Q(q.a)} + ${Q(q.b)}`,`${Q(-q.a)} + ${Q(-q.b)}`,`${Q(q.a)} − ${Q(-q.b)}`],
+      `Soustraire un nombre, c'est ajouter son opposé : ${Q(q.a)} − ${Q(q.b)} = ${Q(q.a)} + ${Q(-q.b)}.`)},
+  trous(){const q=diff(7);return tr(3,`${q.e} = {0}`,[{answers:AN(q.r),size:3}],q.ex)}};
+const B5={
+  qcm(){const q=miss(6,true),s=q.r+q.a;return mk(5,`Quel nombre manque ? ${Q(q.a)} + … = ${Q(q.r)}`,Q(q.x),[Q(-q.x),s?Q(s):null,s?Q(-s):null],q.ex)},
+  trous(){const q=miss(6,true);return tr(5,`Compléter : ${Q(q.a)} + {0} = ${Q(q.r)}`,[{answers:AP(q.x),size:4}],q.ex)}};
+const B6={
+  qcm(){for(;;){const L=distinct(3,()=>ri(-9,9));if(L.filter(v=>v<0).length<2)continue;const o=[...L].sort((x,y)=>x-y);
+    if(Math.random()<.5)return mk(6,`Quel est le plus petit des nombres suivants : ${shuf([...L]).map(P).join(' ; ')} ?`,P(o[0]),[P(o[1]),P(o[2])],
+      `Plus un nombre négatif est loin de zéro, plus il est petit : ${o.map(P).join(' &lt; ')}.`);
+    return mk(6,`Quel est le plus grand des nombres suivants : ${shuf([...L]).map(P).join(' ; ')} ?`,P(o[2]),[P(o[0]),P(o[1])],
+      `Sur une droite graduée, le plus grand est le plus à droite : ${o.map(P).join(' &lt; ')}.`)}},
+  trous(){if(Math.random()<.4){const a=nz(-9,9);
+      return tr(6,`L'opposé de ${P(a)} est {0}.`,[{answers:AN(-a),size:3}],`Deux nombres opposés ont la même distance à zéro et des signes contraires : l'opposé de ${P(a)} est ${P(-a)}.`)}
+    let a,b;do{a=ri(-9,9);b=ri(-9,9)}while(a===b||(a>=0&&b>=0));
+    const lt=a<b,lo=Math.min(a,b),hi=Math.max(a,b);
+    return tr(6,`Compléter par &lt; ou &gt; : ${P(a)} {0} ${P(b)}`,[{answers:lt?['&lt;','<']:['&gt;','>'],size:1}],
+      `Sur une droite graduée, ${P(lo)} est à gauche de ${P(hi)}, donc ${P(lo)} &lt; ${P(hi)}${lt?'':`, c'est-à-dire ${P(hi)} &gt; ${P(lo)}`}.`)}};
+const B7={
+  qcm(){for(;;){const m=-ri(1,8),k=ri(2,9),r=m+k;if(!r)continue;
+    return mk(7,`Il fait ${P(m)} °C. La température monte de ${k} degrés. Quelle température fait-il alors ?`,`${P(r)} °C`,[`${P(m-k)} °C`,`${P(-r)} °C`,`${P(k-m)} °C`],
+      `Monter, c'est ajouter : ${P(m)} + ${k} = ${P(r)}.`)}},
+  trous(){for(;;){const s=nz(-5,3),u=ri(2,8),r=s+u;if(!r)continue;
+    return tr(7,`Un ascenseur est à l'étage ${P(s)}. Il monte de ${u} étages. Il arrive à l'étage {0}.`,[{answers:AN(r),size:3}],`Monter, c'est ajouter : ${P(s)} + ${u} = ${P(r)}.`)}}};
+
+/* ================= OR · L'expert : plusieurs étapes, décimaux, situations ================= */
+// nombres décimaux en dixièmes (entiers) pour un calcul exact ; écriture française avec virgule
+const D=(t,d=1)=>{const k=10**d,u=A(t),i=Math.floor(u/k),f=String(u%k).padStart(d,'0').replace(/0+$/,'');return(t<0?'−':'')+i+(f?','+f:'')};
+const DS=t=>t>0?'+'+D(t):D(t), DQ=t=>'('+DS(t)+')';
+const ADn=(t,d=1)=>{const s=D(t,d);return t>0?[s,'+'+s,s.replace(',','.')]:t<0?[s,s.replace('−','-'),s.replace('−','-').replace(',','.')]:['0']};
+const ADp=t=>ADn(t).concat(['('+DS(t)+')']);
+const dec=(a,b)=>{let v;do{v=ri(a,b)}while(v===0||v%10===0);return v};   // non entier
+const O1={ // écriture simplifiée avec décimaux
+  g(){for(;;){const a=pick([dec(-99,99),10*nz(-9,9)]),b=dec(11,99),op=pick(['+','−']),r=op==='+'?a+b:a-b;
+    if((a<0||r<0)&&r)return{a,b,op,r,e:`${D(a)} ${op} ${D(b)}`,w:op==='+'?a-b:a+b}}},
+  qcm(){const q=this.g();return mk(1,`Calculer : ${q.e}`,D(q.r),[D(-q.r),D(q.w),D(-q.w)],`En partant de ${D(q.a)}, ${q.op==='+'?'monter':'descendre'} de ${D(q.b)} mène à ${D(q.r)}.`)},
+  trous(){const q=this.g();return tr(1,`${q.e} = {0}`,[{answers:ADn(q.r),size:4}],`En partant de ${D(q.a)}, ${q.op==='+'?'monter':'descendre'} de ${D(q.b)} mène à ${D(q.r)}.`)}};
+const O2={ // somme de trois relatifs décimaux
+  g(){for(;;){const a=dec(-80,80),b=nz(-8,8)*5,c=dec(-80,80),p=a+b,r=p+c;if(r&&p&&[a,b,c].some(v=>v<0))return{a,b,c,p,r,e:`${DQ(a)} + ${DQ(b)} + ${DQ(c)}`,
+    ex:`De gauche à droite : ${DQ(a)} + ${DQ(b)} = ${D(p)}, puis ${D(p)} + ${DQ(c)} = ${D(r)}.`}}},
+  qcm(){const q=this.g();return mk(2,`Calculer : ${q.e}`,D(q.r),[D(-q.r),D(q.a-q.b+q.c),D(q.a+q.b-q.c)],q.ex)},
+  trous(){const q=this.g();return tr(2,`${q.e} = {0}`,[{answers:ADn(q.r),size:4}],q.ex)}};
+const O3={ // différence de décimaux ; distance sur une droite graduée
+  qcm(){for(;;){const a=dec(-90,-5),b=pick([dec(5,90),dec(-90,-5)]);if(a===b)continue;const d=A(b-a),w=A(a+b);if(w===d||!w)continue;
+    return mk(3,`Sur une droite graduée, le point A a pour abscisse ${D(a)} et le point B a pour abscisse ${D(b)}. La distance AB est égale à :`,D(d),[D(w),D(-d),D(A(a)+A(b))!==D(d)?D(A(a)+A(b)):null],
+      `AB = ${D(Math.max(a,b))} − ${DQ(Math.min(a,b))} = ${D(d)} : on soustrait la plus petite abscisse de la plus grande.`)}},
+  trous(){for(;;){const a=dec(-90,90),b=dec(-90,90),r=a-b;if(!(a<0||b<0)||!r||a+b===0)continue;
+    return tr(3,`${DQ(a)} − ${DQ(b)} = {0}`,[{answers:ADn(r),size:4}],`Soustraire ${DQ(b)}, c'est ajouter ${DQ(-b)} : ${DQ(a)} + ${DQ(-b)} = ${D(r)}.`)}}};
+function longChain(){for(;;){const n=5,t=[{v:nz(-15,15),paren:false,op:null}];
+  for(let i=1;i<n;i++){const paren=Math.random()<.5;t.push({v:paren?nz(-15,15):ri(1,15),paren,op:pick(['+','−'])})}
+  if(!t.slice(1).some(x=>x.paren&&x.v<0&&x.op==='−'))continue;
+  let r=t[0].v;const ps=[r];for(let i=1;i<n;i++){r+=t[i].op==='+'?t[i].v:-t[i].v;ps.push(r)}
+  if(!r||A(r)>40)continue;
+  const tx=(x,i)=>x.paren?Q(x.v):i===0?P(x.v):String(x.v);
+  const e=t.map((x,i)=>(i?` ${x.op} `:'')+tx(x,i)).join('');
+  // erreur classique : « − (−a) » traité comme « − a »
+  const w=t.reduce((s_,x,i)=>i?s_+(x.op==='+'?x.v:(x.paren&&x.v<0?x.v:-x.v)):x.v,0);
+  return{e,r,w,first:r-2*t[0].v,ex:`On remplace chaque soustraction par l'addition de l'opposé, puis on calcule de gauche à droite : ${ps.slice(1).map(P).join(' ; ')}. Le résultat est ${P(r)}.`}}}
+const O4={
+  qcm(){if(Math.random()<.5){for(;;){const a=nz(-20,20),b=ri(2,20),c=ri(b+1,35),r=a-(b-c);if(!r)continue;
+      return mk(4,`Calculer : ${P(a)} − (${b} − ${c})`,P(r),[P(a-b-c),P(-r),P(a+b-c)],`On calcule d'abord la parenthèse : ${b} − ${c} = ${P(b-c)}, puis ${P(a)} − ${Q(b-c)} = ${P(a)} + ${c-b} = ${P(r)}.`)}}
+    const q=longChain();return mk(4,`Calculer : ${q.e}`,P(q.r),[P(q.w),P(-q.r),P(q.first)],q.ex)},
+  trous(){const q=longChain();return tr(4,`${q.e} = {0}`,[{answers:AN(q.r),size:3}],q.ex)}};
+const O5={
+  qcm(){for(;;){const a=dec(-80,80),b=pick([dec(-80,80),10*nz(-8,8)]),x=b-a;if(!x||a===b||!(a<0||b<0)||A(a+b)===A(x)||!(a+b))continue;
+    return mk(5,`Quel nombre faut-il ajouter à ${D(a)} pour obtenir ${D(b)} ?`,D(x),[D(-x),D(a+b),D(-(a+b))],
+      `${D(b)} − ${DQ(a)} = ${D(x)} ; vérification : ${D(a)} + ${DQ(x)} = ${D(b)}.`)}},
+  trous(){for(;;){const b=dec(-80,80),r=dec(-80,80),x=r+b;if(!x||!(b<0||r<0))continue;
+    return tr(5,`Compléter : {0} − ${DQ(b)} = ${DQ(r)}`,[{answers:ADp(x),size:4}],`Le nombre cherché vaut ${D(r)} + ${DQ(b)} = ${D(x)} ; vérification : ${D(x)} − ${DQ(b)} = ${D(r)}.`)}}};
+const O6={
+  qcm(){for(;;){const base=-ri(1,4)*100,L=distinct(3,()=>base-pick([5,10,20,25,40,45,50,55,60,75,80,90]));const p=ri(1,9)*10;
+    const all=[...L,p],o=[...all].sort((x,y)=>x-y),f=a=>a.map(v=>D(v,2)).join(' &lt; ');
+    const byDigits=[...L].sort((x,y)=>A(x%100)-A(y%100)).concat([p]);   // erreur : on compare les chiffres après la virgule
+    if(f(byDigits)===f(o))continue;
+    return mk(6,`Ranger dans l'ordre croissant : ${shuf([...all]).map(v=>D(v,2)).join(' ; ')}.`,f(o),[f(byDigits),f([...o].reverse()),f([...L].sort((x,y)=>y-x).concat([p]))],
+      `Entre deux négatifs, le plus petit est le plus éloigné de zéro : ${f(o)}.`)}},
+  trous(){for(;;){const a=-ri(1,9)*100-pick([5,50,40,45,4,30]),b=-ri(1,9)*100-pick([5,50,40,45,4,30]);if(a===b||Math.floor(a/100)!==Math.floor(b/100)&&Math.random()<.7)continue;
+    const lt=a<b,lo=Math.min(a,b),hi=Math.max(a,b);
+    return tr(6,`Compléter par &lt; ou &gt; : ${D(a,2)} {0} ${D(b,2)}`,[{answers:lt?['&lt;','<']:['&gt;','>'],size:1}],
+      `${D(hi,2)} est plus proche de zéro que ${D(lo,2)}, donc ${D(lo,2)} &lt; ${D(hi,2)}.`)}}};
+const O7={
+  qcm(){const k=ri(0,2);
+    if(k===0){for(;;){const m=dec(-95,-5),M=dec(15,150),d=M-m;if(A(M+m)===d)continue;
+      return mk(7,`La température minimale de la journée est ${D(m)} °C et la maximale ${D(M)} °C. Quelle est l'amplitude thermique (maximale − minimale) ?`,`${D(d)} °C`,[`${D(M+m)} °C`,`${D(-d)} °C`,`${D(M)} °C`],
+        `Amplitude = ${D(M)} − ${DQ(m)} = ${D(M)} + ${D(-m)} = ${D(d)} °C.`)}}
+    if(k===1){for(;;){const z=-dec(30,250),d=dec(10,80),u=dec(10,150),e=z-d+u;if(e>=0||!e)continue;
+      return mk(7,`Un plongeur est à l'altitude ${D(z)} m. Il descend de ${D(d)} m, puis remonte de ${D(u)} m. À quelle altitude se trouve-t-il ?`,`${D(e)} m`,[`${D(z+d-u)} m`,`${D(-e)} m`,`${D(z-d-u)} m`],
+        `${D(z)} − ${D(d)} + ${D(u)} = ${D(z-d)} + ${D(u)} = ${D(e)} m.`)}}
+    for(;;){const h=ri(120,980),f=-ri(15,95),d=h-f;
+      return mk(7,`Le sommet d'une colline est à l'altitude ${h} m et le fond d'un lac voisin à l'altitude ${P(f)} m. Quel est l'écart d'altitude entre ces deux points ?`,`${d} m`,[`${h+f} m`,`${P(-d)} m`,`${h} m`],
+        `Écart = ${h} − ${Q(f)} = ${h} + ${-f} = ${d} m.`)}},
+  trous(){if(Math.random()<.5){for(;;){const s=-ri(15,90),d=ri(10,60),p=ri(20,120),r=s-d+p;if(!r)continue;
+      return tr(7,`Le solde d'un compte est de ${P(s)} €. On dépense ${d} €, puis on dépose ${p} €. Le nouveau solde est de {0} €.`,[{answers:AN(r),size:3}],
+        `${P(s)} − ${d} + ${p} = ${P(s-d)} + ${p} = ${P(r)} €.`)}}
+    for(;;){const t0=-ri(2,9),a=ri(3,12),b=ri(2,15),c=ri(1,8),r=t0+a-b+c;if(!r)continue;
+      return tr(7,`À 6 h, il fait ${P(t0)} °C. La température monte de ${a} degrés jusqu'à midi, baisse de ${b} degrés jusqu'à 20 h, puis remonte de ${c} degré${c>1?'s':''}. Il fait alors {0} °C.`,[{answers:AN(r),size:3}],
+        `${P(t0)} + ${a} − ${b} + ${c} = ${P(r)} °C.`)}}};
+
+function assemble(G,lv){
+  const ty=shuf(['qcm','qcm','qcm','qcm','qcm','qcm','trous','trous','trous','trous']),out=[],seen=new Set();
+  lv=shuf(lv);
+  for(let i=0;i<10;i++){let q;do{q=G[lv[i]][ty[i]]()}while(!q||seen.has(q.prompt));seen.add(q.prompt);out.push(q)}
+  return out;
+}
+const GB=[null,B1,B2,B3,null,B5,B6,B7],GO=[null,O1,O2,O3,O4,O5,O6,O7];
+const bronze=()=>assemble(GB,[1,1,2,2,3,3,5,6,pick([1,2,3,6]),7]);
+const or=()=>assemble(GO,[1,2,3,4,5,6,7,pick([4,7]),pick([3,5,6]),pick([2,4,7])]);
+
+const GEN=[null,L1,L2,L3,L4,L5,L6,L7];
+function buildFinal(){
+  const lv=shuf([1,2,3,4,5,6,7,ri(1,7),ri(1,7),ri(1,7)]),ty=shuf(['qcm','qcm','qcm','qcm','qcm','qcm','trous','trous','trous','trous']);
+  const out=[],seen=new Set();
+  for(let i=0;i<10;i++){let q,g=0;
+    do{q=GEN[lv[i]][ty[i]]()}while(!q||seen.has(q.prompt));
+    seen.add(q.prompt);out.push(q)}
+  return out;
+}
+window.__ascFinal=buildFinal;window.__ascFinals={bronze,argent:buildFinal,or};
+/* Typographie française : espace insécable avant « ! ? : ; » et après « (textes du jeu et du kit). */
+(function(){const R=/(^|[^\s\u00a0\u202f(])[ \t]([!?:;»])/g,L=/«[ \t]/g,SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1};
+  function fix(root){if(!root||root.nodeType!==1)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+    while((n=w.nextNode())){if(SKIP[n.parentNode.nodeName])continue;const v=n.nodeValue,t=v.replace(R,'$1\u00a0$2').replace(L,'«\u00a0');if(t!==v)n.nodeValue=t}}
+  fix(document.body);
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')fix(m.target.parentNode);else m.addedNodes.forEach(a=>fix(a.nodeType===3?a.parentNode:a))}})
+    .observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+if(window.SigmaKit)SigmaKit.init({game:'ascenseur-relatifs',title:'L\'ascenseur des nombres relatifs',levels:7,
+  levelNames:['Écriture simplifiée','Somme de relatifs','Différence de relatifs','Enchaînements','Nombre manquant','Comparer','Grand mélange'],
+  music:'aventure',finals:{bronze,argent:buildFinal,or},
+  encourageWatch:{skip:/^\s*(Tape|Écris|Choisis|Remplis|Complète|Choisis|Sélectionne|Écris|Place|Clique|Touche|Entre)\b/i}});
+// épreuve Platine, juste après Or : raisonnement et démonstration (12 questions, ouverte quand l’Or est validé)
+if(window.SigmaKit&&SigmaKit.addFinal&&window.__ascPlatineKit)SigmaKit.addFinal('platine',window.__ascPlatineKit,{n:12});
+})();
+</script>
+</body>
+</html>

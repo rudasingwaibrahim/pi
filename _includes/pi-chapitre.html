@@ -1,7 +1,7 @@
 {%- comment -%}
   _includes/pi-chapitre.html — page d'un chapitre de π Pi : les quatre étapes de Sigma (Comprendre, S'entraîner, Jouer, Vérifier).
   Front matter : niveau, chapitre (code, ex. N1), num, titre, nomi (1 à 4), nomi_dit, docs { cours_eleve, cours_complet }, planches / ds_blancs [{ num, pdf, corrige, contenu, duree }], dm [{ num, pdf, contenu, duree }] (jamais de corrigé de DM), erreurs [ … ],
-  quiz (nom du fichier _data/quiz/<nom>.yml), objectifs [« Je sais … »], jeu { titre, url, texte } (facultatif, ouvert dans un nouvel onglet).
+  quiz (nom du fichier _data/quiz/<nom>.yml), objectifs [« Je sais … »], jeu { titre, url, texte } ou jeux [ {titre, url, texte}, … ] (facultatif, ouverts dans un nouvel onglet ; jeux de Pi /jeux/<slug>/ copiés de Sigma Arcade, ?niveaux=… = niveaux du chapitre ; liens écrits par coord/pi-jeux-sync.py --liens d'après _data/jeux.yml).
   Carnets d'activité (outil Scratch simulé, tableur, GeoGebra, calculatrice) : _data/carnets.yml, clé « <niveau court>-<chapitre> » ; listés dans l'étape 2, ouverts dans un nouvel onglet.
   Entraînement interactif (moteur assets/pi-quiz.js, repris de Sigma) : affiché seulement si /assets/quiz/<niveau>/<chapitre>.json
   existe (détection par site.static_files ; clé facultative « entrainement » pour donner une autre adresse).
@@ -112,9 +112,12 @@
           <noscript><p>Ce jeu a besoin de JavaScript.</p></noscript>
         </div>
         {%- endif %}
-        {%- if page.jeu %}
+        {%- if page.jeux %}{%- assign _jeux = page.jeux -%}{%- elsif page.jeu %}{%- assign _jeux = "" | split: "" | push: page.jeu -%}{%- else %}{%- assign _jeux = nil -%}{%- endif %}
+        {%- if _jeux %}
         <div class="pi-docs">
-          <a class="pi-doc" href="{{ page.jeu.url }}" target="_blank" rel="noopener"><b>{{ page.jeu.titre }}</b><span>{{ page.jeu.texte }}<span class="pi-sr"> (nouvel onglet)</span></span></a>
+          {%- for j in _jeux %}
+          <a class="pi-doc" href="{{ j.url }}" target="_blank" rel="noopener"><b>{{ j.titre }}</b><span>{{ j.texte }}<span class="pi-sr"> (nouvel onglet)</span></span></a>
+          {%- endfor %}
         </div>
         {%- endif %}
       </section>

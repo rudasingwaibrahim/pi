@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Copie générée par pi-jeux-sync.py depuis sigma-arcade/carreleur-malin/ (ne pas modifier ici : relancer coord/pi-jeux-sync.py). -->
+<script>window.PI_JEU={"jeu":"carreleur-malin","base":0,"niveaux":[1,2,3,4,5,6,7],"classes":{"4e":[1,2,3],"3e":[1,2,3,4,5,6,7]},"natif":false,"cacher":[]};</script>
+<script src="/jeux/commun/pi-niveaux.js?v=3"></script>
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('pi-theme')}catch(e){}if(t!=='light'&&t!=='dark'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)t='light';if(t==='light')d.setAttribute('data-theme','light');d.classList.add('sg-barre')})();</script>
+<script src="/jeux/commun/sigma-progression.js?v=3"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Un produit est un terrain rectangulaire : on développe en carrelant morceau par morceau, on factorise en recollant les morceaux.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<title>Le Carreleur Malin · Les jeux de π Pi</title>
+<link rel="preload" as="font" type="font/woff2" href="/jeux/commun/polices/outfit/outfit-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/jeux/commun/polices/outfit/outfit-latin-600-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/jeux/commun/polices/outfit/outfit-latin-800-normal.woff2" crossorigin>
+<link rel="stylesheet" href="/jeux/commun/css/fonts.css?v=2">
+<link rel="stylesheet" href="/jeux/commun/css/jetons.css?v=2">
+<link rel="stylesheet" href="/jeux/commun/sigma-theme.css?v=3">
+<style>
+/* VOICE : clair, encourageant, ludique sans être enfantin ; jamais de mise en échec.
+   IDEA : un chantier de carrelage la nuit, éclairé par des lampes dorées ; un produit est un terrain rectangulaire.
+   PICTURE : le trou qui reste dans le carrelage quand on oublie un morceau.
+   COLOUR and TYPE : thème Sigma « océan profond » ; carreaux orange (1), bandes vertes (x), grands carreaux bleus (x²),
+   découpes saumon (aire enlevée), accent violet-bleu pour l'action, or pour la réussite, corail pour l'erreur ; Outfit.
+   LAYOUT : terrain et réserve de carreaux à gauche, « Ma copie » à droite. */
+:root{
+--ink:var(--sg-text);--mut:var(--sg-muted);--line:var(--sg-border-strong);--line2:var(--sg-border);
+--acc:var(--sg-accent);--accsoft:var(--sg-accent-soft);--on:var(--sg-on-accent);--gold:var(--sg-gold);--gold2:var(--sg-gold-bright);
+--coral:var(--sg-coral);--ok:var(--sg-ok);--field:var(--sg-panel-solid);--raise:var(--sg-raise);
+--vx:#c7b3ff;--cut:var(--sg-neg);--cutbg:rgba(255,155,122,.13);--holebg:rgba(255,107,107,.10);
+--zone:rgba(160,190,255,.05);--zline:rgba(200,215,255,.38);--halo:rgba(6,13,26,.92);--pill:#0c1a30;
+--panelbg:var(--sg-panel);--rule:rgba(108,142,255,.09)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;font:17px/1.6 var(--sg-font);overflow-x:clip}
+header{max-width:1320px;margin:auto;padding:22px max(3vw,16px) 6px}
+.back{display:inline-block;margin:0 0 10px;font-weight:600;text-decoration:none;border-bottom:2px solid}
+h1{font-size:clamp(30px,3.8vw,46px);font-weight:800;line-height:1.08;margin:0 0 6px;letter-spacing:-.01em;text-wrap:balance;width:fit-content;max-width:100%}
+header p{margin:0;color:var(--mut);max-width:76ch}
+header p b{color:var(--ink)}
+.app{max-width:1320px;margin:auto;padding:16px max(3vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,1fr);gap:clamp(20px,2.6vw,34px);align-items:start}
+button,input{font:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.vx{color:var(--vx);font-style:italic}
+.lv{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.lv button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--ink);font-weight:600;font-size:15px;cursor:pointer;transition:background .15s,border-color .15s}
+.lv button:hover{border-color:var(--acc);background:var(--sg-hover)}
+.lv button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc);box-shadow:0 6px 20px -8px var(--sg-glow)}
+.lv .snd,.lv .tb{border-style:dashed}.lv .snd{margin-left:auto}
+.lv .snd[aria-pressed=true],.lv .tb[aria-pressed=true]{background:var(--accsoft);color:var(--ink);border-color:var(--acc);box-shadow:none}
+.lvdesc{color:var(--mut);margin:4px 0 14px;min-height:1.5em}
+.stage{border-radius:var(--sg-radius);background:radial-gradient(120% 90% at 50% 0%,rgba(232,199,102,.08),transparent 55%),linear-gradient(180deg,#0f2040,#0a1628);border:1px solid var(--line2);box-shadow:var(--sg-shadow-card);overflow:hidden;position:relative;padding:0 12px 12px}
+#deco{display:block;height:auto;max-height:70px;margin:0 -12px;width:calc(100% + 24px)}
+#fig{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.consigne{font-size:15px;font-weight:600;color:var(--mut);margin:14px 0 0;text-align:center}
+.eqbig{font:700 clamp(22px,3.4vw,40px)/1.5 var(--sg-font);font-variant-numeric:tabular-nums;text-align:center;margin:10px 0 4px;padding:4px 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:.3em;row-gap:6px}
+.eqbig .grp{white-space:nowrap}
+.slot{min-width:56px;min-height:48px;padding:0 10px;border-radius:12px;border:2px dashed var(--acc);background:rgba(108,142,255,.06);color:var(--mut);font:700 clamp(20px,3vw,34px)/1 var(--sg-font);cursor:pointer;vertical-align:middle;transition:box-shadow .15s}
+.slot:hover{box-shadow:0 0 0 4px var(--accsoft)}
+.slot.full{border-style:solid;color:var(--ink)}
+.slot.k0{border-color:#ff9a3c;background:rgba(255,154,60,.12)}.slot.k1{border-color:#3fb57a;background:rgba(63,181,122,.13)}.slot.k2{border-color:#4a90dd;background:rgba(74,144,221,.15)}
+.slot.cut{border-color:var(--cut);background:var(--cutbg)}
+.slot.hl{box-shadow:0 0 0 4px var(--accsoft)}
+.sep{color:var(--mut)}
+.msg{text-align:center;color:var(--mut);min-height:1.6em;margin:0 0 12px}
+.msg.hey{color:var(--ink);background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.28);border-left:4px solid var(--coral);border-radius:12px;padding:10px 14px;text-align:left}
+.msg.hey.tip{background:var(--accsoft);border-color:var(--line);border-left-color:var(--acc)}
+.tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tray h3,.tray .ttl{grid-column:1/-1;margin:0 0 2px;font-size:15px;color:var(--mut);font-weight:600}
+.card{position:relative;min-height:64px;padding:6px 10px;border-radius:14px;border:1px solid var(--line);background:var(--field);color:var(--ink);cursor:grab;display:flex;align-items:center;gap:10px;justify-content:flex-start;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .15s,box-shadow .15s,border-color .15s}
+.card svg{flex:0 0 auto;width:52px;height:38px}
+.card b{font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.card:hover{border-color:var(--acc);background:var(--raise)}
+.card[aria-pressed=true]{border:2px solid var(--acc);background:var(--raise);box-shadow:0 0 0 4px var(--accsoft),0 10px 24px -10px var(--sg-glow);transform:translateY(-3px)}
+.card[aria-pressed=true]::after{content:"✓";position:absolute;top:-10px;right:-8px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:var(--on);font:700 14px/24px var(--sg-font);text-align:center}
+.card.neg b{color:var(--cut)}
+.selbar{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;width:min(calc(100% - 24px),520px);display:flex;align-items:center;gap:12px;padding:8px 8px 8px 12px;border-radius:16px;background:var(--sg-raise);border:1px solid var(--acc);color:var(--ink);font-weight:600;box-shadow:var(--sg-shadow),0 0 0 4px var(--accsoft)}
+.selbar span{flex:1;line-height:1.3}.selbar b{flex:0 0 auto;white-space:nowrap;padding:4px 10px;border-radius:10px;background:var(--acc);color:var(--on)}.selbar b .vx{color:#2a1470}
+.selbar button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
+body:has(.sk-ov) .selbar{display:none!important}
+#fig{scroll-margin-top:12px}.tray{scroll-margin-bottom:76px}
+.ghost{position:fixed;z-index:50;pointer-events:none;padding:8px 14px;border-radius:12px;background:var(--acc);color:var(--on);font:700 20px var(--sg-font);transform:translate(-50%,-120%);box-shadow:var(--sg-shadow)}
+.ghost .vx{color:#2a1470}
+body.dragging{-webkit-user-select:none;user-select:none;cursor:grabbing}
+.choices{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.choices h3,.choices .ttl{flex:1 1 100%;margin:0;font-size:15px;color:var(--mut);font-weight:600}
+.ch{min-height:52px;min-width:56px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:700 clamp(18px,2.2vw,24px) var(--sg-font);font-variant-numeric:tabular-nums;cursor:pointer;transition:background .15s,border-color .15s}
+.ch:hover:not(:disabled){border-color:var(--acc);background:var(--raise)}
+.ch.tried{opacity:.42}
+.ch.good{border-color:var(--ok);background:rgba(95,210,124,.12)}
+.btn{min-height:48px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s}
+.btn:hover:not(:disabled){border-color:var(--acc);background:var(--sg-hover)}
+.btn.or{background:var(--acc);color:var(--on);border-color:var(--acc);box-shadow:0 6px 20px -8px var(--sg-glow)}
+.btn.or:hover:not(:disabled){background:#8aa5ff;border-color:#8aa5ff}
+.btn.gh{background:transparent}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.win{display:flex;gap:16px;align-items:flex-start;border-radius:var(--sg-radius);padding:18px 20px;margin:14px 0;background:linear-gradient(160deg,rgba(200,168,75,.14),rgba(200,168,75,.04));border:1px solid rgba(232,199,102,.45);box-shadow:var(--sg-shadow-card)}
+.win>div{flex:1}.wmaki svg{width:72px;height:72px;display:block}
+.win .big{font:800 clamp(26px,3.6vw,38px)/1.15 var(--sg-font);color:var(--gold2)}
+.win p{margin:6px 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin:10px 2px 2px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+/* réponse écrite */
+.ans{background:var(--panelbg);border:1px solid var(--line2);box-shadow:var(--sg-shadow-card);border-radius:var(--sg-radius);padding:16px clamp(14px,2vw,22px);margin:8px 0}
+.ans .line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ans .line span{font:700 clamp(22px,3vw,32px) var(--sg-font)}
+#inp{flex:1 1 200px;height:56px;font:700 clamp(20px,2.6vw,28px) var(--sg-font);padding:0 14px;border:1px solid var(--line);border-bottom:3px solid var(--acc);border-radius:12px;background:var(--field);color:var(--ink)}
+#inp::placeholder,.libre input::placeholder{color:rgba(200,215,255,.45)}
+.pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px}
+.pad button{-webkit-tap-highlight-color:transparent;height:52px;border-radius:12px;border:1px solid var(--line);background:var(--field);font:600 22px var(--sg-font);color:var(--ink);cursor:pointer}
+.pad button:hover{border-color:var(--acc);background:var(--raise)}
+.pad .val{background:var(--acc);color:var(--on);border:0;font-size:18px;box-shadow:0 6px 20px -8px var(--sg-glow)}
+.warn{color:var(--coral);font-weight:600;min-height:1.5em;margin:10px 0 0}
+.warn.soft{color:var(--ink);font-weight:400}
+/* copie */
+.copy{background:var(--panelbg);border:1px solid var(--line2);border-radius:var(--sg-radius);box-shadow:var(--sg-shadow-card);padding:18px 20px 20px;position:sticky;top:12px;
+  background-image:repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);background-position:0 58px}
+.copy h2{font-size:21px;margin:0 0 10px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.copy h2 span{font-size:14px;color:var(--mut);font-weight:600}
+.log{font-size:clamp(17px,1.6vw,20px);line-height:34px;min-height:136px;font-variant-numeric:tabular-nums}
+.log div{white-space:nowrap;overflow-x:auto}
+.log .orig{font-weight:700}
+.log .opl{color:var(--mut)}
+.log .res{font-weight:600}
+.log .fin{font-weight:700;color:var(--ok)}
+.log .wait{color:var(--mut);font-style:italic;font-size:15px;white-space:normal;line-height:1.5}
+.log .ver{white-space:normal;line-height:1.5;margin-top:10px;font-size:16px;padding:10px 14px;border-radius:12px;background:rgba(95,210,124,.08);border:1px solid rgba(95,210,124,.3);color:var(--ink)}
+.log .ver div{white-space:normal}
+.dots{display:flex;gap:6px;margin:14px 0 0;align-items:center;flex-wrap:wrap}
+.dots span{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots span.g{background:var(--ok)}.dots span.r{background:var(--coral)}.dots span.c{background:var(--acc);box-shadow:0 0 0 3px var(--accsoft)}
+.dots em{font-style:normal;color:var(--mut);font-size:14px;margin-left:6px;font-variant-numeric:tabular-nums}
+.libre{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+.libre label{font-weight:600;display:block;margin-bottom:8px}
+.libre form{display:flex;gap:8px;flex-wrap:wrap}
+.libre input{flex:1 1 160px;height:48px;font:600 18px var(--sg-font);padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink)}
+.libre .warn{font-size:15px;font-weight:400}
+/* au tableau */
+.board{background:var(--panelbg);border:1px solid var(--line2);box-shadow:var(--sg-shadow-card);border-radius:var(--sg-radius);padding:20px clamp(14px,2.2vw,26px)}
+.board h2{margin:0 0 6px;font-size:22px}
+.board p{margin:0 0 10px;color:var(--mut)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-top:14px}
+.tcard{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--field);color:var(--ink);text-align:left;cursor:pointer;min-height:44px}
+.tcard:hover{border-color:var(--acc);background:var(--raise)}
+.tcard small{color:var(--mut);font-weight:600;font-size:13px}
+.tcard .te{font:700 clamp(20px,2.4vw,28px)/1.3 var(--sg-font);white-space:nowrap;overflow-x:auto}
+.tcard .ta{font:600 18px/1.3 var(--sg-font);color:var(--ok);white-space:nowrap;overflow-x:auto}
+/* figure */
+#fig text,#deco text{font-family:var(--sg-font)}
+.tl{font:700 12px var(--sg-font);fill:#fff;font-style:italic;pointer-events:none}
+.zl{font:700 18px var(--sg-font);fill:var(--ink);paint-order:stroke;stroke:var(--halo);stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+.zl.c{fill:var(--cut)}
+.zpill{fill:var(--pill);stroke:var(--line);stroke-width:1;opacity:.95;pointer-events:none}.zpill.c{stroke:var(--cut)}
+.zq{font:700 20px var(--sg-font);fill:var(--zline);pointer-events:none}
+.zq.c{fill:var(--cut)}
+.dim{stroke:rgba(200,215,255,.7);stroke-width:1.4;fill:none}.dim.c{stroke:var(--cut)}
+.dl{font:700 16px var(--sg-font);fill:var(--ink)}.dl.c{fill:var(--cut)}.dlb{fill:var(--pill);stroke:var(--line);stroke-width:1}
+.dl tspan.x,.zl tspan.x{font-style:italic;fill:var(--vx)}
+.zl.c tspan.x{fill:var(--cut)}
+.zone{fill:var(--zone);stroke:var(--zline);stroke-width:1.5;stroke-dasharray:6 4}
+.zcut{fill:var(--cutbg);stroke:var(--cut);stroke-width:2;stroke-dasharray:6 4}
+.zone.glow,.zcut.glow{stroke:var(--acc);stroke-width:3;animation:glow 1.2s ease-in-out infinite}
+@keyframes glow{50%{stroke-opacity:.35;fill:rgba(108,142,255,.2)}}
+.zone.hl,.zcut.hl{stroke:var(--acc);stroke-width:3.5;stroke-dasharray:none}
+.hit{fill:transparent;cursor:pointer}
+.hit:focus-visible{outline:none;stroke:var(--acc);stroke-width:4}
+.cord{fill:none;stroke:rgba(232,199,102,.55);stroke-width:1.2;stroke-dasharray:2 3}
+.stake{fill:var(--gold)}
+.t{stroke:rgba(0,0,0,.35);stroke-width:1}
+.pz .t{animation:tile .32s ease-out backwards;animation-delay:calc(var(--i) * 16ms)}
+@keyframes tile{0%{opacity:0;transform:translateY(-6px)}100%{opacity:1;transform:none}}
+.cutp{fill:url(#cm-cut);stroke:var(--cut);stroke-width:2}
+.saw{fill:none;stroke:var(--cut);stroke-width:2}
+.prev{opacity:.92}
+.prev.shake{animation:shake .45s ease-in-out}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.holer{fill:url(#cm-hole);stroke:var(--coral);stroke-width:2;stroke-dasharray:5 3}
+.over{fill:none;stroke:var(--coral);stroke-width:3;stroke-dasharray:7 4}
+.hlab{font:700 15px var(--sg-font);fill:var(--coral);paint-order:stroke;stroke:var(--halo);stroke-width:5px;pointer-events:none}
+.hlab.c{fill:var(--coral)}
+.hlab.cutl{fill:var(--cut)}
+.mv{transition:transform .55s cubic-bezier(.3,.9,.3,1.1)}
+.band{fill:none;stroke:var(--gold2);stroke-width:2;stroke-dasharray:8 5}
+.fadein{animation:fi .4s ease-out}
+@keyframes fi{0%{opacity:0}100%{opacity:1}}
+.deco-trowel{transform-box:fill-box;transform-origin:10% 90%}
+.tap .deco-trowel{animation:tap .5s ease-in-out}
+@keyframes tap{30%{transform:rotate(-14deg)}60%{transform:rotate(6deg)}}
+.deco-bub{animation:bub 4s ease-in-out infinite}
+@keyframes bub{50%{transform:translateX(5px)}}
+.lamp{animation:lamp 5s ease-in-out infinite}
+@keyframes lamp{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.pz .t,.prev.shake,.zone.glow,.zcut.glow,.fadein,.deco-bub,.tap .deco-trowel,.lamp{animation:none}.mv,.card,.btn,.ch,.lv button{transition:none}}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.copy{position:static}}
+@media(max-width:520px){header .back{margin-bottom:16px}.tray{grid-template-columns:repeat(2,minmax(0,1fr))}.card b{font-size:18px}.pad button{font-size:19px}.lv button{padding:0 12px;font-size:14px}.win{flex-direction:column;gap:6px}.wmaki svg{width:56px;height:56px}}
+</style>
+</head>
+<body>
+<header>
+<a class="back" href="/jeux/">← Les jeux de π Pi</a>
+<h1>Le Carreleur Malin</h1>
+<p>Un produit est un terrain rectangulaire : on développe en carrelant morceau par morceau, on factorise en recollant les morceaux.</p>
+</header>
+
+<main class="app">
+<section>
+<div class="lv" id="lv" role="group" aria-label="Niveaux"></div>
+<p class="lvdesc" id="lvdesc"></p>
+
+<div id="game">
+<div class="stage" id="stage">
+<svg id="deco" viewBox="0 0 960 70" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="cm-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071226"/><stop offset="1" stop-color="#0f2040"/></linearGradient>
+<radialGradient id="cm-lampg"><stop offset="0" stop-color="#e8c766" stop-opacity=".55"/><stop offset="1" stop-color="#e8c766" stop-opacity="0"/></radialGradient></defs>
+<rect width="960" height="70" fill="url(#cm-night)"/>
+<g fill="#f0f4ff" opacity=".55"><circle cx="300" cy="12" r="1"/><circle cx="560" cy="20" r="1.2"/><circle cx="720" cy="8" r="1"/><circle cx="905" cy="18" r="1"/><circle cx="130" cy="8" r="1"/></g>
+<g class="lamp"><circle cx="330" cy="14" r="26" fill="url(#cm-lampg)"/><circle cx="330" cy="14" r="3.5" fill="#e8c766"/></g>
+<g class="lamp" style="animation-delay:-2.5s"><circle cx="575" cy="12" r="24" fill="url(#cm-lampg)"/><circle cx="575" cy="12" r="3.2" fill="#e8c766"/></g>
+<path d="M0 62 H960" stroke="rgba(120,160,255,.28)" stroke-width="2"/>
+<!-- seau de colle et truelle -->
+<g transform="translate(40 10)">
+<path d="M4 14 L10 56 H46 L52 14 Z" fill="#8aa0b0" stroke="#4d5f6b" stroke-width="1.5"/>
+<ellipse cx="28" cy="14" rx="24" ry="5" fill="#d9d6cf" stroke="#4d5f6b" stroke-width="1.5"/>
+<path d="M6 14 Q28 -8 50 14" fill="none" stroke="#4d5f6b" stroke-width="2"/>
+<rect x="18" y="30" width="20" height="10" rx="2" fill="#ff7a00"/>
+<g class="deco-trowel"><path d="M30 12 L58 -6" stroke="#7a4e2b" stroke-width="4" stroke-linecap="round"/><path d="M54 -4 L80 -2 L70 16 Z" fill="#c7ced4" stroke="#56636e" stroke-width="1.2"/></g>
+</g>
+<!-- piles de carreaux -->
+<g transform="translate(170 14)">
+<rect x="0" y="34" width="44" height="12" rx="2" fill="#2a6fc0"/><rect x="2" y="24" width="44" height="12" rx="2" fill="#4a90dd"/>
+<rect x="56" y="38" width="64" height="8" rx="2" fill="#1f8a57"/><rect x="58" y="30" width="64" height="8" rx="2" fill="#3fb57a"/><rect x="54" y="22" width="64" height="8" rx="2" fill="#5fd49a"/>
+<rect x="132" y="36" width="10" height="10" rx="1.5" fill="#e86a00"/><rect x="144" y="36" width="10" height="10" rx="1.5" fill="#ff9a3c"/><rect x="138" y="25" width="10" height="10" rx="1.5" fill="#ffb764"/>
+</g>
+<!-- mètre ruban -->
+<g transform="translate(380 18)">
+<rect x="0" y="6" width="34" height="34" rx="9" fill="#ffc93a" stroke="#a87412" stroke-width="1.5"/><circle cx="17" cy="23" r="8" fill="#15191d"/>
+<rect x="32" y="30" width="150" height="8" fill="#ffe08a" stroke="#a87412" stroke-width="1"/>
+<path d="M44 30v4M56 30v6M68 30v4M80 30v6M92 30v4M104 30v6M116 30v4M128 30v6M140 30v4M152 30v6M164 30v4M176 30v6" stroke="#15191d" stroke-width="1"/>
+<text x="110" y="26" font-size="15" font-style="italic" font-weight="700" fill="#c7b3ff" text-anchor="middle">x ?</text>
+</g>
+<!-- niveau à bulle -->
+<g transform="translate(610 30)">
+<rect x="0" y="0" width="120" height="18" rx="4" fill="#2e9e5b" stroke="#1b6b3c" stroke-width="1.5"/>
+<rect x="44" y="4" width="32" height="10" rx="5" fill="#d8f7c9"/><ellipse class="deco-bub" cx="58" cy="9" rx="5" ry="3.4" fill="#fff"/>
+</g>
+<!-- scie -->
+<g transform="translate(780 16)">
+<path d="M10 10 H130 L124 34 H16 Z" fill="#c7ced4" stroke="#56636e" stroke-width="1.2"/>
+<path d="M16 34 l5 6 l5 -6 l5 6 l5 -6 l5 6 l5 -6 l5 6 l5 -6 l5 6 l5 -6 l5 6 l5 -6 l5 6 l5 -6 l5 6 l5 -6 l5 6 l5 -6 l5 6 l5 -6 l3 4" fill="none" stroke="#56636e" stroke-width="1.2"/>
+<path d="M130 6 h22 a8 8 0 0 1 8 8 v18 a8 8 0 0 1 -8 8 h-22 Z" fill="#ff9b7a"/><rect x="138" y="14" width="14" height="18" rx="5" fill="#0c1a32"/>
+</g>
+</svg>
+<p class="consigne" id="cons"></p>
+<svg id="fig" role="img" aria-label="Terrain à carreler"></svg>
+<div class="legend" id="legend" aria-hidden="true">
+<span><i style="background:#ff8a1e"></i>carreau : aire 1</span>
+<span><i style="background:#2fa36b"></i>bande : 1 sur <span class="vx">x</span>, aire <span class="vx">x</span></span>
+<span><i style="background:#3d8bd9"></i>grand carreau : aire <span class="vx">x</span>²</span>
+<span id="lgcut"><i style="background:repeating-linear-gradient(45deg,#ff9b7a 0 3px,transparent 3px 7px);border:1.5px solid #ff9b7a"></i>découpe : aire enlevée</span>
+</div>
+</div>
+
+<div class="eqbig" id="eq" aria-live="polite"></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+
+<div class="tray" id="tray" role="group" aria-label="Réserve de carreaux"></div>
+<div class="selbar" id="selbar" role="status" hidden><b id="selname"></b><span>Touche maintenant le morceau à couvrir</span><button type="button" id="selno">Annuler</button></div>
+<div class="choices" id="choices" hidden></div>
+
+<div class="ans" id="ans" hidden>
+<div class="line"><span id="anslab"></span><input id="inp" autocomplete="off" spellcheck="false" aria-label="Ma réponse" placeholder="ma réponse"></div>
+<div class="pad" id="pad">
+<button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="x" class="vx">x</button><button type="button" data-k="x²"><span class="vx">x</span>²</button><button type="button" data-k="BS" aria-label="Effacer le dernier caractère">⌫</button>
+<button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="(">(</button><button type="button" data-k=")">)</button><button type="button" data-k="CL" aria-label="Tout effacer">C</button>
+<button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="0">0</button><button type="button" data-k=" + ">+</button><button type="button" data-k=" − ">−</button>
+<button type="button" data-k="OK" class="val" style="grid-column:1/-1">Valider</button>
+</div>
+<p class="warn" id="answ" aria-live="polite"></p>
+</div>
+
+<div class="row" id="tools">
+<button class="btn gh" id="hint" type="button">💡 Coup de pouce</button>
+<button class="btn gh" id="showfig" type="button" hidden>Voir le terrain</button>
+<button class="btn gh" id="corr" type="button" hidden>Voir la correction</button>
+<button class="btn gh" id="reset" type="button">Recommencer</button>
+</div>
+
+<div class="win" id="win" hidden>
+<span class="wmaki" id="wmaki" aria-hidden="true"></span>
+<div>
+<div class="big" id="winx"></div>
+<p id="winp"></p>
+<div class="row"><button class="btn or" id="next" type="button">Terrain suivant →</button><button class="btn gh" id="replay" type="button" hidden>Rejouer ce niveau</button><button class="btn gh" id="wfinal" type="button" hidden>Épreuves finales</button></div>
+</div>
+</div>
+</div>
+
+<div class="board" id="board" hidden>
+<h2>Au tableau : une série pour toute la classe</h2>
+<p>Les élèves cherchent sur l'ardoise ou le cahier, puis on corrige ensemble. Clique sur un calcul pour le jouer avec le carrelage.</p>
+<div class="row">
+<button class="btn or" id="tbans" type="button">Afficher les réponses</button>
+<button class="btn gh" id="tbnew" type="button">Nouvelle série</button>
+<button class="btn gh" id="tbback" type="button">Retour au jeu</button>
+</div>
+<div class="tgrid" id="tgrid"></div>
+</div>
+</section>
+
+<aside class="copy">
+<h2>Ma copie <span id="lvname"></span></h2>
+<div class="log" id="log"></div>
+<div class="dots" id="dots"></div>
+<div class="libre">
+<label for="own">Mon expression</label>
+<form id="ownf"><input id="own" autocomplete="off" placeholder="ex. 3(x + 4) ou (x + 2)(x − 5)" aria-describedby="ownw"><button class="btn or" type="submit">Charger</button></form>
+<p class="warn" id="ownw"></p>
+</div>
+</aside>
+</main>
+
+<script>window.SIGMA_MUSIC_STYLE='aventure'</script>
+<script src="/jeux/commun/sigma-music.js?v=2"></script>
+<script src="/jeux/commun/sigma-kit.js?v=3"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const M='−';
+const PER=5;
+const XH='<span class="vx">x</span>';
+
+/* ================= écriture ================= */
+// monôme de coefficient a>0 et de degré p
+function body(a,p,h=true){const x=h?XH:'x';if(p===0)return String(a);return(a===1?'':a)+x+(p===2?'²':'')}
+// terme signé dans une somme
+function term(c,p,first,h=true){const b=body(Math.abs(c),p,h);if(first)return(c<0?M:'')+b;return(c<0?' '+M+' ':' + ')+b}
+function fpoly(P,h=true){let s='';for(let d=P.length-1;d>=0;d--){if(!P[d])continue;s+=term(P[d],d,s==='',h)}return s||'0'}
+const flin=(T,h=true)=>T.map((t,i)=>term(t.c,t.p,i===0,h)).join('');
+const nb=n=>n<0?M+(-n):String(n);
+const nbp=n=>n<0?'('+M+(-n)+')':String(n);
+// produit de facteurs (liste de listes de termes)
+function fprod(F,h=true,num=false){
+  return F.map((f,i)=>{
+    if(f.length===1){const s=term(f[0].c,f[0].p,true,h);return i===0?s:' × '+(f[0].c<0?'('+s+')':s)}
+    return(num&&i>0?' × ':'')+'('+flin(f,h)+')';
+  }).join('');
+}
+const fac1=(t,h=true)=>{const s=term(t.c,t.p,true,h);return t.c<0?'('+s+')':s};
+const strip=s=>s.replace(/<[^>]+>/g,'');
+
+/* ================= polynômes ================= */
+const trim=R=>{R=R.slice();while(R.length>1&&!R[R.length-1])R.pop();return R};
+const padd=(A,B)=>{const R=[];for(let i=0;i<Math.max(A.length,B.length);i++)R[i]=(A[i]||0)+(B[i]||0);return trim(R)};
+const pmul=(A,B)=>{const R=Array(A.length+B.length-1).fill(0);A.forEach((a,i)=>B.forEach((b,j)=>R[i+j]+=a*b));return trim(R)};
+const mono=t=>{const R=Array(t.p+1).fill(0);R[t.p]=t.c;return R};
+const tpoly=T=>T.reduce((P,t)=>padd(P,mono(t)),[0]);
+const fpolyOf=F=>F.reduce((P,f)=>pmul(P,tpoly(f)),[1]);
+const peq=(A,B)=>{A=trim(A);B=trim(B);return A.length===B.length&&A.every((v,i)=>v===B[i])};
+const pval=(P,v)=>P.reduce((s,c,i)=>s+c*v**i,0);
+const T=(c,p=0)=>({c,p});
+
+/* vérification par substitution */
+function subLin(f,v){return f.map((t,i)=>{const a=Math.abs(t.c);let s=t.p===0?String(a):a===1?String(v):a+' × '+v;return i===0?(t.c<0?M:'')+s:(t.c<0?' '+M+' ':' + ')+s}).join('')}
+function subProd(F,v){
+  const parts=F.map(f=>f.length===1?(f[0].p===0?nbp(f[0].c):f[0].c===1?String(v):f[0].c===-1?nbp(-v):`${nbp(f[0].c)} × ${v}`):'('+subLin(f,v)+')');
+  const vals=F.map(f=>pval(tpoly(f),v));
+  let s=parts.join(' × ');
+  if(F.some(f=>f.length>1||f[0].p>0&&Math.abs(f[0].c)!==1))s+=' = '+vals.map(nbp).join(' × ');
+  return s+' = '+nb(vals.reduce((a,b)=>a*b,1));
+}
+function subPoly(P,v){
+  const ts=[],vs=[];
+  for(let d=P.length-1;d>=0;d--){if(!P[d])continue;const a=Math.abs(P[d]),f=ts.length===0;
+    const sg=f?(P[d]<0?M:''):(P[d]<0?' '+M+' ':' + ');
+    ts.push(sg+(d===0?a:d===1?(a===1?v:a+' × '+v):(a===1?v+'²':a+' × '+v+'²')));
+    vs.push(sg+a*v**d);}
+  const val=pval(P,v);
+  if(ts.length===1&&P.findIndex(c=>c)===0)return nb(val);
+  return ts.join('')+' = '+(ts.length>1?vs.join('')+' = ':'')+nb(val);
+}
+
+/* ================= questions ================= */
+/* question « dev » : F = [gauche, haut] ; chaque morceau (zone) = terme de gauche × terme du haut */
+function devQ(F,o={}){
+  const left=F[0],top=F[1];
+  const negL=left.filter(t=>t.c<0).reduce((m,t)=>Math.max(m,Math.abs(t.c)),0),negT=top.filter(t=>t.c<0).reduce((m,t)=>Math.max(m,Math.abs(t.c)),0);
+  const XV=o.XV||Math.max(5.5,Math.max(negL,negT)+2.5);
+  const vl=t=>Math.abs(t.c)*(t.p?XV:1);
+  const spans=L=>{let pos=0;return L.map(t=>{const len=vl(t);let s;if(t.c>0){s=pos;pos+=len}else s=pos-len;return{s,len,neg:t.c<0}})};
+  const sx=spans(top),sy=spans(left);
+  const zones=[];
+  left.forEach((l,i)=>top.forEach((t,j)=>zones.push({i,j,l,t,c:l.c*t.c,p:l.p+t.p,s:Math.sign(l.c*t.c),
+    w:T(Math.abs(t.c),t.p),h:T(Math.abs(l.c),l.p),x0:sx[j].s,y0:sy[i].s,W:sx[j].len,H:sy[i].len})));
+  const P=fpolyOf(F);
+  const degs=zones.map(z=>z.p);
+  const q={kind:'dev',F,num:!!o.num,XV,zones,P,sx,sy,
+    totW:top.filter(t=>t.c>0).reduce((s,t)=>s+vl(t),0),totH:left.filter(t=>t.c>0).reduce((s,t)=>s+vl(t),0),
+    negTop:top.some(t=>t.c<0),negLeft:left.some(t=>t.c<0),
+    reduce:degs.some((d,i)=>degs.indexOf(d)!==i),posed:zones.map(()=>false),step:'pose',err:0};
+  q.stmt=fprod(F,true,q.num);q.stmtT=strip(fprod(F,false,q.num));
+  q.ins=q.num?'Carrèle le terrain morceau par morceau, puis compte les carreaux.':'Développe : pose un carreau sur chaque morceau du terrain.';
+  q.ans=q.num?`= ${zones.map((z,i)=>(i?' + ':'')+z.l.c+' × '+z.t.c).join('')} = ${pval(P,0)}`:'= '+fpoly(P);
+  q.ansT=strip(q.ans);
+  // carreaux de la réserve
+  const cards=[];const key=c=>c.s+':'+[dk(c.w),dk(c.h)].sort().join('|');
+  const add=c=>{if(!c.lab)c.lab=q.num?`${c.h.c} × ${c.w.c}`:term(c.s*c.w.c*c.h.c,c.w.p+c.h.p,true);
+    if(cards.some(d=>key(d)===key(c)))return;if(cards.some(d=>strip(d.lab)===strip(c.lab)))return;cards.push(c)};
+  zones.forEach(z=>add({w:z.w,h:z.h,s:z.s,good:1}));
+  (o.dis||[]).forEach(d=>add(Object.assign({s:1},d)));
+  q.cards=shuffle(cards);
+  // étape finale
+  if(q.num){const k=left[0].c,a=top[0].c,b=top[1].c,tot=k*(a+b);
+    const opts=[[tot,'ok'],[k*a+b,'oubli2'],[a+k*b,'oubli1'],[k+a+b,'somme']].filter((x,i,A)=>x[0]>0&&A.findIndex(y=>y[0]===x[0])===i);
+    q.choices=shuffle([opts[0],...shuffle(opts.slice(1)).slice(0,2)]).map(([v,t])=>({h:String(v),t}));}
+  else if(q.reduce)q.choices=redChoices(q);
+  return q;
+}
+const dk=m=>m.c+(m.p?'x':'');
+function redChoices(q){
+  const P=q.P.slice();while(P.length<3)P.push(0);
+  const mids=q.zones.filter(z=>z.p===1).map(z=>z.c);
+  const out=[{P:P.slice(),t:'ok'}];
+  const cand=[];
+  if(P[1])cand.push({P:[P[0],0,P[2]],t:'trou'});
+  if(P[0])cand.push({P:[-P[0],P[1],P[2]],t:'signe'});
+  const sa=mids.reduce((s,c)=>s+Math.abs(c),0);
+  if(sa!==P[1])cand.push({P:[P[0],sa,P[2]],t:'bandes'});else if(P[1])cand.push({P:[P[0],-P[1],P[2]],t:'bandes'});
+  if(q.F[1].length===2&&q.F[0].length===2&&!q.negTop&&!q.negLeft){const a=q.F[0][1].c,b=q.F[1][1].c;if(a+b!==a*b)cand.push({P:[a+b,P[1],P[2]],t:'coin'})}
+  const pri={trou:0,coin:1,signe:2,bandes:3};if(q.negTop||q.negLeft){pri.signe=1;pri.bandes=1.5;pri.coin=9}
+  cand.sort((a,b)=>pri[a.t]-pri[b.t]+(Math.random()-.5)*.6);
+  for(const c of cand){if(out.length>=3)break;if(out.some(o=>peq(o.P,c.P)))continue;out.push(c)}
+  return shuffle(out).map(o=>({h:fpoly(trim(o.P)),t:o.t}));
+}
+
+/* question « fac » : c·x + n (ou x² + c·x) à recoller */
+function facQ(d2,c,n,chips){
+  const g=d2?'x':gcd(c,n);
+  const XV=d2?Math.max(5.5,Math.max(...chips.filter(k=>k!=='x'))+1.5):5.5;
+  const P=[n,c,d2];
+  const q={kind:'fac',d2,c,n,g,XV,chips,k:null,P:trim(P),err:0,done:false,tried:[]};
+  q.stmt=fpoly(q.P);q.stmtT=fpoly(q.P,false);
+  q.ins='Factorise : choisis la largeur commune pour recoller tous les carreaux en un seul rectangle.';
+  q.res=d2?[[T(1,1)],[T(1,1),T(c)]]:[[T(g)],[T(c/g,1),T(n/g)]];
+  q.ans='= '+fprod(q.res);q.ansT=strip(q.ans);
+  return q;
+}
+/* question « sq » : x² − a² ; découper le carré troué et recoller */
+function sqQ(a){
+  const XV=Math.max(5.5,a+2.5);
+  const side=[a,a*a,2*a,a+1].filter((v,i,A)=>A.indexOf(v)===i).slice(0,3);
+  const q={kind:'sq',a,XV,step:0,P:[-a*a,0,1],err:0,tried:[]};
+  q.chips=shuffle(side.slice());
+  q.writes=shuffle([{h:fprod([[T(1,1),T(-a)],[T(1,1),T(a)]]),t:'ok'},{h:fprod([[T(1,1),T(-a*a)],[T(1,1),T(a*a)]]),t:'carre'},{h:fprod([[T(1,1),T(-a)],[T(1,1),T(-a)]]),t:'meme'}].filter((w,i,A)=>A.findIndex(z=>strip(z.h)===strip(w.h))===i));
+  q.stmt=fpoly(q.P);q.stmtT=fpoly(q.P,false);
+  q.ins='Factorise : le grand carré a perdu un petit carré dans un coin. Découpe et recolle en un rectangle.';
+  q.res=[[T(1,1),T(-a)],[T(1,1),T(a)]];q.ans='= '+fprod(q.res);q.ansT=strip(q.ans);
+  return q;
+}
+/* question écrite */
+function txtQ(mode,F,P){
+  const q={kind:'txt',mode,F,P:trim(P),tries:0,err:0,done:false,shown:false};
+  if(mode==='dev'){q.stmt=fprod(F);q.stmtT=fprod(F,false);q.ans='= '+fpoly(q.P);q.ins='Développe et réduis.'}
+  else{q.stmt=fpoly(q.P);q.stmtT=fpoly(q.P,false);q.ans='= '+fprod(F);q.ins='Factorise.'}
+  q.ansT=strip(q.ans);
+  q.fig=figFor(q);
+  return q;
+}
+// figure d'aide pour une question écrite, quand elle est dessinable honnêtement
+function figFor(q){
+  if(q.mode==='dev'){const F=q.F;if(F.length!==2)return null;
+    if(F[0].some(t=>t.c<0)&&F[1].some(t=>t.c<0))return null;
+    if(F.some(f=>f[0].c<0))return null;
+    if(F.flat().some(t=>t.p===0&&Math.abs(t.c)>7||t.p===1&&t.c>2))return null;
+    return devQ(F);}
+  return null;
+}
+
+/* ================= générateurs par niveau ================= */
+function g1(){for(;;){const k=ri(2,5),a=ri(3,7),b=ri(1,4);if(a===b)continue;
+  return devQ([[T(k)],[T(a),T(b)]],{num:true,dis:[{w:T(a),h:T(1),lab:String(a)},{w:T(b),h:T(1),lab:String(b)}]})}}
+function g2(){const k=ri(2,5),a=pick([1,1,2]),b=ri(1,5);
+  const dis=[{w:T(b),h:T(1)},{w:T(a,1),h:T(1)}];if(a===2)dis.push({w:T(1,1),h:T(k)});
+  return devQ([[T(k)],[T(a,1),T(b)]],{dis,XV:5.5})}
+function g3(i){
+  if(i===2||i===4&&Math.random()<.5){const b=ri(2,6);const ch=[b];if(b%2===0&&b>2)ch.push(2);else ch.push(b===2?3:2);
+    return facQ(1,b,0,shuffle(['x',...ch]))}
+  for(;;){const k=ri(2,5),m=pick([1,1,2]),r=ri(1,5);if(gcd(m,r)!==1)continue;const c=k*m,n=k*r;
+    const cand=new Set();for(let d=2;d<k;d++)if(k%d===0)cand.add(d);
+    for(let d=2;d<=6;d++)if(d!==k)cand.add(d);
+    const fits=d=>Math.ceil(c/d)*5.5+Math.ceil(n/d)<=26;
+    const wrong=shuffle([...cand].filter(d=>d!==k&&fits(d)));
+    const prop=wrong.filter(d=>k%d===0),other=wrong.filter(d=>k%d!==0);
+    const chips=[k,...prop.slice(0,1),...other].slice(0,3);if(Math.random()<.3)chips.push('x');
+    if(chips.length<3)continue;
+    return facQ(0,c,n,chips.sort((a,b)=>a==='x'?1:b==='x'?-1:a-b))}
+}
+function g4(){const a=ri(1,6),b=Math.random()<.15?a:ri(1,6);
+  const dis=[{w:T(1,1),h:T(1)},{w:T(a+b),h:T(1)},{w:T(b),h:T(1)}];
+  return devQ([[T(1,1),T(a)],[T(1,1),T(b)]],{dis:shuffle(dis).slice(0,2),XV:5.5})}
+function g5(i){
+  if(i%2===0&&Math.random()<.8){const k=ri(2,5),b=ri(1,4);
+    return devQ([[T(k)],[T(1,1),T(-b)]],{dis:[{w:T(b),h:T(k),s:1},{w:T(b),h:T(1),s:-1}]})}
+  for(;;){const a=ri(1,5),b=ri(1,4);if(a===b)continue;
+    return devQ([[T(1,1),T(a)],[T(1,1),T(-b)]],{dis:[{w:T(b),h:T(a),s:1},{w:T(b),h:T(1),s:-1}]})}
+}
+function g6(i){if(i%2===0)return sqQ(ri(2,6));const a=ri(1,5);
+  return devQ([[T(1,1),T(-a)],[T(1,1),T(a)]],{dis:[{w:T(a),h:T(a),s:1},{w:T(a),h:T(1),s:-1}]})}
+function g7(i){
+  const dev=i%2===0;
+  if(dev){const ty=pick(['k','k','dd','dd','dd2','ab']);
+    if(ty==='k'){const k=ri(2,9)*(Math.random()<.3?-1:1),a=ri(1,5),b=ri(1,9)*(Math.random()<.5?-1:1);const F=[[T(k)],[T(a,1),T(b)]];return txtQ('dev',F,fpolyOf(F))}
+    if(ty==='dd'){for(;;){const a=ri(1,9)*pick([1,-1]),b=ri(1,9)*pick([1,-1]);if(a+b===0)continue;const F=[[T(1,1),T(a)],[T(1,1),T(b)]];return txtQ('dev',F,fpolyOf(F))}}
+    if(ty==='dd2'){for(;;){const m=ri(2,3),a=ri(1,7)*pick([1,-1]),b=ri(1,7)*pick([1,-1]);const F=[[T(m,1),T(a)],[T(1,1),T(b)]];const P=fpolyOf(F);if(!P[1])continue;return txtQ('dev',F,P)}}
+    const a=ri(1,9);const F=[[T(1,1),T(-a)],[T(1,1),T(a)]];return txtQ('dev',F,fpolyOf(F));}
+  const ty=pick(['k','k','x','sq','sq2']);
+  if(ty==='k'){for(;;){const k=ri(2,9),m=ri(1,5),r=ri(1,9)*pick([1,-1]);if(gcd(m,r)!==1)continue;const F=[[T(k)],[T(m,1),T(r)]];return txtQ('fac',F,fpolyOf(F))}}
+  if(ty==='x'){const b=ri(1,9)*pick([1,-1]);const F=[[T(1,1)],[T(1,1),T(b)]];return txtQ('fac',F,fpolyOf(F))}
+  if(ty==='sq'){const a=ri(1,9);const F=[[T(1,1),T(-a)],[T(1,1),T(a)]];return txtQ('fac',F,fpolyOf(F))}
+  for(;;){const m=ri(2,3),a=ri(1,7);if(gcd(m,a)!==1)continue;const F=[[T(m,1),T(-a)],[T(m,1),T(a)]];return txtQ('fac',F,fpolyOf(F))}
+}
+
+const LV=[
+ {t:'1. Deux morceaux',d:'Un terrain de 4 sur (5 + 3) se carrèle en deux morceaux : 4 × (5 + 3) = 4 × 5 + 4 × 3. N\'oublie aucun morceau !',g:g1},
+ {t:'2. La bande x',d:'Un côté mesure x, une longueur inconnue. Chaque morceau a pour aire largeur × longueur : 3(x + 5) = 3x + 15.',g:g2},
+ {t:'3. Recoller',d:'Factoriser, c\'est l\'inverse : trouve la largeur commune pour recoller tous les carreaux en un seul rectangle.',g:g3},
+ {t:'4. Quatre morceaux',d:'Double distributivité : (x + 2)(x + 3) se découpe en quatre morceaux. Oublier un morceau laisse un trou.',g:g4},
+ {t:'5. Les découpes',d:'Une soustraction, c\'est une bande découpée (enlevée) du terrain : son aire se retire. Exemple : 3(x − 2) = 3x − 6.',g:g5},
+ {t:'6. Le carré troué',d:'x² − 9 : un grand carré auquel on a enlevé un petit carré de côté 3. On découpe, on recolle : (x − 3)(x + 3).',g:g6},
+ {t:'7. Sans dessin',d:'Plus de terrain : uniquement l\'écriture. Le terrain reste disponible en coup de pouce.',g:g7,txt:1}
+];
+
+/* ================= état ================= */
+let lvl=0,done=LV.map(()=>[]),Q=null,own=false,sel=null,prevT=0,preview=null,board=false,boardShow=false,boardItems=[];
+
+/* ================= son ================= */
+let actx=null,snd=true;try{snd=localStorage.getItem('sigma-fanfare')!=='0'}catch(e){}
+function ac(){if(!actx){try{actx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(actx.state==='suspended')actx.resume();return actx}
+function tone(f,d,v,type='sine',w=0){const a=ac();if(!a)return;const t=a.currentTime+w,o=a.createOscillator(),g=a.createGain();
+  o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+d);
+  o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)}
+const sClack=()=>{if(snd){tone(1200,.08,.07,'square');tone(1800,.12,.03,'triangle',.02)}};
+const sSoft=()=>{if(snd){tone(330,.22,.07,'triangle');tone(262,.3,.05,'sine',.09)}};
+const sWin=()=>{if(snd)[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,.45,.07,'triangle',i*.11))};
+const sSaw=()=>{if(snd){for(let i=0;i<4;i++)tone(180+i*20,.06,.05,'sawtooth',i*.07)}};
+function tapDeco(){const d=$('deco');d.classList.remove('tap');void d.getBoundingClientRect();d.classList.add('tap')}
+
+/* ================= dessin commun ================= */
+const fig=$('fig');
+let XV=5.5,U=30,ML=58,MT=44,MR=14,MB=14;
+const px=u=>ML+u*U,py=u=>MT+u*U;
+const DEFS=`<defs>
+<linearGradient id="cm-g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffbb6b"/><stop offset="1" stop-color="#e86a00"/></linearGradient>
+<linearGradient id="cm-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62d39c"/><stop offset="1" stop-color="#1f8a57"/></linearGradient>
+<linearGradient id="cm-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ab9f4"/><stop offset="1" stop-color="#2a6fc0"/></linearGradient>
+<pattern id="cm-hole" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="var(--holebg)"/><rect width="5" height="12" fill="#ff6b6b" opacity=".45"/></pattern>
+<pattern id="cm-cut" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="10" height="10" fill="var(--cutbg)"/><rect width="3" height="10" fill="var(--cut)" opacity=".55"/></pattern>
+</defs>`;
+function stageW(){return Math.max(260,$('stage').clientWidth-24)}
+function fitU(totW,totH,W){
+  const Hmax=Math.max(230,Math.min(440,innerHeight*.52));
+  U=Math.min(58,(W-ML-MR)/totW,(Hmax-MT-MB)/totH);U=Math.max(U,11);
+}
+function tiles(x0,y0,w,h,anim){
+  const lw=w.p?XV:1,lh=h.p?XV:1,ty=w.p+h.p,g=Math.max(.8,U*.045);let o='',n=0;
+  for(let j=0;j<h.c;j++)for(let i=0;i<w.c;i++){
+    const X=px(x0+i*lw),Y=py(y0+j*lh),Wd=lw*U,Ht=lh*U;
+    o+=`<rect class="t" x="${(X+g).toFixed(1)}" y="${(Y+g).toFixed(1)}" width="${(Wd-2*g).toFixed(1)}" height="${(Ht-2*g).toFixed(1)}" rx="${Math.min(4,U*.12).toFixed(1)}" fill="url(#cm-g${ty})"${anim?` style="--i:${Math.min(n++,40)}"`:''}/>`;
+    if(ty>0&&Math.min(Wd,Ht)>=15)o+=`<text class="tl" x="${(X+Wd/2).toFixed(1)}" y="${(Y+Ht/2+4.5).toFixed(1)}" text-anchor="middle">x${ty===2?'²':''}</text>`;
+  }
+  return o;
+}
+// cote (dimension) : label = monôme signé ; side = top|left|bottom|right
+function dimLab(t,c){const a=Math.abs(t.c);const s=t.p?(a===1?'':a):a;return `<tspan>${s}</tspan>${t.p?'<tspan class="x">x</tspan>':''}`}
+function dim(u0,u1,side,lab,cut,txt){
+  let o='';const cls=cut?' c':'';
+  if(side==='top'||side==='bottom'){const y=side==='top'?MT-20:py(Q.totH)+20,x0=px(u0)+2,x1=px(u1)-2;
+    o+=`<path class="dim${cls}" d="M${x0} ${y-6}v12M${x1} ${y-6}v12M${x0} ${y}H${x1}"/>`;
+    const w=txt.length*10+16;o+=`<rect class="dlb" x="${(x0+x1)/2-w/2}" y="${y-12}" width="${w}" height="24" rx="12"/><text class="dl${cls}" x="${(x0+x1)/2}" y="${y+6}" text-anchor="middle">${lab}</text>`;}
+  else{const x=side==='left'?ML-22:px(Q.totW)+22,y0=py(u0)+2,y1=py(u1)-2;
+    o+=`<path class="dim${cls}" d="M${x-6} ${y0}h12M${x-6} ${y1}h12M${x} ${y0}V${y1}"/>`;
+    const w=txt.length*10+16;o+=`<rect class="dlb" x="${x-w/2}" y="${(y0+y1)/2-12}" width="${w}" height="24" rx="12"/><text class="dl${cls}" x="${x}" y="${(y0+y1)/2+6}" text-anchor="middle">${lab}</text>`;}
+  return o;
+}
+const svgT=(c,p)=>{const a=Math.abs(c);return(c<0?M:'')+(p===0?a:(a===1?'':a)+'<tspan class="x">x</tspan>'+(p===2?'²':''))};
+const dimTxt=t=>strip(body(Math.abs(t.c),t.p,false));
+function frame(w,h){return `<rect class="cord" x="${px(0)-4}" y="${py(0)-4}" width="${w*U+8}" height="${h*U+8}"/>`+
+  [[0,0],[w,0],[0,h],[w,h]].map(([a,b])=>`<circle class="stake" cx="${px(a)+(a?4:-4)}" cy="${py(b)+(b?4:-4)}" r="3.5"/>`).join('')}
+
+/* ---------- figure « dev » ---------- */
+function visRect(z){ // partie visible d'un morceau ajouté (les découpes sont posées par-dessus)
+  let x0=z.x0,x1=z.x0+z.W,y0=z.y0,y1=z.y0+z.H;
+  if(z.s>0)for(const n of Q.zones){if(n.s>0)continue;
+    const ov=n.x0<x1-1e-9&&n.x0+n.W>x0+1e-9&&n.y0<y1-1e-9&&n.y0+n.H>y0+1e-9;if(!ov)continue;
+    if(n.y0<=y0+1e-9&&n.y0+n.H>=y1-1e-9)x1=Math.min(x1,n.x0);else if(n.x0<=x0+1e-9&&n.x0+n.W>=x1-1e-9)y1=Math.min(y1,n.y0);}
+  return{x0,x1,y0,y1};
+}
+function drawDev(opt={}){
+  const q=Q,W=stageW();XV=q.XV;
+  ML=58;MT=44;MR=q.negLeft?66:14;MB=q.negTop?46:14;
+  fitU(q.totW,q.totH,W);
+  const H=MT+q.totH*U+MB;
+  fig.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  let o=DEFS+frame(q.totW,q.totH);
+  const order=q.zones.map((z,i)=>i).sort((a,b)=>(q.zones[b].s>0)-(q.zones[a].s>0));
+  const lab=[];
+  for(const i of order){const z=q.zones[i],X=px(z.x0),Y=py(z.y0),Wd=z.W*U,Ht=z.H*U,v=visRect(z);
+    const cx=(px(v.x0)+px(v.x1))/2,cy=(py(v.y0)+py(v.y1))/2,posed=q.posed[i]||opt.full;
+    const glow=sel!==null&&!posed&&!opt.ro?' glow':'';
+    if(z.s>0){
+      if(posed)o+=`<g class="${q.justPosed===i?'pz':''}">${tiles(z.x0,z.y0,z.w,z.h,q.justPosed===i&&!RM)}</g>`;
+      else o+=`<rect class="zone${glow}" data-zr="${i}" x="${X}" y="${Y}" width="${Wd}" height="${Ht}" rx="3"/>`;
+    }else{
+      if(posed){o+=`<rect class="cutp" x="${X}" y="${Y}" width="${Wd}" height="${Ht}"/>`;
+        const zz=Math.max(4,Math.round(Ht/9));let d=`M${X} ${Y}`;for(let k=1;k<=zz;k++)d+=` L${X+(k%2?-4:0)} ${Y+Ht*k/zz}`;o+=`<path class="saw" d="${d}"/>`;}
+      else o+=`<rect class="zcut${glow}" data-zr="${i}" x="${X}" y="${Y}" width="${Wd}" height="${Ht}"/>`;
+    }
+    if(!opt.empty)lab.push(posed?(()=>{const t=q.num?String(z.l.c*z.t.c):svgT(z.c,z.p),n=strip(t).length,w=n*11+16;
+      return `<rect class="zpill${z.s<0?' c':''}" x="${cx-w/2}" y="${cy-14}" width="${w}" height="28" rx="14"/><text class="zl${z.s<0?' c':''}" x="${cx}" y="${cy+6}" text-anchor="middle">${t}</text>`})()
+      :`<text class="zq${z.s<0?' c':''}" x="${cx}" y="${cy+7}" text-anchor="middle">?</text>`);
+  }
+  o+=lab.join('');
+  // cotes
+  q.F[1].forEach((t,j)=>{const s=q.sx[j];o+=dim(s.s,s.s+s.len,t.c>0?'top':'bottom',dimLab(t),t.c<0,dimTxt(t)+(t.p?'x':''))});
+  q.F[0].forEach((t,i)=>{const s=q.sy[i];o+=dim(s.s,s.s+s.len,t.c>0?'left':'right',dimLab(t),t.c<0,dimTxt(t)+(t.p?'x':''))});
+  // aperçu d'erreur
+  if(preview&&!opt.ro)o+=previewSVG(preview);
+  // zones cliquables (les découpes en dernier)
+  if(!opt.ro)for(const i of order){const z=q.zones[i];
+    o+=`<rect class="hit" data-z="${i}" tabindex="0" role="button" aria-label="Morceau ${i+1}${q.posed[i]?' (posé)':''}" x="${px(z.x0)}" y="${py(z.y0)}" width="${z.W*U}" height="${z.H*U}"/>`;}
+  fig.innerHTML=o;
+  q.justPosed=null;
+}
+function previewSVG(p){
+  const z=Q.zones[p.z],c=p.card;let o=`<g class="prev${RM?'':' shake'}">`;
+  if(p.kind==='sign'){
+    o+=tiles(z.x0,z.y0,z.w,z.h,false).replace(/class="t"/g,'class="t" opacity=".55"');
+    o+=`<rect class="over" x="${px(z.x0)}" y="${py(z.y0)}" width="${z.W*U}" height="${z.H*U}"/>`;
+    o+=`<text class="hlab c" x="${px(z.x0+z.W/2)}" y="${py(z.y0+z.H/2)+5}" text-anchor="middle">signe ?</text></g>`;return o;}
+  const cw=c.ow,ch=c.oh,vw=cw.c*(cw.p?XV:1),vh=ch.c*(ch.p?XV:1);
+  o+=tiles(z.x0,z.y0,cw,ch,false);
+  if(vw<z.W-1e-9)o+=`<rect class="holer" x="${px(z.x0+vw)}" y="${py(z.y0)}" width="${(z.W-vw)*U}" height="${z.H*U}"/>`;
+  if(vh<z.H-1e-9)o+=`<rect class="holer" x="${px(z.x0)}" y="${py(z.y0+vh)}" width="${Math.min(vw,z.W)*U}" height="${(z.H-vh)*U}"/>`;
+  if(vw>z.W+1e-9||vh>z.H+1e-9)o+=`<rect class="over" x="${px(z.x0)}" y="${py(z.y0)}" width="${vw*U}" height="${vh*U}"/>`;
+  const tx=p.kind==='over'?'ça dépasse !':'trou !';
+  o+=`<text class="hlab${p.kind==='over'?' c':''}" x="${px(z.x0+z.W/2)}" y="${py(z.y0+z.H/2)+5}" text-anchor="middle">${tx}</text></g>`;
+  return o;
+}
+
+/* ---------- figure « fac » ---------- */
+function facLayout(q,k){
+  const it=[];const XVq=q.XV;
+  let holes=[],over=false,band=null,okR=false,dims=null,loose=false;
+  if(k===null){ // pile
+    let x=0;for(let i=0;i<q.d2;i++){it.push({x:0,y:0,w:XVq,h:XVq,ty:2});x=XVq+.8}
+    const sc=Math.ceil(q.c/6);
+    for(let i=0;i<q.c;i++)it.push({x:x+Math.floor(i/6)*(XVq+.5),y:(i%6)*1.25,w:XVq,h:1,ty:1});
+    const ux=x+(q.c?sc*(XVq+.5)+.4:0);
+    for(let i=0;i<q.n;i++)it.push({x:ux+(i%5)*1.2,y:Math.floor(i/5)*1.2,w:1,h:1,ty:0});
+  }else if(k==='x'){
+    for(let i=0;i<q.d2;i++)it.push({x:0,y:0,w:XVq,h:XVq,ty:2});
+    const x0=q.d2*XVq;for(let i=0;i<q.c;i++)it.push({x:x0+i,y:0,w:1,h:XVq,ty:1});
+    const ux=x0+q.c+.8;for(let i=0;i<q.n;i++){it.push({x:ux+(i%5)*1.2,y:Math.floor(i/5)*1.2,w:1,h:1,ty:0});loose=true}
+    band={x:0,w:x0+q.c,h:XVq};okR=!q.n;if(okR)dims={k:'x',parts:[...(q.d2?[[T(1,1),XVq]]:[]),[T(q.c),q.c]]};
+  }else{
+    let x0=0;for(let i=0;i<q.d2;i++){it.push({x:x0,y:0,w:XVq,h:XVq,ty:2});x0+=XVq;over=true}
+    const sc=Math.ceil(q.c/k);for(let i=0;i<q.c;i++)it.push({x:x0+Math.floor(i/k)*XVq,y:i%k,w:XVq,h:1,ty:1});
+    if(q.c%k)holes.push({x:x0+(sc-1)*XVq,y:q.c%k,w:XVq,h:k-q.c%k});
+    const ux=x0+sc*XVq,uc=Math.ceil(q.n/k);for(let i=0;i<q.n;i++)it.push({x:ux+Math.floor(i/k),y:i%k,w:1,h:1,ty:0});
+    if(q.n%k)holes.push({x:ux+uc-1,y:q.n%k,w:1,h:k-q.n%k});
+    band={x:0,w:ux+uc,h:k};okR=!over&&!holes.length;
+    if(okR)dims={k,parts:[[T(q.c/k,1),q.c/k*XVq],...(q.n?[[T(q.n/k),q.n/k]]:[])]};
+  }
+  const ext=it.reduce((e,t)=>({w:Math.max(e.w,t.x+t.w),h:Math.max(e.h,t.y+t.h)}),{w:0,h:0});
+  return{it,holes,over,band,okR,dims,ext,loose};
+}
+function drawFac(rebuild){
+  const q=Q,W=stageW();XV=q.XV;ML=58;MT=44;MR=14;MB=14;
+  if(rebuild||!q.ext){let e={w:0,h:0};for(const k of [null,...q.chips]){const L=facLayout(q,k);e={w:Math.max(e.w,L.ext.w),h:Math.max(e.h,L.ext.h)}}q.ext=e}
+  fitU(q.ext.w,q.ext.h,W);
+  const L=facLayout(q,q.k);
+  const H=MT+q.ext.h*U+MB;fig.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  if(rebuild||!fig.querySelector('#cm-tiles')){
+    fig.innerHTML=DEFS+`<g id="cm-back"></g><g id="cm-tiles">${L.it.map((t,i)=>`<g class="mv" data-t="${i}"><rect class="t" rx="${Math.min(4,U*.12)}" fill="url(#cm-g${t.ty})"/>${t.ty?'<text class="tl" text-anchor="middle"></text>':''}</g>`).join('')}</g><g id="cm-over"></g>`;
+  }
+  const g=Math.max(.8,U*.045);
+  fig.querySelectorAll('#cm-tiles>g').forEach((el,i)=>{const t=L.it[i];
+    el.style.transform=`translate(${px(t.x).toFixed(1)}px,${py(t.y).toFixed(1)}px)`;
+    const r=el.firstChild;r.setAttribute('x',g);r.setAttribute('y',g);r.setAttribute('width',Math.max(1,t.w*U-2*g));r.setAttribute('height',Math.max(1,t.h*U-2*g));
+    const tx=el.querySelector('text');if(tx){const show=Math.min(t.w,t.h)*U>=15;tx.textContent=show?(t.ty===2?'x²':'x'):'';tx.setAttribute('x',t.w*U/2);tx.setAttribute('y',t.h*U/2+4.5)}});
+  let b='',ov='';
+  if(L.band)b+=`<rect class="band fadein" x="${px(L.band.x)-3}" y="${py(0)-3}" width="${L.band.w*U+6}" height="${L.band.h*U+6}" rx="4"/>`;
+  for(const h of L.holes)ov+=`<rect class="holer fadein" x="${px(h.x)}" y="${py(h.y)}" width="${h.w*U}" height="${h.h*U}"/>`;
+  if(L.over&&q.k!==null)ov+=`<rect class="over fadein" x="${px(0)}" y="${py(0)}" width="${XV*U}" height="${XV*U}"/><text class="hlab c" x="${px(XV/2)}" y="${py(XV/2)}" text-anchor="middle">ça dépasse !</text>`;
+  if(L.holes.length)ov+=`<text class="hlab" x="${px(L.holes[0].x+L.holes[0].w/2)}" y="${py(L.holes[0].y+L.holes[0].h/2)+5}" text-anchor="middle">trou !</text>`;
+  if(L.dims){const save=Q.totH;Q.totH=L.band.h;
+    ov+=dim(0,L.band.h,'left',L.dims.k==='x'?'<tspan class="x">x</tspan>':`<tspan>${L.dims.k}</tspan>`,false,String(L.dims.k));
+    let x=0;for(const [t,len] of L.dims.parts){ov+=dim(x,x+len,'top',dimLab(t),false,dimTxt(t)+(t.p?'x':''));x+=len}
+    Q.totH=save;}
+  if(q.k===null)ov+=`<text class="zq" x="${px(0)}" y="${MT-14}" style="font-size:15px">Les carreaux à recoller : ${q.d2?'1 grand carreau, ':''}${q.c} bande${q.c>1?'s':''}${q.n?`, ${q.n} petit${q.n>1?'s':''} carreau${q.n>1?'x':''}`:''}</text>`;
+  fig.querySelector('#cm-back').innerHTML=b;fig.querySelector('#cm-over').innerHTML=ov;
+}
+
+/* ---------- figure « sq » ---------- */
+function drawSq(rebuild){
+  const q=Q,W=stageW(),a=q.a;XV=q.XV;ML=98;MT=44;MR=14;MB=14;
+  fitU(XV+a,XV,W);
+  const H=MT+XV*U+MB;fig.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const cut=q.step>=2;
+  if(rebuild||!fig.querySelector('#cm-A')){
+    fig.innerHTML=DEFS+`<g id="cm-sqb"></g>
+    <g id="cm-A"><rect class="t" fill="url(#cm-g2)"/></g>
+    <g id="cm-B" class="mv" style="transform-origin:0 0;transform-box:view-box"><rect class="t" fill="url(#cm-g2)"/></g>
+    <g id="cm-C"><rect class="cutp"/><text class="hlab cutl" text-anchor="middle"></text></g><g id="cm-sqo"></g>`;
+  }
+  const A=fig.querySelector('#cm-A rect'),B=fig.querySelector('#cm-B'),Br=B.firstChild,C=fig.querySelector('#cm-C');
+  A.setAttribute('x',px(0));A.setAttribute('y',py(0));A.setAttribute('width',XV*U);A.setAttribute('height',(XV-a)*U);A.setAttribute('rx',3);
+  Br.setAttribute('x',0);Br.setAttribute('y',0);Br.setAttribute('width',(XV-a)*U);Br.setAttribute('height',a*U);Br.setAttribute('rx',3);
+  B.style.transform=cut?`translate(${px(XV+a)}px,${py(0)}px) rotate(90deg)`:`translate(${px(0)}px,${py(XV-a)}px) rotate(0deg)`;
+  const cr=C.firstChild;cr.setAttribute('x',px(XV-a));cr.setAttribute('y',py(XV-a));cr.setAttribute('width',a*U);cr.setAttribute('height',a*U);
+  const ct=C.querySelector('text');ct.setAttribute('x',px(XV-a/2));ct.setAttribute('y',py(XV-a/2)+5);ct.textContent=a*U>=34?'− '+a*a:'';
+  C.style.opacity=cut?0:1;C.style.transition=RM?'none':'opacity .4s';
+  Q.totH=XV;Q.totW=XV+a;
+  let o='';
+  if(!cut){o+=dim(0,XV,'top','<tspan class="x">x</tspan>',false,'x');o+=dim(0,XV,'left','<tspan class="x">x</tspan>',false,'x');
+    if(q.step>=1){o+=`<path class="dim c" d="M${px(XV-a)} ${py(XV)+10}H${px(XV)}M${px(XV-a)} ${py(XV)+4}v12M${px(XV)} ${py(XV)+4}v12"/>`;}
+    // séparation A / B
+    o+=`<path d="M${px(0)} ${py(XV-a)}H${px(XV-a)}" stroke="#0a1628" stroke-width="2" stroke-dasharray="${q.step>=1?'0':'5 4'}"/>`;
+    if(q.step<1)o+=`<text class="zl" x="${px(XV/2)}" y="${py((XV-a)/2)+6}" text-anchor="middle"><tspan class="x">x</tspan>² ${M} ${a*a}</text>`;
+    if(q.step>=1)o+=`<text class="hlab cutl" x="${px(XV-a/2)}" y="${py(XV)+30}" text-anchor="middle">côté ${a}</text>`;}
+  else{o+=dim(0,XV,'top','<tspan class="x">x</tspan>',false,'x');o+=dim(XV,XV+a,'top',`<tspan>${a}</tspan>`,false,String(a));
+    o+=dim(0,XV-a,'left',`<tspan class="x">x</tspan><tspan> ${M} ${a}</tspan>`,false,'x - '+a);
+    o+=`<rect class="band fadein" x="${px(0)-3}" y="${py(0)-3}" width="${(XV+a)*U+6}" height="${(XV-a)*U+6}" rx="4"/>`;}
+  fig.querySelector('#cm-sqo').innerHTML=o;
+  fig.querySelector('#cm-sqb').innerHTML=frame(cut?XV+a:XV,cut?XV-a:XV);
+}
+
+function draw(rebuild){
+  if(!Q)return;
+  const k=Q.kind;
+  if(k==='dev')drawDev();
+  else if(k==='fac')drawFac(rebuild);
+  else if(k==='sq')drawSq(rebuild);
+  else if(k==='txt'&&Q.shown&&Q.fig){const save=Q;Q=save.fig;drawDev({ro:1,empty:1});Q=save}
+}
+
+/* ================= affichage des étapes ================= */
+const say=(t,hey)=>{const m=$('msg');m.innerHTML=t||'';m.classList.toggle('hey',!!hey&&!!t);m.classList.toggle('tip',hey==='tip')};
+function eqLine(){
+  const q=Q;let h='';
+  if(q.kind==='dev'){
+    h=`<span class="grp">${q.stmt} =</span>`;
+    q.zones.forEach((z,i)=>{
+      h+=`<span class="grp">`+(i?`<span class="sep">${z.s<0?M:'+'}</span> `:'');
+      const full=q.posed[i],inner=full?(q.num?`${z.l.c} × ${z.t.c}`:body(Math.abs(z.c),z.p)):'?';
+      h+=`<button type="button" class="slot${full?' full k'+z.p:''}${z.s<0?' cut':''}" data-slot="${i}" aria-label="${full?'Morceau '+(i+1)+' : '+strip(inner):'Morceau '+(i+1)+' à carreler'}">${inner}</button></span>`;
+    });
+    if(q.step==='done'||q.step==='tot2'){h+=q.num?`<span class="grp">= ${pval(q.P,0)}</span>`:q.reduce?`<span class="grp">= ${fpoly(q.P)}</span>`:''}
+  }else if(q.kind==='fac'){
+    h=`<span class="grp">${q.stmt} =</span> `+(q.done?`<span class="grp">${fprod(q.res)}</span>`:q.part?`<span class="grp">${q.part}</span>`:`<span class="slot" style="cursor:default">?</span><span class="grp">( … )</span>`);
+  }else if(q.kind==='sq'){
+    h=`<span class="grp">${q.stmt} =</span> `+(q.step>=1?`<span class="grp">${XH}² ${M} ${q.a}²</span>`:'')+(q.step>=4?` <span class="grp">= ${fprod(q.res)}</span>`:q.step>=1?' <span class="grp">= ( … )( … )</span>':' <span class="grp">( … )( … )</span>');
+  }else{h=`<span class="grp">${q.stmt}</span>`}
+  $('eq').innerHTML=h;
+}
+function trayUI(){
+  const q=Q,tr=$('tray');
+  if(q.kind!=='dev'||q.step!=='pose'){tr.hidden=true;tr.innerHTML='';return}
+  tr.hidden=false;
+  tr.innerHTML='<p class="ttl">Réserve de carreaux : touche un carreau, puis touche le morceau du terrain à couvrir. Tu peux aussi faire glisser le carreau.</p>'+q.cards.map((c,i)=>`<button type="button" class="card${c.s<0?' neg':''}" data-c="${i}" aria-pressed="${sel===i}" aria-label="Carreau ${strip(c.lab)}">${miniSVG(c)}<b>${c.lab}</b></button>`).join('');
+  tr.querySelectorAll('.card').forEach(el=>el.addEventListener('touchstart',e=>e.preventDefault(),{passive:false}));
+}
+function miniSVG(c){
+  const lw=c.w.p?Q.XV:1,lh=c.h.p?Q.XV:1,W=c.w.c*lw,H=c.h.c*lh,s=Math.min(48/W,34/H,9),ty=c.w.p+c.h.p;
+  let o=`<svg viewBox="0 0 52 38" aria-hidden="true">`;const ox=(52-W*s)/2,oy=(38-H*s)/2;
+  for(let j=0;j<c.h.c;j++)for(let i=0;i<c.w.c;i++)o+=`<rect x="${ox+i*lw*s+.4}" y="${oy+j*lh*s+.4}" width="${Math.max(.6,lw*s-.8)}" height="${Math.max(.6,lh*s-.8)}" rx="1" fill="${['#ff9a3c','#2fa36b','#3d8bd9'][ty]}"/>`;
+  if(c.s<0)o+=`<rect x="${ox}" y="${oy}" width="${W*s}" height="${H*s}" fill="none" stroke="#ff9b7a" stroke-width="2" stroke-dasharray="3 2"/><path d="M${ox} ${oy}L${ox+W*s} ${oy+H*s}M${ox+W*s} ${oy}L${ox} ${oy+H*s}" stroke="#ff9b7a" stroke-width="1.4"/>`;
+  return o+'</svg>';
+}
+function choicesUI(){
+  const q=Q,el=$('choices');let h='';
+  if(q.kind==='dev'&&(q.step==='tot'||q.step==='red')){
+    h=`<p class="ttl">${q.step==='tot'?'Combien de carreaux en tout sur le terrain ?':'Réduis : regroupe les morceaux de même sorte. Quelle est l\'écriture réduite ?'}</p>`+
+      q.choices.map((c,i)=>`<button type="button" class="ch${q.tried.includes(i)?' tried':''}" data-ch="${i}">${c.h}</button>`).join('');
+  }else if(q.kind==='fac'&&!q.done){
+    h='<p class="ttl">Largeur commune du terrain :</p>'+q.chips.map((k,i)=>`<button type="button" class="ch${q.tried.includes(i)?' tried':''}${q.k===k?' good':''}" data-fk="${i}">${k==='x'?XH:k}</button>`).join('');
+  }else if(q.kind==='sq'&&q.step===0){
+    h='<p class="ttl">Quel est le côté du petit carré enlevé ?</p>'+q.chips.map((k,i)=>`<button type="button" class="ch${q.tried.includes(i)?' tried':''}" data-sc="${i}">${k}</button>`).join('');
+  }else if(q.kind==='sq'&&q.step===1){
+    h=`<p class="ttl">Découpe la bande du bas et recolle-la sur le côté.</p><button type="button" class="btn or" id="cutbtn">✂ Découper et recoller</button>`;
+  }else if(q.kind==='sq'&&q.step===2){
+    h='<p class="ttl">Le terrain est maintenant un rectangle. Quelle écriture lui correspond ?</p>'+q.writes.map((w,i)=>`<button type="button" class="ch${q.tried.includes('w'+i)?' tried':''}" data-sw="${i}">${w.h}</button>`).join('');
+  }
+  el.innerHTML=h;el.hidden=!h;
+}
+function ansUI(){
+  const q=Q,isT=q.kind==='txt';
+  $('ans').hidden=!isT||q.done;
+  $('showfig').hidden=!isT||!q.fig||q.done;
+  $('showfig').textContent=q.shown?'Cacher le terrain':'Voir le terrain';
+  $('corr').hidden=!isT||q.done||q.tries<2;
+  if(isT){$('anslab').innerHTML=q.stmt+' =';}
+  const showStage=!isT||(q.shown&&q.fig);
+  $('stage').hidden=!showStage;
+  $('legend').hidden=!showStage;
+  $('lgcut').hidden=!(Q.kind==='dev'&&(Q.negTop||Q.negLeft))&&!(Q.kind==='sq')&&!(isT&&Q.fig&&(Q.fig.negTop||Q.fig.negLeft));
+  $('hint').hidden=!!q.done||q.step==='done';
+}
+function update(){
+  ansUI();eqLine();trayUI();choicesUI();drawLog();syncBar();
+}
+
+/* ================= copie ================= */
+function prodLine(q){return q.zones.map((z,i)=>(i?' + ':'')+fac1(z.l)+' × '+fac1(z.t)).join('')}
+function termLine(q){return q.zones.map((z,i)=>q.num?(i?' + ':'')+(z.l.c*z.t.c):term(z.c,z.p,i===0)).join('')}
+function verDev(F,P,num){
+  if(num){const k=F[0][0].c,a=F[1][0].c,b=F[1][1].c;return `<div class="ver"><b>Vérification</b><div>Le terrain entier mesure ${k} sur ${a+b} : ${k} × ${a+b} = ${k*(a+b)} carreaux ✓</div></div>`}
+  const v=10;return `<div class="ver"><b>Vérification avec ${XH} = ${v}</b><div>${fprod(F)} : ${subProd(F,v)}</div><div>${fpoly(P)} : ${subPoly(P,v)}</div><div>Les deux résultats sont égaux ✓</div></div>`;
+}
+function drawLog(){
+  const q=Q;let L=[];
+  if(q.kind==='dev'){
+    L.push(`<div class="orig">${q.stmt}</div>`);
+    const all=q.posed.every(Boolean);
+    L.push(`<div class="opl">= ${q.zones.map((z,i)=>(i?' + ':'')+(q.posed[i]?fac1(z.l)+' × '+fac1(z.t):'…')).join('')}</div>`);
+    L.push(`<div class="res">= ${q.zones.map((z,i)=>q.posed[i]?(q.num?(i?' + ':'')+(z.l.c*z.t.c):term(z.c,z.p,i===0)):(i?(z.s<0?' '+M+' ':' + '):'')+'…').join('')}</div>`);
+    const fin=q.step==='done';
+    if(fin&&(q.num||q.reduce))L.push(`<div class="fin">= ${q.num?pval(q.P,0):fpoly(q.P)}</div>`);
+    else if(fin)L[L.length-1]=L[L.length-1].replace('class="res"','class="res fin"');
+    if(!all)L.push('<div class="wait">Chaque morceau posé s\'écrit ici.</div>');
+    if(fin)L.push(verDev(q.F,q.P,q.num));
+  }else if(q.kind==='fac'){
+    L.push(`<div class="orig">${q.stmt}</div>`);
+    if(q.done){const r=q.res;
+      L.push(`<div class="opl">= ${q.d2?`${XH} × ${XH} + ${XH} × ${q.c}`:`${q.g} × ${body(q.c/q.g,1)}${q.n?' + '+q.g+' × '+q.n/q.g:''}`}</div>`);
+      L.push(`<div class="fin">= ${fprod(r)}</div>`);
+      L.push(`<div class="ver"><b>Vérification avec ${XH} = 10</b><div>${fpoly(q.P)} : ${subPoly(q.P,10)}</div><div>${fprod(r)} : ${subProd(r,10)}</div><div>Les deux résultats sont égaux ✓</div></div>`);
+    }else L.push('<div class="wait">Le facteur commun est la largeur commune de tous les morceaux.</div>');
+  }else if(q.kind==='sq'){
+    L.push(`<div class="orig">${q.stmt}</div>`);
+    if(q.step>=1)L.push(`<div class="opl">= ${XH}² ${M} ${q.a}²</div>`);
+    if(q.step>=4){L.push(`<div class="fin">= ${fprod(q.res)}</div>`);
+      L.push(`<div class="ver"><b>Vérification avec ${XH} = 10</b><div>${fpoly(q.P)} : ${subPoly(q.P,10)}</div><div>${fprod(q.res)} : ${subProd(q.res,10)}</div><div>Les deux résultats sont égaux ✓</div></div>`);}
+    else L.push('<div class="wait">Un carré moins un carré devient un rectangle.</div>');
+  }else{
+    L.push(`<div class="orig">${q.stmt}</div>`);
+    if(q.done){
+      if(q.mode==='dev'){
+        const zs=[];q.F[0].forEach(l=>q.F[1].forEach(t=>zs.push({l,t,c:l.c*t.c,p:l.p+t.p})));
+        L.push(`<div class="opl">= ${zs.map((z,i)=>(i?' + ':'')+fac1(z.l)+' × '+fac1(z.t)).join('')}</div>`);
+        const tl=zs.map((z,i)=>term(z.c,z.p,i===0)).join('');
+        if(strip(tl)!==strip(fpoly(q.P))){L.push(`<div class="res">= ${tl}</div>`);L.push(`<div class="fin">= ${fpoly(q.P)}</div>`)}
+        else L.push(`<div class="fin">= ${fpoly(q.P)}</div>`);
+        L.push(verDev(q.F,q.P,false));
+      }else{
+        const F=q.F;
+        if(F[0].length===1){const k=F[0][0];L.push(`<div class="opl">= ${F[1].map((t,i)=>(i?' + ':'')+fac1(k)+' × '+fac1(t)).join('')}</div>`)}
+        else{const a=Math.abs(F[0][1].c),m=F[0][0].c;L.push(`<div class="opl">= ${m===1?XH+'²':'('+m+XH+')²'} ${M} ${a}²</div>`)}
+        L.push(`<div class="fin">= ${fprod(F)}</div>`);
+        L.push(`<div class="ver"><b>Vérification avec ${XH} = 10</b><div>${fpoly(q.P)} : ${subPoly(q.P,10)}</div><div>${fprod(F)} : ${subProd(F,10)}</div><div>Les deux résultats sont égaux ✓</div></div>`);
+      }
+      if(q.mine)L.push(`<div class="opl" style="white-space:normal">Ta réponse : ${q.mine}</div>`);
+    }else L.push('<div class="wait">Écris ta réponse avec le clavier sous l\'énoncé.</div>');
+  }
+  $('log').innerHTML=L.join('');
+  const R=done[lvl];
+  $('dots').innerHTML=own?'<em>Expression personnelle</em>':Array.from({length:PER},(_,i)=>`<span class="${i<R.length?R[i]:i===R.length?'c':''}"></span>`).join('')+`<em>${Math.min(R.length,PER)} / ${PER} terrains</em>`;
+}
+
+/* ================= chargement ================= */
+function load(q,isOwn=false){
+  Q=q;own=isOwn;sel=null;preview=null;clearTimeout(prevT);
+  q.tried=[];
+  $('win').hidden=true;$('inp').value='';$('answ').textContent='';$('answ').className='warn';
+  $('cons').textContent=q.ins;
+  update();draw(true);
+  say(q.kind==='dev'?(q.num?'Chaque morceau du terrain a une largeur et une longueur : choisis le bon carreau pour le couvrir.':'Commence par n\'importe quel morceau.'):q.kind==='fac'?'Avec la bonne largeur, tous les carreaux forment un seul rectangle, sans trou.':q.kind==='sq'?'Regarde bien le coin enlevé.':q.ins+' Écris le résultat avec le clavier, puis valide.');
+}
+function newQ(){if(done[lvl].length>=PER)done[lvl]=[];load(LV[lvl].g(done[lvl].length%PER))}
+
+/* ================= actions : poser un carreau ================= */
+function fitCard(c,z){
+  const vl=m=>m.c*(m.p?XV:1);
+  const sameDims=(dk(c.w)===dk(z.w)&&dk(c.h)===dk(z.h))||(dk(c.w)===dk(z.h)&&dk(c.h)===dk(z.w));
+  if(sameDims&&c.s===z.s)return{ok:true};
+  if(sameDims)return{kind:'sign'};
+  const opts=[{ow:c.w,oh:c.h},{ow:c.h,oh:c.w}].map(o=>{const w=vl(o.ow),h=vl(o.oh);
+    const over=Math.max(0,w-z.W)*h+Math.max(0,h-z.H)*Math.min(w,z.W),un=z.W*z.H-Math.min(w,z.W)*Math.min(h,z.H);
+    return Object.assign(o,{over,un,sc:over*1000+un})}).sort((a,b)=>a.sc-b.sc);
+  const o=opts[0];return{kind:o.over>1e-9?'over':'hole',ow:o.ow,oh:o.oh,sgn:c.s!==z.s};
+}
+function place(ci,zi){
+  const q=Q;if(q.kind!=='dev'||q.step!=='pose')return;
+  const c=q.cards[ci],z=q.zones[zi];
+  if(q.posed[zi]){say('Ce morceau est déjà carrelé. Touche-le sans carreau choisi pour le retirer.');return}
+  const f=fitCard(c,z);
+  clearTimeout(prevT);
+  if(f.ok){
+    q.posed[zi]=true;q.justPosed=zi;preview=null;sel=null;
+    if(z.s<0)sSaw();else sClack();tapDeco();
+    const all=q.posed.every(Boolean);
+    if(all){q.step=q.num?'tot':q.reduce?'red':'done';q.tried=[]}
+    say(all?(q.num?'Tout le terrain est carrelé !':q.reduce?'Tout est carrelé ! Il reste à regrouper les morceaux de même sorte.':''):
+      z.s<0?`Découpe posée : on enlève ${strip(body(Math.abs(z.c),z.p,false))}, ça s'écrit « ${M} ${body(Math.abs(z.c),z.p)} ».`:
+      `Bien posé : ${fac1(z.l)} × ${fac1(z.t)} = ${q.num?z.l.c*z.t.c:body(z.c,z.p)}.`);
+    update();drawDev();
+    if(!all)setTimeout(()=>{if(Q===q&&q.step==='pose'&&sel===null&&!drag)goTo($('tray'),'nearest')},RM?0:450);
+    if(q.step==='done')finish();
+    return;
+  }
+  q.err++;sSoft();
+  preview=Object.assign({z:zi,card:f.kind==='sign'?c:Object.assign({},c,{ow:f.ow,oh:f.oh})},{kind:f.kind});
+  const dimS=m=>body(m.c,m.p);
+  let m;
+  if(f.kind==='sign')m=z.s<0?`Ce morceau est <b>découpé</b> : il est enlevé du terrain, son aire se <b>retire</b>. Choisis la découpe (carreau rouge, avec ${M}).`:`Ici, on <b>pose</b> du carrelage : l'aire s'ajoute. Ce n'est pas une découpe.`;
+  else{const one=(c.w.c===1&&c.w.p===0)||(c.h.c===1&&c.h.p===0);
+    const zw=dimS(z.w),zh=dimS(z.h);
+    if(f.kind==='hole'&&one)m=`Il reste un trou ! Ce carreau ne couvre qu'une rangée. Le morceau mesure ${zh} sur ${zw} : il faut ${zh} rangées de ${zw}.`;
+    else if(f.kind==='hole')m=`Il reste un trou ! Le morceau mesure ${zh} sur ${zw} : ce carreau est trop petit.`;
+    else m=`Le carreau dépasse du morceau ! Le morceau mesure ${zh} sur ${zw} : son aire est ${zh} × ${zw}.`;
+    if(f.sgn)m+=z.s<0?' Et c\'est une découpe : il faut un carreau avec un signe ' + M + '.':' Et ici on ajoute : pas de signe ' + M + '.';
+  }
+  say(m,true);
+  drawDev();
+  prevT=setTimeout(()=>{preview=null;if(Q===q&&q.step==='pose')drawDev()},2600);
+}
+function unpose(zi){const q=Q;if(q.kind!=='dev'||q.step!=='pose'||!q.posed[zi])return;q.posed[zi]=false;say('Morceau retiré : tu peux en poser un autre.');update();drawDev()}
+
+/* ================= étapes de choix ================= */
+const RED_MSG={
+  trou:'Il manque les bandes <span class="vx">x</span> : elles sont pourtant bien posées sur le terrain ! Il ne faut oublier aucun morceau.',
+  signe:'Regarde le signe du petit morceau : est-il posé (+) ou découpé (−) ?',
+  bandes:'Regroupe les bandes avec leurs signes : une découpe enlève des bandes, elle ne les ajoute pas.',
+  coin:'Le petit coin mesure combien sur combien ? Son aire est un produit, pas une somme.'
+};
+function choose(i){
+  const q=Q,c=q.choices[i];
+  if(c.t==='ok'){q.step='done';say('');update();draw();finish();return}
+  if(!q.tried.includes(i))q.tried.push(i);q.err++;sSoft();
+  if(q.step==='tot'){const k=q.F[0][0].c,a=q.F[1][0].c,b=q.F[1][1].c;
+    say(c.t==='somme'?`On ne fait pas ${k} + ${a} + ${b} : on compte les carreaux de chaque morceau, ${k} × ${a} = ${k*a} et ${k} × ${b} = ${k*b}.`:
+      `Compte bien les deux morceaux : ${k} × ${a} = ${k*a} et ${k} × ${b} = ${k*b}. Aucun morceau ne doit être oublié !`,true);}
+  else say(RED_MSG[c.t]||'Pas tout à fait : regroupe les morceaux de même sorte.',true);
+  choicesUI();
+}
+function chooseFac(i){
+  const q=Q,k=q.chips[i];q.k=k;
+  const L=facLayout(q,k);drawFac();
+  if(L.okR){
+    const inner=k==='x'?null:[T(q.c/k,1),...(q.n?[T(q.n/k)]:[])];
+    if(k==='x'||k===q.g){q.done=true;q.part=null;tapDeco();say(`Un seul rectangle, sans trou : largeur ${k==='x'?XH:k}, longueur ${k==='x'?flin([T(1,1),T(q.c)]):flin(inner)}.`);update();drawFac();finish();return}
+    if(!q.tried.includes(i))q.tried.push(i);
+    q.part=fprod([[T(k)],inner]);sClack();
+    say(`C'est juste : ${q.stmt} = ${q.part}. Mais ${flin(inner)} a encore un facteur commun : on peut recoller sur une largeur plus grande !`,true);
+    update();drawFac();return;
+  }
+  if(!q.tried.includes(i))q.tried.push(i);q.err++;sSoft();
+  let m;
+  if(k==='x'&&q.n)m=`Les ${q.n} petits carreaux mesurent 1 sur 1 : ils ne peuvent pas former une hauteur ${XH}, car ${XH} est inconnu. Cherche un nombre.`;
+  else if(k!=='x'&&q.d2)m=`Le grand carreau ${XH}² ne rentre pas dans une largeur ${k} : il dépasse. Quelle largeur ont <b>tous</b> les morceaux ?`;
+  else{const p=[];if(q.c%k)p.push(`les ${q.c} bandes ne remplissent pas ${k} rangées (${q.c} n'est pas dans la table de ${k})`);if(q.n%k)p.push(`les ${q.n} petits carreaux ne remplissent pas ${k} rangées (${q.n} n'est pas dans la table de ${k})`);
+    m=`Avec une largeur ${k}, il reste un trou : ${p.join(' et ')}.`;}
+  say(m,true);choicesUI();
+}
+function chooseSq(i){
+  const q=Q,v=q.chips[i];
+  if(v===q.a){q.step=1;sClack();say(`Oui : le petit carré a pour côté ${q.a}, car ${q.a} × ${q.a} = ${q.a*q.a}. Donc ${q.stmt} = ${XH}² ${M} ${q.a}².`);update();drawSq();return}
+  if(!q.tried.includes(i))q.tried.push(i);q.err++;sSoft();
+  say(v===q.a*q.a?`${v} est l'<b>aire</b> du petit carré, pas son côté. Quel nombre multiplié par lui-même donne ${v} ?`:`Un carré de côté ${v} aurait pour aire ${v} × ${v} = ${v*v}, pas ${q.a*q.a}.`,true);choicesUI();
+}
+function cutSq(){const q=Q;q.step=2;sSaw();tapDeco();say(`La bande du bas mesure ${q.a} sur (${XH} ${M} ${q.a}) : tournée et recollée sur le côté, elle complète un rectangle.`);update();drawSq()}
+function writeSq(i){
+  const q=Q,w=q.writes[i];
+  if(w.t==='ok'){q.step=4;sClack();say('');update();drawSq();finish();return}
+  if(!q.tried.includes('w'+i))q.tried.push('w'+i);q.err++;sSoft();
+  say(w.t==='carre'?`Les côtés du rectangle sont ${XH} + ${q.a} et ${XH} ${M} ${q.a} : on utilise le côté ${q.a} du petit carré, pas son aire ${q.a*q.a}.`:`Regarde les cotes : le rectangle mesure (${XH} + ${q.a}) en longueur et (${XH} ${M} ${q.a}) en largeur. Ses deux côtés ne sont pas égaux.`,true);
+  choicesUI();
+}
+
+/* ================= réponse écrite ================= */
+function tokenize(s){
+  s=s.replace(/[−–]/g,'-').replace(/[×*·]/g,'×').replace(/\^2/g,'²').replace(/X/g,'x').replace(/,/g,'.');
+  const out=[];let i=0;
+  while(i<s.length){const ch=s[i];
+    if(/\s/.test(ch)){i++;continue}
+    if(/\d/.test(ch)){let j=i;while(j<s.length&&/\d/.test(s[j]))j++;out.push({t:'n',v:parseInt(s.slice(i,j),10)});i=j;continue}
+    if('x²+-×()'.includes(ch)){out.push({t:ch});i++;continue}
+    throw new Error('car');
+  }
+  return out;
+}
+function parse(s){
+  const tk=tokenize(s);let i=0;const peek=()=>tk[i],eat=t=>{if(tk[i]&&tk[i].t===t){i++;return true}return false};
+  function expr(){const terms=[];let s=1;if(eat('-'))s=-1;else eat('+');terms.push({s,n:prod()});
+    while(peek()&&(peek().t==='+'||peek().t==='-')){const sg=tk[i++].t==='-'?-1:1;terms.push({s:sg,n:prod()})}
+    return terms.length===1&&terms[0].s===1?terms[0].n:{k:'add',terms}}
+  function prod(){const f=[pow()];
+    for(;;){if(eat('×')){f.push(pow());continue}const p=peek();if(p&&(p.t==='n'||p.t==='x'||p.t==='(')){f.push(pow());continue}break}
+    return f.length===1?f[0]:{k:'mul',f}}
+  function pow(){const a=atom();if(eat('²'))return{k:'sq',a};return a}
+  function atom(){const p=peek();if(!p)throw new Error('fin');
+    if(p.t==='n'){i++;return{k:'n',v:p.v}}if(p.t==='x'){i++;return{k:'x'}}
+    if(eat('(')){const e=expr();if(!eat(')'))throw new Error('par');return{k:'par',e}}throw new Error('tok')}
+  const e=expr();if(i<tk.length)throw new Error('reste');return e;
+}
+function ev(n){switch(n.k){case'n':return[n.v];case'x':return[0,1];case'sq':{const a=ev(n.a);return pmul(a,a)}
+  case'par':return ev(n.e);case'mul':return n.f.reduce((P,x)=>pmul(P,ev(x)),[1]);
+  case'add':return n.terms.reduce((P,t)=>padd(P,t.s<0?ev(t.n).map(c=>-c):ev(t.n)),[0])}}
+function isMono(n){if(n.k==='n'||n.k==='x')return true;if(n.k==='sq')return n.a.k==='x';
+  if(n.k==='mul')return n.f.length===2&&n.f[0].k==='n'&&(n.f[1].k==='x'||n.f[1].k==='sq'&&n.f[1].a.k==='x');return false}
+const degOf=n=>n.k==='n'?0:n.k==='x'?1:n.k==='sq'?2:degOf(n.f[1]);
+function isDeveloped(n){const ts=n.k==='add'?n.terms.map(t=>t.n):[n];if(!ts.every(isMono))return'nodev';
+  const d=ts.map(degOf);if(d.some((x,i)=>d.indexOf(x)!==i))return'nored';return'ok'}
+function factors(n){ // renvoie la liste des facteurs d'un produit (ou null)
+  if(n.k==='add'&&n.terms.length===1&&n.terms[0].s<0)n=n.terms[0].n;
+  if(n.k==='mul')return n.f;if(n.k==='sq'&&n.a.k==='par')return[n.a,n.a];return null}
+function checkTxt(){
+  const q=Q,raw=$('inp').value.trim(),w=$('answ');w.className='warn';
+  if(!raw){w.textContent='Écris ta réponse avec le clavier.';return}
+  let n;try{n=parse(raw)}catch(e){w.textContent='Je ne comprends pas cette écriture : vérifie les signes et les parenthèses.';return}
+  const P=ev(n);
+  if(P.length>3){w.textContent='Ta réponse a une puissance trop grande : vérifie les produits.';return}
+  const eqv=peq(P,q.P);
+  const show=raw.replace(/-/g,M).replace(/\*/g,'×').replace(/\^2/g,'²');
+  if(q.mode==='dev'){
+    const d=isDeveloped(n);
+    if(eqv&&d==='ok')return okTxt(show);
+    if(eqv&&d==='nored'){w.className='warn soft';w.innerHTML='C\'est juste, mais pas encore <b>réduit</b> : regroupe les termes de même sorte (les '+XH+' ensemble, les nombres ensemble).';return}
+    if(eqv){w.className='warn soft';w.innerHTML='C\'est la même expression, mais elle n\'est pas <b>développée</b> : écris une somme, sans parenthèses.';return}
+  }else{
+    const f=factors(n);
+    if(eqv&&f){
+      const pars=f.filter(x=>x.k==='par'||x.k==='sq');
+      const consts=f.filter(x=>x.k==='n');
+      if(!pars.length||f.length<2||consts.some(c=>c.v===1)){w.className='warn soft';w.innerHTML='C\'est égal, mais ce n\'est pas une vraie factorisation : il faut un produit utile, comme k(…).';return}
+      for(const p of pars){const Pp=ev(p.k==='sq'?p.a:p);const nz=Pp.filter(c=>c);const g=nz.reduce((a,b)=>gcd(a,b),0);
+        if(g>1){w.className='warn soft';w.innerHTML=`C'est juste, mais on peut encore factoriser : ${fpoly(Pp)} a encore le facteur commun ${g}.`;return}
+        if(!Pp[0]&&Pp.length>2&&nz.length>1){w.className='warn soft';w.innerHTML=`C'est juste, mais ${fpoly(Pp)} a encore le facteur commun ${XH}.`;return}}
+      return okTxt(show);
+    }
+    if(eqv){w.className='warn soft';w.innerHTML='C\'est la même expression, mais ce n\'est pas un <b>produit</b> : écris-la sous la forme k(…) ou (…)(…).';return}
+  }
+  q.tries++;q.err++;sSoft();
+  // erreur : diagnostic, puis test avec une valeur
+  let diag='';
+  if(q.mode==='dev'){const F=q.F;
+    if(F[0].length===1){const k=F[0][0],t=F[1];const forgot=padd(mono({c:k.c*t[0].c,p:t[0].p}),mono(t[1]));
+      if(peq(P,forgot))diag=`Tu as oublié de multiplier ${fac1(t[1])} par ${fac1(k)} : sur le terrain, il manquerait un morceau. `;}
+    else{const P2=q.P.slice();while(P2.length<3)P2.push(0);
+      if(peq(P,trim([P2[0],0,P2[2]])))diag='Il manque les termes en '+XH+' du milieu : sur le terrain, deux morceaux seraient oubliés. ';
+      else if(peq(P,trim([-P2[0],P2[1],P2[2]])))diag='Regarde le signe du terme constant : '+fac1(F[0][1])+' × '+fac1(F[1][1])+' = '+nb(F[0][1].c*F[1][1].c)+'. ';}
+  }
+  const vs=[2,3,1,5,10].find(v=>pval(P,v)!==pval(q.P,v));
+  w.className='warn soft';
+  w.innerHTML=diag+(vs!==undefined?`Teste avec ${XH} = ${vs} : l'expression de départ vaut ${nb(pval(q.P,vs))}, la tienne vaut ${nb(pval(P,vs))}. Elles ne sont pas égales.`:'')+(q.tries>=2?' Tu peux regarder la correction.':' Essaie encore !');
+  ansUI();
+}
+function okTxt(show){const q=Q;q.done=true;q.mine=show;q.shown=false;sClack();$('answ').textContent='';update();finish()}
+
+/* ================= fin de question ================= */
+function finish(){
+  const q=Q;if(window.SigmaKit)SigmaKit.fanfare('ok');else sWin();
+  if(!own){const R=done[lvl];if(R.length<PER)R.push(q.err||q.helped?'r':'g')}
+  const lvlDone=!own&&done[lvl].length>=PER;
+  const parf=q.err===0&&!q.helped;
+  if(window.SigmaKit)$('wmaki').innerHTML=SigmaKit.maki(parf?'bravo':'joie');
+  $('winx').textContent=q.kind==='fac'||q.kind==='sq'||q.mode==='fac'?'Bien recollé !':'Terrain carrelé !';
+  $('winp').innerHTML=(parf?'Sans aucune retouche. ':'')+(lvlDone?(lvl<LV.length-1?'Niveau réussi ! Passe au niveau suivant.':'Tu as terminé tous les niveaux, bravo !'):'Regarde « Ma copie » : le calcul est écrit en entier, avec la vérification.');
+  const up=lvlDone&&lvl<LV.length-1;
+  $('next').textContent=up?'Niveau suivant →':'Terrain suivant →';$('next').dataset.up=up?'1':'';
+  $('next').hidden=lvlDone&&!up;$('replay').hidden=!lvlDone;$('wfinal').hidden=!lvlDone||!window.SigmaKit;
+  if(lvlDone&&window.SigmaKit){const L=lvl,score=done[L].filter(r=>r==='g').length;
+    setTimeout(()=>{if(lvl!==L||own||board)return;
+      SigmaKit.levelComplete({level:L+1,score,total:PER}).then(v=>{if(lvl!==L||own||board)return;
+        if(v==='next'&&L<LV.length-1){lvl=L+1;renderLv();newQ()}else if(v==='replay'){done[L]=[];newQ()}})},RM?0:600)}
+  $('win').hidden=false;$('hint').hidden=true;$('corr').hidden=true;$('showfig').hidden=true;$('tray').hidden=true;$('choices').hidden=true;$('ans').hidden=true;
+  drawLog();
+}
+
+/* ================= coup de pouce ================= */
+function hint(){
+  const q=Q;
+  if(q.kind==='dev'){
+    if(q.step==='pose'){const i=q.posed.findIndex(p=>!p);const z=q.zones[i];
+      say(`Regarde le morceau ${i+1} (encadré en orange) : il mesure ${body(z.h.c,z.h.p)} sur ${body(z.w.c,z.w.p)}. Son aire est ${fac1(z.l)} × ${fac1(z.t)}${z.s<0?', et c\'est une découpe : elle s\'enlève':''}.`,'tip');
+      hl(i,'tip');setTimeout(()=>hl(i,false),2500);}
+    else if(q.step==='tot')say('Additionne les carreaux des deux morceaux.','tip');
+    else{const xs=q.zones.filter(z=>z.p===1);say(`Regroupe les bandes ${XH} : ${xs.map((z,i)=>term(z.c,1,i===0)).join('')} = ${fpoly([0,q.P[1]||0])}.`,'tip')}
+  }else if(q.kind==='fac'){q.helped=true;
+    say(q.d2?`Chaque morceau a un côté ${XH} : le grand carreau (${XH} sur ${XH}) et les bandes (1 sur ${XH}).`:`Cherche un nombre qui divise à la fois ${q.c} et ${q.n} : la largeur doit convenir à tous les morceaux.`,'tip');}
+  else if(q.kind==='sq'){say(q.step===0?`Quel nombre, multiplié par lui-même, donne ${q.a*q.a} ?`:q.step===1?'Appuie sur « Découper et recoller ».':`Lis les cotes du rectangle : sa largeur et sa longueur.`,'tip')}
+  else{q.helped=true;const F=q.F,w=$('answ');w.className='warn soft';
+    if(q.mode==='dev')w.innerHTML='Multiplie chaque terme du premier facteur par chaque terme du second : '+F[0].map(l=>F[1].map(t=>fac1(l)+' × '+fac1(t)).join(', ')).join(', ')+'. Puis réduis.';
+    else if(F[0].length===1)w.innerHTML=`Cherche le facteur commun aux deux termes de ${q.stmt}.`;
+    else w.innerHTML=`${q.stmt} est une différence de deux carrés : a² ${M} b² = (a ${M} b)(a + b).`;}
+}
+function hl(i,on){const r=fig.querySelector(`[data-zr="${i}"]`);if(r)r.classList.toggle('hl',on);const s=$('eq').querySelector(`[data-slot="${i}"]`);if(s)s.classList.toggle('hl',on)}
+
+/* ================= événements ================= */
+let drag=null,lastPtr=0;
+$('tray').addEventListener('pointerdown',e=>{const c=e.target.closest('.card');if(!c)return;
+  drag={ci:+c.dataset.c,x:e.clientX,y:e.clientY,on:false,el:c,id:e.pointerId};try{c.setPointerCapture(e.pointerId)}catch(_){}});
+$('tray').addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;
+  if(!drag.on&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8){drag.on=true;const g=document.createElement('div');g.className='ghost';g.innerHTML=Q.cards[drag.ci].lab;document.body.appendChild(g);drag.g=g;document.body.classList.add('dragging');sel=drag.ci;markSel()}
+  if(drag.on){e.preventDefault();drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px';
+    const t=targetAt(e.clientX,e.clientY);fig.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));$('eq').querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));if(t!==null)hl(t,true)}});
+function endDrag(e,cancel){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;lastPtr=Date.now();
+  if(d.g)d.g.remove();document.body.classList.remove('dragging');
+  if(cancel)return;
+  if(d.on){const t=targetAt(e.clientX,e.clientY);if(t!==null)place(d.ci,t);else{sel=d.ci;markSel()}}
+  else selectCard(d.ci)}
+$('tray').addEventListener('pointerup',e=>endDrag(e,false));
+$('tray').addEventListener('pointercancel',e=>endDrag(e,true));
+$('tray').addEventListener('click',e=>{if(Date.now()-lastPtr<600)return;const c=e.target.closest('.card');if(!c)return;selectCard(+c.dataset.c)});
+const PHONE=matchMedia('(max-width: 900px)');
+const goTo=(el,block)=>{if(PHONE.matches)el.scrollIntoView({block,behavior:RM?'auto':'smooth'})};
+function selectCard(i){sel=sel===i?null:i;markSel();
+  if(sel!==null){say('Carreau choisi : touche son morceau sur le terrain ou sa case dans l\'écriture.');goTo(fig,'start')}else say('')}
+function syncBar(){const on=sel!==null&&Q&&Q.kind==='dev'&&Q.step==='pose'&&!board&&!(drag&&drag.on);$('selbar').hidden=!on||!!document.querySelector('.sk-ov');if(on)$('selname').innerHTML=Q.cards[sel].lab}
+$('selno').onclick=()=>{sel=null;markSel();say('')};
+function targetAt(x,y){const el=document.elementFromPoint(x,y);if(!el)return null;const z=el.closest('[data-z]');if(z)return +z.dataset.z;const s=el.closest('[data-slot]');if(s)return +s.dataset.slot;return null}
+function markSel(){$('tray').querySelectorAll('.card').forEach(c=>c.setAttribute('aria-pressed',String(+c.dataset.c===sel)));if(Q.kind==='dev')drawDev();syncBar()}
+function zoneAct(i){const q=Q;if(q.kind!=='dev'||q.step!=='pose')return;
+  if(sel!==null){place(sel,i);return}
+  if(q.posed[i]){unpose(i);return}
+  say('Choisis d\'abord un carreau dans la réserve, puis touche ce morceau.');hl(i,true);setTimeout(()=>hl(i,false),1200)}
+fig.addEventListener('click',e=>{const z=e.target.closest('[data-z]');if(z)zoneAct(+z.dataset.z)});
+fig.addEventListener('keydown',e=>{const z=e.target.closest('[data-z]');if(z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();zoneAct(+z.dataset.z)}});
+fig.addEventListener('mouseover',e=>{const z=e.target.closest('[data-z]');$('eq').querySelectorAll('.slot.hl').forEach(x=>x.classList.remove('hl'));if(z){const s=$('eq').querySelector(`[data-slot="${z.dataset.z}"]`);if(s)s.classList.add('hl')}});
+$('eq').addEventListener('click',e=>{const s=e.target.closest('[data-slot]');if(s)zoneAct(+s.dataset.slot)});
+$('eq').addEventListener('mouseover',e=>{const s=e.target.closest('[data-slot]');fig.querySelectorAll('.zone.hl,.zcut.hl').forEach(x=>x.classList.remove('hl'));if(s){const r=fig.querySelector(`[data-zr="${s.dataset.slot}"]`);if(r)r.classList.add('hl')}});
+$('choices').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.ch!==undefined)choose(+b.dataset.ch);else if(b.dataset.fk!==undefined)chooseFac(+b.dataset.fk);
+  else if(b.dataset.sc!==undefined)chooseSq(+b.dataset.sc);else if(b.id==='cutbtn')cutSq();else if(b.dataset.sw!==undefined)writeSq(+b.dataset.sw)});
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,inp=$('inp');
+  if(k==='OK')return checkTxt();if(k==='BS'){inp.value=inp.value.replace(/\s*\S\s*$/,'');return}if(k==='CL'){inp.value='';return}
+  inp.value=(inp.value+k).replace(/^ \+ /,'').replace(/^ − /,M);});
+$('inp').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();checkTxt()}});
+if(matchMedia('(pointer: coarse)').matches)$('inp').setAttribute('inputmode','none');
+$('hint').onclick=hint;
+$('reset').onclick=()=>{const q=Q;if(q.kind==='dev'){q.posed=q.posed.map(()=>false);q.step='pose'}else if(q.kind==='fac'){q.k=null;q.done=false;q.part=null}else if(q.kind==='sq'){q.step=0}else{$('inp').value='';$('answ').textContent=''}
+  q.tried=[];sel=null;preview=null;update();draw(true);say('On recommence ce terrain.')};
+$('showfig').onclick=()=>{const q=Q;q.shown=!q.shown;q.helped=q.helped||q.shown;ansUI();if(q.shown){const s=Q;Q=s.fig;drawDev({ro:1,empty:1});Q=s;$('cons').textContent='Le terrain correspondant : chaque morceau est un produit.'}};
+$('corr').onclick=()=>{const q=Q;q.helped=true;q.done=true;q.mine=null;update();finish()};
+$('next').onclick=()=>{if($('next').dataset.up)lvl++;own=false;renderLv();newQ()};
+$('replay').onclick=()=>{done[lvl]=[];own=false;renderLv();newQ()};
+$('wfinal').onclick=()=>{if(window.SigmaKit)SigmaKit.openFinal()};
+
+function renderLv(){
+  $('lv').innerHTML=LV.map((l,i)=>`<button type="button" data-l="${i}" aria-pressed="${i===lvl&&!own&&!board}">${l.t}</button>`).join('')+
+    `<button type="button" class="tb" id="tbbtn" aria-pressed="${board}">Au tableau</button>`+
+    `<button type="button" class="snd" id="snd" aria-pressed="${snd}">♪ Bruitages : ${snd?'oui':'non'}</button>`;
+  $('lvdesc').textContent=own?'Expression personnelle : joue-la avec les mêmes gestes.':LV[lvl].d;
+  $('lvname').textContent=own?'':`· niveau ${lvl+1}`;
+}
+$('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='snd'){snd=!snd;try{localStorage.setItem('sigma-fanfare',snd?'1':'0')}catch(_){}renderLv();if(snd)sClack();return}
+  if(b.id==='tbbtn'){board?closeBoard():openBoard();return}
+  lvl=+b.dataset.l;own=false;if(board)closeBoard(true);renderLv();newQ()});
+
+/* au tableau */
+function openBoard(){board=true;sel=null;$('selbar').hidden=true;boardShow=false;$('game').hidden=true;$('board').hidden=false;newBoard();renderLv()}
+function closeBoard(silent){board=false;$('game').hidden=false;$('board').hidden=true;renderLv();if(!silent)draw(true)}
+function newBoard(){boardItems=Array.from({length:8},(_,i)=>LV[lvl].g(i));boardShow=false;renderBoard()}
+function renderBoard(){
+  $('tbans').textContent=boardShow?'Masquer les réponses':'Afficher les réponses';
+  $('tgrid').innerHTML=boardItems.map((q,i)=>`<button type="button" class="tcard" data-b="${i}"><small>${i+1}. ${q.kind==='fac'||q.kind==='sq'||q.mode==='fac'?'Factorise':q.num?'Calcule de deux façons':'Développe et réduis'}</small><span class="te">${q.stmt}</span>${boardShow?`<span class="ta">${q.ans}</span>`:''}</button>`).join('');
+}
+$('tbans').onclick=()=>{boardShow=!boardShow;renderBoard()};
+$('tbnew').onclick=newBoard;
+$('tbback').onclick=()=>closeBoard();
+$('tgrid').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const q=boardItems[+b.dataset.b];
+  const fresh=q.kind==='txt'?txtQ(q.mode,q.F,q.P):JSON.parse(JSON.stringify(q));
+  closeBoard(true);own=true;renderLv();load(fresh,true)});
+
+/* mon expression */
+function ownQ(str){
+  let n;try{n=parse(str)}catch(e){return'Je ne comprends pas cette écriture. Exemples : 3(x + 4), (x + 2)(x − 5), 6x + 15, x² − 9.'}
+  const P=ev(n);if(P.length>3)return'Choisis une expression de degré 2 au plus.';
+  if(P.every(c=>!c))return'Cette expression vaut 0.';
+  const toTerms=node=>{const Pp=ev(node);if(Pp.length>2)return null;const out=[];if(Pp[1])out.push(T(Pp[1],1));if(Pp[0])out.push(T(Pp[0]));return out.length?out:null};
+  const f=factors(n);
+  if(f&&f.length===2){
+    let F=f.map(x=>toTerms(x.k==='par'?x.e:x));if(F.some(x=>!x))return'Je sais traiter les produits de deux facteurs du premier degré, comme (x + 2)(x − 5).';
+    if(n.k==='add'){F[0]=F[0].map(t=>T(-t.c,t.p))}
+    if(F[0].length===1&&F[1].length===1)return'Ce produit n\'a qu\'un seul morceau : essaie plutôt 3(x + 4) ou (x + 2)(x + 5).';
+    if(F[1].length===1&&F[0].length===2)F=[F[1],F[0]];
+    const neg=F.map(x=>x.some(t=>t.c<0));
+    const drawable=!(neg[0]&&neg[1])&&F.every(x=>x[0].c>0)&&F.flat().every(t=>t.p===0?Math.abs(t.c)<=6:t.c<=2)&&!(F[0].length===1&&F[0][0].p===0&&F[0][0].c>6);
+    if(drawable&&!(F[0].length===1&&F[0][0].c===1&&F[0][0].p===0)){
+      const negLen=Math.max(0,...F.flat().filter(t=>t.c<0).map(t=>Math.abs(t.c)));
+      const posX=F.map(x=>x.filter(t=>t.p===1&&t.c>0).reduce((s,t)=>s+t.c,0));
+      const q=devQ(F,{dis:[{w:T(1,1),h:T(1)}]});
+      if(negLen>=q.XV*Math.min(...posX.filter(v=>v>0),9))return'Je ne peux pas dessiner cette découpe honnêtement.';
+      return q;}
+    return txtQ('dev',F,fpolyOf(F));
+  }
+  // somme : factorisation
+  if(n.k!=='add'&&n.k!=='mul'&&n.k!=='sq')return'Écris un produit à développer ou une somme à factoriser.';
+  const [c0=0,c1=0,c2=0]=P;
+  if(c2===0&&c1&&c0){const g=gcd(c1,c0);if(g<2)return`${fpoly(P)} n'a pas de facteur commun entier : rien à recoller.`;
+    if(c1>0&&c0>0&&c1<=12&&c0<=30&&g<=6){const ch=[g];for(const d of [2,3,4,5,6])if(d!==g&&ch.length<4&&Math.ceil(c1/d)*5.5+Math.ceil(c0/d)<=26)ch.push(d);return facQ(0,c1,c0,ch.sort((a,b)=>a-b))}
+    return txtQ('fac',[[T(g)],[T(c1/g,1),T(c0/g)]],P);}
+  if(c2===1&&c1&&!c0){if(c1>0&&c1<=6)return facQ(1,c1,0,shuffle(['x',c1,c1%2?3:2].filter((v,i,A)=>A.indexOf(v)===i)));return txtQ('fac',[[T(1,1)],[T(1,1),T(c1)]],P)}
+  if(c1===0&&c2>0&&c0<0){const a=Math.round(Math.sqrt(-c0)),m=Math.round(Math.sqrt(c2));
+    if(a*a===-c0&&m*m===c2&&gcd(a,m)===1){if(m===1&&a<=6)return sqQ(a);return txtQ('fac',[[T(m,1),T(-a)],[T(m,1),T(a)]],P)}}
+  return'Je ne sais pas factoriser cette expression avec les outils du collège (facteur commun ou différence de deux carrés).';
+}
+$('ownf').addEventListener('submit',e=>{e.preventDefault();const w=$('ownw');const r=ownQ($('own').value.trim());
+  if(typeof r==='string'){w.textContent=r;return}w.textContent='';if(board)closeBoard(true);own=true;renderLv();load(r,true)});
+
+let rT=0;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>draw(true),120)});
+
+/* ================= Épreuve finale (kit Sigma Arcade) ================= */
+const NW=h=>`<span style="white-space:nowrap">${h}</span>`;
+const XP=(F)=>[fprod(F),fprod(F,false)];
+const PP=(P)=>[fpoly(trim(P)),fpoly(trim(P),false)];
+const vars=v=>v<0?[M+(-v),'-'+(-v)]:[String(v)];
+const BL=vals=>vals.map(v=>({answers:vars(v),size:3}));
+function fq(level,prompt,good,bads,explain,x){
+  const pr=c=>typeof c==='string'?[c,c]:c;good=pr(good);
+  const seen=new Set([good[1]]),ch=[good];
+  for(const b0 of bads){const b=pr(b0);if(ch.length>=4)break;if(seen.has(b[1]))continue;seen.add(b[1]);ch.push(b)}
+  return{type:'qcm',level,prompt,choices:ch.map(c=>c[0]),answer:0,explain,_x:x,_c:ch.map(c=>c[1])};
+}
+function ft(level,prompt,vals,chk,explain){return{type:'trous',level,prompt,blanks:BL(vals),explain,_chk:chk}}
+function devEx(F){
+  const zs=[];F[0].forEach(l=>F[1].forEach(t=>zs.push({l,t,c:l.c*t.c,p:l.p+t.p})));
+  const prods=zs.map((z,i)=>(i?' + ':'')+fac1(z.l)+' × '+fac1(z.t)).join('');
+  const tl=zs.map((z,i)=>term(z.c,z.p,i===0)).join(''),P=fpolyOf(F),fin=fpoly(P);
+  const how=F[0].length===1?`${fac1(F[0][0])} multiplie chaque terme de la parenthèse`:'Chaque terme de la première parenthèse multiplie chaque terme de la seconde';
+  return `${how} : ${fprod(F)} = ${prods} = ${tl}${strip(tl)!==strip(fin)?' = '+fin:''}.`;
+}
+const sqEx=(m,a)=>{const A=m===1?XH:`${m}${XH}`;return `On reconnaît a² ${M} b² = (a ${M} b)(a + b) avec a = ${A} et b = ${a} : ${fpoly([-a*a,0,m*m])} = ${m===1?XH+'²':'('+A+')²'} ${M} ${a}² = ${fprod([[T(m,1),T(-a)],[T(m,1),T(a)]])}.`};
+const DEV='Quelle est la forme développée et réduite de ',FAC='Quelle est la factorisation de ';
+function fin1(t){for(;;){const k=ri(2,9),a=ri(2,9),b=ri(1,9);if(a===b||a*b===a+b)continue;
+  if(t==='qcm'){const s=`${k} × (${a} + ${b})`;
+    return fq(1,`Quelle expression est égale à ${s} ?`,`${k} × ${a} + ${k} × ${b}`,[`${k} × ${a} + ${b}`,`${a} + ${k} × ${b}`,`${k} × ${a} × ${b}`],
+      `On multiplie ${k} par chaque terme de la somme : ${k} × ${a} + ${k} × ${b} = ${k*a} + ${k*b} = ${k*(a+b)}, comme ${k} × ${a+b}.`,s)}
+  const base=pick([10*ri(2,9),100]),u=ri(1,9),N=base+u;
+  return ft(1,`Calcul mental avec la distributivité : ${k} × ${N} = ${k} × ${base} + ${k} × {0} = {1}`,[u,k*N],
+    [`${k} × ${N} = ${k} × ${base} + ${k} × {0}`,`${k} × ${N} = {1}`],`${N} = ${base} + ${u}, donc ${k} × ${N} = ${k} × ${base} + ${k} × ${u} = ${k*base} + ${k*u} = ${k*N}.`)}}
+function fin2(t){const k=ri(2,9),a=ri(1,5),b=ri(1,9),F=[[T(k)],[T(a,1),T(b)]],P=fpolyOf(F),[E,e]=XP(F);
+  if(t==='qcm')return fq(2,DEV+NW(E)+' ?',PP(P),[PP([b,k*a]),PP([k*b,a]),PP([0,k*a+k*b])],devEx(F),e);
+  return ft(2,`Développer : ${NW(E)} = {0}${XH} + {1}`,[k*a,k*b],[`${e} = {0}x + {1}`],devEx(F))}
+function fin3(t){
+  if(Math.random()<.3){const b=ri(2,9),P=[0,b,1],F=[[T(1,1)],[T(1,1),T(b)]],[S,s]=PP(P);
+    const ex=`${XH} est un facteur commun : ${S} = ${XH} × ${XH} + ${XH} × ${b} = ${fprod(F)}.`;
+    if(t==='qcm')return fq(3,FAC+NW(S)+' ?',XP(F),[XP([[T(1,1)],[T(1,1),T(b,1)]]),XP([[T(b,1)],[T(1,1),T(1)]]),XP([[T(1,2)],[T(1),T(b)]])],ex,s);
+    return ft(3,`Factoriser : ${NW(S)} = ${XH}(${XH} + {0})`,[b],[`${s} = x(x + {0})`],ex)}
+  for(;;){const k=ri(2,9),m=ri(t==='qcm'?1:2,5),r=ri(1,9);if(gcd(m,r)!==1)continue;
+    const c=k*m,n=k*r,P=[n,c],F=[[T(k)],[T(m,1),T(r)]],[S,s]=PP(P);
+    const ex=`${k} est un facteur commun aux deux termes : ${S} = ${k} × ${body(m,1)} + ${k} × ${r} = ${fprod(F)}.`;
+    if(t==='qcm')return fq(3,FAC+NW(S)+' ?',XP(F),[XP([[T(k)],[T(m,1),T(n)]]),XP([[T(k)],[T(c,1),T(r)]]),XP([[T(k,1)],[T(m),T(r)]])],ex,s);
+    return ft(3,`Factoriser : ${NW(S)} = ${k}({0}${XH} + {1})`,[m,r],[`${s} = ${k}({0}x + {1})`],ex)}}
+function fin4(t){let a,b;do{a=ri(1,9);b=ri(1,9)}while(a*b===a+b);const F=[[T(1,1),T(a)],[T(1,1),T(b)]],P=fpolyOf(F),[E,e]=XP(F);
+  if(t==='qcm')return fq(4,DEV+NW(E)+' ?',PP(P),[PP([a*b,0,1]),PP([a+b,a+b,1]),PP([a+b,a*b,1]),PP([a*b,a*b,1])],devEx(F),e);
+  return ft(4,`Développer et réduire : ${NW(E)} = ${XH}² + {0}${XH} + {1}`,[a+b,a*b],[`${e} = x² + {0}x + {1}`],devEx(F))}
+function fin5(t){const v=pick(['k','neg','dd','dd']);
+  if(v==='k'){const k=ri(2,9),a=ri(1,3),b=ri(1,9),F=[[T(k)],[T(a,1),T(-b)]],P=fpolyOf(F),[E,e]=XP(F);
+    if(t==='qcm')return fq(5,DEV+NW(E)+' ?',PP(P),[PP([-b,k*a]),PP([k*b,k*a]),PP([-k*b,a])],devEx(F),e);
+    return ft(5,`Développer : ${NW(E)} = {0}${XH} ${M} {1}`,[k*a,k*b],[`${e} = {0}x - {1}`],devEx(F))}
+  if(v==='neg'){const k=ri(2,9),b=ri(1,9),sg=pick([1,-1]),F=[[T(-k)],[T(1,1),T(sg*b)]],P=fpolyOf(F),[E,e]=XP(F);
+    if(t==='qcm')return fq(5,DEV+NW(E)+' ?',PP(P),[PP([k*sg*b,-k]),PP([sg*b,-k]),PP([-k*sg*b,k])],devEx(F)+` Multiplier par un nombre négatif change le signe de chaque terme.`,e);
+    return ft(5,`Développer : ${NW(E)} = ${M}{0}${XH} ${sg>0?M:'+'} {1}`,[k,k*b],[`${e} = -{0}x ${sg>0?'-':'+'} {1}`],devEx(F))}
+  for(;;){const a=ri(1,9),b=ri(1,9);if(a===b||(t!=='qcm'&&Math.abs(a-b)<2))continue;
+    const F=[[T(1,1),T(a)],[T(1,1),T(-b)]],P=fpolyOf(F),[E,e]=XP(F);
+    if(t==='qcm')return fq(5,DEV+NW(E)+' ?',PP(P),[PP([-a*b,b-a,1]),PP([a*b,a-b,1]),PP([-a*b,0,1]),PP([-a*b,a+b,1])],devEx(F),e);
+    const up=a>b;return ft(5,`Développer et réduire : ${NW(E)} = ${XH}² ${up?'+':M} {0}${XH} ${M} {1}`,[Math.abs(a-b),a*b],[`${e} = x² ${up?'+':'-'} {0}x - {1}`],devEx(F))}}
+function fin6(t){const v=Math.random();
+  if(v<.2){for(;;){const m=ri(2,3),a=ri(1,7);if(gcd(m,a)!==1)continue;const P=[-a*a,0,m*m],[S,s]=PP(P),F=[[T(m,1),T(-a)],[T(m,1),T(a)]];
+    if(t==='qcm')return fq(6,FAC+NW(S)+' ?',XP(F),[XP([[T(m*m,1),T(-a*a)],[T(m*m,1),T(a*a)]]),XP([[T(m,1),T(-a)],[T(m,1),T(-a)]]),XP([[T(m*m,1),T(-a)],[T(m*m,1),T(a)]])],sqEx(m,a),s);
+    return ft(6,`Factoriser : ${NW(S)} = ({0}${XH} ${M} {1})({2}${XH} + {3})`,[m,a,m,a],[`${s} = ({0}x - {1})({2}x + {3})`],sqEx(m,a))}}
+  if(v<.45){const a=ri(3,9),F=[[T(1,1),T(-a)],[T(1,1),T(a)]],P=fpolyOf(F),[E,e]=XP(F);
+    if(t==='qcm')return fq(6,DEV+NW(E)+' ?',PP(P),[PP([a*a,0,1]),PP([-2*a,0,1])],devEx(F)+` C'est l'égalité (a ${M} b)(a + b) = a² ${M} b².`,e);
+    return ft(6,`Développer : ${NW(E)} = ${XH}² ${M} {0}`,[a*a],[`${e} = x² - {0}`],devEx(F))}
+  const a=ri(2,9),P=[-a*a,0,1],[S,s]=PP(P),F=[[T(1,1),T(-a)],[T(1,1),T(a)]];
+  if(t==='qcm')return fq(6,FAC+NW(S)+' ?',XP(F),[XP([[T(1,1),T(-a*a)],[T(1,1),T(a*a)]]),XP([[T(1,1),T(-a)],[T(1,1),T(-a)]]),XP([[T(1,1),T(a)],[T(1,1),T(a)]])],sqEx(1,a),s);
+  return ft(6,`Factoriser : ${NW(S)} = (${XH} ${M} {0})(${XH} + {1})`,[a,a],[`${s} = (x - {0})(x + {1})`],sqEx(1,a))}
+function fin7(t){
+  if(Math.random()<.35){for(;;){const k=ri(2,9),m=ri(t==='qcm'?1:2,5),r=ri(1,9);if(gcd(m,r)!==1)continue;
+    const P=[-k*r,k*m],F=[[T(k)],[T(m,1),T(-r)]],[S,s]=PP(P);
+    const ex=`${k} est un facteur commun aux deux termes : ${S} = ${k} × ${body(m,1)} ${M} ${k} × ${r} = ${fprod(F)}.`;
+    if(t==='qcm')return fq(7,FAC+NW(S)+' ?',XP(F),[XP([[T(k)],[T(m,1),T(-k*r)]]),XP([[T(k)],[T(m,1),T(r)]]),XP([[T(k,1)],[T(m),T(-r)]])],ex,s);
+    return ft(7,`Factoriser : ${NW(S)} = ${k}({0}${XH} ${M} {1})`,[m,r],[`${s} = ${k}({0}x - {1})`],ex)}}
+  for(;;){const m=ri(2,3),a=ri(1,9)*pick([1,-1]),b=ri(1,9)*pick([1,-1]),F=[[T(m,1),T(a)],[T(1,1),T(b)]],P=fpolyOf(F),[E,e]=XP(F);
+    if(!P[1]||(t!=='qcm'&&Math.abs(P[1])<2))continue;
+    if(t==='qcm')return fq(7,DEV+NW(E)+' ?',PP(P),[PP([P[0],0,P[2]]),PP([P[0],-P[1],P[2]]),PP([-P[0],P[1],P[2]])],devEx(F),e);
+    const s1=P[1]>0,s0=P[0]>0;
+    return ft(7,`Développer et réduire : ${NW(E)} = {0}${XH}² ${s1?'+':M} {1}${XH} ${s0?'+':M} {2}`,[m,Math.abs(P[1]),Math.abs(P[0])],[`${e} = {0}x² ${s1?'+':'-'} {1}x ${s0?'+':'-'} {2}`],devEx(F))}}
+const FIN=[fin1,fin2,fin3,fin4,fin5,fin6,fin7];
+let lastFinal=null;
+function buildFinal(){
+  const lv=shuffle([1,2,3,4,5,6,7,...shuffle([2,3,4,5,6,7]).slice(0,3)]);
+  const ty=shuffle(['qcm','qcm','qcm','qcm','qcm','qcm','trous','trous','trous','trous']);
+  const out=[],seen=new Set();
+  for(let i=0;i<10;i++){let q;do{q=FIN[lv[i]-1](ty[i])}while(seen.has(q.prompt));seen.add(q.prompt);out.push(q)}
+  lastFinal=out;return out;
+}
+/* ---------- Bronze : une étape, petits nombres ---------- */
+const st1=f=>t=>Object.assign(f(t),{_steps:1}),st2=f=>t=>Object.assign(f(t),{_steps:2});
+function bz1(t){for(;;){const k=ri(2,5),a=ri(2,6),b=ri(2,5);if(a===b||a*b===a+b)continue;const s=`${k} × (${a} + ${b})`;
+  if(t==='qcm')return fq(1,`Quelle expression est égale à ${s} ?`,`${k} × ${a} + ${k} × ${b}`,[`${k} × ${a} + ${b}`,`${a} + ${k} × ${b}`,`${k} × ${a} × ${b}`],
+    `On multiplie ${k} par chacun des deux nombres de la parenthèse : ${k} × ${a} + ${k} × ${b}.`,s);
+  const base=10;return ft(1,`Compléter : ${k} × (${base} + ${b}) = ${k} × ${base} + ${k} × {0}`,[b],[`${k} × (${base} + ${b}) = ${k} × ${base} + ${k} × {0}`],
+    `${k} multiplie chacun des deux nombres : ${k} × ${base} + ${k} × ${b} = ${k*base} + ${k*b} = ${k*(base+b)}.`)}}
+function bz2(t){const k=ri(2,5),b=ri(1,6),F=[[T(k)],[T(1,1),T(b)]],P=fpolyOf(F),[E,e]=XP(F);
+  if(t==='qcm')return fq(2,DEV+NW(E)+' ?',PP(P),[PP([b,k]),PP([k*b,1]),PP([k+b,k])],devEx(F),e);
+  return ft(2,`Développer : ${NW(E)} = ${k}${XH} + {0}`,[k*b],[`${e} = ${k}x + {0}`],devEx(F))}
+function bz3(t){const k=ri(2,5),r=ri(1,6),P=[k*r,k],F=[[T(k)],[T(1,1),T(r)]],[S,s]=PP(P);
+  const ex=`${k} est un facteur commun aux deux termes : ${S} = ${k} × ${XH} + ${k} × ${r} = ${fprod(F)}.`;
+  if(t==='qcm')return fq(3,FAC+NW(S)+' ?',XP(F),[XP([[T(k)],[T(1,1),T(k*r)]]),XP([[T(k,1)],[T(1),T(r)]]),XP([[T(r)],[T(1,1),T(k)]])],ex,s);
+  return ft(3,`Factoriser : ${NW(S)} = ${k}(${XH} + {0})`,[r],[`${s} = ${k}(x + {0})`],ex)}
+function bz4(t){
+  if(Math.random()<.5){for(;;){const a=ri(2,5),b=ri(2,5);if(a*b===a+b)continue;const s=`${a} × ${b}x`,S=`${a} × ${body(b,1)}`;
+    const ex=`On multiplie les nombres entre eux : ${a} × ${b} = ${a*b}, donc ${S} = ${body(a*b,1)}.`;
+    if(t==='qcm')return fq(2,`Quelle est l'écriture la plus simple de ${NW(S)} ?`,PP([0,a*b]),[PP([0,a+b]),[String(a*b),String(a*b)],[`${a}${b}${XH}`,`${a}${b}x`]],ex,s);
+    return ft(2,`Compléter : ${NW(S)} = {0}${XH}`,[a*b],[`${s} = {0}x`],ex)}}
+  const a=ri(2,5);
+  if(t==='qcm')return fq(4,`Quelle est l'écriture la plus simple de ${XH} × ${XH} ?`,PP([0,0,1]),[PP([0,2]),['2','2'],PP([0,1])],`${XH} × ${XH} est l'aire d'un carré de côté ${XH} : on l'écrit ${XH}², à ne pas confondre avec ${XH} + ${XH} = 2${XH}.`,'x × x');
+  return ft(4,`Compléter : ${XH} × ${a}${XH} = {0}${XH}²`,[a],[`x × ${a}x = {0}x²`],`${XH} × ${a}${XH} = ${a} × ${XH} × ${XH} = ${a}${XH}².`)}
+function bz5(t){const k=ri(2,5),b=ri(1,6),F=[[T(k)],[T(1,1),T(-b)]],P=fpolyOf(F),[E,e]=XP(F);
+  if(t==='qcm')return fq(5,DEV+NW(E)+' ?',PP(P),[PP([-b,k]),PP([k*b,k]),PP([-k*b,1])],devEx(F),e);
+  return ft(5,`Développer : ${NW(E)} = ${k}${XH} ${M} {0}`,[k*b],[`${e} = ${k}x - {0}`],devEx(F))}
+/* ---------- Or : plusieurs étapes, situations ---------- */
+function polyBlanks(P){ // modèle « x² ± {0}x ± {1} » (coefficient dominant écrit), null si un trou vaudrait 1 pour x
+  const out=[],chk=[];let h='',c='',k=0;
+  for(let d=P.length-1;d>=0;d--){const v=P[d];if(!v)continue;const first=h==='';
+    const sg=first?(v<0?M:''):(v<0?' '+M+' ':' + '),sp=first?(v<0?'-':''):(v<0?' - ':' + ');
+    if(first&&d>0){h+=sg+body(Math.abs(v),d);c+=sp+strip(body(Math.abs(v),d,false));continue}
+    if(d>0&&Math.abs(v)===1)return null;
+    h+=sg+`{${k}}`+(d?XH+(d===2?'²':''):'');c+=sp+`{${k}}`+(d?'x'+(d===2?'²':''):'');out.push(Math.abs(v));k++}
+  return k?{h,c,vals:out}:null;
+}
+function or1(t){const a=ri(2,6),P=[0,2*a,1],F=[[T(1,1),T(a)],[T(1,1),T(a)]],[R,r]=PP(P);
+  const pr=`Un carreleur pose un carré de côté (${XH} + ${a}) m. Dans un coin, il découpe un carré de côté ${a} m.`;
+  const ex=`Aire restante : (${XH} + ${a})(${XH} + ${a}) ${M} ${a*a} = ${XH}² + ${a}${XH} + ${a}${XH} + ${a*a} ${M} ${a*a} = ${R}.`;
+  if(t==='qcm')return fq(4,pr+' Quelle est l\'aire restante, développée et réduite ?',PP(P),[PP([0,0,1]),PP([0,a,1]),PP([a*a,2*a,1])],ex,`(x + ${a})(x + ${a}) - ${a*a}`);
+  return ft(4,pr+` Aire restante : (${XH} + ${a})(${XH} + ${a}) ${M} ${a*a} = ${XH}² + {0}${XH}`,[2*a],[`(x + ${a})(x + ${a}) - ${a*a} = x² + {0}x`],ex)}
+function or2(t){for(;;){const k=ri(2,5),b=ri(1,6),c=ri(1,7),d=ri(1,7);const F1=[[T(k)],[T(1,1),T(b)]],F2=[[T(1,1),T(c)],[T(1,1),T(-d)]];
+  const P=padd(fpolyOf(F1),fpolyOf(F2));if(!P[1]||!P[0])continue;const pb=polyBlanks(P);if(t!=='qcm'&&!pb)continue;
+  const E=`${fprod(F1)} + ${fprod(F2)}`,e=`${fprod(F1,false)} + ${fprod(F2,false)}`;
+  const ex=`On développe chaque produit : ${fprod(F1)} = ${fpoly(fpolyOf(F1))} et ${fprod(F2)} = ${fpoly(fpolyOf(F2))}, puis on regroupe : ${fpoly(P)}.`;
+  if(t==='qcm'){const Q2=fpolyOf(F2);return fq(7,`Développer et réduire A = ${NW(E)}.`,PP(P),[PP(padd([k*b,k],[c*d,Q2[1],1])),PP(padd([b,k],Q2)),PP(padd(fpolyOf(F1),[-c*d,0,1]))],ex,e)}
+  return ft(7,`Développer et réduire : A = ${NW(E)} = ${pb.h}`,pb.vals,[`${e} = ${pb.c}`],ex)}}
+function or3(t){let a,b;do{a=ri(1,9);b=ri(1,9)}while(a*b===a+b);const P=[a*b,a+b],F=[[T(1,1),T(a)],[T(1,1),T(b)]],E=`${fprod(F)} ${M} ${XH}²`,e=`${fprod(F,false)} - x²`;
+  const ex=`${fprod(F)} = ${fpoly(fpolyOf(F))}, donc ${E} = ${fpoly(P)} : les ${XH}² s'annulent.`;
+  if(t==='qcm')return fq(4,`Développer et réduire B = ${NW(E)}.`,PP(P),[PP([a*b,a+b,2]),PP([0,a+b]),PP([a+b,a*b])],ex,e);
+  return ft(4,`Développer et réduire : ${NW(E)} = {0}${XH} + {1}`,[a+b,a*b],[`${e} = {0}x + {1}`],ex)}
+function or4(t){const a=ri(2,9),S=fpoly([-a*a,0,1]);
+  const ex=`${S} = (${XH} ${M} ${a})(${XH} + ${a}). Un produit est nul si l'un de ses facteurs est nul : ${XH} = ${a} ou ${XH} = ${M}${a}.`;
+  if(t==='qcm'){const q=fq(6,`Quelles sont les solutions de l'équation ${NW(S+' = 0')} ?`,`${M}${a} et ${a}`,[`${M}${a*a} et ${a*a}`,`${a} seulement`,`0 et ${a}`],ex,null);q._sol=[-a,a];q._solc=[[-a*a,a*a],[a],[0,a]];q._eq=strip(S);return q}
+  const q=ft(6,`L'équation ${NW(S+' = 0')} a deux solutions : ${a} et {0}.`,[-a],[],ex);q._sol=[-a,a];q._eq=strip(S);return q}
+function or5(t){for(;;){const k=ri(2,5),m=ri(2,4),r=ri(1,9);if(gcd(m,r)!==1)continue;const P=[0,k*r,k*m],F=[[T(k,1)],[T(m,1),T(r)]],[S,s]=PP(P);
+  const ex=`${body(k,1)} est un facteur commun : ${S} = ${body(k,1)} × ${body(m,1)} + ${body(k,1)} × ${r} = ${fprod(F)}.`;
+  if(t==='qcm')return fq(3,`Factoriser le plus possible C = ${NW(S)}.`,XP(F),[XP([[T(k,1)],[T(m,1),T(k*r)]]),XP([[T(k)],[T(m,1),T(r)]]),XP([[T(k,1)],[T(m),T(r)]])],ex,s);
+  return ft(3,`Factoriser le plus possible : ${NW(S)} = ${body(k,1)}({0}${XH} + {1})`,[m,r],[`${s} = ${k}x({0}x + {1})`],ex)}}
+function or6(t){for(;;){const a=ri(4,9),k=ri(2,5),b=ri(1,6);if(a===k)continue;const P=[k*b,a-k];if(Math.abs(P[1])<2)continue;
+  const E=`${body(a,1)} ${M} ${k}(${XH} ${M} ${b})`,e=`${a}x - ${k}(x - ${b})`;
+  const ex=`${M} ${k} multiplie chaque terme : ${M}${k} × ${XH} = ${M}${k}${XH} et ${M}${k} × (${M}${b}) = ${k*b}. Donc ${E} = ${body(a,1)} ${M} ${k}${XH} + ${k*b} = ${fpoly(P)}.`;
+  if(t==='qcm')return fq(5,`Développer et réduire D = ${NW(E)}.`,PP(P),[PP([-k*b,a-k]),PP([-b,a-k]),PP([-k*b,a+k])],ex,e);
+  const pb=polyBlanks(P);return ft(5,`Développer et réduire : ${NW(E)} = ${pb.h}`,pb.vals,[`${e} = ${pb.c}`],ex)}}
+function or7(t){const n=10*ri(2,9),d=ri(1,4),A=n+d,B=n-d;
+  const ex=`${A} × ${B} = (${n} + ${d})(${n} ${M} ${d}) = ${n}² ${M} ${d}² = ${n*n} ${M} ${d*d} = ${n*n-d*d}.`;
+  if(t==='qcm')return fq(6,`Sans calculatrice, avec l'égalité ${NW(`(a + b)(a ${M} b) = a² ${M} b²`)} : ${NW(`${A} × ${B} = ?`)}`,String(n*n-d*d),[String(n*n+d*d),String(n*n),String(n*n-2*d)],ex,`${A} × ${B}`);
+  return ft(6,`Sans calculatrice : ${A} × ${B} = ${n}² ${M} ${d}² = {0} ${M} {1} = {2}`,[n*n,d*d,n*n-d*d],[`${A} × ${B} = ${n}² - ${d}²`,`${n}² - ${d}² = {0} - {1}`,`${A} × ${B} = {2}`],ex)}
+function or8(t){const m=ri(2,3),a=ri(1,7),b=ri(1,7),F=[[T(m,1),T(a)],[T(1,1),T(b)]],P=fpolyOf(F),[E,e]=XP(F);
+  const pr=`Une terrasse rectangulaire mesure (${fpoly([a,m])}) m sur (${fpoly([b,1])}) m.`;
+  if(t==='qcm')return fq(7,pr+' Son aire, développée et réduite, est :',PP(P),[PP([a*b,0,m]),PP([a+b,P[1],m]),PP([a*b,m*b+a,1+m])],devEx(F),e);
+  return ft(7,pr+` Son aire est ${NW(E)} = {0}${XH}² + {1}${XH} + {2}`,[m,P[1],a*b],[`${e} = {0}x² + {1}x + {2}`],devEx(F))}
+function or9(t){const c=ri(2,6),d=ri(1,c-1),a=c-d,b=c+d,F1=[[T(1,1),T(a)],[T(1,1),T(b)]],F2=[[T(1,1),T(c)],[T(1,1),T(c)]];
+  const E=`${fprod(F1)} ${M} ${fprod(F2)}`,e=`${fprod(F1,false)} - ${fprod(F2,false)}`;
+  const ex=`${fprod(F1)} = ${fpoly(fpolyOf(F1))} et ${fprod(F2)} = ${fpoly(fpolyOf(F2))} ; la différence vaut ${a*b} ${M} ${c*c} = ${nb(-d*d)}, quel que soit ${XH}.`;
+  if(t==='qcm')return fq(7,`Montrer que B = ${NW(E)} ne dépend pas de ${XH}. Que vaut B ?`,nb(-d*d),[String(d*d),String(a*b+c*c),'0'],ex,e);
+  return ft(7,`Pour tout nombre ${XH} : ${NW(E)} = {0}`,[-d*d],[`${e} = {0}`],ex)}
+function mkSet(gens){
+  const ty=shuffle(['qcm','qcm','qcm','qcm','qcm','qcm','trous','trous','trous','trous']),out=[],seen=new Set();
+  gens.forEach((g,i)=>{let q,n=0;do{q=g(ty[i]);n++}while(seen.has(q.prompt)&&n<50);seen.add(q.prompt);out.push(q)});
+  return shuffle(out);
+}
+function buildBronze(){const g=[bz1,bz1,bz2,bz2,bz3,bz3,bz4,bz4,bz5,pick([bz1,bz2,bz3,bz5])].map(st1);return lastFinal=mkSet(g)}
+function buildOr(){const g=shuffle([or1,or2,or3,or4,or5,or6,or7,or8,or9]);g.push(pick([or2,or6,or8,or9]));return lastFinal=mkSet(g.map(st2))}
+if(window.SigmaKit)SigmaKit.init({game:'carreleur-malin',title:'Le Carreleur Malin',levels:LV.length,
+  levelNames:LV.map(l=>l.t.replace(/^\d+\.\s*/,'')),music:'aventure',finals:{bronze:buildBronze,argent:buildFinal,or:buildOr}});
+new MutationObserver(()=>syncBar()).observe(document.body,{childList:true});
+
+/* crochets de test (sans effet sur le jeu) */
+window.CM={gen:(l,i=0)=>LV[l].g(i),parse:s=>{try{return ev(parse(s))}catch(e){return null}},fpoly,fprod:(F)=>fprod(F,false),q:()=>Q,
+  lvl:()=>lvl,final:buildFinal,bronze:buildBronze,or:buildOr,lastFinal:()=>lastFinal,done:()=>done.map(r=>r.length),ownQ,isDev:s=>isDeveloped(parse(s))};
+
+renderLv();newQ();
+}
+</script>
+<!-- PLATINE:debut -->
+<script>
+/* Sigma Arcade · épreuve Platine (ouverte quand l’Or est validé) : raisonnement et démonstration — carreleur-malin */
+(function(){'use strict';
+if(!window.SigmaKit||!SigmaKit.addFinal)return;
+{const st=document.createElement('style');st.textContent='.sk-pq .m,.sk-pt .m,.sk-fb .m{white-space:nowrap}';document.head.appendChild(st)}
+/* ===== Sigma Arcade · épreuve Platine (raisonnement et démonstration) — bibliothèque commune =====
+   Inséré par /home/claude/conf/out/platine/src/build.py entre les marqueurs PLATINE ; ne pas éditer dans le jeu. */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const nz=(a,b)=>{let v;do{v=ri(a,b)}while(v===0);return v};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const M=n=>n<0?'−'+fx(-n):fx(n);                       // nombre : −3 ; 2,5
+const P=n=>n<0?'('+M(n)+')':M(n);                      // après un signe : (−3)
+const fx=n=>{const s=String(Math.round(n*1e9)/1e9);return s.replace('.',',')};
+const AP=(v,d)=>Math.abs(v*10**d-Math.round(v*10**d))<1e-9?'=':'≈';   // « = » si la valeur arrondie est exacte
+const V=s=>`<i>${s}</i>`;
+const N=s=>`<span class="m">${s}</span>`;              // écriture insécable
+const S=n=>n<0?' − '+fx(-n):' + '+fx(n);                // terme suivant : « + 3 » ou « − 3 »
+// fraction réduite p/q (q ≠ 0) en texte : 3/4, −2/5, 2
+function F(p,q){if(q<0){p=-p;q=-q}const g=gcd(p,q)||1;p/=g;q/=g;return q===1?M(p):(p<0?'−':'')+Math.abs(p)+'/'+q}
+// monôme c·x^k dans une somme ; premier terme sans « + »
+function term(c,x,k,first){if(c===0)return'';const a=Math.abs(c),neg=c<0;
+  const body=k===0?fx(a):(a===1?'':fx(a))+x+(k===1?'':k===2?'²':k===3?'³':'^'+k);
+  return first?(neg?'−':'')+body:(neg?' − ':' + ')+body}
+// polynôme à partir de [[c,k],…] (dans l'ordre d'écriture), variable en italique
+function poly(cs,x){x=x||V('x');let s='',f=true;for(const [c,k] of cs){if(c===0)continue;s+=term(c,x,k,f);f=false}return s||'0'}
+const lin=(a,b,x)=>poly([[a,1],[b,0]],x);              // ax + b
+// sympy : nombre en écriture Python
+const Y=n=>'('+n+')';
+// leurres fractionnaires : fractions distinctes de p/q (au moins 2), complétées par (p ± 1)/q
+function LF(p,q,c){const ok=F(p,q),o=[];for(const [a,b] of c.concat([[p+1,q],[p-1,q],[p+2,q],[p,q+1]]))if(b!==0&&F(a,b)!==ok&&!o.includes(F(a,b)))o.push(F(a,b));return o.slice(0,Math.max(2,c.length))}
+// leurres numériques : valeurs distinctes de v (au moins k), complétées par v ± 1, v ± 2…
+function LN(v,c,k,ex){k=k||2;ex=ex||[];const o=[];for(const z of c.concat([v+1,v-1,v+2,v-2,v+3,v-3,v+4]))if(z!==v&&!o.includes(z)&&!ex.includes(z)&&Number.isFinite(z))o.push(z);return o.slice(0,Math.max(k,c.filter(z=>z!==v).length)).map(M)}
+const tx=s=>String(s).replace(/<[^>]+>/g,'');                 // texte brut (listes déroulantes)
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ---------- constructeurs de questions (format du kit) ---------- */
+const QK={
+  demo:o=>({type:'demo',tag:'Démonstration à compléter',title:o.title,consigne:o.consigne||'Compléter la démonstration : choisir la bonne réponse dans chaque case.',
+    prompt:o.html,blanks:o.blanks.map(b=>({ok:tx(b[0]),bad:b[1].map(tx)})),explain:o.explain,chk:o.chk||[]}),
+  ordre:o=>({type:'ordre',tag:'Étapes à remettre dans l’ordre',title:o.title,consigne:o.consigne||'Remettre les étapes du raisonnement dans l’ordre.',
+    prompt:o.prompt||'',steps:o.steps,explain:o.explain,chk:o.chk||[]}),
+  faute:o=>({type:'faute',tag:'Trouver l’étape fausse',title:o.title,consigne:o.consigne||'Ce raisonnement contient une seule étape fausse. Trouver la ligne fausse, puis expliquer pourquoi.',
+    prompt:o.prompt||'',lines:o.lines,wrong:o.wrong,reasons:[o.why].concat(o.bad),explain:o.explain,chk:o.chk||[]}),
+  vf:o=>{const c=sh(o.choices.map(x=>({t:x[0],ok:!!x[1]})));
+    return{type:'qcm',tag:'Vrai ou faux ?',title:o.title,consigne:o.consigne||'Choisir la réponse correctement justifiée.',prompt:o.prompt,
+      choices:c.map(x=>x.t),answer:c.findIndex(x=>x.ok),explain:o.explain,chk:o.chk||[]}},
+  tpj:o=>({type:'qcm',fixed:true,tag:'Toujours, parfois ou jamais ?',title:o.title,consigne:o.consigne||'Choisir la bonne réponse.',prompt:o.prompt,
+    choices:['Toujours','Parfois','Jamais'],answer:['toujours','parfois','jamais'].indexOf(o.ans),explain:o.explain,chk:o.chk||[]}),
+  prop:o=>{const c=sh([{t:o.ok,ok:1}].concat(o.bad.map(t=>({t,ok:0}))));
+    return{type:'qcm',tag:o.tag||'Quelle propriété justifie l’étape ?',title:o.title,consigne:o.consigne||'Choisir la propriété qui justifie ce passage.',prompt:o.prompt,
+      choices:c.map(x=>x.t),answer:c.findIndex(x=>x.ok),explain:o.explain,chk:o.chk||[]}}
+};
+/* ---------- tirage d'une épreuve : 10 questions, un gabarit au plus une fois ---------- */
+const PATTERN=['demo','qcm','faute','ordre','qcm','demo','faute','qcm','ordre','qcm'];
+function platine(){
+  const bag={};for(const k of ['demo','qcm','faute','ordre'])bag[k]=sh(BANK.filter(g=>g.k===k||(k==='qcm'&&['vf','tpj','prop'].includes(g.k))));
+  return PATTERN.map(k=>{const g=bag[k].pop();const q=QK[g.k](g.f());q.id=g.id;return q});
+}
+
+/* Le Carreleur Malin — remise à niveau (3e, chapitre 1 : calcul littéral) : somme et produit, développer
+   (simple et double distributivité), factoriser par un facteur commun, identités remarquables (illustration
+   géométrique de (a + b)² par les aires), contrôle par une valeur. */
+const Xv=V('x'),a=V('a'),b=V('b');
+const BANK=[
+{id:'D1',k:'demo',f:()=>({title:'Illustrer (a + b)² = a² + 2ab + b² par des aires',
+  html:`<p>Un carré de côté ${a} + ${b} est découpé en un carré de côté ${a}, un carré de côté ${b} et deux rectangles.</p><ol>
+<li>L'aire du grand carré est {0}.</li><li>Les deux rectangles ont chacun pour aire {1}.</li><li>En additionnant les quatre morceaux : (${a} + ${b})² = {2}.</li></ol>`,
+  blanks:[['(a + b)²',['a² + b²','2(a + b)']],['ab',['a + b','a²']],['a² + 2ab + b²',['a² + b²','a² + ab + b²']]],
+  explain:`Les deux rectangles ${a} × ${b} expliquent le « double produit » 2${a}${b}, souvent oublié.`,
+  chk:[['eq','(a+b)**2','a**2+2*a*b+b**2']]})},
+{id:'D2',k:'demo',f:()=>{let p,q,r,s;do{p=ri(2,5);q=nz(-6,6);r=ri(2,5);s=nz(-6,6)}while(p*s+q*r===0);
+  return{title:`Développer (${lin(p,q)})(${lin(r,s)})`,
+  html:`<ol><li>Par double distributivité : (${lin(p,q)})(${lin(r,s)}) = ${p}${Xv} × ${r}${Xv} + ${p}${Xv} × ${P(s)} + ${P(q)} × ${r}${Xv} + ${P(q)} × ${P(s)}.</li>
+<li>= ${p*r}${Xv}² {0}.</li><li>On réduit : {1}.</li></ol>`,
+  blanks:[[`${p*s<0?'−':'+'} ${Math.abs(p*s)}x ${q*r<0?'−':'+'} ${Math.abs(q*r)}x ${q*s<0?'−':'+'} ${Math.abs(q*s)}`,[`${p*s<0?'+':'−'} ${Math.abs(p*s)}x ${q*r<0?'−':'+'} ${Math.abs(q*r)}x ${q*s<0?'−':'+'} ${Math.abs(q*s)}`,`${q*s<0?'−':'+'} ${Math.abs(q*s)}`]],[tx(poly([[p*r,2],[p*s+q*r,1],[q*s,0]])),[tx(poly([[p*r,2],[q*s,0]])),tx(poly([[p*r,2],[p*s+q*r+(p*s+q*r===-1?2:1),1],[q*s,0]]))]]],
+  explain:`Chaque terme du premier facteur multiplie chaque terme du second : quatre produits. Contrôle avec ${Xv} = 1 : (${p+q})(${r+s}) = ${(p+q)*(r+s)} et ${p*r}${S(p*s+q*r)}${S(q*s)} = ${p*r+p*s+q*r+q*s}.`,
+  chk:[['eq',`(${p}*x+(${q}))*(${r}*x+(${s}))`,`${p*r}*x**2+(${p*s+q*r})*x+(${q*s})`],['blank',1,`Eq(@,(${p}*x+(${q}))*(${r}*x+(${s})))`]]}}},
+{id:'D3',k:'demo',f:()=>{const k=ri(2,5),u=nz(-6,6),v=nz(-6,6);
+  return{title:`Factoriser ${N('('+lin(1,u)+')('+lin(k,v)+') + ('+lin(1,u)+')²')}`,
+  html:`<ol><li>Le facteur commun est {0}.</li><li>On l'écrit en facteur : (${lin(1,u)})[(${lin(k,v)}) + ({1})].</li><li>On réduit le crochet : {2}.</li></ol>`,
+  blanks:[[tx('('+lin(1,u)+')'),[tx('('+lin(k,v)+')'),'x']],[tx(lin(1,u)),[tx(lin(k,v)),'1']],[tx('('+lin(1,u)+')('+lin(k+1,u+v)+')'),[tx('('+lin(1,u)+')('+lin(k,u+v)+')'),tx('('+lin(1,u)+')²('+lin(k,v)+')')]]],
+  explain:`${V('k')}${a} + ${V('k')}${b} = ${V('k')}(${a} + ${b}) avec ${V('k')} = ${lin(1,u)} ; le carré (${lin(1,u)})² = (${lin(1,u)})(${lin(1,u)}) contient une fois le facteur commun.`,
+  chk:[['eq',`(x+(${u}))*(${k}*x+(${v}))+(x+(${u}))**2`,`(x+(${u}))*(${k+1}*x+(${u+v}))`],['blank',2,`Eq(@,(x+(${u}))*(${k}*x+(${v}))+(x+(${u}))**2)`]]}}},
+{id:'O1',k:'ordre',f:()=>{const r=ri(2,9);
+  return{title:`Factoriser ${N(Xv+'² − '+r*r)} et vérifier`,
+  steps:[`On reconnaît ${N(a+'² − '+b+'²')} avec ${a} = ${Xv} et ${b} = ${r}.`,`${N(Xv+'² − '+r*r)} = (${Xv} − ${r})(${Xv} + ${r}).`,`Contrôle en développant : ${Xv}² + ${r}${Xv} − ${r}${Xv} − ${r*r}.`,`On retrouve ${N(Xv+'² − '+r*r)} : la factorisation est juste.`],
+  explain:`Développer permet toujours de contrôler une factorisation.`,chk:[['eq',`(x-${r})*(x+${r})`,`x**2-${r*r}`]]}}},
+{id:'O2',k:'ordre',f:()=>{const k=ri(2,6),u=ri(1,9);
+  return{title:`Développer et réduire ${N(k+'('+Xv+' + '+u+') − ('+Xv+' − '+u+')')}`,
+  steps:[`${k}(${Xv} + ${u}) = ${k}${Xv} + ${k*u}.`,`−(${Xv} − ${u}) = −${Xv} + ${u}.`,`On additionne : ${k}${Xv} + ${k*u} − ${Xv} + ${u}.`,`On réduit : ${tx(lin(k-1,k*u+u)).replace('x','<i>x</i>')}.`],
+  explain:`On développe chaque produit séparément, en faisant attention au signe − devant la parenthèse, puis on réduit.`,chk:[['eq',`${k}*(x+${u})-(x-${u})`,`${k-1}*x+${k*u+u}`]]}}},
+{id:'F1',k:'faute',f:()=>{const k=ri(2,6),u=ri(1,9);
+  return{title:`Développer ${N(k+'('+Xv+' + '+u+')')}`,
+  lines:[`${k}(${Xv} + ${u})`,`= ${k}${Xv} + ${u}`],wrong:1,
+  why:`${k} multiplie <b>chaque</b> terme de la parenthèse : ${k}(${Xv} + ${u}) = ${k}${Xv} + ${k*u}.`,
+  bad:[`Il fallait écrire ${k+u}${Xv}.`,`On ne peut pas développer ce produit.`],explain:`Contrôle avec ${Xv} = 0 : ${k} × ${u} = ${k*u}, alors que l'écriture fautive donne ${u}.`,chk:[['ne',`${k}*(x+${u})`,`${k}*x+${u}`]]}}},
+{id:'F2',k:'faute',f:()=>{const r=ri(2,9);
+  return{title:`Développer (${Xv} + ${r})²`,
+  lines:[`(${Xv} + ${r})²`,`= ${Xv}² + ${r*r}`],wrong:1,
+  why:`Il manque le double produit 2 × ${Xv} × ${r} = ${2*r}${Xv} : (${Xv} + ${r})² = ${Xv}² + ${2*r}${Xv} + ${r*r}.`,
+  bad:[`Il fallait écrire 2${Xv} + ${2*r}.`,`Il fallait écrire ${Xv}² + ${r}².`],explain:`Contrôle avec ${Xv} = 1 : (1 + ${r})² = ${(1+r)**2}, alors que 1 + ${r*r} = ${1+r*r}.`,chk:[['ne',`(x+${r})**2`,`x**2+${r*r}`]]}}},
+{id:'F3',k:'faute',f:()=>{const k=ri(2,6);
+  return{title:`Factoriser ${N(k+Xv+'² + '+k+Xv)}`,
+  lines:[`Le facteur commun est ${k}${Xv}.`,`${k}${Xv}² + ${k}${Xv} = ${k}${Xv}(${Xv})`],wrong:1,
+  why:`${k}${Xv} = ${k}${Xv} × 1 : il reste 1 dans la parenthèse, ${k}${Xv}(${Xv} + 1).`,
+  bad:[`Dans l’énoncé, le facteur commun est ${Xv}².`,`On ne peut pas factoriser une somme.`],explain:`Contrôle en développant : ${k}${Xv}(${Xv} + 1) = ${k}${Xv}² + ${k}${Xv}.`,chk:[['ne',`${k}*x*x`,`${k}*x**2+${k}*x`],['eq',`${k}*x*(x+1)`,`${k}*x**2+${k}*x`]]}}},
+{id:'V1',k:'vf',f:()=>({title:'Vrai ou faux ?',prompt:`« ${N('3'+Xv+' + 5')} est un produit. »`,
+  choices:[[`Faux : la dernière opération à effectuer est une addition, c'est une somme.`,1],[`Vrai : il y a une multiplication 3 × ${Xv}.`,0],[`Vrai : toute expression avec ${Xv} est un produit.`,0]],
+  explain:`On regarde la <b>dernière</b> opération effectuée dans le calcul : ici + 5.`,chk:[]})},
+{id:'V2',k:'vf',f:()=>({title:'Vrai ou faux ?',prompt:`« Pour tout ${Xv}, (${Xv} − 3)² = (3 − ${Xv})². »`,
+  choices:[[`Vrai : 3 − ${Xv} = −(${Xv} − 3) et deux nombres opposés ont le même carré.`,1],[`Faux : pour ${Xv} = 0, 9 ≠ −9.`,0],[`Faux : les signes sont inversés.`,0]],
+  explain:`(−${V('A')})² = ${V('A')}². Avec ${Xv} = 0 : (−3)² = 9 et 3² = 9.`,chk:[['eq','(x-3)**2','(3-x)**2']]})},
+{id:'P1',k:'tpj',f:()=>{const w=pick([0,1,2]);
+  if(w===0)return{title:'Toujours, parfois ou jamais ?',prompt:`${a} et ${b} sont des nombres. (${a} + ${b})(${a} − ${b}) = ${a}² − ${b}² :`,ans:'toujours',explain:`C'est une identité remarquable, vraie pour tous ${a} et ${b}.`,chk:[['eq','(a+b)*(a-b)','a**2-b**2']]};
+  if(w===1)return{title:'Toujours, parfois ou jamais ?',prompt:`${a} et ${b} sont des nombres. (${a} + ${b})² = ${a}² + ${b}² :`,ans:'parfois',explain:`Seulement si 2${a}${b} = 0, c'est-à-dire ${a} = 0 ou ${b} = 0.`,chk:[['tpj','Eq((a+b)**2,a**2+b**2)',['a','b'],'Z','parfois']]};
+  return{title:'Toujours, parfois ou jamais ?',prompt:`${Xv} est un nombre. ${Xv}² + 1 = 0 :`,ans:'jamais',explain:`Un carré est positif ou nul : ${Xv}² ≥ 0, donc ${Xv}² + 1 ≥ 1 > 0 pour tout nombre ${Xv}.`,chk:[['tpj','Eq(x**2+1,0)',['x'],'R','jamais']]}}},
+{id:'R1',k:'prop',f:()=>{const w=pick([0,1,2]);
+  const Rr=['k(a + b) = ka + kb','(a − b)² = a² − 2ab + b²','a² − b² = (a − b)(a + b)','(a + b)² = a² + b²'];
+  const pr=['5(2x − 3) = 10x − 15','(x − 4)² = x² − 8x + 16','9x² − 25 = (3x − 5)(3x + 5)'][w];
+  return{title:'Quelle propriété justifie ce calcul ?',prompt:`<div class="sk-eq">${pr}</div>`,ok:Rr[w],bad:Rr.filter((_,j)=>j!==w),explain:`${Rr[w]}. La dernière égalité est fausse.`,chk:[['eq','5*(2*x-3)','10*x-15'],['eq','(x-4)**2','x**2-8*x+16'],['eq','9*x**2-25','(3*x-5)*(3*x+5)']]}}}
+];
+
+SigmaKit.addFinal('platine',platine,{n:PATTERN.length});
+window.__platine={bank:BANK,draw:platine};
+})();
+</script>
+<!-- PLATINE:fin -->
+</body>
+</html>

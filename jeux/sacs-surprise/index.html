@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Copie générée par pi-jeux-sync.py depuis sigma-arcade/sacs-surprise/ (ne pas modifier ici : relancer coord/pi-jeux-sync.py). -->
+<script>window.PI_JEU={"jeu":"sacs-surprise","base":0,"niveaux":[1,2,3,4,5],"classes":{"5e":[1,2,3],"4e":[1,2,3,4,5]},"natif":false,"cacher":[]};</script>
+<script src="/jeux/commun/pi-niveaux.js?v=3"></script>
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('pi-theme')}catch(e){}if(t!=='light'&&t!=='dark'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)t='light';if(t==='light')d.setAttribute('data-theme','light');d.classList.add('sg-barre')})();</script>
+<script src="/jeux/commun/sigma-progression.js?v=3"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Une lettre est un sac fermé rempli de billes : on écrit une expression, on la calcule pour une valeur, on range les sacs de même sorte et on déjoue les pièges.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<title>Les Sacs à Surprise · Les jeux de π Pi</title>
+<link rel="preload" as="font" type="font/woff2" href="/jeux/commun/polices/outfit/outfit-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/jeux/commun/polices/outfit/outfit-latin-600-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/jeux/commun/polices/outfit/outfit-latin-800-normal.woff2" crossorigin>
+<link rel="stylesheet" href="/jeux/commun/css/fonts.css?v=2">
+<link rel="stylesheet" href="/jeux/commun/css/jetons.css?v=2">
+<link rel="stylesheet" href="/jeux/commun/sigma-theme.css?v=3">
+<style>
+/* VOICE : clair, encourageant, scolaire ; jamais de mise en échec.
+   IDEA : le comptoir d'une fête foraine ; chaque objet posé s'écrit aussitôt sur une ardoise.
+   PICTURE : le sac fermé x, la bille qui vaut 1, la caisse carrée x × x.
+   COLOUR and TYPE : nuit « océan profond » du site, lumières dorées, accent violet-bleu ; sacs en toile, billes bleues, caisses en bois ; Outfit.
+   LAYOUT : comptoir et outils à gauche, « Ma copie » à droite comme une copie. */
+:root{
+--bg:var(--sg-panel-solid);--ink:var(--sg-text);--mut:var(--sg-muted);--panel:var(--sg-raise);--line:var(--sg-border-strong);--soft:var(--sg-border);
+--ac:var(--sg-accent);--acsoft:var(--sg-accent-soft);--on:var(--sg-on-accent);--ok:var(--sg-ok);--ko:var(--sg-coral);--gold:var(--sg-gold);--gold2:var(--sg-gold-bright);
+--vx:#b9a8ff;--stage1:#10224a;--stage2:#081429;--paper:var(--sg-panel);--rule:rgba(120,160,255,.07);
+--shelf1:#9a6a3f;--shelf2:#5e3c22}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:17px/1.6 var(--sg-font);overflow-x:clip}
+.vx,.eqbig,.opt,.log,.cnt,.ctr output,#ans,.pad button{font-variant-numeric:tabular-nums}
+header{max-width:1320px;margin:auto;padding:22px max(3vw,16px) 6px}
+h1{font-size:clamp(30px,3.8vw,46px);font-weight:800;letter-spacing:-.01em;line-height:1.08;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:var(--mut);max-width:76ch}
+.back{display:inline-block;margin:0 0 8px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--ac)}.back:hover{color:var(--ac)}
+.app{max-width:1320px;margin:auto;padding:12px max(3vw,16px) 32px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:clamp(18px,2.6vw,34px);align-items:start}
+button{font:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.lv{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.lv button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:600;font-size:15px;cursor:pointer}
+.lv button{transition:border-color .15s,background .15s}.lv button:hover{border-color:var(--ac);background:var(--sg-hover)}
+.lv button[aria-pressed=true]{background:var(--ac);color:var(--on);border-color:var(--ac);box-shadow:0 6px 20px -8px var(--sg-glow)}
+.lv button .ck{color:var(--gold2);margin-left:5px;letter-spacing:-1px}
+.lv button[aria-pressed=true] .ck{color:inherit}
+.lv .snd{margin-left:auto;border-style:dashed}.lv .snd[aria-pressed=true]{background:var(--acsoft);color:var(--ink);border-color:var(--ac)}
+.lvdesc{color:var(--mut);margin:2px 0 10px;min-height:1.5em}
+.stage{border-radius:var(--sg-radius);background:linear-gradient(180deg,var(--stage1),var(--stage2));overflow:hidden;position:relative;border:1px solid var(--soft);box-shadow:var(--sg-shadow-card)}
+.stage.fade::after{content:"Les objets s'effacent\00a0: fie-toi à l'écriture des ardoises.";position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:14px;font-weight:600;color:var(--mut);padding:0 10px}
+.stage.fade{padding-bottom:22px}
+#scene{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#defs{position:absolute;width:0;height:0;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin:8px 2px 0;align-items:center}
+.legend>span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:22px;height:22px;flex:none}
+.eqbig{font:700 clamp(26px,4vw,46px)/1.25 var(--sg-font);text-align:center;margin:14px 0 2px;padding:4px 0;overflow-wrap:anywhere}
+.eqbig small{display:block;font-size:15px;font-weight:600;color:var(--mut);line-height:1.4}
+.vx{color:var(--vx);font-style:italic}
+.slot{display:inline-block;min-width:1.6em;border-bottom:4px solid var(--ac);color:var(--mut)}
+.msg{text-align:center;color:var(--mut);min-height:1.6em;margin:0 0 10px}
+.zone{margin:6px 0 0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{min-height:64px;padding:6px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 clamp(22px,2.6vw,28px)/1.2 var(--sg-font);cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.opt:hover:not(:disabled){border-color:var(--ac);background:var(--acsoft)}
+.opt:disabled{cursor:default}
+.opt.no{opacity:.5;border-color:rgba(255,107,107,.45);text-decoration:line-through;text-decoration-color:var(--ko);text-decoration-thickness:2px}
+.opt.yes{border-color:var(--ok);background:rgba(95,210,124,.12);opacity:1}
+.opt small{display:block;font:600 13px var(--sg-font);color:var(--mut)}
+.btn{min-height:48px;padding:0 20px;border-radius:12px;border:1.5px solid var(--line);background:var(--sg-raise);color:var(--ink);font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s}
+.btn:hover:not(:disabled){border-color:var(--ac)}
+.btn.or{background:var(--ac);color:var(--on);border-color:var(--ac);box-shadow:0 6px 20px -8px var(--sg-glow)}.btn.or:hover:not(:disabled){background:#7f9dff}.btn.gh{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;align-items:center}
+/* constructeur */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stp{border:1.5px solid var(--line);border-radius:14px;padding:8px 10px 10px;background:var(--bg);display:flex;flex-direction:column;align-items:center;gap:6px}
+.stp .lab{display:flex;align-items:center;gap:6px;font-weight:600;font-size:15px;text-align:center;line-height:1.2}
+.stp .lab svg{width:30px;height:30px;flex:none}
+.ctr{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.ctr button{width:48px;height:48px;border:0;background:transparent;color:var(--ink);font:600 26px var(--sg-font);cursor:pointer;touch-action:manipulation}
+.ctr button:hover:not(:disabled){background:var(--acsoft)}
+.ctr button:disabled{opacity:.3;cursor:not-allowed}
+.ctr output{min-width:2.2ch;text-align:center;font:700 24px var(--sg-font)}
+.liveexp{font-size:18px;margin:10px 0 0;text-align:center}
+.liveexp b{font-size:clamp(22px,2.6vw,28px)}
+/* clavier */
+.padw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:16px;align-items:start}
+.ansrow{display:flex;gap:8px;flex-wrap:wrap}
+#ans{flex:1 1 160px;height:56px;font:700 26px var(--sg-font);text-align:center;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 10px}
+.prev{min-height:1.6em;margin:8px 0 0;color:var(--mut);text-align:center;font-size:16px}
+.prev b{color:var(--ink);font-size:20px}
+.pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pad button{height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font:600 22px var(--sg-font);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.pad button:hover:not(:disabled){border-color:var(--ac)}
+.pad button:disabled{opacity:.25;cursor:not-allowed}
+.pad .vk{color:var(--vx);font-style:italic}
+.pad .ok{grid-column:span 2;background:var(--ac);color:var(--on);border:0;font-size:18px;font-style:normal}
+/* pièges */
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips .cl{font-weight:600;margin-right:4px}
+.chips button{min-height:44px;min-width:44px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px var(--sg-font);cursor:pointer}
+.chips button:hover,.chips button.on{border-color:var(--ac);background:var(--acsoft)}
+.cnt{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0 4px;min-height:44px}
+.cnt span{padding:8px 14px;border-radius:12px;background:var(--panel);font-weight:600}
+.cnt span b{font-size:20px}
+/* retours */
+.fb{border-radius:14px;padding:12px 16px;margin:12px 0}
+.fbm{display:flex;gap:12px;align-items:flex-start}.fbm>div{flex:1}.mk{flex:none;width:64px;height:64px}.mk svg{width:100%;height:100%;display:block}
+@media(max-width:520px){.mk{width:48px;height:48px}}
+.fb.ko{border:1.5px solid rgba(255,107,107,.55);background:rgba(255,107,107,.08)}
+.fb.ko b.t{color:#ffb3b3}
+.fb b.t{font-size:18px;display:block}
+.fb p{margin:4px 0}
+.fb .mini{display:block;width:min(100%,380px);height:auto;margin:8px 0 0;border-radius:10px;background:linear-gradient(180deg,var(--stage1),var(--stage2))}
+.win{border-radius:var(--sg-radius);padding:18px 20px;margin:14px 0;background:linear-gradient(160deg,rgba(200,168,75,.12),rgba(200,168,75,.03));border:1.5px solid var(--gold);box-shadow:var(--sg-shadow-card)}
+.win .big{font:700 clamp(26px,3.4vw,38px)/1.15 var(--sg-font);color:var(--gold2)}
+.win p{margin:6px 0}
+/* copie */
+.copy{background:var(--paper);border:1px solid var(--soft);border-radius:var(--sg-radius);box-shadow:var(--sg-shadow-card);padding:16px 18px 18px;position:sticky;top:10px;
+  background-image:repeating-linear-gradient(var(--paper) 0 33px,var(--rule) 33px 34px);background-position:0 54px}
+.copy h2{font-size:20px;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.copy h2 span{font-size:14px;color:var(--mut);font-weight:600}
+.log{font-size:clamp(17px,1.6vw,20px);line-height:34px;min-height:136px}
+.log div{overflow-wrap:anywhere}
+.log .orig{font-weight:700}
+.log .opl{color:var(--mut)}
+.log .res{font-weight:600}
+.log .fin{font-weight:700;color:var(--ok)}
+.log .ver{line-height:1.5;margin-top:8px;font-size:16px;padding:10px 12px;border-radius:10px;background:rgba(95,210,124,.1);border:1px solid rgba(95,210,124,.25);color:var(--ink)}
+.log .ver.hint{background:var(--acsoft);border-color:rgba(108,142,255,.3)}
+.log table{border-collapse:collapse;font-size:16px;line-height:1.4;margin:6px 0;background:var(--paper)}
+.log th,.log td{border:1px solid var(--line);padding:4px 10px;text-align:center}
+.log td.df{color:var(--ko);font-weight:700}.log td.eq{color:var(--ok);font-weight:700}
+.dots{display:flex;gap:6px;margin:12px 0 0;align-items:center;flex-wrap:wrap}
+.dots span{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots span.g{background:var(--ok)}.dots span.r{background:var(--ko)}.dots span.c{background:var(--ac);box-shadow:0 0 0 3px var(--acsoft)}
+.dots em{font-style:normal;color:var(--mut);font-size:14px;margin-left:6px}
+.libre{margin-top:16px;padding-top:12px;border-top:1.5px dashed var(--line)}
+.libre label{font-weight:600;display:block;margin-bottom:2px}
+.libre .sub{font-size:14px;color:var(--mut);margin:0 0 6px}
+.libre form{display:flex;gap:8px;flex-wrap:wrap}
+.libre input{flex:1 1 160px;height:48px;font:600 18px var(--sg-font);padding:0 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.libre .warn{color:var(--ko);font-size:15px;margin:6px 0 0;min-height:1.4em}
+/* objets du comptoir */
+.obj{transition:transform .55s cubic-bezier(.3,1.2,.5,1)}
+.obj .inner{transform-box:fill-box;transform-origin:50% 100%}
+.pick .obj{cursor:pointer}
+.pick .obj:hover .inner{filter:brightness(1.1) drop-shadow(0 0 5px rgba(108,142,255,.9))}
+.pop{animation:pop .35s ease-out both}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}70%{transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+.inner.out{opacity:0;transform:scale(.4) translateY(-10px);transition:opacity .22s,transform .22s}
+.wig{animation:wig .6s ease-in-out}
+@keyframes wig{20%{transform:rotate(-7deg)}50%{transform:rotate(6deg)}80%{transform:rotate(-3deg)}}
+.opn{animation:opn .45s ease-out}
+@keyframes opn{0%{transform:scale(1,.85)}60%{transform:scale(1,1.06)}100%{transform:scale(1)}}
+#objs{transition:opacity .5s}
+.ghost #objs{opacity:.17}
+.shd{fill:#000;opacity:.35}
+.sx{font:italic 700 23px var(--sg-font);fill:#fff;paint-order:stroke;stroke:#5a3517;stroke-width:2px}
+.sx.nb{font-style:normal}
+.cx2{font:700 24px var(--sg-font);fill:#3a2412}
+.cx2 .tx{font-style:italic;fill:#7a3fc2}
+.dim path{stroke:var(--mut);stroke-width:1.4;fill:none}
+.dimt{font:700 15px var(--sg-font);fill:var(--mut)}
+.dimt.v{font-style:italic;fill:var(--vx)}
+.tag rect{fill:#13263a;stroke:#9a7a52;stroke-width:2.2}
+.tag text,.tagq{font:700 21px var(--sg-font);fill:#f6f2e6}
+.tag .tx{font-style:italic;fill:#d9bcff}
+.tag.reduced rect{stroke:var(--gold2)}
+.plus{font:700 24px var(--sg-font);fill:var(--mut)}
+.badge circle{fill:var(--ink)}.badge text{font:700 16px var(--sg-font);fill:var(--bg)}
+.sep{stroke:var(--line);stroke-width:2;stroke-dasharray:6 6}
+.empty{font:600 17px var(--sg-font);fill:var(--mut)}
+.signt{font:800 16px var(--sg-font);fill:#2a1d08;letter-spacing:1.5px}
+.bulb{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.obj,#objs{transition:none}.pop,.wig,.opn,.bulb{animation:none}.inner.out{transition:none}}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.copy{position:static}}
+@media(max-width:640px){header .back{margin-bottom:24px}}
+@media(max-width:640px){.padw{grid-template-columns:minmax(0,1fr)}.steps{gap:6px}.stp{padding:6px 4px 8px}.stp .lab{font-size:13px;flex-direction:column;gap:2px}.ctr button{width:44px;height:48px}.ctr output{min-width:1.8ch;font-size:21px}}
+@media(max-width:420px){.opts{gap:8px}.opt{min-height:60px}.lv button{padding:0 11px;font-size:14px}}
+</style>
+</head>
+<body>
+<svg id="defs" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="ss-sac" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ddb07a"/><stop offset=".55" stop-color="#b7793f"/><stop offset="1" stop-color="#8a5629"/></linearGradient>
+<radialGradient id="ss-bille" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#bfe3ff"/><stop offset=".45" stop-color="#3d8fe0"/><stop offset="1" stop-color="#0f4a96"/></radialGradient>
+<linearGradient id="ss-bois" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b27a"/><stop offset="1" stop-color="#b07a44"/></linearGradient>
+<linearGradient id="ss-shelf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--shelf1)"/><stop offset="1" stop-color="var(--shelf2)"/></linearGradient>
+<linearGradient id="ss-sign" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dc8e"/><stop offset="1" stop-color="#c8a84b"/></linearGradient>
+<radialGradient id="ss-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e8c766" stop-opacity=".55"/><stop offset="1" stop-color="#e8c766" stop-opacity="0"/></radialGradient>
+</defs></svg>
+
+<header>
+<a class="back" href="/jeux/">← Les jeux de π Pi</a>
+<h1>Les Sacs à Surprise</h1>
+<p>Une lettre est un sac fermé rempli de billes : on écrit une expression, on la calcule pour une valeur, on range les sacs de même sorte et on déjoue les pièges.</p>
+</header>
+
+<main class="app">
+<section>
+<div class="lv" id="lv" role="group" aria-label="Niveaux"></div>
+<p class="lvdesc" id="lvdesc"></p>
+
+<div class="stage" id="stage">
+<svg id="scene" viewBox="0 0 960 300" role="img" aria-label="Comptoir de la fête foraine avec des sacs, des billes et des caisses carrées"><g id="bg"></g><g id="objs"></g><g id="tags"></g></svg>
+</div>
+<div class="legend" id="legend" aria-hidden="true">
+<span><svg viewBox="-2 -68 58 70"><use href="#ic-sac"/></svg><span>sac <span class="vx">x</span> : un nombre inconnu de billes</span></span>
+<span><svg viewBox="-1 -25 26 26"><use href="#ic-bille"/></svg><span>bille : vaut 1</span></span>
+<span><svg viewBox="-4 -90 94 94"><use href="#ic-caisse"/></svg><span>caisse carrée <span class="vx">x</span>² = <span class="vx">x</span> × <span class="vx">x</span> : <span class="vx">x</span> rangées de <span class="vx">x</span> billes</span></span>
+</div>
+
+<div class="eqbig" id="eq" aria-live="polite"></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+
+<div class="zone">
+<div class="opts" id="z-opts" hidden></div>
+
+<div id="z-build" hidden>
+<div class="steps" id="steps"></div>
+<p class="liveexp" id="liveexp"></p>
+<div class="row" style="justify-content:center"><button class="btn gh" id="rangeb" type="button" hidden>Ranger par familles</button><button class="btn or" id="bval" type="button">Valider</button></div>
+</div>
+
+<div id="z-open" class="row" hidden><button class="btn or" id="openb" type="button">Ouvrir les sacs</button></div>
+
+<div id="z-xs" hidden>
+<div class="chips" id="xchips"></div>
+<div class="cnt" id="cnt" aria-live="polite"></div>
+</div>
+
+<div class="opts" id="z-trap" hidden>
+<button class="opt" type="button" data-t="1">Toujours égales<small>pour toutes les valeurs de <span class="vx">x</span></small></button>
+<button class="opt" type="button" data-t="0">Pas toujours égales<small>au moins une valeur de <span class="vx">x</span> les sépare</small></button>
+</div>
+
+<div id="z-own" class="row" hidden><button class="btn gh" id="ownrange" type="button">Ranger par familles</button></div>
+
+<div class="padw" id="z-pad" hidden>
+<div>
+<form class="ansrow" id="ansf"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="none" aria-label="Ta réponse" placeholder="?"><button class="btn gh" id="hintb" type="button">Un indice</button></form>
+<p class="prev" id="prev"></p>
+</div>
+<div class="pad" id="pad"></div>
+</div>
+</div>
+
+<div class="fb ko" id="fb" hidden></div>
+<div class="win" id="win" hidden><div class="fbm"><span class="mk" id="winmk"></span><div>
+<div class="big" id="winx"></div>
+<p id="winp"></p>
+<div class="row"><button class="btn or" id="next" type="button">Question suivante →</button><button class="btn gh" id="replay" type="button" hidden>Rejouer ce niveau</button></div>
+</div></div></div>
+</section>
+
+<aside class="copy">
+<h2>Ma copie <span id="lvname"></span></h2>
+<div class="log" id="log"></div>
+<div class="dots" id="dots"></div>
+<div class="libre">
+<label for="own">Mon expression</label>
+<p class="sub">Pour le tableau : écris une expression, le comptoir la construit.</p>
+<form id="ownf"><input id="own" autocomplete="off" spellcheck="false" placeholder="ex. x² + 2x + x + 3" aria-describedby="ownw"><button class="btn" type="submit">Construire</button></form>
+<p class="warn" id="ownw"></p>
+</div>
+</aside>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PER=5;
+const LIM={a:4,b:8,c:12};
+
+/* =============== expressions =============== */
+// terme : {k:'a' (x²) | 'b' (x) | 'c' (nombre), n : entier ≥ 1, xx : écrit « x × x »}
+const X='<span class="vx">x</span>';
+function tTxt(t,h=true){const x=h?X:'x';
+  if(t.k==='c')return String(t.n);
+  if(t.k==='b')return (t.n===1?'':t.n)+x;
+  if(t.xx)return `${x} × ${x}`;
+  return (t.n===1?'':t.n)+x+'²';}
+const eTxt=(ts,h=true)=>ts.length?ts.map(t=>tTxt(t,h)).join(' + '):'0';
+const P=(a=0,b=0,c=0)=>({a,b,c});
+function poly(ts){const p=P();for(const t of ts)p[t.k]+=t.n;return p}
+function canon(p){const ts=[];for(const k of 'abc')if(p[k])ts.push({k,n:p[k]});return ts}
+const pTxt=(p,h=true)=>eTxt(canon(p),h);
+const same=(p,q)=>p.a===q.a&&p.b===q.b&&p.c===q.c;
+const val=(p,v)=>p.a*v*v+p.b*v+p.c;
+const isEmpty=p=>!p.a&&!p.b&&!p.c;
+const fams=p=>(p.a>0)+(p.b>0)+(p.c>0);
+const isReduced=ts=>{const s=new Set();for(const t of ts){if(s.has(t.k)||t.xx)return false;s.add(t.k)}return true};
+const NAME={a:['une caisse carrée','caisses carrées'],b:['un sac','sacs'],c:['une bille','billes']};
+const nm=(k,n)=>n===1?NAME[k][0]:`${n} ${NAME[k][1]}`;
+function describe(p){const parts=[];for(const k of 'abc')if(p[k])parts.push(nm(k,p[k]));
+  if(!parts.length)return 'rien du tout';
+  return parts.length===1?parts[0]:parts.slice(0,-1).join(', ')+' et '+parts[parts.length-1];}
+const FAM={a:'les caisses carrées (termes en '+X+'²)',b:'les sacs (termes en '+X+')',c:'les billes (nombres seuls)'};
+function substTxt(ts,v){return ts.map(t=>t.k==='c'?String(t.n):t.k==='b'?(t.n===1?`${v}`:`${t.n} × ${v}`):t.xx?`${v} × ${v}`:(t.n===1?`${v}²`:`${t.n} × ${v}²`)).join(' + ')}
+const tVal=(t,v)=>t.k==='c'?t.n:t.k==='b'?t.n*v:t.n*v*v;
+// étapes d'un calcul : substitution, puissances, produits, total
+function calcSteps(ts,v){
+  const p=poly(ts),tot=val(p,v),out=[];
+  out.push(substTxt(ts,v));
+  if(ts.some(t=>t.k==='a'))out.push(ts.map(t=>t.k==='c'?String(t.n):t.k==='b'?(t.n===1?`${v}`:`${t.n} × ${v}`):(t.n===1?`${v*v}`:`${t.n} × ${v*v}`)).join(' + '));
+  if(ts.length>1)out.push(ts.map(t=>String(tVal(t,v))).join(' + '));
+  out.push(String(tot));
+  return out.filter((s,i)=>i===0||s!==out[i-1]);
+}
+
+/* =============== niveaux =============== */
+const LV=[
+ {t:'1. Inventaire',d:'Regarde le comptoir et touche l\'étiquette qui l\'écrit. Un sac s\'écrit x, une bille vaut 1, une caisse carrée s\'écrit x².'},
+ {t:'2. Le marchand',d:'Pose sur le comptoir exactement ce que demande l\'expression. Touche un objet du comptoir pour le reprendre.'},
+ {t:'3. Ouvre les sacs !',d:'On connaît enfin x : ouvre les sacs et compte toutes les billes. C\'est calculer l\'expression pour une valeur de x.'},
+ {t:'4. Grand rangement',d:'Range par familles : les sacs avec les sacs, les billes avec les billes, les caisses avec les caisses. C\'est réduire l\'expression.'},
+ {t:'5. Les pièges',d:'Deux collections A et B : ont-elles toujours autant de billes, quel que soit x ? Essaie des valeurs avant de répondre.'},
+ {t:'6. Sacs fantômes',d:'Les objets s\'effacent : réduis ou calcule en écrivant ta réponse au clavier.',fade:1},
+ {t:'7. Sans objets',d:'Plus d\'objets : uniquement l\'écriture. Réduis ou calcule comme un pro.',hide:1}
+];
+
+/* ---------- générateurs ---------- */
+const T=(k,n,xx)=>xx?{k,n,xx:true}:{k,n};
+function genTrad(){
+  for(;;){const r=Math.random();let p;
+    if(r<.14)p=P(0,ri(2,5),0);
+    else if(r<.28)p=P(0,1,ri(2,6));
+    else if(r<.56)p=P(0,ri(2,5),ri(1,6));
+    else if(r<.68)p=P(1,0,ri(0,5));
+    else if(r<.86)p=P(ri(1,2),ri(1,4),ri(0,5));
+    else p=P(0,2,ri(0,4));
+    if(p.a===2&&p.b===0&&p.c===0)continue;
+    const opts=tradOpts(p);if(opts)return {type:'trad',p,opts:shuffle([{p,why:'ok'},...opts])};
+  }
+}
+function okDraw(q){return !isEmpty(q)&&q.a<=LIM.a&&q.b<=LIM.b&&q.c<=LIM.c&&q.a>=0&&q.b>=0&&q.c>=0}
+function tradOpts(p){
+  const c=[];const add=(q,why)=>c.push({p:q,why});
+  const tot=p.a+p.b+p.c;
+  if(fams(p)>=2){add(P(0,tot,0),'mix');if(!p.a)add(P(0,0,tot),'mixnum')}
+  if(p.b&&p.c&&p.b!==p.c)add(P(p.a,p.c,p.b),'swap');
+  if(p.a)add(P(0,p.b+2*p.a,p.c),'sq');
+  if(!p.a&&p.b===2)add(P(1,0,p.c),'sq2');
+  if(!p.a&&!p.c&&p.b>=2)add(P(0,1,p.b),'plus');
+  if(!p.a&&p.b===1&&p.c>=2)add(P(0,p.c,0),'plus2');
+  if(!p.a&&p.b===1)add(P(1,0,p.c),'sq3');
+  const err=shuffle(c).filter(o=>okDraw(o.p)&&!same(o.p,p));
+  const fb=shuffle([P(p.a,p.b+1,p.c),P(p.a,p.b,p.c+1),P(p.a,Math.max(p.b-1,0),p.c),P(p.a,p.b,Math.max(p.c-1,0)),P(p.a+1,p.b,p.c)]).filter(q=>okDraw(q)&&!same(q,p)).map(q=>({p:q,why:'off'}));
+  const out=[];
+  for(const o of [...err,...fb]){if(out.length===3)break;if(out.some(u=>same(u.p,o.p)))continue;out.push(o)}
+  return out.length===3?out:null;
+}
+function genBuild(){
+  for(;;){const r=Math.random();let ts;
+    if(r<.22)ts=pick([[T('b',1),T('b',1),T('c',ri(1,5))],[T('b',1),T('b',1),T('b',1)],[T('b',ri(2,3)),T('b',1),T('c',ri(1,4))],[T('a',1),T('b',1),T('b',1)],[T('c',ri(1,4)),T('b',1),T('b',1)]]);
+    else if(r<.42)ts=pick([[T('a',1)],[T('b',2)],[T('b',1),T('c',ri(2,5))],[T('b',ri(3,5))],[T('a',1),T('c',ri(1,4))],[T('b',2),T('c',ri(1,4))]]);
+    else ts=canon(P(Math.random()<.3?ri(1,2):0,ri(1,5),ri(0,7)));
+    const p=poly(ts);if(okDraw(p)&&p.b<=6&&p.c<=9&&p.a<=2)return {type:'build',ts,p};
+  }
+}
+function genCalc(o={}){
+  for(;;){const sq=Math.random()<(o.sq??.25);const a=sq?(o.maxA?ri(1,o.maxA):1):0;
+    const v=ri(2,a?5:(o.vmax||9));
+    const b=pick([0,1,ri(2,5),ri(2,5),ri(2,5)]),c=pick([0,ri(1,8),ri(1,8)]);
+    const p=P(a,b,c);if(!p.a&&!p.b)continue;if(fams(p)<2&&Math.random()<.6)continue;
+    if(!p.a&&p.b===1&&!p.c)continue;
+    return {type:'calc',ts:canon(p),p,v};
+  }
+}
+function splitB(){return pick([[1,1],[1,ri(2,4)],[ri(2,4),1],[ri(2,3),ri(2,3)],[1,1,1],[ri(2,4)],[1]])}
+function splitC(){return pick([[],[ri(1,6)],[ri(1,6)],[ri(1,5),ri(1,4)]])}
+function splitA(xx){return pick([[],[],[],[1],[1,1],[2],[1,2]].concat(xx?[[1],[1,1]]:[]))}
+function genRed(o={}){
+  for(;;){
+    if(o.allowReduced&&Math.random()<.15){const p=P(Math.random()<.3?1:0,ri(1,5),ri(1,7));return {type:'reduce',ts:canon(p),p}}
+    const ts=[];
+    for(const n of splitA(o.xx))ts.push(T('a',n,o.xx&&n===1&&Math.random()<.5));
+    for(const n of splitB())ts.push(T('b',n));
+    for(const n of splitC())ts.push(T('c',n));
+    const p=poly(ts);
+    if(isReduced(ts)||p.a>2||p.b>6||p.c>9||ts.length>6)continue;
+    let s=shuffle(ts);
+    return {type:'reduce',ts:s,p};
+  }
+}
+const B=n=>T('b',n),C=n=>T('c',n),A=n=>T('a',n);
+const TRAPS=[
+ ()=>{const n=ri(2,5);return {A:[B(n)],B:[B(1),C(n)],tip:`${n}${X}, ce sont ${n} sacs (${n} × ${X}) ; ${X} + ${n}, c'est un sac et ${n} billes.`}},
+ ()=>({A:[B(2)],B:[A(1)],tip:`2${X} = ${X} + ${X} : deux sacs. ${X}² = ${X} × ${X} : une caisse carrée de ${X} rangées de ${X} billes.`}),
+ ()=>({A:[B(1),B(1)],B:[A(1)],tip:`${X} + ${X}, ce sont deux sacs : 2${X}. Pour obtenir ${X}², il faut multiplier ${X} par ${X}.`}),
+ ()=>({A:[B(1),B(1)],B:[B(2)],tip:`${X} + ${X}, un sac plus un sac : deux sacs, donc 2${X}.`}),
+ ()=>{const n=ri(2,4);return {A:[B(1),B(n)],B:[B(n+1)],tip:`${X} tout seul, c'est un sac : ${X} = 1${X}. Donc ${X} + ${n}${X} = ${n+1}${X}.`}},
+ ()=>{const n=ri(2,4);return {A:[B(1),B(n)],B:[B(n)],tip:`${X} tout seul compte pour un sac (${X} = 1${X}) : ${X} + ${n}${X} = ${n+1}${X}, pas ${n}${X}.`}},
+ ()=>{const n=ri(2,4),m=ri(1,4);return {A:[B(n),C(m)],B:[B(n+m)],tip:`Des sacs et des billes ne s'empilent pas ensemble : ${n}${X} + ${m} ne se réduit pas.`}},
+ ()=>{const n=ri(2,4),m=ri(1,5);return {A:[C(m),B(n)],B:[B(n),C(m)],tip:`Ce sont les mêmes objets, posés dans un autre ordre : l'ordre d'une somme ne change rien.`}},
+ ()=>({A:[B(1),B(1),B(1)],B:[B(3)],tip:`Trois sacs, c'est 3${X} : ${X} + ${X} + ${X} = 3${X}.`}),
+ ()=>({A:[A(1),A(1)],B:[A(2)],tip:`Deux caisses carrées : ${X}² + ${X}² = 2${X}².`}),
+ ()=>{const n=ri(1,3),m=ri(2,3);return {A:[B(n),B(m)],B:[B(n+m)],tip:`Des sacs avec des sacs : ${tTxt(B(n))} + ${m}${X} = ${n+m}${X}.`}},
+ ()=>{const m=ri(2,4);return {A:[A(1),C(m)],B:[B(2),C(m)],tip:`Les billes sont les mêmes ; mais ${X}² (une caisse) n'est pas 2${X} (deux sacs).`}}
+];
+let trapBag=[];
+function genTrap(){
+  if(!trapBag.length)trapBag=shuffle(TRAPS.map((_,i)=>i));
+  const i=trapBag.pop(),t=TRAPS[i]();
+  const sw=Math.random()<.5;const A_=sw?t.B:t.A,B_=sw?t.A:t.B;
+  return {type:'trap',A:A_,B:B_,pA:poly(A_),pB:poly(B_),eq:same(poly(A_),poly(B_)),tip:t.tip,tid:i};
+}
+let mixOff=0;
+function genQ(l,idx=0){
+  if(l===0)return genTrad();
+  if(l===1)return genBuild();
+  if(l===2)return genCalc({sq:.3,vmax:9});
+  if(l===3)return genRed();
+  if(l===4)return genTrap();
+  if(l===5)return (idx+mixOff)%2?genCalc({sq:.3,vmax:9}):genRed();
+  return (idx+mixOff)%2?genCalc({sq:.35,maxA:2,vmax:10}):genRed({xx:true,allowReduced:true});
+}
+
+/* =============== objets SVG =============== */
+function heap(v,cx,by){
+  let s='',left=v,row=0;const caps=[4,3,2,1,1];
+  while(left>0&&row<caps.length){const k=Math.min(left,caps[row]);
+    for(let i=0;i<k;i++){const x=cx+(i-(k-1)/2)*10.4,y=by-row*8.6;
+      s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.2" fill="url(#ss-bille)" stroke="#0b3d7a" stroke-width=".6"/>`}
+    left-=k;row++}
+  return s;
+}
+function sacSVG(v){
+  let s=`<ellipse cx="27" cy="0" rx="24" ry="3.5" class="shd"/>
+<path d="M9 -1 C-3 -16 4 -36 14 -44 L40 -44 C50 -36 57 -16 45 -1 C33 2 21 2 9 -1 Z" fill="url(#ss-sac)" stroke="#6b4220" stroke-width="1.4"/>
+<path d="M12 -9 C20 -5 34 -5 42 -9" stroke="#6b4220" stroke-width="1" fill="none" opacity=".35" stroke-dasharray="3 3"/>`;
+  if(v==null){
+    s+=`<path d="M15 -44 C14 -52 18 -57 14 -63 C20 -60 23 -64 27 -60 C31 -64 34 -60 40 -63 C36 -57 40 -52 39 -44 Z" fill="url(#ss-sac)" stroke="#6b4220" stroke-width="1.2"/>
+<path d="M14 -45 Q27 -41 40 -45" stroke="#c8a84b" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+<path d="M27 -44 C21 -52 15 -49 18 -43 C21 -40 25 -42 27 -44 Z M27 -44 C33 -52 39 -49 36 -43 C33 -40 29 -42 27 -44 Z" fill="#e8c766" stroke="#8a6a1c" stroke-width=".9"/>
+<path d="M26 -43 L22 -33 M28 -43 L33 -34" stroke="#c8a84b" stroke-width="2.4" stroke-linecap="round"/>
+<text class="sx" x="27" y="-13" text-anchor="middle">x</text>`;
+  }else{
+    s+=`<path d="M13 -44 C10 -48 6 -50 3 -53 L51 -53 C48 -50 44 -48 41 -44 Z" fill="#c38a55" stroke="#6b4220" stroke-width="1.2"/>
+<ellipse cx="27" cy="-53" rx="24" ry="5.5" fill="#3a2412" stroke="#6b4220" stroke-width="1.2"/>
+${heap(v,27,-55)}
+<text class="sx nb" x="27" y="-13" text-anchor="middle">${v}</text>`;
+  }
+  return s;
+}
+const billeSVG=()=>`<ellipse cx="12" cy="0" rx="10" ry="2.5" class="shd"/><circle cx="12" cy="-12" r="11" fill="url(#ss-bille)" stroke="#0b3d7a" stroke-width=".9"/><path d="M5.5 -9 C8 -15 15 -16 18.5 -11" stroke="#e8c766" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".95"/><ellipse cx="8" cy="-17.5" rx="3.6" ry="2.3" fill="#fff" opacity=".85"/>`;
+function caisseSVG(v){
+  let s=`<ellipse cx="43" cy="0" rx="42" ry="4" class="shd"/>
+<rect x="0" y="-86" width="86" height="86" rx="3" fill="url(#ss-bois)" stroke="#5a3a1c" stroke-width="1.6"/>`;
+  if(v==null){
+    s+=`<path d="M3 -57.5 H83 M3 -28.5 H83" stroke="#5a3a1c" stroke-width="1.2" opacity=".55"/>
+<path d="M6 -80 L80 -6" stroke="#8a5a30" stroke-width="6" opacity=".45" stroke-linecap="round"/>
+<g fill="#5a3a1c"><path d="M0 -86 h13 v4 h-9 v9 h-4z"/><path d="M86 -86 h-13 v4 h9 v9 h4z"/><path d="M0 0 h13 v-4 h-9 v-9 h-4z"/><path d="M86 0 h-13 v-4 h9 v-9 h4z"/></g>
+<rect x="20" y="-58" width="46" height="31" rx="5" fill="#fff5dc" stroke="#5a3a1c" stroke-width="1.2"/>
+<text class="cx2" x="43" y="-34" text-anchor="middle"><tspan class="tx">x</tspan>²</text>`;
+  }else{
+    const cell=76/v,r=Math.min(cell*.42,9);
+    s+=`<rect x="5" y="-81" width="76" height="76" rx="2" fill="#3a2412"/>`;
+    for(let i=0;i<v;i++)for(let j=0;j<v;j++)s+=`<circle cx="${(5+cell*(j+.5)).toFixed(1)}" cy="${(-81+cell*(i+.5)).toFixed(1)}" r="${r.toFixed(1)}" fill="url(#ss-bille)"/>`;
+  }
+  const L=v==null?'x':v,cl=v==null?'dimt v':'dimt';
+  s+=`<g class="dim"><path d="M0 -94 H86 M0 -98 v8 M86 -98 v8"/><path d="M-9 0 V-86 M-13 0 h8 M-13 -86 h8"/></g>
+<text class="${cl}" x="43" y="-99" text-anchor="middle">${L}</text><text class="${cl}" x="-14" y="-38" text-anchor="end">${L}</text>`;
+  return s;
+}
+const objSVG=(k,v)=>k==='a'?caisseSVG(v):k==='b'?sacSVG(v):billeSVG();
+// icônes réutilisées (légende, constructeur)
+$('defs').insertAdjacentHTML('beforeend',`<g id="ic-sac">${sacSVG(null)}</g><g id="ic-bille">${billeSVG()}</g><g id="ic-caisse">${caisseSVG(null)}</g>`);
+
+/* =============== disposition du comptoir =============== */
+const GAP=48,PADX=24,TOPPAD=14,TOP=66;
+const HK={a:106,b:86,c:24};
+function blockGeom(g){const n=g.items.length,pos=[];let w,h;
+  if(g.k==='b'){g.items.forEach((o,i)=>pos.push([i*60,0]));w=n*60-6;h=HK.b}
+  else if(g.k==='c'){const rows=Math.ceil(n/5);g.items.forEach((o,i)=>{const r=Math.floor(i/5);pos.push([(i%5)*26+(r%2?13:0),-r*21])});w=Math.min(n,5)*26-2+(rows>1?13:0);h=24+(rows-1)*21}
+  else{g.items.forEach((o,i)=>pos.push([28+i*120,0]));w=28+n*120-34;h=HK.a}
+  return {g,w,h,pos}}
+function tagW(ts){const s=ts==null?'?':eTxt(ts,false);return Math.max(46,s.length*12.6+26)}
+function flow(groups,x0,x1,y0){
+  const bl=groups.map(blockGeom),rows=[];let cur=[],cw=0;const maxW=x1-x0-2*PADX;
+  for(const b of bl){b.tw=Math.max(b.w,b.g.tag?tagW(b.g.tag):46);const need=(cur.length?GAP:0)+b.tw;
+    if(cur.length&&cw+need>maxW){rows.push({b:cur,w:cw});cur=[];cw=0}
+    cw+=(cur.length?GAP:0)+b.tw;cur.push(b)}
+  if(cur.length)rows.push({b:cur,w:cw});
+  const out={items:[],tags:[],plus:[],shelves:[],bottom:y0};let y=y0;
+  rows.forEach((r,rI)=>{const mh=Math.max(...r.b.map(b=>b.h));const base=y+TOPPAD+mh;let x=x0+(x1-x0-r.w)/2;
+    out.shelves.push({x0:x0+10,x1:x1-10,y:base});
+    r.b.forEach((b,bI)=>{const ox=x+(b.tw-b.w)/2;
+      b.pos.forEach((p,i)=>out.items.push({o:b.g.items[i],x:ox+p[0],y:base+p[1]}));
+      out.tags.push({ts:b.g.tag,cx:x+b.tw/2,y:base+40,red:b.g.red});
+      const last=rI===rows.length-1&&bI===r.b.length-1;
+      if(!last)out.plus.push({x:x+b.tw+GAP/2,y:base+48});
+      x+=b.tw+GAP});
+    y=base+64});
+  if(!rows.length){out.shelves.push({x0:x0+10,x1:x1-10,y:y0+96});y=y0+150;out.emptyY=y0+60}
+  out.bottom=y;return out;
+}
+function tagMarkup(ts,cx,y,red,hide){
+  const inner=hide||ts==null?'?':ts.map(t=>t.k==='c'?String(t.n):t.k==='b'?`${t.n===1?'':t.n}<tspan class="tx">x</tspan>`:t.xx?'<tspan class="tx">x</tspan> × <tspan class="tx">x</tspan>':`${t.n===1?'':t.n}<tspan class="tx">x</tspan>²`).join(' + ');
+  const w=hide||ts==null?46:tagW(ts);
+  return `<g class="tag${red?' reduced':''}"><path d="M${cx-14} ${y-28} L${cx} ${y-38} L${cx+14} ${y-28}" stroke="#8a6440" stroke-width="2" fill="none"/><rect x="${cx-w/2}" y="${y-28}" width="${w}" height="38" rx="7"/><text x="${cx}" y="${y-2}" text-anchor="middle">${inner}</text></g>`;
+}
+function awning(W){
+  let s='';const n=Math.ceil(W/40);
+  for(let i=0;i<n;i++){const x=i*40,f=i%2?'#1d3466':'#2c4c94';
+    s+=`<rect x="${x}" y="0" width="40" height="30" fill="${f}"/><path d="M${x} 30 a20 16 0 0 0 40 0 z" fill="${f}"/>`}
+  s+=`<rect x="0" y="0" width="${W}" height="4" fill="#c8a84b" opacity=".8"/>`;
+  let d=`M0 52`;for(let x=0;x<W;x+=60)d+=` Q${x+30} 64 ${x+60} 52`;
+  s+=`<path d="${d}" stroke="#c8a84b" stroke-width="1" fill="none" opacity=".45"/>`;
+  const cols=['#f3dc8e','#e8c766','#c8a84b','#e8c766','#f3dc8e'];
+  for(let x=30,i=0;x<W;x+=60,i++)s+=`<circle class="bulb" style="animation-delay:${(i%5)*.45}s" cx="${x}" cy="59" r="4.5" fill="${cols[i%5]}" stroke="#8a6a1c" stroke-width=".6"/><circle cx="${x}" cy="59" r="13" fill="url(#ss-glow)"/>`;
+  const sw=W<600?200:230;
+  s+=`<g transform="translate(${W/2-sw/2} 8)"><rect width="${sw}" height="34" rx="9" fill="url(#ss-sign)" stroke="#8a6a1c" stroke-width="1.5"/><circle cx="12" cy="17" r="3" fill="#8a6a1c"/><circle cx="${sw-12}" cy="17" r="3" fill="#8a6a1c"/><text class="signt" x="${sw/2}" y="23" text-anchor="middle"${W<600?' style="font-size:14px"':''}>SACS À SURPRISE</text></g>`;
+  return s;
+}
+
+/* =============== scène (réconciliation par identifiant) =============== */
+const svg=$('scene'),objsG=$('objs'),live=new Map();
+let OID=0;const mk=k=>({id:++OID,k});
+let SC={groups:[],A:null,B:null,open:null,ghost:false,hideTags:false,empty:''};
+let Wsc=960;
+function sceneW(){return $('stage').clientWidth<600?480:720}
+function groupsFromTerms(ts){return ts.map(t=>({k:t.k,tag:[t],items:Array.from({length:t.n},()=>mk(t.k))}))}
+function rangeGroups(groups,reduced){const out=[];for(const k of 'abc'){const gs=groups.filter(g=>g.k===k);if(!gs.length)continue;
+  const items=gs.flatMap(g=>g.items),tags=gs.flatMap(g=>g.tag);out.push({k,items,tag:reduced?[{k,n:items.length}]:tags,red:reduced})}return out}
+function clearScene(){objsG.innerHTML='';live.clear()}
+function draw(){
+  if($('stage').hidden)return;
+  Wsc=sceneW();const W=Wsc;let L,bgx='';
+  if(SC.A){
+    if(W>=700){const a=flow(SC.A,0,W/2,TOP+34),b=flow(SC.B,W/2,W,TOP+34);
+      L={items:[...a.items,...b.items],tags:[...a.tags,...b.tags],plus:[...a.plus,...b.plus],shelves:[...a.shelves,...b.shelves],bottom:Math.max(a.bottom,b.bottom)};
+      bgx+=`<line class="sep" x1="${W/2}" y1="${TOP+10}" x2="${W/2}" y2="${L.bottom-6}"/>`+badge('A',26,TOP+22)+badge('B',W/2+26,TOP+22);
+    }else{const a=flow(SC.A,0,W,TOP+34);const b=flow(SC.B,0,W,a.bottom+40);
+      L={items:[...a.items,...b.items],tags:[...a.tags,...b.tags],plus:[...a.plus,...b.plus],shelves:[...a.shelves,...b.shelves],bottom:b.bottom};
+      bgx+=badge('A',26,TOP+22)+`<line class="sep" x1="16" y1="${a.bottom+8}" x2="${W-16}" y2="${a.bottom+8}"/>`+badge('B',26,a.bottom+28);}
+  }else{L=flow(SC.groups,0,W,TOP+6);if(L.emptyY)bgx+=`<text class="empty" x="${W/2}" y="${L.emptyY+20}" text-anchor="middle">${SC.empty||''}</text>`}
+  const H=Math.round(L.bottom+10);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  let bg=awning(W)+bgx;
+  for(const s of L.shelves)bg+=`<rect x="${s.x0}" y="${s.y}" width="${s.x1-s.x0}" height="12" rx="3" fill="url(#ss-shelf)"/><rect x="${s.x0+6}" y="${s.y+12}" width="${s.x1-s.x0-12}" height="4" fill="#000" opacity=".12"/>`;
+  $('bg').innerHTML=bg;
+  let tg='';for(const t of L.tags)tg+=tagMarkup(t.ts,t.cx,t.y,t.red,SC.hideTags);
+  for(const p of L.plus)tg+=`<text class="plus" x="${p.x}" y="${p.y-8}" text-anchor="middle">+</text>`;
+  $('tags').innerHTML=tg;
+  // ajuste la largeur des ardoises au texte réel
+  $('tags').querySelectorAll('.tag').forEach(g=>{const t=g.querySelector('text'),r=g.querySelector('rect');try{const bb=t.getBBox();const w=Math.max(46,bb.width+26);r.setAttribute('x',bb.x+bb.width/2-w/2);r.setAttribute('width',w)}catch(e){}});
+  svg.classList.toggle('ghost',SC.ghost);
+  const seen=new Set();
+  for(const it of L.items){const id=it.o.id;seen.add(id);let r=live.get(id);const sig=it.o.k+'|'+(it.o.k==='c'?'':SC.open??'');
+    const tr=`translate(${it.x}px,${it.y}px)`;
+    if(!r){const el=document.createElementNS(NS,'g');el.setAttribute('class','obj');el.dataset.id=id;el.dataset.k=it.o.k;el.style.transform=tr;
+      const inner=document.createElementNS(NS,'g');inner.setAttribute('class','inner pop');inner.innerHTML=objSVG(it.o.k,it.o.k==='c'?null:SC.open);
+      inner.addEventListener('animationend',()=>inner.classList.remove('pop','wig','opn'));
+      el.appendChild(inner);objsG.appendChild(el);r={el,inner,sig};live.set(id,r);
+    }else{if(r.el.style.transform!==tr)r.el.style.transform=tr;
+      if(r.sig!==sig){r.inner.innerHTML=objSVG(it.o.k,SC.open);r.sig=sig;r.inner.classList.remove('opn','pop','wig');void r.inner.getBoundingClientRect();r.inner.classList.add('opn')}}
+  }
+  for(const [id,r] of live)if(!seen.has(id)){live.delete(id);r.inner.classList.remove('pop');r.inner.classList.add('out');setTimeout(()=>r.el.remove(),reduceM?0:260)}
+}
+function badge(l,x,y){return `<g class="badge"><circle cx="${x}" cy="${y}" r="15"/><text x="${x}" y="${y+5.5}" text-anchor="middle">${l}</text></g>`}
+function wiggle(kinds){for(const [id,r] of live){const g=r.el;const k=[...SC.groups,...(SC.A||[]),...(SC.B||[])].find(gr=>gr.items.some(o=>o.id===id));
+  if(k&&kinds.includes(k.k)){r.inner.classList.remove('wig','pop','opn');void r.inner.getBoundingClientRect();r.inner.classList.add('wig')}}}
+function miniSVG(p){
+  let id=0;const groups=canon(p).map(t=>({k:t.k,tag:[t],items:Array.from({length:t.n},()=>({id:'m'+(id++),k:t.k}))}));
+  const W=560,L=flow(groups,0,W,6);let s='';
+  for(const sh of L.shelves)s+=`<rect x="${sh.x0}" y="${sh.y}" width="${sh.x1-sh.x0}" height="12" rx="3" fill="url(#ss-shelf)"/>`;
+  for(const it of L.items)s+=`<g transform="translate(${it.x} ${it.y})">${objSVG(it.o.k,null)}</g>`;
+  for(const t of L.tags)s+=tagMarkup(t.ts,t.cx,t.y,false,false);
+  for(const pl of L.plus)s+=`<text class="plus" x="${pl.x}" y="${pl.y-8}" text-anchor="middle">+</text>`;
+  return `<svg class="mini" viewBox="0 0 ${W} ${Math.round(L.bottom)}" aria-hidden="true">${s}</svg>`;
+}
+
+/* =============== son =============== */
+let actx=null,snd=true;try{snd=localStorage.getItem('sigma-fanfare')!=='0'}catch(e){}
+function ac(){if(!actx){try{actx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(actx.state==='suspended')actx.resume();return actx}
+function tone(f,d,v,type='sine',w=0){const a=ac();if(!a)return;const t=a.currentTime+w,o=a.createOscillator(),g=a.createGain();
+  o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+d);
+  o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)}
+const sPop=()=>{if(snd){tone(660,.12,.06,'triangle');tone(990,.08,.03,'sine',.03)}};
+const sOff=()=>{if(snd)tone(440,.12,.05,'triangle')};
+const sOpen=()=>{if(snd)[2093,2637,2349,3136,2794].forEach((f,i)=>tone(f,.09,.03,'triangle',i*.05))};
+const sSoft=()=>{if(snd){tone(392,.22,.05,'sine');tone(330,.3,.05,'sine',.12)}};
+const sWin=()=>{if(snd)[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,.45,.07,'triangle',i*.11))};
+
+/* =============== état =============== */
+let lvl=0,run=[],Q=null,tries=0,solved=false,own=false,hints=0;
+// run : une case par question de la partie en cours (true = réussie du premier coup)
+const resetRun=()=>{run=[]};
+function starsOf(i){try{const g=SigmaKit.passport().games[(window.PiNiveaux&&PiNiveaux.cle)||'sacs-surprise'];return g&&g.levels[i+1]||0}catch(e){return 0}}
+let pools={a:[],b:[],c:[]},bq=P(),ranged=false,tried=[],ownState=null;
+const ZONES=['z-opts','z-build','z-open','z-xs','z-trap','z-own','z-pad'];
+function zones(...on){for(const z of ZONES)$(z).hidden=!on.includes(z)}
+const say=t=>{$('msg').innerHTML=t};
+const setEq=h=>{$('eq').innerHTML=h};
+let copyLines=[];
+const setCopy=a=>{copyLines=a;$('log').innerHTML=a.join('')};
+const addCopy=l=>{copyLines.push(l);$('log').innerHTML=copyLines.join('')};
+function dots(){$('dots').innerHTML=own?'<em>Expression personnelle</em>':Array.from({length:PER},(_,i)=>`<span class="${i<run.length?(run[i]?'g':'r'):i===run.length?'c':''}"></span>`).join('')+`<em>${run.length} / ${PER}</em>`}
+const MAKI=m=>window.SigmaKit?SigmaKit.maki(m):'';
+function fbKo(title,html,mini){const f=$('fb');f.innerHTML=`<div class="fbm"><span class="mk">${MAKI('pense')}</span><div><b class="t">${title}</b>${html}${mini||''}</div></div>`;f.hidden=false;sSoft()}
+const KOT=['Pas tout à fait…','Presque !','Regardons ensemble','Bonne tentative !'];
+
+/* ---------- nouvelle question ---------- */
+function newQ(){
+  own=false;if(run.length>=PER)resetRun();Q=genQ(lvl,run.length);tries=0;hints=0;solved=false;ranged=false;tried=[];
+  $('fb').hidden=true;$('win').hidden=true;$('ans').value='';$('prev').innerHTML='';
+  clearScene();svg.classList.remove('pick');
+  SC={groups:[],A:null,B:null,open:null,ghost:!!LV[lvl].fade,hideTags:false,empty:''};
+  const ty=Q.type;
+  if(ty==='trad'){
+    SC.groups=groupsFromTerms(canon(Q.p));SC.hideTags=true;
+    setEq(`Ce comptoir s'écrit : <span class="slot">?</span>`);
+    say('Touche l\'étiquette qui décrit exactement ce qui est posé.');
+    $('z-opts').innerHTML=Q.opts.map((o,i)=>`<button class="opt" type="button" data-i="${i}">${pTxt(o.p)}</button>`).join('');
+    zones('z-opts');setCopy([`<div class="opl">J'observe le comptoir…</div>`]);
+  }else if(ty==='build'){
+    pools={a:[],b:[],c:[]};syncBuild();svg.classList.add('pick');
+    setEq(`<small>Pose sur le comptoir :</small>${eTxt(Q.ts)}`);
+    say('Ajoute des objets avec les boutons + et −.');
+    buildSteps(true);zones('z-build');$('rangeb').hidden=true;
+    setCopy([`<div class="orig">À poser : ${eTxt(Q.ts)}</div>`]);
+  }else if(ty==='calc'){
+    SC.groups=groupsFromTerms(Q.ts);
+    setEq(`<small>${LV[lvl].fade||LV[lvl].hide?'Calcule':'Combien de billes en tout ?'}</small>${eTxt(Q.ts)} pour ${X} = ${Q.v}`);
+    const hasA=Q.p.a>0;
+    say(LV[lvl].fade||LV[lvl].hide?`Remplace ${X} par ${Q.v}, puis calcule.`:`Dans chaque sac, il y a ${Q.v} billes${hasA?` ; une caisse carrée contient ${Q.v} rangées de ${Q.v} billes`:''}.`);
+    padMode('num');if(lvl===2){zones('z-open','z-pad');$('openb').disabled=false}else zones('z-pad');
+    setCopy([`<div class="orig">${eTxt(Q.ts)} pour ${X} = ${Q.v}</div>`]);
+  }else if(ty==='reduce'){
+    SC.groups=groupsFromTerms(Q.ts);
+    if(lvl===3){
+      setEq(`<small>Réduis : écris le plus simplement possible</small>${eTxt(Q.ts)}`);
+      say('Range par familles si tu veux, puis compose ta réponse.');
+      buildSteps(false);zones('z-build');$('rangeb').hidden=false;$('rangeb').disabled=false;$('rangeb').textContent='Ranger par familles';
+    }else{
+      setEq(`<small>Réduis : écris le plus simplement possible</small>${eTxt(Q.ts)}`);
+      say('Écris ta réponse avec le clavier, puis valide.');
+      padMode('expr');zones('z-pad');
+    }
+    setCopy([`<div class="orig">${eTxt(Q.ts)}</div>`]);
+  }else if(ty==='trap'){
+    SC.A=groupsFromTerms(Q.A);SC.B=groupsFromTerms(Q.B);
+    setEq(`A = ${eTxt(Q.A)}<span style="color:var(--mut);font-weight:600"> et </span>B = ${eTxt(Q.B)}`);
+    say(`Ouvre les sacs avec plusieurs valeurs de ${X}, puis réponds : A et B ont-elles toujours autant de billes ?`);
+    xChips(6);zones('z-xs','z-trap');$('cnt').innerHTML='';
+    $('z-trap').querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('no','yes')});
+    setCopy([`<div class="orig">A = ${eTxt(Q.A)}</div>`,`<div class="orig">B = ${eTxt(Q.B)}</div>`]);
+  }
+  draw();dots();renderLvName();
+}
+
+/* ---------- niveau 1 : étiquettes ---------- */
+$('z-opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||solved||b.disabled)return;
+  const o=Q.opts[+b.dataset.i],p=Q.p;
+  if(same(o.p,p)){b.classList.add('yes');
+    $('z-opts').querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    SC.hideTags=false;draw();
+    setEq(`Ce comptoir s'écrit : ${pTxt(p)}`);
+    const ls=canon(p).map(t=>`<div class="opl">${nm(t.k,t.n)} → ${tTxt(t)}${t.k==='b'&&t.n===1?' <small>(on n\'écrit pas 1x)</small>':''}${t.k==='a'&&t.n===1?' <small>(on n\'écrit pas 1x²)</small>':''}</div>`);
+    setCopy([`<div class="opl">Sur le comptoir : ${describe(p)}</div>`,...ls,`<div class="res fin">Donc : ${pTxt(p)}</div>`]);
+    win(`Une famille d'objets = un terme : ${pTxt(p)}.`);
+  }else{b.classList.add('no');b.disabled=true;tries++;
+    const q=o.p;const tips={mix:`Des objets différents ne s'additionnent pas : on ne peut pas transformer des billes${p.a?' ou des caisses':''} en sacs.`,
+      mixnum:`Un sac n'est pas une bille : un sac peut contenir beaucoup de billes. On ne peut pas les compter ensemble.`,
+      swap:`Le nombre collé à ${X} compte les sacs ; le nombre tout seul compte les billes.`,
+      sq:`${X}², c'est une caisse carrée (${X} × ${X}), pas deux sacs.`,
+      sq2:`Deux sacs, c'est ${X} + ${X} = 2${X}. ${X}², c'est une caisse carrée ${X} × ${X}.`,
+      plus:`${pTxt(p)}, ce sont ${describe(p)}. ${pTxt(q)}, c'est un sac et des billes.`,
+      plus2:`${pTxt(q)} voudrait dire ${describe(q)}. Ici il n'y a qu'un seul sac : on écrit ${X}.`,
+      sq3:`Un seul sac s'écrit ${X}. ${X}², c'est une caisse carrée ${X} × ${X}.`,
+      off:`Recompte chaque famille d'objets, une par une.`};
+    fbKo(pick(KOT),`<p>L'étiquette « ${pTxt(q)} » décrirait ce comptoir-là : ${describe(q)}.</p><p>${tips[o.why]||tips.off}</p>`,miniSVG(q));
+    say('Compare les deux comptoirs, puis choisis une autre étiquette.');
+  }
+});
+
+/* ---------- constructeur (niveaux 2 et 4) ---------- */
+const STLAB={a:`Caisses ${X}²`,b:`Sacs ${X}`,c:'Billes'};
+const ICV={a:'-4 -90 94 94',b:'-2 -68 58 70',c:'-1 -25 26 26'};
+const ICI={a:'ic-caisse',b:'ic-sac',c:'ic-bille'};
+let buildScene=true;
+function buildSteps(scene){buildScene=scene;bq=P();
+  $('steps').innerHTML=['b','c','a'].map(k=>`<div class="stp"><div class="lab"><svg viewBox="${ICV[k]}" aria-hidden="true"><use href="#${ICI[k]}"/></svg><span>${STLAB[k]}</span></div>
+<div class="ctr"><button type="button" data-k="${k}" data-d="-1" aria-label="Enlever : ${STLAB[k].replace(/<[^>]+>/g,'')}">−</button><output id="o-${k}">0</output><button type="button" data-k="${k}" data-d="1" aria-label="Ajouter : ${STLAB[k].replace(/<[^>]+>/g,'')}">+</button></div></div>`).join('');
+  $('bval').disabled=false;liveExp();}
+function liveExp(){
+  for(const k of 'abc'){$('o-'+k).textContent=bq[k];
+    $('steps').querySelector(`[data-k="${k}"][data-d="-1"]`).disabled=solved||bq[k]<=0;
+    $('steps').querySelector(`[data-k="${k}"][data-d="1"]`).disabled=solved||bq[k]>=LIM[k];}
+  $('liveexp').innerHTML=(buildScene?'Ton comptoir s\'écrit : ':'Ta réponse : ')+`<b>${isEmpty(bq)?'<span style="color:var(--mut)">rien pour l\'instant</span>':pTxt(bq)}</b>`;
+}
+function syncBuild(){bq=P(pools.a.length,pools.b.length,pools.c.length);
+  SC.groups=canon(bq).map(t=>({k:t.k,tag:[t],items:pools[t.k]}));SC.empty='Comptoir vide : ajoute des objets avec les boutons.';}
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||solved)return;
+  const k=b.dataset.k,d=+b.dataset.d;
+  if(buildScene){if(d>0){pools[k].push(mk(k));sPop()}else{pools[k].pop();sOff()}syncBuild();draw()}
+  else{bq[k]=Math.max(0,Math.min(LIM[k],bq[k]+d));d>0?sPop():sOff()}
+  liveExp();$('fb').hidden=true;
+});
+objsG.addEventListener('click',e=>{if(!Q||Q.type!=='build'||solved||own)return;const el=e.target.closest('.obj');if(!el)return;
+  const id=+el.dataset.id;for(const k of 'abc'){const i=pools[k].findIndex(o=>o.id===id);if(i>=0){pools[k].splice(i,1);sOff();syncBuild();draw();liveExp();return}}});
+$('rangeb').onclick=()=>{if(solved)return;ranged=!ranged;
+  if(ranged){SC.groups=rangeGroups(SC.groups,false);$('rangeb').textContent='Défaire le rangement';
+    const rg=regroupLine(Q.ts);if(copyLines.length<2&&rg!==eTxt(Q.ts))addCopy(`<div class="opl">= ${rg}</div>`);}
+  else{const pool={a:[],b:[],c:[]};for(const g of SC.groups)pool[g.k].push(...g.items);
+    SC.groups=Q.ts.map(t=>({k:t.k,tag:[t],items:pool[t.k].splice(0,t.n)}));
+    $('rangeb').textContent='Ranger par familles';}
+  draw();sPop();};
+$('bval').onclick=()=>{if(solved)return;
+  if(Q.type==='build'){
+    const p=Q.p,q=bq;
+    if(same(p,q)){
+      SC.groups.forEach(g=>g.red=true);draw();
+      const ls=[`<div class="orig">À poser : ${eTxt(Q.ts)}</div>`,`<div class="opl">J'ai posé : ${describe(p)}</div>`];
+      if(!isReduced(Q.ts))ls.push(`<div class="res fin">Donc ${eTxt(Q.ts)} = ${pTxt(p)}</div>`);else ls.push(`<div class="res fin">${pTxt(p)} ✓</div>`);
+      setCopy(ls);win(isReduced(Q.ts)?`Le comptoir correspond exactement à ${pTxt(p)}.`:`Tu as posé ${describe(p)} : ${eTxt(Q.ts)} = ${pTxt(p)}.`);
+      return;}
+    if(isEmpty(q)){fbKo('Le comptoir est vide',`<p>Ajoute des objets avec les boutons +.</p>`);return}
+    tries++;
+    const ls=[];const bad=[];
+    for(const k of 'abc')if(p[k]!==q[k]){bad.push(k);ls.push(`${NAME[k][1][0].toUpperCase()+NAME[k][1].slice(1)} : tu en as posé ${q[k]}, l'expression en demande ${p[k]}.`)}
+    let tip='';
+    const ones=Q.ts.filter(t=>t.k==='b'&&t.n===1).length;
+    if(p.a>q.a&&q.b>p.b)tip=`${X}² n'est pas deux sacs : c'est une caisse carrée ${X} × ${X}.`;
+    else if(q.a>p.a&&p.b>q.b)tip=`${X} + ${X}, ce sont deux sacs (2${X}). La caisse carrée ${X}², c'est ${X} × ${X}.`;
+    else if(p.b===1&&q.b===0)tip=`${X} tout seul, c'est un sac : ${X} = 1${X}.`;
+    else if(ones&&q.b===p.b-ones)tip=`N'oublie pas les ${X} tout seuls : chacun compte pour un sac (${X} = 1${X}).`;
+    else if(p.b>=2&&q.b===1&&q.c===p.c+p.b)tip=`${p.b}${X}, c'est ${p.b} × ${X} : ${p.b} sacs, pas un sac et ${p.b} billes.`;
+    else if(p.c&&q.b===p.b+p.c&&!q.c)tip=`Le nombre tout seul compte des billes, pas des sacs.`;
+    else tip=`Lis l'expression terme par terme : chaque terme dit combien d'objets d'une même famille il faut poser.`;
+    wiggle(bad);
+    fbKo(pick(KOT),`<p>${ls.join('<br>')}</p><p>${tip}</p>`);
+    say('Corrige le comptoir, puis valide à nouveau.');
+  }else if(Q.type==='reduce'){
+    checkReduce(bq,{fromBuilder:true});
+  }
+};
+
+/* ---------- réduction : analyse des réponses ---------- */
+function redTip(ts,q){
+  const p=poly(ts),tot=p.a+p.b+p.c;
+  if(fams(p)>=2&&fams(q)===1&&q.a+q.b+q.c===tot){const fs=[p.a&&'des caisses',p.b&&'des sacs',p.c&&'des billes'].filter(Boolean);return `Des objets différents ne s'additionnent pas : ${fs.slice(0,-1).join(', ')} et ${fs[fs.length-1]} ne s'empilent pas ensemble. ${pTxt(q)} voudrait dire ${describe(q)}.`}
+  if(q.a>p.a)return `${X} + ${X}, ce sont deux sacs : 2${X}. ${X}² = ${X} × ${X} n'apparaît que si l'on multiplie ${X} par ${X}.`;
+  if(q.a<p.a&&q.b>p.b)return `${X}² (une caisse carrée) et ${X} (un sac) ne sont pas de la même famille : on ne les regroupe pas.`;
+  const o1=ts.filter(t=>t.k==='b'&&t.n===1).length,o2=ts.filter(t=>t.k==='a'&&t.n===1).length;
+  if(o1&&q.b===p.b-o1&&q.a===p.a&&q.c===p.c)return `${X} tout seul compte pour un sac : ${X} = 1${X}. Ne l'oublie pas dans ton compte !`;
+  if(o2&&q.a===p.a-o2&&q.b===p.b&&q.c===p.c)return `${X}² tout seul compte pour une caisse : ${X}² = 1${X}².`;
+  const bad=[...'abc'].filter(k=>p[k]!==q[k]);
+  return `Vérifie ${bad.map(k=>FAM[k]).join(' et ')} : regroupe-les et compte-les à part.`;
+}
+// regroupement par familles (x², puis x, puis nombres) ; parenthèses seulement si une famille a au moins deux termes
+function regroupLine(ts){const out=[];for(const k of 'abc'){const f=ts.filter(t=>t.k===k);if(!f.length)continue;
+  out.push(f.length>1?'('+eTxt(f)+')':tTxt(f[0]))}return out.join(' + ')}
+function checkReduce(q,o={}){
+  const p=Q.p,ts=Q.ts;
+  if(isEmpty(q)){fbKo('Ta réponse est vide',`<p>${o.fromBuilder?'Compose ta réponse avec les boutons +.':'Écris une expression avec le clavier.'}</p>`);return}
+  if(same(p,q)&&!o.notReduced&&!o.one&&!o.zero){
+    SC.groups=rangeGroups(SC.groups,true);
+    draw();
+    const lines=[`<div class="orig">${eTxt(ts)}</div>`];
+    const rg=regroupLine(ts);
+    if(!isReduced(ts)){if(rg!==eTxt(ts))lines.push(`<div class="opl">= ${rg}</div>`);lines.push(`<div class="res fin">= ${pTxt(p)}</div>`)}
+    else lines.push(`<div class="res fin">Déjà réduite : on ne peut rien regrouper.</div>`);
+    const v=ri(2,5);
+    lines.push(`<div class="ver"><b>Vérification avec ${X} = ${v}</b><br>${eTxt(ts)} = ${substTxt(ts,v)} = ${val(p,v)}<br>${pTxt(p)} = ${substTxt(canon(p),v)} = ${val(p,v)}<br>Même résultat ✓</div>`);
+    setCopy(lines);
+    let extra='';if(o.order)extra=` On écrit souvent ${pTxt(p)} (les ${X}² d'abord, puis les ${X}, puis le nombre), mais ton ordre est juste aussi.`;
+    win((isReduced(ts)?`${pTxt(p)} ne se réduit pas : des familles différentes restent séparées.`:`${eTxt(ts)} = ${pTxt(p)}.`)+extra);
+    return;
+  }
+  tries++;
+  if(same(p,q)){
+    if(o.zero){fbKo('Presque !',`<p>Un terme avec 0 devant vaut 0 : on ne l'écrit pas.</p>`);return}
+    if(o.one){fbKo('Presque !',`<p>C'est juste, mais on n'écrit jamais le 1 devant la lettre : 1${X} s'écrit ${X}, et 1${X}² s'écrit ${X}². Corrige et valide.</p>`);return}
+    fbKo('Presque !',`<p>Ton expression est égale, mais pas encore la plus simple : il reste des termes de la même famille à regrouper.</p>`);return;
+  }
+  const tip=redTip(ts,q);
+  const extra=tries>=2?`<p><b>Coup de pouce :</b> ${eTxt(ts)} = ${regroupLine(ts)}</p>`:'';
+  fbKo(pick(KOT),`<p>${tip}</p>${extra}`,lvl<=3?miniSVG(q):'');
+  if(lvl<6)wiggle([...'abc'].filter(k=>p[k]!==q[k]));
+  say(lvl===3?'Compare avec le comptoir rangé, puis corrige ta réponse.':'Corrige ta réponse, puis valide à nouveau.');
+}
+
+/* ---------- ouvrir les sacs (niveau 3) ---------- */
+$('openb').onclick=()=>{if(SC.open!=null)return;SC.open=Q.v;draw();sOpen();$('openb').disabled=true;
+  addCopy(`<div class="opl">= ${calcSteps(Q.ts,Q.v)[0]}</div>`);
+  say(`Les sacs sont ouverts : compte toutes les billes. ${Q.p.a?`Dans une caisse : ${Q.v} rangées de ${Q.v} billes.`:''}`);};
+
+/* ---------- clavier ---------- */
+let padKind='num';
+function padMode(kind){padKind=kind;
+  const keys=['7','8','9','⌫','4','5','6','x','1','2','3','x²','0','+','OK'];
+  $('pad').innerHTML=keys.map(k=>{const isV=k==='x'||k==='x²';const dis=kind==='num'&&(isV||k==='+');
+    return `<button type="button" data-k="${k}" class="${isV?'vk':''}${k==='OK'?' ok':''}"${dis?' disabled':''} aria-label="${k==='⌫'?'Effacer':k==='OK'?'Valider':k}">${k==='OK'?'Valider':k}</button>`}).join('');
+  $('ans').placeholder=kind==='num'?'nombre de billes ?':'ta réponse';$('hintb').disabled=false;$('ans').disabled=false;
+}
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||solved)return;const k=b.dataset.k,a=$('ans');
+  if(k==='OK'){validatePad();return}
+  if(k==='⌫'){const v=a.value;a.value=v.endsWith('x²')?v.slice(0,-2):v.endsWith(' + ')?v.slice(0,-3):v.slice(0,-1)}
+  else if(k==='+')a.value=a.value.replace(/\s+$/,'')+' + ';
+  else a.value+=k;
+  preview();});
+function preview(){const s=$('ans').value;
+  if(!s.trim()){$('prev').innerHTML='';return}
+  if(padKind==='num'){$('prev').innerHTML='';return}
+  const r=parseExpr(s);$('prev').innerHTML=r.ok?`Tu as écrit : <b>${eTxt(r.ts)}</b>`:'';
+}
+$('ans').addEventListener('input',()=>{const a=$('ans');let v=a.value.replace(/X/g,'x').replace(/\^2/g,'²');
+  v=padKind==='num'?v.replace(/[^0-9]/g,''):v.replace(/[^0-9x²+\s−\-×*]/g,'');if(v!==a.value)a.value=v;preview()});
+$('ansf').addEventListener('submit',e=>{e.preventDefault();validatePad()});
+function parseExpr(s){
+  const t=s.replace(/\s+/g,'').replace(/X/g,'x').replace(/\^2/g,'²').replace(/[−–]/g,'-').replace(/\*/g,'×');
+  if(!t)return {ok:false,err:'Écris une expression.'};
+  if(t.includes('-'))return {ok:false,err:'Ici, toutes les expressions s\'écrivent avec des + : pas de signe −.'};
+  const parts=t.split('+');if(parts.some(x=>!x))return {ok:false,err:'Il manque un terme avant ou après un signe +.'};
+  const ts=[];let one=false,zero=false;
+  for(const q of parts){
+    if(/^\d+×x$/.test(q))return {ok:false,err:`Écris ${q.replace('×x','')}${X} plutôt que ${q.replace('×x',' × ')}${X} : on ne met pas de × devant la lettre.`};
+    const m=q.match(/^(\d*)(x×x|x²|x)?$/);
+    if(!m||(!m[1]&&!m[2]))return {ok:false,err:`Je ne comprends pas « ${q} ». Utilise les chiffres, ${X}, ${X}² et +.`};
+    if(m[1].length>1&&m[1][0]==='0')return {ok:false,err:'Un nombre ne commence pas par 0.'};
+    if(!m[2]){const n=parseInt(m[1],10);if(n===0)zero=true;else ts.push(T('c',n));continue}
+    if(m[2]==='x×x'&&m[1])return {ok:false,err:`Écris ${m[1]}${X}² plutôt que ${m[1]}${X} × ${X}.`};
+    const n=m[1]===''?1:parseInt(m[1],10);if(m[1]==='1')one=true;if(n===0){zero=true;continue}
+    ts.push(T(m[2]==='x'?'b':'a',n,m[2]==='x×x'));
+  }
+  if(!ts.length&&zero)return {ok:true,ts:[],zero:true,one};
+  return {ok:true,ts,one,zero};
+}
+function validatePad(){if(solved)return;const s=$('ans').value.trim();
+  if(Q.type==='calc'){
+    if(!/^\d+$/.test(s)){fbKo('Il me faut un nombre',`<p>Tape le nombre total de billes avec le clavier.</p>`);return}
+    const r=parseInt(s,10),ok=val(Q.p,Q.v);
+    if(r===ok){calcWin();return}
+    tries++;fbKo(pick(KOT),`<p>${calcTip(Q.ts,Q.v,r)}</p>${tries>=2?`<p><b>Coup de pouce :</b> ${eTxt(Q.ts)} = ${calcSteps(Q.ts,Q.v).slice(0,-1).join(' = ')}</p>`:''}`);
+    say('Corrige, puis valide à nouveau.');return;
+  }
+  const r=parseExpr(s);
+  if(!r.ok){fbKo('Je n\'arrive pas à lire ta réponse',`<p>${r.err}</p>`);return}
+  const q=poly(r.ts);
+  const red=isReduced(r.ts);
+  const canonOrder=red&&eTxt(r.ts,false)===pTxt(q,false);
+  checkReduce(q,{notReduced:!red,one:r.one,zero:r.zero,order:red&&!canonOrder});
+}
+function calcTip(ts,v,r){
+  const p=poly(ts),ok=val(p,v);
+  const cc=ts.reduce((s,t)=>s+(t.k==='c'?t.n:t.k==='b'?(t.n===1?v:Number(`${t.n}${v}`)):(t.n===1?v*v:t.n*v*v)),0);
+  const bt=ts.find(t=>t.k==='b'&&t.n>1);
+  if(bt&&cc===r&&cc!==ok)return `On dirait que tu as lu ${bt.n}${X} comme le nombre « ${bt.n}${v} ». Mais ${bt.n}${X} veut dire ${bt.n} × ${X} : ${bt.n} sacs de ${v} billes, soit ${bt.n} × ${v} = ${bt.n*v}.`;
+  const sp=ts.reduce((s,t)=>s+(t.k==='c'?t.n:t.k==='b'?(t.n===1?v:t.n+v):t.n*v*v),0);
+  if(bt&&sp===r&&sp!==ok)return `${bt.n}${X}, c'est ${bt.n} × ${X} (${bt.n} sacs de ${v} billes), pas ${bt.n} + ${X}.`;
+  const sq=ts.reduce((s,t)=>s+(t.k==='c'?t.n:t.k==='b'?t.n*v:t.n*2*v),0);
+  if(p.a&&sq===r&&sq!==ok)return `${X}² = ${X} × ${X} = ${v} × ${v} = ${v*v} : une caisse carrée de ${v} rangées de ${v} billes, et non 2 × ${v}.`;
+  if(p.c&&r===ok-p.c)return `Tu as compté les ${p.b?'sacs':'caisses'}, mais oublié ${nm('c',p.c)} posée${p.c>1?'s':''} à côté.`;
+  if(p.b===1&&ts.some(t=>t.k==='b'&&t.n===1)&&r===ok-v)return `N'oublie pas le sac ${X} tout seul : il contient lui aussi ${v} billes (${X} = 1${X}).`;
+  return `Tu as trouvé ${r}. Remplace chaque ${X} par ${v} : ${substTxt(ts,v)}, puis fais d'abord les multiplications${p.a?' (et les carrés)':''}, ensuite les additions.`;
+}
+function calcWin(){
+  const ts=Q.ts,v=Q.v,st=calcSteps(ts,v);
+  if(SC.open==null&&!LV[lvl].hide&&!LV[lvl].fade){SC.open=v;sOpen()}
+  draw();
+  const lines=[`<div class="orig">${eTxt(ts)} pour ${X} = ${v}</div>`];
+  st.forEach((s,i)=>lines.push(`<div class="${i===st.length-1?'res fin':'opl'}">= ${s}</div>`));
+  const parts=ts.map(t=>t.k==='c'?nm('c',t.n):t.k==='b'?`${nm('b',t.n)} de ${v} billes (${t.n*v})`:`${nm('a',t.n)} de ${v} × ${v} billes (${t.n*v*v})`);
+  lines.push(`<div class="ver"><b>Vérification en billes</b><br>${parts.join(' + ')} : ${val(Q.p,v)} billes ✓</div>`);
+  setCopy(lines);
+  win(`${eTxt(ts)} = ${val(Q.p,v)} quand ${X} = ${v}.`);
+}
+$('hintb').onclick=()=>{if(solved)return;hints++;
+  if(Q.type==='calc'){const st=calcSteps(Q.ts,Q.v);const h=st[Math.min(hints-1,Math.max(0,st.length-2))];
+    addCopy(`<div class="ver hint"><b>Indice</b> : ${eTxt(Q.ts)} = ${h}${hints>1&&st.length>2?' = …':''}</div>`);}
+  else{const rg=regroupLine(Q.ts);
+    addCopy(`<div class="ver hint"><b>Indice</b> : ${hints===1?`regroupe chaque famille : ${eTxt(Q.ts)} = ${rg}`:`chaque famille donne un seul terme ; ${X} tout seul compte pour 1${X}.`}</div>`);}
+  $('hintb').disabled=hints>=2;};
+
+/* ---------- pièges (niveau 5) ---------- */
+function xChips(max){$('xchips').innerHTML=`<span class="cl">Ouvrir avec ${X} =</span>`+Array.from({length:max},(_,i)=>`<button type="button" data-v="${i+1}">${i+1}</button>`).join('')+`<button type="button" data-v="0">Refermer</button>`}
+$('xchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.v;
+  $('xchips').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b&&v>0));
+  SC.open=v||null;draw();if(v)sOpen();
+  if(own){ownOpen(v);return}
+  if(!v){$('cnt').innerHTML='';return}
+  const a=val(Q.pA,v),bb=val(Q.pB,v);
+  $('cnt').innerHTML=`<span>A : <b>${a}</b> billes</span><span>B : <b>${bb}</b> billes</span>`;
+  if(!tried.includes(v)){tried.push(v);tried.sort((x,y)=>x-y);trapTable()}
+});
+function trapTable(){
+  const rows=tried.map(v=>{const a=val(Q.pA,v),b=val(Q.pB,v);return `<tr><td>${v}</td><td>${a}</td><td>${b}</td><td class="${a===b?'eq':'df'}">${a===b?'=':'≠'}</td></tr>`}).join('');
+  setCopy([`<div class="orig">A = ${eTxt(Q.A)}</div>`,`<div class="orig">B = ${eTxt(Q.B)}</div>`,`<table><tr><th>${X}</th><th>A</th><th>B</th><th></th></tr>${rows}</table>`]);
+}
+$('z-trap').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled||solved)return;
+  const say1=b.dataset.t==='1';
+  let expl;
+  if(Q.eq)expl=`A et B contiennent toutes les deux ${describe(Q.pA)} : ${eTxt(Q.A)} = ${eTxt(Q.B)} pour toutes les valeurs de ${X}.`;
+  else{let v0=1;while(val(Q.pA,v0)===val(Q.pB,v0))v0++;
+    const fa=substTxt(Q.A,v0),fb=substTxt(Q.B,v0),a=val(Q.pA,v0),bb=val(Q.pB,v0);
+    const coinc=[];for(let v=1;v<=9;v++)if(val(Q.pA,v)===val(Q.pB,v))coinc.push(v);
+    expl=`Pour ${X} = ${v0} : A = ${fa===String(a)?a:fa+' = '+a} et B = ${fb===String(bb)?bb:fb+' = '+bb}. Un seul exemple où les nombres diffèrent suffit : A et B ne sont pas toujours égales.`;
+    if(coinc.length)expl+=` <br>Attention au piège : pour ${X} = ${coinc.join(' et pour '+X+' = ')}, A et B ont autant de billes ! Un essai qui « marche » ne prouve pas que c'est toujours vrai.`;}
+  if(say1===Q.eq){b.classList.add('yes');$('z-trap').querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    if(Q.eq){SC.A=rangeGroups(SC.A,true);SC.B=rangeGroups(SC.B,true);draw()}
+    const base=tried.length?copyLines:[`<div class="orig">A = ${eTxt(Q.A)}</div>`,`<div class="orig">B = ${eTxt(Q.B)}</div>`];
+    setCopy([...base,`<div class="res fin">${Q.eq?`${eTxt(Q.A)} = ${eTxt(Q.B)} : toujours égales`:`${eTxt(Q.A)} et ${eTxt(Q.B)} : pas toujours égales`}</div>`,`<div class="ver">${expl}</div>`]);
+    win(Q.tip);
+  }else{b.classList.add('no');b.disabled=true;tries++;
+    fbKo(Q.eq?'En fait, si !':'Attention au piège !',`<p>${expl}</p><p>${Q.tip}</p>`);
+    $('z-trap').querySelectorAll('.opt').forEach(x=>{if(x!==b){x.disabled=false}});
+    say('Lis l\'explication, puis choisis l\'autre réponse.');}
+});
+
+/* ---------- réussite ---------- */
+function win(text){
+  solved=true;$('fb').hidden=true;sWin();
+  if(!own&&run.length<PER)run.push(tries===0);
+  const lvlDone=!own&&run.length>=PER,last=lvl>=LV.length-1;
+  $('winx').textContent=pick(['Bravo !','Exactement !','Bien vu !','Parfait !']);
+  $('winmk').innerHTML=MAKI(tries===0?'joie':'neutre');
+  $('winp').innerHTML=text;
+  $('next').textContent=lvlDone?(last?'Rejouer ce niveau':'Niveau suivant →'):'Question suivante →';
+  $('next').dataset.go=lvlDone?(last?'replay':'next'):'';
+  $('replay').hidden=!lvlDone||last;
+  $('win').hidden=false;
+  if(lvlDone&&window.SigmaKit){const L=lvl+1,sc=run.filter(Boolean).length;
+    setTimeout(()=>SigmaKit.levelComplete({level:L,score:sc,total:PER}).then(v=>{renderLv();
+      if(lvl+1!==L||own)return;if(v==='next')goNext();else if(v==='replay')replayLvl()}),reduceM?0:700);}
+  if(Q&&Q.type==='build'){svg.classList.remove('pick');liveExp()}
+  if(Q&&Q.type==='reduce'&&lvl===3){liveExp();$('rangeb').disabled=true}
+  $('bval').disabled=true;$('openb').disabled=true;$('hintb').disabled=true;
+  $('pad').querySelectorAll('button').forEach(b=>b.disabled=true);
+  dots();renderLv();say('');
+}
+function goNext(){if(lvl<LV.length-1)lvl++;resetRun();renderLv();newQ();top_()}
+function replayLvl(){resetRun();renderLv();newQ();top_()}
+function top_(){const t=$('stage').hidden?$('eq'):$('stage');t.scrollIntoView({block:'nearest',behavior:reduceM?'auto':'smooth'})}
+$('next').onclick=()=>{const g=$('next').dataset.go;if(g==='next')goNext();else if(g==='replay')replayLvl();else{renderLv();newQ();top_()}};
+$('replay').onclick=replayLvl;
+
+/* ---------- niveaux ---------- */
+function renderLvName(){$('lvname').textContent=own?'':`· niveau ${lvl+1}`}
+function renderLv(){
+  $('lv').innerHTML=LV.map((l,i)=>`<button type="button" data-l="${i}" aria-pressed="${i===lvl&&!own}">${l.t}${starsOf(i)?`<span class="ck" aria-label="${starsOf(i)} étoile${starsOf(i)>1?'s':''}">${'★'.repeat(starsOf(i))}</span>`:''}</button>`).join('')+
+    `<button type="button" class="snd" id="snd" aria-pressed="${snd}">♪ Bruitages : ${snd?'oui':'non'}</button>`;
+  $('lvdesc').textContent=own?'Expression personnelle : range-la par familles et ouvre les sacs avec la valeur de x de ton choix.':LV[lvl].d;
+  const hide=!!LV[lvl].hide&&!own,fade=!!LV[lvl].fade&&!own;
+  $('stage').hidden=hide;$('legend').hidden=hide;$('stage').classList.toggle('fade',fade);
+  renderLvName();
+}
+$('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='snd'){snd=!snd;try{localStorage.setItem('sigma-fanfare',snd?'1':'0')}catch(_){}renderLv();if(snd)sPop();return}
+  lvl=+b.dataset.l;own=false;mixOff=ri(0,1);resetRun();renderLv();newQ()});
+
+/* ---------- mon expression ---------- */
+$('ownf').addEventListener('submit',e=>{e.preventDefault();const w=$('ownw');
+  const r=parseExpr($('own').value);
+  if(!r.ok){w.innerHTML=r.err;return}
+  if(!r.ts.length){w.textContent='Écris au moins un terme non nul.';return}
+  const p=poly(r.ts);
+  if(r.ts.length>8||p.a>3||p.b>8||p.c>12||r.ts.some(t=>t.k==='b'&&t.n>7)){w.innerHTML=`Trop d'objets pour le comptoir : au plus 3 caisses, 8 sacs (7 par terme), 12 billes et 8 termes.`;return}
+  w.textContent='';own=true;solved=false;
+  Q={type:'own',ts:r.ts.map(t=>t.k==='a'&&t.xx?{...t}:{k:t.k,n:t.n}),p};ranged=false;
+  $('fb').hidden=true;$('win').hidden=true;clearScene();svg.classList.remove('pick');
+  SC={groups:groupsFromTerms(Q.ts),A:null,B:null,open:null,ghost:false,hideTags:false,empty:''};
+  renderLv();
+  setEq(eTxt(Q.ts));say(`Range les objets, ou ouvre les sacs avec une valeur de ${X}.`);
+  xChips(9);$('cnt').innerHTML='';zones('z-own','z-xs');$('ownrange').textContent='Ranger par familles';
+  ownState={tried:[]};ownCopy();draw();dots();
+  $('stage').scrollIntoView({block:'nearest',behavior:reduceM?'auto':'smooth'});
+});
+function ownCopy(){const ts=Q.ts,p=Q.p;const l=[`<div class="orig">${eTxt(ts)}</div>`];
+  if(isReduced(ts))l.push(`<div class="opl">Déjà réduite.</div>`);
+  else{const rg=regroupLine(ts);if(rg!==eTxt(ts))l.push(`<div class="opl">= ${rg}</div>`);l.push(`<div class="res">= ${pTxt(p)}</div>`)}
+  for(const v of ownState.tried){const st=calcSteps(ts,v);l.push(`<div class="opl">Pour ${X} = ${v} : ${eTxt(ts)} = ${st.join(' = ')}</div>`)}
+  setCopy(l)}
+function ownOpen(v){if(!v){$('cnt').innerHTML='';return}
+  $('cnt').innerHTML=`<span>Pour ${X} = ${v} : <b>${val(Q.p,v)}</b> billes</span>`;
+  if(!ownState.tried.includes(v)){ownState.tried.push(v);ownCopy()}}
+$('ownrange').onclick=()=>{if(!own)return;ranged=!ranged;
+  if(ranged){SC.groups=rangeGroups(SC.groups,true);$('ownrange').textContent='Défaire le rangement'}
+  else{const pool={a:[],b:[],c:[]};for(const g of SC.groups)pool[g.k].push(...g.items);SC.groups=Q.ts.map(t=>({k:t.k,tag:[t],items:pool[t.k].splice(0,t.n)}));$('ownrange').textContent='Ranger par familles'}
+  draw();sPop()};
+
+/* ---------- redimensionnement ---------- */
+let rz=0;addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>{if(sceneW()!==Wsc)draw()})});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>draw());
+
+/* =============== Épreuve finale (10 questions : 6 QCM, 4 textes à trous) =============== */
+const SAC=`Un sac contient ${X} billes (tous les sacs en contiennent autant).`;
+const CAISSE=`Une caisse carrée contient ${X} rangées de ${X} billes.`;
+function variants(ts){ // écritures acceptées d'une somme : tous les ordres, avec ² ou ^2
+  const strs=ts.map(t=>tTxt(t,false));
+  const perms=a=>a.length<=1?[a]:a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(r=>[x,...r]));
+  const out=new Set();for(const p of perms(strs)){const s=p.join(' + ');out.add(s);out.add(s.replace(/²/g,'^2'))}
+  return [...out];
+}
+const qcm=(level,prompt,good,bad,explain,chk)=>({type:'qcm',level,prompt,choices:[good,...bad],answer:0,explain,chk});
+const famTerms=p=>canon(p).map(t=>`${nm(t.k,t.n)} : ${tTxt(t)}`).join(' ; ');
+function fTrad(f){ // niveau 1 : collection → expression
+  let Qd;do Qd=genTrad();while(f&&!f(Qd.p));const p=Qd.p,bad=Qd.opts.filter(o=>!same(o.p,p)).map(o=>pTxt(o.p));
+  return qcm(1,`${SAC}${p.a?' '+CAISSE:''} Sur la table, il y a ${describe(p)}. Quelle expression donne le nombre total de billes ?`,
+    pTxt(p),bad,`On écrit un terme par famille d'objets (${famTerms(p)}), donc ${pTxt(p)} ; des objets différents ne s'additionnent pas.`,{kind:'trad',p:[p.a,p.b,p.c]});
+}
+function fDesc(avoid,f){ // niveau 2 : expression → collection
+  for(;;){const Qd=genTrad(),p=Qd.p;if(avoid&&same(p,avoid))continue;if(f&&!f(p))continue;
+    const bad=Qd.opts.filter(o=>!same(o.p,p)).map(o=>describe(o.p));
+    return qcm(2,`${SAC}${p.a?' '+CAISSE:''} Que faut-il poser sur la table pour représenter ${pTxt(p)} ?`,describe(p),bad,
+      `Chaque terme compte une famille d'objets : ${famTerms(p)}${p.b===1?` (on écrit ${X} et non 1${X})`:''}.`,{kind:'desc',src:pTxt(p,false)});}
+}
+function stepsTxt(ts,v){return `${eTxt(ts)} = ${calcSteps(ts,v).join(' = ')}`}
+function fCalcQ(){ // niveau 3 : substitution (QCM)
+  for(;;){const Qd=genCalc({sq:.35,vmax:9}),ts=Qd.ts,p=Qd.p,v=Qd.v,ok=val(p,v);
+    const cand=[];
+    const bt=ts.find(t=>t.k==='b'&&t.n>1);
+    if(bt)cand.push(val(p,v)-bt.n*v+Number(`${bt.n}${v}`)); // 3x lu comme « 3v »
+    if(bt)cand.push(val(p,v)-bt.n*v+bt.n+v);                 // 3x lu comme 3 + x
+    if(p.a)cand.push(ok-p.a*v*v+p.a*2*v);                    // x² confondu avec 2x
+    if(p.c)cand.push(ok-p.c);                                // billes isolées oubliées
+    cand.push(ok+v);
+    const bad=[...new Set(cand)].filter(n=>n>0&&n!==ok).slice(0,3);
+    if(bad.length<2)continue;
+    return qcm(3,`Calculer ${eTxt(ts)} pour ${X} = ${v}.`,String(ok),bad.map(String),
+      `On remplace chaque ${X} par ${v}, puis on fait les multiplications${p.a?' (et les carrés)':''} avant les additions : ${stepsTxt(ts,v)}.`,{kind:'value',src:eTxt(ts,false),x:v});}
+}
+function redDecoys(ts,p){
+  const c=[];const ones=ts.filter(t=>t.k==='b'&&t.n===1).length,bt=ts.filter(t=>t.k==='b').length;
+  if(fams(p)>=2)c.push(P(0,p.a+p.b+p.c,0));        // tout mélangé
+  if(ones)c.push(P(p.a,p.b-ones,p.c));               // oubli de 1x
+  if(bt>=2)c.push(P(p.a+p.b,0,p.c));                 // x + x → x²
+  if(p.c&&p.b)c.push(P(p.a,p.b+p.c,0));              // billes comptées comme des sacs
+  if(p.a&&p.b)c.push(P(0,2*p.a+p.b,p.c));            // x² confondu avec 2x
+  c.push(P(p.a,p.b+1,p.c));
+  const out=[];for(const q of c)if(!isEmpty(q)&&!same(q,p)&&!out.some(u=>same(u,q)))out.push(q);
+  return out.slice(0,3);
+}
+const redExplain=ts=>`On regroupe chaque famille : ${eTxt(ts)} = ${regroupLine(ts)} = ${pTxt(poly(ts))}.`;
+function fRedQ(level,o){ // niveaux 4 et 7 : forme réduite (QCM)
+  for(;;){const Qd=genRed(o),ts=Qd.ts,p=Qd.p;if(isReduced(ts))continue;
+    if(o.xx&&!ts.some(t=>t.xx))continue;
+    const bad=redDecoys(ts,p);if(bad.length<2)continue;
+    return qcm(level,`Quelle est la forme réduite de ${eTxt(ts)} ?`,pTxt(p),bad.map(q=>pTxt(q)),
+      redExplain(ts)+(ts.some(t=>t.xx)?` Rappel : ${X} × ${X} = ${X}².`:''),{kind:'reduce',src:eTxt(ts,false)});}
+}
+function fRedT(level,o,avoid){ // niveaux 4 et 6 : réduire (trou)
+  for(;;){const Qd=genRed(o),ts=Qd.ts,p=Qd.p;if(isReduced(ts)||(avoid&&same(p,avoid)))continue;
+    if(o.needA&&!p.a)continue;
+    const ans=variants(canon(p));
+    return {type:'trous',level,prompt:`Réduire l'expression : ${eTxt(ts)} = {0}`+(p.a?`<br><small style="font-weight:400;color:var(--mut)">Pour écrire ${X}², tape x² ou x^2.</small>`:''),blanks:[{answers:ans,size:Math.max(5,ans[0].length)}],
+      explain:redExplain(ts),chk:{kind:'reduce',src:eTxt(ts,false)},p};}
+}
+function fCalcT(){ // niveau 6 : substitution (trou)
+  const Qd=genCalc({sq:.6,maxA:2,vmax:6}),ts=Qd.ts,v=Qd.v,ok=val(Qd.p,v);
+  return {type:'trous',level:6,prompt:`Pour ${X} = ${v}, l'expression ${eTxt(ts)} vaut {0}.`,blanks:[{answers:[String(ok)],size:4}],
+    explain:`${stepsTxt(ts,v)}.`,chk:{kind:'value',src:eTxt(ts,false),x:v}};
+}
+const TQ={ // niveau 5 : pièges (QCM)
+  '3x':()=>{const n=ri(2,3),sum=Array(n).fill(X).join(' + ');
+    return qcm(5,`Pour toute valeur de ${X}, l'expression ${n}${X} est égale à :`,sum,[`${X} + ${n}`,n===2?`${X} × ${X}`:`${X} × ${X} × ${X}`],
+      `${n}${X} = ${n} × ${X} = ${sum} : ${n} sacs. ${X} + ${n}, c'est un sac et ${n} billes.`,{kind:'equal',src:`${n}x`});},
+  'x2':()=>qcm(5,`Pour toute valeur de ${X}, l'expression ${X}² est égale à :`,`${X} × ${X}`,[`2 × ${X}`,`${X} + 2`],
+      `${X}² = ${X} × ${X} : une caisse de ${X} rangées de ${X} billes. Ce n'est pas 2${X} (deux sacs).`,{kind:'equal',src:'x²'}),
+  'xx':()=>qcm(5,`Pour toute valeur de ${X}, l'expression ${X} + ${X} est égale à :`,`2${X}`,[`${X}²`,`2${X}²`],
+      `${X} + ${X}, c'est un sac plus un sac : 2${X}. On obtient ${X}² en multipliant ${X} par ${X}.`,{kind:'equal',src:'x + x'}),
+  '1x':()=>{const n=ri(2,5);return qcm(5,`Pour toute valeur de ${X}, l'expression ${X} + ${n}${X} est égale à :`,`${n+1}${X}`,[`${n}${X}`,`${n+1}${X}²`,`${n}${X}²`],
+      `${X} tout seul compte pour un sac (${X} = 1${X}) : ${X} + ${n}${X} = ${n+1}${X}.`,{kind:'equal',src:`x + ${n}x`});},
+  'mix':()=>{const n=ri(2,5),m=ri(1,6);return qcm(5,`Peut-on écrire ${n}${X} + ${m} plus simplement ?`,`Non : ${n}${X} + ${m} ne se réduit pas`,[`Oui : ${n}${X} + ${m} = ${n+m}${X}`,`Oui : ${n}${X} + ${m} = ${n+m}`],
+      `Des sacs et des billes ne s'additionnent pas : pour ${X} = 10, ${n}${X} + ${m} = ${10*n+m} alors que ${n+m}${X} = ${10*(n+m)}.`,{kind:'irreducible',src:`${n}x + ${m}`,claims:[`${n+m}x`,`${n+m}`]});}
+};
+const TT={ // niveau 5 : pièges (trous)
+  '3x':()=>{let n,v;do{n=ri(2,5);v=ri(2,6)}while(n*v===n+v);
+    return {type:'trous',level:5,prompt:`Pour ${X} = ${v} : ${n}${X} = {0} et ${X} + ${n} = {1}.`,blanks:[{answers:[String(n*v)],size:3},{answers:[String(v+n)],size:3}],
+      explain:`${n}${X} = ${n} × ${v} = ${n*v}, alors que ${X} + ${n} = ${v} + ${n} = ${v+n} : ${n}${X} et ${X} + ${n} ne sont pas égales.`,chk:{kind:'values',blanks:[{src:`${n}x`,x:v},{src:`x + ${n}`,x:v}]}};},
+  'x2':()=>{const v=ri(3,7);
+    return {type:'trous',level:5,prompt:`Pour ${X} = ${v} : 2${X} = {0} et ${X}² = {1}.`,blanks:[{answers:[String(2*v)],size:3},{answers:[String(v*v)],size:3}],
+      explain:`2${X} = 2 × ${v} = ${2*v}, alors que ${X}² = ${v} × ${v} = ${v*v} : 2${X} et ${X}² ne sont pas égales.`,chk:{kind:'values',blanks:[{src:'2x',x:v},{src:'x²',x:v}]}};},
+  'xx':()=>{const n=ri(3,4),sum=Array(n).fill('x').join(' + ');
+    return {type:'trous',level:5,prompt:`Écrire plus simplement : ${Array(n).fill(X).join(' + ')} = {0}`,blanks:[{answers:[`${n}x`],size:4}],
+      explain:`Ce sont ${n} sacs : ${Array(n).fill(X).join(' + ')} = ${n}${X}.`,chk:{kind:'reduce',src:sum}};},
+  '1x':()=>{const n=ri(2,6);
+    return {type:'trous',level:5,prompt:`Réduire : ${n}${X} + ${X} = {0}`,blanks:[{answers:[`${n+1}x`],size:4}],
+      explain:`${X} tout seul compte pour un sac (${X} = 1${X}) : ${n}${X} + ${X} = ${n+1}${X}.`,chk:{kind:'reduce',src:`${n}x + x`}};}
+};
+function buildFinal(){
+  const q1=fTrad(),q2=fDesc(),q3=fCalcQ(),q4=fRedQ(4,{}),q10=fRedQ(7,{xx:true});
+  const tq=pick(Object.keys(TQ)),q5=TQ[tq]();
+  const tt=pick(Object.keys(TT).filter(k=>k!==tq)),q6=TT[tt]();
+  const q7=fRedT(4,{}),q8=fRedT(6,{xx:false,needA:true},q7.p),q9=fCalcT();
+  const all=[q1,q2,q3,q4,q5,q10,q6,q7,q8,q9].map(q=>{delete q.p;return q});
+  return shuffle(all);
+}
+
+const HX=e=>e.replace(/x/g,X); // écriture simple → lettre en italique
+/* ---------- Épreuve Bronze · Les bases : une étape, petits nombres ---------- */
+function bCalcQ(){ // n x ou x + c, une seule opération
+  for(;;){const v=ri(2,5);
+    if(Math.random()<.5){const n=ri(2,4),ok=n*v,bad=[...new Set([Number(`${n}${v}`),n+v])].filter(u=>u!==ok);
+      if(bad.length<2)continue;
+      return qcm(3,`Calculer ${n}${X} pour ${X} = ${v}.`,String(ok),bad.map(String),`${n}${X} = ${n} × ${X} = ${n} × ${v} = ${ok} : ${n} sacs de ${v} billes.`,{kind:'value',src:`${n}x`,x:v});}
+    const c=ri(2,6),ok=v+c,bad=[...new Set([c*v,v,c])].filter(u=>u!==ok).slice(0,3);
+    if(bad.length<2)continue;
+    return qcm(3,`Calculer ${X} + ${c} pour ${X} = ${v}.`,String(ok),bad.map(String),`${X} + ${c} = ${v} + ${c} = ${ok} : un sac de ${v} billes et ${c} billes à côté.`,{kind:'value',src:`x + ${c}`,x:v});}
+}
+function bCalcT(){const v=ri(2,5),n=ri(2,5);
+  return {type:'trous',level:3,prompt:`Pour ${X} = ${v}, ${n}${X} = {0}.`,blanks:[{answers:[String(n*v)],size:3}],
+    explain:`${n}${X} = ${n} × ${v} = ${n*v}.`,chk:{kind:'value',src:`${n}x`,x:v}};}
+function bTwo(){let a,b;do{a=ri(1,5);b=ri(1,5)}while(a===1&&b===1);return [a,b]}
+function bRedQ(){const [a,b]=bTwo(),ts=[T('b',a),T('b',b)],s=a+b;
+  const bad=[`${s}x²`,`${a*b}x`,a===1||b===1?`${Math.max(a,b)}x`:String(s)].filter((u,i,A)=>u!==`${s}x`&&A.indexOf(u)===i);
+  return qcm(4,`Quelle est la forme réduite de ${eTxt(ts)} ?`,`${s}${X}`,bad.map(HX),
+    `Des sacs avec des sacs : ${eTxt(ts)} = ${s}${X}${a===1||b===1?` (${X} compte pour 1${X})`:''}.`,{kind:'reduce',src:eTxt(ts,false)});}
+function bRedT(){const [a,b]=bTwo(),ts=[T('b',a),T('b',b)],s=a+b;
+  return {type:'trous',level:4,prompt:`Réduire : ${eTxt(ts)} = {0}`,blanks:[{answers:[`${s}x`],size:4}],
+    explain:`On compte les sacs : ${eTxt(ts)} = ${s}${X}.`,chk:{kind:'reduce',src:eTxt(ts,false)}};}
+function bTradT(){const b=ri(2,4),c=ri(1,5),p=P(0,b,c);
+  return {type:'trous',level:1,prompt:`${SAC} Sur la table, il y a ${describe(p)}. Le nombre total de billes s'écrit {0}.`,blanks:[{answers:variants(canon(p)),size:6}],
+    explain:`${b} sacs : ${b}${X} ; ${c} bille${c>1?'s':''} : ${c}. Donc ${pTxt(p)}.`,chk:{kind:'trad',p:[0,b,c]}};}
+const small=p=>!p.a&&p.b<=4&&p.c<=5;
+function buildBronze(){
+  const t1=pick(['3x','x2','xx']),t2=pick(['1x','mix']),tt=pick(['3x','x2'].filter(k=>k!==t1));
+  const all=[fTrad(small),fDesc(null,small),bCalcQ(),bRedQ(),TQ[t1](),TQ[t2](),bCalcT(),bRedT(),bTradT(),TT[tt]()];
+  return shuffle(all.map(q=>{delete q.p;return q}));
+}
+/* ---------- Épreuve Or · L'expert : plusieurs étapes, situations ---------- */
+function oCalcT(){ // valeur d'une expression à trois termes
+  const a=ri(2,4),b=ri(2,9),c=ri(1,12),v=ri(3,10),ts=[T('a',a),T('b',b),T('c',c)];
+  return {type:'trous',level:6,prompt:`On donne A = ${eTxt(ts)}. Calculer A pour ${X} = ${v}.<br>A = {0}`,blanks:[{answers:[String(val(poly(ts),v))],size:4}],
+    explain:`A = ${stepsTxt(ts,v)}. On calcule d'abord le carré, puis les produits, enfin la somme.`,chk:{kind:'value',src:eTxt(ts,false),x:v}};}
+function oRedT(){ // longue réduction avec x × x
+  for(;;){const ts=[];const na=ri(1,2);ts.push({k:'a',n:1,xx:true});for(let i=0;i<na;i++)ts.push(T('a',ri(1,3)));
+    for(const n of [ri(1,5),ri(1,5)])ts.push(T('b',n));for(const n of [ri(1,9),ri(1,9)])ts.push(T('c',n));
+    const s=shuffle(ts),p=poly(s);if(p.a>6||p.b>9||p.c>15)continue;
+    const ans=variants(canon(p));
+    return {type:'trous',level:7,prompt:`Réduire B = ${eTxt(s)}.<br>B = {0}<br><small style="font-weight:400;color:var(--mut)">Pour écrire ${X}², tape x² ou x^2.</small>`,blanks:[{answers:ans,size:Math.max(8,ans[0].length)}],
+      explain:`${X} × ${X} = ${X}² ; on regroupe chaque famille : B = ${regroupLine(s)} = ${pTxt(p)}.`,chk:{kind:'reduce',src:eTxt(s,false)}};}
+}
+function oSquare(){ // aire et périmètre d'un carré de côté x
+  return {type:'trous',level:5,prompt:`Un carré a pour côté ${X} cm.<br>Son aire est {0} cm² et son périmètre est {1} cm.<br><small style="font-weight:400;color:var(--mut)">Pour écrire ${X}², tape x² ou x^2.</small>`,
+    blanks:[{answers:['x²','x^2','x × x'],size:4},{answers:['4x','4 × x','x + x + x + x'],size:4}],
+    explain:`Aire : ${X} × ${X} = ${X}². Périmètre : ${X} + ${X} + ${X} + ${X} = 4${X}. Ne pas confondre ${X}² et 4${X} (ni 2${X}).`,chk:{kind:'exprs',blanks:['x²','4x']}};}
+function oRedVal(){ // réduire puis calculer
+  for(;;){const Qd=genRed({}),ts=Qd.ts,p=Qd.p;if(isReduced(ts)||!p.a||!p.b||!p.c)continue;const v=ri(3,6);
+    const ans=variants(canon(p));
+    return {type:'trous',level:6,prompt:`On donne E = ${eTxt(ts)}.<br>Forme réduite : E = {0}<br>Pour ${X} = ${v} : E = {1}<br><small style="font-weight:400;color:var(--mut)">Pour écrire ${X}², tape x² ou x^2.</small>`,
+      blanks:[{answers:ans,size:Math.max(8,ans[0].length)},{answers:[String(val(p,v))],size:4}],
+      explain:`E = ${regroupLine(ts)} = ${pTxt(p)}, puis pour ${X} = ${v} : E = ${calcSteps(canon(p),v).join(' = ')}.`,chk:{kind:'blanks',blanks:[{reduce:eTxt(ts,false)},{value:eTxt(ts,false),x:v}]}};}
+}
+function oPerim(){ // périmètre d'un rectangle de côtés x + a et x
+  const a=ri(2,9),tot=`4${X} + ${2*a}`;
+  return qcm(4,`Un rectangle a pour longueur ${X} + ${a} et pour largeur ${X} (en cm). Quel est son périmètre ?`,tot,
+    [`2x + ${a}`,`${4+2*a}x`,`4x + ${a}`].map(HX),
+    `P = (${X} + ${a}) + ${X} + (${X} + ${a}) + ${X} = (${X} + ${X} + ${X} + ${X}) + (${a} + ${a}) = 4${X} + ${2*a}.`,{kind:'perim',L:`x + ${a}`,l:'x'});}
+function oClaim(){ // un exemple ne prouve pas une égalité
+  const C=pick([{a:'2x',b:'x²',x0:2},{a:'x + x',b:'x²',x0:2},{a:'2x',b:'x + 2',x0:2},{a:'3x',b:'x + 6',x0:3},{a:'4x',b:'x²',x0:4}]);
+  const ev=(e,v)=>{const t=parseExpr(e);return val(poly(t.ts),v)};
+  let x1=C.x0+1;while(ev(C.a,x1)===ev(C.b,x1))x1++;
+  const H=HX,A=ev(C.a,C.x0);
+  return qcm(5,`Léa affirme : « ${H(C.a)} et ${H(C.b)} sont toujours égales, car pour ${X} = ${C.x0} on trouve ${A} dans les deux cas. » A-t-elle raison ?`,
+    `Non : pour ${X} = ${x1}, ${H(C.a)} = ${ev(C.a,x1)} et ${H(C.b)} = ${ev(C.b,x1)}`,
+    [`Oui : un exemple qui marche suffit`,`Oui : les deux expressions contiennent la lettre ${X}`],
+    `Un seul exemple ne prouve pas qu'une égalité est toujours vraie ; un seul contre-exemple suffit à prouver qu'elle est fausse.`,{kind:'claim',a:C.a,b:C.b,x0:C.x0,x1});}
+function oMax(){ // comparer des expressions pour une valeur
+  for(;;){const v=ri(3,7),E=shuffle(['x²','3x + 4','2x + 9','5x','x + 12','4x + 1']).slice(0,4);
+    const vals=E.map(e=>val(poly(parseExpr(e).ts),v)),m=Math.max(...vals);if(vals.filter(u=>u===m).length>1)continue;
+    const k=vals.indexOf(m),H=HX;
+    return qcm(3,`Pour ${X} = ${v}, laquelle de ces expressions a la plus grande valeur ?`,H(E[k]),E.filter((_,i)=>i!==k).map(H),
+      `Pour ${X} = ${v} : ${E.map((e,i)=>`${H(e)} = ${vals[i]}`).join(' ; ')}.`,{kind:'max',srcs:[E[k],...E.filter((_,i)=>i!==k)],x:v});}
+}
+function oShop(){ // situation : boîtes et crayons
+  const b1=ri(2,5),b2=ri(2,4),c=ri(3,9),p=P(0,b1+b2,c);
+  return qcm(1,`Une boîte contient ${X} crayons. Lucas achète ${b1} boîtes et ${c} crayons à l'unité, puis encore ${b2} boîtes. Combien de crayons a-t-il en tout ?`,
+    pTxt(p),[`${b1+b2+c}x`,`${b1}x + ${c+b2}`,`${b1+b2}x + ${c}x`].map(HX),
+    `${b1}${X} + ${c} + ${b2}${X} = (${b1}${X} + ${b2}${X}) + ${c} = ${pTxt(p)} : les boîtes avec les boîtes, les crayons seuls à part.`,{kind:'shop',b1,b2,c});}
+function oProd(){const n=ri(2,5);
+  return qcm(7,`Écrire sans signe × : ${n} × ${X} × ${X}`,`${n}${X}²`,[...new Set([`${2*n}x`,`${n*n}x²`,`${n+2}x`,`${n}x`])].slice(0,3).map(HX),
+    `${X} × ${X} = ${X}², donc ${n} × ${X} × ${X} = ${n}${X}².`,{kind:'equal',src:`${n} × x × x`});}
+function buildOr(){
+  const all=[oCalcT(),oRedT(),oSquare(),oRedVal(),fRedQ(7,{xx:true}),oPerim(),oClaim(),oMax(),oShop(),oProd()];
+  return shuffle(all.map(q=>{delete q.p;return q}));
+}
+
+window.SS_buildFinal=buildFinal;window.SS_finals={bronze:buildBronze,argent:buildFinal,or:buildOr};window.SS_renderLv=()=>renderLv();
+
+/* ---------- accès pour les tests automatiques ---------- */
+window.SS={genQ,regroup:ts=>regroupLine(ts).replace(/<[^>]+>/g,''),eTxt:ts=>eTxt(ts,false),pTxt:p=>pTxt(p,false),val,poly,parseExpr,calcSteps:(ts,v)=>calcSteps(ts,v),
+  state:()=>({lvl,own,solved,type:Q&&Q.type,run:run.slice()}),describe,isReduced};
+
+mixOff=ri(0,1);renderLv();newQ();
+}
+</script>
+<script>window.SIGMA_MUSIC_STYLE='aventure'</script>
+<script src="/jeux/commun/sigma-music.js?v=2"></script>
+<script src="/jeux/commun/sigma-kit.js?v=3"></script>
+<script>
+SigmaKit.init({game:'sacs-surprise',title:'Les Sacs à Surprise',levels:7,
+  levelNames:['Inventaire','Le marchand','Ouvre les sacs !','Grand rangement','Les pièges','Sacs fantômes','Sans objets'],
+  music:'aventure',finals:{bronze:()=>(window.SS_lastFinal=SS_finals.bronze()),argent:()=>(window.SS_lastFinal=SS_finals.argent()),or:()=>(window.SS_lastFinal=SS_finals.or())}});
+window.SS_renderLv();
+(function(){ // espace insécable avant « : ; ! ? » et après « dans tout le texte affiché (jeu et fenêtres du kit)
+  const re=/ ([:;!?»])/g,re2=/« /g;
+  function fix(n){if(n.nodeType===3){const v=n.nodeValue,w=v.replace(re,'\u00a0$1').replace(re2,'«\u00a0');if(w!==v)n.nodeValue=w;return}
+    if(n.nodeType===1&&!/^(SCRIPT|STYLE|INPUT|TEXTAREA)$/.test(n.nodeName))n.childNodes.forEach(fix)}
+  fix(document.body);
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')fix(m.target);else m.addedNodes.forEach(fix)}})
+    .observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+<!-- PLATINE:debut -->
+<script>
+/* Sigma Arcade · épreuve Platine (ouverte quand l’Or est validé) : raisonnement et démonstration — sacs-surprise */
+(function(){'use strict';
+if(!window.SigmaKit||!SigmaKit.addFinal)return;
+{const st=document.createElement('style');st.textContent='.sk-pq .m,.sk-pt .m,.sk-fb .m{white-space:nowrap}';document.head.appendChild(st)}
+/* ===== Sigma Arcade · épreuve Platine (raisonnement et démonstration) — bibliothèque commune =====
+   Inséré par /home/claude/conf/out/platine/src/build.py entre les marqueurs PLATINE ; ne pas éditer dans le jeu. */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const nz=(a,b)=>{let v;do{v=ri(a,b)}while(v===0);return v};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const M=n=>n<0?'−'+fx(-n):fx(n);                       // nombre : −3 ; 2,5
+const P=n=>n<0?'('+M(n)+')':M(n);                      // après un signe : (−3)
+const fx=n=>{const s=String(Math.round(n*1e9)/1e9);return s.replace('.',',')};
+const AP=(v,d)=>Math.abs(v*10**d-Math.round(v*10**d))<1e-9?'=':'≈';   // « = » si la valeur arrondie est exacte
+const V=s=>`<i>${s}</i>`;
+const N=s=>`<span class="m">${s}</span>`;              // écriture insécable
+const S=n=>n<0?' − '+fx(-n):' + '+fx(n);                // terme suivant : « + 3 » ou « − 3 »
+// fraction réduite p/q (q ≠ 0) en texte : 3/4, −2/5, 2
+function F(p,q){if(q<0){p=-p;q=-q}const g=gcd(p,q)||1;p/=g;q/=g;return q===1?M(p):(p<0?'−':'')+Math.abs(p)+'/'+q}
+// monôme c·x^k dans une somme ; premier terme sans « + »
+function term(c,x,k,first){if(c===0)return'';const a=Math.abs(c),neg=c<0;
+  const body=k===0?fx(a):(a===1?'':fx(a))+x+(k===1?'':k===2?'²':k===3?'³':'^'+k);
+  return first?(neg?'−':'')+body:(neg?' − ':' + ')+body}
+// polynôme à partir de [[c,k],…] (dans l'ordre d'écriture), variable en italique
+function poly(cs,x){x=x||V('x');let s='',f=true;for(const [c,k] of cs){if(c===0)continue;s+=term(c,x,k,f);f=false}return s||'0'}
+const lin=(a,b,x)=>poly([[a,1],[b,0]],x);              // ax + b
+// sympy : nombre en écriture Python
+const Y=n=>'('+n+')';
+// leurres fractionnaires : fractions distinctes de p/q (au moins 2), complétées par (p ± 1)/q
+function LF(p,q,c){const ok=F(p,q),o=[];for(const [a,b] of c.concat([[p+1,q],[p-1,q],[p+2,q],[p,q+1]]))if(b!==0&&F(a,b)!==ok&&!o.includes(F(a,b)))o.push(F(a,b));return o.slice(0,Math.max(2,c.length))}
+// leurres numériques : valeurs distinctes de v (au moins k), complétées par v ± 1, v ± 2…
+function LN(v,c,k,ex){k=k||2;ex=ex||[];const o=[];for(const z of c.concat([v+1,v-1,v+2,v-2,v+3,v-3,v+4]))if(z!==v&&!o.includes(z)&&!ex.includes(z)&&Number.isFinite(z))o.push(z);return o.slice(0,Math.max(k,c.filter(z=>z!==v).length)).map(M)}
+const tx=s=>String(s).replace(/<[^>]+>/g,'');                 // texte brut (listes déroulantes)
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ---------- constructeurs de questions (format du kit) ---------- */
+const QK={
+  demo:o=>({type:'demo',tag:'Démonstration à compléter',title:o.title,consigne:o.consigne||'Compléter la démonstration : choisir la bonne réponse dans chaque case.',
+    prompt:o.html,blanks:o.blanks.map(b=>({ok:tx(b[0]),bad:b[1].map(tx)})),explain:o.explain,chk:o.chk||[]}),
+  ordre:o=>({type:'ordre',tag:'Étapes à remettre dans l’ordre',title:o.title,consigne:o.consigne||'Remettre les étapes du raisonnement dans l’ordre.',
+    prompt:o.prompt||'',steps:o.steps,explain:o.explain,chk:o.chk||[]}),
+  faute:o=>({type:'faute',tag:'Trouver l’étape fausse',title:o.title,consigne:o.consigne||'Ce raisonnement contient une seule étape fausse. Trouver la ligne fausse, puis expliquer pourquoi.',
+    prompt:o.prompt||'',lines:o.lines,wrong:o.wrong,reasons:[o.why].concat(o.bad),explain:o.explain,chk:o.chk||[]}),
+  vf:o=>{const c=sh(o.choices.map(x=>({t:x[0],ok:!!x[1]})));
+    return{type:'qcm',tag:'Vrai ou faux ?',title:o.title,consigne:o.consigne||'Choisir la réponse correctement justifiée.',prompt:o.prompt,
+      choices:c.map(x=>x.t),answer:c.findIndex(x=>x.ok),explain:o.explain,chk:o.chk||[]}},
+  tpj:o=>({type:'qcm',fixed:true,tag:'Toujours, parfois ou jamais ?',title:o.title,consigne:o.consigne||'Choisir la bonne réponse.',prompt:o.prompt,
+    choices:['Toujours','Parfois','Jamais'],answer:['toujours','parfois','jamais'].indexOf(o.ans),explain:o.explain,chk:o.chk||[]}),
+  prop:o=>{const c=sh([{t:o.ok,ok:1}].concat(o.bad.map(t=>({t,ok:0}))));
+    return{type:'qcm',tag:o.tag||'Quelle propriété justifie l’étape ?',title:o.title,consigne:o.consigne||'Choisir la propriété qui justifie ce passage.',prompt:o.prompt,
+      choices:c.map(x=>x.t),answer:c.findIndex(x=>x.ok),explain:o.explain,chk:o.chk||[]}}
+};
+/* ---------- tirage d'une épreuve : 10 questions, un gabarit au plus une fois ---------- */
+const PATTERN=['demo','qcm','faute','ordre','qcm','demo','faute','qcm','ordre','qcm'];
+function platine(){
+  const bag={};for(const k of ['demo','qcm','faute','ordre'])bag[k]=sh(BANK.filter(g=>g.k===k||(k==='qcm'&&['vf','tpj','prop'].includes(g.k))));
+  return PATTERN.map(k=>{const g=bag[k].pop();const q=QK[g.k](g.f());q.id=g.id;return q});
+}
+
+/* Les Sacs à Surprise — remise à niveau (cycle 4 / début de 3e, calcul littéral) : sens de la lettre,
+   réduire une somme, x + x = 2x et x × x = x², substituer une valeur, égalité vraie pour toutes les valeurs (identité)
+   ou pour certaines seulement, un exemple ne démontre rien. */
+const Xv=V('x'),yv=V('y');
+const BANK=[
+{id:'D1',k:'demo',f:()=>{let a,b;do{a=ri(2,6);b=ri(2,6)}while(a===2&&b===2);const c=ri(1,9);
+  return{title:`Réduire ${N(a+Xv+' + '+c+' + '+b+Xv)}`,
+  html:`<ol><li>On regroupe les termes en ${Xv} : ${a}${Xv} + ${b}${Xv} = ({0})${Xv}, par distributivité.</li><li>Donc ${a}${Xv} + ${c} + ${b}${Xv} = {1}.</li>
+<li>${c} n'est pas un terme en ${Xv} : on ne peut pas l'ajouter à ${a+b}${Xv}, donc l'écriture « ${a+b+c}${Xv} » est {2}.</li></ol>`,
+  blanks:[[`${a} + ${b}`,[`${a} × ${b}`,`${a} + ${b} + ${c}`]],[`${a+b}x + ${c}`,[`${a+b+c}x`,`${a*b}x + ${c}`]],['fausse',['juste','équivalente']]],
+  explain:`${a}${Xv} + ${b}${Xv} = (${a} + ${b})${Xv} = ${a+b}${Xv}. Contrôle avec ${Xv} = 1 : ${a} + ${c} + ${b} = ${a+b+c}, et ${a+b} × 1 + ${c} = ${a+b+c} ; avec ${Xv} = 0 : ${c} ≠ 0, ce qui élimine ${a+b+c}${Xv}.`,
+  chk:[['eq',`${a}*x+${c}+${b}*x`,`${a+b}*x+${c}`],['ne',`${a}*x+${c}+${b}*x`,`${a+b+c}*x`]]}}},
+{id:'D2',k:'demo',f:()=>{const v=ri(3,6);
+  return{title:`${Xv} + ${Xv} et ${Xv} × ${Xv} sont-ils égaux ?`,
+  html:`<ol><li>${Xv} + ${Xv} = {0} et ${Xv} × ${Xv} = {1}.</li><li>Pour ${Xv} = ${v} : ${Xv} + ${Xv} = ${2*v} et ${Xv} × ${Xv} = {2}.</li>
+<li>Pour ${Xv} = 2, les deux valent 4 : l'égalité est vraie pour certaines valeurs, mais elle {3} pour toutes.</li></ol>`,
+  blanks:[['2x',['x²','2']],['x²',['2x','xx2']],[String(v*v),LN(v*v,[2*v])],["n'est pas vraie",['est vraie','est toujours fausse']]],
+  explain:`Additionner ${Xv} deux fois donne 2${Xv} ; multiplier ${Xv} par lui-même donne ${Xv}². Un seul cas d'égalité (${Xv} = 2, ou ${Xv} = 0) ne suffit pas à faire une identité.`,
+  chk:[['eq','x+x','2*x'],['eq','x*x','x**2'],['ne',`2*${v}`,`${v}**2`],['eq','2*2','2**2']]}}},
+{id:'D3',k:'demo',f:()=>{const a=ri(2,5),b=ri(2,6),v=-ri(2,4);
+  return{title:`Calculer ${N(a+Xv+'² − '+b+Xv)} pour ${Xv} = ${M(v)}`,
+  html:`<ol><li>On remplace ${Xv} par ${M(v)}, en mettant des parenthèses : ${a} × {0}² − ${b} × ${P(v)}.</li><li>On calcule d'abord la puissance : ${P(v)}² = {1}.</li>
+<li>Résultat : ${a} × ${v*v} − ${b} × ${P(v)} = {2}.</li></ol>`,
+  blanks:[[P(v),[M(v),String(-v)]],[String(v*v),LN(v*v,[-v*v,2*v])],[M(a*v*v-b*v),LN(a*v*v-b*v,[-a*v*v-b*v,a*v*v+b*v])]],
+  explain:`Les parenthèses évitent l'erreur −${Math.abs(v)}² = −${v*v} : ${P(v)}² = ${v*v}. Priorités : puissance, puis multiplications, puis soustraction.`,
+  chk:[['eq',`${a}*(${v})**2-${b}*(${v})`,`${a*v*v-b*v}`],['blank',2,`Eq(@,${a*v*v-b*v})`]]}}},
+{id:'O1',k:'ordre',f:()=>{const a=ri(2,5),b=ri(2,5),c=ri(1,9),d=ri(1,9);
+  return{title:`Réduire ${N(a+Xv+' + '+c+' + '+b+Xv+' − '+d)}`,
+  steps:[`On repère les termes en ${Xv} : ${a}${Xv} et ${b}${Xv}.`,`On repère les nombres : ${c} et −${d}.`,`On regroupe : (${a} + ${b})${Xv} + (${c} − ${d}).`,`Résultat : ${tx(lin(a+b,c-d))}.`],
+  explain:`On ne regroupe que des termes « de même famille » (les ${Xv} entre eux, les nombres entre eux).`,chk:[['eq',`${a}*x+${c}+${b}*x-${d}`,`${a+b}*x+(${c-d})`]]}}},
+{id:'O2',k:'ordre',f:()=>{const p=ri(2,9);
+  return{title:'Traduire un énoncé par une expression',prompt:`Un sac contient ${Xv} billes. On en ajoute ${p}, puis on double le contenu.`,
+  steps:[`Au départ : ${Xv} billes.`,`Après l'ajout : ${Xv} + ${p} billes.`,`Après avoir doublé : 2(${Xv} + ${p}) billes.`,`En développant : 2${Xv} + ${2*p} billes.`],
+  explain:`L'ordre des opérations de l'énoncé impose les parenthèses : on double toute la quantité ${Xv} + ${p}.`,chk:[['eq',`2*(x+${p})`,`2*x+${2*p}`]]}}},
+{id:'F1',k:'faute',f:()=>{const a=ri(2,6),b=ri(2,6);
+  return{title:`Réduire ${N(a+Xv+' × '+b+Xv)}`,
+  lines:[`${a}${Xv} × ${b}${Xv} = ${a} × ${b} × ${Xv} × ${Xv}`,`= ${a*b} × 2${Xv}`,`= ${2*a*b}${Xv}`],wrong:1,
+  why:`${Xv} × ${Xv} = ${Xv}², pas 2${Xv}.`,bad:[`Dans l’énoncé, on ne peut pas changer l'ordre des facteurs.`,`À la ligne 2, ${a*b} × 2 = ${a*b+2}.`],
+  explain:`${a}${Xv} × ${b}${Xv} = ${a*b}${Xv}². Contrôle avec ${Xv} = 3 : ${a*3} × ${b*3} = ${9*a*b} et ${a*b} × 9 = ${9*a*b}.`,chk:[['seq',[`${a}*x*${b}*x`,`${a*b}*2*x`,`${2*a*b}*x`],1]]}}},
+{id:'F2',k:'faute',f:()=>{const a=ri(2,6),c=ri(2,9);
+  return{title:`Réduire ${N(a+Xv+' + '+c)}`,
+  lines:[`${a}${Xv} + ${c}`,`= ${a+c}${Xv}`],wrong:1,
+  why:`${c} n'est pas un terme en ${Xv} : ${a}${Xv} + ${c} est déjà réduit.`,bad:[`Il fallait écrire ${a*c}${Xv}.`,`Il fallait écrire ${a}${Xv}${c}.`],
+  explain:`Contrôle avec ${Xv} = 0 : ${a} × 0 + ${c} = ${c}, alors que ${a+c} × 0 = 0.`,chk:[['ne',`${a}*x+${c}`,`${a+c}*x`]]}}},
+{id:'F3',k:'faute',f:()=>{const v=ri(2,5);
+  return{title:`Calculer −${Xv}² pour ${Xv} = −${v}`,
+  lines:[`On remplace : −(−${v})².`,`(−${v})² = −${v*v}.`,`Donc −${Xv}² = ${v*v}.`],wrong:1,
+  why:`(−${v})² = (−${v}) × (−${v}) = ${v*v} : le carré d'un nombre négatif est positif.`,bad:[`Dans l’énoncé, les parenthèses sont inutiles.`,`À la ligne 2, le signe − disparaît toujours.`],
+  explain:`On calcule d'abord la puissance, puis l'opposé : −${Xv}² = −(${Xv}²) = −${v*v} pour ${Xv} = −${v}.`,chk:[['seq',[`-(-${v})**2`,`-(-${v*v})`,`${v*v}`],1]].map(c=>['eq',`-(-${v})**2`,`-${v*v}`])}}},
+{id:'V1',k:'vf',f:()=>({title:'Vrai ou faux ?',prompt:`« Pour tout nombre ${Xv}, 2${Xv} est plus grand que ${Xv}. »`,
+  choices:[[`Faux : pour ${Xv} = −3, 2${Xv} = −6 < −3.`,1],[`Vrai : pour ${Xv} = 5, 10 > 5.`,0],[`Vrai : on a doublé ${Xv}.`,0]],
+  explain:`Doubler un nombre négatif le rend plus petit. Un exemple favorable ne prouve pas une phrase qui commence par « pour tout ».`,chk:[['ce','2*x>x',['x'],['-3']],['nce','2*x>x',['x'],['5']]]})},
+{id:'V2',k:'vf',f:()=>({title:'Vrai ou faux ?',prompt:`« Pour tout nombre ${Xv}, 3(${Xv} + 2) = 3${Xv} + 6. »`,
+  choices:[[`Vrai : par distributivité, 3(${Xv} + 2) = 3 × ${Xv} + 3 × 2.`,1],[`Faux : 3(${Xv} + 2) = 3${Xv} + 2.`,0],[`Vrai seulement pour ${Xv} = 0.`,0]],
+  explain:`C'est une identité : elle est vraie pour toutes les valeurs de ${Xv}, ce que prouve la distributivité (et non quelques essais).`,chk:[['eq','3*(x+2)','3*x+6']]})},
+{id:'P1',k:'tpj',f:()=>{const w=pick([0,1,2]);
+  if(w===0)return{title:'Toujours, parfois ou jamais ?',prompt:`${Xv} est un nombre. ${Xv}² ≥ 0 :`,ans:'toujours',explain:`Un carré est toujours positif ou nul (règle des signes).`,chk:[['tpj','x**2>=0',['x'],'R','toujours']]};
+  if(w===1)return{title:'Toujours, parfois ou jamais ?',prompt:`${Xv} est un nombre. ${Xv} + ${Xv} = ${Xv} × ${Xv} :`,ans:'parfois',explain:`2${Xv} = ${Xv}² seulement pour ${Xv} = 0 ou ${Xv} = 2.`,chk:[['tpj','Eq(2*x,x**2)',['x'],'Z','parfois']]};
+  return{title:'Toujours, parfois ou jamais ?',prompt:`${Xv} est un nombre. ${Xv} + 1 = ${Xv} :`,ans:'jamais',explain:`Ajouter 1 change toujours le nombre : ${Xv} + 1 − ${Xv} = 1 ≠ 0.`,chk:[['tpj','Eq(x+1,x)',['x'],'R','jamais']]}}},
+{id:'R1',k:'prop',f:()=>{const w=pick([0,1,2]);
+  const Rr=['ax + bx = (a + b)x','x × x = x²','k(a + b) = ka + kb','x + x = x²'];
+  const pr=['3x + 5x = 8x','4x × x = 4x²','2(x + 7) = 2x + 14'][w];
+  return{title:'Quelle règle justifie le calcul ?',prompt:`<div class="sk-eq">${pr}</div>`,ok:Rr[w],bad:Rr.filter((_,j)=>j!==w),explain:`${Rr[w]}. La dernière égalité est fausse : x + x = 2x.`,chk:[['eq','3*x+5*x','8*x'],['eq','4*x*x','4*x**2'],['eq','2*(x+7)','2*x+14']]}}}
+];
+
+SigmaKit.addFinal('platine',platine,{n:PATTERN.length});
+window.__platine={bank:BANK,draw:platine};
+})();
+</script>
+<!-- PLATINE:fin -->
+</body>
+</html>

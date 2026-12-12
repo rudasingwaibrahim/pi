@@ -30,11 +30,17 @@ description: "Plan du site π Pi : toutes les classes du collège (6e, 5e, 4e, 
           <ul>
             <li><a href="/">Accueil</a></li>
             <li><a href="/#t-amis">Les amis de Nomi</a></li>
+            <li><a href="/jeux/">Les jeux</a>
+              <ul>
+                {%- for j in site.data.jeux.jeux %}
+                <li><a href="/jeux/{{ j.slug }}/">{{ j.titre }}</a></li>
+                {%- endfor %}
+              </ul>
+            </li>
             <li><a href="/mentions-legales/">Mentions légales</a></li>
             <li><a href="/confidentialite/">Confidentialité</a></li>
             <li><a href="https://ibrahim-rudasingwa.fr/contact/">Contact</a></li>
             <li><a href="https://ibrahim-rudasingwa.fr/">Σ Sigma, le site du lycée</a></li>
-            <li><a href="https://ibrahim-rudasingwa.fr/sigma-arcade/">Jeux Sigma Arcade</a></li>
             <li><a href="https://www.geogebra.org/classic" target="_blank" rel="noopener">GeoGebra<span class="pi-sr"> (nouvel onglet)</span></a>, <a href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Scratch<span class="pi-sr"> (nouvel onglet)</span></a>, <a href="https://maclasseti.fr/calculatrice" target="_blank" rel="noopener">Calculatrice<span class="pi-sr"> (nouvel onglet)</span></a></li>
           </ul>
         </section>

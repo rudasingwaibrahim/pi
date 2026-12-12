@@ -1,0 +1,375 @@
+# Les jeux de π Pi (page /jeux/ et copies servies dans /jeux/<slug>/).
+# Source unique : la page Jeux (jeux/index.html), le script /home/claude/coord/pi-jeux-sync.py (copies depuis Sigma Arcade)
+# et les liens « jeux: » des chapitres (page.yml des dossiers pi6e…pi3e/build/<c>/ et index.html des chapitres, écrits par le même script).
+#
+# Champs d'un jeu :
+#   slug         dossier du jeu dans Sigma Arcade et dans /jeux/ de Pi
+#   titre        nom affiché ; accroche : phrase courte de la carte ; theme : identifiant de la liste « themes »
+#   duree        durée indicative d'une partie ; couleur : couleur de la vignette
+#   niveaux      niveaux du jeu conformes au programme du collège (vérifiés, verdict PI-JEUX-LOT1 du 12/12/2026) ;
+#                les autres niveaux sont masqués dans la copie servie par Pi. Vide = tous les niveaux (jeu entièrement de collège).
+#   base         0 si les boutons de niveau du jeu sont numérotés à partir de 0 (data-l="0"), 1 sinon
+#   natif        true si le jeu lit lui-même ?niveau=N (Balance, Cartographe)
+#   intro        texte d'en-tête de la copie servie par Pi (remplace celui de Sigma Arcade, qui décrit aussi les niveaux de lycée)
+#   cacher       onglets annexes à retirer de la copie (sélecteurs CSS ; « sauf » = classes pour lesquelles l'onglet reste)
+#   epreuves     (dans une classe) épreuves réellement proposées quand ce n'est pas Bronze, Argent, Or (une épreuve dont les niveaux
+#                de la classe donnent moins de 8 questions n'est pas proposée) ; lu par la page Jeux pour les médailles et les totaux
+#   classes      par classe (6e, 5e, 4e, 3e) : niv = niveaux à jouer (sous-ensemble de « niveaux »), quoi = résumé des niveaux,
+#                chapitres = [{ url, texte }] (texte repris dans la carte « Jouer » du chapitre)
+
+themes:
+  - id: nombres
+    nom: "Nombres et calculs"
+    picto: "123"
+  - id: entiers
+    nom: "Multiples et diviseurs"
+    picto: "÷"
+  - id: litteral
+    nom: "Calcul littéral"
+    picto: "x"
+  - id: equations
+    nom: "Équations"
+    picto: "="
+  - id: proportion
+    nom: "Proportionnalité et pourcentages"
+    picto: "%"
+  - id: reperage
+    nom: "Repérage et fonctions"
+    picto: "(x;y)"
+  - id: stats
+    nom: "Statistiques"
+    picto: "▮▮"
+  - id: probas
+    nom: "Probabilités"
+    picto: "⚂"
+
+jeux:
+  - slug: rally
+    titre: "Rally, la course aux tables"
+    accroche: "Pilote ta voiture et fonce vers la bonne porte. À chaque tour, tes tables deviennent plus rapides."
+    theme: nombres
+    duree: "3 min par course"
+    couleur: "#ff5c7a"
+    niveaux: []
+    base: 0
+    natif: false
+    intro: ""
+    classes:
+      6e:
+        quoi: "Toutes les tables, de 2 à 10"
+        chapitres:
+          - url: /6e/n1/
+            texte: "Pour bien poser tes multiplications, révise tes tables en course 3D."
+      5e:
+        quoi: "Toutes les tables, de 2 à 10"
+        chapitres:
+          - url: /5e/a1/
+            texte: "Multiples, diviseurs, divisions euclidiennes : tout repose sur les tables. Révise-les en course 3D."
+
+  - slug: ascenseur-relatifs
+    titre: "L’ascenseur des nombres relatifs"
+    accroche: "Le rez-de-chaussée, c’est zéro. Monte, descends, et regarde chaque calcul se faire sous tes yeux."
+    theme: nombres
+    duree: "5 min par niveau"
+    couleur: "#ff9b7a"
+    niveaux: []
+    base: 1
+    natif: false
+    intro: "Les étages au-dessus du sol sont positifs, les sous-sols négatifs : l’ascenseur fait chaque calcul sous tes yeux. Additionne, soustrais, compare."
+    classes:
+      5e:
+        quoi: "Les six niveaux et le grand mélange"
+        chapitres:
+          - url: /5e/a2/
+            texte: "Monte et descends dans un immeuble dont le rez-de-chaussée est le zéro : chaque calcul se fait sous tes yeux."
+      4e:
+        quoi: "Les six niveaux et le grand mélange"
+        chapitres:
+          - url: /4e/a2/
+            texte: "Entretiens tes additions et soustractions de relatifs avec les six niveaux et le grand mélange."
+
+  - slug: le-cartographe
+    titre: "Le Cartographe"
+    accroche: "Explore la carte et pose tes repères au bon endroit. Abscisse d’abord, ordonnée ensuite !"
+    theme: reperage
+    duree: "5 min par niveau"
+    couleur: "#7ad1a0"
+    niveaux: [1, 2, 3, 4, 5, 6]
+    base: 0
+    natif: true
+    intro: "Une carte quadrillée, des points à placer et à lire : l’abscisse d’abord, l’ordonnée ensuite. En 3e, tu lis aussi des images et des antécédents sur une courbe."
+    classes:
+      5e:
+        niv: [1, 2, 3, 4]
+        quoi: "Niveaux 1 à 4 · placer et lire des points"
+        chapitres:
+          - url: /5e/b1/
+            texte: "Pour t’entraîner à placer et à lire des points dans un repère : niveaux 1 à 4."
+          - url: /5e/d2/
+            texte: "Pour placer des points et lire un graphique dans un repère : niveaux 1 à 4."
+      4e:
+        niv: [1, 2, 3, 4]
+        quoi: "Niveaux 1 à 4 · placer et lire des points"
+        chapitres:
+          - url: /4e/d5/
+            texte: "Pour t’entraîner à placer et à lire des points dans un repère : niveaux 1 à 4."
+      3e:
+        niv: [1, 2, 3, 4, 5, 6]
+        quoi: "Niveaux 1 à 4 · repérage ; niveaux 5 et 6 · images et antécédents"
+        chapitres:
+          - url: /3e/b3/
+            niv: [5, 6]
+            texte: "Pour lire images et antécédents sur une courbe : niveaux 5 et 6."
+          - url: /3e/d5/
+            niv: [1, 2, 3, 4]
+            texte: "Pour t’entraîner à placer et à lire des points dans un repère : niveaux 1 à 4."
+
+  - slug: ascenseur-litteral
+    cacher:
+      - sel: "#tab-tableau, #t-tableau, #tab-pieges, #t-pieges"
+        sauf: [3e]
+    titre: "L’ascenseur du littéral"
+    accroche: "Range les paquets de x et de nombres, puis vérifie que l’ascenseur arrive au même étage."
+    theme: litteral
+    duree: "5 min par niveau"
+    couleur: "#c9b3ff"
+    niveaux: [1, 2, 3, 6, 7, 8, 9]
+    base: 1
+    natif: false
+    intro: "La cabine monte ou descend de paquets (+3x, −2x, +5) : on range les paquets de même sorte, on développe, on factorise, puis on donne une valeur à x pour vérifier."
+    classes:
+      5e:
+        epreuves: [bronze, argent]
+        niv: [1, 2]
+        quoi: "Niveaux 1 et 2 · réduire une somme"
+        chapitres:
+          - url: /5e/a5/
+            texte: "Niveaux 1 et 2 : regroupe les termes en x et les nombres pour réduire."
+      4e:
+        epreuves: [bronze, argent]
+        niv: [1, 2, 3]
+        quoi: "Niveaux 1 à 3 · réduire, produits comme 3x × 2x"
+        chapitres:
+          - url: /4e/a6/
+            texte: "Niveaux 1 à 3 : trie les termes, réduis les sommes et les produits comme 3x × 2x."
+      3e:
+        epreuves: [argent, or]
+        niv: [6, 7, 8, 9]
+        quoi: "Niveaux 6 à 9 · développer, identités remarquables, factoriser"
+        chapitres:
+          - url: /3e/a7/
+            texte: "Niveaux 6 à 9 : développer, double distributivité, identités remarquables et factorisation."
+
+  - slug: sacs-surprise
+    titre: "Les Sacs à Surprise"
+    accroche: "Une lettre, c’est un sac fermé rempli de billes. Compte, range, et ouvre les sacs !"
+    theme: litteral
+    duree: "5 min par niveau"
+    couleur: "#b79cff"
+    niveaux: [1, 2, 3, 4, 5]
+    base: 0
+    natif: false
+    intro: "Une lettre est un sac fermé rempli de billes : on écrit une expression, on la calcule pour une valeur, on range les sacs de même sorte et on déjoue les pièges."
+    classes:
+      5e:
+        niv: [1, 2, 3]
+        quoi: "Niveaux 1 à 3 · écrire, calculer pour une valeur"
+        chapitres:
+          - url: /5e/a5/
+            texte: "Niveaux 1 à 3 : écrire une expression, la calculer pour une valeur, la réduire."
+      4e:
+        niv: [1, 2, 3, 4, 5]
+        quoi: "Niveaux 1 à 5 · jusqu’aux pièges du x²"
+        chapitres:
+          - url: /4e/a6/
+            texte: "Une lettre, c’est un sac de billes : niveaux 1 à 5."
+
+  - slug: carreleur-malin
+    titre: "Le Carreleur Malin"
+    accroche: "Un produit, c’est un terrain à carreler. Découpe pour développer, recolle pour factoriser."
+    theme: litteral
+    duree: "6 min par niveau"
+    couleur: "#e8c766"
+    niveaux: [1, 2, 3, 4, 5, 6, 7]
+    base: 0
+    natif: false
+    intro: "Un produit est un terrain rectangulaire : on développe en carrelant morceau par morceau, on factorise en recollant les morceaux."
+    classes:
+      4e:
+        niv: [1, 2, 3]
+        quoi: "Niveaux 1 à 3 · distributivité simple, facteur commun"
+        chapitres:
+          - url: /4e/a7/
+            texte: "Développer, c’est carreler le terrain morceau par morceau : niveaux 1, 2 et 3 (distributivité simple, facteur commun, signe moins)."
+      3e:
+        niv: [1, 2, 3, 4, 5, 6, 7]
+        quoi: "Niveaux 1 à 7 · jusqu’à la double distributivité et a² − b²"
+        chapitres:
+          - url: /3e/a7/
+            texte: "Niveaux 1 à 7 : développer, double distributivité, factoriser, a² − b²."
+
+  - slug: machine-abracadabra
+    titre: "La Machine Abracadabra"
+    accroche: "Glisse un nombre dans la machine. En marche avant elle calcule, en marche arrière elle retrouve le départ !"
+    theme: litteral
+    duree: "5 min par niveau"
+    couleur: "#4fd1c5"
+    niveaux: [1, 2, 3, 4, 5, 6]
+    base: 0
+    natif: false
+    intro: "Une machine à étapes transforme le nombre qu’on y glisse : en marche avant elle calcule, en marche arrière elle retrouve le départ, et avec la lettre x elle fabrique une expression."
+    classes:
+      4e:
+        niv: [1, 2, 3, 4]
+        quoi: "Niveaux 1 à 4 · programmes de calcul, la lettre x"
+        chapitres:
+          - url: /4e/a7/
+            texte: "Programmes de calcul : niveaux 1 à 4, jusqu’à la lettre x qui fabrique une expression."
+      3e:
+        niv: [3, 5, 6]
+        quoi: "Niveaux 3, 5 et 6 · marche arrière, mise en équation"
+        chapitres:
+          - url: /3e/a8/
+            texte: "Niveaux 3, 5 et 6 : remonter un programme de calcul, puis mettre en équation."
+
+  - slug: balance-equations
+    titre: "La Balance Magique"
+    accroche: "Une équation, c’est une balance en équilibre. Fais la même chose des deux côtés et trouve x !"
+    theme: equations
+    duree: "6 min par niveau"
+    couleur: "#f2b84b"
+    niveaux: [1, 2, 3, 5, 6, 7, 8]
+    base: 0
+    natif: true
+    intro: "Une équation est une balance en équilibre : on fait la même chose aux deux membres jusqu’à trouver la valeur de x, puis on vérifie."
+    classes:
+      4e:
+        niv: [1, 2, 3, 5, 6, 7, 8]
+        quoi: "Niveaux 1 à 3 et 5 à 8"
+        chapitres:
+          - url: /4e/a8/
+            texte: "Résous des équations en gardant la balance en équilibre : niveaux 1 à 3 et 5 à 8."
+      3e:
+        niv: [1, 2, 3, 5, 6, 7, 8]
+        quoi: "Niveaux 1 à 3 et 5 à 8"
+        chapitres:
+          - url: /3e/a8/
+            texte: "Résous les équations en gardant la balance en équilibre : niveaux 1 à 3 et 5 à 8."
+
+  - slug: zoom-carre
+    titre: "Zoom Carré"
+    accroche: "Chaque appui sur le zoom multiplie l’image. Combien de fois as-tu appuyé ?"
+    theme: nombres
+    duree: "5 min par niveau"
+    couleur: "#ffb86b"
+    niveaux: [1, 2]
+    base: 0
+    natif: false
+    intro: "Ton téléphone a un viseur carré : chaque appui sur le zoom multiplie l’image par le même nombre. C’est ça, une puissance ! Et le zoom arrière, ce sont les exposants négatifs."
+    classes:
+      4e:
+        niv: [1]
+        quoi: "Niveau 1 · définition d’une puissance"
+        chapitres:
+          - url: /4e/a4/
+            texte: "Niveau 1 : définition et signe d’une puissance."
+      3e:
+        niv: [1, 2]
+        quoi: "Niveaux 1 et 2 · puissances, exposants négatifs"
+        chapitres:
+          - url: /3e/a4/
+            texte: "Niveaux 1 et 2 : puissances et exposants négatifs."
+
+  - slug: le-clip
+    titre: "Le Clip"
+    accroche: "Tu es chorégraphe. Range tes danseurs en rangées parfaites : multiples et diviseurs entrent en scène."
+    theme: entiers
+    duree: "5 min par niveau"
+    couleur: "#ff7ab6"
+    niveaux: [1, 6, 7]
+    base: 0
+    natif: false
+    intro: "Tu es chorégraphe : la notion, c’est la formation des danseurs. Des rangées pile, deux troupes à aligner, un grand concert : multiples, diviseurs communs et fractions irréductibles."
+    classes:
+      3e:
+        niv: [1, 6, 7]
+        quoi: "Niveaux 1, 6 et 7 · multiples, diviseurs communs, fractions irréductibles"
+        chapitres:
+          - url: /3e/a5/
+            texte: "Multiples et diviseurs en chorégraphie : niveaux 1, 6 et 7 (multiples, diviseurs communs, fractions irréductibles)."
+
+  - slug: cent-pour-cent
+    cacher:
+      - sel: "#lv button[data-l=lab]"
+    titre: "Cent pour cent"
+    accroche: "Parts, remises, hausses et baisses : deviens le roi du pourcentage."
+    theme: proportion
+    duree: "5 min par niveau"
+    couleur: "#6cc3ff"
+    niveaux: [1, 2, 4, 6]
+    base: 0
+    natif: false
+    intro: "Une part, un pourcentage, une hausse ou une baisse : tout se calcule à partir du 100 %. Trouve la part, applique le pourcentage, utilise le coefficient multiplicateur."
+    classes:
+      5e:
+        niv: [1, 2]
+        quoi: "Niveaux 1 et 2 · proportion, pourcentage d’un effectif"
+        chapitres:
+          - url: /5e/d1/
+            texte: "Niveaux 1 et 2 : une proportion, puis appliquer un pourcentage à un effectif."
+      4e:
+        niv: [1, 2, 4]
+        quoi: "Niveaux 1, 2 et 4 · jusqu’au coefficient multiplicateur"
+        chapitres:
+          - url: /4e/b1/
+            texte: "Niveaux 1, 2 et 4 : proportion, appliquer un pourcentage, coefficient multiplicateur."
+      3e:
+        niv: [1, 2, 4, 6]
+        quoi: "Niveaux 1, 2, 4 et 6 · jusqu’aux évolutions successives"
+        chapitres:
+          - url: /3e/b1/
+            texte: "Niveaux 1, 2, 4 et 6 : pourcentages, coefficient multiplicateur, évolutions successives."
+
+  - slug: pile-au-milieu
+    titre: "Pile au milieu"
+    accroche: "Pose tes jetons sur le plateau et trouve le point d’équilibre. Moyenne et médiane n’auront plus de secret."
+    theme: stats
+    duree: "6 min par niveau"
+    couleur: "#9ad66b"
+    niveaux: [1, 2, 3, 4]
+    base: 0
+    natif: false
+    intro: "Des jetons sur un plateau : la moyenne est le point d’équilibre, la médiane coupe la file en deux. Et quand une valeur extrême arrive, qui bouge le plus ?"
+    classes:
+      4e:
+        niv: [1, 2, 3, 4]
+        quoi: "Niveaux 1 à 4 · moyenne, moyenne pondérée, médiane, valeur extrême"
+        chapitres:
+          - url: /4e/b2/
+            texte: "Niveaux 1 à 4 : moyenne, moyenne pondérée, médiane, et l’effet d’une valeur extrême."
+      3e:
+        niv: [1, 2, 3, 4]
+        quoi: "Niveaux 1 à 4 · moyenne, moyenne pondérée, médiane, valeur extrême"
+        chapitres:
+          - url: /3e/b2/
+            texte: "Niveaux 1 à 4 : moyenne, moyenne pondérée, médiane, valeur extrême."
+
+  - slug: le-grand-tirage
+    cacher:
+      - sel: "#tab-tableau, #t-tableau, #tab-pieges, #t-pieges"
+    titre: "Le Grand Tirage"
+    accroche: "Urnes, dés et roues : peins les issues et calcule tes chances de gagner."
+    theme: probas
+    duree: "6 min par niveau"
+    couleur: "#7aa2ff"
+    niveaux: [5, 6]
+    base: 1
+    natif: false
+    intro: "Urnes, dés et roues : peins les issues qui réalisent un événement, puis son contraire, puis « A et B », « A ou B », et calcule les probabilités."
+    classes:
+      3e:
+        niv: [5, 6]
+        quoi: "Niveaux 5 et 6 · événement contraire, « et », « ou »"
+        chapitres:
+          - url: /3e/b2/
+            texte: "Niveaux 5 et 6 : événement contraire, « A et B », « A ou B »."

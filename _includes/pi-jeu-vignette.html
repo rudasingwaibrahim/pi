@@ -1,0 +1,97 @@
+{%- comment -%}
+  _includes/pi-jeu-vignette.html — vignette originale d'un jeu de la page Jeux de π Pi (dessins du site, aucun emprunt).
+  Paramètre : j = entrée de _data/jeux.yml (slug, couleur). Décorative : le titre du jeu est écrit à côté (aria-hidden).
+  Contour et encre : #1d1b3a (style « autocollant » de Pi) ; fond : couleur du jeu.
+{%- endcomment -%}
+{%- assign _j = include.j -%}
+<svg class="pj-vig" viewBox="0 0 200 120" aria-hidden="true" focusable="false">
+  <rect x="2" y="2" width="196" height="116" rx="18" fill="{{ _j.couleur }}" stroke="#1d1b3a" stroke-width="3"/>
+  <g stroke="#1d1b3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  {%- case _j.slug %}
+  {%- when "rally" %}
+    <path d="M10 104 L74 40 L126 40 L190 104 Z" fill="#3d3a5c"/>
+    <path d="M100 46 V58 M100 70 V84 M100 94 V104" stroke="#ffd34d" stroke-width="4" fill="none"/>
+    <rect x="58" y="22" width="30" height="24" rx="6" fill="#fff"/><text x="73" y="40" font-size="15" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" stroke="none" fill="#1d1b3a">42</text>
+    <rect x="112" y="22" width="30" height="24" rx="6" fill="#ffd34d"/><text x="127" y="40" font-size="15" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" stroke="none" fill="#1d1b3a">48</text>
+    <path d="M78 86 Q100 74 122 86 L126 104 L74 104 Z" fill="#ff5c7a"/><circle cx="84" cy="104" r="7" fill="#1d1b3a"/><circle cx="116" cy="104" r="7" fill="#1d1b3a"/>
+  {%- when "ascenseur-relatifs" %}
+    <rect x="70" y="10" width="60" height="100" rx="6" fill="#fff8ec"/>
+    <path d="M70 60 H130" stroke-dasharray="6 6"/>
+    <rect x="80" y="34" width="40" height="22" rx="5" fill="#ffd34d"/>
+    <text x="100" y="51" font-size="16" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" stroke="none" fill="#1d1b3a">+3</text>
+    <text x="100" y="86" font-size="16" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" stroke="none" fill="#1d1b3a">−2</text>
+    <path d="M150 34 l10 -14 l10 14 Z M150 80 l10 14 l10 -14 Z" fill="#fff"/>
+    <text x="40" y="66" font-size="22" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" stroke="none" fill="#1d1b3a">0</text>
+  {%- when "le-cartographe" %}
+    <rect x="22" y="14" width="156" height="92" rx="10" fill="#fff8ec"/>
+    <path d="M22 60 H178 M100 14 V106" fill="none"/>
+    <path d="M48 14 V106 M74 14 V106 M126 14 V106 M152 14 V106 M22 37 H178 M22 83 H178" stroke-width="1.2" stroke-opacity=".35" fill="none"/>
+    <path d="M140 46 c0 -12 18 -12 18 0 c0 10 -9 18 -9 18 c0 0 -9 -8 -9 -18 Z" fill="#ff5c7a"/><circle cx="149" cy="46" r="3.5" fill="#fff"/>
+    <circle cx="61" cy="83" r="7" fill="#ffd34d"/>
+  {%- when "ascenseur-litteral" %}
+    <rect x="24" y="34" width="44" height="52" rx="10" fill="#fff"/><text x="46" y="68" font-size="20" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" stroke="none" fill="#1d1b3a">3x</text>
+    <rect x="78" y="34" width="44" height="52" rx="10" fill="#ffd34d"/><text x="100" y="68" font-size="20" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" stroke="none" fill="#1d1b3a">−x</text>
+    <rect x="132" y="34" width="44" height="52" rx="10" fill="#fff8ec"/><text x="154" y="68" font-size="20" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" stroke="none" fill="#1d1b3a">+5</text>
+    <path d="M100 98 V112 M92 104 L100 112 L108 104" fill="none"/>
+  {%- when "sacs-surprise" %}
+    <path d="M40 40 Q38 28 50 26 L70 26 Q82 28 80 40 L88 96 Q88 106 78 106 L42 106 Q32 106 32 96 Z" fill="#fff8ec"/>
+    <path d="M46 26 Q60 16 74 26" fill="none"/>
+    <text x="60" y="80" font-size="26" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" stroke="none" fill="#1d1b3a">x</text>
+    <path d="M120 40 Q118 28 130 26 L150 26 Q162 28 160 40 L168 96 Q168 106 158 106 L122 106 Q112 106 112 96 Z" fill="#fff8ec"/>
+    <path d="M126 26 Q140 16 154 26" fill="none"/>
+    <text x="140" y="80" font-size="26" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" stroke="none" fill="#1d1b3a">x</text>
+    <circle cx="100" cy="98" r="6" fill="#ffd34d"/><circle cx="90" cy="88" r="6" fill="#ff5c7a"/><circle cx="104" cy="82" r="6" fill="#fff"/>
+  {%- when "carreleur-malin" %}
+    <rect x="30" y="20" width="90" height="80" fill="#fff8ec"/>
+    <rect x="120" y="20" width="50" height="80" fill="#ff9b7a"/>
+    <path d="M60 20 V100 M90 20 V100 M30 47 H120 M30 73 H120" stroke-width="1.6" fill="none"/>
+    <text x="75" y="15" font-size="14" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" stroke="none" fill="#1d1b3a">x</text>
+    <text x="145" y="15" font-size="14" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" stroke="none" fill="#1d1b3a">3</text>
+    <text x="145" y="66" font-size="16" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" stroke="none" fill="#1d1b3a">3a</text>
+  {%- when "machine-abracadabra" %}
+    <rect x="62" y="30" width="76" height="62" rx="12" fill="#fff8ec"/>
+    <circle cx="86" cy="58" r="12" fill="#ffd34d"/><circle cx="114" cy="66" r="9" fill="#ff5c7a"/>
+    <path d="M14 61 H56 M48 53 L56 61 L48 69 M144 61 H186 M178 53 L186 61 L178 69" fill="none"/>
+    <text x="30" y="50" font-size="16" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" stroke="none" fill="#1d1b3a">7</text>
+    <text x="168" y="50" font-size="16" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" stroke="none" fill="#1d1b3a">23</text>
+    <path d="M90 30 V18 M110 30 V22" fill="none"/><circle cx="90" cy="16" r="4" fill="#fff"/>
+  {%- when "balance-equations" %}
+    <path d="M100 26 V100 M70 108 H130" fill="none"/>
+    <path d="M36 40 H164" fill="none"/>
+    <path d="M36 40 L20 72 H52 Z M164 40 L148 72 H180 Z" fill="#fff8ec"/>
+    <text x="36" y="68" font-size="15" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" stroke="none" fill="#1d1b3a">2x+1</text>
+    <text x="164" y="68" font-size="15" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" stroke="none" fill="#1d1b3a">7</text>
+    <circle cx="100" cy="24" r="7" fill="#ffd34d"/>
+  {%- when "zoom-carre" %}
+    <rect x="48" y="14" width="92" height="92" rx="8" fill="#fff8ec"/>
+    <rect x="66" y="32" width="56" height="56" fill="#ff7ab6" fill-opacity=".55"/>
+    <rect x="80" y="46" width="28" height="28" fill="#ffd34d"/>
+    <path d="M48 30 V14 H64 M124 14 H140 V30 M140 90 V106 H124 M64 106 H48 V90" stroke-width="4" fill="none"/>
+    <text x="168" y="44" font-size="22" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" stroke="none" fill="#1d1b3a">×2</text>
+  {%- when "le-clip" %}
+    {%- for r in (0..2) %}{%- for c in (0..3) %}
+    <circle cx="{{ c | times: 30 | plus: 55 }}" cy="{{ r | times: 28 | plus: 32 }}" r="9" fill="{% if r == 1 %}#ffd34d{% else %}#fff8ec{% endif %}"/>
+    {%- endfor %}{%- endfor %}
+    <path d="M170 24 q8 10 0 20 M178 18 q12 16 0 32" fill="none"/>
+  {%- when "cent-pour-cent" %}
+    <rect x="20" y="40" width="160" height="30" rx="15" fill="#fff8ec"/>
+    <rect x="20" y="40" width="104" height="30" rx="15" fill="#ffd34d"/>
+    <path d="M20 86 H180 M20 80 V92 M100 80 V92 M180 80 V92" fill="none"/>
+    <text x="100" y="110" font-size="13" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" stroke="none" fill="#1d1b3a">50 %</text>
+    <text x="72" y="30" font-size="18" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" stroke="none" fill="#1d1b3a">65 %</text>
+  {%- when "pile-au-milieu" %}
+    <path d="M100 74 L86 104 H114 Z" fill="#fff8ec"/>
+    <path d="M24 70 H176" stroke-width="5" fill="none"/>
+    <rect x="36" y="52" width="16" height="16" rx="4" fill="#fff"/><rect x="36" y="36" width="16" height="16" rx="4" fill="#ffd34d"/>
+    <rect x="96" y="52" width="16" height="16" rx="4" fill="#fff"/>
+    <rect x="148" y="52" width="16" height="16" rx="4" fill="#ff5c7a"/><rect x="148" y="36" width="16" height="16" rx="4" fill="#fff"/>
+  {%- when "le-grand-tirage" %}
+    <path d="M44 34 H96 V96 Q96 108 84 108 H56 Q44 108 44 96 Z" fill="#fff8ec"/>
+    <circle cx="60" cy="88" r="9" fill="#ff5c7a"/><circle cx="80" cy="90" r="9" fill="#ffd34d"/><circle cx="70" cy="70" r="9" fill="#fff"/>
+    <rect x="118" y="38" width="50" height="50" rx="10" fill="#fff" transform="rotate(12 143 63)"/>
+    <g fill="#1d1b3a" stroke="none"><circle cx="133" cy="52" r="4.5"/><circle cx="145" cy="64" r="4.5"/><circle cx="155" cy="76" r="4.5"/></g>
+  {%- else %}
+    <circle cx="100" cy="60" r="30" fill="#fff8ec"/>
+  {%- endcase %}
+  </g>
+</svg>

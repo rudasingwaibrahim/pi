@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Copie générée par pi-jeux-sync.py depuis sigma-arcade/balance-equations/ (ne pas modifier ici : relancer coord/pi-jeux-sync.py). -->
+<script>window.PI_JEU={"jeu":"balance-equations","base":0,"niveaux":[1,2,3,5,6,7,8],"classes":{"4e":[1,2,3,5,6,7,8],"3e":[1,2,3,5,6,7,8]},"natif":true,"cacher":[]};</script>
+<script src="/jeux/commun/pi-niveaux.js?v=3"></script>
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('pi-theme')}catch(e){}if(t!=='light'&&t!=='dark'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)t='light';if(t==='light')d.setAttribute('data-theme','light');d.classList.add('sg-barre')})();</script>
+<script src="/jeux/commun/sigma-progression.js?v=3"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Une équation est une balance en équilibre : on fait la même chose aux deux membres jusqu’à trouver la valeur de x, puis on vérifie.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<title>La Balance Magique · Les jeux de π Pi</title>
+<link rel="preload" as="font" type="font/woff2" href="/jeux/commun/polices/outfit/outfit-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/jeux/commun/polices/outfit/outfit-latin-600-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/jeux/commun/polices/outfit/outfit-latin-800-normal.woff2" crossorigin>
+<link rel="stylesheet" href="/jeux/commun/css/fonts.css?v=2">
+<link rel="stylesheet" href="/jeux/commun/css/jetons.css?v=2">
+<link rel="stylesheet" href="/jeux/commun/sigma-theme.css?v=3">
+<style>
+/* VOICE : clair, encourageant, vocabulaire du cours de 3e (« aux deux membres ») ; jamais de mise en échec.
+   IDEA : une balance de laiton dont chaque plateau porte les TERMES de l'équation, signe compris ; la copie s'écrit à côté, ligne à ligne.
+   PICTURE : la tuile « + 5 » qui traverse la balance et se retourne en « − 5 » ; la balance qui penche (≠) quand on oublie de changer le signe.
+   COLOUR and TYPE : termes en x en violet (couleur A), nombres en orange (couleur B) ; Outfit, thème sombre Sigma.
+   LAYOUT : téléphone d'abord — niveaux, balance, copie, actions empilés ; ordinateur : balance et actions à gauche, copie à droite. */
+:root{color-scheme:dark;
+--bg:var(--sg-bg2);--ink:var(--sg-text);--mut:var(--sg-muted);--panel:var(--sg-panel);--line:var(--sg-border-strong);--line2:var(--sg-border);
+--or:var(--sg-accent);--orsoft:var(--sg-accent-soft);--gold:var(--sg-gold);--goldb:var(--sg-gold-bright);--ok:var(--sg-ok);--ko:var(--sg-coral);
+--ca:#c9b3ff;--cab:rgba(183,156,255,.16);--cal:#a98bff;      /* couleur A : termes en x */
+--cb:#ffc27a;--cbb:rgba(255,166,64,.14);--cbl:#ff9e2c;      /* couleur B : nombres */
+--vx:#c3a6ff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--sg-font);overflow-x:clip}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+header{max-width:1320px;margin:auto;padding:18px max(3vw,16px) 2px}
+h1{font-size:clamp(28px,3.6vw,42px);font-weight:800;letter-spacing:-.01em;line-height:1.08;margin:2px 0 6px}
+header p{margin:0;color:var(--mut);max-width:78ch}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;color:var(--ink);border-bottom:2px solid var(--or)}
+.app{max-width:1320px;margin:auto;padding:10px max(3vw,16px) 40px;display:grid;gap:14px clamp(18px,2.4vw,30px);
+  grid-template-columns:minmax(0,1.45fr) minmax(320px,1fr);grid-template-areas:"lv col" "stage col" "act col";grid-template-rows:auto auto 1fr;align-items:start}
+.lvbox{grid-area:lv}.stagebox{grid-area:stage}.colR{grid-area:col;display:flex;flex-direction:column;gap:14px;position:sticky;top:10px}.copy{grid-area:copy}.actbox{grid-area:act}.own{grid-area:own}
+.vx{color:var(--vx);font-style:italic;font-weight:700}
+.m{white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.78em;line-height:1.08;margin:0 .08em}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .14em}
+/* niveaux */
+.lvrow{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin;scroll-snap-type:x proximity}
+.lvrow button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-weight:600;font-size:15px;cursor:pointer;scroll-snap-align:start;white-space:nowrap}
+.lvrow button:hover{border-color:var(--or)}
+.lvrow button[aria-pressed=true]{background:var(--or);color:var(--sg-on-accent);border-color:var(--or)}
+.lvrow button .st{margin-left:6px;color:var(--goldb);font-size:13px}
+.lvrow button[aria-pressed=true] .st{color:var(--sg-on-accent)}
+.lvhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 6px}
+.lvhead h2{margin:0;font-size:clamp(20px,2.2vw,24px);line-height:1.2;flex:1 1 220px}
+.dots{display:flex;gap:6px;align-items:center}
+.dots span{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots span.g{background:var(--ok)}.dots span.r{background:var(--ko)}.dots span.c{background:var(--or);box-shadow:0 0 0 3px var(--orsoft)}
+.snd{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px dashed var(--line);background:transparent;font-weight:600;font-size:14px;cursor:pointer}
+.snd[aria-pressed=true]{border-color:var(--or);background:var(--orsoft)}
+.rule{border:1px solid var(--line2);border-radius:14px;background:rgba(108,142,255,.07);padding:0 14px;margin:0}
+.rule summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:var(--goldb)}
+.rule p{margin:0 0 12px;line-height:1.5}
+/* énoncé de problème */
+.enonce{border-radius:14px;border:1.5px solid rgba(232,199,102,.45);background:rgba(200,168,75,.08);padding:12px 14px;margin:0 0 10px;line-height:1.5}
+.enonce b{color:var(--goldb)}
+/* balance */
+.stage{position:relative;border-radius:18px;border:1px solid var(--line2);box-shadow:var(--sg-shadow-card);overflow:hidden;
+  background:radial-gradient(60% 70% at 50% 10%,rgba(232,199,102,.13),transparent 70%),linear-gradient(180deg,#0f2040,#081326);padding:6px 8px 8px}
+.stage.tilt{box-shadow:0 0 0 2px rgba(255,107,107,.55),var(--sg-shadow-card)}
+.bal{position:relative;display:flex;justify-content:space-between;padding-top:40px;min-height:200px;--ang:0deg;--dyL:0px;--dyR:0px}
+.post{position:absolute;left:50%;top:30px;bottom:16px;width:12px;margin-left:-6px;border-radius:6px;background:linear-gradient(90deg,#a87412,#ffe08a,#a87412)}
+.foot{position:absolute;left:50%;bottom:4px;width:84px;margin-left:-42px;height:14px;border-radius:8px 8px 3px 3px;background:linear-gradient(#e0a92e,#8a5c0a)}
+.beam{position:absolute;left:23%;right:23%;top:28px;height:10px;border-radius:6px;background:linear-gradient(#ffe08a,#c08d1c);border:1px solid #8a5c0a;
+  transform:rotate(var(--ang));transition:transform .7s cubic-bezier(.3,1.45,.5,1)}
+.pivot{position:absolute;left:50%;top:24px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2c0,#c08d1c);border:1.5px solid #8a5c0a;z-index:2}
+.sym{position:absolute;left:50%;top:-4px;transform:translateX(-50%);font:800 26px/1 var(--sg-font);color:var(--ok);z-index:2}
+.sym.ne{color:var(--ko)}
+.pan{flex:0 0 46%;display:flex;flex-direction:column;transition:transform .7s cubic-bezier(.3,1.45,.5,1)}
+#pL{transform:translateY(var(--dyL))}#pR{transform:translateY(var(--dyR))}
+.pan::before{content:"";align-self:center;width:62%;height:16px;border:2px solid rgba(232,199,102,.6);border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-end;gap:6px;min-height:104px;padding:6px 2px 4px}
+.plate{height:12px;border-radius:0 0 60% 60%/0 0 100% 100%;background:linear-gradient(#fbe6a6,#c08d1c);border:1px solid #8a5c0a}
+.plab{text-align:center;font-size:13px;color:var(--mut);margin-top:2px}
+.zero{align-self:flex-end;font:700 20px var(--sg-font);color:var(--cb);opacity:.85;padding:0 6px 10px}
+.tl{min-width:48px;min-height:46px;padding:2px 10px;border-radius:12px;border:2px solid;font:700 20px/1.1 var(--sg-font);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:1px;white-space:nowrap;transition:box-shadow .2s,background .2s}
+.tl.x{background:var(--cab);border-color:var(--cal);color:var(--ca)}
+.tl.n{background:var(--cbb);border-color:var(--cbl);color:var(--cb)}
+.tl.p{background:linear-gradient(90deg,var(--cab),var(--cbb));border-color:#e8c766;color:var(--ink);border-style:dashed}
+.tl.raw{background:rgba(255,255,255,.06);border-color:var(--line);color:var(--ink);cursor:default;font-size:19px}
+.tl .vx{color:inherit}
+.tl.mis{animation:mis 1.6s ease-in-out infinite}
+@keyframes mis{0%,100%{box-shadow:0 0 0 2px rgba(255,255,255,.10)}50%{box-shadow:0 0 0 4px rgba(255,255,255,.45),0 0 14px rgba(255,255,255,.25)}}
+.tl.sel,.tl.foc{box-shadow:0 0 0 3px var(--or),0 0 18px var(--sg-glow);animation:none}
+.tl:hover:not(:disabled){filter:brightness(1.15)}
+.badge{position:absolute;top:44px;padding:4px 12px;border-radius:999px;background:var(--or);color:var(--sg-on-accent);font:800 20px var(--sg-font);z-index:3;pointer-events:none;animation:bdg .9s ease-out forwards}
+@keyframes bdg{0%{opacity:0;transform:translateY(-8px) scale(.8)}20%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin:6px 4px 0}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:2px solid}
+.legend i.a{background:var(--cab);border-color:var(--cal)}.legend i.b{background:var(--cbb);border-color:var(--cbl)}
+/* copie */
+.copy{background:var(--sg-panel);border:1px solid var(--line2);box-shadow:var(--sg-shadow-card);border-radius:16px;padding:12px 16px 14px}
+.copy h2{font-size:19px;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.copy h2 span{font-size:14px;color:var(--mut);font-weight:600}
+.log{list-style:none;margin:0;padding:0;font-size:clamp(19px,1.7vw,22px);line-height:1.45;max-height:min(62vh,560px);overflow-y:auto;overflow-x:hidden}
+.log li{padding:5px 8px;border-radius:10px;border-bottom:1px dashed rgba(120,160,255,.14);display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px}
+.log li .lh{overflow-x:auto;max-width:100%}
+.log li .ln{font-size:14px;color:var(--mut);line-height:1.35}
+.log li.orig{font-weight:700}
+.log li.live{background:rgba(108,142,255,.12)}
+.log li.bad{background:rgba(255,107,107,.12)}
+.log li.fin{color:var(--ok);font-weight:700}
+.log li.sub{font-size:15px;color:var(--goldb);font-weight:700;border-bottom:0;padding-bottom:0}
+.log .ca{color:var(--ca)}.log .cb{color:var(--cb)}.log .hl{text-decoration:underline 3px;text-underline-offset:4px}
+.log .opn{color:#9fb4ff;font-weight:700}
+.neq{color:var(--ko)}
+.log .vx{color:inherit}
+.log .ca .vx{color:var(--ca)}
+/* actions */
+.act{background:var(--sg-panel);border:1px solid var(--line2);border-radius:16px;padding:12px 14px 14px}
+.ask{margin:0 0 10px;font-size:18px;font-weight:600;line-height:1.45}
+.ask .m{font-size:1.06em}
+.tip{margin:8px 0 0;color:var(--mut);min-height:1.4em;font-size:15px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:10px}
+.chips.col{grid-template-columns:minmax(0,1fr)}
+.chips.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.chip{min-height:54px;padding:6px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--sg-raise);font:700 21px/1.25 var(--sg-font);cursor:pointer;text-align:center}
+.chips.col .chip{text-align:left;font-size:19px;font-weight:600}
+.chip:hover{border-color:var(--or);background:#18305a}
+.chip .ca{color:var(--ca)}.chip .cb{color:var(--cb)}
+.chip.sx{border-color:var(--cal);color:var(--ca);background:var(--cab)}.chip.sn{border-color:var(--cbl);color:var(--cb);background:var(--cbb)}
+.chip.sx .vx{color:inherit}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.btn{min-height:48px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--sg-raise);font-weight:600;cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--or)}
+.btn.or{background:#ff7a00;color:#1d0e00;border-color:#ff7a00;box-shadow:0 6px 20px -8px rgba(255,122,0,.6)}.btn.or:hover:not(:disabled){background:#ff9333}
+.btn.gh{background:transparent}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.typed{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font:700 22px var(--sg-font);margin:2px 0 10px}
+.ans{width:4.6em;height:50px;padding:0 6px;font:700 22px var(--sg-font);text-align:center;border:1.5px solid var(--line);border-bottom:3px solid var(--or);border-radius:10px;background:var(--bg);color:var(--ink)}
+.ans.on{box-shadow:0 0 0 3px var(--orsoft);border-color:var(--or)}
+.typed .pad{flex:1 1 100%}
+.tl .tw{white-space:nowrap}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:420px}
+.pad button{height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font:600 22px var(--sg-font);cursor:pointer}
+.pad button:hover{border-color:var(--or)}
+.pad .val{grid-column:span 2;background:#ff7a00;color:#1d0e00;border:0;font-size:18px;font-weight:700}
+/* retours */
+.fb{border-radius:16px;padding:12px 16px;margin:0 0 12px;background:rgba(200,168,75,.12);border:1.5px solid rgba(232,199,102,.55)}
+.fb.rv{background:rgba(255,107,107,.10);border-color:rgba(255,107,107,.6)}
+.fb>b{display:block;font-size:19px;margin-bottom:4px}
+.fb #fbp p{margin:6px 0}
+.fb .m{font-weight:700}
+.win{border-radius:16px;padding:14px 18px;margin:0 0 12px;background:linear-gradient(150deg,rgba(200,168,75,.18),rgba(200,168,75,.05));border:1.5px solid rgba(232,199,102,.6)}
+.win .big{font:800 clamp(26px,3.6vw,38px)/1.15 var(--sg-font);color:var(--goldb)}
+.win p{margin:6px 0}
+/* équation personnelle */
+.own{border:1.5px dashed var(--line);border-radius:16px;padding:10px 14px 12px}
+.own label{font-weight:700;display:block;margin-bottom:6px}
+.own form{display:flex;gap:8px;flex-wrap:wrap}
+.own input{flex:1 1 170px;height:48px;font:600 18px var(--sg-font);padding:0 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.own .warn{color:var(--ko);font-size:15px;margin:6px 0 0;min-height:1.4em}
+.own small{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.beam,.pan{transition:none}.tl.mis{animation:none}.badge{animation:none;opacity:0}}
+@media(max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr);grid-template-areas:"lv" "stage" "copy" "act" "own";grid-template-rows:none;gap:12px}
+  .colR{display:contents}
+  .log{max-height:170px}
+}
+@media(max-width:520px){
+  header{padding-top:12px}
+  header .intro{display:none}
+  .back{margin-bottom:14px} /* laisse passer le bouton de musique du kit */
+  h1{font-size:28px}
+  .bal{padding-top:36px;min-height:130px}
+  .lvhead h2{font-size:18px}
+  .rule summary{min-height:44px}
+  .tl{font-size:18px;min-height:44px;padding:2px 8px;min-width:46px}
+  .tiles{min-height:52px;gap:5px}
+  .ask{font-size:17px}
+  .chip{font-size:19px;min-height:52px}
+  .copy{padding:10px 12px}
+  .log{font-size:19px;max-height:150px}
+  .act{padding:10px 12px 12px}
+  .sk-final-btn .s{display:inline!important}
+}
+</style>
+</head>
+<body>
+<header>
+<a class="back" href="/jeux/">← Les jeux de π Pi</a>
+<h1>La Balance Magique</h1>
+<p class="intro">Une équation est une balance en équilibre : on fait la même chose aux deux membres jusqu’à trouver la valeur de x, puis on vérifie.</p>
+</header>
+
+<main class="app">
+<section class="lvbox" aria-label="Niveau">
+<div class="lvrow" id="lv" role="group" aria-label="Niveaux"></div>
+<div class="lvhead"><h2 id="lvt"></h2><div class="dots" id="dots" role="img" aria-label="Progression du niveau"></div></div>
+<details class="rule" id="rulebox" open><summary>La règle du niveau</summary><p id="rule"></p></details>
+</section>
+
+<section class="stagebox" aria-label="Balance">
+<div class="enonce" id="enonce" hidden></div>
+<div class="stage" id="stage">
+<div class="bal" id="bal" role="group" aria-label="Balance : premier membre à gauche, second membre à droite">
+<div class="post"></div><div class="foot"></div><div class="beam" id="beam"></div><div class="pivot"></div><div class="sym" id="sym" aria-hidden="true">=</div>
+<div class="pan" id="pL"><div class="tiles" id="tL"></div><div class="plate"></div><div class="plab">1<sup>er</sup> membre</div></div>
+<div class="pan" id="pR"><div class="tiles" id="tR"></div><div class="plate"></div><div class="plab">2<sup>nd</sup> membre</div></div>
+</div>
+</div>
+<div class="legend" aria-hidden="true"><span><i class="a"></i>termes en <span class="vx">x</span> (couleur A)</span><span><i class="b"></i>nombres (couleur B)</span></div>
+</section>
+
+<div class="colR">
+<aside class="copy" aria-label="Ma copie">
+<h2>Ma copie <span id="copyl"></span></h2>
+<ol class="log" id="log" aria-live="polite"></ol>
+</aside>
+<section class="own" aria-label="Mon équation">
+<label for="ownin">Mon équation</label>
+<form id="ownf"><input id="ownin" autocomplete="off" spellcheck="false" placeholder="ex. 5 − 2(x − 1) = x + 4"><button class="btn" type="submit">Résoudre</button></form>
+<p class="warn" id="ownw" aria-live="polite"></p>
+<small>Nombres entiers, une seule lettre <span class="vx">x</span>, parenthèses du type k(x + a) permises.</small>
+</section>
+</div>
+
+<section class="actbox" aria-label="Actions">
+<div class="fb" id="fb" hidden><b id="fbt"></b><div id="fbp"></div><div class="row" id="fbr"></div></div>
+<div class="act" id="act" aria-live="polite"></div>
+<div class="win" id="win" hidden><div class="big" id="winx"></div><p id="winp"></p><div class="row"><button class="btn or" id="next" type="button">Équation suivante →</button></div></div>
+</section>
+
+</main>
+
+<script>
+/* ===== La Balance Magique (niveau supérieur) — moteur du jeu =====
+   Comprendre (aux deux membres) → automatiser (changer de membre, changer de signe) → coefficient avec son signe
+   → parenthèses → fractions → produit nul, quotient → mise en équation. */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const nz=(a,b)=>{let v;do{v=ri(a,b)}while(v===0);return v};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MI='−',NB=' ';
+
+/* ---------------- fractions exactes ---------------- */
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t}return a||1};
+function Q(n,d){if(typeof n==='object')return n;if(d===undefined)d=1;if(d<0){n=-n;d=-d}const g=gcd(n,d);return{n:n/g+0,d:d/g}}
+const add=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d),neg=a=>Q(-a.n,a.d),sub=(a,b)=>add(a,neg(b)),mul=(a,b)=>Q(a.n*b.n,a.d*b.d),dvd=(a,b)=>Q(a.n*b.d,a.d*b.n);
+const qeq=(a,b)=>a.n===b.n&&a.d===b.d,qabs=a=>Q(Math.abs(a.n),a.d),qv=a=>a.n/a.d,isI=a=>a.d===1,inv=a=>Q(a.d,a.n);
+const ZERO=Q(0),ONE=Q(1),MONE=Q(-1);
+
+/* ---------------- écriture ---------------- */
+const X='<i class="vx">x</i>';
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+function qH(q){q=Q(q);const s=q.n<0?MI:'',a=Math.abs(q.n);return q.d===1?s+a:s+fr(a,q.d)}
+function qP(q){q=Q(q);return q.n<0?'('+qH(q)+')':qH(q)}
+function qT(q){q=Q(q);return (q.n<0?'-':'')+Math.abs(q.n)+(q.d>1?'/'+q.d:'')}
+function xb(c){const a=qabs(c);if(a.d===1)return (a.n===1?'':a.n)+X;return fr((a.n===1?'':a.n)+X,a.d)}
+const sg=t=>t.t==='p'?t.k.n<0:t.t==='raw'?false:t.c.n<0;
+function bodyH(t){
+  if(t.t==='n')return qH(qabs(t.c));
+  if(t.t==='x')return xb(t.c);
+  if(t.t==='raw')return t.h;
+  const k=qabs(t.k);return (qeq(k,ONE)?'':qH(k))+'('+memH(t.in,1)+')';
+}
+const kcls=t=>t.t==='x'?'ca':t.t==='n'?'cb':'cp';
+function memH(ts,plain){
+  if(!ts.length)return plain?'0':'<span class="cb">0</span>';
+  return ts.map((t,i)=>{const n=sg(t),s=t.t==='raw'?'':i===0?(n?MI:''):(n?MI+NB:'+'+NB),b=bodyH(t);
+    return (i?' ':'')+(plain?s+b:`<span class="${kcls(t)}${t.hl?' hl':''}">${s}${b}</span>`)}).join('');
+}
+const tileH=t=>t.t==='raw'?t.h:(sg(t)?MI:'+')+bodyH(t);
+const eqH=(L,R,neq)=>`<span class="m">${memH(L)}</span> ${neq?'<b class="neq">≠</b>':'='} <span class="m">${memH(R)}</span>`;
+const txt=h=>String(h).replace(/<span class="fr"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g,'$1/$2').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ');
+const setH=vs=>vs.length?`{${vs.map(qH).join(NB+'; ')}}`:'∅';
+
+/* ---------------- termes ---------------- */
+let UID=0;
+const TX=c=>({t:'x',c:Q(c),id:++UID}),TN=c=>({t:'n',c:Q(c),id:++UID}),TP=(k,a)=>({t:'p',k:Q(k),in:a,id:++UID}),TRW=h=>({t:'raw',h,id:++UID});
+const cl=t=>t.t==='p'?{...t,in:t.in.map(cl),id:++UID,hl:0}:{...t,id:++UID,hl:0};
+function tv(t,x){return t.t==='n'?t.c:t.t==='x'?mul(t.c,x):t.t==='p'?mul(t.k,mv(t.in,x)):ZERO}
+const mv=(ts,x)=>ts.reduce((s,t)=>add(s,tv(t,x)),ZERO);
+function lc(ts){let a=ZERO,b=ZERO;for(const t of ts){if(t.t==='x')a=add(a,t.c);else if(t.t==='n')b=add(b,t.c);else if(t.t==='p'){const r=lc(t.in);a=add(a,mul(t.k,r.a));b=add(b,mul(t.k,r.b))}}return{a,b}}
+function solveLin(L,R){const l=lc(L),r=lc(R),a=sub(l.a,r.a),b=sub(r.b,l.b);return a.n===0?null:dvd(b,a)}
+function symT(t){if(t.t==='n')return '('+qT(t.c)+')';if(t.t==='x')return '('+qT(t.c)+')*x';if(t.t==='p')return '('+qT(t.k)+')*('+symM(t.in)+')';return '0'}
+const symM=ts=>ts.length?ts.map(symT).join('+'):'0';
+const symEq=(L,R)=>`Eq(${symM(L)},${symM(R)})`;
+const zeroT=ts=>ts.some(t=>(t.t==='n'&&t.c.n===0)||(t.t==='x'&&t.c.n===0)||(t.t==='p'&&(t.k.n===0||zeroT(t.in))));
+function lin(L,R){const x0=solveLin(L,R);if(!x0||zeroT(L)||zeroT(R))return null;return{kind:'lin',L,R,x0}}
+// substitution écrite : « 3 × (−4) + 5 »
+function subH(ts,x0){
+  if(!ts.length)return '0';
+  return ts.map((t,i)=>{let n,b;
+    if(t.t==='n'){n=t.c.n<0;b=qH(qabs(t.c))}
+    else if(t.t==='x'){n=t.c.n<0;const a=qabs(t.c);b=qeq(a,ONE)?qP(x0):qH(a)+' × '+qP(x0)}
+    else{n=t.k.n<0;const k=qabs(t.k);b=(qeq(k,ONE)?'':qH(k)+' × ')+'('+subH(t.in,x0)+')'}
+    return i===0?(n?MI:'')+b:(n?' '+MI+' ':' + ')+b}).join('');
+}
+
+/* ---------------- niveaux ---------------- */
+const LV=[
+ {t:'Aux deux membres',c:'Ajouter, soustraire',mode:'op',
+  r:`On ne change pas les solutions d'une équation en <b>ajoutant</b> ou en <b>soustrayant</b> un même nombre <b>aux deux membres</b>. Pour faire disparaître + 5, on soustrait 5 aux deux membres : la balance reste en équilibre.`},
+ {t:'Multiplier, diviser',c:'×, ÷',mode:'op',
+  r:`On ne change pas les solutions en <b>multipliant</b> ou en <b>divisant</b> les deux membres par un même nombre <b>non nul</b>. 4${X} veut dire 4 × ${X} : on divise les deux membres par 4. ${fr(X,3)} veut dire ${X} ÷ 3 : on multiplie par 3.`},
+ {t:'Deux étapes',c:'ax + b = c',mode:'op',
+  r:`D'abord les nombres (on ajoute ou on soustrait aux deux membres), ensuite le coefficient de ${X} (on divise les deux membres). Regarde la copie : + 5 disparaît à gauche et réapparaît à droite en ${MI} 5.`},
+ {t:'Changer de membre',c:'le raccourci',mode:'sort',auto:1,
+  r:`<b>Raccourci du cours :</b> un terme qui <b>change de membre change de signe</b>. + 5 qui passe dans le second membre devient ${MI} 5 : c'est exactement « soustraire 5 aux deux membres ». Touche un nombre mal placé, puis choisis son nouveau signe.`},
+ {t:'x des deux côtés',c:'ax + b = cx + d',mode:'sort',
+  r:`Les termes en ${X} (couleur A) vont dans le 1<sup>er</sup> membre, les nombres (couleur B) dans le 2<sup>nd</sup>. Chaque terme qui change de membre change de signe ; ceux qui restent gardent le leur. Puis on réduit chaque membre.`},
+ {t:'Le signe du coefficient',c:'−3x = 12',mode:'sort',
+  r:`Pour isoler ${X}, on divise les deux membres par le coefficient de ${X} <b>avec son signe</b> : ${MI}3${X} = 12 donne ${X} = 12 ÷ (${MI}3) = ${MI}4. Diviser par 3 laisserait ${MI}${X} = 4.`},
+ {t:'Parenthèses',c:'k(x + a)',mode:'sort',
+  r:`On développe d'abord : on multiplie chaque terme de la parenthèse. Un signe ${MI} devant la parenthèse change le signe de <b>chaque</b> terme : ${MI}(${X} ${MI} 3) = ${MI}${X} + 3 et ${MI}2(${X} ${MI} 3) = ${MI}2${X} + 6.`},
+ {t:'Fractions',c:'x/3, solution fraction',mode:'sort',
+  r:`${fr(X,3)} veut dire ${X} ÷ 3 : pour isoler ${X}, on multiplie les deux membres par 3. Quand la division ne tombe pas juste, la solution est une fraction : écris-la irréductible, avec la barre « / » (ex. ${MI}7/3).`},
+ {t:'Produit nul, quotient',c:'A × B = 0',mode:'sort',
+  r:`Un produit est nul si et seulement si <b>l'un au moins</b> de ses facteurs est nul : A × B = 0 ⟺ A = 0 <b>ou</b> B = 0. Un quotient ${fr('A','B')} est nul si et seulement si A = 0 et B ≠ 0 : on cherche d'abord la <b>valeur interdite</b>.`},
+ {t:'Mettre en équation',c:'problèmes',mode:'sort',
+  r:`Choisir l'inconnue, traduire l'énoncé par une équation, la résoudre, vérifier, puis répondre au problème par une phrase.`}
+];
+const NL=LV.length,PER=5;
+
+/* ---------------- générateurs ---------------- */
+function g1(){for(;;){const x=nz(-9,14),a=ri(2,12),f=ri(0,4);let L,R;
+  if(f===0){L=[TX(1),TN(a)];R=[TN(x+a)]}
+  else if(f===1){L=[TX(1),TN(-a)];R=[TN(x-a)]}
+  else if(f===2){L=[TN(a),TX(1)];R=[TN(x+a)]}
+  else if(f===3){L=[TN(x+a)];R=[TX(1),TN(a)]}
+  else{L=[TN(x-a)];R=[TX(1),TN(-a)]}
+  const e=lin(L,R);if(e)return e}}
+function g2(){for(;;){const f=ri(0,3),a=ri(2,9);let L,R;
+  if(f<2){const x=f===1?-ri(1,9):nz(-6,12);L=[TX(a)];R=[TN(a*x)];if(Math.random()<.3)[L,R]=[R,L]}
+  else{const q=ri(2,6),b=nz(-9,9);L=[TX(Q(1,q))];R=[TN(b)]}
+  const e=lin(L,R);if(e)return e}}
+function g3(){for(;;){const a=ri(2,6),b=nz(-12,12),x=nz(-8,10),c=a*x+b,f=ri(0,3);let L,R;
+  if(f<2){L=[TX(a),TN(b)];R=[TN(c)]}else if(f===2){L=[TN(b),TX(a)];R=[TN(c)]}else{L=[TN(c)];R=[TX(a),TN(b)]}
+  const e=lin(L,R);if(e)return e}}
+function g4(){for(;;){const a=Math.random()<.3?1:ri(2,6),b=nz(-12,12),x=nz(-9,10),c=a*x+b,f=ri(0,2);let L,R;
+  if(f<2){L=[TX(a),TN(b)];R=[TN(c)]}else{L=[TN(b),TX(a)];R=[TN(c)]}
+  const e=lin(L,R);if(e)return e}}
+function g5(){for(;;){const c=ri(1,5),a=c+ri(1,4),x=nz(-8,9),b=nz(-12,12),d=(a-c)*x+b,f=ri(0,4);let L,R;
+  if(f===0){L=[TX(a),TN(b)];R=[TX(c),TN(d)]}
+  else if(f===1){L=[TN(b),TX(a)];R=[TN(d),TX(c)]}
+  else if(f===2){L=[TX(a),TN(b)];R=[TN(d),TX(c)]}
+  else if(f===3){L=[TX(a)];R=[TX(c),TN((a-c)*x)]}
+  else{const bb=-(a-c)*x;L=[TX(a),TN(bb)];R=[TX(c)]}
+  const e=lin(L,R);if(e)return e}}
+function g6(){for(;;){const f=ri(0,4),x=nz(-9,9);let L,R;
+  if(f===0){const a=ri(2,9);L=[TX(-a)];R=[TN(-a*x)]}
+  else if(f===1){const a=ri(1,6),b=nz(-12,12);L=[TN(b),TX(-a)];R=[TN(b-a*x)]}
+  else if(f===2){const a=ri(1,5),c=a+ri(1,4),b=nz(-12,12);L=[TX(a),TN(b)];R=[TX(c),TN((a-c)*x+b)]}
+  else if(f===3){const a=ri(2,6),b=nz(-12,12);L=[TN(a*x+b)];R=[TX(a),TN(b)]}
+  else{const b=nz(-12,12);L=[TX(-1),TN(b)];R=[TN(-x+b)]}
+  const e=lin(L,R);if(e)return e}}
+function g7(){for(;;){const f=ri(0,4),x=nz(-8,9),a=nz(-9,9);let L,R;
+  if(f===0){const k=pick([-6,-5,-4,-3,-2,-1,2,3,4,5]);L=[TP(k,[TX(1),TN(a)])];R=[TN(k*(x+a))]}
+  else if(f===1){const k=ri(1,5),b=nz(-12,12);L=[TN(b),TP(-k,[TX(1),TN(a)])];R=[TN(b-k*(x+a))]}
+  else if(f===2){const k=ri(2,5),c=pick([1,2,3,4,5,6].filter(v=>v!==k));L=[TP(k,[TX(1),TN(a)])];R=[TX(c),TN(k*(x+a)-c*x)]}
+  else if(f===3){const c=ri(1,4),d=nz(-9,9);L=[TX(c)];R=[TN(d),TP(-1,[TX(1),TN(a)])];const r=c*x-(d-(x+a));if(r!==0)continue}
+  else{const k=ri(2,4),m=pick([-3,-2,2,3].filter(v=>v!==k)),b=nz(-9,9);L=[TP(k,[TX(1),TN(a)])];R=[TP(m,[TX(1),TN(b)]),TN(k*(x+a)-m*(x+b))]}
+  const e=lin(L,R);if(e&&isI(e.x0))return e}}
+function g8(){for(;;){const f=ri(0,4);let L,R;
+  if(f===0){const q=ri(2,6),b=nz(-9,9);L=[TX(Q(1,q))];R=[TN(b)]}
+  else if(f===1){const q=ri(2,5),c=nz(-9,9),b=nz(-9,9);L=[TX(Q(1,q)),TN(c)];R=[TN(b)]}
+  else if(f===2){const p=ri(2,5),q=pick([2,3,4,5,7].filter(v=>gcd(v,p)===1)),m=nz(-4,5);L=[TX(Q(p,q))];R=[TN(p*m)]}
+  else if(f===3){const a=ri(2,7),b=nz(-12,12),c=nz(-12,12);if((c-b)%a===0)continue;L=[TX(a),TN(b)];R=[TN(c)]}
+  else{const c=ri(1,5),a=pick([c+ri(2,4),c-ri(2,4)]),b=nz(-12,12),d=nz(-12,12);if(a===0||(d-b)%(a-c)===0)continue;L=[TX(a),TN(b)];R=[TX(c),TN(d)];if(a<0)L=[TN(b),TX(a)]}
+  const e=lin(L,R);if(e)return e}}
+
+/* niveau 9 : produit nul, quotient (étapes) */
+const fac=(a,b)=>[TX(a),TN(b)];
+const xt=c=>memH([TX(c)],1);
+const facH=ts=>memH(ts,1);
+function g9(){const f=pick([0,0,1,1,2,3]);
+  if(f===0){for(;;){const a1=pick([1,1,2,3]),a2=pick([1,1,2,-1]),b1=nz(-9,9),b2=nz(-9,9);const r1=Q(-b1,a1),r2=Q(-b2,a2);if(qeq(r1,r2)||(!isI(r1)&&!isI(r2)))continue;
+    const A=fac(a1,b1),B=fac(a2,b2),Ah=facH(A),Bh=facH(B),Sv=[r1,r2].sort((u,v)=>qv(u)-qv(v));
+    return{kind:'steps',head:[[TRW(`(${Ah})(${Bh})`)],[]],sym:`Eq((${symM(A)})*(${symM(B)}),0)`,S:Sv,steps:[
+      {type:'choice',ask:`Un produit de facteurs est nul si et seulement si…`,line:`⟺ <span class="m">${Ah} = 0</span> ou <span class="m">${Bh} = 0</span>`,note:'règle du produit nul',ch:[
+        {h:`${Ah} = 0 <b>ou</b> ${Bh} = 0`,ok:1},
+        {h:`${Ah} = 0 <b>et</b> ${Bh} = 0`,why:`Il suffit qu'<b>un</b> facteur soit nul pour que le produit soit nul : on écrit « ou ». Avec « et », il faudrait que les deux facteurs soient nuls en même temps.`},
+        {h:`${Ah} = ${Bh}`,why:`La règle du produit nul ne compare pas les deux facteurs entre eux : on écrit que l'un <b>ou</b> l'autre est égal à 0.`}]},
+      {type:'lin',L:A,R:[],label:'1<sup>er</sup> facteur'},
+      {type:'lin',L:B,R:[],label:'2<sup>e</sup> facteur'},
+      {type:'end',line:`S = ${setH(Sv)}`}]}}}
+  if(f===1){for(;;){const a=pick([1,1,2,3,-1]),b=nz(-9,9),c=pick([1,1,2]),d=nz(-9,9),r=Q(-b,a),v=Q(-d,c);
+    const same=Math.random()<.25,m=pick([1,2,3,-1]);const A=same?fac(c*m,d*m):fac(a,b);
+    const rr=solveLin(A,[]);if(!same&&qeq(rr,v))continue;if(zeroT(A))continue;
+    const B=fac(c,d),Ah=facH(A),Bh=facH(B),Sv=same?[]:[rr];
+    return{kind:'steps',head:[[TRW(fr(Ah,Bh))],[]],sym:`Eq((${symM(A)})/(${symM(B)}),0)`,S:Sv,steps:[
+      {type:'choice',ask:`Valeur interdite : le dénominateur ${Bh} ne doit pas être nul. Il s'annule pour…`,line:`Valeur interdite : <span class="m">${X} ≠ ${qH(v)}</span>`,note:`car ${Bh} = 0 pour ${X} = ${qH(v)}`,ch:uniqCh([
+        {h:`${X} = ${qH(v)}`,ok:1},{h:`${X} = ${qH(neg(v))}`,why:`${Bh} = 0 ⟺ ${xb(Q(c))} = ${qH(Q(-d))} : le nombre change de membre <b>et de signe</b>. Donc ${X} = ${qH(v)}.`},
+        {h:`${X} = ${qH(Q(-d))}`,why:`${Bh} = 0 ⟺ ${xb(Q(c))} = ${qH(Q(-d))}, puis on divise par ${c} : ${X} = ${qH(v)}.`},{h:`${X} = ${qH(Q(d))}`,why:`${Bh} = 0 ⟺ ${xb(Q(c))} = ${qH(Q(-d))} : on change le signe de ${qH(Q(d))} en changeant de membre. ${X} = ${qH(v)}.`},
+        {h:`${X} = 0`,why:`Pour ${X} = 0, ${Bh} vaut ${qH(Q(d))}, pas 0. ${Bh} = 0 ⟺ ${xb(Q(c))} = ${qH(Q(-d))}, donc ${X} = ${qH(v)}.`}])},
+      {type:'choice',ask:`Un quotient est nul si et seulement si…`,line:`⟺ <span class="m">${Ah} = 0</span> (et ${X} ≠ ${qH(v)})`,note:'quotient nul',ch:[
+        {h:`son numérateur est nul : ${Ah} = 0`,ok:1},
+        {h:`son dénominateur est nul : ${Bh} = 0`,why:`Un dénominateur n'est jamais nul : diviser par 0 est impossible. C'est le <b>numérateur</b> qui doit être nul.`},
+        {h:`numérateur et dénominateur sont égaux : ${Ah} = ${Bh}`,why:`Si numérateur et dénominateur sont égaux (et non nuls), le quotient vaut 1, pas 0.`}]},
+      {type:'lin',L:A,R:[],label:'numérateur'},
+      {type:'choice',ask:`On compare avec la valeur interdite ${X} ≠ ${qH(v)}. Conclusion :`,line:`S = ${setH(Sv)}`,note:same?'la seule solution trouvée est interdite':'',ch:same?[
+        {h:'S = ∅',ok:1},{h:`S = {${qH(v)}}`,why:`${qH(v)} annule le dénominateur : c'est la valeur interdite, elle est exclue. Il ne reste aucune solution.`},{h:`S = {${qH(v)}${NB}; ${qH(neg(v))}}`,why:`Le numérateur ne s'annule qu'en ${qH(v)}, qui est interdite : S = ∅.`}]:[
+        {h:`S = {${qH(rr)}}`,ok:1},{h:'S = ∅',why:`${qH(rr)} n'est pas la valeur interdite (${qH(v)}) : elle est solution.`},{h:`S = {${qH(rr)}${NB}; ${qH(v)}}`,why:`${qH(v)} annule le dénominateur : elle est interdite, ce n'est jamais une solution.`}]}]}}}
+  if(f===2){for(;;){const a=nz(-12,12),b=nz(-9,9);if(Math.abs(b)===1||(a%b===0&&Math.random()<.5))continue;const r=Q(a,b);
+    return{kind:'steps',head:[[TRW(fr(a<0?MI+(-a):a,X))],[TN(b)]],sym:`Eq((${a})/x,${b})`,S:[r],steps:[
+      {type:'choice',ask:`Pour ${X} ≠ 0, on multiplie les deux membres par ${X}. L'équation ${fr(qH(Q(a)),X)} = ${qH(Q(b))} devient…`,line:`⟺ <span class="m">${xt(b)} = ${qH(Q(a))}</span> (avec ${X} ≠ 0)`,note:`les deux membres multipliés par ${X}`,ch:[
+        {h:`${xt(b)} = ${qH(Q(a))}`,ok:1},
+        {h:`${X} = ${qH(Q(a*b))}`,why:`${fr(qH(Q(a)),X)} veut dire ${qH(Q(a))} ÷ ${X}. En multipliant les deux membres par ${X}, on obtient ${qH(Q(a))} = ${xt(b)}, pas ${X} = ${qH(Q(a))} × ${qP(Q(b))}.`},
+        {h:`${qH(Q(a))} = ${qH(Q(b))} + ${X}`,why:`Multiplier par ${X} n'est pas ajouter ${X} : ${fr(qH(Q(a)),X)} × ${X} = ${qH(Q(a))} et ${qH(Q(b))} × ${X} = ${xt(b)}.`}]},
+      {type:'lin',L:[TX(b)],R:[TN(a)],label:'équation obtenue'},
+      {type:'end',line:`${qH(r)} ≠ 0, donc S = ${setH([r])}`}]}}}
+  for(;;){const k=pick([-3,-2,-1,2,3]),r=nz(-8,8),b=nz(-9,9),a=k*(r+b)-r;if(a===0||a===b||Math.abs(a)>20||r===-b)continue;
+    const N=fac(1,a),D=fac(1,b),v=Q(-b);
+    return{kind:'steps',head:[[TRW(fr(facH(N),facH(D)))],[TN(k)]],sym:`Eq((x+(${a}))/(x+(${b})),${k})`,S:[Q(r)],steps:[
+      {type:'choice',ask:`Valeur interdite : ${facH(D)} ne doit pas être nul. Il s'annule pour…`,line:`Valeur interdite : <span class="m">${X} ≠ ${qH(v)}</span>`,note:'',ch:uniqCh([
+        {h:`${X} = ${qH(v)}`,ok:1},{h:`${X} = ${qH(neg(v))}`,why:`${facH(D)} = 0 ⟺ ${X} = ${qH(v)} : le nombre change de membre <b>et de signe</b>.`},
+        {h:`${X} = ${qH(Q(-a))}`,why:`La valeur interdite annule le <b>dénominateur</b> ${facH(D)}, pas le numérateur.`},
+        {h:`${X} = 0`,why:`Pour ${X} = 0, ${facH(D)} vaut ${qH(Q(b))}, pas 0. ${facH(D)} = 0 ⟺ ${X} = ${qH(v)}.`}])},
+      {type:'choice',ask:`Pour ${X} ≠ ${qH(v)}, on multiplie les deux membres par ${facH(D)}. On obtient…`,line:`⟺ <span class="m">${facH(N)} = ${k===-1?MI:qH(Q(k))}(${facH(D)})</span>`,note:`les deux membres multipliés par ${facH(D)}`,ch:[
+        {h:`${facH(N)} = ${k===-1?MI:qH(Q(k))}(${facH(D)})`,ok:1},
+        {h:`${facH(N)} = ${memH([TX(k),TN(b)],1)}`,why:`On multiplie <b>tout</b> le dénominateur par ${qP(Q(k))} : les parenthèses sont indispensables, ${qP(Q(k))} × (${facH(D)}) = ${memH([TX(k),TN(k*b)],1)}.`},
+        {h:`${facH(N)} = ${qH(Q(k))} + ${facH(D)}`,why:`Multiplier les deux membres par ${facH(D)} donne un produit, pas une somme : ${qH(Q(k))} × (${facH(D)}).`}]},
+      {type:'lin',L:N,R:[TP(k,D.map(cl))],label:'équation obtenue'},
+      {type:'end',line:`${qH(Q(r))} ≠ ${qH(v)}, donc S = ${setH([Q(r)])}`}]}}
+}
+function uniqCh(ch){const o=[];for(const c of ch)if(!o.some(d=>txt(d.h)===txt(c.h)))o.push(c);return o}
+
+/* niveau 10 : mise en équation (aucun prénom ni lieu) */
+const PB=[
+ function(){for(;;){const c=ri(1,4),a=c+ri(1,4),x=ri(2,15),b=nz(-12,12),d=(a-c)*x+b;if(!d||d===b)continue;
+  const t1=b>0?`j'ajoute ${b}`:`je soustrais ${-b}`,t2=d>0?`en ajoutant ${d}`:`en soustrayant ${-d}`;
+  return{txt:`Je pense à un nombre. Je le multiplie par ${a}, puis ${t1}. J'obtiens le même résultat qu'en le multipliant par ${c}, puis ${t2}. Quel est ce nombre ?`,unk:`On note ${X} le nombre pensé.`,
+   L:[TX(a),TN(b)],R:[TX(c),TN(d)],x0:x,bad:[[[TP(a,[TX(1),TN(b)])],[TX(c),TN(d)]],[[TX(a),TN(-b)],[TX(c),TN(d)]],[[TX(a),TN(b)],[TP(c,[TX(1),TN(d)])]]],
+   concl:[`Le nombre pensé est ${x}.`,`Le nombre pensé est ${a*x+b}.`,`Le nombre pensé est ${-x}.`],cw:[`${a*x+b} est le résultat du calcul, pas le nombre pensé (${X}).`,`On a trouvé ${X} = ${x}, pas ${-x}.`]}}},
+ function(){const l=ri(3,15),e=ri(2,9),P=2*(2*l+e);
+  return{txt:`Un rectangle a une longueur qui dépasse sa largeur de ${e} cm. Son périmètre mesure ${P} cm. Quelles sont ses dimensions ?`,unk:`On note ${X} la largeur, en cm : la longueur est ${X} + ${e}.`,
+   L:[TX(2),TP(2,[TX(1),TN(e)])],R:[TN(P)],x0:l,bad:[[[TX(1),TX(1),TN(e)],[TN(P)]],[[TX(4),TN(e)],[TN(P)]],[[TX(2),TX(1),TN(e)],[TN(P)]]],
+   concl:[`Largeur ${l} cm, longueur ${l+e} cm.`,`Largeur ${l+e} cm, longueur ${l} cm.`,`Largeur ${l} cm, longueur ${l} cm.`],cw:[`${X} est la <b>largeur</b> : la longueur est ${X} + ${e} = ${l+e} cm.`,`La longueur dépasse la largeur de ${e} cm : elle mesure ${l+e} cm.`]}},
+ function(){const n=ri(3,40),S=3*n+3;
+  return{txt:`La somme de trois nombres entiers consécutifs est égale à ${S}. Quels sont ces trois nombres ?`,unk:`On note ${X} le plus petit : les suivants sont ${X} + 1 et ${X} + 2.`,
+   L:[TX(1),TP(1,[TX(1),TN(1)]),TP(1,[TX(1),TN(2)])],R:[TN(S)],x0:n,bad:[[[TX(1),TX(1),TX(1)],[TN(S)]],[[TX(3),TN(1)],[TN(S)]],[[TX(1),TX(2),TX(3)],[TN(S)]]],
+   concl:[`${n}, ${n+1} et ${n+2}.`,`${n+1}, ${n+2} et ${n+3}.`,`${n-1}, ${n} et ${n+1}.`],cw:[`${X} = ${n} est le <b>plus petit</b> des trois nombres.`,`${X} = ${n} est le plus petit : les suivants sont ${n+1} et ${n+2}.`]}},
+ function(){for(;;){const b=ri(2,6),a=b+ri(1,4),k=ri(4,15),f=(a-b)*k;
+  return{txt:`Tarif A : ${a} € la séance. Tarif B : un abonnement de ${f} €, puis ${b} € la séance. Pour combien de séances les deux tarifs coûtent-ils le même prix ?`,unk:`On note ${X} le nombre de séances.`,
+   L:[TX(a)],R:[TN(f),TX(b)],x0:k,bad:[[[TX(a),TN(f)],[TX(b)]],[[TX(a)],[TN(f),TN(b)]],[[TN(a),TX(1)],[TN(f),TX(b)]]],
+   concl:[`Pour ${k} séances (${a*k} € avec chacun des deux tarifs).`,`Pour ${a*k} séances.`,`Pour ${f} séances.`],cw:[`${a*k} € est le prix payé, pas le nombre de séances.`,`${f} € est le prix de l'abonnement, pas le nombre de séances.`]}}},
+ function(){const c=ri(6,16),e=ri(22,38),S=2*c+e;
+  return{txt:`Un adulte a ${e} ans de plus qu'un enfant. La somme de leurs âges est ${S} ans. Quel âge a chacun ?`,unk:`On note ${X} l'âge de l'enfant : l'adulte a ${X} + ${e} ans.`,
+   L:[TX(1),TP(1,[TX(1),TN(e)])],R:[TN(S)],x0:c,bad:[[[TX(1),TN(e)],[TN(S)]],[[TX(2)],[TN(S),TN(e)]],[[TX(1),TX(e)],[TN(S)]]],
+   concl:[`L'enfant a ${c} ans et l'adulte ${c+e} ans.`,`L'enfant a ${c+e} ans et l'adulte ${c} ans.`,`L'enfant a ${c} ans et l'adulte ${S-e} ans.`],cw:[`${X} est l'âge de l'<b>enfant</b> ; l'adulte a ${e} ans de plus.`,`L'adulte a ${X} + ${e} = ${c+e} ans.`]}},
+ function(){const x=ri(31,55),e=180-3*x;
+  return{txt:`Dans un triangle isocèle, l'angle au sommet mesure ${e}° de plus que chacun des deux angles à la base. Quelles sont les mesures des angles ?`,unk:`On note ${X} la mesure d'un angle à la base, en degrés : l'angle au sommet mesure ${X} + ${e}.`,
+   L:[TX(2),TP(1,[TX(1),TN(e)])],R:[TN(180)],x0:x,bad:[[[TX(1),TP(1,[TX(1),TN(e)])],[TN(180)]],[[TX(2),TN(e)],[TN(180)]],[[TX(3)],[TN(180),TN(e)]]],
+   concl:[`Angles à la base : ${x}° chacun ; angle au sommet : ${x+e}°.`,`Angles à la base : ${x+e}° chacun ; angle au sommet : ${x}°.`,`Angles à la base : ${x}° chacun ; angle au sommet : ${e}°.`],cw:[`${X} mesure un angle à la <b>base</b> ; l'angle au sommet mesure ${X} + ${e}.`,`L'angle au sommet mesure ${X} + ${e} = ${x+e}°, pas ${e}°.`]}},
+ function(){for(;;){const a=ri(1,9),k=ri(2,6),x=nz(-5,14),R=k*(x-a);if(!R)continue;
+  return{txt:`Programme de calcul : choisir un nombre ; lui soustraire ${a} ; multiplier le résultat par ${k}. On obtient ${R<0?MI+(-R):R}. Quel nombre a-t-on choisi ?`,unk:`On note ${X} le nombre choisi.`,
+   L:[TP(k,[TX(1),TN(-a)])],R:[TN(R)],x0:x,bad:[[[TX(k),TN(-a)],[TN(R)]],[[TP(k,[TX(1),TN(a)])],[TN(R)]],[[TX(1),TN(-a)],[TN(R)]]],
+   concl:[`On a choisi ${qH(Q(x))}.`,`On a choisi ${qH(Q(R))}.`,`On a choisi ${qH(Q(x-a))}.`],cw:[`${qH(Q(R))} est le résultat du programme, pas le nombre choisi.`,`${qH(Q(x-a))} est le résultat de la première étape ; le nombre choisi est ${X} = ${qH(Q(x))}.`]}}}
+];
+function g10(){for(;;){const P=pick(PB)();const ok=solveLin(P.L,P.R);if(!ok||!qeq(ok,Q(P.x0)))continue;
+  const bad=P.bad.filter(([L,R])=>{const s=solveLin(L,R);return !s||!qeq(s,Q(P.x0))});if(bad.length<2)continue;
+  const con=uniqCh([{h:P.concl[0],ok:1}].concat(P.concl.slice(1).map((h,i)=>({h,why:P.cw[i]}))));if(con.length<3)continue;
+  return{kind:'steps',enonce:`${P.txt}<br><b>${P.unk}</b>`,head:null,sym:symEq(P.L,P.R),S:[Q(P.x0)],bad:bad.map(([L,R])=>symEq(L,R)),steps:[
+    {type:'choice',ask:`Quelle équation traduit l'énoncé ?`,line:eqH(P.L,P.R),note:'mise en équation',lineCls:'orig',ch:[{h:eqH(P.L,P.R),ok:1}].concat(bad.slice(0,3).map(([L,R])=>({h:eqH(L,R),
+      why:`Relis l'énoncé morceau par morceau : ${P.unk.replace(/<\/?b>/g,'')} L'énoncé se traduit par ${eqH(P.L,P.R)} ; l'équation choisie ne dit pas la même chose.`})))},
+    {type:'lin',L:P.L,R:P.R,label:'résolution',noHead:1},
+    {type:'choice',ask:`Réponse au problème :`,line:P.concl[0],note:'conclusion',lineCls:'fin',ch:con}]}}}
+const GEN=[g1,g2,g3,g4,g5,g6,g7,g8,g9,g10];
+
+/* ---------------- état ---------------- */
+let lvl=0,done=Array(NL).fill(0),first=Array(NL).fill(0),marks=Array.from({length:NL},()=>[]),blem=false,own=false,item=null;
+let S={L:[],R:[]},X0=null,phase='',SEL=null,LOG=[],LIVE=-1,OPT={};
+const ABORT={abort:1};
+let RUN=0,pend=null;
+const API=window.__bal={want:null,gen:i=>GEN[i](),LV,state:()=>({lvl,done:done.slice(),first:first.slice(),phase,L:S.L,R:S.R,own})};
+function ask(w){API.want=w||null;return new Promise((res,rej)=>{pend={res,rej}})}
+function fire(ev){if(!pend)return;const p=pend;pend=null;API.want=null;p.res(ev)}
+function abortRun(){RUN++;if(pend){const p=pend;pend=null;p.rej(ABORT)}}
+function sleep(ms){const r=RUN;return new Promise((res,rej)=>setTimeout(()=>r===RUN?res():rej(ABORT),RM?0:ms))}
+const E=(t,h)=>({err:1,t,h});
+
+/* ---------------- son ---------------- */
+let actx=null,snd=true;try{snd=localStorage.getItem('sigma-fanfare')!=='0'}catch(e){}
+function ac(){if(!actx){try{actx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(actx.state==='suspended')actx.resume();return actx}
+function tone(f,d,v,type,w){const a=ac();if(!a)return;const t=a.currentTime+(w||0),o=a.createOscillator(),g=a.createGain();
+  o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)}
+const sOk=()=>{if(snd){tone(1568,.22,.05,'triangle');tone(2349,.16,.025)}};
+const sFlip=()=>{if(snd){tone(660,.12,.05,'triangle');tone(990,.16,.05,'triangle',.08)}};
+const sTilt=()=>{if(snd){tone(220,.35,.08,'triangle');tone(165,.45,.06,'sine',.08)}};
+const sWin=()=>{if(snd)[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,.45,.07,'triangle',i*.11))};
+
+/* ---------------- balance ---------------- */
+const well=(t,s)=>(t.t==='x'&&s==='L')||(t.t==='n'&&s==='R');
+function tileB(t,s){const mis=phase==='sort'&&t.t!=='raw'&&t.t!=='p'&&!well(t,s);
+  return `<button type="button" class="tl ${t.t}${mis?' mis':''}${SEL===t.id?' sel':''}${phase==='dev'&&t.t==='p'?' foc':''}" data-id="${t.id}"${t.t==='raw'?' disabled':''} aria-label="${txt(tileH(t))}${mis?' (mal placé)':''}"><span class="tw">${tileH(t)}</span></button>`}
+function drawBal(){
+  const old={};document.querySelectorAll('#bal .tl').forEach(e=>{old[e.dataset.id]=e.getBoundingClientRect()});
+  $('tL').innerHTML=S.L.length?S.L.map(t=>tileB(t,'L')).join(''):'<span class="zero">0</span>';
+  $('tR').innerHTML=S.R.length?S.R.map(t=>tileB(t,'R')).join(''):'<span class="zero">0</span>';
+  if(!RM)document.querySelectorAll('#bal .tl').forEach(e=>{const o=old[e.dataset.id],n=e.getBoundingClientRect();
+    if(o){const dx=o.left-n.left,dy=o.top-n.top;if(Math.abs(dx)+Math.abs(dy)>1)e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:450,easing:'cubic-bezier(.3,1.25,.5,1)'})}
+    else e.animate([{transform:'scale(.3)',opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'ease-out'})});
+  setTilt();
+}
+function setTilt(){let d=0;
+  if(X0&&!S.L.some(t=>t.t==='raw')&&!S.R.some(t=>t.t==='raw'))d=qv(sub(mv(S.L,X0),mv(S.R,X0)));
+  const ang=d===0?0:-Math.sign(d)*Math.min(11,4+Math.abs(d)*.8),half=$('beam').offsetWidth/2,dy=half*Math.sin(ang*Math.PI/180),b=$('bal');
+  b.style.setProperty('--ang',ang+'deg');b.style.setProperty('--dyL',(-dy)+'px');b.style.setProperty('--dyR',dy+'px');
+  $('sym').textContent=d===0?'=':'≠';$('sym').classList.toggle('ne',d!==0);$('stage').classList.toggle('tilt',d!==0);
+  return d!==0;
+}
+function badge(t){if(RM)return;for(const s of ['pL','pR']){const p=$(s),b=document.createElement('div');b.className='badge';b.innerHTML=t;
+  const r=p.getBoundingClientRect(),br=$('bal').getBoundingClientRect();b.style.left=(r.left-br.left+r.width/2-30)+'px';$('bal').appendChild(b);setTimeout(()=>b.remove(),950)}}
+function pulse(){if(RM)return;document.querySelectorAll('#bal .tl').forEach(e=>e.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:380}))}
+
+/* ---------------- copie ---------------- */
+function drawLog(){$('log').innerHTML=LOG.map(e=>`<li class="${e.c}"><span class="lh">${e.h}</span>${e.note?`<span class="ln">${e.note}</span>`:''}</li>`).join('');const l=$('log');l.scrollTop=l.scrollHeight}
+function logPush(h,note,c){LOG.push({h,note:note||'',c:c||''});LIVE=-1;drawLog()}
+function logLive(h,note,c){const e={h,note:note||'',c:'live '+(c||'')};if(LIVE<0){LOG.push(e);LIVE=LOG.length-1}else LOG[LIVE]=e;drawLog()}
+function logFix(){if(LIVE>=0){LOG[LIVE].c=LOG[LIVE].c.replace('live','');LIVE=-1;drawLog()}}
+const curLine=neq=>eqH(S.L,S.R,neq);
+
+/* ---------------- panneau d'action ---------------- */
+let ACTIVE=null;
+function act(h){const a=$('act');a.innerHTML=h;a.hidden=false;ACTIVE=a.querySelector('input.ans');if(ACTIVE)markActive()}
+function tip(h){const e=document.getElementById('tip');if(e)e.innerHTML=h}
+function markActive(){document.querySelectorAll('#act input.ans').forEach(i=>i.classList.toggle('on',i===ACTIVE))}
+const PADK=['1','2','3','4','5','6','7','8','9','0',MI,'/','⌫'];
+const padH=()=>`<div class="pad">${PADK.map(k=>`<button type="button" data-ev="key" data-k="${k}" aria-label="${k==='⌫'?'Effacer':k===MI?'Moins':k==='/'?'Barre de fraction':k}">${k}</button>`).join('')}<button type="submit" class="val">Valider</button></div>`;
+function padKey(k){const inp=ACTIVE||document.querySelector('#act input.ans');if(!inp)return;
+  if(k==='⌫')inp.value=inp.value.slice(0,-1);else inp.value+=k===MI?'−':k;ACTIVE=inp;markActive()}
+function fbSoft(t,h){const f=$('fb');f.className='fb';$('fbt').innerHTML=t;$('fbp').innerHTML=h;$('fbr').innerHTML='';f.hidden=false;blem=true;sTilt()}
+function fbHide(){$('fb').hidden=true}
+function parseQ(s){s=String(s).replace(/[\s ]/g,'').replace(/[−–]/g,'-').replace(',','.');
+  let m=s.match(/^([+-]?)(\d+)\/(\d+)$/);if(m){const d=+m[3];if(!d)return null;const n=(m[1]==='-'?-1:1)*(+m[2]);return{q:Q(n,d),irr:gcd(+m[2],d)===1}}
+  m=s.match(/^([+-]?)(\d+)(?:\.(\d+))?$/);if(m){const k=(m[3]||'').length,n=(m[1]==='-'?-1:1)*(+(m[2]+(m[3]||'')));return{q:Q(n,10**k),irr:true}}
+  return null}
+function parseCoef(s){const t=String(s).replace(/[\s ]/g,'').replace(/[−–]/g,'-');if(t==='-')return{q:MONE,irr:true};if(t==='+')return{q:ONE,irr:true};return parseQ(t)}
+
+/* ---------------- mode « aux deux membres » (niveaux 1 à 3) ---------------- */
+function opState(){const s=S.L.some(t=>t.t==='x')?'L':'R',o=s==='L'?'R':'L',xs=S[s],x=xs.find(t=>t.t==='x');
+  const b=xs.filter(t=>t.t==='n').reduce((u,t)=>add(u,t.c),ZERO);
+  return{s,o,a:x.c,b,done:xs.length===1&&qeq(x.c,ONE)&&S[o].length<=1}}
+const opTxt=c=>`${c.op} ${c.op==='+'||c.op==='−'?qH(c.v):qP(c.v)}`;
+function opChips(st){const L=[];const push=(op,v,ok,why)=>{if(!L.some(c=>c.op===op&&qeq(c.v,v)))L.push({op,v,ok,why})};
+  if(st.b.n!==0){const v=qabs(st.b);push(st.b.n>0?'−':'+',v,1);push(st.b.n>0?'+':'−',v,0,'opp');
+    if(!qeq(st.a,ONE))push(isI(st.a)?'÷':'×',isI(st.a)?st.a:inv(st.a),0,'early');
+    const oth=S[st.o].find(t=>t.t==='n');if(oth&&!qeq(qabs(oth.c),v))push(st.b.n>0?'−':'+',qabs(oth.c),0,'wrongnum');else push('÷',v,0,'divnum')}
+  else if(isI(st.a)){push('÷',st.a,1);push('−',st.a,0,'subcoef');push('×',st.a,0,'mulcoef')}
+  else{const q=inv(st.a);push('×',q,1);push('÷',q,0,'divfrac');push('−',q,0,'subq')}
+  return shuf(L)}
+function opApply(T,c){const f=ts=>{
+    if(c.op==='+'||c.op==='−'){const d=c.op==='+'?c.v:neg(c.v),out=[];let nb=null;
+      for(const t of ts){if(t.t==='n'){if(!nb){nb={...t,c:add(t.c,d)};out.push(nb)}else nb.c=add(nb.c,t.c)}else out.push({...t})}
+      if(!nb)out.push(TN(d));return out.filter(t=>!(t.t==='n'&&t.c.n===0))}
+    const m=c.op==='×'?c.v:inv(c.v);return ts.map(t=>({...t,c:mul(t.c,m)}))};
+  return{L:f(T.L),R:f(T.R)}}
+function opSide(ts,c){const md=c.op==='×'||c.op==='÷';return `<span class="m">${md&&ts.length>1?'('+memH(ts)+')':memH(ts)} <span class="opn">${opTxt(c)}</span></span>`}
+const opNote=c=>c.op==='+'?`on ajoute ${qH(c.v)} aux deux membres`:c.op==='−'?`on soustrait ${qH(c.v)} aux deux membres`:c.op==='×'?`on multiplie les deux membres par ${qP(c.v)}`:`on divise les deux membres par ${qP(c.v)}`;
+function opWhy(c,st){const T=opApply(S,c),res=eqH(T.L,T.R),bt=memH([TN(st.b)],1),bT=(st.b.n>0?'+ ':MI+' ')+qH(qabs(st.b));
+  const head=`Avec « ${opTxt(c)} » aux deux membres, on obtient <span class="m">${res}</span> : l'égalité reste vraie (la balance reste en équilibre), mais ${X} n'est pas plus isolé.`;
+  const why={opp:`Pour faire disparaître <b>${bT}</b>, on ajoute son <b>opposé</b> : on ${st.b.n>0?'soustrait':'ajoute'} ${qH(qabs(st.b))} aux deux membres.`,
+    early:`C'est permis, mais on commence par les nombres : on fait d'abord disparaître <b>${bT}</b>, puis on s'occupe du coefficient.`,
+    wrongnum:`Le nombre à faire disparaître est celui qui accompagne ${X} dans son membre : <b>${bT}</b>.`,
+    divnum:`Diviser ne fait pas disparaître <b>${bT}</b> : on ${st.b.n>0?'soustrait':'ajoute'} ${qH(qabs(st.b))} aux deux membres.`,
+    subcoef:isI(st.a)?`${xb(st.a)} veut dire ${qH(st.a)} × ${X} : ce n'est pas une somme. Pour défaire « × ${qH(st.a)} », on <b>divise</b> les deux membres par ${qH(st.a)}.`:`${xb(st.a)} veut dire ${X} ÷ ${qH(inv(st.a))} : pour défaire « ÷ ${qH(inv(st.a))} », on <b>multiplie</b> les deux membres par ${qH(inv(st.a))}.`,
+    mulcoef:`${xb(st.a)} veut dire ${qH(st.a)} × ${X} : pour défaire « × ${qH(st.a)} », on fait l'opération contraire, on <b>divise</b> par ${qH(st.a)}.`,
+    divfrac:`${xb(st.a)} veut dire ${X} ÷ ${qH(inv(st.a))} : pour défaire « ÷ ${qH(inv(st.a))} », on fait l'opération contraire, on <b>multiplie</b> par ${qH(inv(st.a))}.`,
+    subq:`${xb(st.a)} veut dire ${X} ÷ ${qH(inv(st.a))} : on <b>multiplie</b> les deux membres par ${qH(inv(st.a))}.`}[c.why];
+  void bt;return head+' '+why}
+async function opMode(){
+  phase='op';drawBal();
+  for(;;){const st=opState();if(st.done)break;
+    const ch=opChips(st),ci=ch.findIndex(c=>c.ok);
+    act(`<p class="ask">Aux deux membres, j'effectue :</p><div class="chips">${ch.map((c,i)=>`<button type="button" class="chip" data-ev="chip" data-i="${i}">${opTxt(c)}</button>`).join('')}</div><p class="tip" id="tip">La même opération est faite sur les deux plateaux : la balance reste en équilibre.</p>`);
+    const ev=await ask({sel:`#act .chip[data-i="${ci}"]`,step:'op'});if(ev.k!=='chip')continue;
+    const c=ch[ev.i];if(!c.ok){fbSoft('Égalité conservée… mais ce n\'est pas le bon geste',`<p>${opWhy(c,st)}</p>`);continue}
+    fbHide();
+    logPush(`${opSide(S.L,c)} = ${opSide(S.R,c)}`,opNote(c),'');
+    const T=opApply(S,c);
+    if(c.op==='+'||c.op==='−'){const d=c.op==='+'?c.v:neg(c.v);S.L.push({...TN(d),hl:1});S.R.push({...TN(d),hl:1});drawBal();badge(opTxt(c));await sleep(650)}
+    else{badge(opTxt(c));await sleep(450)}
+    S={L:T.L.map(t=>({...t,hl:0})),R:T.R.map(t=>({...t,hl:0}))};drawBal();pulse();sOk();
+    logPush(curLine(),'');await sleep(250);
+  }
+  const st=opState();if(st.s==='R'){logPush(`donc <span class="m">${X} = ${qH(S.L.length?S.L[0].c:ZERO)}</span>`,'','fin')}
+  else LOG[LOG.length-1].c='fin',drawLog();
+}
+
+/* ---------------- développer (parenthèses) ---------------- */
+async function devMode(){
+  for(;;){let s='L',i=S.L.findIndex(t=>t.t==='p');if(i<0){s='R';i=S.R.findIndex(t=>t.t==='p')}if(i<0)break;
+    const p=S[s][i];
+    if(qeq(p.k,ONE)){const nw=p.in.map(t=>({...t,id:++UID,hl:1}));S[s]=S[s].slice(0,i).concat(nw,S[s].slice(i+1));phase='';drawBal();
+      logPush(curLine(),`parenthèses précédées de + : on les supprime, les signes ne changent pas`,'');await sleep(350);S.L.forEach(t=>t.hl=0);S.R.forEach(t=>t.hl=0);continue}
+    phase='dev';drawBal();const parts=[];
+    for(const inn of p.in){const prod={...inn,c:mul(p.k,inn.c),id:++UID};
+      const opts=[{t:prod,ok:1},{t:{...prod,c:neg(prod.c)},k:'sign'}];
+      if(inn.t==='n'&&!qeq(qabs(p.k),ONE)){const u={...inn,c:p.k.n<0?neg(inn.c):inn.c};if(!qeq(u.c,prod.c)&&!qeq(u.c,neg(prod.c)))opts.push({t:u,k:'dist'})}
+      const ord=opts.slice().sort((u,v)=>(sg(u.t)?1:0)-(sg(v.t)?1:0)||(u.k==='dist')-(v.k==='dist')),ci=ord.findIndex(o=>o.ok);
+      const kk=qeq(p.k,MONE)?`Le signe ${MI} devant la parenthèse : <b>${tileH(inn)}</b> devient…`:`On multiplie <b>${tileH(inn)}</b> par ${qP(p.k)} : ${qP(p.k)} × ${inn.t==='x'?(qeq(inn.c,ONE)?X:qP(inn.c)+' × '+X):qP(inn.c)} =`;
+      act(`<p class="ask">On développe <b class="m">${tileH(p)}</b>${parts.length?` : <span class="m">${memH(parts,1)} …</span>`:''}</p><p class="ask">${kk}</p><div class="chips">${ord.map((o,j)=>`<button type="button" class="chip ${o.t.t==='x'?'sx':'sn'}" data-ev="chip" data-i="${j}">${tileH(o.t)}</button>`).join('')}</div>`);
+      const ev=await ask({sel:`#act .chip[data-i="${ci}"]`,step:'dev'});const o=ord[ev.i];
+      if(!o.ok){const wr=p.in.map(t=>({...t,c:mul(p.k,t.c),id:++UID}));wr[p.in.indexOf(inn)]={...o.t,id:++UID,hl:1};
+        S[s]=S[s].slice(0,i).concat(wr,S[s].slice(i+1));phase='';drawBal();logPush(curLine(setTilt()),'développement erroné','bad');sTilt();
+        const kv=qP(p.k),pr=inn.t==='x'?`${kv} × ${qeq(inn.c,ONE)?X:qP(inn.c)+X}`:`${kv} × ${qP(inn.c)}`;
+        throw o.k==='sign'?E('Signe perdu devant la parenthèse',`<p>${pr} = <b>${tileH(prod)}</b>, et non ${tileH(o.t)}. ${p.k.n<0?`Le signe ${MI} devant la parenthèse change le signe de <b>chaque</b> terme de la parenthèse (règle des signes : ${MI} × ${MI} donne +).`:'Règle des signes : un produit de deux nombres de même signe est positif, de signes contraires est négatif.'}</p><p>Regarde la balance : elle penche, l'égalité n'est plus vraie.</p>`)
+          :E('Il faut multiplier chaque terme',`<p>${qP(p.k)} multiplie <b>tous</b> les termes de la parenthèse : ${pr} = <b>${tileH(prod)}</b>, pas ${tileH(o.t)} (distributivité : k(a + b) = ka + kb).</p>`)}
+      parts.push({...prod});sFlip();
+    }
+    const nw=parts.map(t=>({...t,id:++UID,hl:1}));S[s]=S[s].slice(0,i).concat(nw,S[s].slice(i+1));phase='';drawBal();
+    logPush(curLine(),`on développe ${txt(tileH(p))}`,'');await sleep(350);S.L.forEach(t=>t.hl=0);S.R.forEach(t=>t.hl=0);
+  }
+}
+
+/* ---------------- changer de membre ---------------- */
+const sorted=()=>S.L.every(t=>t.t==='x')&&S.R.every(t=>t.t==='n')&&S.L.length>0;
+async function sortMode(){
+  phase='sort';drawBal();let moved=0;const notes=[];
+  for(;;){
+    const mis=[...S.L.map(t=>[t,'L']),...S.R.map(t=>[t,'R'])].filter(([t,s])=>!well(t,s));
+    act(`<p class="ask">On range : les termes en ${X} dans le 1<sup>er</sup> membre, les nombres dans le 2<sup>nd</sup>. <b>Touche sur la balance un terme mal placé</b>${moved?', ou réduis quand tout est rangé':''}.</p><div class="row"><button type="button" class="btn or" data-ev="reduce">Tout est rangé : réduire</button></div><p class="tip" id="tip"></p>`);
+    const ev=await ask(mis.length?{sel:`#bal .tl[data-id="${mis[0][0].id}"]`,step:'tile'}:{sel:'#act [data-ev="reduce"]',step:'reduceBtn'});
+    if(ev.k==='reduce'){if(sorted())break;
+      const bad=mis[0][0],bs=mis[0][1];
+      throw E('Termes en x et nombres mélangés',`<p>Le ${bs==='L'?'1<sup>er</sup>':'2<sup>nd</sup>'} membre contient encore <b>${tileH(bad)}</b>. On ne peut pas réduire un mélange de termes en ${X} et de nombres : par exemple 3${X} + 5 n'est pas 8${X}.</p><p>On range d'abord : les termes en ${X} à gauche (couleur A), les nombres à droite (couleur B). Chaque terme qui change de membre change de signe.</p>`)}
+    if(ev.k!=='tile')continue;
+    const s=S.L.some(t=>t.id===ev.id)?'L':'R',t=S[s].find(u=>u.id===ev.id);if(!t)continue;
+    if(well(t,s)){tip(`<b>${tileH(t)}</b> est déjà à sa place : ${t.t==='x'?`les termes en ${X} restent dans le 1<sup>er</sup> membre`:'les nombres restent dans le 2<sup>nd</sup> membre'}. Touche un terme qui bouge doucement.`);continue}
+    SEL=t.id;drawBal();const o=s==='L'?'R':'L';
+    const opts=[{c:qabs(t.c)},{c:neg(qabs(t.c))}].map(v=>({...v,ok:qeq(v.c,neg(t.c))})),ci=opts.findIndex(v=>v.ok);
+    act(`<p class="ask"><b class="m">${tileH(t)}</b> passe dans le ${o==='R'?'2<sup>nd</sup>':'1<sup>er</sup>'} membre. Il y arrive avec le signe…</p><div class="chips two">${opts.map((v,i)=>`<button type="button" class="chip ${t.t==='x'?'sx':'sn'}" data-ev="sign" data-i="${i}">${tileH({...t,c:v.c})}</button>`).join('')}</div><div class="row"><button type="button" class="btn gh" data-ev="cancel">Annuler</button></div>`);
+    const e2=await ask({sel:`#act [data-ev="sign"][data-i="${ci}"]`,step:'sign'});SEL=null;
+    if(e2.k!=='sign'){drawBal();continue}
+    const v=opts[e2.i],old=tileH(t);
+    S[s]=S[s].filter(u=>u.id!==t.id);const nt={...t,c:v.c,hl:1};S[o].push(nt);moved++;
+    S.L.forEach(u=>{if(u.id!==nt.id)u.hl=0});S.R.forEach(u=>{if(u.id!==nt.id)u.hl=0});
+    drawBal();const el=document.querySelector(`#bal .tl[data-id="${nt.id}"]`);
+    if(el&&!RM&&v.ok)el.animate([{transform:'rotateY(0)'},{transform:'rotateY(90deg)',offset:.5},{transform:'rotateY(0)'}],{duration:520,delay:300});
+    if(!v.ok){logLive(curLine(true),`${old} a changé de membre sans changer de signe`,'bad');sTilt();
+      throw E('Oubli du changement de signe',`<p><b>${old}</b> a changé de membre mais a gardé son signe : la balance penche, ce n'est plus une égalité.</p><p>Faire passer <b>${old}</b> dans l'autre membre, c'est <b>${t.c.n>0?'soustraire':'ajouter'} ${t.t==='x'?xb(t.c):qH(qabs(t.c))} aux deux membres</b> : il disparaît d'un côté et arrive de l'autre en <b>${tileH({...t,c:neg(t.c)})}</b>. Un terme qui change de membre change de signe.</p>`)}
+    notes.push(`${old} → ${tileH(nt)}`);sFlip();logLive(curLine(),`${notes.join(' ; ')} : ${notes.length>1?'chaque terme qui change de membre change de signe':'il change de membre, il change de signe'}`);
+  }
+  logFix();S.L.forEach(u=>u.hl=0);S.R.forEach(u=>u.hl=0);
+}
+
+/* ---------------- réduire ---------------- */
+async function reduceMode(){
+  const a=S.L.reduce((u,t)=>add(u,t.c),ZERO),c=S.R.reduce((u,t)=>add(u,t.c),ZERO),nL=S.L.length>1,nR=S.R.length>1;
+  const apply=()=>{const keepL=S.L[0].id,keepR=S.R.length?S.R[0].id:++UID;S={L:[{t:'x',c:a,id:keepL}],R:c.n===0?[]:[{t:'n',c,id:keepR}]};phase='';drawBal();pulse();sOk();logPush(curLine(),'on réduit chaque membre')};
+  if(!nL&&!nR)return;
+  if(a.n===0)throw E('Les termes en x se sont annulés','<p>Cette équation n\'a pas une solution unique.</p>');
+  if(OPT.auto){await sleep(200);apply();await sleep(300);return}
+  let tries=0;
+  for(;;){
+    act(`<p class="ask">On réduit chaque membre. Complète :</p><form class="typed" autocomplete="off">${nL?`<input class="ans" id="inA" inputmode="none" aria-label="Coefficient de x">${X}`:`<span class="m">${memH(S.L)}</span>`} = ${nR?`<input class="ans" id="inB" inputmode="none" aria-label="Nombre du second membre">`:`<span class="m">${memH(S.R)}</span>`}${padH()}</form><p class="tip" id="tip">${nL?`Coefficient de ${X} : ajoute les coefficients, signes compris. `:''}${nR?'Nombres : calcule avec les règles des relatifs.':''}</p>`);
+    const fill={};if(nL)fill['#inA']=qT(a).replace('-','−');if(nR)fill['#inB']=qT(c).replace('-','−');
+    await ask({fill,sel:'#act .val',step:'typedReduce'});
+    const A=nL?parseCoef($('inA').value):{q:a},B=nR?parseQ($('inB').value):{q:c};
+    if((nL&&!$('inA').value.trim())||(nR&&!$('inB').value.trim())||!A||!B){tip('Écris un nombre dans chaque case (le signe − avec la touche « − »).');continue}
+    const okA=qeq(A.q,a),okB=qeq(B.q,c);
+    if(okA&&okB){fbHide();apply();await sleep(250);return}
+    tries++;const ex=[];
+    if(!okA)ex.push(`<p><span class="m">${memH(S.L,1)}</span> : on ajoute les coefficients ${S.L.map(t=>qP(t.c)).join(' + ')} = <b>${qH(a)}</b>, donc <b class="m">${memH([TX(a)],1)}</b>.</p>`);
+    if(!okB)ex.push(`<p><span class="m">${memH(S.R,1)}</span> = <b>${qH(c)}</b> (on ajoute les nombres relatifs : ${S.R.map(t=>qP(t.c)).join(' + ')}).</p>`);
+    if(tries>=2){fbSoft('Voici la réduction',ex.join('')+'<p>On continue avec ces valeurs.</p>');apply();await sleep(300);return}
+    fbSoft('Presque : vérifie ce calcul',ex.join('').replace(/<b>[^<]*<\/b>/g,'…')+`<p>Réessaie.</p>`);
+  }
+}
+
+/* ---------------- isoler x : diviser par le coefficient AVEC son signe ---------------- */
+async function isoMode(){
+  const a=S.L[0].c,c=S.R.length?S.R[0].c:ZERO,x=dvd(c,a);
+  if(qeq(a,ONE)){LOG[LOG.length-1].c='fin';drawLog();return x}
+  const cor=isI(a)?{op:'÷',v:a,ok:1}:{op:'×',v:inv(a),ok:1};
+  const opts=[cor];
+  if(qeq(a,MONE))opts.push({op:'drop',k:'sign'},{op:'+',v:ONE,k:'sub'});
+  else{
+    if(a.n<0)opts.push({op:cor.op,v:qabs(cor.v),k:'sign'});
+    opts.push(isI(a)?{op:a.n<0?'+':'−',v:qabs(a),k:'sub'}:{op:'÷',v:inv(a),k:'frac'});
+    if(a.n>0&&isI(a))opts.push({op:'×',v:a,k:'mul'});
+  }
+  const ch=shuf(opts),ci=ch.findIndex(o=>o.ok);
+  const lab=o=>o.op==='drop'?`On enlève le signe ${MI} : ${X} = ${qH(c)}`:`${o.op} ${o.op==='+'||o.op==='−'?qH(o.v):qP(o.v)}`;
+  act(`<p class="ask">Pour isoler ${X} dans <b class="m">${memH(S.L)} = ${memH(S.R)}</b>, aux deux membres, j'effectue :</p><div class="chips${qeq(a,MONE)?' col':''}">${ch.map((o,i)=>`<button type="button" class="chip" data-ev="chip" data-i="${i}">${lab(o)}</button>`).join('')}</div><p class="tip" id="tip">Le coefficient de ${X} est <b>${qH(a)}</b>.</p>`);
+  const ev=await ask({sel:`#act .chip[data-i="${ci}"]`,step:'iso'});const o=ch[ev.i];
+  if(!o.ok){
+    if(o.k==='sign'){const r=dvd(c,qabs(a));logPush(`<span class="m">${MI}${X} = ${qH(r)}</span>`,qeq(a,MONE)?'signe oublié':`division par ${qH(qabs(a))}`,'bad');
+      throw E('Division par le coefficient sans son signe',`<p>${qeq(a,MONE)?`${MI}${X} = ${qH(c)} ne veut pas dire ${X} = ${qH(c)} : il reste le signe ${MI}.`:`En divisant par ${qH(qabs(a))}, on obtient ${MI}${X} = ${qH(r)} : ${X} n'est pas seul, il reste le signe ${MI}.`}</p><p>Le coefficient de ${X} est <b>${qH(a)}</b>, avec son signe : on divise les deux membres par <b>${qP(a)}</b>, et ${X} = ${qH(c)} ÷ ${qP(a)} = <b>${qH(x)}</b>.</p>`)}
+    if(o.k==='frac')throw E('Multiplier, pas diviser',`<p>${xb(a)} veut dire ${X} ÷ ${qH(inv(a))}. Diviser encore par ${qH(inv(a))} ne défait rien : on <b>multiplie</b> les deux membres par ${qP(inv(a))}, et ${X} = ${qH(c)} × ${qP(inv(a))} = <b>${qH(x)}</b>.</p>`);
+    throw E(o.k==='mul'?'Diviser, pas multiplier':'Le coefficient multiplie x',`<p>${xb(a)} veut dire ${qP(a)} × ${X} : ${o.k==='mul'?`multiplier par ${qH(a)} donnerait ${qH(mul(a,a))}${X}`:`ce n'est pas une somme, on ne ${a.n<0?'l\'ajoute':'le soustrait'} pas`}. On <b>divise</b> les deux membres par le coefficient avec son signe, <b>${qP(a)}</b> : ${X} = ${qH(c)} ÷ ${qP(a)} = <b>${qH(x)}</b>.</p>`);
+  }
+  sOk();badge(lab(o));
+  const stepH=cor.op==='÷'?`${X} = ${qH(c)} ÷ ${qP(a)}`:`${X} = ${qH(c)} × ${qP(inv(a))}`;
+  logPush(`<span class="m">${stepH}</span>`,cor.op==='÷'?`on divise les deux membres par ${qP(a)}`:`on multiplie les deux membres par ${qP(inv(a))}`);
+  const done_=async()=>{S={L:[{t:'x',c:ONE,id:S.L[0].id}],R:x.n===0?[]:[{t:'n',c:x,id:++UID}]};drawBal();pulse();logPush(`<span class="m">${X} = ${qH(x)}</span>`,'','fin')};
+  if(OPT.auto){await sleep(300);await done_();return x}
+  let tries=0;
+  for(;;){
+    act(`<p class="ask">Calcule : <b class="m">${stepH}</b></p><form class="typed" autocomplete="off">${X} = <input class="ans" id="inX" inputmode="none" aria-label="Valeur de x">${padH()}</form><p class="tip" id="tip">${isI(x)?'':'Le résultat est une fraction : écris-la avec « / », irréductible.'}</p>`);
+    await ask({fill:{'#inX':qT(x).replace('-','−')},sel:'#act .val',step:'typedX'});
+    const v=parseQ($('inX').value);if(!v){tip('Écris un nombre (ex. −4 ou 7/3).');continue}
+    if(qeq(v.q,x)){fbHide();if(!v.irr){fbSoft('Juste, mais simplifie la fraction',`<p>${txt($('inX').value)} = <b>${qH(x)}</b> : on donne la fraction irréductible.</p>`)}await done_();return x}
+    tries++;const sgn=(c.n<0)!==(a.n<0);
+    const ex=`<p>${cor.op==='÷'?`${qH(c)} ÷ ${qP(a)}`:`${qH(c)} × ${qP(inv(a))}`} : ${c.n===0?'0 divisé par un nombre non nul donne 0.':sgn?'les deux nombres sont de <b>signes contraires</b>, le résultat est <b>négatif</b>.':'les deux nombres sont de <b>même signe</b>, le résultat est <b>positif</b>.'}${isI(x)?'':' La division ne tombe pas juste : le résultat est une fraction.'}</p>`;
+    if(tries>=2){fbSoft('Voici le calcul',ex+`<p>${X} = <b>${qH(x)}</b>.</p>`);await done_();return x}
+    fbSoft('Presque : vérifie le signe et le calcul',ex+'<p>Réessaie.</p>');
+  }
+}
+
+/* ---------------- résoudre une équation du premier degré ---------------- */
+async function playLinear(L,R,o){
+  S={L:L.map(cl),R:R.map(cl)};X0=solveLin(S.L,S.R);phase='';SEL=null;$('stage').hidden=false;document.querySelector('.legend').hidden=false;
+  if(!o.noHead)logPush(curLine(),o.label||'',o.label?'':'orig');
+  drawBal();
+  if(o.mode==='op'){await opMode();return X0}
+  if(S.L.some(t=>t.t==='p')||S.R.some(t=>t.t==='p'))await devMode();
+  if(!sorted())await sortMode();
+  phase='';drawBal();
+  await reduceMode();
+  return await isoMode();
+}
+
+/* ---------------- étapes (produit nul, quotient, problèmes) ---------------- */
+async function choiceStep(st){
+  phase='';const ord=shuf([st.ch.find(c=>c.ok)].concat(shuf(st.ch.filter(c=>!c.ok)).slice(0,3))),ci=ord.findIndex(c=>c.ok);
+  act(`<p class="ask">${st.ask}</p><div class="chips col">${ord.map((c,i)=>`<button type="button" class="chip" data-ev="chip" data-i="${i}">${c.h}</button>`).join('')}</div>`);
+  const ev=await ask({sel:`#act .chip[data-i="${ci}"]`,step:'choice'});const c=ord[ev.i];
+  if(!c.ok){sTilt();throw E('Pas tout à fait',`<p>${c.why}</p>`)}
+  sOk();logPush(st.line,st.note||'',st.lineCls||'');
+}
+async function playSteps(it){
+  if(it.head){S={L:it.head[0],R:it.head[1]};X0=null;phase='';drawBal();logPush(curLine(),'','orig')}
+  else{$('stage').hidden=true;document.querySelector('.legend').hidden=true}
+  for(const st of it.steps){
+    if(st.type==='choice')await choiceStep(st);
+    else if(st.type==='lin'){if(st.label)logPush(`<span>${st.label}</span>`,'','sub');await playLinear(st.L,st.R,{label:'',noHead:!!st.noHead,mode:'sort'});
+      if(st.noHead){}}
+    else if(st.type==='end'){logPush(st.line,'','fin')}
+  }
+}
+
+/* ---------------- déroulé d'une partie ---------------- */
+function drawDots(){const m=marks[lvl];$('dots').innerHTML=own?'':Array.from({length:PER},(_,i)=>`<span class="${i<m.length?m[i]:i===m.length?'c':''}"></span>`).join('');
+  $('dots').setAttribute('aria-label',`${done[lvl]} équation${done[lvl]>1?'s':''} réussie${done[lvl]>1?'s':''} sur ${PER}`)}
+function drawLv(){
+  let best={};try{best=(JSON.parse(localStorage.getItem('sigma-passeport-v1'))||{games:{}}).games[(window.PiNiveaux&&PiNiveaux.cle)||'balance-equations'].levels||{}}catch(e){}
+  $('lv').innerHTML=LV.map((l,i)=>`<button type="button" data-l="${i}" aria-pressed="${i===lvl&&!own}">${i+1}. ${l.t}${best[i+1]?`<span class="st" role="img" aria-label="${best[i+1]} étoiles">${'★'.repeat(best[i+1])}</span>`:''}</button>`).join('')+
+    `<button type="button" class="snd" id="snd" aria-pressed="${snd}">♪ Bruitages : ${snd?'oui':'non'}</button>`;
+  $('lvt').innerHTML=own?'Mon équation':`Niveau ${lvl+1} · ${LV[lvl].t}`;$('rule').innerHTML=own?LV[6].r:LV[lvl].r;$('copyl').textContent=own?'':`niveau ${lvl+1}`;
+  const b=$('lv').querySelector('[aria-pressed=true]');if(b&&b.scrollIntoView&&$('lv').scrollWidth>$('lv').clientWidth){$('lv').scrollLeft=b.offsetLeft-12}
+  drawDots();
+}
+function resetView(){fbHide();$('win').hidden=true;$('enonce').hidden=true;$('stage').hidden=false;document.querySelector('.legend').hidden=false;LOG=[];LIVE=-1;drawLog();SEL=null;phase=''}
+async function start(it){
+  abortRun();resetView();item=it;const myRun=RUN;
+  OPT={mode:own?'sort':LV[lvl].mode,auto:!own&&!!LV[lvl].auto};
+  if(it.enonce){$('enonce').innerHTML=it.enonce;$('enonce').hidden=false}
+  try{
+    if(it.kind==='lin'){await playLinear(it.L,it.R,{mode:OPT.mode});}
+    else await playSteps(it);
+    if(myRun!==RUN)return;
+    success(it);
+  }catch(e){if(e===ABORT||myRun!==RUN)return;if(e&&e.err)failure(e);else{console.error(e)}}
+}
+function success(it){
+  phase='';$('act').hidden=true;const f=$('win');
+  let big,p;
+  if(it.kind==='lin'){const x=X0;big=`Bravo ! ${X} = ${qH(x)}`;p=`La solution de l’équation est ${qH(x)}. Vérification : à gauche, ${subH(it.L,x)} = ${qH(mv(it.L,x))} ; à droite, ${subH(it.R,x)} = ${qH(mv(it.R,x))}. Les deux membres sont égaux.`}
+  else{big=it.enonce?'Bravo, problème résolu !':`Bravo ! ${it.S.length?(it.S.length>1?'Les solutions sont ':'La solution est ')+it.S.map(qH).join(' et '):'Aucune solution'}`;p=it.enonce?`Vérification : avec ${X} = ${qH(it.S[0])}, les deux membres de l'équation valent ${qH(mv(it.steps[1].L,it.S[0]))}.`:it.S.length?`Chaque solution annule l'expression${it.S.length>1?' : un facteur au moins est nul':''}.`:`Aucun nombre ne convient : la seule valeur qui annulait le numérateur est interdite.`}
+  $('winx').innerHTML=big;$('winp').innerHTML=p;
+  if(own){$('next').textContent='Autre équation →';$('next').hidden=false;f.hidden=false;sWin();return}
+  const before=done[lvl];done[lvl]=Math.min(PER,done[lvl]+1);if(done[lvl]>before){marks[lvl].push(blem?'r':'g');if(!blem)first[lvl]++}blem=false;
+  drawDots();
+  const lvDone=done[lvl]>=PER&&before<PER;
+  $('next').textContent='Équation suivante →';$('next').hidden=lvDone&&!!window.SigmaKit;f.hidden=false;
+  if(!lvDone||!window.SigmaKit)sWin();
+  if(lvDone&&window.SigmaKit){const L=lvl;
+    setTimeout(()=>SigmaKit.levelComplete({level:L+1,score:first[L],total:PER}).then(v=>{
+      if(v==='next'&&L<NL-1)goLevel(L+1);
+      else if(v==='replay'){done[L]=0;first[L]=0;marks[L]=[];goLevel(L)}
+      else{drawLv();$('next').hidden=false}}),RM?0:600)}
+  f.scrollIntoView&&window.innerWidth<=900&&f.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});
+}
+function failure(e){
+  blem=true;$('act').hidden=true;const f=$('fb');f.className='fb rv';$('fbt').innerHTML=e.t;$('fbp').innerHTML=e.h+'<p>Pas de souci : on recommence avec d\'autres nombres.</p>';
+  $('fbr').innerHTML='<button type="button" class="btn or" id="again">Nouvelle équation →</button>';f.hidden=false;
+  $('again').onclick=()=>{again()};
+  window.innerWidth<=900&&f.scrollIntoView&&f.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});
+}
+function again(){if(own&&ownEq)start(ownEq());else start(GEN[lvl]())}
+function goLevel(i){own=false;lvl=i;blem=false;$('rulebox').open=window.innerWidth>520;drawLv();start(GEN[lvl]())}
+$('next').onclick=()=>again();
+$('lv').addEventListener('click',e=>{if(e.target.closest('#snd')){snd=!snd;try{localStorage.setItem('sigma-fanfare',snd?'1':'0')}catch(_){}drawSnd();if(snd)sOk();return}
+  const b=e.target.closest('button[data-l]');if(b)goLevel(+b.dataset.l)});
+$('act').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b||b.disabled)return;if(b.dataset.ev==='key'){padKey(b.dataset.k);return}fire({k:b.dataset.ev,i:+b.dataset.i})});
+$('act').addEventListener('submit',e=>{e.preventDefault();fire({k:'input'})});
+$('act').addEventListener('focusin',e=>{if(e.target.matches('input.ans')){ACTIVE=e.target;markActive()}});
+$('bal').addEventListener('click',e=>{const b=e.target.closest('.tl');if(!b||b.disabled)return;fire({k:'tile',id:+b.dataset.id})});
+function drawSnd(){const b=$('snd');if(!b)return;b.setAttribute('aria-pressed',String(snd));b.textContent=`♪ Bruitages : ${snd?'oui':'non'}`}
+window.addEventListener('resize',()=>setTilt());
+
+/* ---------------- mon équation ---------------- */
+let ownEq=null;
+function parseSide(str){
+  const t=str.replace(/[\s ]/g,'').replace(/[−–]/g,'-').replace(/[×*]/g,'');if(!t)throw 0;
+  const out=[];let guard=0;
+  const tokRe=/^([+-]?)(\d*)\((-?)(\d*)x([+-]\d+)?\)|^([+-]?)(\d*)x|^([+-]?)(\d+)/;
+  let s=t;
+  while(s.length&&guard++<30){const m=s.match(tokRe);if(!m||(!m[0]))throw 0;
+    if(m[0].includes('(')){const k=(m[1]==='-'?-1:1)*(m[2]===''?1:+m[2]),ic=(m[3]==='-'?-1:1)*(m[4]===''?1:+m[4]),ib=m[5]?+m[5]:0;if(!k||!ic)throw 0;out.push(TP(k,ib?[TX(ic),TN(ib)]:[TX(ic)]))}
+    else if(m[0].includes('x')){const c=(m[6]==='-'?-1:1)*(m[7]===''?1:+m[7]);if(!c)throw 0;out.push(TX(c))}
+    else{const c=(m[8]==='-'?-1:1)*(+m[9]);if(c)out.push(TN(c))}
+    s=s.slice(m[0].length);if(s.length&&!/^[+-]/.test(s))throw 0}
+  if(out.length>6)throw 1;return out}
+$('ownf').addEventListener('submit',e=>{e.preventDefault();const w=$('ownw');const parts=$('ownin').value.split('=');let L,R;
+  try{if(parts.length!==2)throw 0;L=parseSide(parts[0]);R=parseSide(parts[1])}catch(er){w.textContent=er===1?'Trop de termes : six au plus par membre.':'Écris une équation comme 5 − 2(x − 1) = x + 4 (nombres entiers, une seule lettre x).';return}
+  const x=solveLin(L,R);if(!x){w.textContent='Les termes en x s\'annulent : cette équation n\'a pas une solution unique. Choisis-en une autre.';return}
+  if(!L.length)L=[];w.textContent='';own=true;const sL=L,sR=R;ownEq=()=>({kind:'lin',L:sL.map(cl),R:sR.map(cl),x0:x});drawLv();start(ownEq())});
+
+/* accès direct pour le professeur : ?niveau=1 à 10 */
+let q0=0;try{q0=parseInt(new URLSearchParams(location.search).get('niveau'),10)||0}catch(e){}
+lvl=q0>=1&&q0<=NL?q0-1:0;$('rulebox').open=window.innerWidth>520;drawLv();start(GEN[lvl]());
+window.__balAPI={goLevel,start,GEN,again,lc,solveLin,symEq,symM,qT,txt,eqH,memH,tileH,Q,TX,TN,TP,TRW,mv,qH,xb,fr,setH,X,MI,NB,PB,qeq,qabs,add,sub,mul,dvd,neg,inv,isI,cl,uniqCh};
+})();
+</script>
+
+<script>window.SIGMA_MUSIC_STYLE='epique'</script>
+<script src="/jeux/commun/sigma-music.js?v=2"></script>
+<script src="/jeux/commun/sigma-kit.js?v=3"></script>
+<script>
+/* ===== Sigma Arcade : épreuves Bronze / Argent / Or de la Balance =====
+   Chaque question porte « vk » (vérification sympy, ignorée par le kit) ; les QCM portent « cv » (valeur de chaque choix). */
+(function(){
+'use strict';
+const A=window.__balAPI;if(!A)return;
+const {Q,TX,TN,TP,qH,xb,fr,memH,eqH,symM,symEq,solveLin,qT,qeq,qabs,add,sub,mul,dvd,neg,inv,isI,txt,X,MI,NB}=A;
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const nz=(a,b)=>{let v;do{v=ri(a,b)}while(v===0);return v};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a};
+const qP=q=>{q=Q(q);return q.n<0?'('+qH(q)+')':qH(q)};
+const E2=(L,R)=>`<span class="m">${memH(L,1)} = ${memH(R,1)}</span>`;
+const xt=c=>memH([TX(c)],1);
+const tl=t=>(t.t==='x'?(t.c.n<0?MI:'+'):t.c.n<0?MI:'+')+(t.t==='x'?xb(t.c):qH(qabs(t.c)));
+// réponses acceptées pour un nombre
+function AN(q){q=Q(q);const a=Math.abs(q.n),s=q.n<0,b=q.d===1?String(a):a+'/'+q.d,o=s?[MI+b,'-'+b]:[b,'+'+b];
+  if(q.d!==1){let d=q.d;while(d%2===0)d/=2;while(d%5===0)d/=5;if(d===1){const v=(Math.abs(q.n)/q.d).toString().replace('.',',');o.push((s?'-':'')+v,(s?MI:'')+v)}}return o}
+const ANT=t=>{const h=txt(tl(t)).replace(/\s/g,'');return h[0]==='+'?[h,h.slice(1)]:[h,h.replace(MI,'-')]};   // terme signé : « −7 », « +3x »
+const ANX=c=>{c=Q(c);const a=qabs(c),b=(a.d===1?(a.n===1?'':a.n):'')+'x';if(a.d!==1)return[];return c.n<0?[MI+b,'-'+b]:[b,'+'+b]};
+function mkV(level,prompt,eq,x0,wr,explain){       // QCM : valeurs de x
+  const ch=[Q(x0)];for(const w of wr){if(w==null)continue;const q=Q(w);if(!Number.isFinite(q.n/q.d))continue;if(!ch.some(c=>qeq(c,q)))ch.push(q)}
+  if(ch.length<3)return null;const top=shuf(ch.slice(0,4));
+  return{type:'qcm',level,prompt,choices:top.map(v=>`${X} = ${qH(v)}`),answer:top.findIndex(v=>qeq(v,Q(x0))),explain,vk:['qsol',eq],cv:top.map(qT)}}
+function mkC(level,prompt,right,wrongs,explain,vk){  // QCM : textes ; right/wrongs = [html, sympy]
+  const ch=[right];for(const w of wrongs)if(w&&!ch.some(c=>txt(c[0])===txt(w[0])))ch.push(w);if(ch.length<3)return null;
+  const top=shuf(ch.slice(0,4));return{type:'qcm',level,prompt,choices:top.map(c=>c[0]),answer:top.indexOf(right),explain,vk,cv:top.map(c=>c[1])}}
+const tr=(level,prompt,blanks,explain,vk)=>({type:'trous',level,prompt,blanks,explain,vk});
+const lin=(a,b)=>[TX(a),TN(b)].filter(t=>t.c.n!==0);
+
+/* ---- niveau 1 : ajouter, soustraire aux deux membres ---- */
+const F1={
+ qcm(D){for(;;){const x=D?nz(-12,15):ri(1,12),a=ri(2,D?15:9),p=Math.random()<.5,b=p?x+a:x-a;if(!b||Math.abs(b)===a)continue;
+   const L=[TX(1),TN(p?a:-a)],R=[TN(b)],e=E2(L,R),sy=symEq(L,R);
+   if(Math.random()<.5)return mkC(1,`Pour résoudre ${e}, quelle opération effectue-t-on aux deux membres ?`,
+     [`On ${p?'soustrait':'ajoute'} ${a} aux deux membres.`,`Eq(x+(${p?a:-a})-(${p?a:-a}),(${b})-(${p?a:-a}))`],
+     [[`On ${p?'ajoute':'soustrait'} ${a} aux deux membres.`,`Eq(x+(${p?a:-a})+(${p?a:-a}),(${b})+(${p?a:-a}))`],
+      [`On ${b>0?'soustrait':'ajoute'} ${Math.abs(b)} aux deux membres.`,`Eq(x+(${p?a:-a})-(${b}),0)`],
+      [`On divise les deux membres par ${a}.`,`Eq((x+(${p?a:-a}))/${a},(${b})/${a})`]],
+     `Pour faire disparaître ${p?'+':MI} ${a}, on ajoute son opposé aux deux membres : on ${p?'soustrait':'ajoute'} ${a}, et ${X} = ${qH(Q(x))}.`,['qiso',sy]);
+   return mkV(1,`Résoudre l'équation ${e}.`,sy,x,[p?b+a:b-a,-x,p?a-b:-(a+b)],`On ${p?'soustrait':'ajoute'} ${a} aux deux membres : ${X} = ${qH(Q(b))} ${p?MI:'+'} ${a} = ${qH(Q(x))}.`)}},
+ trous(D){for(;;){const x=D?nz(-12,15):ri(1,12),a=ri(2,D?15:9),p=Math.random()<.5,b=p?x+a:x-a;if(!b)continue;const L=[TX(1),TN(p?a:-a)],R=[TN(b)];
+   return tr(1,`Résoudre ${E2(L,R)}.<br>On ${p?'soustrait':'ajoute'} {0} aux deux membres : ${X} = {1}.`,[{answers:AN(a),size:3},{answers:AN(x),size:3}],
+     `On ${p?'soustrait':'ajoute'} ${a} aux deux membres : ${X} = ${qH(Q(b))} ${p?MI:'+'} ${a} = ${qH(Q(x))}.`,[['blank',0,`Eq(@,${a})`],['bsol',1,symEq(L,R)]])}}
+};
+/* ---- niveau 2 : multiplier, diviser ---- */
+const F2={
+ qcm(D){if(D&&Math.random()<.4){const q=ri(2,6),b=nz(-9,9),L=[TX(Q(1,q))],R=[TN(b)];
+     return mkV(2,`Résoudre l'équation ${E2(L,R)}.`,symEq(L,R),q*b,[Q(b,q),b-q,b+q,-q*b],`${fr(X,q)} veut dire ${X} ÷ ${q} : on multiplie les deux membres par ${q}, ${X} = ${qH(Q(b))} × ${q} = ${qH(Q(q*b))}.`)}
+   const a=ri(2,9),x=D?nz(-9,10):ri(2,10),L=[TX(a)],R=[TN(a*x)];
+   return mkV(2,`Résoudre l'équation ${E2(L,R)}.`,symEq(L,R),x,[a*x-a,a*x*a,D?-x:a*x+a,Q(a,a*x)],`${a}${X} veut dire ${a} × ${X} : on divise les deux membres par ${a}, ${X} = ${qH(Q(a*x))} ÷ ${a} = ${qH(Q(x))}.`)},
+ trous(D){const q=ri(2,6),b=D?nz(-9,9):ri(1,9),L=[TX(Q(1,q))],R=[TN(b)];
+   return tr(2,`Résoudre ${E2(L,R)}.<br>On multiplie les deux membres par {0} : ${X} = {1}.`,[{answers:AN(q),size:3},{answers:AN(q*b),size:3}],
+     `${fr(X,q)} veut dire ${X} ÷ ${q} : on multiplie les deux membres par ${q}, ${X} = ${qH(Q(b))} × ${q} = ${qH(Q(q*b))}.`,[['blank',0,`Eq(@,${q})`],['bsol',1,symEq(L,R)]])}
+};
+/* ---- niveau 3 : deux étapes ---- */
+function g3(D){for(;;){const a=ri(2,6),b=D?nz(-12,12):ri(1,12),x=D?nz(-8,10):ri(1,10),c=a*x+b;if(!c)continue;return{a,b,c,x,L:[TX(a),TN(b)],R:[TN(c)]}}}
+const F3={
+ qcm(D){const q=g3(D);return mkV(3,`Résoudre l'équation ${E2(q.L,q.R)}.`,symEq(q.L,q.R),q.x,[Q(q.c+q.b,q.a),q.c-q.b-q.a,q.c-q.b,Q(q.c,q.a)],
+   `On ${q.b>0?'soustrait':'ajoute'} ${Math.abs(q.b)} aux deux membres : ${q.a}${X} = ${qH(Q(q.c-q.b))}, puis on divise les deux membres par ${q.a} : ${X} = ${qH(Q(q.x))}.`)},
+ trous(D){const q=g3(D);return tr(3,`Résoudre ${E2(q.L,q.R)}.<br>${q.a}${X} = {0}, donc ${X} = {1}.`,[{answers:AN(q.c-q.b),size:3},{answers:AN(q.x),size:3}],
+   `On ${q.b>0?'soustrait':'ajoute'} ${Math.abs(q.b)} aux deux membres : ${q.a}${X} = ${qH(Q(q.c-q.b))} ; on divise par ${q.a} : ${X} = ${qH(Q(q.x))}.`,[['blank',0,`Eq(@,${q.c-q.b})`],['bsol',1,symEq(q.L,q.R)]])}
+};
+/* ---- niveau 4 : changer de membre ---- */
+const F4={
+ qcm(D){for(;;){const a=ri(2,7),b=D?nz(-12,12):ri(2,12),c=nz(-15,20);if(c===b||c===-b||!(c-b))continue;
+   const L=[TX(a),TN(b)],R=[TN(c)],sy=symEq(L,R),s0=Q(c-b,a);
+   const w1=[TX(a)],w1r=[TN(c),TN(b)],w2=[TX(a+b)],w3r=[TN(b),TN(-c)];
+   if(a+b===0||qeq(Q(c,a+b),s0))continue;
+   return mkC(4,`Dans l'équation ${E2(L,R)}, on fait passer ${tl(L[1])} dans le second membre. On obtient :`,
+     [E2([TX(a)],[TN(c),TN(-b)]),`Eq(${a}*x,(${c})-(${b}))`],
+     [[E2(w1,w1r),`Eq(${a}*x,(${c})+(${b}))`],[E2(w2,[TN(c)]),`Eq(${a+b}*x,${c})`],[E2([TX(a)],w3r),`Eq(${a}*x,(${b})-(${c}))`]],
+     `${tl(L[1])} change de membre, donc il change de signe : il devient ${tl(TN(-b))} (c'est ${b>0?'soustraire':'ajouter'} ${Math.abs(b)} aux deux membres). On ne mélange pas ${a}${X} et ${qH(Q(b))} : ce ne sont pas des termes de même nature.`,['qeq',sy])}},
+ trous(D){for(;;){const a=ri(2,7),b=D?nz(-12,12):ri(2,12),x=D?nz(-9,9):ri(1,9),c=a*x+b;if(!c)continue;const L=[TX(a),TN(b)],R=[TN(c)];
+   return tr(4,`${E2(L,R)}. En faisant passer ${tl(L[1])} dans le second membre, il devient {0}. On obtient ${a}${X} = {1}, donc ${X} = {2}.`,
+     [{answers:ANT(TN(-b)),size:3},{answers:AN(c-b),size:3},{answers:AN(x),size:3}],
+     `Un terme qui change de membre change de signe : ${tl(L[1])} devient ${tl(TN(-b))}. ${a}${X} = ${qH(Q(c))} ${b>0?MI:'+'} ${Math.abs(b)} = ${qH(Q(c-b))}, donc ${X} = ${qH(Q(x))}.`,
+     [['blank',0,`Eq(@,${-b})`],['blank',1,`Eq(@,${c-b})`],['bsol',2,symEq(L,R)]])}}
+};
+/* ---- niveau 5 : x des deux côtés ---- */
+function g5(D){for(;;){const c=ri(1,5),a=c+ri(1,4),x=D?nz(-8,9):ri(1,9),b=D?nz(-12,12):nz(-9,12),d=(a-c)*x+b;if(!d||d===b)continue;return{a,b,c,d,x,L:[TX(a),TN(b)],R:[TX(c),TN(d)]}}}
+const F5={
+ qcm(D){const q=g5(D);return mkV(5,`Résoudre l'équation ${E2(q.L,q.R)}.`,symEq(q.L,q.R),q.x,[Q(q.d+q.b,q.a-q.c),Q(q.d-q.b,q.a+q.c),Q(q.d+q.b,q.a+q.c),-q.x],
+   `${xt(q.c)} passe dans le 1<sup>er</sup> membre et devient ${xt(-q.c)} ; ${tl(TN(q.b))} passe dans le 2<sup>nd</sup> et devient ${tl(TN(-q.b))}. ${xt(q.a)} ${MI} ${xb(Q(q.c))} = ${qH(Q(q.d))} ${q.b>0?MI:'+'} ${Math.abs(q.b)}, soit ${xt(q.a-q.c)} = ${qH(Q(q.d-q.b))}, donc ${X} = ${qH(Q(q.x))}.`)},
+ trous(D){const q=g5(D);return tr(5,`${E2(q.L,q.R)}. En faisant passer ${xt(q.c)} dans le 1<sup>er</sup> membre, il devient {0} ; en faisant passer ${tl(TN(q.b))} dans le 2<sup>nd</sup>, il devient {1}. On obtient {2}${X} = ${qH(Q(q.d-q.b))}, donc ${X} = {3}.`,
+   [{answers:ANX(-q.c),size:3},{answers:ANT(TN(-q.b)),size:3},{answers:AN(q.a-q.c),size:2},{answers:AN(q.x),size:3}],
+   `Chaque terme qui change de membre change de signe : ${xt(q.c)} devient ${xt(-q.c)}, ${tl(TN(q.b))} devient ${tl(TN(-q.b))}. ${xt(q.a-q.c)} = ${qH(Q(q.d-q.b))}, donc ${X} = ${qH(Q(q.x))}.`,
+   [['blankx',0,`Eq(@,${-q.c}*x)`],['blank',1,`Eq(@,${-q.b})`],['blank',2,`Eq(@,${q.a-q.c})`],['bsol',3,symEq(q.L,q.R)]])}
+};
+/* ---- niveau 6 : le signe du coefficient ---- */
+const F6={
+ qcm(D){if(Math.random()<.5){const a=ri(2,9),x=nz(-9,9),b=-a*x,L=[TX(-a)],R=[TN(b)];
+     return mkV(6,`Résoudre l'équation ${E2(L,R)}.`,symEq(L,R),x,[-x,b+a,b*-a,Q(-a,b)],`On divise les deux membres par le coefficient de ${X} avec son signe, ${qP(Q(-a))} : ${X} = ${qH(Q(b))} ÷ ${qP(Q(-a))} = ${qH(Q(x))}.`)}
+   for(;;){const a=ri(2,6),b=nz(-12,12),x=nz(-8,8),c=b-a*x;if(!c)continue;const L=[TN(b),TX(-a)],R=[TN(c)];
+     return mkV(6,`Résoudre l'équation ${E2(L,R)}.`,symEq(L,R),x,[Q(c-b,a),Q(c+b,-a),c-b+a],`${tl(TN(b))} change de membre : ${xt(-a)} = ${qH(Q(c))} ${b>0?MI:'+'} ${Math.abs(b)} = ${qH(Q(c-b))}. On divise par ${qP(Q(-a))}, avec son signe : ${X} = ${qH(Q(x))}.`)}},
+ trous(D){const a=ri(2,9),x=nz(-9,9),L=[TX(-a)],R=[TN(-a*x)];
+   return tr(6,`Résoudre ${E2(L,R)}.<br>On divise les deux membres par {0}, donc ${X} = {1}.`,[{answers:AN(-a).concat([`(${MI}${a})`,`(-${a})`]),size:4},{answers:AN(x),size:3}],
+     `Le coefficient de ${X} est ${MI}${a}, avec son signe : ${X} = ${qH(Q(-a*x))} ÷ (${MI}${a}) = ${qH(Q(x))}. Diviser par ${a} laisserait ${MI}${X}.`,[['blank',0,`Eq(@,${-a})`],['bsol',1,symEq(L,R)]])}
+};
+/* ---- niveau 7 : parenthèses ---- */
+const F7={
+ qcm(D){if(Math.random()<.5){const k=ri(2,6),a=ri(1,9),ok=[TX(-k),TN(k*a)];
+     return mkC(7,`Développer ${MI}${k}(${X} ${MI} ${a}).`,[memH(ok,1),`${-k}*x+${k*a}`],
+       [[memH([TX(-k),TN(-k*a)],1),`${-k}*x-${k*a}`],[memH([TX(-k),TN(-a)],1),`${-k}*x-${a}`],[memH([TX(-k),TN(a)],1),`${-k}*x+${a}`]],
+       `On multiplie chaque terme de la parenthèse par ${MI}${k} : ${MI}${k} × ${X} = ${MI}${k}${X} et ${MI}${k} × (${MI}${a}) = +${k*a} (produit de deux nombres négatifs : il est positif).`,['qexpr',`-${k}*(x-${a})`])}
+   for(;;){const k=ri(1,4),a=nz(-6,6),b=nz(-9,9),x=nz(-8,8),c=b-k*(x+a);if(!c)continue;const L=[TN(b),TP(-k,[TX(1),TN(a)])],R=[TN(c)];
+     const w1=solveLin([TN(b),TX(-k),TN(k*a)],R),w2=solveLin([TN(b),TX(-k),TN(a)],R),w3=solveLin([TN(b),TX(-k),TN(-a)],R);
+     return mkV(7,`Résoudre l'équation ${E2(L,R)}.`,symEq(L,R),x,[w1,w2,w3,-x].filter(Boolean),`On développe : ${MI}${k===1?'':k}(${memH([TX(1),TN(a)],1)}) = ${memH([TX(-k),TN(-k*a)],1)} (le signe ${MI} change le signe de chaque terme). Puis ${xt(-k)} = ${qH(Q(c-b+k*a))}, donc ${X} = ${qH(Q(x))}.`)}},
+ trous(D){const a=ri(1,9),k=D>1?ri(2,5):1,ok=[TX(-k),TN(k*a)];const s=memH(ok,1);
+   return tr(7,`Développer : ${MI}${k===1?'':k}(${X} ${MI} ${a}) = {0}`,[{answers:[txt(s),txt(s).replace(/\s/g,''),`${k*a}-${k===1?'':k}x`,`${k*a}${MI}${k===1?'':k}x`],size:8}],
+     `Le signe ${MI} devant la parenthèse change le signe de chaque terme : ${MI}${k===1?'':k}(${X} ${MI} ${a}) = ${s}.`,[['bexpr',0,`-${k}*(x-${a})`]])}
+};
+/* ---- niveau 8 : fractions ---- */
+const F8={
+ qcm(D){for(;;){const a=ri(2,7),b=nz(-12,12),c=nz(-12,12);if((c-b)%a===0)continue;const L=[TX(a),TN(b)],R=[TN(c)];
+   return mkV(8,`Résoudre l'équation ${E2(L,R)}.`,symEq(L,R),Q(c-b,a),[Q(c+b,a),Q(a,c-b),c-b-a,Q(b-c,a)],`On ${b>0?'soustrait':'ajoute'} ${Math.abs(b)} aux deux membres : ${a}${X} = ${qH(Q(c-b))}, puis on divise par ${a} : ${X} = ${qH(Q(c-b,a))} (fraction irréductible).`)}},
+ trous(D){if(Math.random()<.5){const p=ri(2,5),q=pick([3,4,5,7].filter(v=>v!==p&&v%p&&p%v)),m=nz(-4,5),L=[TX(Q(p,q))],R=[TN(p*m)];
+     return tr(8,`Résoudre ${E2(L,R)}.<br>On multiplie les deux membres par ${fr(q,p)} : ${X} = {0}.`,[{answers:AN(q*m),size:3}],`${xb(Q(p,q))} = ${qH(Q(p*m))} : on multiplie par l'inverse de ${fr(p,q)}, ${X} = ${qH(Q(p*m))} × ${fr(q,p)} = ${qH(Q(q*m))}.`,[['bsol',0,symEq(L,R)]])}
+   for(;;){const a=ri(2,7),b=nz(-12,12),c=nz(-12,12);if((c-b)%a===0)continue;const L=[TX(a),TN(b)],R=[TN(c)];
+   return tr(8,`Résoudre ${E2(L,R)}.<br>${a}${X} = {0}, donc ${X} = {1} (fraction irréductible).`,[{answers:AN(c-b),size:3},{answers:AN(Q(c-b,a)),size:4}],
+     `On ${b>0?'soustrait':'ajoute'} ${Math.abs(b)} aux deux membres : ${a}${X} = ${qH(Q(c-b))} ; on divise par ${a} : ${X} = ${qH(Q(c-b,a))}, fraction irréductible.`,[['blank',0,`Eq(@,${c-b})`],['bsol',1,symEq(L,R)]])}}
+};
+/* ---- niveau 9 : produit nul, quotient ---- */
+const setH=vs=>vs.length?`S = {${vs.map(qH).join(NB+'; ')}}`:'S = ∅';
+const setS=vs=>vs.length?`FiniteSet(${vs.map(v=>`Rational(${v.n},${v.d})`).join(',')})`:'EmptySet';
+const srt=vs=>vs.slice().sort((u,v)=>u.n/u.d-v.n/v.d);
+const F9={
+ qcm(D){const f=ri(0,2);
+   if(f===0){for(;;){const a1=pick([1,2,3]),b1=nz(-9,9),a2=1,b2=nz(-9,9),r1=Q(-b1,a1),r2=Q(-b2,a2);if(qeq(r1,r2)||qeq(r1,neg(r2)))continue;
+     const Ah=memH(lin(a1,b1),1),Bh=memH(lin(a2,b2),1),sy=`Eq((${a1}*x+(${b1}))*(x+(${b2})),0)`;
+     const W=[srt([neg(r1),neg(r2)]),[r1],srt([Q(-b1),r2])].filter(w=>!(w.length===2&&qeq(w[0],w[1])));
+     return mkC(9,`Résoudre l'équation (${Ah})(${Bh}) = 0.`,[setH(srt([r1,r2])),setS(srt([r1,r2]))],W.map(w=>[setH(w),setS(w)]),
+       `Un produit est nul si et seulement si l'un de ses facteurs est nul : ${Ah} = 0 ou ${Bh} = 0, soit ${X} = ${qH(r1)} ou ${X} = ${qH(r2)}.`,['qset',sy])}}
+   if(f===1){for(;;){const c=pick([1,2]),d=nz(-9,9),v=Q(-d,c),same=Math.random()<.3,a=same?c:pick([1,2,3]),b=same?d:nz(-9,9),r=Q(-b,a);if(!same&&qeq(r,v))continue;
+     const Ah=memH(lin(a,b),1),Bh=memH(lin(c,d),1),sy=`Eq((${a}*x+(${b}))/(${c}*x+(${d})),0)`,ok=same?[]:[r];
+     const W=same?[[r],[r,neg(r)]]:[[],srt([r,v]),[v]];
+     return mkC(9,`Résoudre l'équation ${fr(Ah,Bh)} = 0.`,[setH(ok),setS(ok)],W.filter(w=>!(w.length===2&&qeq(w[0],w[1]))).map(w=>[setH(srt(w)),setS(srt(w))]),
+       `Valeur interdite : ${Bh} = 0 pour ${X} = ${qH(v)}. Le quotient est nul si et seulement si ${Ah} = 0, soit ${X} = ${qH(r)}${same?`, qui est justement la valeur interdite : S = ∅`:`, qui n'est pas interdite : ${setH(ok)}`}.`,['qset',sy])}}
+   for(;;){const a=nz(-12,12),b=nz(-9,9);if(Math.abs(b)===1||qeq(Q(a,b),Q(b,a)))continue;const sy=`Eq((${a})/x,${b})`;
+     return mkV(9,`Résoudre l'équation ${fr(qH(Q(a)),X)} = ${qH(Q(b))}, pour ${X} ≠ 0.`,sy,Q(a,b),[Q(b,a),a*b,a-b],`On multiplie les deux membres par ${X} (non nul) : ${qH(Q(a))} = ${xt(b)}, donc ${X} = ${qH(Q(a,b))}.`)}},
+ trous(D){for(;;){const a1=pick([2,3,4]),r1=nz(-5,5),b1=-a1*r1,b2=nz(-9,9),r2=-b2;if(r1===r2)continue;
+   const Ah=memH(lin(a1,b1),1),Bh=memH(lin(1,b2),1),sy=`Eq((${a1}*x+(${b1}))*(x+(${b2})),0)`;
+   return tr(9,`(${Ah})(${Bh}) = 0 ⟺ ${Ah} = 0 ou ${Bh} = 0 ⟺ ${X} = {0} ou ${X} = {1}.`,[{answers:AN(r1),size:3},{answers:AN(r2),size:3}],
+     `${Ah} = 0 donne ${a1}${X} = ${qH(Q(-b1))}, soit ${X} = ${qH(Q(r1))} ; ${Bh} = 0 donne ${X} = ${qH(Q(r2))} (le nombre change de membre et de signe).`,[['bsol',0,`Eq(${a1}*x+(${b1}),0)`],['bsol',1,`Eq(x+(${b2}),0)`]])}}
+};
+/* ---- niveau 10 : mise en équation ---- */
+function prob(){for(;;){const P=pick(A.PB)();const s=solveLin(P.L,P.R);if(!s||!qeq(s,Q(P.x0)))continue;
+  const bad=P.bad.filter(([L,R])=>{const t=solveLin(L,R);return !t||!qeq(t,Q(P.x0))});if(bad.length<2)continue;return{P,bad}}}
+const F10={
+ qcm(D){const {P,bad}=prob();
+   return mkC(10,`${P.txt}<br>${P.unk} Quelle équation traduit le problème ?`,[eqH(P.L,P.R).replace(/<span class="(ca|cb|cp)">/g,'<span>'),symEq(P.L,P.R)],
+     bad.map(([L,R])=>[eqH(L,R).replace(/<span class="(ca|cb|cp)">/g,'<span>'),symEq(L,R)]),`${P.unk} L'énoncé se traduit par ${eqH(P.L,P.R).replace(/<span class="(ca|cb|cp)">/g,'<span>')}, qui a pour solution ${qH(Q(P.x0))}.`,['qprob',String(P.x0)])},
+ trous(D){const f=ri(0,2);
+   if(f===0){const n=ri(3,40),S=3*n+3;return tr(10,`La somme de trois nombres entiers consécutifs est égale à ${S}. Le plus petit de ces nombres est {0}.`,[{answers:AN(n),size:3}],
+     `Avec ${X} le plus petit : ${X} + (${X} + 1) + (${X} + 2) = ${S}, soit 3${X} + 3 = ${S}, donc ${X} = ${n}.`,[['bsol',0,`Eq(x+(x+1)+(x+2),${S})`]])}
+   if(f===1){const l=ri(3,15),e=ri(2,9),P=2*(2*l+e);return tr(10,`Un rectangle a une longueur qui dépasse sa largeur de ${e} cm. Son périmètre mesure ${P} cm. Sa largeur mesure {0} cm.`,[{answers:AN(l),size:3}],
+     `Avec ${X} la largeur : 2${X} + 2(${X} + ${e}) = ${P}, soit 4${X} + ${2*e} = ${P}, donc ${X} = ${l}.`,[['bsol',0,`Eq(2*x+2*(x+${e}),${P})`]])}
+   for(;;){const c=ri(1,4),a=c+ri(1,4),x=ri(2,15),b=nz(-12,12),d=(a-c)*x+b;if(!d)continue;
+     return tr(10,`Je pense à un nombre. Je le multiplie par ${a}, puis ${b>0?`j'ajoute ${b}`:`je soustrais ${-b}`}. J'obtiens le même résultat qu'en le multipliant par ${c}, puis ${d>0?`en ajoutant ${d}`:`en soustrayant ${-d}`}. Ce nombre est {0}.`,[{answers:AN(x),size:3}],
+       `On résout ${E2([TX(a),TN(b)],[TX(c),TN(d)])} : ${xt(a-c)} = ${qH(Q(d-b))}, donc ${X} = ${x}.`,[['bsol',0,symEq([TX(a),TN(b)],[TX(c),TN(d)])]])}}
+};
+
+const G=[null,F1,F2,F3,F4,F5,F6,F7,F8,F9,F10];
+function assemble(levels,D){
+  const ty=shuf(['qcm','qcm','qcm','qcm','qcm','qcm','trous','trous','trous','trous']),lv=shuf(levels),out=[],seen=new Set();
+  for(let i=0;i<10;i++){let q,g=0;do{q=G[lv[i]][ty[i]](D);g++}while((!q||seen.has(txt(q.prompt)))&&g<60);if(!q)continue;seen.add(txt(q.prompt));out.push(q)}
+  return out;
+}
+const bronze=()=>assemble([1,1,2,2,3,3,4,4,5,pick([1,2,3])],0);
+const argent=()=>assemble([1,2,3,4,5,6,7,8,9,10],1);
+const or=()=>assemble([4,5,6,6,7,7,8,9,9,10],2);
+window.__balFinals={bronze,argent,or};
+/* Typographie française : espace insécable avant « ! ? : ; » et après « (textes du jeu et du kit). */
+(function(){const R=/(^|[^\s  (])[ \t]([!?:;»])/g,L=/«[ \t]/g,SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1};
+  function fix(root){if(!root||root.nodeType!==1)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+    while((n=w.nextNode())){if(SKIP[n.parentNode.nodeName])continue;const v=n.nodeValue,t=v.replace(R,'$1 $2').replace(L,'« ');if(t!==v)n.nodeValue=t}}
+  fix(document.body);
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')fix(m.target.parentNode);else m.addedNodes.forEach(a=>fix(a.nodeType===3?a.parentNode:a))}})
+    .observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+if(window.SigmaKit)SigmaKit.init({game:'balance-equations',title:'La Balance Magique',levels:A.GEN.length,
+  levelNames:window.__bal.LV.map(l=>l.t),music:'epique',finals:{bronze,argent,or}});
+})();
+</script>
+<!-- PLATINE:debut -->
+<script>
+/* Sigma Arcade · épreuve Platine (ouverte quand l’Or est validé) : raisonnement et démonstration — balance-equations */
+(function(){'use strict';
+if(!window.SigmaKit||!SigmaKit.addFinal)return;
+{const st=document.createElement('style');st.textContent='.sk-pq .m,.sk-pt .m,.sk-fb .m{white-space:nowrap}';document.head.appendChild(st)}
+/* ===== Sigma Arcade · épreuve Platine (raisonnement et démonstration) — bibliothèque commune =====
+   Inséré par /home/claude/conf/out/platine/src/build.py entre les marqueurs PLATINE ; ne pas éditer dans le jeu. */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const nz=(a,b)=>{let v;do{v=ri(a,b)}while(v===0);return v};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const M=n=>n<0?'−'+fx(-n):fx(n);                       // nombre : −3 ; 2,5
+const P=n=>n<0?'('+M(n)+')':M(n);                      // après un signe : (−3)
+const fx=n=>{const s=String(Math.round(n*1e9)/1e9);return s.replace('.',',')};
+const AP=(v,d)=>Math.abs(v*10**d-Math.round(v*10**d))<1e-9?'=':'≈';   // « = » si la valeur arrondie est exacte
+const V=s=>`<i>${s}</i>`;
+const N=s=>`<span class="m">${s}</span>`;              // écriture insécable
+const S=n=>n<0?' − '+fx(-n):' + '+fx(n);                // terme suivant : « + 3 » ou « − 3 »
+// fraction réduite p/q (q ≠ 0) en texte : 3/4, −2/5, 2
+function F(p,q){if(q<0){p=-p;q=-q}const g=gcd(p,q)||1;p/=g;q/=g;return q===1?M(p):(p<0?'−':'')+Math.abs(p)+'/'+q}
+// monôme c·x^k dans une somme ; premier terme sans « + »
+function term(c,x,k,first){if(c===0)return'';const a=Math.abs(c),neg=c<0;
+  const body=k===0?fx(a):(a===1?'':fx(a))+x+(k===1?'':k===2?'²':k===3?'³':'^'+k);
+  return first?(neg?'−':'')+body:(neg?' − ':' + ')+body}
+// polynôme à partir de [[c,k],…] (dans l'ordre d'écriture), variable en italique
+function poly(cs,x){x=x||V('x');let s='',f=true;for(const [c,k] of cs){if(c===0)continue;s+=term(c,x,k,f);f=false}return s||'0'}
+const lin=(a,b,x)=>poly([[a,1],[b,0]],x);              // ax + b
+// sympy : nombre en écriture Python
+const Y=n=>'('+n+')';
+// leurres fractionnaires : fractions distinctes de p/q (au moins 2), complétées par (p ± 1)/q
+function LF(p,q,c){const ok=F(p,q),o=[];for(const [a,b] of c.concat([[p+1,q],[p-1,q],[p+2,q],[p,q+1]]))if(b!==0&&F(a,b)!==ok&&!o.includes(F(a,b)))o.push(F(a,b));return o.slice(0,Math.max(2,c.length))}
+// leurres numériques : valeurs distinctes de v (au moins k), complétées par v ± 1, v ± 2…
+function LN(v,c,k,ex){k=k||2;ex=ex||[];const o=[];for(const z of c.concat([v+1,v-1,v+2,v-2,v+3,v-3,v+4]))if(z!==v&&!o.includes(z)&&!ex.includes(z)&&Number.isFinite(z))o.push(z);return o.slice(0,Math.max(k,c.filter(z=>z!==v).length)).map(M)}
+const tx=s=>String(s).replace(/<[^>]+>/g,'');                 // texte brut (listes déroulantes)
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ---------- constructeurs de questions (format du kit) ---------- */
+const QK={
+  demo:o=>({type:'demo',tag:'Démonstration à compléter',title:o.title,consigne:o.consigne||'Compléter la démonstration : choisir la bonne réponse dans chaque case.',
+    prompt:o.html,blanks:o.blanks.map(b=>({ok:tx(b[0]),bad:b[1].map(tx)})),explain:o.explain,chk:o.chk||[]}),
+  ordre:o=>({type:'ordre',tag:'Étapes à remettre dans l’ordre',title:o.title,consigne:o.consigne||'Remettre les étapes du raisonnement dans l’ordre.',
+    prompt:o.prompt||'',steps:o.steps,explain:o.explain,chk:o.chk||[]}),
+  faute:o=>({type:'faute',tag:'Trouver l’étape fausse',title:o.title,consigne:o.consigne||'Ce raisonnement contient une seule étape fausse. Trouver la ligne fausse, puis expliquer pourquoi.',
+    prompt:o.prompt||'',lines:o.lines,wrong:o.wrong,reasons:[o.why].concat(o.bad),explain:o.explain,chk:o.chk||[]}),
+  vf:o=>{const c=sh(o.choices.map(x=>({t:x[0],ok:!!x[1]})));
+    return{type:'qcm',tag:'Vrai ou faux ?',title:o.title,consigne:o.consigne||'Choisir la réponse correctement justifiée.',prompt:o.prompt,
+      choices:c.map(x=>x.t),answer:c.findIndex(x=>x.ok),explain:o.explain,chk:o.chk||[]}},
+  tpj:o=>({type:'qcm',fixed:true,tag:'Toujours, parfois ou jamais ?',title:o.title,consigne:o.consigne||'Choisir la bonne réponse.',prompt:o.prompt,
+    choices:['Toujours','Parfois','Jamais'],answer:['toujours','parfois','jamais'].indexOf(o.ans),explain:o.explain,chk:o.chk||[]}),
+  prop:o=>{const c=sh([{t:o.ok,ok:1}].concat(o.bad.map(t=>({t,ok:0}))));
+    return{type:'qcm',tag:o.tag||'Quelle propriété justifie l’étape ?',title:o.title,consigne:o.consigne||'Choisir la propriété qui justifie ce passage.',prompt:o.prompt,
+      choices:c.map(x=>x.t),answer:c.findIndex(x=>x.ok),explain:o.explain,chk:o.chk||[]}}
+};
+/* ---------- tirage d'une épreuve : 10 questions, un gabarit au plus une fois ---------- */
+const PATTERN=['demo','qcm','faute','ordre','qcm','demo','faute','qcm','ordre','qcm'];
+function platine(){
+  const bag={};for(const k of ['demo','qcm','faute','ordre'])bag[k]=sh(BANK.filter(g=>g.k===k||(k==='qcm'&&['vf','tpj','prop'].includes(g.k))));
+  return PATTERN.map(k=>{const g=bag[k].pop();const q=QK[g.k](g.f());q.id=g.id;return q});
+}
+
+/* La Balance Magique — 3e, chapitre 10 (équations et inéquations du premier degré).
+   Notions du jeu : opérations qui conservent les solutions (« aux deux membres » ; multiplier par un nombre NON NUL),
+   changement de membre et de signe, coefficient de x avec son signe, parenthèses, produit nul, isoler une variable, modéliser. */
+const X=V('x');
+const eq=(l,r)=>`${N(l)} = ${N(r)}`;
+const BANK=[
+{id:'D1',k:'demo',f:()=>{let a,c,b,d,s;do{c=ri(1,5);a=c+ri(1,4);s=nz(-6,9);b=nz(-9,9);d=(a-c)*s+b}while(d===0||b===d);
+  const k=a-c;
+  return{title:`Résoudre ${eq(lin(a,b),lin(c,d))}`,
+  html:`<ol><li>On soustrait ${N(lin(c,0))} aux deux membres : ${eq(lin(k,b),M(d))}.</li>
+<li>On ${b>0?'soustrait':'ajoute'} ${M(Math.abs(b))} aux deux membres : ${N(lin(k,0))} = {0}.</li>
+<li>On divise les deux membres par ${k}, qui est un nombre {1} : ${X} = {2}.</li>
+<li>Ces opérations {3} l'ensemble des solutions : l'équation a une seule solution, ${M(s)}.</li></ol>`,
+  blanks:[[M(d-b),LN(d-b,[d+b,b-d])],['non nul',['entier','positif ou nul']],[M(s),LN(s,[(d-b)-k,k*(d-b)])],['ne changent pas',['changent','doublent']]],
+  explain:`On ne change pas les solutions d'une équation en ajoutant (ou soustrayant) un même nombre aux deux membres, ni en les divisant par un même nombre <b>non nul</b>. Vérification : ${a} × ${P(s)}${S(b)} = ${M(a*s+b)} et ${c} × ${P(s)}${S(d)} = ${M(c*s+d)}.`,
+  chk:[['blank',0,`Eq(${k}*${s}, @)`],['eq',`${a}*${s}+(${b})`,`${c}*${s}+(${d})`],['sol',`Eq(${a}*x+(${b}),${c}*x+(${d}))`,'x',`FiniteSet(${s})`],
+    ['blank',2,`Eq(@,${s})`],['T',`Eq(${d-b},${k}*${s})`]]}}},
+{id:'D2',k:'demo',f:()=>{const b=pick([2,3,4,5]),q=ri(1,4),a=b*q*pick([1,-1]),r=ri(2,6),c=b*r;   // a x + b y = c
+  return{title:`Isoler ${V('y')} dans ${N(poly([[a,1]],X)+' + '+b+V('y'))} = ${c}`,
+  html:`<p>On veut exprimer ${V('y')} en fonction de ${X}.</p><ol><li>On soustrait {0} aux deux membres : ${N(b+V('y'))} = ${N(c+(a>0?' − ':' + ')+Math.abs(a)+X)}.</li>
+<li>Comme ${b} est {1}, on divise les deux membres par ${b}.</li><li>On obtient : ${V('y')} = {2}.</li></ol>`,
+  blanks:[[poly([[a,1]],X),[poly([[-a,1]],X),String(c)]],['non nul',['positif','un entier pair']],[poly([[r,0],[-a/b,1]],X),[poly([[c,0],[-a,1]],X),poly([[r,0],[a/b,1]],X)]]],
+  explain:`Isoler ${V('y')}, c'est résoudre l'équation d'inconnue ${V('y')} : on soustrait ${N(poly([[a,1]],X))}, puis on divise par ${b}, possible car ${b} ≠ 0. On trouve ${V('y')} = ${N(poly([[r,0],[-a/b,1]],X))}. On ne divise jamais par 0.`,
+  chk:[['blank',0,`Eq(${a}*x+${b}*y-(@), ${b}*y)`],['blank',2,`Eq(${b}*(@)+${a}*x, ${c})`]]}}},
+{id:'D3',k:'demo',f:()=>{const k=ri(2,6),u=ri(1,6);let v;do{v=ri(1,15)}while(v===k*u);const none=Math.random()<.5,w=none?v:k*u;
+  return{title:none?`Une équation sans solution`:`Une équation dont tous les nombres sont solutions`,
+  html:`<p>On résout ${eq(k+'('+X+' + '+u+')',lin(k,w))}.</p><ol><li>On développe le membre de gauche : ${N(lin(k,0))} + {0} = ${N(lin(k,w))}.</li>
+<li>On soustrait ${N(lin(k,0))} aux deux membres : ${k*u} = ${w}.</li><li>Cette égalité est {1}, quel que soit ${X}.</li><li>Donc l'équation a {2}.</li></ol>`,
+  blanks:[[String(k*u),LN(k*u,[u,k+u])],[none?'fausse':'vraie',[none?'vraie':'fausse','vraie pour x = 0 seulement']],
+    [none?'aucune solution':'une infinité de solutions : tous les réels',[none?'une infinité de solutions : tous les réels':'aucune solution','une seule solution, 0']]],
+  explain:none?`Après simplification, il reste ${k*u} = ${w}, égalité toujours fausse : aucun nombre ne vérifie l'équation, S = ∅.`:`Après simplification, il reste ${w} = ${w}, égalité toujours vraie : tout réel est solution, S = ℝ.`,
+  chk:[['eq',`${k}*(x+${u})`,`${k}*x+${k*u}`],['sol',`Eq(${k}*(x+${u}),${k}*x+${w})`,'x',none?'EmptySet':'Reals']]}}},
+{id:'D4',k:'demo',f:()=>{const a=ri(2,7),b=nz(-9,9),c=nz(-12,15);if(c===b)return BANK.find(g=>g.id==='D4').f();
+  const Sb=b>0?'+ '+b:'− '+(-b),Sm=b>0?'− '+b:'+ '+(-b);
+  return{title:'Pourquoi un terme qui change de membre change de signe',
+  html:`<p>On part de ${eq(lin(a,b),M(c))}.</p><ol><li>On {0} ${Math.abs(b)} aux deux membres : ${N(lin(a,b)+' '+Sm)} = ${N(M(c)+' '+Sm)}.</li>
+<li>Dans le premier membre, ${N(Sb+' '+Sm)} = {1}, donc ${N(lin(a,0))} = ${N(M(c)+' '+Sm)}.</li>
+<li>Le terme ${N(Sb)} a quitté le premier membre ; il apparaît dans le second avec le signe {2}.</li>
+<li>Cette opération ne change pas les solutions, car on a fait {3}.</li></ol>`,
+  blanks:[[b>0?'soustrait':'ajoute',[b>0?'ajoute':'soustrait','multiplie par']],['0',[String(2*Math.abs(b)),String(Math.abs(b))]],[b>0?'−':'+',[b>0?'+':'−','×']],['la même opération sur les deux membres',['une opération sur le premier membre seulement','une opération qui change l\'ordre des termes']]],
+  explain:`Le raccourci « un terme qui change de membre change de signe » n'est pas une règle nouvelle : c'est « ${b>0?'soustraire':'ajouter'} ${Math.abs(b)} aux deux membres », écrit en une seule étape. Ici ${N(lin(a,0))} = ${M(c-b)}.`,
+  chk:[['blank',1,`Eq(@,(${b})-(${b}))`],['sol',`Eq(${a}*x+(${b}),${c})`,'x',`FiniteSet(Rational(${c-b},${a}))`],['sol',`Eq(${a}*x,${c}-(${b}))`,'x',`FiniteSet(Rational(${c-b},${a}))`]]}}},
+{id:'O1',k:'ordre',f:()=>{let a,c,b,d,s;do{c=ri(1,4);a=c+ri(2,4);s=nz(-5,8);b=nz(-9,9);d=(a-c)*s+b}while(d===0||b===d||b===0);const k=a-c;
+  return{title:`Résoudre ${eq(lin(a,b),lin(c,d))}`,
+  steps:[eq(lin(a,b),lin(c,d)),`${eq(lin(k,b),M(d))} (on soustrait ${N(lin(c,0))} aux deux membres)`,`${eq(lin(k,0),M(d-b))} (on ${b>0?'soustrait':'ajoute'} ${Math.abs(b)} aux deux membres)`,
+    `${X} = ${M(s)} (on divise les deux membres par ${k}, non nul)`,`L'unique solution est ${M(s)}.`],
+  explain:`On regroupe les termes en ${X} dans un membre, les nombres dans l'autre, puis on divise par le coefficient de ${X}, qui n'est pas nul.`,
+  chk:[['sol',`Eq(${a}*x+(${b}),${c}*x+(${d}))`,'x',`FiniteSet(${s})`],['sol',`Eq(${k}*x+(${b}),${d})`,'x',`FiniteSet(${s})`],['sol',`Eq(${k}*x,${d-b})`,'x',`FiniteSet(${s})`]]}}},
+{id:'O2',k:'ordre',f:()=>{const m=ri(2,5),n=m-ri(1,m-1),s=ri(3,15),p=ri(1,9),q=(m-n)*s+p;
+  const T=['','','le double','le triple','le quadruple','le quintuple'];
+  return{title:'Mettre un problème en équation',
+  prompt:`« ${T[m][0].toUpperCase()+T[m].slice(1)} d'un nombre, augmenté de ${p}, est égal à ${n===1?'ce nombre':T[n]+' de ce nombre'} augmenté de ${q}. Quel est ce nombre ? »`,
+  steps:[`On appelle ${X} le nombre cherché.`,`On traduit l'énoncé : ${eq(lin(m,p),lin(n,q))}.`,`On résout : ${eq(lin(m-n,0),M(q-p))}, donc ${X} = ${s}.`,
+    `On vérifie : ${m} × ${s} + ${p} = ${m*s+p} et ${n===1?s:n+' × '+s} + ${q} = ${n*s+q}.`,`Conclusion : le nombre cherché est ${s}.`],
+  explain:`Choisir l'inconnue, traduire l'énoncé par une équation, la résoudre, vérifier dans l'énoncé, puis conclure par une phrase.`,
+  chk:[['sol',`Eq(${m}*x+${p},${n}*x+${q})`,'x',`FiniteSet(${s})`],['eq',`${m}*${s}+${p}`,`${n}*${s}+${q}`]]}}},
+{id:'O4',k:'ordre',f:()=>{const a=pick([2,3,4]),r=nz(-5,5),w=nz(-9,9);if(-w===r)return BANK.find(g=>g.id==='O4').f();
+  const A=lin(a,-a*r),B=lin(1,w),lo=Math.min(r,-w),hi=Math.max(r,-w);
+  return{title:`Résoudre ${N('('+A+')('+B+')')} = 0`,
+  steps:[`${N('('+A+')('+B+')')} = 0`,`${N(A+' = 0')} ou ${N(B+' = 0')} (règle du produit nul)`,`${N(lin(a,0)+' = '+M(a*r))} ou ${X} = ${M(-w)} (chaque nombre change de membre et de signe)`,
+    `${X} = ${M(r)} ou ${X} = ${M(-w)} (on divise par ${a})`,`S = ${N('{'+M(lo)+' ; '+M(hi)+'}')}`],
+  explain:`On applique la règle du produit nul, puis on résout chaque équation du premier degré en changeant de membre (et de signe) les nombres.`,
+  chk:[['sol',`Eq((${a}*x-(${a*r}))*(x+(${w})),0)`,'x',`FiniteSet(${r},${-w})`],['sol',`Eq(${a}*x,${a*r})`,'x',`FiniteSet(${r})`]]}}},
+{id:'O5',k:'ordre',f:()=>{const k=ri(2,4),u=ri(1,6),m=nz(-4,5),c=ri(1,3),b=ri(2,12),d=b+k*u-(k+c)*m;if(d===0)return BANK.find(g=>g.id==='O5').f();
+  return{title:`Résoudre ${N(b+' − '+k+'('+X+' − '+u+')')} = ${N(lin(c,d))}`,
+  steps:[`${N(b+' − '+k+'('+X+' − '+u+')')} = ${N(lin(c,d))}`,`${N(b+' − '+k+X+' + '+k*u)} = ${N(lin(c,d))} (le signe − devant la parenthèse change chaque signe)`,
+    `${N('−'+k+X+' − '+(c===1?'':c)+X)} = ${N(M(d)+' − '+b+' − '+k*u)} (chaque terme qui change de membre change de signe)`,`${N(lin(-(k+c),0))} = ${M(d-b-k*u)}`,`${X} = ${M(m)} (on divise par ${M(-(k+c))}, avec son signe)`],
+  explain:`On développe d'abord (attention au signe − devant la parenthèse), on range les termes en ${X} à gauche et les nombres à droite en changeant leur signe, on réduit, puis on divise par le coefficient avec son signe.`,
+  chk:[['sol',`Eq(${b}-${k}*(x-${u}),${c}*x+(${d}))`,'x',`FiniteSet(${m})`],['sol',`Eq(${-(k+c)}*x,${d-b-k*u})`,'x',`FiniteSet(${m})`],['eq',`${b}-${k}*(x-${u})`,`${b}-${k}*x+${k*u}`]]}}},
+{id:'F1',k:'faute',f:()=>{let a,b,c;do{a=ri(2,7);b=ri(1,9);c=a*ri(2,6)+b}while((c-b)-a===(c-b)/a);const r=(c-b)/a;
+  return{title:'Diviser ou soustraire ?',
+  lines:[eq(lin(a,b),String(c)),eq(lin(a,0),String(c-b)),`${X} = ${c-b} − ${a}`,`${X} = ${c-b-a}`],wrong:2,
+  why:`On passe de ${N(a+X)} à ${X} en <b>divisant</b> par ${a}, pas en soustrayant ${a} : il fallait ${X} = ${c-b} ÷ ${a} = ${r}.`,
+  bad:[`À la ligne 1, il fallait ajouter ${b} aux deux membres : ${N(a+X)} = ${c+b}.`,`À la ligne 3, ${c-b} − ${a} vaut ${c-b+a}.`],
+  explain:`${N(a+X)} signifie ${a} × ${X} : pour isoler ${X}, on divise les deux membres par ${a}, qui n'est pas nul. Solution : ${r}.`,
+  chk:[['seqeq',[`Eq(${a}*x+${b},${c})`,`Eq(${a}*x,${c-b})`,`Eq(x,${c-b}-${a})`,`Eq(x,${c-b-a})`],'x',2]]}}},
+{id:'F2',k:'faute',f:()=>{const c=ri(1,4),a=c+ri(2,4),b=nz(-9,9),m=nz(-5,6),d=b+(a-c)*m;if(d===0)return BANK.find(g=>g.id==='F2').f();
+  const wr=d+b,ok=d-b,Sb=b>0?' + '+b:' − '+(-b),Sm=b>0?' − '+b:' + '+(-b);
+  return{title:'Changer de membre',
+  lines:[eq(lin(a,b),lin(c,d)),eq(lin(a-c,b),M(d)),eq(lin(a-c,0),M(d)+Sb),eq(lin(a-c,0),M(wr)),`${X} = ${F(wr,a-c)}`],wrong:2,
+  why:`${N(Sb.trim())} est passé dans le second membre sans changer de signe : un terme qui change de membre change de signe, il fallait écrire ${eq(lin(a-c,0),M(d)+Sm)}.`,
+  bad:[`À la ligne 1, ${N(lin(c,0))} aurait dû rester dans le second membre.`,`À la ligne 4, il fallait multiplier par ${a-c}.`],
+  explain:`Faire passer ${N(Sb.trim())} dans l'autre membre, c'est ${b>0?'soustraire':'ajouter'} ${Math.abs(b)} aux deux membres : on obtient ${eq(lin(a-c,0),M(ok))}, donc ${X} = ${M(m)}.`,
+  chk:[['seqeq',[`Eq(${a}*x+(${b}),${c}*x+(${d}))`,`Eq(${a-c}*x+(${b}),${d})`,`Eq(${a-c}*x,${d}+(${b}))`],'x',2],['sol',`Eq(${a}*x+(${b}),${c}*x+(${d}))`,'x',`FiniteSet(${m})`]]}}},
+{id:'F4',k:'faute',f:()=>{const k=ri(2,5),u=ri(1,6),c=ri(1,5);let s;do{s=nz(-6,6)}while(false);const d=(c+k)*s-k*u;  // c x − k(x − u)... use: c x = d + k(... )
+  // équation : (c+k)x − k(x − u) = d'  avec solution s
+  const A=c+k,R=A*s-k*(s-u);void d;
+  return{title:'Un signe − devant une parenthèse',
+  lines:[eq(`${lin(A,0)} − ${k}(${X} − ${u})`,M(R)),eq(`${lin(A,0)} − ${lin(k,0)} − ${k*u}`,M(R)),eq(lin(A-k,-k*u),M(R)),`${X} = ${F(R+k*u,A-k)}`],wrong:1,
+  why:`−${k}(${X} − ${u}) = −${N(lin(k,0))} + ${k*u} : le signe − devant la parenthèse change aussi le signe de − ${u}.`,
+  bad:[`À la ligne 2, ${A}${X} − ${k}${X} vaut ${A+k}${X}.`,`À la ligne 3, il fallait diviser par ${k*u}.`],
+  explain:`Par distributivité, −${k}(${X} − ${u}) = −${k}${X} + ${k*u}. L'équation devient ${eq(lin(A-k,k*u),M(R))}, d'où ${X} = ${M(s)}.`,
+  chk:[['seqeq',[`Eq(${A}*x-${k}*(x-${u}),${R})`,`Eq(${A}*x-${k}*x-${k*u},${R})`,`Eq(${A-k}*x-${k*u},${R})`],'x',1],['sol',`Eq(${A}*x-${k}*(x-${u}),${R})`,'x',`FiniteSet(${s})`]]}}},
+{id:'F5',k:'faute',f:()=>{const a=ri(2,6),b=nz(-9,9),m=nz(-6,6),c=b-a*m;if(c===b||c===0)return BANK.find(g=>g.id==='F5').f();
+  return{title:'Le signe du coefficient',
+  lines:[eq(lin(-a,b),M(c)),eq(lin(-a,0),M(c-b)),`${X} = ${M(c-b)} ÷ ${a}`,`${X} = ${F(c-b,a)}`],wrong:2,
+  why:`Le coefficient de ${X} est ${M(-a)} : on divise les deux membres par ${P(-a)}, avec son signe. Diviser par ${a} donne ${N('−'+X)} = ${F(c-b,a)}, pas ${X}.`,
+  bad:[`À la ligne 1, ${N(M(b))} aurait dû garder son signe en changeant de membre.`,`À la ligne 3, ${M(c-b)} ÷ ${a} ne vaut pas ${F(c-b,a)}.`],
+  explain:`${N(lin(-a,0))} = ${M(c-b)} ⟺ ${X} = ${M(c-b)} ÷ ${P(-a)} = ${M(m)}. Contrôle : ${M(b)} − ${a} × ${P(m)} = ${M(c)}.`,
+  chk:[['seqeq',[`Eq(${-a}*x+(${b}),${c})`,`Eq(${-a}*x,${c-b})`,`Eq(x,Rational(${c-b},${a}))`],'x',2],['sol',`Eq(${-a}*x+(${b}),${c})`,'x',`FiniteSet(${m})`]]}}},
+{id:'F6',k:'faute',f:()=>{const u=ri(1,9);let w;do{w=ri(1,9)}while(w===u);
+  return{title:'Produit nul et changement de signe',
+  lines:[`${N('('+X+' − '+u+')('+X+' + '+w+')')} = 0`,`${N(X+' − '+u+' = 0')} ou ${N(X+' + '+w+' = 0')}`,`${X} = ${u} ou ${X} = ${w}`,`S = ${N('{'+u+' ; '+w+'}')}`],wrong:2,
+  why:`Dans ${N(X+' + '+w+' = 0')}, le nombre + ${w} change de membre : il devient −${w}. Donc ${X} = −${w}.`,
+  bad:[`À la ligne 2, il fallait écrire « et » au lieu de « ou ».`,`À la ligne 3, il fallait écrire ${X} = −${u}.`],
+  explain:`Un produit est nul si et seulement si l'un de ses facteurs est nul : ${X} − ${u} = 0 ou ${X} + ${w} = 0, soit ${X} = ${u} ou ${X} = −${w}. S = ${N('{−'+w+' ; '+u+'}')}.`,
+  chk:[['seqeq',[`Eq((x-${u})*(x+${w}),0)`,`Eq(x-${u},0) | Eq(x+${w},0)`,`Eq(x,${u}) | Eq(x,${w})`],'x',2],['sol',`Eq((x-${u})*(x+${w}),0)`,'x',`FiniteSet(${u},-${w})`]]}}},
+{id:'V1',k:'vf',f:()=>{const s=ri(1,9);
+  return{title:'Multiplier les deux membres',prompt:`« Si on multiplie les deux membres d'une équation par un même nombre, on obtient une équation qui a exactement les mêmes solutions. »`,
+  choices:[[`Faux : ${X} = ${s} a une seule solution, mais 0 × ${X} = 0 × ${s} est vraie pour tout réel ${X}.`,1],
+    [`Vrai : c'est une règle du cours, valable pour tout nombre.`,0],
+    [`Faux : multiplier par −1 change les solutions de ${X} = ${s}.`,0],
+    [`Vrai : par exemple, en multipliant ${X} = ${s} par 2, on obtient 2${X} = ${2*s}, qui a la même solution.`,0]],
+  explain:`La règle exige un nombre <b>non nul</b>. Avec 0, toute équation devient 0 = 0 : les solutions changent. Un exemple qui marche ne prouve pas une affirmation générale ; un seul contre-exemple suffit à la réfuter. Multiplier par −1 ne change rien : −${X} = −${s} a encore ${s} pour seule solution.`,
+  chk:[['sol',`Eq(x,${s})`,'x',`FiniteSet(${s})`],['sol',`Eq(0*x,0*${s})`,'x','Reals'],['sol',`Eq(-x,-${s})`,'x',`FiniteSet(${s})`]]}}},
+{id:'V3',k:'vf',f:()=>{const b=ri(2,9),c=ri(10,30);
+  return{title:'Le raccourci du cours',prompt:`« Quand un terme change de membre, il change de signe. » Par exemple ${eq(X+' + '+b,String(c))} devient ${X} = ${c} − ${b}.`,
+  choices:[[`Vrai : c'est ajouter l'opposé du terme aux deux membres, ce qui ne change pas les solutions.`,1],
+    [`Faux : un terme garde toujours son signe.`,0],
+    [`Vrai, mais seulement pour les nombres, jamais pour les termes en ${X}.`,0],
+    [`Faux : il faut aussi changer le signe de tous les autres termes.`,0]],
+  explain:`${X} + ${b} = ${c} ⟺ ${X} + ${b} − ${b} = ${c} − ${b} ⟺ ${X} = ${c} − ${b} : on a soustrait ${b} aux deux membres. Le raccourci vaut aussi pour les termes en ${X} : 5${X} = 2${X} + 9 ⟺ 5${X} − 2${X} = 9.`,
+  chk:[['sol',`Eq(x+${b},${c})`,'x',`FiniteSet(${c-b})`],['sol',`Eq(5*x,2*x+9)`,'x','FiniteSet(3)'],['sol',`Eq(5*x-2*x,9)`,'x','FiniteSet(3)']]}}},
+{id:'P1',k:'tpj',f:()=>{const v=pick([0,1,2]);
+  if(v===0){return{title:'Le nombre de solutions',prompt:`${V('a')} et ${V('b')} sont deux réels, avec ${V('a')} ≠ 0. L'équation ${N(V('a')+X+' + '+V('b')+' = 0')} a exactement une solution :`,ans:'toujours',
+    explain:`Comme ${V('a')} ≠ 0, on peut diviser par ${V('a')} : ${N(V('a')+X+' + '+V('b')+' = 0')} équivaut à ${X} = −${V('b')}/${V('a')}, unique solution.`,
+    chk:[['sol','Eq(3*x+5,0)','x','FiniteSet(Rational(-5,3))'],['sol','Eq(-2*x+0,0)','x','FiniteSet(0)'],['tpj','Eq(a*(-b/a)+b,0)',['a','b'],'Zs','toujours']]}}
+  if(v===1){const s=ri(2,9);return{title:'Le nombre de solutions',prompt:`${V('k')} est un réel. L'équation ${N(V('k')+X+' = '+s+V('k'))} a pour unique solution ${s} :`,ans:'parfois',
+    explain:`Si ${V('k')} ≠ 0, on divise par ${V('k')} : ${X} = ${s}, unique solution. Si ${V('k')} = 0, l'équation devient 0 = 0 : tout réel est solution. Donc « parfois ».`,
+    chk:[['sol',`Eq(2*x,2*${s})`,'x',`FiniteSet(${s})`],['sol',`Eq(0*x,0)`,'x','Reals']]}}
+  const u=ri(1,9);let w;do{w=ri(1,9)}while(w===u);
+  return{title:'Le nombre de solutions',prompt:`${V('a')} est un réel. L'équation ${N(V('a')+X+' + '+u+' = '+V('a')+X+' + '+w)} a au moins une solution :`,ans:'jamais',
+    explain:`En soustrayant ${N(V('a')+X)} aux deux membres, on obtient ${u} = ${w}, égalité fausse quel que soit ${X} : l'équation n'a aucune solution, quelle que soit la valeur de ${V('a')}.`,
+    chk:[['sol',`Eq(3*x+${u},3*x+${w})`,'x','EmptySet'],['sol',`Eq(0*x+${u},0*x+${w})`,'x','EmptySet'],['sol',`Eq(-2*x+${u},-2*x+${w})`,'x','EmptySet']]}}},
+{id:'P3',k:'tpj',f:()=>{const v=pick([0,1]);
+  if(v===0)return{title:'Ajouter aux deux membres',prompt:`On ajoute un même nombre réel aux deux membres d'une équation. L'équation obtenue a les mêmes solutions que l'équation de départ :`,ans:'toujours',
+    explain:`Pour tout réel ${V('k')}, ${V('A')} = ${V('B')} ⟺ ${V('A')} + ${V('k')} = ${V('B')} + ${V('k')} : on peut toujours revenir en arrière en ajoutant −${V('k')}. C'est ce qui justifie le changement de membre.`,
+    chk:[['tpj','Eq(Eq(a+k,b+k),Eq(a,b))',['a','b','k'],'Z','toujours']]};
+  return{title:'Diviser par le coefficient',prompt:`${V('a')} est un réel. Diviser les deux membres de ${N(V('a')+X+' = 6')} par ${V('a')} donne une équation qui a les mêmes solutions :`,ans:'parfois',
+    explain:`C'est vrai si ${V('a')} ≠ 0 : ${X} = 6/${V('a')}. Mais si ${V('a')} = 0, on ne peut pas diviser : 0 × ${X} = 6 n'a aucune solution. On divise toujours par un nombre <b>non nul</b>, avec son signe.`,
+    chk:[['sol','Eq(-3*x,6)','x','FiniteSet(-2)'],['sol','Eq(0*x,6)','x','EmptySet']]}}},
+{id:'R1',k:'prop',f:()=>{const v=pick([0,1,2,3]);let pr,ok;
+  const Pa='On ajoute (ou on soustrait) un même nombre aux deux membres.',Pm='On multiplie (ou on divise) les deux membres par un même nombre non nul.',
+    Pc='On soustrait un même terme en x aux deux membres : il change de membre et de signe.',Pd='On développe à l\'aide de la distributivité.',Pf='On fait passer un terme dans l\'autre membre sans changer son signe.';
+  let chk;
+  if(v===0){const a=ri(2,7),b=ri(2,9),c=ri(10,30);pr=`${eq(lin(a,b),String(c))} devient ${eq(lin(a,0),String(c-b))}`;ok=Pa;chk=[['sol',`Eq(${a}*x+${b},${c})`,'x',`FiniteSet(Rational(${c-b},${a}))`],['sol',`Eq(${a}*x,${c-b})`,'x',`FiniteSet(Rational(${c-b},${a}))`]]}
+  else if(v===1){const a=ri(2,9),c=ri(2,9);pr=`${N(X+'/'+a)} = ${c} devient ${X} = ${a*c}`;ok=Pm;chk=[['sol',`Eq(x/${a},${c})`,'x',`FiniteSet(${a*c})`]]}
+  else if(v===2){const c=ri(2,5),a=c+ri(1,4),d=ri(2,20);pr=`${eq(lin(a,0),lin(c,d))} devient ${eq(lin(a-c,0),String(d))}`;ok=Pc;chk=[['sol',`Eq(${a}*x,${c}*x+${d})`,'x',`FiniteSet(Rational(${d},${a-c}))`],['sol',`Eq(${a-c}*x,${d})`,'x',`FiniteSet(Rational(${d},${a-c}))`]]}
+  else{const k=ri(2,6),u=ri(1,9),r=ri(1,30);pr=`${eq(k+'('+X+' + '+u+')',String(r))} devient ${eq(lin(k,k*u),String(r))}`;ok=Pd;chk=[['eq',`${k}*(x+${u})`,`${k}*x+${k*u}`]]}
+  return{title:'Quelle règle justifie le passage ?',prompt:`<div class="sk-eq">${pr}</div>`,ok,bad:sh([Pa,Pm,Pc,Pd].filter(t=>t!==ok)).slice(0,2).concat([Pf]),
+    explain:`${ok} Les autres phrases ne décrivent pas cette transformation, et « faire passer un terme sans changer son signe » n'est jamais une règle valable.`,chk}}},
+{id:'R2',k:'prop',f:()=>{const c=ri(1,4),a=c+ri(1,4),b=ri(2,9),d=nz(-12,12);
+  return{tag:'Justifier « aux deux membres »',title:'Que fait-on vraiment ?',prompt:`<div class="sk-eq">${eq(lin(a,b),lin(c,d))} devient ${N(lin(a,0)+' − '+(c===1?'':c)+X)} = ${N(M(d)+' − '+b)}</div>`,
+  ok:`On soustrait ${N(lin(c,0))} et on soustrait ${b} aux deux membres.`,
+  bad:[`On ajoute ${N(lin(c,0))} et on ajoute ${b} aux deux membres.`,`On multiplie les deux membres par −1.`,`On fait passer les termes dans l'autre membre sans changer leur signe.`],
+  explain:`Changer de membre, c'est ajouter l'opposé aux deux membres : ${N(lin(c,0))} et + ${b} disparaissent d'un membre et réapparaissent dans l'autre avec le signe contraire. Les solutions ne changent pas.`,
+  chk:[['sol',`Eq(${a}*x+${b},${c}*x+(${d}))`,'x',`FiniteSet(Rational(${d-b},${a-c}))`],['sol',`Eq(${a}*x-${c}*x,${d}-${b})`,'x',`FiniteSet(Rational(${d-b},${a-c}))`]]}}}
+];
+
+SigmaKit.addFinal('platine',platine,{n:PATTERN.length});
+window.__platine={bank:BANK,draw:platine};
+})();
+</script>
+<!-- PLATINE:fin -->
+</body>
+</html>

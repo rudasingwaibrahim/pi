@@ -1,0 +1,314 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Σ Sigma — jetons de design (lot D0)
+   Direction : « Nuit étoilée, précision d'horloger ».
+   Une couleur = un rôle : bleu nuit (calme), violet-bleu (action),
+   or (réussite et moments forts). Jamais de rouge d'échec.
+
+   Fichier autonome et sans effet tant qu'il n'est pas utilisé :
+   il ne déclare que des propriétés personnalisées préfixées « --s- ».
+   Aucune collision possible avec les jetons historiques de style.css
+   (--bg, --text, --accent…).
+
+   Thèmes : sombre par défaut ; clair avec data-theme="light" (même
+   mécanisme que le site). L'attribut peut aussi être posé sur un bloc
+   pour afficher localement l'autre thème (data-theme="dark" | "light").
+
+   Sommaire : 1 constantes (typographie, espaces, formes, mouvement)
+              2 thème sombre · 3 thème clair · 4 petits écrans
+              5 mouvement réduit
+   Les rapports de contraste notés en commentaire sont recalculés par
+   lots/D0/outils/contrastes.py (minimum sur les quatre surfaces).
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Constantes ─────────────────────────────────────────────────── */
+:root {
+  /* Relief des boutons et feuille de papier des vignettes (identiques dans les deux thèmes). */
+  --s-reflet: rgba(255, 255, 255, .24);
+  --s-assise: rgba(0, 0, 20, .16);
+  --s-assise-forte: rgba(0, 0, 20, .32);
+  --s-papier: #ffffff;
+  --s-papier-titre: #8fa0c8;
+  --s-papier-ligne: #d5dcec;
+
+  /* Polices : Outfit (hébergée sur le site) pour l'interface ; pile système à chasse fixe pour le code. */
+  --s-police: 'Outfit', 'Outfit Repli', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --s-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  /* Échelle typographique : 8 tailles, rapport ≈ 1,2 (48, 36, 28, 21, 17, 15, 13, 12 px). Rien sous 12 px. */
+  --s-t-affiche: 3rem;        /* 48 px */
+  --s-t-h1: 2.25rem;          /* 36 px */
+  --s-t-h2: 1.75rem;          /* 28 px */
+  --s-t-h3: 1.3125rem;        /* 21 px */
+  --s-t-corps: 1.0625rem;     /* 17 px */
+  --s-t-petit: .9375rem;      /* 15 px */
+  --s-t-legende: .8125rem;    /* 13 px */
+  --s-t-surtitre: .75rem;     /* 12 px */
+
+  /* Interlignage : serré pour les titres, ample pour la lecture. */
+  --s-il-affiche: 1.06;
+  --s-il-titre: 1.14;
+  --s-il-h3: 1.3;
+  --s-il-corps: 1.62;
+  --s-il-petit: 1.5;
+  --s-il-legende: 1.4;
+
+  /* Approche (interlettrage) : négative sur les grands corps, positive sur les très petits. */
+  --s-ap-affiche: -.028em;
+  --s-ap-titre: -.02em;
+  --s-ap-h3: -.008em;
+  --s-ap-legende: .01em;
+  --s-ap-surtitre: .14em;
+
+  /* Graisses disponibles (fichiers Outfit 400 à 800 déjà présents). */
+  --s-g-normal: 400;
+  --s-g-moyen: 500;
+  --s-g-demi: 600;
+  --s-g-gras: 700;
+  --s-g-fort: 800;
+
+  /* Espacements : base 4 px. */
+  --s-e1: 4px;
+  --s-e2: 8px;
+  --s-e3: 12px;
+  --s-e4: 16px;
+  --s-e5: 24px;
+  --s-e6: 32px;
+  --s-e7: 48px;
+  --s-e8: 64px;
+
+  /* Rayons : quatre seulement. */
+  --s-r1: 8px;
+  --s-r2: 12px;
+  --s-r3: 18px;
+  --s-r-pilule: 999px;
+
+  /* Mesures. */
+  --s-mesure: 68ch;           /* largeur de lecture */
+  --s-largeur: 1200px;        /* largeur de page */
+  --s-gouttiere: clamp(16px, 4vw, 32px);
+  --s-cible: 44px;            /* cible tactile minimale */
+  --s-entete-h: 64px;
+  --s-trait: 1.75;            /* épaisseur du trait des icônes (grille de 24) */
+
+  /* Mouvement : 150 à 250 ms, une seule courbe, quatre animations (voir composants.css). */
+  --s-d1: 150ms;
+  --s-d2: 200ms;
+  --s-d3: 250ms;
+  --s-courbe: cubic-bezier(.2, .7, .2, 1);
+  --s-courbe-ressort: cubic-bezier(.3, 1.4, .5, 1);
+
+  /* Plans. */
+  --s-z-entete: 100;
+  --s-z-voile: 900;
+  --s-z-fenetre: 1000;
+  --s-z-annonce: 1100;
+}
+
+/* ── 2. Thème sombre (par défaut) ──────────────────────────────────── */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Fond et surfaces (du plus profond au plus proche). */
+  --s-fond: #060d1a;
+  --s-surface: #0a1628;
+  --s-surface-2: #0f2040;
+  --s-surface-3: #122544;
+  --s-voile: rgba(3, 7, 16, .72);            /* derrière une fenêtre */
+  --s-verre: rgba(8, 16, 32, .82);           /* en-tête translucide */
+
+  /* Texte. */
+  --s-texte: #f0f4ff;                         /* 13,9:1 au minimum — AAA */
+  --s-texte-2: #c9d4f2;                       /* 10,3:1 — AAA */
+  --s-texte-3: #a7b6da;                       /* 7,5:1 — AAA */
+
+  /* Violet-bleu : l'action. */
+  --s-lien: #a9bcff;                          /* 8,2:1 — AAA */
+  --s-lien-survol: #d3ddff;
+  --s-action: #6c8eff;                        /* traits, barres, icônes : 5,1:1 */
+  --s-action-plein: #86a2ff;                  /* aplat des boutons : texte foncé 7,7:1 — AAA */
+  --s-action-plein-survol: #9db4ff;
+  --s-action-plein-actif: #7c9aff;
+  --s-sur-action: #071022;
+  --s-action-teinte: #162442;
+  --s-action-bord: #334882;
+
+  /* Violet : étape « S'entraîner ». */
+  --s-violet: #b3a4ff;                        /* 7,0:1 — AAA */
+  --s-violet-plein: #b3a4ff;
+  --s-sur-violet: #0d0a26;
+  --s-violet-teinte: #1c1d42;
+  --s-violet-bord: #4f4a8c;
+
+  /* Or : réussite, jeu, moments forts. */
+  --s-or: #e8c766;                            /* texte et icônes : 9,3:1 — AAA */
+  --s-or-plein: #e8c766;                      /* aplat (identique dans les deux thèmes) */
+  --s-or-plein-survol: #f0d583;
+  --s-or-plein-actif: #d9b752;
+  --s-or-profond: #c8a84b;                    /* filets, médailles : 6,7:1 */
+  --s-sur-or: #1a1405;                        /* 11,2:1 sur l'aplat — AAA */
+  --s-or-teinte: #262210;
+  --s-or-bord: #6b5a26;
+
+  /* États : réussite (vert), « à revoir » (ambre), information (bleu). */
+  --s-reussite: #5fd27c;                      /* 8,0:1 — AAA */
+  --s-reussite-plein: #5fd27c;
+  --s-sur-reussite: #04160a;
+  --s-reussite-teinte: #0d2a20;
+  --s-reussite-bord: #2a6a48;
+  --s-revoir: #ffb86b;                        /* 9,0:1 — AAA */
+  --s-revoir-plein: #ffb86b;
+  --s-sur-revoir: #1f1000;
+  --s-revoir-teinte: #2b1f12;
+  --s-revoir-bord: #7a5530;
+  --s-info: #7fb2ff;                          /* 7,1:1 — AAA */
+  --s-info-plein: #7fb2ff;
+  --s-sur-info: #04122a;
+  --s-info-teinte: #0e2242;
+  --s-info-bord: #345a92;
+
+  /* Médailles. */
+  --s-bronze: #e0a070;
+  --s-argent: #cfd8ea;
+
+  /* Filets. --s-bord-champ délimite un contrôle : 3,5:1 au minimum (WCAG 1.4.11). */
+  --s-bord: rgba(140, 170, 255, .16);
+  --s-bord-fort: rgba(140, 170, 255, .34);
+  --s-bord-champ: #6577a8;
+  --s-survol: rgba(134, 162, 255, .10);       /* voile de survol */
+  --s-enfonce: rgba(134, 162, 255, .18);      /* voile à l'appui */
+  --s-piste: #1a2c52;                         /* rail des barres de progression */
+  --s-selection: rgba(108, 142, 255, .38);
+
+  /* Focus : anneau double. Intérieur de la couleur du fond, extérieur clair :
+     l'un des deux tranche toujours avec ce qui l'entoure. */
+  --s-focus-int: #060d1a;
+  --s-focus-ext: #dbe4ff;                     /* 12,1:1 au minimum sur les surfaces */
+
+  /* Ombres : deux niveaux. Un liseré de lumière en haut donne le relief « horloger ». */
+  --s-ombre-1: inset 0 1px 0 rgba(200, 215, 255, .06), 0 1px 2px rgba(0, 0, 10, .5), 0 6px 16px -8px rgba(0, 0, 12, .6);
+  --s-ombre-2: inset 0 1px 0 rgba(200, 215, 255, .09), 0 2px 4px rgba(0, 0, 10, .5), 0 24px 48px -18px rgba(0, 0, 14, .85);
+  --s-lueur-action: 0 8px 24px -10px rgba(108, 142, 255, .6);
+  --s-lueur-or: 0 8px 24px -10px rgba(232, 199, 102, .5);
+
+  /* Ciel : décor du fond. Toutes les teintes restent comprises entre --s-fond et --s-surface-3,
+     de sorte que les contrastes calculés sur les quatre surfaces valent aussi sur le décor. */
+  --s-ciel:
+    radial-gradient(1100px 520px at 88% -8%, rgba(108, 142, 255, .13), transparent 62%),
+    radial-gradient(800px 480px at -12% 18%, rgba(200, 168, 75, .055), transparent 60%),
+    var(--s-fond);
+  --s-ciel-bandeau: linear-gradient(180deg, #0a1730 0%, #060d1a 100%);
+  --s-etoile: rgba(220, 230, 255, .75);
+  --s-etoile-or: rgba(232, 199, 102, .8);
+  --s-constellation: rgba(140, 170, 255, .28);
+}
+
+/* ── 3. Thème clair ────────────────────────────────────────────────── */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --s-fond: #f5f7fc;
+  --s-surface: #ffffff;
+  --s-surface-2: #e9eef9;
+  --s-surface-3: #fff7e0;
+  --s-voile: rgba(12, 22, 49, .5);
+  --s-verre: rgba(255, 255, 255, .86);
+
+  --s-texte: #0c1631;                         /* 15,4:1 au minimum — AAA */
+  --s-texte-2: #24345c;                       /* 10,5:1 — AAA */
+  --s-texte-3: #404e72;                       /* 7,1:1 — AAA (plan : #46557c, 6,3:1) */
+
+  --s-lien: #2942b3;                          /* 7,1:1 — AAA (plan : #2a44b8, 6,9:1) */
+  --s-lien-survol: #1a2d85;
+  --s-action: #3553d6;                        /* traits, barres, icônes : 5,4:1 */
+  --s-action-plein: #2f4ac4;                  /* aplat des boutons : texte blanc 7,2:1 — AAA */
+  --s-action-plein-survol: #2641ba;
+  --s-action-plein-actif: #20379f;
+  --s-sur-action: #ffffff;
+  --s-action-teinte: #eff1fc;
+  --s-action-bord: #b2beef;
+
+  --s-violet: #5137b3;                        /* 7,1:1 — AAA (plan : #5b3fc4, 6,1:1) */
+  --s-violet-plein: #5137b3;
+  --s-sur-violet: #ffffff;
+  --s-violet-teinte: #f2f0fa;
+  --s-violet-bord: #c1b6e9;
+
+  --s-or: #654b00;                            /* or foncé pour le texte : 7,1:1 — AAA (plan : #6b5000) */
+  --s-or-plein: #e8c766;                      /* or vif réservé aux aplats */
+  --s-or-plein-survol: #f0d583;
+  --s-or-plein-actif: #d9b752;
+  --s-or-profond: #8a6a00;                    /* filets, contour des aplats or : 4,4:1 */
+  --s-sur-or: #1a1405;
+  --s-or-teinte: #fff7e0;
+  --s-or-bord: #e3cc85;
+
+  --s-reussite: #155b2a;                      /* 7,1:1 — AAA (plan : #17652f) */
+  --s-reussite-plein: #155b2a;
+  --s-sur-reussite: #ffffff;
+  --s-reussite-teinte: #ecf3ee;
+  --s-reussite-bord: #a7c4b0;
+  --s-revoir: #784100;                        /* 7,1:1 — AAA (plan : #8a4b00) */
+  --s-revoir-plein: #784100;
+  --s-sur-revoir: #ffffff;
+  --s-revoir-teinte: #f6f1eb;
+  --s-revoir-bord: #d3bb9e;
+  --s-info: #184f8c;                          /* 7,1:1 — AAA (plan : #1d5fa8) */
+  --s-info-plein: #184f8c;
+  --s-sur-info: #ffffff;
+  --s-info-teinte: #edf2f8;
+  --s-info-bord: #a9c2de;
+
+  --s-bronze: #8a4a1c;
+  --s-argent: #5a6784;
+
+  --s-bord: rgba(25, 45, 100, .13);
+  --s-bord-fort: rgba(25, 45, 100, .28);
+  --s-bord-champ: #64739c;                    /* 4,0:1 au minimum */
+  --s-survol: rgba(47, 74, 196, .07);
+  --s-enfonce: rgba(47, 74, 196, .14);
+  --s-piste: #d5ddf0;
+  --s-selection: rgba(53, 83, 214, .22);
+
+  --s-focus-int: #ffffff;
+  --s-focus-ext: #1f37a6;                     /* 8,4:1 au minimum sur les surfaces */
+
+  --s-ombre-1: 0 1px 2px rgba(20, 35, 80, .07), 0 4px 12px -4px rgba(20, 35, 80, .10);
+  --s-ombre-2: 0 2px 4px rgba(20, 35, 80, .06), 0 22px 44px -18px rgba(20, 35, 80, .26);
+  --s-lueur-action: 0 8px 22px -10px rgba(47, 74, 196, .55);
+  --s-lueur-or: 0 8px 22px -10px rgba(170, 130, 10, .5);
+
+  /* Ciel clair : aube. Teintes comprises entre --s-surface-2 et --s-surface. */
+  --s-ciel:
+    radial-gradient(1100px 520px at 88% -8%, rgba(53, 83, 214, .05), transparent 62%),
+    radial-gradient(800px 480px at -12% 18%, rgba(232, 199, 102, .10), transparent 60%),
+    var(--s-fond);
+  --s-ciel-bandeau: linear-gradient(180deg, #e9eef9 0%, #f5f7fc 100%);
+  --s-etoile: rgba(42, 68, 184, .42);
+  --s-etoile-or: rgba(138, 106, 0, .6);
+  --s-constellation: rgba(42, 68, 184, .22);
+}
+
+/* ── 4. Petits écrans ──────────────────────────────────────────────── */
+/* Les titres descendent d'un cran DANS la même échelle : le nombre de tailles reste 8. */
+@media (max-width: 640px) {
+  :root {
+    --s-t-affiche: 2.25rem;   /* 36 px */
+    --s-t-h1: 1.75rem;        /* 28 px */
+    --s-t-h2: 1.3125rem;      /* 21 px */
+    --s-t-h3: 1.0625rem;      /* 17 px */
+    --s-il-h3: 1.4;
+    --s-entete-h: 56px;
+  }
+}
+
+/* ── 5. Mouvement réduit ───────────────────────────────────────────── */
+/* Les durées tombent à zéro : toute transition écrite avec les jetons s'éteint d'elle-même.
+   composants.css coupe en plus les quatre animations. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --s-d1: 0ms;
+    --s-d2: 0ms;
+    --s-d3: 0ms;
+  }
+}

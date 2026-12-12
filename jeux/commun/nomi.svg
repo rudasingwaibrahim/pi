@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="120" height="140"><!-- Nomi, compagnon de π Pi (dessin original du site) -->
+<ellipse cx="45" cy="131" rx="11" ry="5.5" fill="#e6b94a" stroke="#7a5a00" stroke-width="2"/>
+<ellipse cx="75" cy="131" rx="11" ry="5.5" fill="#e6b94a" stroke="#7a5a00" stroke-width="2"/>
+<path d="M19 92 Q7 88 9 99 Q12 106 21 102 Z" fill="#e6b94a" stroke="#7a5a00" stroke-width="2"/>
+<path d="M100 86 Q112 72 116 79 Q119 86 104 98 Z" fill="#e6b94a" stroke="#7a5a00" stroke-width="2"/>
+<path d="M60 36 Q57 24 63 15" fill="none" stroke="#7a5a00" stroke-width="3" stroke-linecap="round"/>
+<path d="M64 4 l2.6 5.3 5.8 .8 -4.2 4.1 1 5.8 -5.2-2.7 -5.2 2.7 1-5.8 -4.2-4.1 5.8-.8 Z" fill="#ff5c7a" stroke="#7a5a00" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M60 34 C91 34 104 60 104 88 C104 117 86 132 60 132 C34 132 16 117 16 88 C16 60 29 34 60 34 Z" fill="#f4d06f" stroke="#7a5a00" stroke-width="2"/>
+<path d="M60 92 C78 92 88 104 86 116 C83 126 72 130 60 130 C48 130 37 126 34 116 C32 104 42 92 60 92 Z" fill="#fbe9b0"/>
+<ellipse cx="45" cy="74" rx="9.5" ry="11.5" fill="#fff" stroke="#7a5a00" stroke-width="1.5"/>
+<ellipse cx="75" cy="74" rx="9.5" ry="11.5" fill="#fff" stroke="#7a5a00" stroke-width="1.5"/>
+<circle cx="47" cy="76" r="5.6" fill="#1d1b3a"/><circle cx="77" cy="76" r="5.6" fill="#1d1b3a"/>
+<circle cx="49" cy="73" r="2" fill="#fff"/><circle cx="79" cy="73" r="2" fill="#fff"/>
+<ellipse cx="33" cy="90" rx="6" ry="3.6" fill="#f59b9b" opacity=".75"/><ellipse cx="87" cy="90" rx="6" ry="3.6" fill="#f59b9b" opacity=".75"/>
+<path d="M52 92 Q60 100 68 92" fill="none" stroke="#5a3d00" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M24 104 Q60 116 96 104 L98 113 Q60 126 22 113 Z" fill="#ff5c7a" stroke="#1d1b3a" stroke-opacity=".35" stroke-width="1.2"/>
+<path d="M78 112 L90 112 L94 132 L82 130 Z" fill="#ff5c7a" stroke="#1d1b3a" stroke-opacity=".35" stroke-width="1.2"/>
+</svg>

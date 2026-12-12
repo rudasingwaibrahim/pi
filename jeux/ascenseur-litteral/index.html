@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Copie générée par pi-jeux-sync.py depuis sigma-arcade/ascenseur-litteral/ (ne pas modifier ici : relancer coord/pi-jeux-sync.py). -->
+<script>window.PI_JEU={"jeu":"ascenseur-litteral","base":1,"niveaux":[1,2,3,6,7,8,9],"classes":{"5e":[1,2],"4e":[1,2,3],"3e":[6,7,8,9]},"natif":false,"cacher":[{"sel":"#tab-tableau, #t-tableau, #tab-pieges, #t-pieges","sauf":["3e"]}]};</script>
+<script src="/jeux/commun/pi-niveaux.js?v=3"></script>
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('pi-theme')}catch(e){}if(t!=='light'&&t!=='dark'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)t='light';if(t==='light')d.setAttribute('data-theme','light');d.classList.add('sg-barre')})();</script>
+<script src="/jeux/commun/sigma-progression.js?v=3"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="La cabine monte ou descend de paquets (+3x, −2x, +5) : on range les paquets de même sorte, on développe, on factorise, puis on donne une valeur à x pour vérifier.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<title>L'ascenseur du littéral · Les jeux de π Pi</title>
+<link rel="preload" as="font" type="font/woff2" href="/jeux/commun/polices/outfit/outfit-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/jeux/commun/polices/outfit/outfit-latin-600-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/jeux/commun/polices/outfit/outfit-latin-800-normal.woff2" crossorigin>
+<link rel="stylesheet" href="/jeux/commun/css/fonts.css?v=2">
+<link rel="stylesheet" href="/jeux/commun/css/jetons.css?v=2">
+<link rel="stylesheet" href="/jeux/commun/sigma-theme.css?v=3">
+<style>
+/* VOICE : clair, scolaire, bienveillant ; vocabulaire du cours (réduire, développer, factoriser, terme, facteur).
+   IDEA : l'immeuble de l'ascenseur des relatifs ; la cabine monte ou descend de « paquets » (+3x, −2x, +5).
+   PICTURE : les paquets triés en colonnes (x², x, nombres) ; puis on donne une valeur à x et la cabine fait le trajet :
+   expression de départ et forme réduite doivent arriver au même étage.
+   COLOUR and TYPE : x en violet, x² en orange, nombres en cyan ; Outfit, thème sombre Sigma.
+   LAYOUT : téléphone d'abord ; immeuble à gauche, afficheur et activités à droite sur ordinateur. */
+:root{color-scheme:dark;
+--cx:#c9b3ff;--cxb:rgba(201,179,255,.15);--cn:#7fe3ff;--cnb:rgba(127,227,255,.13);--cq:#ffc27a;--cqb:rgba(255,194,122,.14);
+--bg:var(--sg-bg2);--ink:var(--sg-text);--mut:var(--sg-muted);--panel:var(--sg-panel);--line:var(--sg-border-strong);--line2:var(--sg-border);
+--or:var(--sg-accent);--orsoft:var(--sg-accent-soft);--gold:var(--sg-gold);--goldb:var(--sg-gold-bright);
+--pos:var(--sg-pos);--neg:var(--sg-neg);--ok:var(--sg-ok);--ko:var(--sg-coral);--dep:#b79cff;
+--sky:#0a1628;--earth:#2b2119;--wall:#1b2740;--wallu:#1d1a1f;--win:#2e4f7a;
+--sk1:#040a17;--sk2:#16294d;--so1:#3a2a20;--so2:#150f0b;
+--sh1:#0c121b;--sh2:#2a3546;--gl1:#1c3358;--gl2:#0d182b;
+--lit:#f3cf6a;--sun1:#e9edf7;--sunc:#eef1f8;--star:#ffffff;
+--cloud:#1d2d4a;--hill:#15301f;--rock:#4a382b;--bedrock:#100b08;
+--metal:#3c4a5e;--frame:#7f8fa8;--pillar:#2e2a2c;--slab:#3b4658;
+--lampoff:#33405a;--railc:#5f6f88;--halo:rgba(6,13,26,.88)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--sg-font);overflow-x:clip}
+header{max-width:1320px;margin:auto;padding:18px max(3vw,16px) 4px}
+h1{font-size:clamp(30px,3.8vw,44px);font-weight:800;letter-spacing:-.01em;line-height:1.08;margin:2px 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--mut);max-width:70ch}
+.back{display:inline-flex;align-items:center;min-height:44px;margin:0 0 6px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--or)}
+.app{max-width:1320px;margin:auto;padding:12px max(3vw,16px) 32px;display:grid;grid-template-columns:minmax(220px,38%) minmax(0,1fr);gap:clamp(18px,2.6vw,36px);align-items:start}
+.side{position:sticky;top:10px}
+#imm{display:block;width:100%;height:auto;max-height:max(calc(100vh - 40px),480px);user-select:none}
+.sky{fill:var(--sky)}.earth{fill:var(--earth)}.wall{fill:var(--wall)}.wallu{fill:var(--wallu)}.roof{fill:var(--ink)}
+.win{fill:var(--win)}.fl{stroke:var(--line);stroke-width:1}.edge{fill:none;stroke:#6d7fa3;stroke-width:1.4}
+.lab{font:700 14px var(--sg-font)}.lab.p{fill:var(--pos)}.lab.n{fill:var(--neg)}.lab.z{fill:var(--ink);font-weight:700}
+.hl{fill:var(--or);opacity:.22}.shaft{fill:var(--shaft)}.grass{stroke:#3f9b3a;stroke-width:3.5}
+.soltxt{font:600 9px var(--sg-font);fill:#6fbf7a}
+.tgt{fill:none;stroke:var(--goldb);stroke-width:2.2;stroke-dasharray:4 3;opacity:0}.tgt.on{opacity:1}
+.cable{stroke:var(--ink);stroke-width:1.3}.cab{fill:var(--or);stroke:#a94300;stroke-width:1.6}.door{stroke:#a94300;stroke-width:1.2}
+.cabin-in{fill:#ffe2c2;opacity:.9}
+.kid .shirt{fill:#2e9e5b}.kid .bag{fill:#1e5fa8}.kid .skin{fill:#8d5a3b}.kid .hair{fill:#1d1410}
+.kid .limb{stroke:#253041;stroke-width:1.6;stroke-linecap:round}.kid .arm{stroke:#2e9e5b;stroke-width:1.5;stroke-linecap:round}
+.kid .eye{fill:#1d1410}.kid .smile{fill:none;stroke:#1d1410;stroke-width:.5;stroke-linecap:round}
+.kid .wave{transform-box:fill-box;transform-origin:100% 100%;animation:waveh 1.6s ease-in-out infinite}
+@keyframes waveh{0%,60%,100%{transform:rotate(0)}70%,90%{transform:rotate(-18deg)}80%{transform:rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){.kid .wave{animation:none}}
+#cab{touch-action:none}#grab{cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}body.dragging #grab{cursor:grabbing}
+body.dragging{-webkit-user-select:none;user-select:none}
+.bub rect{fill:var(--ink)}.bub text{fill:var(--bg);font:700 14px var(--sg-font)}
+.row{fill:transparent;cursor:pointer}.row:hover{fill:var(--or);fill-opacity:.14}
+
+.display{background:linear-gradient(150deg,#10213d,#081224 75%);border:1px solid var(--line2);color:var(--ink);border-radius:16px;padding:12px 14px 12px 22px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;box-shadow:var(--sg-shadow-card)}
+.led{font:800 clamp(50px,6.5vw,82px)/1 var(--sg-font);font-variant-numeric:tabular-nums;min-width:2.4ch;text-align:center;color:#9fb4ff;text-shadow:0 0 22px var(--sg-glow)}
+.dlab{font-size:14px;color:var(--mut);letter-spacing:.04em;text-transform:uppercase;font-weight:600}.dsub{font-size:clamp(17px,1.8vw,20px);margin:2px 0 0;color:var(--ink);max-width:32ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px var(--sg-font);cursor:pointer;transition:background .15s,border-color .15s}
+.tabs button:hover{background:var(--sg-hover);border-color:var(--or)}
+.tabs .snd{margin-left:auto;border-style:dashed}.tabs .snd[aria-pressed=true]{border-color:var(--or);color:var(--ink);background:var(--orsoft)}
+.tabs button[aria-selected=true]{background:var(--or);color:var(--sg-on-accent);border-color:var(--or);box-shadow:0 6px 20px -10px var(--sg-glow)}
+.tab{background:var(--panel);border:1px solid var(--line2);box-shadow:var(--sg-shadow-card);border-radius:16px;padding:20px clamp(16px,2.4vw,28px)}
+.tab h2{font-size:22px;line-height:1.2;margin:0 0 4px}.hint{color:var(--mut);margin:0 0 10px}
+.btn{min-height:48px;padding:0 20px;border-radius:12px;border:1.5px solid var(--line);background:var(--sg-raise);color:var(--ink);font:600 16px var(--sg-font);cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.btn:hover:not(:disabled){border-color:var(--or);background:#18305a}.btn:active:not(:disabled){transform:translateY(1px)}
+.btn.or{background:var(--or);color:var(--sg-on-accent);border-color:var(--or);box-shadow:0 6px 20px -8px var(--sg-glow)}.btn.or:hover:not(:disabled){background:#86a2ff;border-color:#86a2ff}.btn.gh{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.btn.gh:hover:not(:disabled){background:var(--sg-hover)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+body.busy .ctl{pointer-events:none;opacity:.55}
+.field{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0}
+.field>span:first-child{width:7.5em;font-weight:600}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.step button:hover{background:var(--sg-hover)}
+.step button{width:48px;height:48px;font:600 24px var(--sg-font);border:0;background:transparent;color:var(--ink);cursor:pointer}
+.step output{min-width:3.3ch;text-align:center;font:700 26px var(--sg-font);font-variant-numeric:tabular-nums}
+.ktxt{color:var(--mut)}
+.eq{font:700 clamp(26px,3.4vw,40px)/1.25 var(--sg-font);margin:14px 0 6px;white-space:nowrap;overflow-x:auto}
+.p{color:var(--pos)}.n{color:var(--neg)}.z{color:var(--ink)}
+.rule{border-left:4px solid var(--gold);padding-left:12px;margin:10px 0}
+.warn{color:var(--neg);font-weight:600;min-height:1.5em;margin:4px 0}
+.ideas{margin:14px 0 0;padding-left:1.2em}.ideas li{margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px var(--sg-font);cursor:pointer;white-space:nowrap}
+.chips button:hover,.chips button.on{border-color:var(--or);background:var(--orsoft)}
+input.txt{height:52px;font:700 22px var(--sg-font);padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:min(100%,360px)}
+
+/* expressions */
+.tm{border-radius:10px;padding:0 .08em;transition:background .2s,box-shadow .2s}
+.tm.act{background:var(--orsoft);box-shadow:0 0 0 5px var(--orsoft)}
+.op{color:var(--mut);font-weight:600}
+.slot{display:inline-block;min-width:1.5em;padding:0 .15em;border-bottom:4px solid var(--or);text-align:center;color:var(--mut);line-height:1.1}
+.slot.okv{color:var(--ok);border-color:var(--ok)}.slot.kov{color:var(--ko);border-color:var(--ko)}
+.slot.rv{color:var(--ink);border-color:var(--or)}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.chip{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--bg);border:1.5px solid var(--line);font-weight:700}
+.mv{font-size:14px;font-weight:600;padding:2px 8px;border-radius:6px}
+.mv.up{color:var(--pos)}.mv.dn{color:var(--neg)}
+
+/* exercices */
+.lvls{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px;margin-top:12px}
+.lvl{text-align:left;padding:16px;border-radius:16px;box-shadow:var(--sg-shadow-card);border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:156px;font:inherit;transition:border-color .15s,transform .15s}
+.lvl:hover{border-color:var(--or);transform:translateY(-2px);background:#0f1f3a}
+.lvl .lx{font:700 25px/1.15 var(--sg-font);white-space:nowrap}
+.lvl b{font-size:17px}.lvl .ld{font-size:14px;color:var(--mut);line-height:1.4}
+.lvl .best{font-size:13px;color:var(--goldb);font-weight:600;margin-top:auto;font-variant-numeric:tabular-nums}
+.lvl .tag{align-self:flex-start;font-size:12px;font-weight:600;color:#b9c8ff;background:var(--orsoft);padding:2px 10px;border-radius:999px}
+.runtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.runtop .ttl{font-weight:700}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dot.c{background:var(--or);box-shadow:0 0 0 3px var(--orsoft)}.dot.g{background:var(--ok)}.dot.r{background:var(--ko)}
+.card{background:var(--bg);border-radius:16px;padding:16px 20px;margin:12px 0;border:1.5px solid var(--line)}
+.consigne{font-size:15px;color:var(--mut);font-weight:600}
+.stmt{font:700 clamp(34px,4.6vw,58px)/1.25 var(--sg-font);white-space:nowrap;overflow-x:auto;padding:6px 4px}
+.work{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:22px;align-items:start}
+.pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pad button,.cpad button{height:54px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font:600 22px var(--sg-font);color:var(--ink);cursor:pointer}
+.pad button:hover,.cpad button:hover{border-color:var(--or)}
+.pad .val{grid-column:span 2;background:var(--or);color:var(--sg-on-accent);border:0;font-size:17px}.pad .val:hover{background:#86a2ff}.pad .w2{grid-column:span 2}
+.cpad{display:flex;gap:10px}.cpad button{flex:1;height:76px;font-size:38px;font-weight:700}
+#inp{width:100%;height:54px;margin-bottom:8px;font:700 26px var(--sg-font);text-align:center;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.fb .verdict{font-size:22px;font-weight:700;margin:0 0 4px}
+.fb .verdict.ok{color:var(--ok)}.fb .verdict.ko{color:var(--ko)}
+.dots{font-variant-numeric:tabular-nums}
+.fb .eq-s{font:700 clamp(22px,2.4vw,28px)/1.3 var(--sg-font);white-space:nowrap;overflow-x:auto}
+.fb p{margin:6px 0}
+.wait{color:var(--mut)}
+.endhead{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.bigscore{font:800 clamp(56px,7vw,84px)/1 var(--sg-font);font-variant-numeric:tabular-nums;color:var(--goldb)}
+.bigscore small{font-size:.45em;color:var(--mut)}
+.endmsg{font-size:22px;font-weight:700}
+table{border-collapse:collapse;width:100%;margin-top:12px;font-size:16px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--mut);font-weight:600}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--sg-hover)}
+.ok-c{color:var(--ok);font-weight:700}.ko-c{color:var(--ko);font-weight:700}
+.scroll{overflow-x:auto}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.tcard{display:flex;gap:12px;align-items:baseline;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 clamp(21px,2.3vw,30px)/1.3 var(--sg-font);text-align:left;cursor:pointer;white-space:nowrap;overflow-x:auto}
+.tcard:hover{border-color:var(--or)}.tcard.on{border-color:var(--or);box-shadow:0 0 0 3px var(--orsoft)}
+.tcard .tl{color:var(--mut);font-size:.6em;font-weight:600}
+.tcard .slot{border-bottom-width:3px}
+.calcout{min-height:90px}
+.sk1{stop-color:var(--sk1)}.sk2{stop-color:var(--sk2)}.so1{stop-color:var(--so1)}.so2{stop-color:var(--so2)}
+.sh1{stop-color:var(--sh1)}.sh2{stop-color:var(--sh2)}.gl1{stop-color:var(--gl1)}.gl2{stop-color:var(--gl2)}
+.sun1{stop-color:var(--sun1)}.sun2{stop-color:var(--sun1);stop-opacity:0}.sunc{fill:var(--sunc)}
+.star{fill:var(--star)}.cloud{fill:var(--cloud);animation:drift 36s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(26px)}}
+.bird{fill:none;stroke:#9fb0d0;stroke-width:.9;opacity:.35}.hill{fill:var(--hill)}
+.seaw{fill:none;stroke:#bfe6ff;stroke-width:.7;opacity:.45}.boat{animation:rock 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes rock{50%{transform:rotate(3deg) translateY(.6px)}}
+.rock{fill:var(--rock)}.bedrock{fill:var(--bedrock)}.grass{fill:#2e6b3a}.sand{fill:#8a7a58}
+.trunk{fill:none;stroke:#5e4630;stroke-width:4;stroke-linecap:round}.palm path{fill:#1f5a33}.coco{fill:#4a3220}
+.wall{fill:var(--wall)}.wallu{fill:var(--wallu)}.roof{fill:#33415a}
+.tank{fill:var(--metal)}.leg{stroke:#7f8fa8;stroke-width:1.4;fill:none}
+.blink{fill:#e53935;animation:blink 1.4s steps(2) infinite}@keyframes blink{50%{opacity:.15}}
+.mroom{fill:var(--metal);stroke:#7f8fa8;stroke-width:1}.mwin{fill:var(--lit)}
+.glass{fill:url(#gGlass)}.lit{fill:var(--lit)}.wf{stroke:var(--frame);stroke-width:1;fill:none}.sill{fill:var(--frame)}
+.plant{fill:#2f7a45}.planter{fill:#6b4d33}.door{fill:var(--frame);opacity:.55}.awning{fill:var(--gold)}
+.pipe{stroke:#8d99a3;stroke-width:1.6;fill:none}.pillar{fill:var(--pillar)}
+.cwin{fill:#9fc3e6;opacity:.7}.tyre{fill:#20262c}.psign{font:700 9px var(--sg-font);fill:#fff}
+.slab{fill:var(--slab)}.sdoor{fill:var(--frame)}
+.lamp{fill:var(--lampoff);transition:fill .2s}.lamp.on{fill:var(--goldb);filter:drop-shadow(0 0 3px var(--goldb))}
+.rail{stroke:var(--railc);stroke-width:1.2}
+.cwb{fill:#59636c;stroke:#2b3137;stroke-width:.8}.cws{stroke:#2b3137;stroke-width:.6}
+.pulley circle{fill:#9aa6af;stroke:#2b3137;stroke-width:1.2}.pulley path{stroke:#2b3137;stroke-width:1.2}
+.belt{stroke:#2b3137;stroke-width:1.2}
+.cablamp{fill:#fff6c8}
+.dl,.dr{fill:rgba(205,232,255,.42);stroke:#b05000;stroke-width:.7;transition:transform .35s ease}
+#cab.open .dl{transform:translateX(-27px)}#cab.open .dr{transform:translateX(27px)}
+.trail{opacity:0;transition:opacity .25s}#cab.mv-up .trail.up,#cab.mv-dn .trail.dn{opacity:1}
+.ping{fill:none;stroke:var(--or);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.ping.go{animation:ping .7s ease-out}@keyframes ping{0%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(1.35,1.9)}}
+.lab{paint-order:stroke;stroke:var(--halo);stroke-width:3px;stroke-linejoin:round}
+.cam{position:relative;width:250px;height:140px;border-radius:12px;overflow:hidden;background:#000;margin-left:auto;box-shadow:inset 0 0 0 1px var(--line)}
+.cam svg{width:100%;height:100%;display:block;pointer-events:none}
+.rec{position:absolute;left:8px;top:6px;font-size:11px;font-weight:600;color:#fff;background:rgba(0,0,0,.55);padding:1px 8px 1px 18px;border-radius:999px}
+.rec::before{content:"";position:absolute;left:7px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#ff3b30;animation:blink 1.2s steps(2) infinite}
+@media(max-width:700px){.cam{width:100%;height:150px;margin:0}}
+@media(prefers-reduced-motion:reduce){.cloud,.boat,.blink,.rec::before{animation:none}}
+
+/* repères et mesure sur l'immeuble */
+.mk{fill:none;stroke-width:2.2;stroke-dasharray:4 3;opacity:0;transition:opacity .2s}.mk.on{opacity:1}
+.mk.d{stroke:var(--dep)}.mk.a{stroke:var(--goldb)}
+.mkt{font:700 12px var(--sg-font);opacity:0;paint-order:stroke;stroke:var(--wall);stroke-width:4px;stroke-linejoin:round}.mkt.on{opacity:1}.mkt.d{fill:var(--dep)}.mkt.a{fill:var(--goldb)}
+.meas{opacity:0;transition:opacity .25s}.meas.on{opacity:1}
+.meas line{stroke:var(--dep);stroke-width:2}.meas rect{fill:var(--dep)}.meas text{fill:#140b2e;font:700 12px var(--sg-font)}
+#arrowhead path{fill:var(--dep)}
+/* explication pas à pas */
+.xp{background:var(--bg);border:1px solid var(--line2);border-radius:16px;padding:16px 18px;margin-top:12px}
+.xp-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.xp-step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:17px;opacity:.55}
+.xp-step:first-child{border-top:0}.xp-step.cur{opacity:1}
+.xp-num{width:30px;height:30px;border-radius:50%;background:var(--sg-raise);display:grid;place-items:center;font-weight:700;font-size:15px}
+.xp-step.cur .xp-num{background:var(--or);color:var(--sg-on-accent)}
+.xp-t .eq-s{margin-top:6px}
+.xp-body:empty::before{content:"Clique sur « Commencer » : l'ascenseur montre chaque étape.";color:var(--mut)}
+.bigcalc{font:700 clamp(32px,4.4vw,52px)/1.2 var(--sg-font);white-space:nowrap;margin:8px 0}
+.leg{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mut);margin-right:14px}
+.leg i{width:16px;height:12px;border:2px dashed;border-radius:3px;display:inline-block}
+@media(max-width:1100px){.work{grid-template-columns:minmax(0,1fr)}.pad,.cpad{max-width:340px}}
+@media(max-width:900px){.tgrid{grid-template-columns:minmax(0,1fr)}.cam{display:none}}
+.hintphone{display:none;text-align:center;font-size:14px;color:var(--mut);margin:0 0 6px}
+@media(max-width:560px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static}#imm{max-height:78vh;margin:0 auto}.cam{display:none}.hintphone{display:block}}
+/* épreuve Platine (servie par le kit) : écritures insécables */
+.m{white-space:nowrap}
+/* le kit masque « Épreuves » sur téléphone par un style en ligne : on le rétablit ici */
+@media(max-width:520px){.sk-final-btn .s{display:inline!important}}
+
+/* ===== ascenseur du littéral ===== */
+.vx{font-style:italic}
+.tx{color:var(--cx)}.tq{color:var(--cq)}.tn{color:var(--cn)}
+.tm.tx,.tm.tq,.tm.tn{font-weight:700}
+.bl{border-radius:10px;padding:0 .06em;transition:background .2s,box-shadow .2s}
+.bl.act{background:var(--orsoft);box-shadow:0 0 0 5px var(--orsoft)}
+.lab.p{fill:var(--pos)}.lab.n{fill:var(--neg)}
+.lab.k{font-size:11px;font-weight:600;opacity:.8}
+/* paquets */
+.pq{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:58px;padding:0 12px;border-radius:12px;border:2px solid;font:700 22px var(--sg-font);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.pq.k1{border-color:var(--cx);color:var(--cx);background:var(--cxb)}
+.pq.k2{border-color:var(--cq);color:var(--cq);background:var(--cqb)}
+.pq.k0{border-color:var(--cn);color:var(--cn);background:var(--cnb)}
+.pq.sel{box-shadow:0 0 0 4px var(--ink);transform:translateY(-2px)}
+.pq.gone{visibility:hidden}
+.pqs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:10px 0}
+.col{border-radius:14px;border:2px dashed;padding:10px 12px;min-height:96px;display:flex;flex-direction:column;gap:6px;background:transparent;color:var(--ink);font:inherit;text-align:left}
+button.col{cursor:pointer}
+button.col:hover{background:var(--sg-hover)}
+.col.k1{border-color:var(--cx)}.col.k2{border-color:var(--cq)}.col.k0{border-color:var(--cn)}
+.col .ch{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.col.k1 .ch{color:var(--cx)}.col.k2 .ch{color:var(--cq)}.col.k0 .ch{color:var(--cn)}
+.col .cl{font:700 20px var(--sg-font);display:flex;flex-wrap:wrap;gap:4px 10px;min-height:28px}
+.col .ct{margin-top:auto;font-weight:700;font-size:18px;border-top:1px solid var(--line);padding-top:6px}
+/* réponse en colonnes */
+.ansl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font:700 clamp(24px,3vw,32px)/1.3 var(--sg-font);margin:6px 0 4px}
+.ansl input{width:3.2ch;min-width:64px;height:56px;padding:0 6px;font:700 26px var(--sg-font);text-align:center;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.ansl input.k1{border-color:var(--cx)}.ansl input.k2{border-color:var(--cq)}.ansl input.k0{border-color:var(--cn)}
+.ansl input.on{box-shadow:0 0 0 4px var(--orsoft);border-bottom-width:4px}
+.ansl .u{white-space:nowrap}
+.prev{color:var(--mut);font-size:16px;margin:2px 0 8px;min-height:1.6em}
+.prev b{color:var(--ink);font-size:19px}
+.lvl .lx{font-size:21px}
+.rulebox{border:1px solid var(--line2);border-radius:14px;background:rgba(108,142,255,.07);padding:0 14px;margin:10px 0}
+.rulebox summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:var(--goldb)}
+.rulebox p{margin:0 0 12px;line-height:1.5}
+.errt{font-size:19px;font-weight:700;color:var(--goldb);margin:6px 0 2px}
+.fbm{float:right;width:72px;height:72px;margin:0 0 6px 10px}
+.fbm svg{width:72px;height:72px}
+.same{color:var(--ok);font-weight:700}.diff{color:var(--ko);font-weight:700}
+.trip{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.trip .lbl{font-size:14px;color:var(--mut);font-weight:600;width:100%}
+.mk.r{stroke:var(--cn)}.mkt.r{fill:var(--cn)}
+.xstep output{min-width:2.6ch}
+.pg{display:grid;gap:12px;margin-top:10px}
+.pgcard{border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--bg)}
+.pgcard .bad{font:700 clamp(22px,2.6vw,28px)/1.3 var(--sg-font);white-space:nowrap;overflow-x:auto}
+.pgcard .bad s{text-decoration-color:var(--ko);text-decoration-thickness:3px}
+.link{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:2px solid var(--or);display:inline-flex;align-items:center;min-height:44px}
+.chips button{min-height:44px}
+@media(max-width:560px){
+  .pad button{height:52px}
+  .ansl input{height:54px;min-width:60px;font-size:24px}
+  .pq{font-size:20px}
+  .fbm{width:56px;height:56px}.fbm svg{width:56px;height:56px}
+}
+/* clavier : aide (ordinateur seulement), focus visible */
+.kbh{margin:-4px 0 12px;color:var(--mut);font-size:14px;line-height:1.9}
+.kbh:empty{display:none}
+.kbh kbd{display:inline-block;min-width:1.8em;padding:0 .4em;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--bg);color:var(--ink);font:600 13px/1.5 var(--sg-font);text-align:center}
+@media (hover:none),(pointer:coarse),(max-width:560px){.kbh{display:none}}
+main.app:focus,.side:focus,#v-run:focus{outline:none}
+.side:focus-visible{outline:3px solid var(--or);outline-offset:4px;border-radius:14px}
+#v-run:focus-visible{outline:2px dashed var(--or);outline-offset:6px;border-radius:12px}
+summary:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+</style>
+</head>
+
+<body>
+<header>
+<a class="back" href="/jeux/">← Les jeux de π Pi</a>
+<h1>L'ascenseur du littéral</h1>
+<p>La cabine monte ou descend de paquets (+3x, −2x, +5) : on range les paquets de même sorte, on développe, on factorise, puis on donne une valeur à x pour vérifier.</p>
+</header>
+
+<main class="app">
+<div class="side"><svg id="imm" role="img" aria-label="Coupe d'un immeuble de l'étage −10 à l'étage +16 avec une cabine d'ascenseur"></svg></div>
+
+<section>
+<div class="display" aria-live="polite">
+<div class="led" id="led">0</div>
+<div><div class="dlab" id="dlab">Étage actuel</div><p class="dsub" id="dsub"></p></div>
+<div class="cam" aria-hidden="true"><svg id="zoom" viewBox="148 0 186 104" preserveAspectRatio="xMidYMid slice"><use href="#scene"/></svg><span class="rec">Caméra cabine</span></div>
+</div>
+
+<div class="tabs">
+<div class="sg-tablist" role="tablist" aria-label="Rubriques du jeu">
+<button role="tab" data-tab="paquets" id="tab-paquets" aria-controls="t-paquets" aria-selected="true">Les paquets</button>
+<button role="tab" data-tab="pieges" id="tab-pieges" aria-controls="t-pieges" aria-selected="false">Les pièges</button>
+<button role="tab" data-tab="exo" id="tab-exo" aria-controls="t-exo" aria-selected="false">Exercices</button>
+<button role="tab" data-tab="tableau" id="tab-tableau" aria-controls="t-tableau" aria-selected="false">Au tableau</button>
+</div>
+<button type="button" class="snd" id="snd" aria-pressed="true">♪ Bruitages : oui</button>
+</div>
+<p class="kbh" id="kbh"></p>
+
+<!-- LES PAQUETS -->
+<div class="tab" id="t-paquets" role="tabpanel" aria-labelledby="tab-paquets">
+<h2>Ranger les paquets, puis tester</h2>
+<p class="hint">Chaque terme est un paquet. Les <span class="tx">paquets en <i>x</i></span>, les <span class="tq">paquets en <i>x</i>²</span> et les <span class="tn">nombres</span> ne se mélangent jamais : chacun va dans sa colonne.</p>
+<div class="chips ctl" id="sb-ex"></div>
+<div class="field ctl"><span>Nouveau paquet</span>
+<div class="step" data-step="pc"><button type="button" data-d="-1" aria-label="Diminuer le coefficient">−</button><output id="pc-v">+3</output><button type="button" data-d="1" aria-label="Augmenter le coefficient">+</button></div>
+<div class="chips" id="pk" role="group" aria-label="Sorte de paquet"><button type="button" data-k="1" class="on">en <i>x</i></button><button type="button" data-k="2">en <i>x</i>²</button><button type="button" data-k="0">nombre</button></div>
+</div>
+<div class="btns ctl"><button type="button" class="btn" id="sb-add">Ajouter le paquet <span id="sb-addv"></span></button><button type="button" class="btn gh" id="sb-del">Retirer le dernier</button><button type="button" class="btn gh" id="sb-clr">Tout effacer</button></div>
+<div class="stmt" id="sb-st"></div>
+<div class="cols" id="sb-cols"></div>
+<p class="rule" id="sb-red"></p>
+<div class="field ctl"><span>On choisit <i>x</i> =</span>
+<div class="step xstep" data-step="sx"><button type="button" data-d="-1" aria-label="Diminuer x">−</button><output id="sx-v">3</output><button type="button" data-d="1" aria-label="Augmenter x">+</button></div></div>
+<div class="btns ctl"><button type="button" class="btn or" id="sb-go">Lancer l'ascenseur</button></div>
+<p class="warn" id="sb-w"></p>
+<div id="sb-res"></div>
+<p class="ktxt">Ensuite : pour résoudre une équation avec <a class="link" href="/jeux/balance-equations/">la Balance Magique</a>, on commence par réduire chaque membre. Par exemple, 3<i>x</i> + 5 − 2<i>x</i> + 1 = 10 devient <i>x</i> + 6 = 10.</p>
+</div>
+
+<!-- LES PIÈGES -->
+<div class="tab" id="t-pieges" role="tabpanel" aria-labelledby="tab-pieges" hidden>
+<h2>Les pièges du calcul littéral</h2>
+<p class="hint">Six erreurs fréquentes. Choisis-en une : l'ascenseur la démasque avec une valeur de <i>x</i>. Un seul étage différent suffit à prouver qu'une égalité est fausse : c'est un contre-exemple.</p>
+<div class="chips ctl" id="pg-l"></div>
+<div id="pg-c"></div>
+</div>
+
+<!-- EXERCICES -->
+<div class="tab" id="t-exo" role="tabpanel" aria-labelledby="tab-exo" hidden>
+<div id="v-lvl">
+<h2>Exercices</h2>
+<p class="hint">Les niveaux de ta classe, du tri des paquets jusqu’à la factorisation en 3e. Chaque série compte 8 questions, corrigées avec l'ascenseur.</p>
+<div class="lvls ctl" id="lvls"></div>
+</div>
+
+<div id="v-run" hidden>
+<div class="runtop"><span class="ttl" id="run-t"></span><span class="ktxt" id="run-n"></span></div>
+<div class="dots" id="dots"></div>
+<details class="rulebox" id="rb"><summary>Rappel du cours</summary><p id="rbp"></p></details>
+<div class="card">
+<div class="consigne" id="consigne"></div>
+<div class="stmt" id="stmt"></div>
+<div id="sort" hidden>
+<div class="pqs" id="pqs" role="group" aria-label="Paquets à ranger"></div>
+<div class="cols" id="bins"></div>
+</div>
+</div>
+<div class="work" id="work">
+<div class="ctl" id="inarea">
+<form id="f-ans" autocomplete="off"><div class="ansl" id="ansl"></div><button type="submit" hidden>Valider</button></form>
+<p class="prev" id="prev"></p>
+<div class="pad" id="pad"></div>
+</div>
+<div>
+<div class="fb" id="fb"><p class="wait">Complète la réponse puis valide.</p></div>
+<div class="btns ctl">
+<button type="button" class="btn or" id="see" disabled>Tester avec l'ascenseur</button>
+<button type="button" class="btn" id="nxt" hidden>Question suivante →</button>
+</div>
+</div>
+</div>
+<div class="btns"><button type="button" class="btn gh ctl" id="quit">← Changer de niveau</button></div>
+</div>
+
+<div id="v-end" hidden>
+<div class="endhead">
+<div class="bigscore" id="end-s"></div>
+<div><div class="endmsg" id="end-m"></div><div class="ktxt" id="end-l"></div></div>
+</div>
+<div class="btns ctl">
+<button type="button" class="btn or" id="again">Refaire une série</button>
+<button type="button" class="btn gh" id="back">Changer de niveau</button>
+</div>
+<p class="ktxt">Touche une ligne pour la tester avec l'ascenseur.</p>
+<div class="scroll"><table><thead><tr><th>N°</th><th>Énoncé</th><th>Ta réponse</th><th>Correction</th><th></th></tr></thead><tbody id="end-t"></tbody></table></div>
+</div>
+</div>
+
+<!-- AU TABLEAU -->
+<div class="tab" id="t-tableau" role="tabpanel" aria-labelledby="tab-tableau" hidden>
+<h2>Au tableau : série pour toute la classe</h2>
+<p class="hint">Les élèves cherchent sur l'ardoise ou le cahier, puis on corrige ensemble. Touche un calcul pour le tester avec l'ascenseur.</p>
+<div class="chips ctl" id="tb-l"></div>
+<div class="btns ctl">
+<button type="button" class="btn or" id="tb-r">Afficher les réponses</button>
+<button type="button" class="btn gh" id="tb-n">Nouvelle série</button>
+</div>
+<div class="tgrid ctl" id="tb-g"></div>
+</div>
+</section>
+</main>
+
+<script>
+{
+const MIN=-10,MAX=16,FH=24,TOP=80,W=440;
+const yTop=f=>TOP+(MAX-f)*FH;
+const GROUND=yTop(0)+FH,BOT=yTop(MIN)+FH,H=BOT+30;
+const $=id=>document.getElementById(id);
+const MI='−';
+const sgn=n=>n>0?'+'+n:n<0?MI+(-n):'0';
+const plain=n=>n<0?MI+(-n):String(n);
+const pl=(n,w)=>n+' '+w+(n>1?'s':'');
+const cls=n=>n>0?'p':n<0?'n':'z';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const inB=f=>f>=MIN&&f<=MAX;
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const nz=(a,b)=>{let v;do{v=ri(a,b)}while(v===0);return v};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pause=ms=>new Promise(r=>setTimeout(r,reduce||window.__aslFast?0:ms));
+const phone=()=>matchMedia('(max-width:560px)').matches;
+
+/* ================= polynômes de degré ≤ 2 : [nombre, coefficient de x, coefficient de x²] ================= */
+const Z=()=>[0,0,0];
+const padd=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+const psub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const psc=(a,k)=>a.map(v=>v*k);
+const peq=(a,b)=>a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2];
+const pval=(p,x)=>p[0]+p[1]*x+p[2]*x*x;
+const mono=(c,k)=>{const p=Z();p[k]+=c;return p};
+const KC=['tn','tx','tq'],KN=['nombres','x','x²'];
+// un terme c·x^k ; h : HTML coloré (le signe appartient au paquet) ; sinon texte brut
+function mt(c,k,first,h){
+  if(c===0)return'';
+  const a=Math.abs(c),X=h?'<i>x</i>':'x',body=k===0?String(a):(a===1?'':a)+X+(k===2?'²':'');
+  if(!h)return first?(c<0?MI:'')+body:(c<0?' '+MI+' ':' + ')+body;
+  return first?`<span class="${KC[k]}">${c<0?MI:''}${body}</span>`:` <span class="${KC[k]}">${c<0?MI:'+'}&nbsp;${body}</span>`;
+}
+// terme dans une parenthèse (couleur sans espace insécable spéciale)
+function polyW(p,h){let s='',f=true;for(const k of [2,1,0]){if(!p[k])continue;s+=mt(p[k],k,f,h);f=false}return s||'0'}
+const polyH=p=>polyW(p,true),polyT=p=>polyW(p,false);
+const termsOf=p=>[2,1,0].filter(k=>p[k]).map(k=>[p[k],k]);
+
+/* ================= expressions : suite de blocs =================
+   t  : {t:'t',c,k}                    terme c·x^k
+   g  : {t:'g',f:[c,d],in:[[c,k],…]}   facteur c·x^d devant une parenthèse
+   pp : {t:'pp',s,A:[a,b],B:[c,d]}     s·(ax + b)(cx + d)
+   sq : {t:'sq',s,A:[a,b]}             s·(ax + b)²
+   m  : {t:'m',s,a:[c,k],b:[c,k]}      s·(c·x^k × c'·x^k') (coefficients positifs) */
+const sumW=(ts,h)=>ts.map(([c,k],i)=>mt(c,k,i===0,h)).join('');
+const binP=A=>[A[1],A[0],0];
+const bin=(A,h)=>sumW([[A[0],1],[A[1],0]].filter(t=>t[0]),h);
+function factW(c,d,first,h){
+  const X=h?'<i>x</i>':'x',a=Math.abs(c),body=a===1?(d?X:''):a+(d?X:'');
+  const s=c<0?(first?MI:' '+MI+' '):(first?'':' + ');
+  return s+(h&&body?`<span class="${KC[d]}">${body}</span>`:body);
+}
+function sgnW(s,first){return s<0?(first?MI:' '+MI+' '):(first?'':' + ')}
+function blocW(b,first,h){
+  if(b.t==='t')return mt(b.c,b.k,first,h);
+  if(b.t==='g')return factW(b.f[0],b.f[1],first,h)+'('+sumW(b.in,h)+')';
+  if(b.t==='pp')return sgnW(b.s,first)+'('+bin(b.A,h)+')('+bin(b.B,h)+')';
+  if(b.t==='sq')return sgnW(b.s,first)+'('+bin(b.A,h)+')²';
+  if(b.t==='m'){const f=(m)=>{const X=h?'<i>x</i>':'x',body=(m[0]===1&&m[1]?'':m[0])+(m[1]?X:'')+(m[1]===2?'²':'');return h?`<span class="${KC[m[1]]}">${body}</span>`:body};
+    return sgnW(b.s,first)+f(b.a)+' × '+f(b.b)}
+}
+const exH=ex=>ex.map((b,i)=>`<span class="bl" data-i="${i}">${blocW(b,i===0,true)}</span>`).join('');
+const exT=ex=>ex.map((b,i)=>blocW(b,i===0,false)).join('');
+function blocP(b){
+  if(b.t==='t')return mono(b.c,b.k);
+  if(b.t==='g')return b.in.reduce((p,[c,k])=>padd(p,mono(c*b.f[0],k+b.f[1])),Z());
+  if(b.t==='pp'){const [a,bb]=b.A,[c,d]=b.B;return psc([bb*d,a*d+bb*c,a*c],b.s)}
+  if(b.t==='sq'){const [a,bb]=b.A;return psc([bb*bb,2*a*bb,a*a],b.s)}
+  if(b.t==='m')return mono(b.s*b.a[0]*b.b[0],b.a[1]+b.b[1]);
+}
+const exP=ex=>ex.reduce((p,b)=>padd(p,blocP(b)),Z());
+// développement terme à terme (pour la correction)
+function blocX(b){
+  if(b.t==='t')return[[b.c,b.k]];
+  if(b.t==='g')return b.in.map(([c,k])=>[c*b.f[0],k+b.f[1]]);
+  if(b.t==='pp'){const [a,bb]=b.A,[c,d]=b.B;return[[b.s*a*c,2],[b.s*a*d,1],[b.s*bb*c,1],[b.s*bb*d,0]].filter(t=>t[0])}
+  if(b.t==='sq'){const [a,bb]=b.A;return[[b.s*a*a,2],[b.s*2*a*bb,1],[b.s*bb*bb,0]].filter(t=>t[0])}
+  if(b.t==='m')return[[b.s*b.a[0]*b.b[0],b.a[1]+b.b[1]]];
+}
+/* ---------- erreurs classiques : polynôme obtenu si l'élève applique la règle fausse à un bloc ---------- */
+function blocE(b,first){
+  const o=[];
+  if(b.t==='t'&&!first&&b.c<0)o.push(['signe',mono(-b.c,b.k)]);
+  if(b.t==='g'){const [c,d]=b.f,[h,...r]=b.in;
+    if(r.length&&c<0)o.push(['moins',r.reduce((p,[cc,k])=>padd(p,mono(cc*Math.abs(c),k+d)),mono(h[0]*c,h[1]+d))]);
+    if(r.length&&!(Math.abs(c)===1&&d===0))o.push(['kab',r.reduce((p,[cc,k])=>padd(p,mono(cc,k)),mono(h[0]*c,h[1]+d))]);}
+  if(b.t==='pp'){const [a,bb]=b.A,[c,d]=b.B,P=blocP(b),pr=[[a*c,2],[a*d,1],[bb*c,1],[bb*d,0]];
+    if(a===c&&bb===-d)o.push(['conj',psc([-bb*d,0,a*c],b.s)]);
+    if(a===1&&c===1)o.push(['xx2x',psc([bb*d,a*d+bb*c+2,0],b.s)]);
+    for(const [v,k] of pr)if(v)o.push(['oubli',psub(P,mono(b.s*v,k))]);}
+  if(b.t==='sq'){const [a,bb]=b.A;
+    o.push(['carre',psc([bb*bb,0,a*a],b.s)]);
+    if(bb<0)o.push(['carre',psc([-bb*bb,0,a*a],b.s)]);
+    o.push(['double',psc([bb*bb,a*bb,a*a],b.s)]);}
+  if(b.t==='m'){const [c1,k1]=b.a,[c2,k2]=b.b;
+    if(k1===1&&k2===1)o.push(['xx2x',c1===1&&c2===1?mono(b.s*2,1):mono(b.s*c1*c2,1)]);
+    if(c1>1&&c2>1)o.push(['coefs',mono(b.s*(c1+c2),k1+k2)]);}
+  return o;
+}
+function errsOf(ex,P){
+  const out=[],seen=[P];
+  const add=(id,Q)=>{if(!seen.some(s=>peq(s,Q))){seen.push(Q);out.push({id,P:Q})}};
+  ex.forEach((b,i)=>{const bp=blocP(b);for(const [id,Q] of blocE(b,i===0)){const R=padd(psub(P,bp),Q);if(R.some(v=>v))add(id,R)}});
+  if(P[1]&&P[0]&&P[1]+P[0])add('melange',[0,P[1]+P[0],P[2]]);
+  if(P[2]&&P[1]&&P[2]+P[1])add('melange',[P[0],0,P[2]+P[1]]);
+  return out;
+}
+
+/* ================= trajets de la cabine ================= */
+// étapes d'un trajet : [{i (bloc surligné ou -1), v (valeur ajoutée), h (texte)}]
+function tripEx(ex,x){return ex.map((b,i)=>{const v=pval(blocP(b),x);return{i,v,h:blocW(b,true,true)}})}
+function tripP(p,x){return termsOf(p).map(([c,k])=>({i:-1,v:c*x**k,h:mt(c,k,true,true)}))}
+function tripFact(q,u,x){return[{i:-1,v:pval(factPoly(q,u),x),h:factW_(q,u,true)}]}
+const floors=st=>{let s=0;return st.map(e=>s+=e.v)};
+const okTrip=st=>floors(st).every(inB);
+const XC=[2,3,1,4,-1,-2,-3,5];
+function chooseX(fa,fb,diff){for(const x of shuf(XC.slice())){const A=fa(x),B=fb(x);
+  if(!okTrip(A)||!okTrip(B))continue;const a=floors(A).pop(),b=floors(B).pop();
+  if(diff?a!==b:true)return x}return null}
+
+/* ================= factorisation ================= */
+// gabarits : k(▢x + ▢) ; kx(▢x + ▢) ; (x − ▢)(x + ▢) ; (x + ▢)² ; (x − ▢)²
+function factPoly(q,u){const [a,b]=u.map(Number);
+  switch(q.tpl){case'k':return psc([b,a,0],q.k);case'kx':return psc([0,b,a],q.k);
+    case'conj':return[-a*b,b-a,1];case'sqp':return[a*a,2*a,1];case'sqm':return[a*a,-2*a,1]}}
+function factW_(q,u,h){
+  const X=h?'<i>x</i>':'x';
+  if(q.tpl==='k'||q.tpl==='kx'){const inner=u?sumW([[+u[0],1],[+u[1],0]].filter(t=>t[0]),h):null;
+    return factW(q.k,q.tpl==='kx'?1:0,true,h)+'('+(inner||'')+')'}
+  if(q.tpl==='conj')return`(${X} ${MI} ${u?u[0]:''})(${X} + ${u?u[1]:''})`;
+  return`(${X} ${q.tpl==='sqp'?'+':MI} ${u?u[0]:''})²`;
+}
+function factE(q,u){const [x,y]=u.map(Number),[a,b]=q.ans.map(Number),k=q.k;
+  if(q.tpl==='k'||q.tpl==='kx'){if(x===a&&y===b*k||x===a*k&&y===b*k||x===a*k&&y===b)return'pasdiv';return'devel'}
+  if(q.tpl==='conj')return x===a*a||y===a*a?'racine':'devel';
+  return x===2*a?'milieu':x===a*a?'racine':'devel';
+}
+
+/* ================= générateurs des dix niveaux ================= */
+const T=(c,k)=>({t:'t',c,k});
+function fin(q){
+  if(q.kind==='red'){q.P=exP(q.ex);if(!q.P.some(v=>v))return null;
+    q.errs=errsOf(q.ex,q.P);q.txt=exT(q.ex);
+    q.xt=chooseX(x=>tripEx(q.ex,x),x=>tripP(q.P,x));if(q.xt==null)return null;
+    q.ans=q.cols.map(k=>q.P[k]);if(q.P.some((v,k)=>v&&!q.cols.includes(k)))return null}
+  else{q.P=q.given;q.txt=polyT(q.given);q.xt=chooseX(x=>tripP(q.given,x),x=>tripFact(q,q.ans,x));if(q.xt==null)return null;
+    if(!peq(factPoly(q,q.ans),q.given))return null}
+  return q;
+}
+const R=(ex,cols,o={})=>Object.assign({kind:'red',ex,cols},o);
+const G={
+  1(){ // trier les paquets : deux paquets en x, deux nombres (parfois trois et deux)
+    const nx=pick([2,2,3]),ts=[];
+    for(let i=0;i<nx;i++)ts.push(T(i?pick([1,1,-1])*ri(1,6):ri(1,6),1));
+    for(let i=0;i<5-nx-(nx===2?1:0);i++)ts.push(T(pick([1,1,-1])*ri(1,9),0));
+    let ex=shuf(ts);if(ex[0].c<0)ex[0].c=-ex[0].c;
+    if(!exP(ex)[1]||!exP(ex)[0])return null;
+    return R(ex,[1,0],{sort:true,consigne:'Ranger chaque paquet dans sa colonne, puis écrire la forme réduite.'})},
+  2(){const n=ri(4,6),ts=[];let nx=ri(2,n-2);
+    for(let i=0;i<n;i++)ts.push(T(nz(-8,8),i<nx?1:0));
+    const ex=shuf(ts);
+    if(Math.random()<.15){const xs=ex.filter(t=>t.k===1);const s=xs.slice(0,-1).reduce((a,t)=>a+t.c,0);if(s)xs[xs.length-1].c=-s}
+    if(!ex.slice(1).some(t=>t.c<0))ex[ri(1,ex.length-1)].c*=-1;
+    return R(ex,[1,0],{consigne:'Réduire.'})},
+  3(){const v=pick(['xx','cxcx','cx','xc','xx']);let m;
+    if(v==='xx')m={t:'m',s:1,a:[1,1],b:[1,1]};
+    else if(v==='cxcx')m={t:'m',s:1,a:[ri(1,4),1],b:[ri(2,4),1]};
+    else if(v==='cx')m={t:'m',s:1,a:[ri(2,5),0],b:[ri(1,4),1]};
+    else m={t:'m',s:1,a:[ri(2,4),1],b:[ri(2,5),0]};
+    const ex=[m];if(Math.random()<.55){const k=pick([0,1,2]);ex.push(T(nz(-6,6),k))}
+    if(ex.length>1&&Math.random()<.4)ex.reverse();
+    if(ex[0].t==='t'&&ex[0].c<0)ex[0].c=-ex[0].c;
+    if(ex[0].t==='m')ex[0].s=1;else ex[1].s=pick([1,1,-1]);
+    return R(ex,[2,1,0],{consigne:'Calculer et réduire.'})},
+  4(){const inn=shuf([[nz(-5,5),1],[nz(-9,9),0]]);if(inn[0][0]<0&&Math.random()<.5)inn[0][0]*=-1;
+    const g={t:'g',f:[Math.random()<.8?-1:1,0],in:inn},t=T(ri(1,9),pick([0,1]));
+    const ex=Math.random()<.6?[t,g]:[g,T(nz(-6,6),pick([0,1]))];
+    if(ex[0]===g&&g.f[0]===1)g.f[0]=-1;
+    return R(ex,[1,0],{consigne:'Supprimer les parenthèses, puis réduire.'})},
+  5(){const k=nz(-6,6);if(Math.abs(k)===1)return null;
+    const inn=Math.random()<.75?[[nz(-4,4),1],[nz(-9,9),0]]:[[nz(-9,9),0],[nz(-4,4),1]];
+    if(inn[0][0]<0&&Math.random()<.6)inn[0][0]*=-1;
+    return R([{t:'g',f:[k,0],in:inn}],[1,0],{consigne:'Développer.'})},
+  6(){const v=pick(['tg','gg','xg','gt']);let ex;
+    const g=(f)=>({t:'g',f,in:[[pick([1,1,2,3]),1],[nz(-7,7),0]]});
+    if(v==='tg')ex=[T(ri(2,9),pick([0,1])),g([nz(-5,5),0])];
+    else if(v==='gt')ex=[g([ri(2,5),0]),T(nz(-8,8),pick([0,1]))];
+    else if(v==='gg')ex=[g([ri(2,4),0]),g([nz(-4,4),0])];
+    else ex=[{t:'g',f:[1,1],in:[[1,1],[nz(-6,6),0]]},T(nz(-6,6),1)];
+    for(const b of ex)if(b.t==='g'&&b.f[1]===0&&Math.abs(b.f[0])===1&&b!==ex[0])b.f[0]*=3;
+    return R(ex,[2,1,0],{consigne:'Développer et réduire.'})},
+  7(){const A=[pick([1,1,2]),nz(-6,6)],B=[pick([1,1,1,2]),nz(-6,6)];if(A[0]===B[0]&&A[1]===-B[1])return null;
+    const ex=[{t:'pp',s:1,A,B}];
+    if(Math.random()<.3){ex.unshift(T(ri(1,3),2));ex[1].s=pick([1,-1])}
+    return R(ex,[2,1,0],{consigne:'Développer et réduire.'})},
+  8(){const a=pick([1,1,1,2]),b=ri(1,a===2?3:6),v=pick(['p','m','c','c2']);let ex;
+    if(v==='p')ex=[{t:'sq',s:1,A:[a,b]}];else if(v==='m')ex=[{t:'sq',s:1,A:[a,-b]}];
+    else ex=[{t:'pp',s:1,A:[a,v==='c'?b:-b],B:[a,v==='c'?-b:b]}];
+    return R(ex,[2,1,0],{consigne:'Développer à l\'aide d\'une identité remarquable.'})},
+  9(){const tpl=pick(['k','k','kx','conj','sqp','sqm']);let q;
+    if(tpl==='k'){const k=ri(2,6);let a,b;do{a=ri(1,4);b=nz(-9,9)}while(gcd(a,b)!==1);q={tpl,k,ans:[a,b],given:psc([b,a,0],k)}}
+    else if(tpl==='kx'){const k=ri(1,3);let a,b;do{a=ri(1,4);b=nz(-6,6)}while(gcd(a,b)!==1);q={tpl,k,ans:[a,b],given:psc([0,b,a],k)}}
+    else if(tpl==='conj'){const a=ri(2,5);q={tpl,ans:[a,a],given:[-a*a,0,1]}}
+    else{const a=ri(1,5);q={tpl,ans:[a],given:[a*a,tpl==='sqp'?2*a:-2*a,1]}}
+    return Object.assign(q,{kind:'fact',consigne:'Factoriser en complétant.'})},
+  10(){const l=ri(2,9);const q=G[l]();if(q)q.from=l;return q}
+};
+function gen(lv){for(let g=0;g<400;g++){let q=G[lv]();if(!q)continue;q=fin(q);if(q){q.lv=lv;return q}}throw new Error('générateur '+lv)}
+
+const LV=[
+  {t:'Trier les paquets',x:'3x + 5 − 2x + 1',d:'Chaque paquet dans sa colonne : les x d\'un côté, les nombres de l\'autre.',tag:'5e',
+   r:'Réduire une somme, c\'est regrouper les termes de même sorte : les termes en <i>x</i> ensemble, les nombres ensemble. 3<i>x</i> − 2<i>x</i> = <i>x</i> et 5 + 1 = 6, donc 3<i>x</i> + 5 − 2<i>x</i> + 1 = <i>x</i> + 6. On ne mélange jamais <i>x</i> et nombres : 3<i>x</i> + 2 ne se réduit pas.'},
+  {t:'Réduire une somme',x:'4x − 7 − x + 2',d:'Plus de paquets, des signes moins : le signe voyage avec son paquet.',tag:'5e · 4e',
+   r:'Le signe placé devant un terme fait partie du paquet : dans 4<i>x</i> − 7 − <i>x</i> + 2, les paquets sont +4<i>x</i>, −7, −<i>x</i>, +2. Colonne des <i>x</i> : 4<i>x</i> − <i>x</i> = 3<i>x</i> ; colonne des nombres : −7 + 2 = −5.'},
+  {t:'Produits de paquets',x:'3x × 2x',d:'On multiplie les nombres entre eux, les lettres entre elles : x × x = x².',tag:'4e',
+   r:'Dans un produit, on multiplie les coefficients entre eux et les lettres entre elles : 3<i>x</i> × 2<i>x</i> = 6<i>x</i>², 2 × 5<i>x</i> = 10<i>x</i>. Attention : <i>x</i> + <i>x</i> = 2<i>x</i> mais <i>x</i> × <i>x</i> = <i>x</i>².'},
+  {t:'Moins devant une parenthèse',x:'7 − (2x − 3)',d:'Un signe moins devant une parenthèse change le signe de chaque terme.',tag:'4e',
+   r:'On peut supprimer des parenthèses précédées de + sans rien changer. Précédées d\'un signe −, on les supprime en changeant le signe de CHAQUE terme : 7 − (2<i>x</i> − 3) = 7 − 2<i>x</i> + 3 = −2<i>x</i> + 10.'},
+  {t:'Distributivité k(a + b)',x:'3(2x + 5)',d:'Le facteur multiplie chacun des termes de la parenthèse.',tag:'4e',
+   r:'Distributivité : <i>k</i>(<i>a</i> + <i>b</i>) = <i>ka</i> + <i>kb</i> et <i>k</i>(<i>a</i> − <i>b</i>) = <i>ka</i> − <i>kb</i>. Le facteur multiplie les deux termes : 3(2<i>x</i> + 5) = 6<i>x</i> + 15 ; −2(<i>x</i> − 4) = −2<i>x</i> + 8.'},
+  {t:'Développer et réduire',x:'5x − 3(x − 2)',d:'On développe chaque produit, puis on range les paquets.',tag:'4e · 3e',
+   r:'On développe d\'abord chaque produit (le signe devant le facteur l\'accompagne), puis on réduit : 5<i>x</i> − 3(<i>x</i> − 2) = 5<i>x</i> − 3<i>x</i> + 6 = 2<i>x</i> + 6.'},
+  {t:'Double distributivité',x:'(x + 2)(x + 5)',d:'Chaque terme de la première parenthèse multiplie chaque terme de la seconde.',tag:'3e',
+   r:'(<i>a</i> + <i>b</i>)(<i>c</i> + <i>d</i>) = <i>ac</i> + <i>ad</i> + <i>bc</i> + <i>bd</i> : quatre produits. (<i>x</i> + 2)(<i>x</i> + 5) = <i>x</i>² + 5<i>x</i> + 2<i>x</i> + 10 = <i>x</i>² + 7<i>x</i> + 10.'},
+  {t:'Identités remarquables',x:'(x + 3)²',d:'(a + b)², (a − b)² et (a + b)(a − b), sans oublier le double produit.',tag:'3e',
+   r:'Pour tous nombres <i>a</i> et <i>b</i> : (<i>a</i> + <i>b</i>)² = <i>a</i>² + 2<i>ab</i> + <i>b</i>² ; (<i>a</i> − <i>b</i>)² = <i>a</i>² − 2<i>ab</i> + <i>b</i>² ; (<i>a</i> + <i>b</i>)(<i>a</i> − <i>b</i>) = <i>a</i>² − <i>b</i>². Attention : (<i>a</i> + <i>b</i>)² n\'est pas <i>a</i>² + <i>b</i>².'},
+  {t:'Factoriser',x:'6x + 9 = 3(…)',d:'Facteur commun et identités remarquables lues de droite à gauche.',tag:'3e',
+   r:'Factoriser, c\'est écrire sous forme d\'un produit : <i>ka</i> + <i>kb</i> = <i>k</i>(<i>a</i> + <i>b</i>) ; <i>a</i>² − <i>b</i>² = (<i>a</i> − <i>b</i>)(<i>a</i> + <i>b</i>) ; <i>a</i>² + 2<i>ab</i> + <i>b</i>² = (<i>a</i> + <i>b</i>)². On vérifie toujours en redéveloppant.'},
+  {t:'Grand mélange',x:'tous les types',d:'Une série qui mélange les niveaux 2 à 9.',tag:'Bilan',
+   r:'Pour chaque expression : repérer sa forme (somme, produit, identité), développer si besoin, puis regrouper les paquets de même sorte. Pour factoriser : chercher un facteur commun ou une identité remarquable.'}
+];
+
+/* ================= immeuble ================= */
+const svg=$('imm');
+svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const rnd=(()=>{let q=11;return()=>(q=q*16807%2147483647)/2147483647})();
+const CARS=['#e53935','#1e88e5','#43a047','#fdd835','#8e24aa','#fb8c00','#546e7a','#00897b'];
+const car=(x,yb,c)=>`<g transform="translate(${x} ${yb})"><path d="M0 -3Q0 -7 5 -7L9 -11Q10 -12 13 -12L24 -12Q27 -12 29 -9L32 -7Q37 -7 37 -3L37 -1L0 -1Z" fill="${c}"/><rect x="11" y="-11" width="7" height="3.5" rx="1" class="cwin"/><rect x="20" y="-11" width="7" height="3.5" rx="1" class="cwin"/><circle cx="8" cy="-1" r="2.6" class="tyre"/><circle cx="29" cy="-1" r="2.6" class="tyre"/></g>`;
+const cloud=(x,y,k)=>`<g class="cloud" style="animation-duration:${30+k*12}s"><ellipse cx="${x}" cy="${y}" rx="16" ry="7"/><ellipse cx="${x+12}" cy="${y-5}" rx="12" ry="8"/><ellipse cx="${x+24}" cy="${y}" rx="14" ry="6"/></g>`;
+let s=`<defs>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sk1"/><stop offset="1" class="sk2"/></linearGradient>
+<linearGradient id="gSoil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="so1"/><stop offset="1" class="so2"/></linearGradient>
+<linearGradient id="gShaft" x1="0" x2="1"><stop offset="0" class="sh1"/><stop offset=".5" class="sh2"/><stop offset="1" class="sh1"/></linearGradient>
+<linearGradient id="gCab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb04d"/><stop offset="1" stop-color="#f06400"/></linearGradient>
+<linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="gl1"/><stop offset="1" class="gl2"/></linearGradient>
+<linearGradient id="gTrU" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a1e" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a1e" stop-opacity="0"/></linearGradient>
+<linearGradient id="gTrD" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff8a1e" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a1e" stop-opacity="0"/></linearGradient>
+<radialGradient id="gSun"><stop offset="0" class="sun1"/><stop offset="1" class="sun2"/></radialGradient>
+<clipPath id="cpCab"><rect x="206" y="2" width="61" height="${FH-6}"/></clipPath>
+<marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker>
+</defs>
+<rect x="0" y="0" width="${W}" height="${GROUND}" fill="url(#gSky)"/>`;
+for(let i=0;i<46;i++)s+=`<circle class="star" cx="${(rnd()*W).toFixed(1)}" cy="${(rnd()*(GROUND-40)).toFixed(1)}" r="${(.4+rnd()*.6).toFixed(2)}"/>`;
+s+=`<circle cx="34" cy="38" r="30" fill="url(#gSun)"/><circle class="sunc" cx="34" cy="38" r="11"/>
+${cloud(120,26,0)}${cloud(300,44,1)}${cloud(380,170,2)}${cloud(350,330,1)}
+<path class="bird" d="M168 40q3-3 6 0q3-3 6 0"/><path class="bird" d="M184 30q2.5-2.5 5 0q2.5-2.5 5 0"/><path class="bird" d="M352 96q2.5-2.5 5 0q2.5-2.5 5 0"/>
+<path class="hill" d="M330 ${GROUND-6}Q362 ${GROUND-46} 392 ${GROUND-26}T${W} ${GROUND-34}V${GROUND}H330Z"/>
+<rect x="0" y="${GROUND}" width="${W}" height="${H-GROUND}" fill="url(#gSoil)"/>`;
+for(let i=0;i<60;i++){const left=rnd()<.4,x=left?rnd()*56:333+rnd()*(W-336),y=GROUND+8+rnd()*(H-GROUND-26);
+  s+=`<ellipse class="rock" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(1.5+rnd()*3.5).toFixed(1)}" ry="${(1+rnd()*2).toFixed(1)}"/>`}
+s+=`<path class="bedrock" d="M0 ${H-12}q20-6 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V${H}H0Z"/>
+<rect class="grass" x="0" y="${GROUND-2}" width="60" height="4"/><rect class="grass" x="330" y="${GROUND-2}" width="${W-330}" height="4"/>
+<rect class="wall" x="60" y="${TOP}" width="270" height="${GROUND-TOP}"/>
+<rect class="wallu" x="60" y="${GROUND}" width="270" height="${BOT-GROUND}"/>
+<rect class="tank" x="80" y="${TOP-28}" width="34" height="18" rx="5"/><path class="leg" d="M86 ${TOP-10}V${TOP-6}M108 ${TOP-10}V${TOP-6}"/>
+<path class="leg" d="M150 ${TOP-6}V${TOP-44}M144 ${TOP-34}h12M146 ${TOP-40}h8"/><circle class="blink" cx="150" cy="${TOP-46}" r="2"/>
+<rect class="mroom" x="210" y="${TOP-38}" width="92" height="32" rx="2"/><rect class="mwin" x="290" y="${TOP-30}" width="8" height="10" rx="1"/>
+<rect class="roof" x="55" y="${TOP-6}" width="280" height="6" rx="1"/>`;
+for(let e=MIN;e<=MAX;e++){
+  const y=yTop(e);
+  if(e>0){
+    for(let i=0;i<4;i++){const x=68+i*33,lit=((e*7+i*3)%5===0);
+      s+=`<rect class="${lit?'lit':'glass'}" x="${x}" y="${y+5}" width="25" height="${FH-10}" rx="1.5"/><path class="wf" d="M${x+12.5} ${y+5}v${FH-10}"/><rect class="sill" x="${x-1.5}" y="${y+FH-5}" width="28" height="1.6"/>`;
+      if((e+i)%5===2)s+=`<rect class="planter" x="${x+3}" y="${y+FH-8}" width="8" height="3" rx="1"/><circle class="plant" cx="${x+5.5}" cy="${y+FH-10}" r="2.4"/><circle class="plant" cx="${x+9}" cy="${y+FH-10.5}" r="2"/>`}
+  }else if(e===0){
+    s+=`<rect class="glass" x="66" y="${y+4}" width="128" height="${FH-6}"/>`;
+    for(let x=92;x<194;x+=26)s+=`<path class="wf" d="M${x} ${y+4}v${FH-6}"/>`;
+    s+=`<rect class="door" x="116" y="${y+7}" width="30" height="${FH-9}"/><path class="wf" d="M131 ${y+7}v${FH-9}"/>
+    <path class="awning" d="M106 ${y+1}h50l-4 5h-42z"/>`;
+  }else{
+    s+=`<path class="pipe" d="M62 ${y+3}H198"/><rect class="pillar" x="184" y="${y}" width="7" height="${FH}"/>`;
+    s+=`<g transform="translate(70 ${y+FH-3}) scale(1.15)">${car(0,0,CARS[(e+30)%CARS.length])}</g>`;
+    if(e%2===0)s+=`<g transform="translate(124 ${y+FH-3}) scale(1.15)">${car(0,0,CARS[(e+33)%CARS.length])}</g>`;
+  }
+  s+=`<rect class="slab" x="60" y="${y+FH-1.5}" width="270" height="3"/>`;
+  s+=`<rect class="sdoor" x="196" y="${y+3}" width="4" height="${FH-6}"/><circle id="lamp${e}" class="lamp" cx="296" cy="${y+8}" r="3"/>`;
+  s+=`<text class="lab ${cls(e)}" x="55" y="${y+FH/2+5}" text-anchor="end">${e===0?'RDC 0':sgn(e)}</text>`;
+}
+s+=`<rect id="hl" class="hl" x="60" y="0" width="270" height="${FH}"/>
+<rect x="200" y="${TOP}" width="90" height="${BOT-TOP}" fill="url(#gShaft)"/>
+<path class="rail" d="M203.5 ${TOP}V${BOT}M269.5 ${TOP}V${BOT}M273.5 ${TOP}V${BOT}M288.5 ${TOP}V${BOT}"/>
+<rect class="edge" x="60" y="${TOP}" width="270" height="${BOT-TOP}"/>
+<text class="soltxt" x="${W-4}" y="${GROUND+12}" text-anchor="end">sol</text>`;
+s+=`<rect id="mD" class="mk d" x="201" y="0" width="88" height="${FH-2}" rx="3"/>
+<rect id="mA" class="mk a" x="201" y="0" width="88" height="${FH-2}" rx="3"/>
+<text id="tD" class="mkt d" x="336" y="0">départ</text>
+<text id="tA" class="mkt a" x="336" y="0">réduite</text>
+<line id="cwc" class="cable" x1="281" x2="281" y1="${TOP-16}" y2="${TOP}"/>
+<g id="cw"><rect class="cwb" x="275" y="0" width="12" height="26" rx="1.5"/><path class="cws" d="M275 6h12M275 12h12M275 18h12"/></g>
+<line id="cable" class="cable" x1="236.5" x2="236.5" y1="${TOP-16}" y2="${TOP}"/>
+<g id="pul1" class="pulley"><circle cx="236.5" cy="${TOP-16}" r="9"/><path d="M236.5 ${TOP-25}v18M227.5 ${TOP-16}h18"/></g>
+<g id="pul2" class="pulley"><circle cx="281" cy="${TOP-16}" r="6"/><path d="M281 ${TOP-22}v12M275 ${TOP-16}h12"/></g>
+<path class="belt" d="M236.5 ${TOP-25}L281 ${TOP-22}"/>
+<g id="cab" class="open">
+<rect class="trail up" x="214" y="${FH-1}" width="45" height="34" fill="url(#gTrU)"/>
+<rect class="trail dn" x="214" y="-35" width="45" height="34" fill="url(#gTrD)"/>
+<rect x="203" y="0" width="67" height="${FH-2}" rx="3" fill="url(#gCab)" stroke="#a94300" stroke-width="1.4"/>
+<rect class="cabin-in" x="206" y="2" width="61" height="${FH-6}" rx="1.5"/>
+<rect class="cablamp" x="226" y="2.4" width="21" height="1.4" rx=".7"/>
+<g transform="translate(-16 2.4) scale(1.04)"><g class="kid">
+<line class="limb" x1="241" y1="14.5" x2="240" y2="18.5"/><line class="limb" x1="244" y1="14.5" x2="245" y2="18.5"/>
+<rect class="bag" x="245.5" y="8.6" width="3" height="5.4" rx="1"/>
+<rect class="shirt" x="238.6" y="8" width="7.8" height="7" rx="2.4"/>
+<g class="wave"><line class="arm" x1="239.6" y1="9.6" x2="235.6" y2="5.4"/><circle class="skin" cx="235.4" cy="5.1" r="1.1"/></g>
+<line class="arm" x1="245.6" y1="9.8" x2="247" y2="13.2"/>
+<circle class="skin" cx="242.5" cy="4.6" r="3.6"/>
+<path class="hair" d="M238.9 4.2Q239.4 .4 242.6 .8Q246 .6 246.2 4Q244.6 2.4 242.6 2.6Q240.4 2.4 238.9 4.2Z"/>
+<circle class="eye" cx="241.3" cy="4.6" r=".45"/><circle class="eye" cx="243.8" cy="4.6" r=".45"/>
+<path class="smile" d="M241.2 6.2Q242.5 7.4 243.8 6.2"/>
+</g></g>
+<g clip-path="url(#cpCab)"><rect class="dl" x="206" y="2" width="30.5" height="${FH-6}"/><rect class="dr" x="236.5" y="2" width="30.5" height="${FH-6}"/></g>
+<rect id="ping" class="ping" x="203" y="0" width="67" height="${FH-2}" rx="3"/>
+</g>
+<g id="bub" class="bub" opacity="0"><rect x="333" y="-13" width="64" height="26" rx="13"/><text x="365" y="5" text-anchor="middle"></text></g>`;
+svg.innerHTML=`<g id="scene">${s}</g>`;
+
+/* ================= état, son, mouvement ================= */
+let cur=0,busy=false;
+const NF={g:196,C:261.63,D:293.66,E:329.63,F:349.23,G:392};
+const ODE='E E F G G F E D C C D E E D D E E F G G F E D C C D E D C C D D E C D E F E C D E F E D C D g E E F G G F E D C C D E D C C'.split(' ').map(n=>NF[n]);
+let actx=null,noteI=0,soundOn=true;
+try{const f=localStorage.getItem('sigma-fanfare');soundOn=f!=='0'}catch(e){}
+function ac(){if(!actx){try{actx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}
+  if(actx.state==='suspended')actx.resume();return actx}
+function tone(f,dur,vol,type,when=0){const a=ac();if(!a)return;const t=a.currentTime+when,o=a.createOscillator(),g=a.createGain();
+  o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.015);
+  g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.05)}
+function note(sec){if(!soundOn)return;const f=ODE[noteI++%ODE.length],d=clamp(sec*1.6,.18,.6);tone(f,d,.15,'triangle');tone(f*2,d*.55,.03,'sine')}
+function ding(){if(!soundOn)return;tone(1318.5,1,.09,'sine');tone(1046.5,1.2,.09,'sine',.2)}
+function buzz(){if(!soundOn)return;tone(196,.35,.08,'square');tone(185,.4,.06,'square',.12)}
+function renderSnd(){const b=$('snd');b.setAttribute('aria-pressed',soundOn);b.textContent=soundOn?'♪ Bruitages : oui':'♪ Bruitages : non'}
+$('snd').onclick=()=>{soundOn=!soundOn;try{localStorage.setItem('sigma-fanfare',soundOn?'1':'0')}catch(e){}renderSnd();if(soundOn){noteI=0;note(.3)}};
+document.addEventListener('pointerdown',()=>{if(soundOn)ac()},{once:true});
+renderSnd();
+const CWSUM=yTop(MIN)+yTop(MAX)+3;
+function place(f){
+  const y=yTop(f)+1,yc=CWSUM-y;
+  $('cab').setAttribute('transform',`translate(0 ${y})`);$('cable').setAttribute('y2',y);
+  $('cw').setAttribute('transform',`translate(0 ${yc})`);$('cwc').setAttribute('y2',yc);
+  $('pul1').setAttribute('transform',`rotate(${f*55} 236.5 ${TOP-16})`);$('pul2').setAttribute('transform',`rotate(${f*80} 281 ${TOP-16})`);
+  $('zoom').setAttribute('viewBox',`170 ${(y+FH/2-36).toFixed(1)} 128 72`);
+}
+let lampOn=null,ledTxt=null;
+function doors(open){$('cab').classList.toggle('open',open)}
+function ping(){const p=$('ping');p.classList.remove('go');p.getBoundingClientRect();p.classList.add('go')}
+function bub(t,f){const b=$('bub');if(t==null){b.setAttribute('opacity',0);return}
+  b.setAttribute('opacity',1);b.setAttribute('transform',`translate(0 ${yTop(f)+FH/2})`);b.querySelector('text').textContent=t}
+function show(){
+  if(!inB(cur))return;
+  $('hl').setAttribute('y',yTop(cur));
+  if(lampOn!==cur){if(lampOn!=null)$('lamp'+lampOn).classList.remove('on');$('lamp'+cur).classList.add('on');lampOn=cur}
+  $('led').textContent=sgn(cur);
+}
+function say(lab,html){$('dlab').textContent=lab;$('dsub').innerHTML=html}
+const tween=(a,b,d)=>new Promise(r=>{
+  if(d<=0){place(b);return r()}
+  const t0=performance.now();
+  const st=t=>{const u=Math.min(1,(t-t0)/d),e=u<.5?2*u*u:1-((2-2*u)**2)/2;place(a+(b-a)*e);u<1?requestAnimationFrame(st):r()};
+  requestAnimationFrame(st);
+});
+async function go(target,count=true){
+  const n=target-cur,dir=Math.sign(n),m=Math.abs(n);if(!m)return;
+  const fast=reduce||window.__aslFast,d=fast?0:count?clamp(2600/m,80,300):25;
+  if(count&&window.SigmaMusic)SigmaMusic.duck(true);
+  const cab=$('cab');doors(false);await pause(count?260:80);
+  cab.classList.add(dir>0?'mv-up':'mv-dn');
+  for(let i=1;i<=m;i++){if(count)note(d/1000);await tween(cur,cur+dir,d);cur+=dir;show();if(count)bub((dir>0?'+':MI)+i,cur)}
+  cab.classList.remove('mv-up','mv-dn');doors(true);ping();if(count)ding();
+  if(count&&window.SigmaMusic)SigmaMusic.duck(false);
+}
+async function run(fn){if(busy)return;busy=true;document.body.classList.add('busy');
+  try{await fn()}finally{busy=false;document.body.classList.remove('busy')}}
+function marks(d,a,la){
+  for(const [r,t,f] of [['mD','tD',d],['mA','tA',a]]){const on=f!=null;$(r).classList.toggle('on',on);$(t).classList.toggle('on',on);
+    if(on){$(r).setAttribute('y',yTop(f)+1);$(t).setAttribute('y',yTop(f)+FH/2+(d!=null&&a!=null&&d===a&&r==='mA'?16:4))}}
+  if(la)$('tA').textContent=la;
+}
+const clearMarks=()=>{marks(null,null);bub(null)};
+function seeBuilding(){if(!phone())return;const r=svg.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)svg.scrollIntoView({block:r.height>innerHeight?'end':'center',behavior:reduce||window.__aslFast?'auto':'smooth'})}
+function backTo(el){if(phone()&&el)el.scrollIntoView({block:'nearest',behavior:reduce||window.__aslFast?'auto':'smooth'})}
+// joue un trajet : les paquets un par un ; root : élément où surligner les blocs
+async function play(steps,x,root,name){
+  await go(0,false);bub(null);
+  for(const st of steps){
+    hl(root,st.i);
+    say(name,`Avec <i>x</i> = ${plain(x)} : le paquet ${st.h} vaut ${sgn(st.v)}, ${st.v>0?'on monte de '+pl(st.v,'étage'):st.v<0?'on descend de '+pl(-st.v,'étage'):'on ne bouge pas'}.`);
+    await go(cur+st.v);await pause(380);bub(null);
+  }
+  hl(root,-1);return cur;
+}
+function hl(root,i){if(root)for(const e of root.querySelectorAll('.bl'))e.classList.toggle('act',+e.dataset.i===i)}
+/* comparaison complète : expression A (étapes sa), puis expression B (étapes sb) */
+async function compare(sa,sb,x,rootA,la,lb,out){
+  clearMarks();seeBuilding();
+  const a=await play(sa,x,rootA,la);marks(a,null);await pause(500);
+  const b=await play(sb,x,null,lb);marks(a,b,lb===LBS.rep?'réponse':lb===LBS.piege?'piège':'réduite');
+  if(a===b){say('Même étage',`Pour <i>x</i> = ${plain(x)}, les deux expressions mènent à l'étage ${sgn(a)}.`)}
+  else{buzz();say('Étages différents',`Pour <i>x</i> = ${plain(x)} : étage ${sgn(a)} d'un côté, ${sgn(b)} de l'autre.`)}
+  if(out)backTo(out);return[a,b];
+}
+const LBS={dep:'Expression de départ',red:'Forme réduite',rep:'Ta réponse',piege:'L\'égalité piège'};
+
+/* ================= LES PAQUETS (bac à sable) ================= */
+let sb=[[3,1],[5,0],[-2,1],[1,0]],pc=3,pk=1,sx=3;
+const SBX=[[[3,1],[5,0],[-2,1],[1,0]],[[4,1],[-7,0],[1,1],[2,0]],[[2,1],[3,0],[-5,1],[4,0]],[[1,2],[3,1],[-1,1],[4,0],[-1,2]],[[5,0],[-2,1],[3,0],[6,1],[-4,1]]];
+const sbP=()=>sb.reduce((p,[c,k])=>padd(p,mono(c,k)),Z());
+const sbEx=()=>sb.map(([c,k])=>T(c,k));
+function colsH(items,P,ks,totals=true){
+  return ks.map(k=>`<div class="col k${k}"><span class="ch">${k===0?'Colonne des nombres':k===1?'Colonne des <i>x</i>':'Colonne des <i>x</i>²'}</span><span class="cl">${items.filter(t=>t[1]===k).map(([c])=>`<span class="${KC[k]}">${mt(c,k,true,false).replace(/x/g,'<i>x</i>')}</span>`).join('')||'<span class="ktxt">vide</span>'}</span>${totals?`<span class="ct">Total : ${P[k]?`<span class="${KC[k]}">${mt(P[k],k,true,true).replace(/<span[^>]*>|<\/span>/g,'')}</span>`:'0'}</span>`:''}</div>`).join('');
+}
+function renderSB(){
+  $('pc-v').textContent=sgn(pc);$('sx-v').textContent=plain(sx);
+  for(const b of $('pk').children)b.classList.toggle('on',+b.dataset.k===pk);
+  $('sb-addv').innerHTML=mt(pc,pk,true,true);
+  $('sb-st').innerHTML=sb.length?exH(sbEx()):'<span class="ktxt">Ajoute des paquets.</span>';
+  const P=sbP(),ks=[2,1,0].filter(k=>k!==2||sb.some(t=>t[1]===2));
+  $('sb-cols').innerHTML=colsH(sb,P,ks);
+  $('sb-red').innerHTML=sb.length?`Forme réduite : ${exH(sbEx())} = <b>${polyH(P)}</b>`:'';
+  $('sb-go').disabled=!sb.length;$('sb-w').textContent='';
+}
+SBX.forEach(e=>{const b=document.createElement('button');b.type='button';b.innerHTML=exH(e.map(([c,k])=>T(c,k)));
+  b.onclick=()=>{if(busy)return;sb=e.map(t=>t.slice());$('sb-res').innerHTML='';clearMarks();renderSB()};$('sb-ex').appendChild(b)});
+$('pk').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pk=+b.dataset.k;renderSB()}});
+$('sb-add').onclick=()=>{if(busy||sb.length>=8)return;sb.push([pc,pk]);$('sb-res').innerHTML='';renderSB()};
+$('sb-del').onclick=()=>{if(busy)return;sb.pop();$('sb-res').innerHTML='';renderSB()};
+$('sb-clr').onclick=()=>{if(busy)return;sb=[];$('sb-res').innerHTML='';clearMarks();renderSB()};
+$('sb-go').onclick=()=>{
+  const P=sbP(),A=tripEx(sbEx(),sx),B=tripP(P,sx);
+  if(!okTrip(A)||!okTrip(B)){$('sb-w').textContent=`Avec x = ${plain(sx)}, la cabine sortirait de l'immeuble (étages ${sgn(MIN)} à ${sgn(MAX)}) : choisis une autre valeur de x.`;return}
+  $('sb-w').textContent='';
+  run(async()=>{$('sb-res').innerHTML='';const [a,b]=await compare(A,B,sx,$('sb-st'),LBS.dep,LBS.red,$('sb-res'));
+    $('sb-res').innerHTML=`<div class="fb"><p class="verdict ok">Même étage : ${sgn(a)} !</p><div class="eq-s">${exH(sbEx())} → ${sgn(a)}</div><div class="eq-s">${polyH(P)} → ${sgn(b)}</div>
+    <p>Regrouper des paquets de même sorte ne change jamais l'étage d'arrivée, quelle que soit la valeur de <i>x</i> : c'est pour cela que la forme réduite est <b>égale</b> à l'expression de départ.</p></div>`;backTo($('sb-res'))});
+};
+
+/* ================= LES PIÈGES ================= */
+const PG=[
+  {n:'3x + 2 = 5x ?',ex:[T(3,1),T(2,0)],bad:[0,5,0],ok:[2,3,0],x:2,
+   p:'3<i>x</i> et 2 ne sont pas des paquets de même sorte : on ne peut pas les additionner. 3<i>x</i> + 2 est déjà réduite.'},
+  {n:'x × x = 2x ?',ex:[{t:'m',s:1,a:[1,1],b:[1,1]}],bad:[0,2,0],ok:[0,0,1],x:3,
+   p:'<i>x</i> + <i>x</i> = 2<i>x</i> (deux paquets de <i>x</i>), mais <i>x</i> × <i>x</i> = <i>x</i>² (<i>x</i> multiplié par lui-même).'},
+  {n:'−(x − 4) = −x − 4 ?',ex:[{t:'g',f:[-1,0],in:[[1,1],[-4,0]]}],bad:[-4,-1,0],ok:[4,-1,0],x:2,
+   p:'Le signe − devant la parenthèse change le signe de <b>chaque</b> terme : −(<i>x</i> − 4) = −<i>x</i> + 4.'},
+  {n:'3(x + 4) = 3x + 4 ?',ex:[{t:'g',f:[3,0],in:[[1,1],[4,0]]}],bad:[4,3,0],ok:[12,3,0],x:1,
+   p:'Le facteur 3 multiplie les deux termes : 3(<i>x</i> + 4) = 3<i>x</i> + 12.'},
+  {n:'(x + 2)(x + 3) = x² + 6 ?',ex:[{t:'pp',s:1,A:[1,2],B:[1,3]}],bad:[6,0,1],ok:[6,5,1],x:1,
+   p:'Il faut quatre produits : <i>x</i> × <i>x</i>, <i>x</i> × 3, 2 × <i>x</i> et 2 × 3. Donc (<i>x</i> + 2)(<i>x</i> + 3) = <i>x</i>² + 3<i>x</i> + 2<i>x</i> + 6 = <i>x</i>² + 5<i>x</i> + 6.'},
+  {n:'(x + 3)² = x² + 9 ?',ex:[{t:'sq',s:1,A:[1,3]}],bad:[9,0,1],ok:[9,6,1],x:1,
+   p:'(<i>x</i> + 3)² = (<i>x</i> + 3)(<i>x</i> + 3) = <i>x</i>² + 2 × <i>x</i> × 3 + 3² = <i>x</i>² + 6<i>x</i> + 9 : il manquait le double produit 6<i>x</i>.'}
+];
+let pgOn=0;
+function pgName(p){return p.n.replace(/x/g,'<i>x</i>').replace(/-/g,MI)}
+function renderPG(){
+  $('pg-l').innerHTML=PG.map((p,i)=>`<button type="button" data-i="${i}" class="${i===pgOn?'on':''}">${pgName(p)}</button>`).join('');
+  const p=PG[pgOn];
+  $('pg-c').innerHTML=`<div class="pgcard"><div class="bad" id="pg-st"><span id="pg-ex">${exH(p.ex)}</span> <span class="op">=</span> <s>${polyH(p.bad)}</s> ?</div>
+  <p>${p.p}</p><p class="rule">La bonne écriture : ${exH(p.ex)} = <b>${polyH(p.ok)}</b></p>
+  <div class="btns ctl"><button type="button" class="btn or" id="pg-go">Démasquer avec l'ascenseur (<i>x</i> = ${plain(p.x)})</button></div><div id="pg-r"></div></div>`;
+  $('pg-go').onclick=()=>run(async()=>{const r=$('pg-r');r.innerHTML='';
+    const [a,b]=await compare(tripEx(p.ex,p.x),tripP(p.bad,p.x),p.x,$('pg-ex'),LBS.dep,LBS.piege,r);
+    r.innerHTML=`<div class="fb"><p class="verdict ko">Étages différents : ${sgn(a)} et ${sgn(b)}.</p><p>Pour <i>x</i> = ${plain(p.x)}, ${exH(p.ex)} = ${plain(a)} mais ${polyH(p.bad)} = ${plain(b)}. Un seul contre-exemple suffit : l'égalité est <b>fausse</b>.</p><p class="wait">Et la bonne écriture ?</p></div>`;
+    await pause(900);await go(0,false);const c=await play(tripP(p.ok,p.x),p.x,null,LBS.red);marks(a,c,'juste');
+    say('Même étage',`${polyH(p.ok)} mène aussi à l'étage ${sgn(c)}.`);
+    r.querySelector('.wait').outerHTML=`<p><span class="same">Même étage ${sgn(c)}</span> avec la bonne écriture ${polyH(p.ok)}. Un seul essai ne prouve pas une égalité, mais la règle du cours la garantit pour toutes les valeurs de <i>x</i>.</p>`;backTo(r)});
+}
+$('pg-l').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!busy){pgOn=+b.dataset.i;clearMarks();renderPG()}});
+
+/* ================= EXERCICES ================= */
+const N=8;let ser=null,locked=false,act=0,step='lvl';
+const ERR={
+  melange:['On ne mélange pas les sortes de paquets','Un paquet en <i>x</i>, un paquet en <i>x</i>² et un nombre ne sont pas de la même sorte : 3<i>x</i> + 2 ne fait pas 5<i>x</i>. On additionne seulement les paquets d\'une même colonne.'],
+  signe:['Le signe voyage avec son paquet','Le signe placé devant un terme fait partie du paquet : « − 2<i>x</i> » fait descendre de 2<i>x</i>. Il compte en négatif dans sa colonne.'],
+  xx2x:['<i>x</i> × <i>x</i>, ce n\'est pas 2<i>x</i>','<i>x</i> + <i>x</i> = 2<i>x</i>, mais <i>x</i> × <i>x</i> = <i>x</i>² : on multiplie <i>x</i> par lui-même. Ainsi 3<i>x</i> × 2<i>x</i> = 6<i>x</i>².'],
+  coefs:['On multiplie les coefficients','Dans un produit, on multiplie les nombres entre eux et les lettres entre elles : 2 × 5<i>x</i> = 10<i>x</i>, et non 7<i>x</i>.'],
+  moins:['Le signe moins change tous les signes','Un signe − devant une parenthèse change le signe de <b>chaque</b> terme : −(<i>a</i> − <i>b</i>) = −<i>a</i> + <i>b</i>, et non −<i>a</i> − <i>b</i>. De même, −2(<i>x</i> − 4) = −2<i>x</i> + 8.'],
+  kab:['Le facteur multiplie chaque terme','<i>k</i>(<i>a</i> + <i>b</i>) = <i>ka</i> + <i>kb</i> : le facteur multiplie le premier terme <b>et</b> le second. 3(<i>x</i> + 4) = 3<i>x</i> + 12, et non 3<i>x</i> + 4.'],
+  oubli:['Il manque un produit','En double distributivité, chaque terme de la première parenthèse multiplie chaque terme de la seconde : (<i>a</i> + <i>b</i>)(<i>c</i> + <i>d</i>) = <i>ac</i> + <i>ad</i> + <i>bc</i> + <i>bd</i>. Il faut quatre produits.'],
+  carre:['(<i>a</i> + <i>b</i>)² n\'est pas <i>a</i>² + <i>b</i>²','(<i>a</i> + <i>b</i>)² = (<i>a</i> + <i>b</i>)(<i>a</i> + <i>b</i>) = <i>a</i>² + 2<i>ab</i> + <i>b</i>² : pense au double produit. De même (<i>a</i> − <i>b</i>)² = <i>a</i>² − 2<i>ab</i> + <i>b</i>².'],
+  double:['Le terme du milieu est le double produit','Dans (<i>a</i> + <i>b</i>)² = <i>a</i>² + 2<i>ab</i> + <i>b</i>², le terme du milieu vaut 2<i>ab</i> : il vient de <i>ab</i> + <i>ba</i>.'],
+  conj:['(<i>a</i> + <i>b</i>)(<i>a</i> − <i>b</i>) = <i>a</i>² − <i>b</i>²','En développant : <i>a</i>² − <i>ab</i> + <i>ab</i> − <i>b</i>² = <i>a</i>² − <i>b</i>². Le carré de <i>b</i> est soustrait.'],
+  pasdiv:['On divise chaque terme par le facteur commun','Pour factoriser <i>ka</i> + <i>kb</i>, on écrit <i>k</i>(<i>a</i> + <i>b</i>) : dans la parenthèse, chaque terme est divisé par <i>k</i>. Redéveloppe pour vérifier.'],
+  racine:['On prend le nombre dont le carré est donné','<i>x</i>² − 25 = <i>x</i>² − 5² = (<i>x</i> − 5)(<i>x</i> + 5) : dans la parenthèse, on écrit 5, pas 25.'],
+  milieu:['Le terme du milieu est le double produit','<i>x</i>² + 6<i>x</i> + 9 = <i>x</i>² + 2 × <i>x</i> × 3 + 3² = (<i>x</i> + 3)² : le nombre de la parenthèse est la moitié du coefficient du milieu.'],
+  devel:['Redéveloppe ta réponse','Une factorisation se vérifie en développant : ici, ton produit doit redonner l\'expression de départ.'],
+  tri:['Ce paquet n\'est pas de cette sorte','Chaque paquet va dans sa colonne : les termes en <i>x</i> avec les <i>x</i>, les nombres avec les nombres. On ne mélange jamais les deux : 3<i>x</i> + 2 ne fait pas 5<i>x</i>.']
+};
+const maki=m=>window.SigmaKit?`<span class="fbm" aria-hidden="true">${SigmaKit.maki(m)}</span>`:'';
+const getBest=i=>{try{return localStorage.getItem('asl-best-'+i)}catch(e){return null}};
+const setBest=(i,v)=>{try{const b=+getBest(i)||0;if(v>b)localStorage.setItem('asl-best-'+i,v)}catch(e){}};
+function view(v){for(const x of ['lvl','run','end'])$('v-'+x).hidden=x!==v}
+function renderLevels(){
+  $('lvls').innerHTML=LV.map((l,i)=>{const b=getBest(i+1);
+    return `<button type="button" class="lvl" data-l="${i+1}"><span class="tag">Niveau ${i+1} · ${l.tag}</span><span class="lx">${l.x.replace(/x/g,'<i>x</i>')}</span><b>${l.t}</b><span class="ld">${l.d}</span><span class="best">${b?`Meilleur score : ${b} / ${N}`:''}</span></button>`}).join('');
+}
+$('lvls').addEventListener('click',e=>{const b=e.target.closest('.lvl');if(b)start(+b.dataset.l)});
+function series(lv,n){const out=[],seen=new Set();let g=0;while(out.length<n&&g++<300){const q=gen(lv);if(!seen.has(q.txt)){seen.add(q.txt);out.push(q)}}return out}
+function start(lv){ser={lv,qs:series(lv,N),i:0,res:[]};if(phone())$('t-exo').scrollIntoView({block:'start'});view('run');renderRun()}
+function dots(){$('dots').innerHTML=ser.qs.map((_,j)=>`<span class="dot ${j<ser.res.length?(ser.res[j].ok?'g':'r'):j===ser.i?'c':''}"></span>`).join('')}
+// énoncé
+function stmtH(q,u){
+  if(q.kind==='red')return`<span id="exq">${exH(q.ex)}</span>`;
+  return`<span id="exq"><span class="bl" data-i="0">${polyH(q.given)}</span></span> <span class="op">=</span> ${u?factW_(q,u,true):factTpl(q)}`;
+}
+// gabarit de factorisation avec cases
+function factTpl(q){const I=j=>`<input data-f="${j}" class="k1" inputmode="none" aria-label="Case ${j+1}">`;
+  if(q.tpl==='k'||q.tpl==='kx')return factW(q.k,q.tpl==='kx'?1:0,true,true)+`(<span class="u">${I(0)}<i>x</i></span> + ${I(1)})`;
+  if(q.tpl==='conj')return`(<i>x</i> ${MI} ${I(0)})(<i>x</i> + ${I(1)})`;
+  return`(<i>x</i> ${q.tpl==='sqp'?'+':MI} ${I(0)})²`;
+}
+function fields(){return[...document.querySelectorAll('#ansl input,#stmt input')]}
+function renderRun(){
+  const q=ser.qs[ser.i];locked=false;clearMarks();act=0;
+  $('run-t').textContent=`Niveau ${ser.lv} · ${LV[ser.lv-1].t}`;$('run-n').textContent=`Question ${ser.i+1} sur ${N}`;dots();
+  $('rbp').innerHTML=LV[(q.from||ser.lv)-1].r;
+  $('consigne').textContent=q.consigne;
+  $('fb').innerHTML=`<p class="wait">${q.sort?'Touche un paquet, puis la colonne où il va.':'Complète la réponse puis valide.'}</p>`;
+  $('see').disabled=true;$('see').textContent='Tester avec l\'ascenseur';$('nxt').hidden=true;q.slip=false;
+  if(q.kind==='fact'){$('stmt').innerHTML=stmtH(q);$('ansl').innerHTML='';$('stmt').classList.add('hasin')}
+  else{$('stmt').classList.remove('hasin');$('stmt').innerHTML=stmtH(q)+' <span class="op">=</span> <span class="slot">?</span>';
+    $('ansl').innerHTML=q.cols.map((k,j)=>`${j?'<span class="op">+</span>':''}<span class="u"><input data-f="${j}" class="k${k}" inputmode="none" aria-label="Coefficient de la colonne des ${KN[k]}">${k?'<i>x</i>'+(k===2?'²':''):''}</span>`).join('')}
+  for(const inp of fields()){inp.autocomplete='off';inp.addEventListener('focus',()=>{act=+inp.dataset.f;mark()});inp.addEventListener('input',()=>{clean(inp);preview()})}
+  if(q.sort){step='sort';$('sort').hidden=false;$('inarea').hidden=true;q.bin=[];selP=-1;renderSort()}
+  else{step='answer';$('sort').hidden=true;$('inarea').hidden=false}
+  mark();preview();fitAll();
+}
+function clean(inp){let v=inp.value.replace(/-/g,MI).replace(/[^0-9−]/g,'');v=v.replace(/(?!^)−/g,'');inp.value=v.slice(0,4)}
+function mark(){fields().forEach((f,j)=>f.classList.toggle('on',j===act))}
+function readF(){const fs=fields(),v=fs.map(f=>f.value.trim());
+  if(v.some(s=>s===MI))return null;
+  const q=ser.qs[ser.i];
+  if(q.kind==='fact'){if(v.some(s=>s===''))return null;return v.map(s=>parseInt(s.replace(MI,'-'),10))}
+  if(v.every(s=>s===''))return null;
+  const P=Z();q.cols.forEach((k,j)=>{P[k]=v[j]===''?0:parseInt(v[j].replace(MI,'-'),10)});return P}
+function preview(){
+  const q=ser&&ser.qs[ser.i];if(!q)return;
+  if(q.kind==='fact'){$('prev').innerHTML='Touche une case, puis le pavé.';return}
+  const P=readF();$('prev').innerHTML=P?`Ta réponse s'écrit : <b>${polyH(P)}</b>`:'Touche une case, puis le pavé. Une case vide compte pour 0.';
+}
+// tri des paquets (niveau 1)
+let selP=-1;
+function renderSort(){
+  const q=ser.qs[ser.i];
+  $('pqs').innerHTML=q.ex.map((b,i)=>`<button type="button" class="pq k${b.k}${q.bin.includes(i)?' gone':''}${i===selP?' sel':''}" data-p="${i}" aria-pressed="${i===selP}" ${q.bin.includes(i)?'disabled':''}>${mt(b.c,b.k,true,false).replace(/^(?!−)/,'+').replace(/x/g,'<i>x</i>')}</button>`).join('');
+  $('bins').innerHTML=[1,0].map(k=>`<button type="button" class="col k${k}" data-k="${k}"><span class="ch">${k?'Colonne des <i>x</i>':'Colonne des nombres'}</span><span class="cl">${q.bin.filter(i=>q.ex[i].k===k).map(i=>`<span class="${KC[k]}">${mt(q.ex[i].c,k,true,false).replace(/x/g,'<i>x</i>')}</span>`).join('')}</span></button>`).join('');
+}
+$('pqs').addEventListener('click',e=>{const b=e.target.closest('.pq');if(!b||locked)return;selP=+b.dataset.p;renderSort();$('pqs').querySelector(`[data-p="${selP}"]`).focus()});
+$('bins').addEventListener('click',e=>{const b=e.target.closest('.col');if(!b||locked||step!=='sort')return;const q=ser.qs[ser.i];
+  if(selP<0){$('fb').innerHTML='<p class="wait">Touche d\'abord un paquet.</p>';return}
+  const k=+b.dataset.k,pq=q.ex[selP];
+  if(pq.k!==k){q.slip=true;buzz();const e=ERR.tri;
+    $('fb').innerHTML=`${maki('pense')}<p class="errt">${e[0]}</p><p>Le paquet ${mt(pq.c,pq.k,true,true)} est ${pq.k?'un paquet en <i>x</i>':'un nombre'} : il va dans la colonne des ${pq.k?'<i>x</i>':'nombres'}. ${e[1]}</p>`;
+    if(window.SigmaKit&&SigmaKit.encourage)SigmaKit.encourage(false,{after:$('fb').querySelector('.errt'),hint:'conseil'});return}
+  q.bin.push(selP);selP=-1;if(soundOn)tone(880,.18,.06,'sine');
+  if(q.bin.length===q.ex.length){step='answer';renderSort();$('inarea').hidden=false;
+    $('fb').innerHTML='<p class="wait">Bien rangé ! Additionne chaque colonne, puis écris la forme réduite.</p>';fields()[0].focus()}
+  else{renderSort();const nx=$('pqs').querySelector('.pq:not(.gone)');if(nx)nx.focus();
+    if(!q.slip)$('fb').innerHTML='<p class="wait">Touche un paquet, puis la colonne où il va.</p>'}
+});
+const PAD=['7','8','9','⌫','4','5','6','−','1','2','3','C','0','→','OK'];
+$('pad').innerHTML=PAD.map(x=>`<button type="button" data-k="${x}" class="${x==='OK'?'val':''}" aria-label="${x==='⌫'?'Effacer':x==='C'?'Effacer la case':x==='→'?'Case suivante':x==='−'?'Signe moins':x==='OK'?'Valider':x}">${x==='OK'?'Valider':x}</button>`).join('');
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||locked)return;const x=b.dataset.k,fs=fields(),inp=fs[act];if(!inp)return;
+  if(x==='OK')return answer();
+  if(x==='→'){act=(act+1)%fs.length;mark();return}
+  if(x==='⌫')inp.value=inp.value.slice(0,-1);else if(x==='C')inp.value='';
+  else if(x==='−')inp.value=inp.value.startsWith(MI)?inp.value.slice(1):MI+inp.value;else inp.value+=x;
+  clean(inp);preview()});
+$('f-ans').addEventListener('submit',e=>{e.preventDefault();answer()});
+$('stmt').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();answer()}});
+function given(q,P,u){return q.kind==='fact'?factW_(q,u,true):polyH(P)}
+function corr(q){
+  if(q.kind==='fact'){const u=q.ans,X='<i>x</i>';let h;
+    if(q.tpl==='k'||q.tpl==='kx'){const f=factW(q.k,q.tpl==='kx'?1:0,true,true),ts=[[u[0],q.tpl==='kx'?2:1],[u[1],q.tpl==='kx'?1:0]];
+      h=`<div class="eq-s">${polyH(q.given)} = ${termsOf(q.given).map(([c,k],j)=>(j?(c<0?' '+MI+' ':' + '):(c<0?MI:''))+f+' × '+mt(Math.abs(ts[j][0]),ts[j][1]-(q.tpl==='kx'?1:0),true,true)).join('')} = ${factW_(q,u,true)}</div>`}
+    else if(q.tpl==='conj')h=`<div class="eq-s">${polyH(q.given)} = ${X}² ${MI} ${u[0]}² = ${factW_(q,u,true)}</div>`;
+    else h=`<div class="eq-s">${polyH(q.given)} = ${X}² ${q.tpl==='sqp'?'+':MI} 2 × ${X} × ${u[0]} + ${u[0]}² = ${factW_(q,u,true)}</div>`;
+    return h+`<p class="rule">Vérification : en développant ${factW_(q,u,true)}, on retrouve ${polyH(q.given)}.</p>`}
+  const xs=q.ex.flatMap(blocX),simple=q.ex.every(b=>b.t==='t');
+  let h='';
+  if(!simple)h+=`<div class="eq-s">${exH(q.ex)} = ${xs.map(([c,k],j)=>mt(c,k,j===0,true)).join('')}</div>`;
+  const ks=[2,1,0].filter(k=>xs.some(t=>t[1]===k));
+  h+=`<div class="cols">${colsH(xs,q.P,ks)}</div>`;
+  h+=`<div class="eq-s">${exH(q.ex)} = <b>${polyH(q.P)}</b></div>`;
+  return h;
+}
+function answer(){
+  if(locked||!ser||step!=='answer')return;const q=ser.qs[ser.i];
+  const r=readF();if(!r){$('fb').innerHTML=`<p class="wait">${q.kind==='fact'?'Complète toutes les cases.':'Écris au moins un coefficient (une case vide compte pour 0).'}</p>`;return}
+  let ok,eid=null,P;
+  if(q.kind==='fact'){P=factPoly(q,r);ok=peq(P,q.given);if(!ok)eid=factE(q,r)}
+  else{P=r;ok=peq(P,q.P);if(!ok){const e=q.errs.find(e=>peq(e.P,P));eid=e?e.id:null}}
+  ok=ok&&!q.slip;const right=q.kind==='fact'?peq(P,q.given):peq(P,q.P);
+  locked=true;step='done';ser.res.push({q,P,u:r,ok,eid});dots();setTimeout(()=>{const v=$('fb').querySelector('.verdict');if(v&&window.SigmaKit&&SigmaKit.encourage)SigmaKit.encourage(right,{after:v,hint:'correction'})},0);
+  if(q.kind==='fact')$('stmt').innerHTML=stmtH(q,r);
+  else{const sl=$('stmt').querySelector('.slot');sl.innerHTML=polyH(P);sl.className='slot '+(right?'okv':'kov')}
+  const e=eid&&ERR[eid];
+  $('fb').innerHTML=right?`<p class="verdict ok">${pick(['Bravo !','Exact !','Parfait !','Très bien !'])}</p>${q.slip?'<p>La forme réduite est juste. Au prochain tri, chaque paquet du premier coup !</p>':''}${corr(q)}`
+    :`${maki('pense')}<p class="verdict ko">Pas tout à fait…</p>${e?`<p class="errt">${e[0]}</p><p>${e[1]}</p>`:''}<p>Tu as répondu ${given(q,P,r)}. La bonne réponse :</p>${corr(q)}`;
+  $('see').disabled=false;$('see').textContent=right?`Tester avec l'ascenseur (x = ${plain(q.xt)})`:'Voir le contre-exemple avec l\'ascenseur';
+  if(!right)buzz();
+  $('nxt').hidden=false;$('nxt').textContent=ser.i===N-1?'Voir le bilan →':'Question suivante →';fitAll();
+  if(!phone())$('nxt').focus();
+}
+// test d'une question (rangée r du bilan, ou question en cours)
+async function testQ(q,res,root,out){
+  const right=!res||(q.kind==='fact'?peq(res.P,q.given):peq(res.P,q.P));
+  const A=x=>q.kind==='fact'?tripP(q.given,x):tripEx(q.ex,x);
+  const B=x=>right?(q.kind==='fact'?tripFact(q,q.ans,x):tripP(q.P,x)):(q.kind==='fact'?tripFact(q,res.u,x):tripP(res.P,x));
+  const x=right?q.xt:chooseX(A,B,true);
+  const box=document.createElement('div');box.className='trip';if(out){const o=out.querySelector('.trip');if(o)o.remove();out.appendChild(box)}
+  if(x==null){const fa=v=>floors(A(v)).pop(),fb=v=>floors(B(v)).pop(),y=[1,-1,2,-2,3,-3].find(v=>fa(v)!==fb(v))??1;
+    box.innerHTML=right?`<span>Avec ces nombres, la cabine sortirait de l'immeuble : on compare par le calcul. Pour <i>x</i> = ${plain(y)} : ${plain(fa(y))} des deux côtés.</span>`
+      :`<span>Avec ces nombres, la cabine sortirait de l'immeuble : on compare par le calcul. Pour <i>x</i> = ${plain(y)} : <span class="diff">${plain(fa(y))} d'un côté, ${plain(fb(y))} de l'autre</span>. Ce contre-exemple le montre : ta réponse et l'expression de départ ne donnent pas la même valeur.</span>`;return}
+  const [a,b]=await compare(A(x),B(x),x,root,LBS.dep,right?LBS.red:LBS.rep,out);
+  box.innerHTML=a===b?`<span class="same">Même étage (${sgn(a)}) pour <i>x</i> = ${plain(x)}.</span> <span>Un seul essai ne prouve pas l'égalité, mais il aurait démasqué une erreur. Ici, le calcul du cours garantit l'égalité pour toutes les valeurs de <i>x</i>.</span>`
+    :`<span class="diff">Étages différents (${sgn(a)} et ${sgn(b)}) pour <i>x</i> = ${plain(x)}.</span> <span>Ce contre-exemple le montre : ta réponse et l'expression de départ ne donnent pas la même valeur.</span>`;
+  backTo(out);
+}
+$('see').onclick=()=>{const q=ser.qs[ser.i],r=ser.res[ser.i];run(()=>testQ(q,r,$('exq'),$('fb')))};
+$('nxt').onclick=()=>{ser.i++;if(ser.i>=N)renderEnd();else{renderRun();if(phone())$('v-run').scrollIntoView({block:'start'})}};
+$('quit').onclick=()=>{renderLevels();view('lvl');clearMarks()};
+function renderEnd(){
+  view('end');clearMarks();const sc=ser.res.filter(r=>r.ok).length;setBest(ser.lv,sc);
+  $('end-s').innerHTML=`${sc}<small> / ${N}</small>`;
+  $('end-m').textContent=sc===N?'Sans faute, bravo !':sc>=6?'Excellent travail !':sc>=4?'Bien, encore un petit effort.':'Ça vient : on recommence avec l\'ascenseur ?';
+  $('end-l').textContent=`Niveau ${ser.lv} : ${LV[ser.lv-1].t}`;
+  $('end-t').innerHTML=ser.res.map((r,j)=>`<tr data-j="${j}"><td>${j+1}</td><td>${r.q.kind==='fact'?polyH(r.q.given):exH(r.q.ex)}</td><td class="${r.ok?'ok-c':'ko-c'}">${given(r.q,r.P,r.u)}</td><td>${r.q.kind==='fact'?factW_(r.q,r.q.ans,true):polyH(r.q.P)}</td><td class="${r.ok?'ok-c':'ko-c'}">${r.ok?'✓':'✗'}</td></tr>`).join('');
+  if(window.SigmaKit)SigmaKit.levelComplete({level:ser.lv,score:sc,total:N}).then(v=>{
+    if(v==='next'&&ser.lv<10)start(ser.lv+1);else if(v==='replay')start(ser.lv)});
+}
+$('end-t').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;const r=ser.res[+tr.dataset.j];run(()=>testQ(r.q,null,tr,null))});
+$('again').onclick=()=>start(ser.lv);
+$('back').onclick=()=>{renderLevels();view('lvl')};
+
+/* ================= AU TABLEAU ================= */
+let tb={lv:10,qs:[],rev:false,on:-1};
+$('tb-l').innerHTML=LV.map((l,i)=>`<button type="button" data-l="${i+1}">${l.t}</button>`).join('');
+$('tb-l').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!busy){tb.lv=+b.dataset.l;newBoard()}});
+function newBoard(){tb.qs=series(tb.lv,8);tb.rev=false;tb.on=-1;drawBoard()}
+function drawBoard(){
+  for(const b of $('tb-l').children)b.classList.toggle('on',+b.dataset.l===tb.lv);
+  $('tb-r').textContent=tb.rev?'Masquer les réponses':'Afficher les réponses';
+  $('tb-g').innerHTML=tb.qs.map((q,j)=>`<button type="button" class="tcard${j===tb.on?' on':''}" data-j="${j}"><span class="tl">${'abcdefgh'[j]})</span><span>${q.kind==='fact'?polyH(q.given):exH(q.ex)} = ${tb.rev?`<span class="slot rv">${q.kind==='fact'?factW_(q,q.ans,true):polyH(q.P)}</span>`:'<span class="slot">…</span>'}</span></button>`).join('');
+}
+$('tb-r').onclick=()=>{tb.rev=!tb.rev;drawBoard()};
+$('tb-n').onclick=()=>{if(!busy)newBoard()};
+$('tb-g').addEventListener('click',e=>{const c=e.target.closest('.tcard');if(!c||busy)return;tb.on=+c.dataset.j;drawBoard();
+  const card=$('tb-g').children[tb.on];run(()=>testQ(tb.qs[tb.on],null,card,null))});
+
+/* ================= ajustement de la taille des calculs ================= */
+function fit(el){el.style.fontSize='';if(!el.clientWidth||el.classList.contains('hasin'))return;let fs=parseFloat(getComputedStyle(el).fontSize);
+  while(el.scrollWidth>el.clientWidth+1&&fs>15){fs*=.93;el.style.fontSize=fs+'px'}}
+let fitQ=0;
+function fitAll(){cancelAnimationFrame(fitQ);fitQ=requestAnimationFrame(()=>document.querySelectorAll('.stmt,.tcard,.eq-s,.bad').forEach(fit))}
+addEventListener('resize',fitAll);
+
+/* ================= onglets ================= */
+for(const b of document.querySelectorAll('[data-tab]'))
+  b.addEventListener('click',()=>{if(busy)return;
+    for(const o of document.querySelectorAll('[data-tab]')){const on=o===b;o.setAttribute('aria-selected',on);$('t-'+o.dataset.tab).hidden=!on}
+    clearMarks();if(b.dataset.tab==='tableau'&&!tb.qs.length)newBoard();fitAll()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('#ansl input')){e.preventDefault();answer()}});
+
+/* ================= constructeur de paquets : boutons − et + du coefficient et de x (29/11) ================= */
+for(const st of document.querySelectorAll('#t-paquets [data-step]'))for(const b of st.querySelectorAll('button'))
+  b.addEventListener('click',()=>{if(busy)return;const d=+b.dataset.d;
+    if(st.dataset.step==='pc'){let v=pc+d;if(v===0)v+=d;if(v>=-9&&v<=9)pc=v}else sx=clamp(sx+d,-5,5);
+    $('sb-res').innerHTML='';clearMarks();renderSB()});
+
+/* ================= CLAVIER : en complément de la souris et du doigt (29/11) =================
+   Les touches n'agissent que si le jeu a le focus (clic dans le jeu ou Tab jusqu'à l'immeuble),
+   jamais quand un champ de saisie a le focus ni quand une fenêtre du kit (épreuve, bilan) est ouverte. */
+{
+const zone=document.querySelector('main.app'),side=document.querySelector('.side'),kbh=$('kbh');
+zone.tabIndex=-1;side.tabIndex=0;side.setAttribute('role','group');
+side.setAttribute('aria-label','Immeuble : avec le clavier, les flèches pilotent le jeu (aide sous les onglets)');
+$('v-run').tabIndex=-1;
+let engaged=false;
+const kbOn=()=>document.body.classList.contains('kbuse');
+const ovOpen=()=>!!document.querySelector('.sk-ov');
+document.addEventListener('pointerdown',e=>{document.body.classList.remove('kbuse');
+  const t=e.target;if(t.closest&&t.closest('.sk-ov'))return;engaged=!!(t.closest&&t.closest('main.app'))},true);
+document.addEventListener('focusin',e=>{const t=e.target;if(t.closest&&t.closest('.sk-ov'))return;engaged=zone.contains(t);help()});
+const typing=el=>!!el&&!!el.matches&&el.matches('input,textarea,select,[contenteditable]:not([contenteditable="false"])');
+const vis=el=>!!el&&el.offsetParent!==null&&!el.disabled;
+const tabNow=()=>{const b=document.querySelector('[data-tab][aria-selected="true"]');return b?b.dataset.tab:'paquets'};
+const exoView=()=>['lvl','run','end'].find(v=>!$('v-'+v).hidden);
+const fwd=k=>k==='ArrowRight'||k==='ArrowDown';
+function rove(box,d,sel='button'){const it=[...box.querySelectorAll(sel)].filter(vis);if(!it.length)return false;
+  const i=it.indexOf(document.activeElement),j=i<0?(d>0?0:it.length-1):(i+d+it.length)%it.length;it[j].focus();return true}
+const stepBtn=(name,d)=>$('t-paquets').querySelector(`[data-step="${name}"] button[data-d="${d}"]`);
+function target(){const t=tabNow();
+  if(t==='exo'){const v=exoView();if(v==='run')return $('v-run');if(v==='lvl')return $('lvls').querySelector('.lvl');if(v==='end')return $('again')}
+  if(t==='pieges')return $('pg-l').querySelector('button.on')||side;
+  return side}
+function refocus(){if(ovOpen())return;const a=document.activeElement;if(a&&a!==document.body&&zone.contains(a)&&vis(a))return;
+  const f=target();if(f)f.focus({preventScroll:!(f.id==='v-run')})}
+const later=()=>{if(kbOn())setTimeout(()=>{if(engaged)refocus();help()},30)};
+$('nxt').addEventListener('click',later);$('again').addEventListener('click',later);$('back').addEventListener('click',later);
+new MutationObserver(()=>{if(!ovOpen()&&kbOn()&&engaged)setTimeout(()=>{refocus();help()},150)}).observe(document.body,{childList:true});
+// petite aide, adaptée à l'écran en cours (masquée sur téléphone)
+const kb=s=>`<kbd>${s}</kbd>`;
+const UD=kb('↑')+' '+kb('↓'),LR=kb('←')+' '+kb('→'),AR=LR+' '+UD;
+function helpTxt(){const t=tabNow();
+  if(t==='paquets')return`${UD} coefficient du paquet · ${LR} sorte (<i>x</i>, <i>x</i>², nombre) · ${kb('Entrée')} ajouter le paquet · ${kb('⌫')} ou ${kb('Échap')} retirer le dernier · ${kb('Maj')} + ${UD} valeur de <i>x</i> · ${kb('L')} lancer l'ascenseur`;
+  if(t==='pieges')return`${LR} choisir un piège · ${kb('Entrée')} le démasquer avec l'ascenseur`;
+  if(t==='tableau')return`${AR} choisir un calcul · ${kb('Entrée')} le tester · ${kb('R')} réponses · ${kb('N')} nouvelle série`;
+  if(t==='exo'){const v=exoView();
+    if(v==='lvl')return`${AR} choisir un niveau · ${kb('Entrée')} commencer · ${kb('1')} à ${kb('9')} niveau direct, ${kb('0')} niveau 10`;
+    if(v==='end')return`${kb('Entrée')} refaire une série · ${kb('Échap')} changer de niveau`;
+    if(step==='sort')return`${LR} choisir un paquet · ${kb('X')} colonne des <i>x</i> · ${kb('N')} colonne des nombres`;
+    if(step==='done')return`${kb('Entrée')} question suivante · ${kb('V')} tester avec l'ascenseur`;
+    return`chiffres et ${kb('−')} écrire dans la case · ${LR} ou ${kb('Tab')} changer de case · ${UD} plus ou moins 1 · ${kb('⌫')} effacer · ${kb('Échap')} vider la case · ${kb('Entrée')} valider`}
+  return''}
+let hq=0;function help(){cancelAnimationFrame(hq);hq=requestAnimationFrame(()=>{const h=helpTxt();kbh.innerHTML=h?'Clavier : '+h:''})}
+document.addEventListener('click',help);
+// case active de la réponse
+function fieldKey(k){const fs=fields(),inp=fs[act];if(!inp)return false;
+  if(/^[0-9]$/.test(k))inp.value+=k;
+  else if(k==='-'||k==='−')inp.value=inp.value.startsWith(MI)?inp.value.slice(1):MI+inp.value;
+  else if(k==='Backspace')inp.value=inp.value.slice(0,-1);
+  else if(k==='Escape')inp.value='';
+  else if(k==='ArrowUp'||k==='ArrowDown'){const s=inp.value.replace(MI,'-');let n=/^-?\d+$/.test(s)?parseInt(s,10):0;
+    n+=k==='ArrowUp'?1:-1;inp.value=n<0?MI+(-n):String(n)}
+  else if(k==='ArrowLeft'||k==='ArrowRight'){act=(act+(k==='ArrowRight'?1:-1)+fs.length)%fs.length;mark();return true}
+  else return false;
+  clean(inp);preview();return true}
+function act_(e,a){
+  const k=e.key,t=tabNow();
+  // barre d'onglets : ← → passent d'un onglet à l'autre
+  if(a&&a.matches&&a.matches('[role="tab"]')&&(k==='ArrowLeft'||k==='ArrowRight')){
+    if(busy)return true;
+    const tabs=[...document.querySelectorAll('[role="tab"]')],j=(tabs.indexOf(a)+(k==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+    tabs[j].focus();tabs[j].click();return true}
+  // Entrée et Espace sur un bouton : activation normale (sauf pavé du jeu, liste des pièges, réglages du constructeur)
+  const onBtn=!!a&&!!a.matches&&a.matches('button,summary,a,[role="button"]');
+  if(k===' ')return false;
+  if(k==='Enter'&&onBtn&&!a.closest('#pad,#pg-l,#t-paquets .step,#pk'))return false;
+  if(t==='paquets'){
+    if(e.shiftKey&&(k==='ArrowUp'||k==='ArrowDown')||k==='PageUp'||k==='PageDown'){stepBtn('sx',k==='ArrowUp'||k==='PageUp'?1:-1).click();return true}
+    if(e.shiftKey)return false;
+    if(k==='ArrowUp'||k==='ArrowDown'){stepBtn('pc',k==='ArrowUp'?1:-1).click();return true}
+    if(k==='ArrowLeft'||k==='ArrowRight'){const bs=[...$('pk').children],i=bs.findIndex(b=>+b.dataset.k===pk);
+      bs[(i+(k==='ArrowRight'?1:-1)+bs.length)%bs.length].click();return true}
+    if(k==='Enter'){$('sb-add').click();return true}
+    if(k==='Backspace'||k==='Escape'){$('sb-del').click();return true}
+    if(k==='l'||k==='L'){if(!$('sb-go').disabled&&!busy)$('sb-go').click();return true}
+    return false}
+  if(e.shiftKey&&k.startsWith('Arrow'))return false;
+  if(t==='pieges'){
+    if(k==='ArrowLeft'||k==='ArrowRight'){if(busy)return true;const inL=!!a&&$('pg-l').contains(a);
+      pgOn=(pgOn+(k==='ArrowRight'?1:-1)+PG.length)%PG.length;$('pg-l').children[pgOn].click();
+      if(inL)$('pg-l').children[pgOn].focus();return true}
+    if(k==='Enter'){if(!busy)$('pg-go').click();return true}
+    return false}
+  if(t==='tableau'){
+    if(k.startsWith('Arrow'))return rove($('tb-g'),fwd(k)?1:-1,'.tcard');
+    if(k==='r'||k==='R'){$('tb-r').click();return true}
+    if(k==='n'||k==='N'){$('tb-n').click();return true}
+    return false}
+  if(t==='exo'){const v=exoView();
+    if(v==='lvl'){
+      if(/^[0-9]$/.test(k)){start(k==='0'?10:+k);later();return true}
+      if(k.startsWith('Arrow'))return rove($('lvls'),fwd(k)?1:-1,'.lvl');
+      return false}
+    if(v==='end'){
+      if(k==='Enter'){$('again').click();return true}
+      if(k==='Escape'||k==='Backspace'){$('back').click();return true}
+      return false}
+    if(v==='run'&&ser){
+      if(k==='v'||k==='V'){if(!$('see').disabled&&!busy)$('see').click();return true}
+      if(step==='done'){if(k==='Enter'){$('nxt').click();return true}return false}
+      if(step==='sort'){const q=ser.qs[ser.i];
+        if(k==='ArrowLeft'||k==='ArrowRight'){const free=q.ex.map((_,i)=>i).filter(i=>!q.bin.includes(i));if(!free.length)return true;
+          const j=free.indexOf(selP),n=j<0?(k==='ArrowRight'?0:free.length-1):(j+(k==='ArrowRight'?1:-1)+free.length)%free.length;
+          $('pqs').querySelector(`[data-p="${free[n]}"]`).click();return true}
+        if(k==='x'||k==='X'||k==='n'||k==='N'){$('bins').querySelector(`[data-k="${k==='x'||k==='X'?1:0}"]`).click();return true}
+        return false}
+      if(step==='answer'){if(k==='Enter'){answer();return true}return fieldKey(k)}
+    }
+  }
+  return false;
+}
+document.addEventListener('keydown',e=>{
+  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+  document.body.classList.add('kbuse');
+  if(ovOpen())return;
+  const a=document.activeElement,inZone=!!a&&a!==document.body&&zone.contains(a);
+  if(!inZone&&!(engaged&&(!a||a===document.body)))return;
+  if(typing(a))return;
+  if(act_(e,a)){e.preventDefault();if(!inZone)refocus();help()}
+});
+help();
+window.__aslKb={get engaged(){return engaged},state:()=>({tab:tabNow(),view:exoView(),step,cur,busy,act,selP,pc,pk,sx,sb:sb.length,pgOn})};
+}
+place(0);show();say('Étage actuel','Rez-de-chaussée : le niveau zéro. Les paquets font monter ou descendre la cabine.');
+renderSB();renderPG();renderLevels();fitAll();
+// accès pour les tests et l'épreuve
+window.__asl={gen,LV,G,polyT,polyH,exT,exH,exP,errsOf,factPoly,factW_,blocP,tripEx,tripP,tripFact,floors,MIN,MAX,
+  get q(){return ser&&ser.qs[ser.i]},get res(){return ser&&ser.res},get step(){return step},get busy(){return busy},
+  state:()=>({lv:ser&&ser.lv,i:ser&&ser.i,step,busy,cur}),start};
+}
+</script>
+
+<script>window.SIGMA_MUSIC_STYLE='aventure'</script>
+<script src="/jeux/commun/sigma-music.js?v=2"></script>
+<script src="/jeux/commun/sigma-kit.js?v=3"></script>
+<script>
+/* ===== Sigma Arcade : épreuves Bronze, Argent, Or de l'ascenseur du littéral ===== */
+(function(){
+const A=window.__asl;if(!A)return;
+const MI='−';
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a};
+const X=s=>String(s).replace(/x/g,'<i>x</i>');                 // x en italique (après écriture en texte brut)
+const E=s=>`<span class="m">${X(s)}</span>`;
+const peq=(a,b)=>a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2];
+// sympy : écriture Python d'un texte brut
+const Y=s=>String(s).replace(/−/g,'-').replace(/×/g,'*').replace(/²/g,'**2').replace(/(\d)x/g,'$1*x').replace(/([\dx)])\(/g,'$1*(').replace(/\)x/g,')*x');
+function mtT(c,k,first){const a=Math.abs(c),body=k===0?String(a):(a===1?'':a)+'x'+(k===2?'²':'');return first?(c<0?MI:'')+body:(c<0?' '+MI+' ':' + ')+body}
+function perms(a){if(a.length<2)return[a];const o=[];a.forEach((t,i)=>{for(const p of perms(a.slice(0,i).concat(a.slice(i+1))))o.push([t].concat(p))});return o}
+// toutes les écritures acceptées d'un polynôme (ordre des termes libre, x² ou x^2)
+function forms(p){const ts=[2,1,0].filter(k=>p[k]).map(k=>[p[k],k]),out=new Set();
+  for(const pr of perms(ts)){const s=pr.map(([c,k],i)=>mtT(c,k,i===0)).join('');out.add(s);out.add(s.replace(/²/g,'^2'))}
+  return[...out]}
+const SH={melange:'on n\'additionne jamais des x et des nombres',signe:'le signe placé devant un terme fait partie de ce terme',
+  xx2x:'x × x = x², alors que x + x = 2x',coefs:'dans un produit, on multiplie les coefficients',moins:'un signe − devant une parenthèse change le signe de chaque terme',
+  kab:'le facteur multiplie chacun des termes de la parenthèse',oubli:'la double distributivité donne quatre produits',carre:'(a + b)² = a² + 2ab + b², et non a² + b²',
+  double:'le terme du milieu est le double produit 2ab',conj:'(a + b)(a − b) = a² − b²'};
+const RL={1:'on regroupe les termes en x entre eux et les nombres entre eux',2:'chaque terme garde son signe, puis on regroupe les termes de même sorte',3:'on multiplie les coefficients entre eux et les lettres entre elles',4:'un signe − devant une parenthèse change le signe de chaque terme, un signe + ne change rien',5:'le facteur multiplie chacun des termes de la parenthèse',6:'on développe chaque produit, puis on regroupe les termes de même sorte',7:'chaque terme de la première parenthèse multiplie chaque terme de la seconde',8:'on applique l\'identité remarquable, sans oublier le double produit'};
+const PR={1:'La forme réduite de',2:'La forme réduite de',3:'Sous forme réduite,',4:'Sans parenthèses et réduite,',5:'Le développement de',6:'Développée et réduite,',7:'Développée et réduite,',8:'Développée et réduite,',10:'Développée et réduite,'};
+function mkQ(level,prompt,right,wrongs,explain,v){
+  const seen=new Set([right]),w=[];for(const x of wrongs)if(x!=null&&!seen.has(x)){seen.add(x);w.push(x)}
+  if(w.length<2)return null;const ch=shuf([right].concat(w.slice(0,3)));
+  return{type:'qcm',level,prompt,choices:ch.map(E),answer:ch.indexOf(right),explain,v};
+}
+/* ---------- questions sur une expression à réduire ou développer ---------- */
+function redQ(lv,type){
+  for(let g=0;g<60;g++){const q=A.gen(lv);if(q.kind!=='red')continue;
+    const P=q.P,t=A.exT(q.ex),r=A.polyT(P),e0=q.errs[0];
+    const ex=`${E(t)} = ${E(r)} : ${X(RL[q.from||lv]||RL[6])}`+(e0&&SH[e0.id]?` (attention : ${X(SH[e0.id])}).`:'.');
+    if(type==='qcm'){
+      const w=q.errs.map(e=>A.polyT(e.P));
+      for(const d of [[0,-P[1],0],[2,0,0],[-2,0,0],[0,0,1]]){const Q=[P[0]+d[0],P[1]+d[1],P[2]+d[2]];if(!peq(Q,P)&&Q.some(c=>c))w.push(A.polyT(Q))}
+      const pr=lv===5?`${PR[5]} ${E(t)} est :`:lv<=2?`${PR[lv]} ${E(t)} est :`:`${PR[lv]||PR[10]} ${E(t)} est égal à :`;
+      const qq=mkQ(lv,pr,r,w,ex,{lhs:Y(t),rhs:'@'});if(qq)return qq;continue}
+    // trous
+    const b=q.ex[0];
+    if(lv===8&&q.ex.length===1&&Math.random()<.6){
+      if(b.t==='sq')return{type:'trous',level:lv,prompt:`${E(t)} = ${E(mtT(P[2],2,true))} ${P[1]<0?MI:'+'} {0}${X('x')} + {1}`,
+        blanks:[{answers:[String(Math.abs(P[1]))],size:3},{answers:[String(P[0])],size:3}],explain:ex,v:{lhs:Y(t),rhs:`${P[2]}*x**2${P[1]<0?'-':'+'}(@0)*x+(@1)`}};
+      if(b.t==='pp')return{type:'trous',level:lv,prompt:`${E(t)} = ${E(mtT(P[2],2,true))} ${MI} {0}`,
+        blanks:[{answers:[String(-P[0])],size:3}],explain:ex,v:{lhs:Y(t),rhs:`${P[2]}*x**2-(@0)`}};
+    }
+    const verb=lv<=2?'Réduire':lv===4?'Supprimer les parenthèses et réduire':lv===5?'Développer':lv===3?'Calculer et réduire':'Développer et réduire';
+    return{type:'trous',level:lv,prompt:`${verb} : ${E('A = '+t)}.<br>${E('A =')} {0}`,blanks:[{answers:forms(P),size:9}],explain:ex,v:{lhs:Y(t),rhs:'@0'}};
+  }
+  return null;
+}
+/* ---------- factoriser ---------- */
+function factQ(type){
+  let q;do{q=A.gen(9)}while(q.kind!=='fact');
+  const g=A.polyT(q.given),u=q.ans,a=u[0],b=u[1],k=q.k;
+  const F=uu=>A.factW_(q,uu,false),r=F(u);
+  const kx=q.tpl==='kx',fk=kx?(k===1?'':k)+'x':String(k),inner=(p,c)=>A.polyT(p?[c,p,0]:[c,0,0]);
+  const ex=`${E(g)} = ${E(r)}. On vérifie en développant ${E(r)} : on retrouve ${E(g)}.`;
+  const vr={k:`${k}*(@)`,kx:`${k}*x*(@)`}[q.tpl];
+  if(type==='qcm'){
+    let w=[];
+    if(q.tpl==='k'||kx){const c=[[a,b*k],[a*k,b*k],[a,-b],[b,a],[a+1,b]];
+      for(const [p,c0] of c){const Q=A.factPoly(q,[p,c0]);if(!peq(Q,q.given)&&p!==0)w.push(fk+'('+inner(p,c0)+')')}}
+    else if(q.tpl==='conj')w=[`(x ${MI} ${a*a})(x + ${a*a})`,`(x ${MI} ${a})²`,`(x + ${a})²`];
+    else{const s=q.tpl==='sqp'?'+':MI,o=q.tpl==='sqp'?MI:'+';w=[`(x ${s} ${2*a})²`,`(x ${o} ${a})²`,`(x + ${a})(x ${MI} ${a})`];if(a>1)w.unshift(`(x ${s} ${a*a})²`)}
+    return mkQ(9,`Une forme factorisée de ${E(g)} est :`,r,w,ex,{lhs:Y(g),rhs:'@'});
+  }
+  if(q.tpl==='k'||kx)return{type:'trous',level:9,prompt:`Factoriser : ${E(g)} = ${E(fk)}({0})`,blanks:[{answers:forms([b,a,0]),size:7}],explain:ex,v:{lhs:Y(g),rhs:vr}};
+  if(q.tpl==='conj')return{type:'trous',level:9,prompt:`Factoriser : ${E(g)} = (${X('x')} ${MI} {0})(${X('x')} + {1})`,blanks:[{answers:[String(a)],size:2},{answers:[String(a)],size:2}],explain:ex,v:{lhs:Y(g),rhs:'(x-(@0))*(x+(@1))'}};
+  return{type:'trous',level:9,prompt:`Factoriser : ${E(g)} = (${X('x')} ${q.tpl==='sqp'?'+':MI} {0})²`,blanks:[{answers:[String(a)],size:2}],explain:ex,v:{lhs:Y(g),rhs:`(x${q.tpl==='sqp'?'+':'-'}(@0))**2`}};
+}
+/* ---------- tester une égalité avec une valeur de x ---------- */
+function testQ(){
+  const a=ri(2,6),b=ri(1,6),same=Math.random()<.5,x=same?1:ri(2,4);
+  const L=`${a}x + ${b}`,R=`${a+b}x`,vl=a*x+b,vr=(a+b)*x;
+  const right=same?'on ne peut pas conclure : un seul essai ne prouve pas une égalité':`l'égalité est fausse : ${X('x')} = ${x} est un contre-exemple`;
+  const w=['l\'égalité est vraie pour tous les nombres '+X('x'),same?'l\'égalité est fausse pour tous les nombres '+X('x'):'on ne peut pas conclure : il faut essayer d\'autres valeurs','l\'égalité est vraie car '+E(L)+' et '+E(R)+' ont les mêmes nombres'];
+  const ch=shuf([right].concat(w));
+  return{type:'qcm',level:10,prompt:`On teste l'égalité ${E(L+' = '+R)} avec ${X('x')} = ${x} : on trouve ${vl} et ${vr}. On peut dire que :`,choices:ch,answer:ch.indexOf(right),
+    explain:same?`Pour ${X('x')} = 1 les deux membres valent ${vl}, mais pour ${X('x')} = 2 on trouve ${2*a+b} et ${2*(a+b)} : l'égalité est fausse en général. Un essai réussi ne prouve rien ; un seul contre-exemple prouve qu'une égalité est fausse.`
+      :`${vl} ≠ ${vr} : un seul contre-exemple suffit pour prouver qu'une égalité est fausse. D'ailleurs ${E(L)} ne se réduit pas : on n'additionne pas des ${X('x')} et des nombres.`,
+    v:{kind:'test',lhs:Y(L),rhs:Y(R),x,same}};
+}
+const GEN=lv=>({qcm:()=>lv===9?factQ('qcm'):lv===10&&Math.random()<.3?testQ():redQ(lv,'qcm'),trous:()=>lv===9?factQ('trous'):redQ(lv,'trous')});
+function assemble(lv){
+  const ty=shuf(['qcm','qcm','qcm','qcm','qcm','qcm','trous','trous','trous','trous']),out=[],seen=new Set();lv=shuf(lv);
+  for(let i=0;i<10;i++){let q,g=0;do{q=GEN(lv[i])[ty[i]]()}while((!q||seen.has(q.prompt))&&g++<50);seen.add(q.prompt);out.push(q)}
+  return out;
+}
+const bronze=()=>assemble([1,1,2,2,3,3,4,4,5,5]);
+const argent=()=>assemble([1,2,3,4,5,6,7,8,9,10]);
+const or=()=>assemble([4,5,6,7,8,9,10,pick([6,7]),pick([8,9]),pick([9,10])]);
+window.__aslFinals={bronze,argent,or};
+/* Typographie française : espace insécable avant « ! ? : ; » et après « (textes du jeu et du kit). */
+(function(){const R=/(^|[^\s  (])[ \t]([!?:;»])/g,L=/«[ \t]/g,SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1};
+  function fix(root){if(!root||root.nodeType!==1)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+    while((n=w.nextNode())){if(SKIP[n.parentNode.nodeName])continue;const v=n.nodeValue,t=v.replace(R,'$1 $2').replace(L,'« ');if(t!==v)n.nodeValue=t}}
+  fix(document.body);
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')fix(m.target.parentNode);else m.addedNodes.forEach(a=>fix(a.nodeType===3?a.parentNode:a))}})
+    .observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+if(window.SigmaKit)SigmaKit.init({game:'ascenseur-litteral',title:'L\'ascenseur du littéral',levels:10,
+  levelNames:A.LV.map(l=>l.t),music:'aventure',finals:{bronze,argent,or}});
+})();
+</script>
+<!-- PLATINE:debut -->
+<script>
+/* Sigma Arcade · épreuve Platine (ouverte quand l’Or est validé) : raisonnement et démonstration — ascenseur-litteral */
+(function(){'use strict';
+if(!window.SigmaKit||!SigmaKit.addFinal)return;
+{const st=document.createElement('style');st.textContent='.sk-pq .m,.sk-pt .m,.sk-fb .m{white-space:nowrap}';document.head.appendChild(st)}
+/* ===== Sigma Arcade · épreuve Platine (raisonnement et démonstration) — bibliothèque commune =====
+   Inséré par /home/claude/conf/out/platine/src/build.py entre les marqueurs PLATINE ; ne pas éditer dans le jeu. */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const nz=(a,b)=>{let v;do{v=ri(a,b)}while(v===0);return v};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const M=n=>n<0?'−'+fx(-n):fx(n);                       // nombre : −3 ; 2,5
+const P=n=>n<0?'('+M(n)+')':M(n);                      // après un signe : (−3)
+const fx=n=>{const s=String(Math.round(n*1e9)/1e9);return s.replace('.',',')};
+const AP=(v,d)=>Math.abs(v*10**d-Math.round(v*10**d))<1e-9?'=':'≈';   // « = » si la valeur arrondie est exacte
+const V=s=>`<i>${s}</i>`;
+const N=s=>`<span class="m">${s}</span>`;              // écriture insécable
+const S=n=>n<0?' − '+fx(-n):' + '+fx(n);                // terme suivant : « + 3 » ou « − 3 »
+// fraction réduite p/q (q ≠ 0) en texte : 3/4, −2/5, 2
+function F(p,q){if(q<0){p=-p;q=-q}const g=gcd(p,q)||1;p/=g;q/=g;return q===1?M(p):(p<0?'−':'')+Math.abs(p)+'/'+q}
+// monôme c·x^k dans une somme ; premier terme sans « + »
+function term(c,x,k,first){if(c===0)return'';const a=Math.abs(c),neg=c<0;
+  const body=k===0?fx(a):(a===1?'':fx(a))+x+(k===1?'':k===2?'²':k===3?'³':'^'+k);
+  return first?(neg?'−':'')+body:(neg?' − ':' + ')+body}
+// polynôme à partir de [[c,k],…] (dans l'ordre d'écriture), variable en italique
+function poly(cs,x){x=x||V('x');let s='',f=true;for(const [c,k] of cs){if(c===0)continue;s+=term(c,x,k,f);f=false}return s||'0'}
+const lin=(a,b,x)=>poly([[a,1],[b,0]],x);              // ax + b
+// sympy : nombre en écriture Python
+const Y=n=>'('+n+')';
+// leurres fractionnaires : fractions distinctes de p/q (au moins 2), complétées par (p ± 1)/q
+function LF(p,q,c){const ok=F(p,q),o=[];for(const [a,b] of c.concat([[p+1,q],[p-1,q],[p+2,q],[p,q+1]]))if(b!==0&&F(a,b)!==ok&&!o.includes(F(a,b)))o.push(F(a,b));return o.slice(0,Math.max(2,c.length))}
+// leurres numériques : valeurs distinctes de v (au moins k), complétées par v ± 1, v ± 2…
+function LN(v,c,k,ex){k=k||2;ex=ex||[];const o=[];for(const z of c.concat([v+1,v-1,v+2,v-2,v+3,v-3,v+4]))if(z!==v&&!o.includes(z)&&!ex.includes(z)&&Number.isFinite(z))o.push(z);return o.slice(0,Math.max(k,c.filter(z=>z!==v).length)).map(M)}
+const tx=s=>String(s).replace(/<[^>]+>/g,'');                 // texte brut (listes déroulantes)
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ---------- constructeurs de questions (format du kit) ---------- */
+const QK={
+  demo:o=>({type:'demo',tag:'Démonstration à compléter',title:o.title,consigne:o.consigne||'Compléter la démonstration : choisir la bonne réponse dans chaque case.',
+    prompt:o.html,blanks:o.blanks.map(b=>({ok:tx(b[0]),bad:b[1].map(tx)})),explain:o.explain,chk:o.chk||[]}),
+  ordre:o=>({type:'ordre',tag:'Étapes à remettre dans l’ordre',title:o.title,consigne:o.consigne||'Remettre les étapes du raisonnement dans l’ordre.',
+    prompt:o.prompt||'',steps:o.steps,explain:o.explain,chk:o.chk||[]}),
+  faute:o=>({type:'faute',tag:'Trouver l’étape fausse',title:o.title,consigne:o.consigne||'Ce raisonnement contient une seule étape fausse. Trouver la ligne fausse, puis expliquer pourquoi.',
+    prompt:o.prompt||'',lines:o.lines,wrong:o.wrong,reasons:[o.why].concat(o.bad),explain:o.explain,chk:o.chk||[]}),
+  vf:o=>{const c=sh(o.choices.map(x=>({t:x[0],ok:!!x[1]})));
+    return{type:'qcm',tag:'Vrai ou faux ?',title:o.title,consigne:o.consigne||'Choisir la réponse correctement justifiée.',prompt:o.prompt,
+      choices:c.map(x=>x.t),answer:c.findIndex(x=>x.ok),explain:o.explain,chk:o.chk||[]}},
+  tpj:o=>({type:'qcm',fixed:true,tag:'Toujours, parfois ou jamais ?',title:o.title,consigne:o.consigne||'Choisir la bonne réponse.',prompt:o.prompt,
+    choices:['Toujours','Parfois','Jamais'],answer:['toujours','parfois','jamais'].indexOf(o.ans),explain:o.explain,chk:o.chk||[]}),
+  prop:o=>{const c=sh([{t:o.ok,ok:1}].concat(o.bad.map(t=>({t,ok:0}))));
+    return{type:'qcm',tag:o.tag||'Quelle propriété justifie l’étape ?',title:o.title,consigne:o.consigne||'Choisir la propriété qui justifie ce passage.',prompt:o.prompt,
+      choices:c.map(x=>x.t),answer:c.findIndex(x=>x.ok),explain:o.explain,chk:o.chk||[]}}
+};
+/* ---------- tirage d'une épreuve : 10 questions, un gabarit au plus une fois ---------- */
+const PATTERN=['demo','qcm','faute','ordre','qcm','demo','faute','qcm','ordre','qcm'];
+function platine(){
+  const bag={};for(const k of ['demo','qcm','faute','ordre'])bag[k]=sh(BANK.filter(g=>g.k===k||(k==='qcm'&&['vf','tpj','prop'].includes(g.k))));
+  return PATTERN.map(k=>{const g=bag[k].pop();const q=QK[g.k](g.f());q.id=g.id;return q});
+}
+
+/* L'ascenseur du littéral — cycle 4 (réduire, distributivité, double distributivité) et 3e ch. 1 (identités remarquables,
+   factorisation). Raisonnements : pourquoi (a + b)² ≠ a² + b² (contre-exemple), −(a − b) = −a + b, double distributivité
+   démontrée à partir de la simple, a² − b² = (a − b)(a + b) ; étape fausse ; ordre des étapes (lien avec la Balance) ;
+   toujours / parfois / jamais ; un essai réussi ne prouve pas une égalité, un contre-exemple suffit à la réfuter. */
+const X=V('x'),Va=V('a'),Vb=V('b'),Vc=V('c'),Vd=V('d'),Vk=V('k');
+const E=s=>N(s);
+const pT=(cs)=>poly(cs,X);                          // polynôme en HTML, termes dans l'ordre donné
+const pS=(cs)=>cs.map(([c,k])=>`(${c})*x**${k}`).join('+')||'0';   // même polynôme pour sympy
+const BANK=[
+{id:'D1',k:'demo',f:()=>{const p=ri(1,5),q=ri(1,5);
+  return{title:`Pourquoi (${Va} + ${Vb})² n'est pas ${Va}² + ${Vb}²`,
+  html:`<ol><li>Par définition d'un carré : ${E(`(${Va} + ${Vb})² = (${Va} + ${Vb})(${Va} + ${Vb})`)}.</li>
+<li>Par double distributivité : ${E(`(${Va} + ${Vb})(${Va} + ${Vb}) = ${Va}² + ${Va}${Vb}`)} + {0} + ${Vb}².</li>
+<li>On réduit : ${E(`(${Va} + ${Vb})²`)} = ${Va}² + {1} + ${Vb}².</li>
+<li>Contre-exemple avec ${Va} = ${p} et ${Vb} = ${q} : ${E(`(${p} + ${q})²`)} = {2}, alors que ${E(`${p}² + ${q}²`)} = {3}.</li></ol>`,
+  blanks:[['ba',['b²','2b']],['2ab',['ab','b²']],[String((p+q)**2),LN((p+q)**2,[p*p+q*q,2*(p+q)])],[String(p*p+q*q),LN(p*p+q*q,[(p+q)**2,2*p+2*q].filter(v=>v!==p*p+q*q))]],
+  explain:`(${Va} + ${Vb})² = ${Va}² + 2${Va}${Vb} + ${Vb}² : le double produit 2${Va}${Vb} n'est nul que si ${Va} = 0 ou ${Vb} = 0. Avec ${Va} = ${p} et ${Vb} = ${q} : ${(p+q)**2} ≠ ${p*p+q*q}. Un seul contre-exemple suffit pour prouver que l'égalité (${Va} + ${Vb})² = ${Va}² + ${Vb}² est fausse en général.`,
+  chk:[['blank',0,'Eq(a**2+a*b+(@)+b**2,(a+b)**2)'],['blank',1,'Eq(a**2+(@)+b**2,(a+b)**2)'],['blank',2,`Eq(@,(${p}+${q})**2)`],['blank',3,`Eq(@,${p}**2+${q}**2)`],['ne',`(${p}+${q})**2`,`${p}**2+${q}**2`]]}}},
+{id:'D2',k:'demo',f:()=>{const u=ri(2,9);
+  return{title:`Un signe moins devant une parenthèse`,
+  html:`<ol><li>Pour tout nombre A, −A = (−1) × A. Donc ${E(`−(${Va} − ${Vb})`)} = ${E(`(−1) × ${Va} + (−1) × (−${Vb})`)}, par {0}.</li>
+<li>Or ${E(`(−1) × (−${Vb})`)} = {1}.</li>
+<li>Donc ${E(`−(${Va} − ${Vb})`)} = {2} : tous les signes de la parenthèse changent.</li>
+<li>Application : ${E(`−(${X} − ${u})`)} = {3}.</li></ol>`,
+  blanks:[['distributivité',['commutativité','une identité remarquable']],['b',['−b','−1']],['−a + b',['−a − b','a − b']],[`−x + ${u}`,[`−x − ${u}`,`x + ${u}`]]],
+  explain:`Le signe − devant une parenthèse, c'est multiplier par −1 : par distributivité, chaque terme est multiplié par −1, donc change de signe. ${E(`−(${X} − ${u}) = −${X} + ${u}`)}, et non ${E(`−${X} − ${u}`)}.`,
+  chk:[['blank',1,'Eq(@,(-1)*(-b))'],['blank',2,'Eq(@,-(a-b))'],['blank',3,`Eq(@,-(x-${u}))`]]}}},
+{id:'D3',k:'demo',f:()=>{const u=ri(1,6),v=ri(1,6);
+  return{title:`La double distributivité, à partir de la simple`,
+  html:`<p>On veut développer ${E(`(${Va} + ${Vb})(${Vc} + ${Vd})`)}. On pose ${E(`${Vk} = ${Va} + ${Vb}`)}.</p><ol>
+<li>Par distributivité : ${E(`${Vk}(${Vc} + ${Vd}) = ${Vk}${Vc}`)} + {0}.</li>
+<li>On remplace ${Vk} : ${E(`(${Va} + ${Vb})${Vc} + (${Va} + ${Vb})${Vd}`)} = ${E(`${Va}${Vc} + ${Vb}${Vc}`)} + {1}.</li>
+<li>Donc ${E(`(${Va} + ${Vb})(${Vc} + ${Vd})`)} est la somme de {2} produits.</li>
+<li>Application : ${E(`(${X} + ${u})(${X} + ${v})`)} = ${X}² + {3} + ${u*v}.</li></ol>`,
+  blanks:[['kd',['d','k + d']],['ad + bd',['ad','a + b + d']],['quatre',['deux','trois']],[`${u+v}x`,[u*v,u+v+1,u+v+2].filter((w,i,a)=>w!==u+v&&a.indexOf(w)===i).slice(0,2).map(w=>`${w}x`)]],
+  explain:`Chaque terme de la première parenthèse multiplie chaque terme de la seconde : ${E(`(${Va} + ${Vb})(${Vc} + ${Vd}) = ${Va}${Vc} + ${Va}${Vd} + ${Vb}${Vc} + ${Vb}${Vd}`)}. Ici : ${E(pT([[1,2],[v,1],[u,1],[u*v,0]]))} = ${E(pT([[1,2],[u+v,1],[u*v,0]]))}.`,
+  chk:[['blank',0,'Eq(k*c+(@),k*(c+d))'],['blank',1,'Eq(a*c+b*c+(@),(a+b)*(c+d))'],['blank',3,`Eq(x**2+(@)+${u*v},(x+${u})*(x+${v}))`]]}}},
+{id:'D4',k:'demo',f:()=>{const u=ri(2,9);
+  return{title:`Factoriser une différence de deux carrés`,
+  html:`<ol><li>On développe : ${E(`(${Va} − ${Vb})(${Va} + ${Vb}) = ${Va}² + ${Va}${Vb} − ${Vb}${Va} − ${Vb}²`)}.</li>
+<li>Or ${E(`${Va}${Vb} − ${Vb}${Va}`)} = {0}.</li>
+<li>Donc ${E(`(${Va} − ${Vb})(${Va} + ${Vb})`)} = {1} : lue de droite à gauche, cette égalité sert à factoriser.</li>
+<li>Application : ${E(`${X}² − ${u*u}`)} = {2}.</li></ol>`,
+  blanks:[['0',['2ab','ab']],['a² − b²',['a² + b²','(a − b)²']],[`(x − ${u})(x + ${u})`,[`(x − ${u*u})(x + ${u*u})`,`(x − ${u})²`]]],
+  explain:`${E(`${Va}² − ${Vb}² = (${Va} − ${Vb})(${Va} + ${Vb})`)}. Comme ${u*u} = ${u}², ${E(`${X}² − ${u*u} = ${X}² − ${u}² = (${X} − ${u})(${X} + ${u})`)}. On vérifie toujours une factorisation en redéveloppant.`,
+  chk:[['blank',0,'Eq(@,a*b-b*a)'],['blank',1,'Eq(@,(a-b)*(a+b))'],['blank',2,`Eq(@,x**2-${u*u})`]]}}},
+/* ---------- étape fausse ---------- */
+{id:'F1',k:'faute',f:()=>{const a=ri(2,6),b=ri(2,9),c=ri(1,5),d=ri(1,9);
+  const L=[[[a,1],[b,0],[c,1],[d,0]],[[a,1],[c,1],[b,0],[d,0]],[[a+c,1],[b+d,0]],[[a+c+b+d,1]]];
+  return{title:`Réduire une somme`,lines:L.map(cs=>'A = '+E(pT(cs))),wrong:3,
+  why:`On a additionné des ${X} et des nombres : ${E(pT([[a+c,1],[b+d,0]]))} ne se réduit pas, car ${a+c}${X} et ${b+d} ne sont pas de la même sorte.`,
+  bad:[`À la ligne 1, on n'avait pas le droit de changer l'ordre des termes.`,`À la ligne 2, ${E(pT([[a,1],[c,1]]))} vaut ${E(pT([[a*c,1]]))}.`],
+  explain:`On regroupe les termes de même sorte : ${E(pT([[a,1],[c,1]]))} = ${E(pT([[a+c,1]]))} et ${b} + ${d} = ${b+d}. La forme réduite est ${E(pT([[a+c,1],[b+d,0]]))}. Test : pour ${X} = 2, ${2*(a+c)+b+d} ≠ ${2*(a+c+b+d)}.`,
+  chk:[['seq',L.map(pS),3]]}}},
+{id:'F2',k:'faute',f:()=>{const c=ri(3,12),a=ri(2,6),b=ri(1,9);
+  const L=[`${c} − (${pT([[a,1],[-b,0]])})`,pT([[c,0],[-a,1],[-b,0]]),pT([[-a,1],[c-b,0]])];
+  return{title:`Un signe moins devant une parenthèse`,lines:L.map(s=>'A = '+E(s)),wrong:1,
+  why:`Le signe − devant la parenthèse change le signe de chaque terme : − ${b} devient + ${b}. Il fallait ${E(pT([[c,0],[-a,1],[b,0]]))}.`,
+  bad:[`À la ligne 2, ${c} − ${b} ne vaut pas ${M(c-b)}.`,`À la ligne 1, il fallait garder les parenthèses.`],
+  explain:`${E(`${c} − (${pT([[a,1],[-b,0]])})`)} = ${E(pT([[c,0],[-a,1],[b,0]]))} = ${E(pT([[-a,1],[c+b,0]]))}.`,
+  chk:[['seq',[`${c}-((${a})*x-${b})`,`${c}-${a}*x-${b}`,`-${a}*x+${c-b}`],1]]}}},
+{id:'F3',k:'faute',f:()=>{const k=ri(2,6),a=ri(1,4),b=ri(1,9),m=ri(1,9);
+  const L=[`${k}(${pT([[a,1],[b,0]])}) + ${m}`,pT([[k*a,1],[b,0],[m,0]]),pT([[k*a,1],[b+m,0]])];
+  return{title:`La distributivité`,lines:L.map(s=>'A = '+E(s)),wrong:1,
+  why:`Le facteur ${k} multiplie les deux termes de la parenthèse : ${E(`${k}(${pT([[a,1],[b,0]])})`)} = ${E(pT([[k*a,1],[k*b,0]]))}, et non ${E(pT([[k*a,1],[b,0]]))}.`,
+  bad:[`À la ligne 2, ${b} + ${m} ne vaut pas ${b+m}.`,`À la ligne 1, il fallait multiplier ${m} par ${k}.`],
+  explain:`${E(`${k}(${pT([[a,1],[b,0]])}) + ${m}`)} = ${E(pT([[k*a,1],[k*b,0],[m,0]]))} = ${E(pT([[k*a,1],[k*b+m,0]]))}.`,
+  chk:[['seq',[`${k}*(${a}*x+${b})+${m}`,`${k*a}*x+${b}+${m}`,`${k*a}*x+${b+m}`],1]]}}},
+{id:'F4',k:'faute',f:()=>{const u=ri(1,7),s=pick([1,-1]);
+  const L=[`(${pT([[1,1],[s*u,0]])})²`,`(${pT([[1,1],[s*u,0]])})(${pT([[1,1],[s*u,0]])})`,pT([[1,2],[u*u,0]])];
+  return{title:`Le carré d'une somme`,lines:L.map(t=>'A = '+E(t)),wrong:2,
+  why:`Il manque le double produit : ${E(L[1])} = ${E(pT([[1,2],[2*s*u,1],[u*u,0]]))}.`,
+  bad:[`À la ligne 1, un carré ne s'écrit pas comme un produit.`,`À la ligne 2, il fallait écrire ${E(pT([[1,2],[-u*u,0]]))}.`],
+  explain:`(${Va} ${s>0?'+':'−'} ${Vb})² = ${Va}² ${s>0?'+':'−'} 2${Va}${Vb} + ${Vb}². Ici ${E(L[0])} = ${E(pT([[1,2],[2*s*u,1],[u*u,0]]))}. Contre-exemple pour ${X} = 1 : ${(1+s*u)**2} ≠ ${1+u*u}.`,
+  chk:[['seq',[`(x+(${s*u}))**2`,`(x+(${s*u}))*(x+(${s*u}))`,`x**2+${u*u}`],2]]}}},
+{id:'F5',k:'faute',f:()=>{const u=ri(1,6),v=ri(1,6);
+  const L=[`(${pT([[1,1],[u,0]])})(${pT([[1,1],[v,0]])})`,pT([[1,2],[u*v,0]])];
+  const L2=[L[0],pT([[1,2],[v,1],[u,1],[u*v,0]]),pT([[1,2],[u+v,1],[u*v,0]]),pT([[1,2],[u+v+u*v,1]])];
+  const one=Math.random()<.5;
+  return one?{title:`Double distributivité`,lines:L.map(t=>'A = '+E(t)),wrong:1,
+  why:`Il manque deux produits : ${X} × ${v} et ${u} × ${X}. La double distributivité donne quatre produits.`,
+  bad:[`${X} × ${X} vaut 2${X}, pas ${X}².`,`${u} × ${v} vaut ${u+v}.`],
+  explain:`${E(L[0])} = ${E(pT([[1,2],[v,1],[u,1],[u*v,0]]))} = ${E(pT([[1,2],[u+v,1],[u*v,0]]))}.`,
+  chk:[['seq',[`(x+${u})*(x+${v})`,`x**2+${u*v}`],1]]}
+  :{title:`Double distributivité, puis réduction`,lines:L2.map(t=>'A = '+E(t)),wrong:3,
+  why:`${E(pT([[u+v,1],[u*v,0]]))} ne se réduit pas : on n'additionne pas des ${X} et des nombres.`,
+  bad:[`À la ligne 1, il manque un produit.`,`À la ligne 2, ${E(pT([[v,1],[u,1]]))} vaut ${E(pT([[u*v,1]]))}.`],
+  explain:`${E(L[0])} = ${E(L2[1])} = ${E(L2[2])}, forme réduite.`,
+  chk:[['seq',[`(x+${u})*(x+${v})`,`x**2+${v}*x+${u}*x+${u*v}`,`x**2+${u+v}*x+${u*v}`,`x**2+${u+v+u*v}*x`],3]]}}},
+{id:'F6',k:'faute',f:()=>{const c=ri(2,6);
+  const L=[`${X} × ${X} + ${c}${X}`,pT([[2,1],[c,1]]),pT([[2+c,1]])];
+  return{title:`Un produit de ${X} par ${X}`,lines:L.map(t=>'A = '+E(t)),wrong:1,
+  why:`${X} × ${X} = ${X}², et non 2${X} (c'est ${X} + ${X} qui vaut 2${X}).`,
+  bad:[`À la ligne 2, ${E(pT([[2,1],[c,1]]))} vaut ${E(pT([[2*c,1]]))}.`,`À la ligne 1, il fallait écrire ${E(pT([[1,2],[c,2]]))}.`],
+  explain:`${E(L[0])} = ${E(pT([[1,2],[c,1]]))}, qui ne se réduit pas : ${X}² et ${X} ne sont pas de la même sorte. Pour ${X} = 3 : ${9+3*c} ≠ ${3*(2+c)}.`,
+  chk:[['seq',[`x*x+${c}*x`,`2*x+${c}*x`,`${2+c}*x`],1]]}}},
+/* ---------- étapes dans l'ordre ---------- */
+{id:'O1',k:'ordre',f:()=>{const k=ri(2,5),u=ri(1,6),v=ri(1,9);
+  const s=[`A = ${E(`${k}(${X} + ${u}) − (${X} − ${v})`)}`,`On développe : A = ${E(pT([[k,1],[k*u,0],[-1,1],[v,0]]))}`,
+    `On regroupe les termes de même sorte : A = ${E(pT([[k,1],[-1,1],[k*u,0],[v,0]]))}`,`On réduit : A = ${E(pT([[k-1,1],[k*u+v,0]]))}`];
+  return{title:`Développer et réduire`,steps:s,
+  explain:`D'abord développer (distributivité, signe − devant la parenthèse), puis regrouper les termes en ${X} et les nombres, enfin réduire chaque colonne.`,
+  chk:[['chain',[`${k}*(x+${u})-(x-${v})`,`${k}*x+${k*u}-x+${v}`,`${k}*x-x+${k*u}+${v}`,`${k-1}*x+${k*u+v}`]]]}}},
+{id:'O2',k:'ordre',f:()=>{let a,c,b,d,e,s;do{c=ri(1,4);a=c+ri(1,4);b=ri(1,9);d=ri(1,9);s=nz(-5,6);e=(a-c)*s+b+d}while(e===0);
+  const k=a-c,lhs=pT([[a,1],[b,0],[-c,1],[d,0]]);
+  return{title:`Réduire avant de résoudre (comme avec la Balance)`,
+  steps:[`${E(lhs)} = ${M(e)}`,`On réduit le premier membre : ${E(pT([[k,1],[b+d,0]]))} = ${M(e)}`,`On soustrait ${b+d} aux deux membres : ${E(pT([[k,1]]))} = ${M(e-b-d)}`,
+    k===1?`On lit la solution : ${X} = ${M(s)}`:`On divise les deux membres par ${k} : ${X} = ${M(s)}`,`L'équation a une seule solution : ${M(s)}.`],
+  explain:`Avant d'utiliser la Balance, on réduit chaque membre : ${E(lhs)} = ${E(pT([[k,1],[b+d,0]]))}. Ensuite on isole ${X}.`,
+  chk:[['sol',`Eq(${a}*x+${b}-${c}*x+${d},${e})`,'x',`FiniteSet(${s})`],['sol',`Eq(${k}*x+${b+d},${e})`,'x',`FiniteSet(${s})`],['sol',`Eq(${k}*x,${e-b-d})`,'x',`FiniteSet(${s})`]]}}},
+{id:'O3',k:'ordre',f:()=>{const u=ri(2,6);
+  return{title:`Prouver qu'une égalité est fausse`,prompt:`On veut prouver que l'égalité ${E(`(${X} + ${u})² = ${X}² + ${u*u}`)} n'est pas vraie pour tout nombre ${X}.`,
+  steps:[`On choisit une valeur : ${X} = 1.`,`On calcule le premier membre : ${E(`(1 + ${u})² = ${(1+u)**2}`)}.`,`On calcule le second membre : ${E(`1² + ${u*u} = ${1+u*u}`)}.`,
+    `Les deux résultats sont différents : ${(1+u)**2} ≠ ${1+u*u}.`,`Un contre-exemple suffit : l'égalité est fausse en général.`],
+  explain:`C'est exactement le test de l'ascenseur : pour ${X} = 1, les deux expressions n'arrivent pas au même étage. Un seul contre-exemple prouve qu'une égalité est fausse ; en revanche, un essai réussi ne prouve pas qu'elle est vraie.`,
+  chk:[['eq',`(1+${u})**2`,`${(1+u)**2}`],['eq',`1+${u*u}`,`${1+u*u}`],['ne',`(x+${u})**2`,`x**2+${u*u}`]]}}},
+{id:'O4',k:'ordre',f:()=>{const u=ri(2,7);
+  return{title:`Factoriser avec une identité remarquable`,
+  steps:[`A = ${E(pT([[1,2],[2*u,1],[u*u,0]]))}`,`On reconnaît ${E(`${Va}² + 2${Va}${Vb} + ${Vb}²`)} avec ${Va} = ${X} et ${Vb} = ${u}.`,
+    `A = ${E(`${X}² + 2 × ${X} × ${u} + ${u}²`)}`,`A = ${E(`(${X} + ${u})²`)}`,`Vérification : en développant ${E(`(${X} + ${u})²`)}, on retrouve ${E(pT([[1,2],[2*u,1],[u*u,0]]))}.`],
+  explain:`On repère les deux carrés (${X}² et ${u*u} = ${u}²), on contrôle le double produit 2 × ${X} × ${u} = ${2*u}${X}, puis on écrit (${Va} + ${Vb})² et on vérifie en développant.`,
+  chk:[['chain',[`x**2+${2*u}*x+${u*u}`,`x**2+2*x*${u}+${u}**2`,`(x+${u})**2`]]]}}},
+/* ---------- toujours / parfois / jamais ; vrai ou faux ; propriété ---------- */
+{id:'T1',k:'tpj',f:()=>({title:`${X}² et 2${X}`,prompt:`Pour un nombre ${X}, l'égalité ${E(`${X}² = 2${X}`)} est vraie :`,ans:'parfois',
+  explain:`Elle est vraie pour ${X} = 0 et pour ${X} = 2 (4 = 4), fausse pour ${X} = 1 (1 ≠ 2). ${X}² signifie ${X} × ${X}, et 2${X} signifie ${X} + ${X} : ce ne sont pas les mêmes expressions.`,
+  chk:[['tpj','Eq(x**2,2*x)',['x'],'R','parfois']]})},
+{id:'T2',k:'tpj',f:()=>{const u=ri(1,6);return{title:`Le carré d'une somme`,prompt:`Pour un nombre ${X}, l'égalité ${E(`(${X} + ${u})² = ${X}² + ${u*u}`)} est vraie :`,ans:'parfois',
+  explain:`(${X} + ${u})² = ${E(`${X}² + ${2*u}${X} + ${u*u}`)} : l'égalité n'est vraie que si ${2*u}${X} = 0, c'est-à-dire pour ${X} = 0. Pour ${X} = 1, ${(1+u)**2} ≠ ${1+u*u}.`,
+  chk:[['tpj',`Eq((x+${u})**2,x**2+${u*u})`,['x'],'R','parfois']]}}},
+{id:'T3',k:'tpj',f:()=>{const u=ri(2,9);return{title:`Un signe moins devant une parenthèse`,prompt:`Pour un nombre ${X}, l'égalité ${E(`−(${X} − ${u}) = −${X} + ${u}`)} est vraie :`,ans:'toujours',
+  explain:`Le signe − devant la parenthèse change le signe de chaque terme : c'est la distributivité de la multiplication par −1. L'égalité est vraie pour tout nombre ${X}.`,
+  chk:[['tpj',`Eq(-(x-${u}),-x+${u})`,['x'],'R','toujours']]}}},
+{id:'T4',k:'tpj',f:()=>{const k=ri(2,6),u=ri(1,9);return{title:`La distributivité oubliée`,prompt:`Pour un nombre ${X}, l'égalité ${E(`${k}(${X} + ${u}) = ${k}${X} + ${u}`)} est vraie :`,ans:'jamais',
+  explain:`${k}(${X} + ${u}) = ${k}${X} + ${k*u}, et ${k*u} ≠ ${u} : les deux membres diffèrent toujours de ${k*u-u}. L'égalité n'est vraie pour aucun nombre ${X}.`,
+  chk:[['tpj',`Eq(${k}*(x+${u}),${k}*x+${u})`,['x'],'R','jamais']]}}},
+{id:'T5',k:'tpj',f:()=>{const a=ri(2,6),b=ri(1,6);return{title:`Mélanger les ${X} et les nombres`,prompt:`Pour un nombre ${X}, l'égalité ${E(`${a}${X} + ${b} = ${a+b}${X}`)} est vraie :`,ans:'parfois',
+  explain:`Elle est vraie pour ${X} = 1 (${a+b} = ${a+b}), fausse pour ${X} = 0 (${b} ≠ 0). Donc ${E(`${a}${X} + ${b}`)} n'est pas égal à ${E(`${a+b}${X}`)} : on n'additionne pas des ${X} et des nombres.`,
+  chk:[['tpj',`Eq(${a}*x+${b},${a+b}*x)`,['x'],'R','parfois']]}}},
+{id:'V1',k:'vf',f:()=>{const a=ri(2,6),b=ri(1,6);return{title:`Un essai réussi prouve-t-il une égalité ?`,
+  prompt:`« Pour ${X} = 1, ${E(`${a}${X} + ${b}`)} et ${E(`${a+b}${X}`)} valent toutes deux ${a+b}. Donc ${E(`${a}${X} + ${b} = ${a+b}${X}`)} pour tout nombre ${X}. »`,
+  choices:[[`Faux : pour ${X} = 0, on trouve ${b} et 0 ; un essai réussi ne prouve pas une égalité.`,1],[`Vrai : l'égalité a été vérifiée.`,0],[`Vrai : on a additionné ${a} et ${b}.`,0],[`Faux : pour ${X} = 1, les deux expressions sont différentes.`,0]],
+  explain:`Un exemple qui marche ne prouve pas une égalité générale. Il suffit d'un contre-exemple pour la réfuter : pour ${X} = 0, ${b} ≠ 0. D'ailleurs ${E(`${a}${X} + ${b}`)} ne se réduit pas.`,
+  chk:[['eq',`${a}*1+${b}`,`${a+b}*1`],['ne',`${a}*x+${b}`,`${a+b}*x`],['ce',`Eq(${a}*x+${b},${a+b}*x)`,['x'],['0']]]}}},
+{id:'V2',k:'vf',f:()=>{const k=ri(2,5),u=ri(1,6),x=pick([1,2]);return{title:`Un contre-exemple suffit-il ?`,
+  prompt:`« Pour ${X} = ${x}, l'ascenseur montre que ${E(`${k}(${X} + ${u})`)} mène à l'étage ${k*(x+u)} et ${E(`${k}${X} + ${u}`)} à l'étage ${k*x+u}. Donc ${E(`${k}(${X} + ${u})`)} n'est pas égal à ${E(`${k}${X} + ${u}`)}. »`,
+  choices:[[`Vrai : un seul contre-exemple suffit à prouver qu'une égalité est fausse.`,1],[`Faux : il faudrait essayer toutes les valeurs de ${X}.`,0],[`Faux : il faudrait au moins trois essais.`,0],[`Vrai, mais seulement pour ${X} = ${x}.`,0]],
+  explain:`Une égalité entre expressions doit être vraie pour <b>toutes</b> les valeurs de ${X} : une seule valeur où elle est fausse suffit à la réfuter. Ici ${k}(${X} + ${u}) = ${k}${X} + ${k*u}.`,
+  chk:[['ne',`${k}*(${x}+${u})`,`${k}*${x}+${u}`],['ce',`Eq(${k}*(x+${u}),${k}*x+${u})`,['x'],[String(x)]]]}}},
+{id:'P1',k:'prop',f:()=>{const k=ri(2,7),u=ri(1,9);return{title:`Quelle règle ?`,prompt:`${E(`${k}(${X} + ${u}) = ${k}${X} + ${k*u}`)}`,
+  ok:`La distributivité : ${E(`${Vk}(${Va} + ${Vb}) = ${Vk}${Va} + ${Vk}${Vb}`)}`,bad:[`La double distributivité`,`L'identité ${E(`(${Va} + ${Vb})² = ${Va}² + 2${Va}${Vb} + ${Vb}²`)}`,`La réduction d'une somme`],
+  explain:`On multiplie chaque terme de la parenthèse par le facteur ${k} : c'est la distributivité simple.`,
+  chk:[['eq',`${k}*(x+${u})`,`${k}*x+${k*u}`]]}}},
+{id:'P2',k:'prop',f:()=>{const u=ri(2,9);return{title:`Quelle identité pour factoriser ?`,prompt:`${E(`${X}² − ${u*u} = (${X} − ${u})(${X} + ${u})`)}`,
+  ok:`${E(`${Va}² − ${Vb}² = (${Va} − ${Vb})(${Va} + ${Vb})`)}`,bad:[`${E(`(${Va} − ${Vb})² = ${Va}² − 2${Va}${Vb} + ${Vb}²`)}`,`${E(`(${Va} + ${Vb})² = ${Va}² + 2${Va}${Vb} + ${Vb}²`)}`,`${E(`${Vk}${Va} + ${Vk}${Vb} = ${Vk}(${Va} + ${Vb})`)}`],
+  tag:'Quelle propriété justifie l’égalité ?',consigne:'Choisir la propriété utilisée.',
+  explain:`${u*u} = ${u}², donc ${X}² − ${u*u} est une différence de deux carrés : ${E(`${Va}² − ${Vb}² = (${Va} − ${Vb})(${Va} + ${Vb})`)} avec ${Va} = ${X} et ${Vb} = ${u}.`,
+  chk:[['eq',`x**2-${u*u}`,`(x-${u})*(x+${u})`]]}}}
+];
+
+SigmaKit.addFinal('platine',platine,{n:PATTERN.length});
+window.__platine={bank:BANK,draw:platine};
+})();
+</script>
+<!-- PLATINE:fin -->
+</body>
+</html>

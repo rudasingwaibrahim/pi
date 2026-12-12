@@ -1,0 +1,201 @@
+/* =====================================================================
+   SIGMA ARCADE — thème commun, aligné sur l'identité du site Sigma
+   (palette « océan profond » de /assets/css/style.css, police Outfit)
+   À inclure dans chaque jeu :  <link rel="stylesheet" href="/sigma-arcade/sigma-theme.css">
+   Les jeux mappent leurs propres variables sur ces jetons (--sg-*).
+   ===================================================================== */
+/* Police : chaque page charge Outfit, hébergée sur le site (aucune requête externe), par un <link> :
+   <link rel="stylesheet" href="/assets/css/fonts.css"> */
+
+:root{
+  color-scheme: dark;
+  /* fonds */
+  --sg-bg:#060d1a; --sg-bg2:#0a1628; --sg-bg3:#0f2040;
+  --sg-panel:rgba(10,22,40,.92); --sg-panel-solid:#0c1a30; --sg-raise:#122544;
+  --sg-border:rgba(120,160,255,.15); --sg-border-strong:rgba(120,160,255,.32); --sg-hover:rgba(120,160,255,.08);
+  /* accents (ceux du site) */
+  --sg-accent:#6c8eff;          /* violet-bleu électrique : action principale, sélection, progression */
+  --sg-accent-soft:rgba(108,142,255,.16);
+  --sg-glow:rgba(108,142,255,.35);
+  --sg-on-accent:#071022;       /* texte sur bouton violet-bleu (contraste AA) */
+  --sg-gold:#c8a84b;            /* or : réussites, médailles, moments forts */
+  --sg-gold-bright:#e8c766;
+  --sg-coral:#ff6b6b;           /* corail : erreurs, attention */
+  --sg-ok:#5fd27c;              /* vert : réponse juste */
+  /* nombres relatifs (lisibles sur fond sombre) */
+  --sg-pos:#7fb2ff; --sg-neg:#ff9b7a;
+  /* texte */
+  --sg-text:#f0f4ff; --sg-muted:rgba(200,215,255,.72); --sg-line:rgba(108,142,255,.12);
+  /* formes */
+  --sg-radius:16px; --sg-radius-sm:10px; --sg-pill:999px;
+  --sg-shadow:0 8px 32px rgba(0,0,10,.45); --sg-shadow-card:0 4px 24px rgba(0,0,20,.35);
+  --sg-font:'Outfit',system-ui,sans-serif; --sg-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+html{background:var(--sg-bg)}
+body{
+  font-family:var(--sg-font); color:var(--sg-text); -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(108,142,255,.14), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(200,168,75,.07), transparent 60%),
+    var(--sg-bg);
+  background-attachment:fixed;
+}
+/* en-tête commun des jeux */
+.back{color:var(--sg-muted)!important;border-bottom-color:var(--sg-accent)!important}
+.back:hover{color:var(--sg-text)!important}
+header h1{
+  background:linear-gradient(100deg,#f0f4ff 0%,#c9d6ff 45%,#8ea6ff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+::selection{background:var(--sg-accent-soft)}
+
+/* ---------------------------------------------------------------------
+   Accessibilité commune des jeux (lot C3, 05/12/2026)
+   --------------------------------------------------------------------- */
+/* lien de retour « ← Sigma Arcade » : cible tactile d'au moins 44 px de haut */
+a.back{display:inline-flex!important;align-items:center;min-height:44px!important;box-sizing:border-box}
+/* liste d'onglets : enveloppe sans boîte, pour que seuls les onglets soient dans le role="tablist"
+   (le bouton « Bruitages », placé à côté, garde exactement la même place dans la barre) */
+.sg-tablist{display:contents}
+/* texte réservé aux lecteurs d'écran (en-têtes de tableau sans texte visible…) */
+.sg-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+/* téléphone et petite tablette, page sans barre commune (secours) : le bouton « Musique » a sa propre ligne,
+   au-dessus du lien de retour et du titre, au lieu d'empiéter sur l'en-tête */
+@media (max-width:700px){
+  html:not(.sg-barre) body>header{padding-top:62px!important}
+}
+
+/* =====================================================================
+   Habillage commun des jeux (lot D6, 05/12/2026)
+   1. Barre commune, identique dans tous les jeux : « ← Sigma Arcade », « Épreuves », « Musique »
+      (et son style sur grand écran), thème clair ou sombre. Elle est construite par sigma-kit.js.
+      La classe html.sg-barre, posée dans le <head> de chaque jeu en même temps que le thème,
+      réserve sa place dès le premier affichage : rien ne bouge quand la barre arrive.
+   2. Thème clair (clé « sigma-theme » du site, sinon réglage clair ou sombre de l'appareil) :
+      la barre, l'en-tête du jeu (titre, présentation) et toutes les fenêtres (fin de niveau,
+      épreuves, questions, bilan, appareil, code de progression) passent au clair ;
+      la scène de jeu et ses panneaux gardent leur ambiance de nuit.
+   Couleurs : jetons du site (/assets/css/jetons.css, --s-*), chargés avant cette feuille.
+   ===================================================================== */
+:root{--sg-barre-h:56px}
+html.sg-barre body{padding-top:var(--sg-barre-h)}
+/* emplacement de la barre, visible dès le premier affichage (la barre le recouvre ensuite) */
+html.sg-barre body::before{content:"";position:absolute;top:0;left:0;right:0;height:var(--sg-barre-h);box-sizing:border-box;
+  background:var(--s-verre,rgba(8,16,32,.82));border-bottom:1px solid var(--s-bord,rgba(140,170,255,.16));pointer-events:none}
+/* le lien de retour passe dans la barre ; l'en-tête n'a plus à laisser de place au bouton « Musique » */
+html.sg-barre body>header>a.back{display:none!important}
+html.sg-barre body>header{padding-top:16px!important;padding-right:max(3vw,16px)!important}
+@media (max-width:700px){html.sg-barre body>header{padding-top:10px!important}}
+
+.sg-bar{position:absolute;top:0;left:0;right:0;z-index:9000;height:var(--sg-barre-h);box-sizing:border-box;
+  background:var(--s-verre,rgba(8,16,32,.82));border-bottom:1px solid var(--s-bord,rgba(140,170,255,.16));
+  color:var(--s-texte-2,#c9d4f2);font:600 15px/1.2 var(--s-police,var(--sg-font));color-scheme:dark}
+.sg-bar-in{box-sizing:border-box;max-width:1320px;height:100%;margin:0 auto;display:flex;align-items:center;gap:6px;
+  padding:0 max(3vw,12px,env(safe-area-inset-right)) 0 max(3vw,12px,env(safe-area-inset-left))}
+.sg-bar .s-ico{width:20px;height:20px;flex:none}
+.sg-bar-retour{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 8px;margin:0 auto 0 -8px;border-radius:999px;
+  color:var(--s-texte-2,#c9d4f2);text-decoration:none;white-space:nowrap}
+.sg-bar-retour:hover{color:var(--s-texte,#f0f4ff);background:var(--s-survol,rgba(134,162,255,.1))}
+/* outils sans boîte propre, alignés à droite : un bouton qui arrive (Épreuves) ne déplace pas les autres */
+.sg-bar-outils,.sg-bar-epreuves,.sg-bar-son{display:contents}
+.sg-bar-b,.sg-bar .smus button{display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;min-width:44px;min-height:44px;
+  margin:0;padding:0 12px;border-radius:999px;border:1px solid var(--s-bord-fort,rgba(140,170,255,.34));background:transparent;
+  color:var(--s-texte,#f0f4ff);font:600 15px/1 var(--s-police,var(--sg-font));cursor:pointer;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.sg-bar-b:hover,.sg-bar .smus button:hover{background:var(--s-survol,rgba(134,162,255,.1));border-color:var(--s-action,#6c8eff)}
+.sg-bar .smus{position:static;display:flex;gap:6px;font:inherit;z-index:auto}
+.sg-bar .smus button[aria-pressed=true]{background:var(--s-action-teinte,#162442);border-color:var(--s-action-bord,#334882);color:var(--s-texte,#f0f4ff)}
+.sg-bar .smus .i-off{display:none}
+.sg-bar .smus button[aria-pressed=false] .i-off{display:inline}
+.sg-bar .sk-final-btn{position:static;min-height:44px;margin:0!important;padding:0 14px 0 6px;gap:6px;border:1px solid var(--s-or-profond,#c8a84b);
+  background:var(--s-or-teinte,#262210);color:var(--s-texte,#f0f4ff);font:600 15px/1 var(--s-police,var(--sg-font));box-shadow:none}
+.sg-bar .sk-final-btn:hover{border-color:var(--s-or,#e8c766);background:var(--s-or-teinte,#262210)}
+.sg-bar .sk-final-btn svg{width:30px;height:30px;flex:none}
+.sg-bar .sk-final-btn .l{display:none!important}
+.sg-bar .sk-final-btn .s{display:inline!important}
+.sg-bar-theme .i-lune{display:none}
+html[data-theme="light"] .sg-bar-theme .i-lune{display:inline}
+html[data-theme="light"] .sg-bar-theme .i-soleil{display:none}
+.sg-bar a:focus-visible,.sg-bar button:focus-visible{outline:3px solid var(--s-focus-ext,#dbe4ff);outline-offset:2px}
+@media (max-width:640px){.sg-bar .smus .sty{display:none}}
+@media (max-width:520px){
+  .sg-bar .smus button{padding:0;width:44px}
+  .sg-bar .smus .smus-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+}
+@media (max-width:420px){
+  .sg-bar .sk-final-btn{padding:0 6px;width:48px;justify-content:center}
+  .sg-bar .sk-final-btn .s{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+}
+@media print{.sg-bar,html.sg-barre body::before{display:none}html.sg-barre body{padding-top:0}}
+
+/* ---------------- Thème clair : barre et en-tête du jeu ---------------- */
+html[data-theme="light"].sg-barre body::before,
+html[data-theme="light"] .sg-bar{background:var(--s-surface);border-bottom-color:var(--s-bord-fort)}
+html[data-theme="light"] .sg-bar{color-scheme:light;color:var(--s-texte-2)}
+html[data-theme="light"] body>header{color:var(--s-texte);color-scheme:light;padding-bottom:18px!important;
+  /* bandeau clair sur toute la largeur, au-dessus de la scène de nuit */
+  border-image:linear-gradient(180deg,var(--s-fond) 0,var(--s-fond) calc(100% - 1px),var(--s-bord-champ) calc(100% - 1px)) fill 0//0 100vmax}
+html[data-theme="light"] body>header h1{background:linear-gradient(100deg,#0c1631 0%,#24345c 45%,#2f4ac4 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="light"] body>header p{color:var(--s-texte-2)}
+html[data-theme="light"] body>header .kicker{color:var(--s-or)}
+html[data-theme="light"] body>header .sp-badge{color:var(--s-texte)}
+html[data-theme="light"] body>header .sp-badge .sp-lab{background:var(--s-or-teinte);border-color:var(--s-or-bord)}
+html[data-theme="light"] body>header .sp-badge button{border-color:var(--s-or-profond);background:var(--s-or-teinte);color:var(--s-texte)}
+html[data-theme="light"] body>header .sp-badge button:focus-visible{outline-color:var(--s-focus-ext)}
+
+/* ---------------- Thème clair : fenêtres du kit (fin de niveau, épreuves, questions, bilan) ---------------- */
+html[data-theme="light"] .sk-ov{background:var(--s-voile)}
+html[data-theme="light"] .sk-card{color-scheme:light;background:linear-gradient(160deg,var(--s-surface),var(--s-fond) 70%);border-color:var(--s-bord-fort);
+  box-shadow:var(--s-ombre-2);
+  --sk-or:var(--s-action-plein);--sk-on:var(--s-sur-action);--sk-ink:var(--s-texte);--sk-bg:var(--s-surface);--sk-mut:var(--s-texte-3);
+  --sk-line:var(--s-bord-champ);--sk-ok:var(--s-reussite);--sk-ko:var(--s-revoir);--sk-gold:var(--s-or);--sg-glow:rgba(47,74,196,.35);
+  --sk-med-c:rgba(64,78,114,.10);--sk-med-c2:rgba(64,78,114,.55);--sk-med-ruban:rgba(47,74,196,.30)}
+html[data-theme="light"] .sk-btn{color:var(--s-surface)}
+html[data-theme="light"] .sk-btn.or{color:var(--sk-on)}
+html[data-theme="light"] .sk-btn.gh{color:var(--sk-ink)}
+html[data-theme="light"] .sk-btn:focus-visible,html[data-theme="light"] .sk-card :focus-visible{outline-color:var(--s-focus-ext)}
+html[data-theme="light"] .sk-ch:hover:not(:disabled){background:var(--s-action-teinte)}
+html[data-theme="light"] .sk-ch.ok,html[data-theme="light"] .sk-ln.ok,html[data-theme="light"] .sk-rs.ok{background:var(--s-reussite-teinte)}
+html[data-theme="light"] .sk-ch.ko,html[data-theme="light"] .sk-ln.ko,html[data-theme="light"] .sk-rs.ko{background:var(--s-revoir-teinte)}
+html[data-theme="light"] .sk-fb.ok{background:var(--s-reussite-teinte)}
+html[data-theme="light"] .sk-fb.ko{background:var(--s-or-teinte)}
+html[data-theme="light"] .sk-verdict.a{background:var(--s-reussite-teinte)}
+html[data-theme="light"] .sk-verdict.b{background:var(--s-action-teinte);color:var(--s-or)}
+html[data-theme="light"] .sk-verdict.c{background:var(--s-revoir-teinte)}
+html[data-theme="light"] .sk-ti{background:var(--s-surface)}
+html[data-theme="light"] .sk-ti.got{border-color:var(--s-or-profond);background:var(--s-or-teinte)}
+html[data-theme="light"] .sk-ti.pt{border-color:#8792ab;background:linear-gradient(150deg,#eef1f7,var(--s-surface) 65%)}
+html[data-theme="light"] .sk-ti-st.lock{color:var(--s-revoir)!important}
+html[data-theme="light"] .sk-gate{background:var(--s-action-teinte)}
+html[data-theme="light"] .sk-gate.ok{background:var(--s-reussite-teinte);border-color:var(--s-reussite-bord)}
+html[data-theme="light"] .sk-it::before{background:var(--s-surface-2)}
+html[data-theme="light"] .sk-mv{background:var(--s-surface)}
+html[data-theme="light"] .sk-bo[aria-pressed=true],html[data-theme="light"] .sk-ln[aria-pressed=true],html[data-theme="light"] .sk-rs[aria-pressed=true]{background:var(--s-action-teinte)}
+
+/* ---------------- Thème clair : fenêtres de sigma-progression.js (appareil, code, message) ----------------
+   La grande médaille plein écran garde sa nuit de fête dans les deux thèmes. */
+html[data-theme="light"] .sp-ov{background:var(--s-voile)}
+html[data-theme="light"] .sp-card{color-scheme:light;background:linear-gradient(160deg,var(--s-surface),var(--s-fond) 70%);border-color:var(--s-bord-fort);color:var(--s-texte);box-shadow:var(--s-ombre-2)}
+html[data-theme="light"] .sp-card p{color:var(--s-texte-2)}
+html[data-theme="light"] .sp-ch{background:var(--s-surface);border-color:var(--s-bord-champ);color:var(--s-texte)}
+html[data-theme="light"] .sp-ch small{color:var(--s-texte-3)}
+html[data-theme="light"] .sp-ch:hover,html[data-theme="light"] .sp-ch[aria-pressed=true]{border-color:var(--s-action);background:var(--s-action-teinte)}
+html[data-theme="light"] .sp-ch svg [stroke="#9fb4ff"]{stroke:var(--s-action)}
+html[data-theme="light"] .sp-ch svg [fill="#9fb4ff"]{fill:var(--s-action)}
+html[data-theme="light"] .sp-ch svg [stroke="#e8c766"]{stroke:var(--s-or-profond)}
+html[data-theme="light"] .sp-btn{background:var(--s-action-plein);color:var(--s-sur-action)}
+html[data-theme="light"] .sp-btn.gh{background:transparent;color:var(--s-texte);border-color:var(--s-bord-champ)}
+html[data-theme="light"] .sp-ch:focus-visible,html[data-theme="light"] .sp-btn:focus-visible,html[data-theme="light"] .sp-in:focus-visible{outline-color:var(--s-focus-ext)}
+html[data-theme="light"] .sp-code{background:var(--s-or-teinte);border-color:var(--s-or-profond);color:var(--s-or)}
+html[data-theme="light"] .sp-in{background:var(--s-surface);color:var(--s-texte);border-color:var(--s-bord-champ);border-bottom-color:var(--s-action)}
+html[data-theme="light"] .sp-msg.ok{color:var(--s-reussite)}
+html[data-theme="light"] .sp-msg.ko{color:var(--s-revoir)}
+html[data-theme="light"] .sp-sep{border-top-color:var(--s-bord)}
+html[data-theme="light"] .sp-toast{background:var(--s-surface);color:var(--s-texte);border-color:var(--s-reussite-bord);box-shadow:var(--s-ombre-2)}
+
+/* ---------------- Stabilité de la mise en page (lot D6) ----------------
+   La barre des niveaux (#lv.lv, vide dans le HTML de 55 jeux) est remplie par le script du jeu : sa première ligne (44 px)
+   est réservée dès le premier affichage ; tant qu'elle est vide (quelques dizaines de millisecondes), la suite
+   de la page attend, invisible : si les niveaux tiennent sur plusieurs lignes, rien ne saute à l'écran. */
+#lv.lv:empty{min-height:44px}
+#lv.lv:empty~*,main:has(#lv.lv:empty){visibility:hidden}

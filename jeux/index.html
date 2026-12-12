@@ -1,0 +1,162 @@
+---
+layout: pi
+title: "Les jeux"
+permalink: /jeux/
+description: "La salle de jeux de π Pi : des jeux de maths pour le collège, rangés par classe (6e, 5e, 4e, 3e) et par thème, avec seulement les niveaux de ton cours. Médailles et progression sur ton appareil, sans compte."
+---
+{%- comment -%}
+  jeux/index.html — la salle de jeux de π Pi.
+  Données : _data/jeux.yml (jeux, niveaux conformes au collège, chapitres liés). Les jeux eux-mêmes sont des copies de Sigma Arcade
+  servies par Pi dans /jeux/<slug>/ (script /home/claude/coord/pi-jeux-sync.py) : on y reste dans l'univers du collège.
+  Sans JavaScript : toutes les classes sont affichées l'une sous l'autre. Avec : onglets 6e / 5e / 4e / 3e (choix mémorisé,
+  localStorage « pi-jeux-classe »), filtre par thème, médailles lues sur l'appareil (passeport des jeux, clé « sigma-passeport-v1 »
+  des jeux, même règle de stockage qu'eux), « Continue ta partie » (« pi-jeux-dernier »), défi du jour (« pi-jeux-defi »), jeu surprise.
+  Rien n'est envoyé. Script : assets/pi-jeux.js ; styles : assets/pi-jeux.css.
+{%- endcomment -%}
+{%- assign _J = site.data.jeux -%}
+{%- assign _amis = "tikou,moka,zelie,didi,filou" | split: "," -%}
+<link rel="stylesheet" href="/assets/pi-jeux.css?v=2">
+
+    <section class="pj-hero">
+      <div class="pi-cadre pj-hero__grille">
+        <div class="pj-hero__texte">
+          <p class="pi-surtitre">La salle de jeux de Pi</p>
+          <h1 class="pj-hero__titre">Les maths, <span class="pi-surligne">c’est ton terrain de&nbsp;jeu</span>&#8239;!</h1>
+          <p class="pj-hero__sous">Des jeux pour t’entraîner en t’amusant, avec seulement les niveaux de ton cours. Gagne des étoiles, décroche tes médailles et remplis ton passeport.</p>
+          <div class="pj-hero__actions">
+            <button class="pi-btn pj-surprise" type="button" data-pj-surprise><span class="pj-de" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.7" fill="currentColor"/></svg></span>Jeu surprise</button>
+            <a class="pi-btn pi-btn--ghost" href="#passeport">Mon passeport</a>
+          </div>
+          <p class="pj-surprise__msg" data-pj-surprise-msg role="status" aria-live="polite"></p>
+        </div>
+        <div class="pj-scene" aria-hidden="true">
+          <div class="pj-scene__sol"></div>
+          {%- for a in _amis %}
+          <img class="pj-ami pj-ami--{{ forloop.index }}" src="/assets/amis/{{ a }}.svg" alt="" width="96" height="104">
+          {%- endfor %}
+          <div class="pj-scene__nomi">{% include pi-nomi.html n=4 %}</div>
+          <p class="pj-scene__bulle"><b>Nomi</b> Choisis ta classe&#8239;: on a préparé les bons niveaux pour toi&#8239;!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pi-cadre pj-haut" aria-label="Pour commencer">
+      <div class="pj-reprise" data-pj-reprise hidden>
+        <p class="pj-encart__t">Continue ta partie</p>
+        <a class="pj-reprise__lien" href="/jeux/" data-pj-reprise-lien><span class="pj-reprise__vig" data-pj-reprise-vig></span><span><b data-pj-reprise-titre></b><small data-pj-reprise-info></small></span><span class="pj-fleche" aria-hidden="true">›</span></a>
+      </div>
+      <div class="pj-defi" data-pj-defi hidden>
+        <p class="pj-encart__t"><span class="pj-defi__etoile" aria-hidden="true">★</span> Défi du jour</p>
+        <p class="pj-defi__txt" data-pj-defi-txt></p>
+        <p class="pj-defi__etat" data-pj-defi-etat></p>
+        <a class="pi-btn" href="/jeux/" data-pj-defi-lien>Relever le défi</a>
+      </div>
+    </section>
+
+    <section class="pi-cadre pi-section pj-salle" aria-labelledby="t-salle">
+      <h2 class="pi-h2" id="t-salle">Je suis en…</h2>
+      <div class="pj-onglets" role="tablist" aria-label="Classe" data-pj-onglets hidden>
+        {%- for c in site.data.classes %}
+        <button class="pj-onglet pi--{{ c.id }}" type="button" role="tab" id="pj-o-{{ c.court }}" aria-controls="pj-p-{{ c.court }}" aria-selected="false" tabindex="-1" data-pj-classe="{{ c.court }}">{% include pi-nomi.html n=forloop.index %}<span>{{ c.nom }}</span></button>
+        {%- endfor %}
+      </div>
+      {%- for c in site.data.classes %}
+      {%- assign _court = c.court -%}
+      {%- assign _nb = 0 -%}{%- assign _themes = "" -%}
+      {%- for j in _J.jeux -%}{%- if j.classes[_court] -%}{%- assign _nb = _nb | plus: 1 -%}{%- assign _themes = _themes | append: j.theme | append: "," -%}{%- endif -%}{%- endfor %}
+      <div class="pj-panneau pi--{{ c.id }}" role="tabpanel" id="pj-p-{{ _court }}" aria-labelledby="pj-o-{{ _court }}" data-pj-panneau="{{ _court }}">
+        <div class="pj-panneau__tete">
+          <h3 class="pj-panneau__titre">Les jeux de {{ c.nom }} <span class="pj-compte">{{ _nb }} jeu{% if _nb > 1 %}x{% endif %}</span></h3>
+          {%- if _nb > 1 %}
+          <div class="pj-themes" role="group" aria-label="Thèmes de {{ c.nom }}">
+            <button class="pj-theme" type="button" aria-pressed="true" data-pj-theme="tous"><span class="pj-picto" aria-hidden="true">★</span>Tous</button>
+            {%- for t in _J.themes %}
+            {%- assign _cle = t.id | append: "," -%}
+            {%- if _themes contains _cle %}
+            <button class="pj-theme" type="button" aria-pressed="false" data-pj-theme="{{ t.id }}"><span class="pj-picto" aria-hidden="true">{{ t.picto }}</span>{{ t.nom }}</button>
+            {%- endif %}
+            {%- endfor %}
+          </div>
+          {%- endif %}
+        </div>
+        <ul class="pj-cartes">
+          {%- for j in _J.jeux %}
+          {%- assign E = j.classes[_court] -%}
+          {%- if E %}
+          {%- assign _t = _J.themes | where: "id", j.theme | first -%}
+          {%- capture _url -%}/jeux/{{ j.slug }}/{%- if j.niveaux.size > 0 -%}?classe={{ _court }}{%- endif -%}{%- endcapture -%}
+          {%- capture _cle -%}{{ j.slug }}{%- if j.niveaux.size > 0 -%}@{{ _court }}{%- endif -%}{%- endcapture -%}
+          <li class="pj-carte" data-pj-carte="{{ j.slug }}" data-theme="{{ j.theme }}" style="--pj-c: {{ j.couleur }}">
+            <div class="pj-carte__vig">{% include pi-jeu-vignette.html j=j %}</div>
+            <div class="pj-carte__corps">
+              <p class="pj-carte__theme"><span class="pj-picto" aria-hidden="true">{{ _t.picto }}</span>{{ _t.nom }}</p>
+              <h4 class="pj-carte__titre"><a class="pj-carte__lien" href="{{ _url }}" data-pj-jouer="{{ j.slug }}" data-pj-classe-jeu="{{ _court }}">{{ j.titre }}</a></h4>
+              <p class="pj-carte__accroche">{{ j.accroche }}</p>
+              <ul class="pj-carte__infos">
+                <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>{{ j.duree }}</li>
+                <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>{{ E.quoi }}</li>
+              </ul>
+              <p class="pj-carte__cours">Dans ton cours&#8239;:
+                {%- for ch in E.chapitres %}
+                {%- assign _cp = site.pages | where: "url", ch.url | first %}
+                <a class="pj-carte__ch" href="{{ ch.url }}">{{ _cp.chapitre }} · {{ _cp.titre }}</a>
+                {%- endfor %}
+              </p>
+              <div class="pj-carte__bas">
+                <span class="pj-meds" data-pj-meds="{{ _cle }}" data-pj-tiers="{% if E.epreuves %}{{ E.epreuves | join: ',' }}{% elsif j.slug == 'rally' %}bronze,argent,or,platine{% else %}bronze,argent,or{% endif %}"></span>
+                <span class="pj-jouer" aria-hidden="true">Jouer <span class="pj-fleche">›</span></span>
+              </div>
+            </div>
+          </li>
+          {%- endif %}
+          {%- endfor %}
+        </ul>
+        {%- if _nb < 3 %}
+        <p class="pj-bientot"><img src="/assets/amis/kame.svg" alt="" width="56" height="60" loading="lazy"> D’autres jeux de {{ c.nom }} sont en préparation avec les amis de Nomi. En attendant, entraîne-toi bien&#8239;!</p>
+        {%- endif %}
+      </div>
+      {%- endfor %}
+    </section>
+
+    <section class="pi-cadre pi-section pj-passeport" id="passeport" aria-labelledby="t-passeport">
+      <div class="pj-passeport__tete">
+        <h2 class="pi-h2" id="t-passeport">Mon passeport</h2>
+        <p class="pj-passeport__total" data-pj-total>Tes médailles s’afficheront ici.</p>
+      </div>
+      <p class="pj-passeport__aide">Dans chaque jeu, réussis tous les niveaux de ta classe, puis tente les épreuves&#8239;: <b>Bronze</b>, puis <b>Argent</b>, puis <b>Or</b>. Chaque classe a ses médailles. Elles restent sur cet appareil, sans compte.</p>
+      {%- for c in site.data.classes %}
+      {%- assign _court = c.court %}
+      <div class="pj-pass pi--{{ c.id }}" data-pj-pass="{{ _court }}">
+        <h3 class="pj-pass__titre">Passeport de {{ c.nom }}</h3>
+        <ul class="pj-collection">
+          {%- for j in _J.jeux %}
+          {%- if j.classes[_court] %}
+          {%- assign E = j.classes[_court] %}
+          {%- capture _cle -%}{{ j.slug }}{%- if j.niveaux.size > 0 -%}@{{ _court }}{%- endif -%}{%- endcapture %}
+          <li class="pj-tampon" style="--pj-c: {{ j.couleur }}" data-pj-tampon="{{ _cle }}">
+            <span class="pj-tampon__vig">{% include pi-jeu-vignette.html j=j %}</span>
+            <b>{{ j.titre }}</b>
+            <span class="pj-meds" data-pj-meds="{{ _cle }}" data-pj-tiers="{% if E.epreuves %}{{ E.epreuves | join: ',' }}{% elsif j.slug == 'rally' %}bronze,argent,or,platine{% else %}bronze,argent,or{% endif %}"></span>
+          </li>
+          {%- endif %}
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endfor %}
+      <details class="pj-regles">
+        <summary>Comment ça marche&#8239;?</summary>
+        <ul>
+          <li>Chaque niveau rapporte jusqu’à 3 étoiles. Un niveau compte pour les épreuves dès 70&nbsp;% de bonnes réponses.</li>
+          <li>Quand tous les niveaux de ta classe sont travaillés, la première épreuve s’ouvre&#8239;: 10 questions de ta classe, 8 bonnes réponses pour la médaille. Chaque médaille ouvre la suivante.</li>
+          <li>Au premier lancement d’un jeu, choisis <b>Mon téléphone</b> (tes médailles restent) ou <b>Ordinateur du collège</b> (tout s’efface quand tu fermes le navigateur).</li>
+          <li>Pour retrouver tes médailles sur un autre appareil, utilise ton <b>code de progression</b> (bouton dans l’écran des épreuves d’un jeu).</li>
+        </ul>
+      </details>
+    </section>
+
+<script type="application/json" id="pj-donnees">{
+  "jeux": [{%- for j in _J.jeux %}{% unless forloop.first %},{% endunless %}
+    {"slug": {{ j.slug | jsonify }}, "restreint": {% if j.niveaux.size > 0 %}true{% else %}false{% endif %}, "titre": {{ j.titre | jsonify }}, "theme": {{ j.theme | jsonify }}, "niveaux": {{ j.niveaux | jsonify }}, "classes": { {%- for e in j.classes %}{% unless forloop.first %},{% endunless %}{{ e[0] | jsonify }}: {"niv": {{ e[1].niv | default: "" | jsonify }}}{%- endfor %} }}
+  {%- endfor %}]
+}</script>
+<script src="/assets/pi-jeux.js?v=3" defer></script>

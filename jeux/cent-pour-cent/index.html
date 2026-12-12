@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Copie générée par pi-jeux-sync.py depuis sigma-arcade/cent-pour-cent/ (ne pas modifier ici : relancer coord/pi-jeux-sync.py). -->
+<script>window.PI_JEU={"jeu":"cent-pour-cent","base":0,"niveaux":[1,2,4,6],"classes":{"5e":[1,2],"4e":[1,2,4],"3e":[1,2,4,6]},"natif":false,"cacher":[{"sel":"#lv button[data-l=lab]"}]};</script>
+<script src="/jeux/commun/pi-niveaux.js?v=3"></script>
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('pi-theme')}catch(e){}if(t!=='light'&&t!=='dark'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)t='light';if(t==='light')d.setAttribute('data-theme','light');d.classList.add('sg-barre')})();</script>
+<script src="/jeux/commun/sigma-progression.js?v=3"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cent pour cent · Les jeux de π Pi</title>
+<meta name="description" content="Une part, un pourcentage, une hausse ou une baisse : tout se calcule à partir du 100 %. Trouve la part, applique le pourcentage, utilise le coefficient multiplicateur.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" as="font" type="font/woff2" href="/jeux/commun/polices/outfit/outfit-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/jeux/commun/polices/outfit/outfit-latin-600-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/jeux/commun/polices/outfit/outfit-latin-800-normal.woff2" crossorigin>
+<link rel="stylesheet" href="/jeux/commun/css/fonts.css?v=2">
+<link rel="stylesheet" href="/jeux/commun/css/jetons.css?v=2">
+<link rel="stylesheet" href="/jeux/commun/sigma-theme.css?v=3">
+<style>
+/* VOICE : complice, précis, jamais enfantin ; on réessaie toujours.
+   IDEA : une quantité est une barre lumineuse ; sous elle, une règle graduée en % dont le 100 % est la référence.
+          Après chaque évolution, la nouvelle valeur devient le NOUVEAU 100 % : la règle s'étire ou se resserre.
+   PICTURE : la jauge ambrée, ses tranches de 10 %, la règle de départ (fantôme) et la nouvelle règle.
+   COLOUR and TYPE : nuit « océan profond » ; jauge ambrée (objet) ; ajout en bleu clair, retrait en saumon hachuré ;
+          or pour la référence de départ et les réussites ; violet-bleu pour l'action ; Outfit.
+   LAYOUT : scène et légende à gauche (collées en haut sur téléphone), carnet de questions à droite. */
+:root{
+--ink:var(--sg-text);--mut:var(--sg-muted);--line:var(--sg-border-strong);--soft:var(--sg-border);
+--ac:var(--sg-accent);--acsoft:var(--sg-accent-soft);--on:var(--sg-on-accent);--ok:var(--sg-ok);--ko:var(--sg-coral);
+--gold:var(--sg-gold);--gold2:var(--sg-gold-bright);--solid:var(--sg-panel-solid);--raise:var(--sg-raise);
+--pos:var(--sg-pos);--neg:var(--sg-neg);--amb:#f2b14a;--amb2:#d9812a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{overflow-x:clip}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--sg-font)}
+header{max-width:1320px;margin:auto;padding:18px max(3vw,16px) 4px}
+h1{font-size:clamp(32px,4vw,46px);font-weight:800;letter-spacing:-.01em;line-height:1.08;margin:2px 0 6px}
+header p{margin:0;color:var(--mut);max-width:74ch}
+.back{display:inline-flex;align-items:center;min-height:32px;margin:0 0 6px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--ac)}
+button{font-family:var(--sg-font)}
+button:focus-visible,input:focus-visible,summary:focus-visible,#scene:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+
+/* barre des niveaux */
+.lv{max-width:1320px;margin:10px auto 0;padding:0 max(3vw,16px);display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.lv button{min-height:44px;padding:0 11px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px var(--sg-font);cursor:pointer;transition:background .15s,border-color .15s}
+.lv button:hover{background:var(--sg-hover);border-color:var(--ac)}
+.lv button[aria-pressed=true]{background:var(--ac);color:var(--on);border-color:var(--ac);box-shadow:0 6px 20px -10px var(--sg-glow)}
+.lv .ck{margin-left:6px;color:var(--gold2);letter-spacing:-1px}
+.lv button[aria-pressed=true] .ck{color:#3b2c00}
+.lv .labb{border-color:rgba(200,168,75,.6)}
+.lv .sp{flex:1}
+.lv .tool{border-style:dashed;font-size:14px;padding:0 11px}
+.lv .tool[aria-pressed=true]{background:var(--acsoft);color:var(--ink);border-color:var(--ac);box-shadow:none}
+
+/* mise en page */
+.app{max-width:1320px;margin:auto;padding:14px max(3vw,16px) 48px;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(330px,1fr);gap:clamp(18px,2.4vw,32px);align-items:start}
+.scol{position:sticky;top:10px}
+.stage{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--soft);box-shadow:var(--sg-shadow-card);background:linear-gradient(170deg,#0b1730,#050b18 70%);user-select:none;-webkit-user-select:none}
+#scene{display:block;width:100%;height:auto;touch-action:pan-y}
+#scene.grab{cursor:grab}#scene.dragging{cursor:grabbing}
+.capt{margin-top:10px;min-height:54px;padding:10px 16px;border-radius:14px;background:linear-gradient(150deg,#10213d,#081224 75%);border:1px solid var(--soft);
+  font:700 clamp(18px,1.9vw,22px)/1.35 var(--sg-font);text-align:center;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .35em}
+.capt .k{color:var(--gold2)}.capt .p{color:var(--pos)}.capt .n{color:var(--neg)}.capt .m{color:var(--mut);font-weight:600}
+.panel{background:var(--sg-panel);border:1px solid var(--soft);box-shadow:var(--sg-shadow-card);border-radius:16px;padding:20px clamp(16px,2.2vw,26px)}
+.chap{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#aebfff}
+.panel h2{font-size:24px;line-height:1.2;margin:2px 0 10px}
+.cours{margin:0 0 14px;border:1px solid var(--soft);border-radius:12px;background:rgba(255,255,255,.025)}
+.cours summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 14px;font-weight:600;color:var(--mut);list-style:none}
+.cours summary::-webkit-details-marker{display:none}
+.cours summary::before{content:"▸";margin-right:8px;transition:transform .2s}
+.cours[open] summary::before{transform:rotate(90deg)}
+.cours .rule{padding:0 14px 4px;border-left:4px solid var(--gold);margin:0 14px 12px;font-size:16px}
+.cours .rule p{margin:6px 0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dot.c{background:var(--ac);box-shadow:0 0 0 3px var(--acsoft)}.dot.g{background:var(--ok)}.dot.r{background:var(--ko)}
+.qn{font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.prompt{font-size:18px;line-height:1.5;margin:0 0 12px}
+.prompt b{color:var(--gold2)}
+.part{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--soft)}
+.part:first-child{border-top:0;padding-top:0;margin-top:0}
+.part.done{opacity:.72}
+.ask{font-weight:600;margin:0 0 10px}
+.btn{min-height:48px;padding:0 20px;border-radius:12px;border:1.5px solid var(--line);background:var(--raise);color:var(--ink);font:600 16px var(--sg-font);cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.btn:hover:not(:disabled){border-color:var(--ac);background:#18305a}.btn:active:not(:disabled){transform:translateY(1px)}
+.btn.or{background:var(--ac);color:var(--on);border-color:var(--ac);box-shadow:0 6px 20px -8px var(--sg-glow)}.btn.or:hover:not(:disabled){background:#86a2ff;border-color:#86a2ff}
+.btn.gh{background:transparent}.btn.gh:hover:not(:disabled){background:var(--sg-hover)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.did{background:transparent;border-color:rgba(95,210,124,.5);color:var(--ok);opacity:1}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.opts{display:grid;gap:10px}
+.opt{min-height:52px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--solid);color:var(--ink);font:600 17px/1.4 var(--sg-font);text-align:left;cursor:pointer;transition:border-color .15s,background .15s;font-variant-numeric:tabular-nums}
+.opt:hover:not(:disabled){border-color:var(--ac);background:rgba(108,142,255,.1)}
+.opt.ok{border-color:var(--ok);background:rgba(95,210,124,.14)}.opt.ko{border-color:var(--ko);background:rgba(255,107,107,.1);opacity:.75}
+.opt:disabled{cursor:default}
+.fill{font:700 clamp(19px,2.1vw,23px)/2.2 var(--sg-font);font-variant-numeric:tabular-nums}
+.in{width:4.2em;height:46px;margin:0 3px;padding:0 6px;font:700 21px var(--sg-font);text-align:center;border:1.5px solid var(--line);border-bottom:3px solid var(--ac);border-radius:10px;background:var(--solid);color:var(--ink);vertical-align:middle}
+.in.ok{border-color:var(--ok);color:var(--ok)}.in.ko{border-color:var(--ko);color:var(--ko)}
+.in:disabled{opacity:1}
+.hint{color:var(--mut);font-size:15px;margin:8px 0 0}
+/* réglette (déplacer la barre) */
+.dragc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.dragc .stp{min-width:54px;min-height:48px;padding:0 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--solid);color:var(--ink);font:700 16px var(--sg-font);cursor:pointer;font-variant-numeric:tabular-nums}
+.dragc .stp:hover:not(:disabled){border-color:var(--ac)}
+.dragc output{min-width:5.2em;min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:0 12px;border-radius:12px;background:rgba(242,177,74,.12);border:1.5px solid rgba(242,177,74,.55);color:#ffd28a;font:800 22px var(--sg-font);font-variant-numeric:tabular-nums}
+/* fractions */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.15;font-variant-numeric:tabular-nums}
+.fr>span{padding:0 .22em}
+.fr>span:first-child{border-bottom:2px solid currentColor}
+.sk-q .fr,.sk-ch .fr{font-size:.92em}
+/* retours */
+.fb{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(255,107,107,.07);border-left:4px solid var(--ko)}
+.fb .mk svg{width:52px;height:52px;flex:none}
+.fb b{display:block;font-size:18px}
+.fb p{margin:2px 0 0}
+.win{margin-top:16px;padding:14px 16px;border-radius:14px;border:1.5px solid rgba(200,168,75,.55);background:linear-gradient(150deg,rgba(200,168,75,.12),rgba(200,168,75,.03));animation:pop .35s ease-out}
+.win .top{display:flex;gap:12px;align-items:center}
+.win .mk svg{width:60px;height:60px;flex:none}
+.win .big{font-size:22px;font-weight:800;color:var(--gold2)}
+.win p{margin:6px 0 12px}
+.mk{display:inline-flex}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+/* le labo */
+.labf{display:grid;gap:12px;margin:6px 0 14px}
+.labf .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.labf .row>span{min-width:8.5em;font-weight:600}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--solid)}
+.step button{width:48px;height:48px;font:600 22px var(--sg-font);border:0;background:transparent;color:var(--ink);cursor:pointer}
+.step button:hover{background:var(--sg-hover)}
+.step input{width:4.6em;height:48px;border:0;border-left:1px solid var(--soft);border-right:1px solid var(--soft);background:transparent;color:var(--ink);font:700 20px var(--sg-font);text-align:center;font-variant-numeric:tabular-nums}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.quick button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px var(--sg-font);cursor:pointer}
+.quick button:hover{border-color:var(--ac)}
+.cbox{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--soft)}
+.cbox h3{margin:0 0 6px;font-size:14px;color:var(--mut);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.cbox .val{font-weight:700;font-variant-numeric:tabular-nums;line-height:1.7}
+/* scène */
+.t{font-family:var(--sg-font)}
+@media (max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr);padding-top:8px}
+  .scol{top:0;z-index:6;margin:0 calc(-1 * max(3vw,16px));padding:6px max(3vw,16px) 8px;background:rgba(6,13,26,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--soft)}
+  .capt{margin-top:6px;min-height:40px;padding:5px 10px;font-size:16px;border-radius:10px}
+}
+@media (max-width:520px){
+  .lv{gap:6px}.lv button{padding:0 11px;font-size:14px}
+  .panel{padding:16px 14px}
+  .panel h2{font-size:21px}
+  .prompt{font-size:17px}
+  .dragc{flex-wrap:nowrap;gap:6px}
+  .dragc .stp{min-width:46px;padding:0 4px;font-size:15px;flex:none}
+  .dragc output{flex:1 1 auto;min-width:0;padding:0 6px;font-size:18px;white-space:nowrap}
+  .sk-final-btn .s{display:inline!important}
+}
+@media (prefers-reduced-motion:reduce){.win{animation:none}}
+</style>
+</head>
+<body>
+<header>
+<a class="back" href="/jeux/">← Les jeux de π Pi</a>
+<h1>Cent pour cent</h1>
+<p>Une part, un pourcentage, une hausse ou une baisse : tout se calcule à partir du 100 %. Trouve la part, applique le pourcentage, utilise le coefficient multiplicateur.</p>
+</header>
+<nav class="lv" id="lv" aria-label="Niveaux"></nav>
+<main class="app">
+<div class="scol" id="scol">
+  <div class="stage" id="stage">
+    <svg id="scene" viewBox="0 0 1000 440" role="img" aria-label="Jauge de la quantité et règles graduées en pourcentage" tabindex="-1"></svg>
+  </div>
+  <div class="capt" id="capt" aria-live="polite"></div>
+</div>
+<section class="panel" id="panel">
+  <div id="game">
+    <div class="chap" id="chap"></div>
+    <h2 id="lvt"></h2>
+    <details class="cours" id="cours"><summary>Le cours</summary><div class="rule" id="rule"></div></details>
+    <div class="qhead"><div class="dots" id="dots"></div><span class="qn" id="qn"></span></div>
+    <div class="prompt" id="prompt"></div>
+    <div id="work"></div>
+    <div class="fb" id="fb" hidden><span class="mk" id="fbmk"></span><div><b id="fbt">Pas tout à fait.</b><p id="fbp"></p></div></div>
+    <div class="win" id="win" hidden><div class="top"><span class="mk" id="winmk"></span><div class="big" id="winx"></div></div><p id="winp"></p>
+      <div class="btns"><button class="btn or" id="next" type="button">Question suivante →</button></div></div>
+  </div>
+  <div id="labv" hidden>
+    <div class="chap">Atelier libre</div>
+    <h2>Le labo</h2>
+    <p class="prompt">Choisis une valeur de départ et deux évolutions successives. La jauge les joue l'une après l'autre, change de 100&nbsp;% entre les deux, puis calcule l'évolution globale et l'évolution qui ramène au départ.</p>
+    <div class="labf">
+      <div class="row"><span>Valeur de départ</span><div class="step"><button type="button" data-k="v" data-d="-10" aria-label="Diminuer la valeur de départ">−</button><input id="lv0" inputmode="numeric" aria-label="Valeur de départ" value="50"><button type="button" data-k="v" data-d="10" aria-label="Augmenter la valeur de départ">+</button></div></div>
+      <div class="row"><span>1<sup>re</sup> évolution (%)</span><div class="step"><button type="button" data-k="a" data-d="-5" aria-label="Diminuer la première évolution">−</button><input id="la" inputmode="text" aria-label="Première évolution en pourcentage" value="+20"><button type="button" data-k="a" data-d="5" aria-label="Augmenter la première évolution">+</button></div></div>
+      <div class="row"><span>2<sup>e</sup> évolution (%)</span><div class="step"><button type="button" data-k="b" data-d="-5" aria-label="Diminuer la deuxième évolution">−</button><input id="lb" inputmode="text" aria-label="Deuxième évolution en pourcentage" value="−20"><button type="button" data-k="b" data-d="5" aria-label="Augmenter la deuxième évolution">+</button></div></div>
+    </div>
+    <div class="quick" id="lquick"></div>
+    <div class="btns"><button class="btn or" id="lgo" type="button">▶ Lancer</button><button class="btn gh" id="lback" type="button" disabled>Revenir au départ</button></div>
+    <p class="hint" id="lwarn" aria-live="polite"></p>
+    <div class="cbox"><h3>Coefficients</h3><div class="val" id="lk">—</div></div>
+    <div class="cbox"><h3>Évolution globale</h3><div class="val" id="lg">—</div></div>
+    <div class="cbox"><h3>Évolution réciproque (pour revenir)</h3><div class="val" id="lr">—</div></div>
+  </div>
+</section>
+</main>
+
+<script>
+/* ======================= CENT POUR CENT — nombres exacts et écritures ======================= */
+(function(){
+'use strict';
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t}return a||1};
+class Q{
+  constructor(n,d){d=d===undefined?1:d;if(d<0){n=-n;d=-d}const g=gcd(n,d);this.n=n/g;this.d=d/g}
+  static of(x){if(x instanceof Q)return x;if(typeof x==='number'){if(Number.isInteger(x))return new Q(x,1);return Q.parse(String(x))}return Q.parse(x)}
+  static parse(s){s=String(s).trim().replace(/[\s  ]/g,'').replace(/[−–—]/g,'-').replace(',','.').replace(/^\+/,'');
+    const m=/^(-?)(\d+)(?:\.(\d+))?$/.exec(s);if(!m)return null;const f=m[3]||'',den=Math.pow(10,f.length);return new Q((m[1]?-1:1)*(parseInt(m[2],10)*den+(f?parseInt(f,10):0)),den)}
+  add(o){o=Q.of(o);return new Q(this.n*o.d+o.n*this.d,this.d*o.d)}
+  sub(o){o=Q.of(o);return new Q(this.n*o.d-o.n*this.d,this.d*o.d)}
+  mul(o){o=Q.of(o);return new Q(this.n*o.n,this.d*o.d)}
+  div(o){o=Q.of(o);return new Q(this.n*o.d,this.d*o.n)}
+  eq(o){o=Q.of(o);return o!==null&&this.n===o.n&&this.d===o.d}
+  cmp(o){o=Q.of(o);return Math.sign(this.n*o.d-o.n*this.d)}
+  neg(){return new Q(-this.n,this.d)}
+  abs(){return new Q(Math.abs(this.n),this.d)}
+  get v(){return this.n/this.d}
+  isInt(){return this.d===1}
+  exact(){let d=this.d;while(d%2===0)d/=2;while(d%5===0)d/=5;return d===1}
+  /* arrondi à dec décimales, au plus proche (moitié : vers l'extérieur) */
+  round(dec){const m=Math.pow(10,dec),s=Math.sign(this.n),a=Math.abs(this.n)*m,q=Math.floor(a/this.d),r=a-q*this.d;return new Q(s*(2*r>=this.d?q+1:q),m)}
+  /* écriture décimale exacte (null si infinie) */
+  dec(){if(!this.exact())return null;let k=0,t=this;while(!t.mul(Math.pow(10,k)).isInt())k++;const i=t.mul(Math.pow(10,k)).n,s=i<0?'-':'',a=String(Math.abs(i)).padStart(k+1,'0');
+    return s+(k?a.slice(0,a.length-k)+'.'+a.slice(a.length-k):a)}
+}
+const NB=' ',NN=' ',MINUS='−';
+/* écriture française : virgule, espace fine pour les milliers à partir de 10 000, signe − */
+function fr(x,dec){x=Q.of(x);let s=dec===undefined?x.dec():x.round(dec).dec();if(s===null)s=x.round(6).dec();
+  if(dec!==undefined&&dec>0){let [i,f]=s.split('.');f=(f||'').padEnd(dec,'0');s=i+'.'+f}
+  let neg=s[0]==='-';if(neg)s=s.slice(1);let [ip,fp]=s.split('.');if(ip.length>=5)ip=ip.replace(/\B(?=(\d{3})+(?!\d))/g,NN);
+  return (neg?MINUS:'')+ip+(fp?','+fp:'')}
+const money=x=>{x=Q.of(x);return (x.isInt()?fr(x):fr(x,2))+NB+'€'};
+const pc=x=>fr(x)+NB+'%';
+const spc=x=>{x=Q.of(x);return (x.n>0?'+':'')+fr(x)+NB+'%'};   /* taux signé : +20 %, −4 % */
+const frac=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+/* une valeur accompagnée de son unité */
+function withU(x,c){x=Q.of(x);if(!c||!c.u)return fr(x);if(c.money)return money(x);if(c.u==='%')return pc(x);return fr(x)+NB+(c.u)}
+/* toutes les écritures acceptées d'un nombre décimal (pour les trous du kit) ; la forme française en tête */
+function writes(x,opts){opts=opts||{};x=Q.of(x);const s0=x.dec();const base=[s0];
+  const [ip,fp]=s0.split('.');
+  if(opts.money){if(fp===undefined)base.push(ip+'.00');else if(fp.length<2)base.push(ip+'.'+fp.padEnd(2,'0'))}
+  if(opts.dec){if(fp===undefined)base.push(ip+'.'+'0'.repeat(opts.dec));else if(fp.length<opts.dec)base.push(ip+'.'+fp.padEnd(opts.dec,'0'))}
+  const out=[];const add=v=>{if(!out.includes(v))out.push(v)};
+  for(const b of base){const neg=b[0]==='-',a=neg?b.slice(1):b;
+    for(const f of [a.replace('.',','),a]){if(neg){add(MINUS+f);add('-'+f)}else{add(f);if(opts.plus)add('+'+f)}}}
+  return out}
+window.CPQ={Q,fr,money,pc,spc,frac,withU,writes,NB,NN,MINUS};
+})();
+</script>
+
+<script>
+/* ======================= CENT POUR CENT — la scène (jauge et règles) ======================= */
+(function(){
+'use strict';
+const {Q,fr,withU,NB}=window.CPQ;
+const $=id=>document.getElementById(id);
+const svg=$('scene');
+const reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let L=null;
+let st=null;
+let onDrag=null,drag=null;
+function layout(){
+  const w=svg.getBoundingClientRect().width||1000,ph=w<620;
+  L=ph?{ph,W:600,H1:306,H2:410,X0:30,X1:572,yHead:42,yV:108,yB:120,bh:58,yR:[240,344],fs:26,fsS:22,fsL:42,fsT:21,minLab:84,ic:1.15}
+      :{ph,W:1000,H1:334,H2:446,X0:62,X1:950,yHead:48,yV:120,yB:138,bh:70,yR:[262,372],fs:23,fsS:19,fsL:48,fsT:18,minLab:72,ic:1.15};
+  L.H=L.H1;svg.setAttribute('viewBox',`0 0 ${L.W} ${L.H}`);
+}
+const X=v=>L.X0+(v/st.vmax)*(L.X1-L.X0);
+const XV=x=>(x-L.X0)/(L.X1-L.X0)*st.vmax;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function fmtV(v,dec){if(!st.ctx)return '';const c=st.ctx,d=dec!==undefined?dec:c.money?2:(c.u==='Go'||c.u==='%')?1:0;let q=Q.of(+v.toFixed(6)).round(d);return withU(q,c)}
+
+/* icônes originales des contextes */
+const ICON={
+  tag:'<path d="M3 11 L11 3 H19 V11 L11 19 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="15" cy="7" r="1.8" fill="currentColor"/>',
+  user:'<circle cx="9" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 20 C3 14 15 14 16 20" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18 6 V12 M15 9 H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  play:'<rect x="2" y="4" width="18" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8 L15 11 L9 14 Z" fill="currentColor"/>',
+  wave:'<path d="M3 18 V15 M8 18 V11 M13 18 V7 M18 18 V3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+  school:'<path d="M2 9 L11 4 L20 9 L11 14 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 11 V16 C8 18 14 18 16 16 V11" fill="none" stroke="currentColor" stroke-width="2"/>',
+  pad:'<rect x="2" y="6" width="18" height="11" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 11.5 H10 M8 9.5 V13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="14.5" cy="10.5" r="1.2" fill="currentColor"/><circle cx="16.5" cy="12.8" r="1.2" fill="currentColor"/>',
+  bus:'<rect x="3" y="3" width="16" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10 H19" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="18.5" r="1.8" fill="currentColor"/><circle cx="15" cy="18.5" r="1.8" fill="currentColor"/>',
+  pie:'<circle cx="11" cy="11" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 11 V2.5 A8.5 8.5 0 0 1 19.5 11 Z" fill="currentColor"/>',
+  chat:'<path d="M3 4 H19 V15 H9 L5 19 V15 H3 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'
+};
+
+function fresh(o){return Object.assign({vmax:100,ctx:null,bar:0,track:null,base:null,baseLab:'départ',rulers:[],read:[],vs:null,cur:null,ledHide:false,
+  chunkLab:null,gap:null,trLab:true,glow:0,ghostBar:null,title:''},o||{})}
+function set(o){Object.assign(st,o);render()}
+function reset(o){st=fresh(o);render()}
+
+function rulerSVG(R,i,skip){
+  const y=L.yR[i],ref=R.ref,ppx=(L.X1-L.X0)*ref/100/st.vmax,op=R.alpha===undefined?1:R.alpha,ghost=!!R.ghost;
+  if(op<=0.01)return '';
+  let h=`<g opacity="${op.toFixed(3)}">`;
+  h+=`<line x1="${L.X0}" y1="${y}" x2="${L.X1}" y2="${y}" stroke="${ghost?'rgba(232,199,102,.75)':'#9fb4ff'}" stroke-width="2" ${ghost?'stroke-dasharray="7 5"':''}/>`;
+  const pmax=Math.floor(st.vmax/ref*100+1e-9);
+  const minor=ppx>=4.5?1:ppx*5>=7?5:10;
+  let labStep=10;for(const s of [10,20,25,50,100,200]){if(ppx*s>=L.minLab){labStep=s;break}labStep=s}
+  for(let p=0;p<=pmax;p+=minor){const x=L.X0+ppx*p;if(x>L.X1+0.5)break;const big=p%labStep===0,mid=p%5===0;
+    const len=p===100?20:big?14:mid?9:5;
+    h+=`<line x1="${x.toFixed(1)}" y1="${y}" x2="${x.toFixed(1)}" y2="${y+len}" stroke="${p===100?'#e8c766':ghost?'rgba(232,199,102,.6)':'rgba(170,190,255,.7)'}" stroke-width="${p===100?3:big?2:1.2}"/>`;
+    if(big&&!(skip&&x>skip[0]&&x<skip[1])){h+=`<text class="t" x="${x.toFixed(1)}" y="${y+len+L.fs+2}" text-anchor="middle" font-size="${p===100?L.fs+1:L.fs}" font-weight="${p===100?800:600}" fill="${p===100?'#e8c766':'rgba(220,230,255,.86)'}">${p}${NB}%</text>`}}
+  /* titre de la règle */
+  h+=`<text class="t" x="${L.X0}" y="${y-9}" font-size="${L.fsT}" font-weight="600" fill="${ghost?'rgba(232,199,102,.9)':'rgba(190,205,255,.9)'}">${esc(R.name||'')}</text>`;
+  return h+'</g>'}
+
+function render(){
+  if(!L)layout();
+  const H2=(st.rows||1)>1||st.rulers.length>1;L.H=H2?L.H2:L.H1;
+  if(svg.getAttribute('viewBox')!==`0 0 ${L.W} ${L.H}`)svg.setAttribute('viewBox',`0 0 ${L.W} ${L.H}`);
+  const W=L.W,H=L.H,yB=L.yB,bh=L.bh;let h='';
+  h+=`<defs><linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#f2b14a"/><stop offset="1" stop-color="#c9741f"/></linearGradient>
+  <linearGradient id="gAdd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd6ff"/><stop offset="1" stop-color="#5f8fe6"/></linearGradient>
+  <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="rgba(255,155,122,.08)"/><line x1="0" y1="0" x2="0" y2="10" stroke="rgba(255,155,122,.55)" stroke-width="3"/></pattern>
+  <radialGradient id="gGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f2b14a" stop-opacity=".22"/><stop offset="1" stop-color="#f2b14a" stop-opacity="0"/></radialGradient>
+  <filter id="fGlow" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="6"/></filter></defs>`;
+  /* fond : quadrillage discret */
+  h+=`<rect width="${W}" height="${H}" fill="transparent"/>`;
+  for(let x=L.X0;x<=L.X1;x+=(L.X1-L.X0)/20)h+=`<line x1="${x.toFixed(1)}" y1="${yB-30}" x2="${x.toFixed(1)}" y2="${H-14}" stroke="rgba(120,160,255,.045)"/>`;
+  /* en-tête : contexte + compteur */
+  if(st.ctx){const ic=ICON[st.ctx.icon]||ICON.pie;
+    const bx=Math.round(22*L.ic+16);
+    h+=`<g transform="translate(${L.X0} ${L.yHead-bx+8})" color="#aebfff"><rect width="${bx}" height="${bx}" rx="11" fill="rgba(108,142,255,.12)" stroke="rgba(120,160,255,.3)"/><g transform="translate(${(bx-22*L.ic)/2} ${(bx-22*L.ic)/2}) scale(${L.ic})">${ic}</g></g>`;
+    const led=st.ledHide?'?':fmtV(st.bar),ttl=st.title||st.ctx.lab||'';
+    /* le titre et le compteur se partagent la largeur : on réduit, puis on masque le titre si besoin */
+    h+=`<text class="t" id="scT" x="${L.X0+bx+12}" y="${L.yHead}" font-size="${L.fs}" font-weight="700" fill="#dfe7ff">${esc(ttl)}</text>`;
+    h+=`<text class="t" id="scL" x="${L.X1}" y="${L.yHead+12}" text-anchor="end" font-size="${L.fsL}" font-weight="800" fill="#ffd28a" style="font-variant-numeric:tabular-nums">${esc(led)}</text>`;}
+  /* échelle des valeurs (au-dessus de la barre) */
+  if(st.vs){const s=st.vs,y=L.yV;h+=`<line x1="${L.X0}" y1="${y}" x2="${X(Math.min(st.vmax,s.max))}" y2="${y}" stroke="rgba(255,210,138,.55)" stroke-width="1.5"/>`;
+    const ppx=(L.X1-L.X0)*s.step/st.vmax;
+    for(let v=0;v<=s.max+1e-9;v+=s.step){const x=X(v),big=Math.abs(v/s.lab-Math.round(v/s.lab))<1e-9;if(ppx<3.5&&!big)continue;
+      h+=`<line x1="${x.toFixed(1)}" y1="${y}" x2="${x.toFixed(1)}" y2="${y-(big?10:5)}" stroke="rgba(255,210,138,${big?.8:.45})" stroke-width="${big?1.8:1}"/>`;
+      if(big)h+=`<text class="t" x="${x.toFixed(1)}" y="${y-14}" text-anchor="middle" font-size="${L.fsS}" font-weight="600" fill="rgba(255,220,160,.85)">${fr(Q.of(+v.toFixed(6)))}</text>`}}
+  /* piste (l'ensemble, en contour) */
+  if(st.track!==null){h+=`<rect x="${L.X0}" y="${yB}" width="${(X(st.track)-L.X0).toFixed(1)}" height="${bh}" rx="12" fill="rgba(242,177,74,.06)" stroke="rgba(242,177,74,.45)" stroke-width="1.6" stroke-dasharray="6 5"/>`}
+  /* halo */
+  const xb=X(st.bar);
+  h+=`<ellipse cx="${((L.X0+xb)/2).toFixed(1)}" cy="${yB+bh/2}" rx="${Math.max(30,(xb-L.X0)/2+40).toFixed(1)}" ry="${bh*1.3}" fill="url(#gGlow)"/>`;
+  /* barre fantôme (référence de départ, pour la comparaison) */
+  if(st.ghostBar!==null){h+=`<rect x="${L.X0}" y="${yB-6}" width="${(X(st.ghostBar)-L.X0).toFixed(1)}" height="${bh+12}" rx="14" fill="none" stroke="rgba(232,199,102,.55)" stroke-width="1.5" stroke-dasharray="4 4"/>`}
+  /* la barre */
+  if(st.bar>0){h+=`<rect x="${L.X0}" y="${yB}" width="${Math.max(0,xb-L.X0).toFixed(1)}" height="${bh}" rx="12" fill="url(#gBar)"/>`;
+    if(st.glow>0)h+=`<rect x="${L.X0}" y="${yB}" width="${Math.max(0,xb-L.X0).toFixed(1)}" height="${bh}" rx="12" fill="#fff3d6" opacity="${(st.glow*.55).toFixed(3)}" filter="url(#fGlow)"/>`}
+  /* partie ajoutée / retirée par rapport au départ */
+  if(st.base!==null&&Math.abs(st.bar-st.base)>st.vmax*1e-4){const xa=X(st.base);
+    if(st.bar>st.base){h+=`<rect x="${xa.toFixed(1)}" y="${yB}" width="${(xb-xa).toFixed(1)}" height="${bh}" fill="url(#gAdd)" opacity=".92"/><rect x="${(xb-12).toFixed(1)}" y="${yB}" width="12" height="${bh}" rx="6" fill="#5f8fe6" opacity=".92"/>`}
+    else{h+=`<rect x="${xb.toFixed(1)}" y="${yB}" width="${(xa-xb).toFixed(1)}" height="${bh}" fill="url(#hatch)" stroke="rgba(255,155,122,.8)" stroke-width="1.6" stroke-dasharray="5 4"/>`}
+    if(st.chunkLab){const cx=(xa+xb)/2,tw=st.chunkLab.length*L.fs*.56+14,inside=Math.abs(xb-xa)>=tw;
+      if(inside)h+=`<text class="t" x="${cx.toFixed(1)}" y="${yB+bh/2+L.fs/2-1}" text-anchor="middle" font-size="${L.fs}" font-weight="800" fill="${st.bar>st.base?'#0b1a3a':'#ffb9a3'}">${esc(st.chunkLab)}</text>`;
+      else{const x=Math.min(Math.max(cx,L.X0+tw/2),L.X1-tw/2);h+=`<text class="t" x="${x.toFixed(1)}" y="${yB+bh+L.fs+4}" text-anchor="middle" font-size="${L.fs-2}" font-weight="800" fill="${st.bar>st.base?'#9fc0ff':'#ffb9a3'}" paint-order="stroke" stroke="#071022" stroke-width="5">${esc(st.chunkLab)}</text>`}}}
+  /* tranches de 10 % de la règle active */
+  const act=st.rulers.filter(r=>!r.ghost&&(r.alpha===undefined||r.alpha>.5)).slice(-1)[0];
+  if(act&&st.bar>0){const step=act.ref/10;let i=1;
+    for(;i<200&&step*i<st.bar-1e-9;i++){const x=X(step*i);h+=`<line x1="${x.toFixed(1)}" y1="${yB+3}" x2="${x.toFixed(1)}" y2="${yB+bh-3}" stroke="rgba(60,30,0,.55)" stroke-width="${i%10===0?3.5:2}"/>`}
+    const tw=X(step)-L.X0;
+    if(st.trLab&&st.ctx&&tw>=(L.ph?92:96)&&st.bar>=step){h+=`<text class="t" x="${(L.X0+tw/2).toFixed(1)}" y="${yB+bh/2-2}" text-anchor="middle" font-size="${L.fsS}" font-weight="800" fill="#3a1d00">10${NB}%</text><text class="t" x="${(L.X0+tw/2).toFixed(1)}" y="${yB+bh/2+L.fsS}" text-anchor="middle" font-size="${L.fsS-1}" font-weight="700" fill="#4a2a06">${esc(fmtV(step,2))}</text>`}
+    else if(st.trLab&&st.ctx&&tw>=40&&st.bar>=step){h+=`<text class="t" x="${(L.X0+tw/2).toFixed(1)}" y="${yB+bh/2+5}" text-anchor="middle" font-size="${L.fsS-2}" font-weight="800" fill="#3a1d00">10${NB}%</text>`}}
+  /* règles (et emplacement de la future nouvelle règle) */
+  if((st.rows||1)>1&&st.rulers.length<2){const y=L.yR[1];h+=`<line x1="${L.X0}" y1="${y}" x2="${L.X1}" y2="${y}" stroke="rgba(160,180,255,.18)" stroke-width="2" stroke-dasharray="3 7"/><text class="t" x="${L.X0}" y="${y-9}" font-size="${L.fsT}" font-weight="600" fill="rgba(190,205,255,.42)">Ici viendra la nouvelle règle</text>`}
+  const xbr=X(st.bar);
+  st.rulers.forEach((R,i)=>{const rd=st.read[i];let skip=null;
+    if(st.bar>0&&rd&&rd!=='off'&&(R.alpha===undefined?1:R.alpha)>=.3){const txt=rd==='hide'?'?'+NB+'%':(rd.t||'');const w=Math.max(54,txt.length*(L.fs*0.6)+22),x=Math.min(Math.max(xbr,L.X0+w/2),L.X1-w/2);skip=[x-w/2-L.fs*1.3,x+w/2+L.fs*1.3]}
+    h+=rulerSVG(R,i,skip)});
+  /* repère de départ */
+  if(st.base!==null){const xa=X(st.base),ylast=L.yR[Math.max(0,st.rulers.length-1)]+20;
+    h+=`<line x1="${xa.toFixed(1)}" y1="${yB-22}" x2="${xa.toFixed(1)}" y2="${ylast}" stroke="#e8c766" stroke-width="2" stroke-dasharray="5 4"/>`;
+    if(!st.gap)h+=`<text class="t" x="${xa.toFixed(1)}" y="${yB-28}" text-anchor="${xa>L.X1-80?'end':'middle'}" font-size="${L.fsS}" font-weight="700" fill="#e8c766">${esc(st.baseLab)}</text>`}
+  /* écart manquant */
+  if(st.gap){const a=X(st.gap.a),b=X(st.gap.b),y=yB-12,tw=st.gap.t.length*L.fsS*.55,cx=Math.min(Math.max((a+b)/2,L.X0+tw/2),L.X1-tw/2);h+=`<path d="M${a.toFixed(1)} ${y+6} V${y} H${b.toFixed(1)} V${y+6}" fill="none" stroke="#ff6b6b" stroke-width="2.2"/>`;
+    h+=`<text class="t" x="${cx.toFixed(1)}" y="${y-8}" text-anchor="middle" font-size="${L.fsS}" font-weight="800" fill="#ff8f8f">${esc(st.gap.t)}</text>`}
+  /* trait de lecture au bout de la barre + étiquettes sur chaque règle */
+  if(st.rulers.length&&st.bar>0){const yl=L.yR[st.rulers.length-1];
+    h+=`<line x1="${xb.toFixed(1)}" y1="${yB+bh}" x2="${xb.toFixed(1)}" y2="${yl}" stroke="#ffd28a" stroke-width="2"/>`;
+    st.rulers.forEach((R,i)=>{if((R.alpha===undefined?1:R.alpha)<.3)return;const rd=st.read[i];if(!rd||rd==='off')return;
+      const p=st.bar/R.ref*100,hide=rd==='hide',txt=hide?'?'+NB+'%':(rd.t||fr(Q.of(+p.toFixed(3)))+NB+'%');
+      const w=Math.max(54,txt.length*(L.fs*0.6)+22),x=Math.min(Math.max(xb,L.X0+w/2),L.X1-w/2),y=L.yR[i];
+      h+=`<rect x="${(x-w/2).toFixed(1)}" y="${y+4}" width="${w.toFixed(1)}" height="${L.fs+14}" rx="${(L.fs+14)/2}" fill="${hide?'#1a2d55':R.ghost?'#3a2f10':'#24407a'}" stroke="${R.ghost?'#e8c766':'#9fb4ff'}" stroke-width="1.6"/>`;
+      h+=`<text class="t" x="${x.toFixed(1)}" y="${(y+4+(L.fs+14)/2+L.fs*0.36).toFixed(1)}" text-anchor="middle" font-size="${L.fs}" font-weight="800" fill="${R.ghost?'#ffe39a':'#e6ecff'}">${esc(txt)}</text>`})}
+  /* poignée */
+  if(st.cur){const yc=yB+bh/2;h+=`<g class="hdl"><circle cx="${xb.toFixed(1)}" cy="${yc}" r="${L.ph?30:26}" fill="rgba(108,142,255,.18)"><animate attributeName="r" values="${L.ph?26:22};${L.ph?34:30};${L.ph?26:22}" dur="1.6s" repeatCount="indefinite"/></circle>
+    <circle cx="${xb.toFixed(1)}" cy="${yc}" r="${L.ph?21:18}" fill="#6c8eff" stroke="#e6ecff" stroke-width="2.5"/>
+    <path d="M${(xb-7).toFixed(1)} ${yc} l6 -6 v12 z M${(xb+7).toFixed(1)} ${yc} l-6 -6 v12 z" fill="#071022"/></g>`;
+  }
+  svg.innerHTML=h;
+  svg.classList.toggle('grab',!!st.cur);
+  fitHead();
+}
+/* le titre et le compteur se partagent l'en-tête : on réduit le titre, puis le compteur, puis on masque le titre */
+function fitHead(){const t=svg.querySelector('#scT'),l=svg.querySelector('#scL');if(!t||!l)return;
+  try{const over=()=>{const a=t.getBBox(),b=l.getBBox();return a.x+a.width+14>b.x};
+    let tf=L.fs,lf=L.fsL;while(over()&&tf>L.fsT){tf-=1;t.setAttribute('font-size',tf)}
+    while(over()&&lf>L.fsL-10){lf-=2;l.setAttribute('font-size',lf)}
+    if(over())t.setAttribute('display','none')}catch(e){}
+}
+
+/* ---------- animations ---------- */
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function anim(ms,fn){return new Promise(res=>{if(reduceM)ms=Math.min(ms,1);const t0=performance.now();
+  function f(now){const t=Math.min(1,(now-t0)/ms);fn(ease(t),t);render();if(t<1)requestAnimationFrame(f);else res()}requestAnimationFrame(f)})}
+const sleep=ms=>new Promise(r=>setTimeout(r,reduceM?Math.min(ms,30):ms));
+function moveBar(v,ms){const a=st.bar;return anim(ms||900,e=>{st.bar=a+(v-a)*e})}
+function glow(){return anim(700,(e,t)=>{st.glow=Math.sin(Math.PI*t)})}
+/* la nouvelle valeur devient le nouveau 100 % : une seconde règle naît sous la première, puis s'étire ou se resserre */
+async function rebase(newRef,name,oldName){
+  const r0=st.rulers[0];const R={ref:r0.ref,name:name,alpha:0};st.rulers=[r0,R];st.read=[st.read[0]||'off','off'];
+  await anim(380,e=>{R.alpha=e});
+  const a=R.ref;await anim(1300,e=>{R.ref=a+(newRef-a)*e;r0.alpha=1-.45*e});
+  r0.ghost=true;if(oldName)r0.name=oldName;render();
+}
+
+/* ---------- glisser la poignée ---------- */
+function pt(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=svg.getScreenCTM();return m?p.matrixTransform(m.inverse()):{x:0,y:0}}
+function snapAt(x){const c=st.cur;if(!c)return null;let v=XV(x);
+  if(c.mode==='pct'){const R=st.rulers[c.ri];let k=Math.round(v/R.ref*100/c.step);return Math.max(c.min,Math.min(c.max,k))}
+  let k=Math.round(v/c.step);return Math.max(c.min,Math.min(c.max,k))}
+svg.addEventListener('pointerdown',e=>{if(!st||!st.cur||st.cur.lock)return;const p=pt(e);if(p.y<L.yB-60||p.y>L.yB+L.bh+70)return;
+  drag={id:e.pointerId};svg.classList.add('dragging');try{svg.setPointerCapture(e.pointerId)}catch(_){}
+  const k=snapAt(p.x);if(k!==null&&onDrag)onDrag(k);e.preventDefault()});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const k=snapAt(pt(e).x);if(k!==null&&onDrag)onDrag(k);e.preventDefault()});
+const endDrag=()=>{if(!drag)return;drag=null;svg.classList.remove('dragging');if(st.cur&&st.cur.onEnd)st.cur.onEnd()};
+svg.addEventListener('pointerup',endDrag);svg.addEventListener('pointercancel',endDrag);
+/* au clavier : flèches quand la scène a le focus */
+svg.addEventListener('keydown',e=>{if(!st||!st.cur||!st.cur.key)return;const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:10,PageDown:-10}[e.key];if(d){st.cur.key(d);e.preventDefault()}});
+function cursor(c,cb){st.cur=c;onDrag=cb;svg.tabIndex=c?0:-1;render()}
+
+let rt=null;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const old=L&&L.ph;layout();if(st)render()},80)});
+layout();st=fresh();
+window.CPS={reset,set,render,anim,moveBar,rebase,glow,sleep,cursor,get st(){return st},get L(){return L},X,reduceM};
+})();
+</script>
+
+<script>
+/* ======================= CENT POUR CENT — jeu (niveaux, widgets) ======================= */
+(function(){
+'use strict';
+const S=window.CPS,{Q,fr,money,pc,spc,frac,withU,NB,MINUS}=window.CPQ;
+const $=id=>document.getElementById(id);
+const cap=h=>{$('capt').innerHTML=h||'&nbsp;'};
+const MAKI=m=>window.SigmaKit?SigmaKit.maki(m):'';
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sleep=S.sleep;
+const D=x=>fr(x);                 /* écriture décimale française */
+const P=(x)=>Q.of(x).div(100);    /* T → T/100 */
+
+/* ---------- bruitages ---------- */
+let snd=true;try{snd=localStorage.getItem('sigma-fanfare')!=='0'}catch(e){}
+let actx=null;
+function ac(){if(!actx){try{actx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(actx.state==='suspended')actx.resume();return actx}
+function tone(f,d,v,type,w){const a=ac();if(!a)return;const t=a.currentTime+(w||0),o=a.createOscillator(),gn=a.createGain();o.type=type||'triangle';o.frequency.value=f;
+  gn.gain.setValueAtTime(.0001,t);gn.gain.linearRampToValueAtTime(v,t+.015);gn.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(gn);gn.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+let lastTick=0;
+const SND={pop(){if(snd){tone(660,.1,.04);tone(990,.07,.02,'sine',.03)}},
+  tick(){if(!snd)return;const n=performance.now();if(n-lastTick<45)return;lastTick=n;tone(1400,.03,.015,'square')},
+  soft(){if(snd){tone(392,.2,.045,'sine');tone(330,.28,.045,'sine',.11)}},
+  stretch(){if(snd){const a=ac();if(!a)return;const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(330,t);o.frequency.exponentialRampToValueAtTime(660,t+1.1);
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.035,t+.1);g.gain.exponentialRampToValueAtTime(.0001,t+1.3);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+1.4)}},
+  win(){if(snd)[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,.4,.05,'triangle',i*.1))}};
+
+/* ---------- contextes (aucune marque) ---------- */
+const C={
+  eleves:{u:'élèves',icon:'school',lab:'Élèves'},
+  abonnes:{u:'abonnés',icon:'user',lab:'Abonnés'},
+  vues:{u:'vues',icon:'play',lab:'Vues'},
+  euro:{u:'€',money:true,icon:'tag',lab:'Prix'},
+  go:{u:'Go',icon:'wave',lab:'Forfait'},
+  joueurs:{u:'joueurs',icon:'pad',lab:'Joueurs'},
+  membres:{u:'membres',icon:'chat',lab:'Membres'},
+  pct:{u:'%',icon:'pie',lab:'Part de l\'ensemble'},
+  passagers:{u:'passagers',icon:'bus',lab:'Passagers'}
+};
+const V=(x,c)=>withU(x,c);
+
+/* ---------- état ---------- */
+let lvl=0,qi=0,run=[],QN=null,pi=0,errs=0,mode='game',busy=false;
+let partState={};
+function starsOf(i){try{const g=SigmaKit.passport().games[(window.PiNiveaux&&PiNiveaux.cle)||'cent-pour-cent'];return g&&g.levels[i+1]||0}catch(e){return 0}}
+
+/* ---------- widgets ---------- */
+function fb(html){if(!html){$('fb').hidden=true;return}$('fbmk').innerHTML=MAKI('pense');$('fbp').innerHTML=html;$('fb').hidden=false}
+const api={err(why){errs++;SND.soft();fb(why);partState.errors=(partState.errors||0)+1},ok(){fb('');nextPart()}};
+const W={};
+W.act=(p,box)=>{box.innerHTML=(p.ask?`<p class="ask">${p.ask}</p>`:'')+`<div class="btns"><button type="button" class="btn or act">${p.label}</button></div>`;
+  const b=box.querySelector('.act');b.onclick=async()=>{if(busy)return;busy=true;b.disabled=true;SND.pop();try{await p.run()}finally{busy=false}
+    b.classList.add('did');b.innerHTML='✓ '+(p.doneLabel||p.label);api.ok()}};
+W.choice=(p,box)=>{const idx=p.keep?p.ch.map((_,j)=>j):shuf(p.ch.map((_,j)=>j));
+  box.innerHTML=(p.ask?`<p class="ask">${p.ask}</p>`:'')+`<div class="opts">${idx.map(j=>`<button type="button" class="opt" data-j="${j}">${p.ch[j].h}</button>`).join('')}</div>`;
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=async()=>{if(busy)return;const c=p.ch[+b.dataset.j];
+    if(c.ok){box.querySelectorAll('.opt').forEach(x=>x.disabled=true);b.classList.add('ok');SND.pop();fb('');if(p.onOk){busy=true;try{await p.onOk()}finally{busy=false}}api.ok()}
+    else{b.classList.add('ko');b.disabled=true;api.err(c.why)}})};
+/* trous : comparaison numérique exacte (virgule ou point, signe + facultatif, % et € ignorés) */
+function readNum(s){return Q.parse(String(s).replace(/[%€]/g,'').replace(/[a-zA-Zéèàù]+$/,''))}
+W.fill=(p,box)=>{
+  const t=p.tpl.replace(/\{(\d)\}/g,(_,i)=>{const a=p.ans[+i][0];const w=Math.max(2.8,a.length*.62+1.7);return `<input class="in" data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="decimal" aria-label="Case ${+i+1}" style="width:${w.toFixed(1)}em">`});
+  box.innerHTML=(p.ask?`<p class="ask">${p.ask}</p>`:'')+`<form class="fillf"><div class="fill">${t}</div><div class="btns"><button class="btn or" type="submit">Valider</button></div></form>`+
+    (p.note?`<p class="hint">${p.note}</p>`:'');
+  const f=box.querySelector('form'),ins=[...box.querySelectorAll('.in')];
+  f.onsubmit=async e=>{e.preventDefault();if(busy)return;const v=ins.map(x=>x.value.trim());
+    if(v.some(x=>!x)){fb('Remplis toutes les cases avant de valider.');return}
+    const oks=v.map((x,i)=>{const q=readNum(x),k=+ins[i].dataset.i;if(!q)return false;const want=Q.parse(p.ans[k][0].replace(/ /g,''));
+      if(p.sign&&p.sign[k]&&want.n<0&&!/^[−-]/.test(x.trim()))return false;return q.eq(want)});
+    ins.forEach((x,i)=>{x.classList.toggle('ok',oks[i]);x.classList.toggle('ko',!oks[i])});
+    if(oks.every(Boolean)){ins.forEach(x=>x.disabled=true);f.querySelector('button').remove();SND.pop();fb('');if(p.onOk){busy=true;try{await p.onOk()}finally{busy=false}}api.ok()}
+    else api.err(typeof p.why==='function'?p.why(v.map(readNum),oks):p.why)};
+  setTimeout(()=>{if(matchMedia('(pointer:fine)').matches)ins[0].focus({preventScroll:true})},50)};
+/* déplacer la barre : glisser la poignée dans la scène, ou boutons ±, ou flèches du clavier */
+W.drag=(p,box)=>{
+  const big=p.big||10,un=p.mode==='pct'?NB+'%':'';
+  const lab=k=>p.mode==='pct'?fr(Q.of(k).mul(Q.of(p.step)))+NB+'%':V(Q.of(k).mul(Q.of(p.step)),S.st.ctx);
+  const bl=n=>p.mode==='pct'?(n>0?'+':MINUS)+fr(Q.of(Math.abs(n)).mul(Q.of(p.step)))+un:(n>0?'+':MINUS)+fr(Q.of(Math.abs(n)).mul(Q.of(p.step)));
+  box.innerHTML=`<p class="ask">${p.ask}</p><div class="dragc"><button type="button" class="stp" data-d="${-big}" aria-label="${bl(-big)}">${bl(-big)}</button><button type="button" class="stp" data-d="-1" aria-label="${bl(-1)}">${bl(-1)}</button>`+
+    `<output aria-live="polite"></output><button type="button" class="stp" data-d="1" aria-label="${bl(1)}">${bl(1)}</button><button type="button" class="stp" data-d="${big}" aria-label="${bl(big)}">${bl(big)}</button></div>`+
+    `<div class="btns"><button type="button" class="btn or val">Valider la position</button></div><p class="hint">Fais glisser la poignée bleue dans la scène, ou utilise les boutons.</p>`;
+  const out=box.querySelector('output');let k=p.k0;
+  const vOf=k=>p.mode==='pct'?S.st.rulers[p.ri].ref*k*p.step/100:k*p.step;
+  function upd(nk,quiet){nk=Math.max(p.min,Math.min(p.max,nk));const moved=nk!==k;if(moved&&!quiet)SND.tick();k=nk;partState.k=k;out.textContent=lab(k);
+    const read=S.st.read.slice();if(p.mode==='pct'&&!p.hideRead)read[p.ri]={t:lab(k)};
+    S.set({bar:vOf(k),read});S.st.cur.lab=lab(k);S.render();if(p.live&&moved&&!quiet)p.live(k)}
+  S.cursor({mode:p.mode,ri:p.ri,step:p.step,min:p.min,max:p.max,lab:lab(k),key:d=>upd(k+(Math.abs(d)>1?Math.sign(d)*big:d))},nk=>upd(nk));
+  upd(k,true);
+  box.querySelectorAll('.stp').forEach(b=>b.onclick=()=>{if(busy)return;upd(k+ +b.dataset.d)});
+  box.querySelector('.val').onclick=async()=>{if(busy)return;
+    if(k===p.target){S.cursor(null,null);box.querySelectorAll('button').forEach(x=>x.disabled=true);SND.pop();fb('');busy=true;try{await S.glow();if(p.onOk)await p.onOk()}finally{busy=false}api.ok()}
+    else api.err(p.why(k*p.step))}};
+
+/* ---------- déroulé d'une question ---------- */
+function partEl(){const d=document.createElement('div');d.className='part';$('work').appendChild(d);return d}
+function nextPart(){const prev=$('work').lastElementChild;if(prev)prev.classList.add('done');
+  pi++;partState={};if(pi<QN.parts.length){const p=QN.parts[pi],box=partEl();W[p.t](p,box);scrollPart(box)}else win()}
+function scrollPart(box){if(innerWidth<=860){const r=box.getBoundingClientRect(),top=$('scol').getBoundingClientRect().bottom;if(r.top<top||r.top>innerHeight-120)scrollTo({top:scrollY+r.top-top-12,behavior:S.reduceM?'auto':'smooth'})}}
+const LV=[];
+function newQ(){QN=LV[lvl].qs[qi]();pi=0;errs=0;partState={};
+  S.cursor(null,null);S.reset(QN.scene);cap(QN.cap0||'&nbsp;');
+  $('prompt').innerHTML=QN.prompt;$('work').innerHTML='';fb('');$('win').hidden=true;
+  $('qn').textContent=`Question ${qi+1} sur ${LV[lvl].qs.length}`;dots();
+  const box=partEl();W[QN.parts[0].t](QN.parts[0],box)}
+function dots(){const N=LV[lvl].qs.length;$('dots').innerHTML=Array.from({length:N},(_,k)=>`<span class="dot ${k<run.length?(run[k]?'g':'r'):k===qi?'c':''}"></span>`).join('')}
+function win(){fb('');SND.win();run.push(errs===0);dots();
+  const N=LV[lvl].qs.length,lvlDone=run.length>=N;
+  $('winx').textContent=errs===0?pick(['Bravo !','Exactement !','Parfait !','Bien vu !']):pick(['C\'est ça !','Voilà !','Bien rattrapé !']);
+  $('winmk').innerHTML=MAKI(errs===0?'joie':'neutre');$('winp').innerHTML=QN.done;
+  $('next').textContent=lvlDone?'Voir le bilan du niveau':'Question suivante →';$('next').dataset.go=lvlDone?'end':'';
+  $('win').hidden=false;if(QN.onWin)QN.onWin();S.glow();
+  setTimeout(()=>scrollPart($('win')),60);renderLv()}
+function endLevel(){const Lv=lvl+1,sc=run.filter(Boolean).length,tot=run.length;
+  if(window.SigmaKit)SigmaKit.levelComplete({level:Lv,score:sc,total:tot}).then(v=>{renderLv();if(lvl+1!==Lv||mode!=='game')return;if(v==='next')goLevel(Math.min(lvl+1,LV.length-1));else if(v==='replay')goLevel(lvl)})}
+$('next').onclick=()=>{if($('next').dataset.go==='end'){endLevel();return}qi++;newQ();$('scol').scrollIntoView({block:'nearest',behavior:S.reduceM?'auto':'smooth'})};
+function goLevel(l){mode='game';lvl=l;qi=0;run=[];$('game').hidden=false;$('labv').hidden=true;
+  $('chap').textContent=LV[l].chap;$('lvt').textContent=`Niveau ${l+1} · ${LV[l].t}`;$('rule').innerHTML=LV[l].rule;renderLv();newQ()}
+function renderLv(){$('lv').innerHTML=LV.map((l,i)=>{const s=starsOf(i);return `<button type="button" data-l="${i}" aria-pressed="${mode==='game'&&i===lvl}" title="${l.t}">${i+1}. ${l.s||l.t}${s?`<span class="ck" aria-label="${s} étoile${s>1?'s':''}">${'★'.repeat(s)}</span>`:''}</button>`}).join('')+
+  `<button type="button" class="labb" data-l="lab" aria-pressed="${mode==='lab'}">★ Labo</button><span class="sp"></span>`+
+  `<button type="button" class="tool" id="snd" aria-pressed="${snd}">♪ Bruitages : ${snd?'oui':'non'}</button>`}
+$('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;
+  if(b.id==='snd'){snd=!snd;try{localStorage.setItem('sigma-fanfare',snd?'1':'0')}catch(_){}renderLv();SND.pop();return}
+  if(b.dataset.l==='lab'){mode='lab';$('game').hidden=true;$('labv').hidden=false;renderLv();LAB.open();return}
+  goLevel(+b.dataset.l)});
+
+/* ---------- fabriques ---------- */
+const act=(label,run,o)=>Object.assign({t:'act',label,run},o||{});
+const ch=(ask,list,o)=>Object.assign({t:'choice',ask,ch:list},o||{});
+const fill=(ask,tpl,ans,why,o)=>Object.assign({t:'fill',ask,tpl,ans,why},o||{});
+const OK=h=>({h,ok:true}),NO=(h,why)=>({h,why});
+/* glisser sur une règle en % (pas en %), ou sur l'échelle des valeurs */
+function dragPct(ri,target,o){o=o||{};const step=o.step||1;return Object.assign({t:'drag',mode:'pct',ri,step,min:0,max:Math.round((o.maxP||100)/step),k0:Math.round((o.from===undefined?100:o.from)/step),target:Math.round(target/step),big:o.big||Math.round(10/step)},o)}
+function dragVal(target,max,o){o=o||{};const step=o.step||1;return Object.assign({t:'drag',mode:'val',ri:0,step,min:0,max:Math.round(max/step),k0:o.k0||0,target:Math.round(target/step),big:o.big||10},o)}
+const A=x=>[fr(x).replace(/ /g,'')];       /* réponse attendue d'un trou */
+const ruler=(ref,name)=>({ref,name});
+/* étendue d'affichage : un peu plus que la plus grande valeur utile */
+const span=(ref,maxPct)=>ref*maxPct/100;
+const tick10=(N)=>{for(const s of [1,2,5,10,20,25,50,100,200,250,500,1000])if(N/s<=12)return s;return 1000};
+/* corrections fréquentes */
+function whyProp(v,n,N){const [a,b]=v;const p=Q.of(n).div(N);
+  if(a&&a.eq(Q.of(N).div(n)))return `Attention à l'ordre&nbsp;: on divise la partie (${n}) par l'ensemble (${N}), p = ${frac(n,N)}.`;
+  if(a&&!a.eq(p))return `${frac(n,N)} se calcule&nbsp;: ${n} ÷ ${N}. Le résultat est entre 0 et 1.`;
+  if(b&&b.eq(p))return `Le pourcentage, c'est 100 × p&nbsp;: on multiplie par 100.`;
+  return `Le pourcentage s'obtient en multipliant p par 100&nbsp;: regarde où la barre s'arrête sur la règle.`}
+
+/* =========================================================================
+   Niveau 1 · La part (proportion)
+   ========================================================================= */
+const CTX1=[
+  {c:C.eleves,ttl:'Classe de 3e',s:(N,n)=>`Dans une classe de <b>${N} élèves</b>, <b>${n}</b> portent des lunettes.`,w:'élèves à lunettes'},
+  {c:C.vues,ttl:'Vidéos de la chaîne',u:'vidéos',s:(N,n)=>`Sur les <b>${N} vidéos</b> d'une chaîne du collège, <b>${n}</b> ont dépassé 500 vues.`,w:'vidéos à plus de 500 vues'},
+  {c:C.joueurs,ttl:'Tournoi du collège',s:(N,n)=>`Un tournoi de jeu vidéo compte <b>${N} joueurs</b>&nbsp;; <b>${n}</b> sont en 3e.`,w:'joueurs de 3e'},
+  {c:C.membres,ttl:'Groupe de discussion',s:(N,n)=>`Un groupe de discussion compte <b>${N} membres</b>&nbsp;; <b>${n}</b> ont répondu au sondage.`,w:'réponses'}
+];
+function q1(pool,kind){return()=>{const [N,n]=pick(pool),K=pick(CTX1),c=Object.assign({},K.c,K.u?{u:K.u}:{}),p=Q.of(n).div(N),pcv=p.mul(100);
+  const vs={step:N<=60?1:N<=150?5:10,lab:tick10(N),max:N};
+  const scene={ctx:c,title:K.ttl,vmax:N*1.04,track:N,bar:0,rulers:[ruler(N,`Règle des pourcentages · 100${NB}% = ${V(N,c)}`)],read:['hide'],vs,ledHide:false};
+  const parts=[dragVal(n,N,{ask:`Fais glisser la barre jusqu'à <b>${n}</b> sur l'échelle des ${c.u}.`,
+      why:v=>`La barre est sur ${fr(v)}&nbsp;: il faut ${n}. ${v>n?'Recule':'Avance'} encore.`,
+      onOk:async()=>{cap(`${n} sur ${N}&nbsp;: <span class="m">où s'arrête la barre sur la règle&nbsp;?</span>`)}})];
+  if(kind==='qcm'){const L=[OK(pc(pcv)),NO(pc(n),`${n} est un effectif, pas un pourcentage&nbsp;: il faut comparer ${n} à ${N}.`),
+      NO(pc(p),`${D(p)} est la proportion p&nbsp;; en pourcentage, on multiplie par 100.`)];
+    const inv=Q.of(N).div(n).mul(100);if(inv.exact()&&!inv.eq(pcv))L.push(NO(pc(inv),`On a divisé l'ensemble par la partie&nbsp;: un pourcentage d'une partie ne dépasse pas 100${NB}%.`));
+    parts.push(ch(`Quel pourcentage des ${c.u} cela représente-t-il&nbsp;?`,L,{onOk:async()=>{reveal()},meta:{k:'prop',n,N}}))}
+  else parts.push(fill('Calcule la proportion puis le pourcentage&nbsp;:',`p = ${frac(n,N)} = {0}, soit {1} %`,[A(p),A(pcv)],v=>whyProp(v,n,N),{onOk:async()=>{reveal()},specs:[{k:'propd',n,N},{k:'prop',n,N}]}));
+  function reveal(){S.set({read:[{t:pc(pcv)}]});cap(`${frac(n,N)} = ${D(p)} <span class="m">soit</span> <span class="k">${pc(pcv)}</span>`)}
+  return{scene,prompt:K.s(N,n)+(kind==='qcm'?' Place la barre, puis lis la règle.':' Quelle proportion cela représente-t-il&nbsp;?'),parts,
+    cap0:`L'ensemble&nbsp;: ${V(N,c)} <span class="m">=</span> <span class="k">100${NB}%</span>`,meta:{k:'L1',n,N},
+    done:`p = ${frac(n,N)} = ${D(p)}, soit ${pc(pcv)}&nbsp;: la barre s'arrête à ${pc(pcv)} de la règle. La partie se compare toujours à l'ensemble.`}}}
+LV.push({t:'La part',s:'Part',chap:'Partie 1 · Proportion et pourcentage',
+ rule:`<p>Dans une population de référence d'effectif <b>N</b>, la proportion d'une sous-population d'effectif <b>n</b> est p = ${frac('n','N')} (en %&nbsp;: 100p).</p><p>Sur la scène&nbsp;: l'ensemble N est le 100${NB}% de la règle&nbsp;; la barre jusqu'à n se lit directement en %.</p>`,
+ qs:[q1([[30,12],[25,9],[20,7],[40,14],[50,18],[25,16],[20,13],[40,26]]),q1([[25,6],[20,11],[50,32],[40,34],[25,21],[50,7]]),
+     q1([[40,9],[40,13],[80,18],[40,27],[80,14],[16,6],[24,9],[40,3]]),q1([[20,8],[25,10],[40,16],[50,20],[20,5],[40,10],[50,25]],'qcm'),
+     q1([[200,46],[250,60],[300,57],[120,42],[150,27],[500,85],[400,52]])]});
+
+/* =========================================================================
+   Niveau 2 · Le pourcentage d'un effectif
+   ========================================================================= */
+const CTX2=[
+  {c:C.eleves,ttl:'Élèves du collège',s:(T,N)=>`Parmi les <b>${N} élèves</b> d'un collège, <b>${T}${NB}%</b> sont demi-pensionnaires. Combien cela représente-t-il&nbsp;?`},
+  {c:C.abonnes,ttl:'Abonnés du compte',s:(T,N)=>`Un compte du club de basket a <b>${N} abonnés</b>&nbsp;; <b>${T}${NB}%</b> habitent dans la commune du club. Combien sont-ils&nbsp;?`},
+  {c:C.vues,ttl:'Vues d\'un clip',s:(T,N)=>`Un clip de la fête du collège a fait <b>${N} vues</b>&nbsp;; <b>${T}${NB}%</b> ont été faites depuis un ordinateur. Combien de vues cela fait-il&nbsp;?`},
+  {c:C.joueurs,ttl:'Serveur de jeu',s:(T,N)=>`Un serveur de jeu compte <b>${N} joueurs</b>&nbsp;; <b>${T}${NB}%</b> jouent le soir. Combien de joueurs cela fait-il&nbsp;?`}
+];
+function nFor(T,lo,hi){const g=(a,b)=>{while(b){[a,b]=[b,a%b]}return a};const st=100/g(T,100);const c=[];for(let N=st;N<=hi;N+=st)if(N>=lo)c.push(N);return pick(c)}
+function q2(Ts,lo,hi,kind){return()=>{const T=pick(Ts),N=nFor(T,lo,hi),K=pick(CTX2),c=K.c,r=Q.of(T).mul(N).div(100);
+  const scene={ctx:c,title:K.ttl,vmax:N*1.04,track:N,bar:N,rulers:[ruler(N,`100${NB}% = ${V(N,c)}`)],read:['off'],ledHide:false,trLab:true};
+  const parts=[dragPct(0,T,{ask:`Fais glisser la barre jusqu'à <b>${T}${NB}%</b> sur la règle.`,from:100,maxP:100,
+    why:v=>`La barre est sur ${pc(Q.of(v))}&nbsp;: vise ${T}${NB}%.`,live:()=>S.set({ledHide:true}),
+    onOk:async()=>{cap(`${T}${NB}% de ${V(N,c)} <span class="m">: combien&nbsp;?</span>`)}})];
+  if(kind==='qcm'){const L=[OK(V(r,c)),NO(V(Q.of(T).mul(N),c),`On n'a pas divisé par 100&nbsp;: ${T}${NB}% = ${frac(T,100)}.`),NO(V(N-T,c),`On a retiré ${T} à ${N}&nbsp;: un pourcentage n'est pas un nombre à soustraire.`)];
+    const d=Q.of(N).div(T);if(d.isInt()&&!d.eq(r)&&!d.eq(Q.of(T).mul(N))&&d.v!==N-T)L.push(NO(V(d,c),`On a divisé ${N} par ${T}&nbsp;: ${T}${NB}% de N, c'est ${frac(T,100)} × N.`));
+    parts.push(ch(`Combien de ${c.u} cela représente-t-il&nbsp;?`,L.filter((x,i,a)=>a.findIndex(y=>y.h===x.h)===i),{onOk:async()=>{reveal()},meta:{k:'pctof',T,N}}))}
+  else parts.push(fill('Calcule&nbsp;:',`${T} % de ${fr(N)} = ${frac(T,100)} × ${fr(N)} = {0}`,[A(r)],v=>{const x=v[0];
+      if(x&&x.eq(Q.of(T).mul(N)))return `Il manque la division par 100&nbsp;: ${frac(T,100)} × ${fr(N)}.`;
+      return `Une tranche de 10${NB}% vaut ${V(Q.of(N).div(10),c)}&nbsp;: calcule ${T} × ${fr(N)} ÷ 100.`},{onOk:async()=>{reveal()},specs:[{k:'pctof',T,N}]}));
+  function reveal(){S.set({ledHide:false});cap(`${T}${NB}% × ${fr(N)} = <span class="k">${V(r,c)}</span>`)}
+  return{scene,prompt:K.s(T,N),parts,cap0:`L'ensemble&nbsp;: ${V(N,c)} <span class="m">=</span> <span class="k">100${NB}%</span>`,meta:{k:'L2',T,N},
+    done:`${T}${NB}% de ${fr(N)} = ${frac(T,100)} × ${fr(N)} = ${fr(r)}. Chaque tranche de 10${NB}% de la barre vaut ${fr(Q.of(N).div(10))}.`}}}
+/* remise en euros */
+function q2m(){const [P0,T]=pick([[60,15],[45,20],[35,30],[80,15],[24,25],[120,35],[90,30],[70,15]]),c=C.euro,r=Q.of(T).mul(P0).div(100);
+  const scene={ctx:c,title:'Casque audio',vmax:P0*1.04,track:P0,bar:P0,rulers:[ruler(P0,`100${NB}% = ${money(P0)}`)],read:['off']};
+  return{scene,prompt:`Un casque audio coûte <b>${money(P0)}</b>. Le magasin accorde une remise de <b>${T}${NB}%</b>. Quel est le montant de la remise&nbsp;?`,
+    cap0:`Prix affiché&nbsp;: ${money(P0)} <span class="m">=</span> <span class="k">100${NB}%</span>`,meta:{k:'L2m',T,N:P0},
+    parts:[dragPct(0,T,{ask:`Isole la remise&nbsp;: fais glisser la barre jusqu'à <b>${T}${NB}%</b>.`,from:100,maxP:100,why:v=>`La barre est sur ${pc(Q.of(v))}&nbsp;: vise ${T}${NB}%.`,live:()=>S.set({ledHide:true})}),
+      fill('Calcule le montant de la remise&nbsp;:',`${T} % de ${P0} = ${frac(T,100)} × ${P0} = {0} €`,[A(r)],v=>`${frac(T,100)} × ${P0}&nbsp;: multiplie ${P0} par ${T}, puis divise par 100.`,{onOk:async()=>{S.set({ledHide:false});cap(`Remise&nbsp;: <span class="k">${money(r)}</span>`)},specs:[{k:'pctof',T,N:P0}]})],
+    done:`La remise vaut ${frac(T,100)} × ${P0} = ${fr(r)}${NB}€. Le prix à payer sera donc ${P0} − ${fr(r)} = ${fr(Q.of(P0).sub(r))}${NB}€&nbsp;: on le retrouvera au niveau 4.`}}
+LV.push({t:'Le pourcentage',s:'Pourcentage',chap:'Partie 1 · Proportion et pourcentage',
+ rule:`<p>Calculer <b>T${NB}%</b> d'un effectif <b>N</b> revient à calculer ${frac('T',100)} × N.</p><p>Sur la scène&nbsp;: 10${NB}% est une tranche de la barre&nbsp;; ${frac('T',100)} × N est la longueur de la barre arrêtée à T${NB}%.</p>`,
+ qs:[q2([10],60,500),q2([25,50,75,20],40,400),q2([15,18,12,35,45,8,6],100,800),q2([5,30,40,60,15],40,400,'qcm'),q2m]});
+
+/* =========================================================================
+   Niveau 3 · La part de la part (pourcentage de pourcentage)
+   ========================================================================= */
+const CTX3=[
+  {B:'collégiens',Bs:'les collégiens',Cn:'passagers',s:(a,b)=>`Dans un bus, <b>${a}${NB}%</b> des passagers sont des collégiens et, parmi eux, <b>${b}${NB}%</b> sont des filles. Quelle part des passagers sont des collégiennes&nbsp;?`,ttl:'Passagers du bus',icon:'bus'},
+  {B:'abonnés de la région',Bs:'les abonnés de la région',Cn:'abonnés',s:(a,b)=>`<b>${a}${NB}%</b> des abonnés d'un compte habitent dans la région et, parmi eux, <b>${b}${NB}%</b> commentent les publications. Quelle part des abonnés cela représente-t-il&nbsp;?`,ttl:'Abonnés du compte',icon:'user'},
+  {B:'jeunes',Bs:'les jeunes',Cn:'habitants',s:(a,b)=>`Dans une ville, <b>${a}${NB}%</b> des habitants sont des jeunes et, parmi eux, <b>${b}${NB}%</b> pratiquent un sport en club. Quelle part des habitants cela représente-t-il&nbsp;?`,ttl:'Habitants de la ville',icon:'school'},
+  {B:'joueurs connectés',Bs:'les joueurs connectés',Cn:'joueurs',s:(a,b)=>`Ce soir, <b>${a}${NB}%</b> des joueurs d'un serveur sont connectés et, parmi eux, <b>${b}${NB}%</b> jouent en équipe. Quelle part des joueurs du serveur cela représente-t-il&nbsp;?`,ttl:'Joueurs du serveur',icon:'pad'}
+];
+function q3(pool,kind){return()=>{const [a,b]=pick(pool),K=pick(CTX3),g=Q.of(a).mul(b).div(100),c=Object.assign({},C.pct,{icon:K.icon});
+  const scene={ctx:c,title:K.ttl,vmax:104,track:100,bar:100,rulers:[ruler(100,`Tous les ${K.Cn} · 100${NB}%`)],read:['off'],trLab:false,rows:2};
+  const parts=[dragPct(0,a,{ask:`D'abord ${K.Bs}&nbsp;: fais glisser la barre jusqu'à <b>${a}${NB}%</b>.`,step:5,big:2,from:100,maxP:100,why:v=>`La barre est sur ${pc(Q.of(v))}&nbsp;: vise ${a}${NB}%.`}),
+    act(`Zoomer&nbsp;: ${K.Bs} deviennent le nouveau 100${NB}%`,async()=>{cap(`${K.Bs[0].toUpperCase()+K.Bs.slice(1)} = <span class="k">nouveau 100${NB}%</span>`);SND.stretch();
+      await S.rebase(a,`Parmi ${K.Bs} · 100${NB}% = ${a}${NB}% des ${K.Cn}`);S.set({read:['hide','off'],ledHide:true})},{doneLabel:'Zoom effectué'}),
+    dragPct(1,b,{ask:`Fais glisser la barre jusqu'à <b>${b}${NB}%</b> sur la nouvelle règle.`,step:5,big:2,from:100,maxP:100,why:v=>`Sur la nouvelle règle, la barre est sur ${pc(Q.of(v))}&nbsp;: vise ${b}${NB}%.`})];
+  if(kind==='qcm'){const L=[OK(pc(g)),NO(pc(a+b),`On n'additionne pas&nbsp;: ${b}${NB}% porte sur ${K.Bs}, pas sur tous les ${K.Cn}.`),NO(pc(b),`${b}${NB}% est la part parmi ${K.Bs}&nbsp;; lis la barre sur la règle de départ.`)];
+    if(Math.abs(a-b)>0&&a-b!==b)L.push(NO(pc(Math.abs(a-b)),`Une différence de pourcentages ne donne pas la part de la part&nbsp;: on multiplie les proportions.`));
+    parts.push(ch(`Lis la barre sur la règle de départ&nbsp;: quelle part de tous les ${K.Cn}&nbsp;?`,L,{onOk:async()=>{reveal()},meta:{k:'pp',p1:a,p2:b}}))}
+  else parts.push(fill('Calcule la part de la part&nbsp;:',`${D(P(b))} × ${D(P(a))} = {0}, soit {1} %`,[A(g.div(100)),A(g)],v=>{const x=v[0];
+      if(x&&x.eq(Q.of(a+b).div(100)))return `On ne fait pas la somme&nbsp;: c'est un produit de proportions.`;
+      return `Multiplie les deux proportions&nbsp;: ${D(P(b))} × ${D(P(a))}. Puis multiplie par 100 pour le pourcentage.`},{onOk:async()=>{reveal()},specs:[{k:'ppd',p1:a,p2:b},{k:'pp',p1:a,p2:b}]}));
+  function reveal(){S.set({read:[{t:pc(g)},{t:pc(b)}],ledHide:false});cap(`${pc(b)} de ${pc(a)} <span class="m">=</span> <span class="k">${pc(g)}</span> <span class="m">de tous les ${K.Cn}</span>`)}
+  return{scene,prompt:K.s(a,b),parts,cap0:`Tous les ${K.Cn} <span class="m">=</span> <span class="k">100${NB}%</span>`,meta:{k:'L3',p1:a,p2:b},
+    done:`p = ${D(P(b))} × ${D(P(a))} = ${D(g.div(100))}, soit ${pc(g)}. Les ${b}${NB}% se calculent sur ${K.Bs}&nbsp;: c'est une part de part, on multiplie.`}}}
+function q3n(){const [N,a,b]=pick([[400,30,40],[200,60,25],[500,40,30],[300,20,50],[800,25,40],[600,50,30]]),c=C.abonnes,g=Q.of(a).mul(b).div(100),r=g.mul(N).div(100);
+  const scene={ctx:c,title:'Abonnés du compte',vmax:N*1.04,track:N,bar:N,rulers:[ruler(N,`Tous les abonnés · 100${NB}% = ${fr(N)}`)],read:['off'],trLab:true,rows:2};
+  return{scene,prompt:`Un compte compte <b>${fr(N)} abonnés</b>. <b>${a}${NB}%</b> sont des collégiens et, parmi eux, <b>${b}${NB}%</b> sont en 3e. Combien d'abonnés sont des collégiens de 3e&nbsp;?`,
+    cap0:`${fr(N)} abonnés <span class="m">=</span> <span class="k">100${NB}%</span>`,meta:{k:'L3n',N,p1:a,p2:b},
+    parts:[dragPct(0,a,{ask:`Fais glisser la barre jusqu'à <b>${a}${NB}%</b> (les collégiens).`,step:5,big:2,from:100,maxP:100,why:v=>`La barre est sur ${pc(Q.of(v))}&nbsp;: vise ${a}${NB}%.`}),
+      act(`Zoomer&nbsp;: les collégiens deviennent le nouveau 100${NB}%`,async()=>{SND.stretch();await S.rebase(Q.of(a).mul(N).div(100).v,`Parmi les collégiens · 100${NB}% = ${fr(Q.of(a).mul(N).div(100))}`);S.set({read:['hide','off'],ledHide:true})},{doneLabel:'Zoom effectué'}),
+      dragPct(1,b,{ask:`Fais glisser la barre jusqu'à <b>${b}${NB}%</b> sur la nouvelle règle.`,step:5,big:2,from:100,maxP:100,why:v=>`Vise ${b}${NB}% sur la nouvelle règle.`}),
+      fill('Calcule&nbsp;:',`${D(P(b))} × ${D(P(a))} = {0}, puis ${pc(g)} de ${fr(N)} = {1} abonnés`,[A(g.div(100)),A(r)],v=>`D'abord le produit des proportions, puis ${frac(D(g),100)} × ${fr(N)}.`,{onOk:async()=>{S.set({read:[{t:pc(g)},{t:pc(b)}],ledHide:false});cap(`${pc(g)} de ${fr(N)} = <span class="k">${fr(r)} abonnés</span>`)},specs:[{k:'ppd',p1:a,p2:b},{k:'ppn',N,p1:a,p2:b}]})],
+    done:`${D(P(b))} × ${D(P(a))} = ${D(g.div(100))}&nbsp;: ${pc(g)} des abonnés, soit ${frac(D(g),100)} × ${fr(N)} = ${fr(r)} abonnés.`}}
+LV.push({t:'La part de la part',s:'Part de part',chap:'Partie 1 · Pourcentage de pourcentage',
+ rule:`<p>Si A ⊂ B et B ⊂ C, alors p(A/C) = p(A/B) × p(B/C).</p><p>Exemple du cours&nbsp;: 40${NB}% de scolaires et, parmi eux, 60${NB}% de filles&nbsp;: 0,60 × 0,40 = 0,24, soit 24${NB}%.</p><p>Sur la scène&nbsp;: on zoome sur la partie B, qui devient le nouveau 100${NB}%.</p>`,
+ qs:[q3([[40,60],[30,40],[50,30],[60,50],[20,50],[80,25]]),q3([[25,60],[50,70],[40,25],[70,20],[30,50]]),q3([[60,40],[45,20],[80,75],[20,30],[90,50]],'qcm'),q3([[75,40],[35,20],[50,50],[40,45],[65,20]]),q3n]});
+
+/* =========================================================================
+   Niveau 4 · Hausses et baisses (coefficient multiplicateur)
+   ========================================================================= */
+const ITEMS={euro:[['Paire de baskets',80],['Casque audio',49],['Jeu vidéo',60],['Place de concert',45],['Ordinateur',750],['Vélo',420],['Sac de sport',160],['Abonnement musique',12],['Coque de téléphone',20],['Enceinte',64]],
+  abonnes:[['Abonnés du compte',2400],['Abonnés du compte',1500],['Abonnés du compte',800],['Abonnés du compte',3000]],
+  go:[['Forfait mobile',20],['Forfait mobile',40],['Forfait mobile',80]]};
+function evoScene(c,ttl,V0,maxP){return{ctx:c,title:ttl,vmax:span(V0,maxP),bar:V0,base:V0,baseLab:'départ',rulers:[ruler(V0,`100${NB}% = ${V(V0,c)} (départ)`)],read:['off']}}
+function chunk(V0,V1,c){const d=Q.of(V1).sub(V0);return (d.n>0?'+':MINUS)+V(d.abs(),c)}
+function q4(sgn,kind){return()=>{
+  const ck=pick(sgn>0?['euro','euro','abonnes','go']:['euro','euro','abonnes']),c=C[ck==='euro'?'euro':ck],it=pick(ITEMS[ck]);
+  let [ttl,V0]=it;let T;
+  const okT=sgn>0?[5,8,10,12,15,20,25,30,40,50]:[10,12,15,20,25,30,35,40,60];
+  do{T=pick(okT)}while(!Q.of(V0).mul(100+sgn*T).div(100).mul(c.money?100:1).isInt());
+  const t=sgn*T,k=Q.of(100+t).div(100),V1=k.mul(V0);
+  const scene=evoScene(c,ttl,V0,Math.max(130,100+t+15));
+  const parts=[dragPct(0,100+t,{ask:`${sgn>0?'Augmente':'Diminue'} de <b>${T}${NB}%</b>&nbsp;: fais glisser le bout de la barre jusqu'à la bonne graduation.`,from:100,maxP:Math.floor(scene.vmax/V0*100),
+      why:v=>v===T||v===-T?`La barre est sur ${pc(Q.of(v))}&nbsp;: c'est seulement la ${sgn>0?'hausse':'baisse'}. La nouvelle valeur, c'est 100${NB}% ${sgn>0?'+':MINUS} ${T}${NB}%.`:
+        `La barre est sur ${pc(Q.of(v))}. Pars de 100${NB}% (la valeur de départ) et ${sgn>0?'ajoute':'retire'} ${T}${NB}%.`,
+      live:()=>S.set({ledHide:true,chunkLab:null}),onOk:async()=>{S.set({chunkLab:`${t>0?'+':MINUS}${T}${NB}%`});cap(`${V(V0,c)} <span class="m">→</span> ${pc(100+t)} <span class="m">de la valeur de départ</span>`)}})];
+  if(kind==='qcm'){const L=[OK('× '+D(k)),NO('× '+D(P(T)),`× ${D(P(T))} donne seulement la ${sgn>0?'hausse':'baisse'}, pas la nouvelle valeur.`),
+      NO('× '+D(Q.of(100-t).div(100)),`C'est le coefficient d'une ${sgn>0?'baisse':'hausse'} de ${T}${NB}%.`)];
+    const w=Q.of(100+sgn*T*10).div(100);if(T<10&&w.n>0&&!w.eq(k))L.push(NO('× '+D(w),`${T}${NB}% = ${D(P(T))}, pas ${D(Q.of(T).div(10))}.`));
+    parts.push(ch(`${sgn>0?'Augmenter':'Diminuer'} de ${T}${NB}%, c'est multiplier par…`,L.filter((x,i,a)=>a.findIndex(y=>y.h===x.h)===i),{onOk:async()=>{reveal()},meta:{k:'coef',t}}))}
+  else parts.push(fill('Le coefficient multiplicateur, puis la nouvelle valeur&nbsp;:',`k = 1 ${sgn>0?'+':'−'} ${frac(T,100)} = {0}&nbsp;; ${fr(V0)} × k = {1}${c.money?' €':' '+c.u}`,[A(k),A(V1)],v=>{const x=v[0];
+      if(x&&x.eq(P(T)))return `${D(P(T))} donne seulement la ${sgn>0?'hausse':'baisse'}&nbsp;: il faut 1 ${sgn>0?'+':'−'} ${D(P(T))}.`;
+      if(x&&x.eq(Q.of(100-t).div(100)))return `Attention au sens&nbsp;: une ${sgn>0?'hausse':'baisse'} ${sgn>0?'agrandit':'raccourcit'} la barre, donc k ${sgn>0?'&gt;':'&lt;'} 1.`;
+      if(x&&x.eq(k))return `Le coefficient est juste&nbsp;; calcule maintenant ${fr(V0)} × ${D(k)}.`;
+      return `${sgn>0?'Augmenter':'Diminuer'} de ${T}${NB}% revient à multiplier par 1 ${sgn>0?'+':'−'} ${frac(T,100)}.`},{onOk:async()=>{reveal()},specs:[{k:'coef',t},{k:'apply',V:V0,t}]}));
+  function reveal(){S.set({ledHide:false,chunkLab:chunk(V0,V1,c)});cap(`${fr(V0)} × ${D(k)} = <span class="k">${V(V1,c)}</span>`)}
+  return{scene,prompt:`${ttl}&nbsp;: <b>${V(V0,c)}</b>. ${ck==='euro'?'Le prix':ck==='go'?'Le volume de données':'Le nombre d\'abonnés'} ${sgn>0?'augmente':'diminue'} de <b>${T}${NB}%</b>.`,parts,
+    cap0:`Départ&nbsp;: ${V(V0,c)} <span class="m">=</span> <span class="k">100${NB}%</span>`,meta:{k:'L4',V:V0,t},
+    done:`${sgn>0?'Augmenter':'Diminuer'} de ${T}${NB}%, c'est multiplier par ${D(k)}&nbsp;: ${fr(V0)} × ${D(k)} = ${fr(V1)}. La barre mesure ${pc(100+t)} de la barre de départ.`}}}
+function q4c(){const t=pick([-15,-10,-35,-40,35,20,5,-5,60,-60]),k=Q.of(100+t).div(100),V0=pick([40,60,80,120,200]),c=C.euro,T=Math.abs(t);
+  const scene=evoScene(c,'Prix d\'un article',V0,Math.max(130,100+t+15));
+  const w1=t>0?`hausse de ${pc(100+t)}`:`baisse de ${pc(100+t)}`;
+  return{scene,prompt:`Le prix d'un article est multiplié par <b>${D(k)}</b>. Quelle évolution cela représente-t-il&nbsp;?`,meta:{k:'L4c',c:D(k)},
+    cap0:`Coefficient ${D(k)} <span class="m">: la barre mesure</span> ${D(k)} <span class="m">fois sa longueur</span>`,
+    parts:[dragPct(0,100+t,{ask:`Multiplier par ${D(k)}, c'est amener la barre à ${D(k)} × 100${NB}%&nbsp;: fais-la glisser.`,from:100,maxP:Math.floor(scene.vmax/V0*100),
+        why:v=>`${D(k)} × 100${NB}% = ${pc(100+t)}&nbsp;: la barre est sur ${pc(Q.of(v))}.`,live:()=>S.set({chunkLab:null})}),
+      ch('Quelle est l\'évolution&nbsp;?',[OK(t>0?`hausse de ${pc(T)}`:`baisse de ${pc(T)}`),NO(w1,`${pc(100+t)}, c'est la nouvelle valeur. L'évolution, c'est l'écart avec 100${NB}%.`),
+        NO(t>0?`baisse de ${pc(T)}`:`hausse de ${pc(T)}`,`Coefficient ${t>0?'supérieur':'inférieur'} à 1&nbsp;: la barre ${t>0?'s\'allonge':'raccourcit'}, c'est une ${t>0?'hausse':'baisse'}.`),
+        NO(`${t>0?'hausse':'baisse'} de ${pc(P(T))}`,`${D(P(T))} est une proportion&nbsp;; en pourcentage, c'est ${pc(T)}.`)],{meta:{k:'ev',c:D(k)},onOk:async()=>{S.set({chunkLab:`${t>0?'+':MINUS}${T}${NB}%`});cap(`× ${D(k)} = ${t>0?'+':MINUS}${pc(T)}`)}})],
+    done:`× ${D(k)}&nbsp;: k = 1 ${t>0?'+':'−'} ${D(P(T))}, donc une ${t>0?'hausse':'baisse'} de ${pc(T)}.`}}
+LV.push({t:'Hausses et baisses',s:'Hausse, baisse',chap:'Partie 2 · Évolution en pourcentage',
+ rule:`<p>Augmenter une valeur de T${NB}% revient à multiplier par <b>1 + ${frac('T',100)}</b>.</p><p>Diminuer une valeur de T${NB}% revient à multiplier par <b>1 − ${frac('T',100)}</b>.</p><p>Exemple du cours&nbsp;: 49(1 + 0,08) = 52,92 et 160(1 − 0,35) = 104.</p><p>Ce nombre est le <b>coefficient multiplicateur</b>&nbsp;: la barre arrive à k × 100${NB}% de la règle de départ.</p>`,
+ qs:[q4(1),q4(-1),()=>q4(pick([1,-1]))(),()=>q4(pick([1,-1]),'qcm')(),q4c]});
+
+/* =========================================================================
+   Niveau 5 · Le taux d'évolution
+   ========================================================================= */
+const R5=[{c:C.euro,ttl:'Prix d\'un article',a:'Le prix d\'un article passe'},{c:C.abonnes,ttl:'Abonnés du compte',a:'Le nombre d\'abonnés d\'un compte passe'},{c:C.vues,ttl:'Vues par semaine',a:'Le nombre de vues hebdomadaires d\'une chaîne passe'}];
+function rateScene(K,V0,V1){const mx=Math.max(130,Math.ceil(V1/V0*100/10)*10+15);return evoScene(K.c,K.ttl,V0,mx)}
+function q5(pool,kind){return()=>{const [V0,V1]=pick(pool),K=pick(R5),c=K.c,d=Q.of(V1).sub(V0),t=d.div(V0),tp=t.mul(100),exact=tp.exact()&&tp.mul(10).isInt();
+  const scene=rateScene(K,V0,V1);scene.read=['off'];
+  const parts=[act('Lancer l\'évolution',async()=>{cap(`${V(V0,c)} <span class="m">→</span> ${V(V1,c)}`);await S.moveBar(V1,1200);S.set({chunkLab:chunk(V0,V1,c),read:['hide']})},{doneLabel:'Évolution jouée'})];
+  if(kind==='qcm'){const r1=d.div(V1).mul(100);const L=[OK(spc(tp)),NO(spc(d),`${fr(d.abs())} est l'écart en ${c.money?'euros':c.u}, pas un taux&nbsp;: on le divise par la valeur de départ.`),
+      NO((r1.exact()&&r1.mul(10).isInt()?'':'≈ ')+spc(r1.round(1)),`On divise par la valeur de DÉPART (${fr(V0)}), pas par la valeur d'arrivée.`),NO(spc(Q.of(V1).div(V0).mul(100)),`${pc(Q.of(V1).div(V0).mul(100))}, c'est la position de la barre&nbsp;; le taux, c'est l'écart avec 100${NB}%.`)];
+    parts.push(ch('Quel est le taux d\'évolution&nbsp;?',L,{onOk:async()=>{reveal()},meta:{k:'rate',V0,V1}}))}
+  else if(exact)parts.push(fill('Calcule le taux d\'évolution&nbsp;:',`${fr(V1)} − ${fr(V0)} = {0}&nbsp;; t = ${frac(fr(V1)+' − '+fr(V0),fr(V0))} = {1}, soit {2} %`,[A(d),A(t),A(tp)],v=>{const [a,b]=v;
+      if(a&&!a.eq(d))return `L'écart, c'est arrivée − départ&nbsp;: ${fr(V1)} − ${fr(V0)}${d.n<0?' (négatif pour une baisse)':''}.`;
+      if(b&&b.eq(d.div(V1)))return `On divise par la valeur de départ ${fr(V0)}, pas par ${fr(V1)}.`;
+      return `t = ${frac('V<sub>1</sub> − V<sub>0</sub>','V<sub>0</sub>')}&nbsp;: divise l'écart par ${fr(V0)}, puis multiplie par 100 pour le pourcentage.`},{sign:[true,true,true],onOk:async()=>{reveal()},specs:[{k:'diff',V0,V1},{k:'rated',V0,V1},{k:'rate',V0,V1}]}));
+  else parts.push(fill('Calcule le taux d\'évolution (arrondi à 0,1 %)&nbsp;:',`${fr(V1)} − ${fr(V0)} = {0}&nbsp;; t = ${frac(fr(V1)+' − '+fr(V0),fr(V0))} ≈ {1} %`,[A(d),A(tp.round(1))],v=>{const [a,b]=v;
+      if(a&&!a.eq(d))return `L'écart, c'est arrivée − départ.`;if(b&&b.eq(d.div(V1).mul(100).round(1)))return `On divise par la valeur de départ ${fr(V0)}.`;
+      return `Divise ${fr(d)} par ${fr(V0)}, multiplie par 100, puis arrondis au dixième.`},{sign:[true,true],onOk:async()=>{reveal()},specs:[{k:'diff',V0,V1},{k:'rate',V0,V1,r:1}]}));
+  function reveal(){S.set({read:[{t:(exact?'':'≈ ')+pc(Q.of(V1).div(V0).mul(100).round(1))}]});cap(`t = ${frac(fr(d),fr(V0))} ${exact?'=':'≈'} <span class="k">${spc(exact?tp:tp.round(1))}</span>`)}
+  return{scene,prompt:`${K.a} de <b>${V(V0,c)}</b> à <b>${V(V1,c)}</b>.`+(kind==='qcm'?'':exact?' Calcule le taux d\'évolution.':' Calcule le taux d\'évolution, arrondi à 0,1&nbsp;%.'),parts,
+    cap0:`Départ&nbsp;: ${V(V0,c)} <span class="m">=</span> <span class="k">100${NB}%</span>`,meta:{k:'L5',V0,V1},
+    done:`t = ${frac('V<sub>1</sub> − V<sub>0</sub>','V<sub>0</sub>')} = ${frac(fr(d),fr(V0))} ${exact?'= '+D(t)+', soit '+spc(tp):'≈ '+spc(tp.round(1))}. On compare toujours l'écart à la valeur de DÉPART, le 100${NB}% de la règle.`}}}
+LV.push({t:'Le taux',s:'Taux',chap:'Partie 2 · Évolution en pourcentage',
+ rule:`<p>Si une valeur passe de V<sub>0</sub> à V<sub>1</sub>, le taux d'évolution est t = ${frac('V<sub>1</sub> − V<sub>0</sub>','V<sub>0</sub>')}.</p><p>Exemple du cours&nbsp;: de 8500 à 10${' '}400, t = ${frac('10 400 − 8500',8500)} ≈ 0,224, soit 22,4${NB}%.</p><p>Sur la scène&nbsp;: V<sub>0</sub> est le 100${NB}%&nbsp;; t est l'écart entre la barre et 100${NB}%, positif pour une hausse, négatif pour une baisse.</p>`,
+ qs:[q5([[36,45],[50,65],[40,46],[80,100],[120,150],[250,300],[60,63],[200,230]]),q5([[80,68],[50,40],[250,200],[120,90],[40,34],[200,170],[60,51]]),
+     q5([[36,42],[8500,10400],[60,70],[45,52],[30,26],[90,100],[120,100]]),q5([[36,45],[80,60],[40,50],[50,60],[200,150],[25,30]],'qcm'),q5([[50,40],[80,92],[160,104],[75,60],[64,80]])]});
+
+/* =========================================================================
+   Niveau 6 · Le nouveau 100 % (évolutions successives)
+   ========================================================================= */
+function q6(pool,withChoice){return()=>{const [t1,t2]=pick(pool);let K,V0,c;
+  do{K=pick([{c:C.euro,ttl:'Prix des baskets',sj:'Le prix des baskets',V:[50,80,100,200]},{c:C.abonnes,ttl:'Abonnés du compte',sj:'Le nombre d\'abonnés d\'un compte',V:[200,500,1000,2000]},{c:C.euro,ttl:'Salaire mensuel',sj:'Un salaire mensuel',V:[1800,1500,2000]}]);
+    c=K.c;V0=pick(K.V)}while(!Q.of(V0).mul(100+t1).mul(100+t2).div(c.money?100:10000).isInt()||!Q.of(V0).mul(100+t1).div(c.money?1:100).isInt());
+  const k1=Q.of(100+t1).div(100),k2=Q.of(100+t2).div(100),kg=k1.mul(k2),V1=k1.mul(V0),V2=kg.mul(V0),g=kg.sub(1).mul(100);
+  const maxP=Math.max(130,Math.ceil(Math.max(100+t1,k1.mul(100+t2).v,100)/10)*10+15);
+  const scene=evoScene(c,K.ttl,V0,maxP);scene.rows=2;scene.rulers[0].name=`Règle de départ · 100${NB}% = ${V(V0,c)}`;
+  const ev=t=>{t=Q.of(t);return (t.n>0?'+':MINUS)+pc(t.abs())};
+  const parts=[dragPct(0,100+t1,{ask:`1<sup>re</sup> évolution&nbsp;: <b>${ev(t1)}</b>. Fais glisser la barre.`,from:100,maxP:Math.floor(maxP),
+      why:v=>`Pars de 100${NB}% et ${t1>0?'ajoute':'retire'} ${pc(Math.abs(t1))}&nbsp;: la barre est sur ${pc(Q.of(v))}.`,live:()=>S.set({ledHide:true}),
+      onOk:async()=>{S.set({ledHide:false});cap(`${fr(V0)} × ${D(k1)} = ${V(V1,c)}`)}}),
+    act(`La nouvelle valeur devient le nouveau 100${NB}%`,async()=>{SND.stretch();cap(`Nouveau 100${NB}% = <span class="k">${V(V1,c)}</span> <span class="m">· 10${NB}% =</span> ${V(V1.div(10),c)} <span class="m">(avant&nbsp;: ${V(Q.of(V0).div(10),c)})</span>`);
+      await S.rebase(V1.v,`Nouvelle règle · 100${NB}% = ${V(V1,c)}`,`Règle de départ · 100${NB}% = ${V(V0,c)}`);S.set({read:['hide','off'],ghostBar:null})},{doneLabel:'Nouveau 100 % en place'}),
+    dragPct(1,100+t2,{ask:`2<sup>e</sup> évolution&nbsp;: <b>${ev(t2)}</b>, sur la nouvelle règle.`,from:100,maxP:Math.floor(maxP*V0/V1.v),
+      why:v=>`Sur la NOUVELLE règle, pars de 100${NB}% et ${t2>0?'ajoute':'retire'} ${pc(Math.abs(t2))}&nbsp;: la barre est sur ${pc(Q.of(v))}.`,live:()=>S.set({ledHide:true}),
+      onOk:async()=>{S.set({ledHide:false,chunkLab:chunk(V0,V2,c)});cap(`${V(V1,c)} × ${D(k2)} = ${V(V2,c)} <span class="m">· départ&nbsp;:</span> <span class="k">${V(V0,c)}</span>`)}})];
+  if(withChoice){const back=t1===-t2;parts.push(ch('Lis la barre sur la règle de départ&nbsp;: où arrive-t-on&nbsp;?',[
+      OK(`À ${pc(kg.mul(100))} du départ&nbsp;: évolution globale de ${ev(g.v)}`),
+      NO(`Pile au départ&nbsp;: ${ev(t1)} et ${ev(t2)} s'annulent`,back?`Regarde le repère doré&nbsp;: la barre ne l'atteint pas. La ${t2<0?'baisse':'hausse'} de ${pc(Math.abs(t2))} porte sur ${V(V1,c)}, pas sur ${V(V0,c)}.`:`Les deux évolutions ne sont pas opposées&nbsp;: lis la règle de départ.`),
+      NO(`À ${pc(100+t1+t2)} du départ&nbsp;: évolution globale de ${ev(t1+t2)}`,`On n'additionne pas les pourcentages&nbsp;: la 2<sup>e</sup> évolution se calcule sur le nouveau 100${NB}%.`)].filter((x,i)=>!(i===2&&t1+t2===0)),
+      {meta:{k:'g',ts:[t1,t2]},onOk:async()=>{S.set({read:[{t:pc(kg.mul(100))},{t:pc(100+t2)}]})}}))}
+  parts.push(fill('Coefficient global et évolution globale&nbsp;:',`k = ${D(k1)} × ${D(k2)} = {0}&nbsp;: évolution globale de {1} %`,[A(kg),A(g)],v=>{const [a,b]=v;
+      if(b&&b.eq(t1+t2))return `On n'additionne pas les pourcentages&nbsp;: k<sub>global</sub> = k<sub>1</sub> × k<sub>2</sub>.`;
+      if(a&&!a.eq(kg))return `Multiplie les coefficients&nbsp;: ${D(k1)} × ${D(k2)}.`;
+      if(b&&b.eq(kg.mul(100)))return `${pc(kg.mul(100))}, c'est la position de la barre&nbsp;; l'évolution, c'est l'écart avec 100${NB}%.`;
+      return `L'évolution globale est (k − 1) × 100, avec son signe.`},{sign:[false,true],onOk:async()=>{S.set({read:[{t:pc(kg.mul(100))},{t:pc(100+t2)}]});cap(`k = ${D(k1)} × ${D(k2)} = ${D(kg)} <span class="m">soit</span> <span class="k">${spc(g)}</span>`)},specs:[{k:'gk',ts:[t1,t2]},{k:'g',ts:[t1,t2]}]}));
+  return{scene,prompt:`${K.sj} est de <b>${V(V0,c)}</b>. Il évolue de <b>${ev(t1)}</b>, puis de <b>${ev(t2)}</b>.${t1===-t2?' Revient-on au départ&nbsp;?':''}`,parts,
+    cap0:`Départ&nbsp;: ${V(V0,c)} <span class="m">=</span> <span class="k">100${NB}%</span>`,meta:{k:'L6',V:V0,ts:[t1,t2]},
+    done:`k<sub>global</sub> = ${D(k1)} × ${D(k2)} = ${D(kg)}&nbsp;: évolution globale de ${spc(g)}${t1===-t2?`, et non 0${NB}%`:!g.eq(t1+t2)?`, et non ${spc(t1+t2)}`:''}. Après la 1<sup>re</sup> évolution, ${V(V1,c)} est devenu le nouveau 100${NB}%.`}}}
+LV.push({t:'Le nouveau 100 %',s:'Nouveau 100 %',chap:'Partie 3 · Évolutions successives',
+ rule:`<p>Le coefficient multiplicateur global est le produit des coefficients&nbsp;: k<sub>global</sub> = k<sub>1</sub> × k<sub>2</sub> × ⋯</p><p>Exemple du cours&nbsp;: +10${NB}% puis −5${NB}%&nbsp;: 1,10 × 0,95 = 1,045, soit +4,5${NB}%.</p><p>Sur la scène&nbsp;: après chaque évolution, la nouvelle valeur devient le <b>nouveau 100${NB}%</b>. La règle s'étire (ou se resserre)&nbsp;: une tranche de 10${NB}% n'a plus la même taille.</p>`,
+ qs:[q6([[20,-20]],true),q6([[10,-5],[20,-10],[25,-20],[50,-20]]),q6([[-20,20],[-10,10],[-50,50]],true),q6([[3,4],[10,10],[5,2],[20,5]]),q6([[-10,-10],[-20,-20],[-5,-10],[-30,-20]],true)]});
+
+/* =========================================================================
+   Niveau 7 · Le retour (évolution réciproque)
+   ========================================================================= */
+function q7(pool,o){return()=>{o=o||{};const [t,back]=pick(pool),K=pick([{c:C.euro,ttl:'Prix soldé',V:pick([40,80,120])},{c:C.abonnes,ttl:'Abonnés du compte',V:pick([400,800,1200])},{c:C.go,ttl:'Forfait mobile',V:pick([20,40,80])}]);
+  const c=K.c,V0=K.V,k=Q.of(100+t).div(100),V1=k.mul(V0),kr=Q.of(1).div(k),r=kr.sub(1).mul(100);
+  const maxP=Math.max(130,100+t+15,105);
+  const scene=evoScene(c,K.ttl,V0,maxP);scene.rows=2;scene.rulers[0].name=`Règle de départ · 100${NB}% = ${V(V0,c)}`;
+  const ev=x=>(x>0?'+':MINUS)+pc(Math.abs(x));const wrong=-t;
+  const parts=[dragPct(0,100+t,{ask:`Évolution&nbsp;: <b>${ev(t)}</b>. Fais glisser la barre.`,from:100,step:Number.isInteger(t)?1:.5,big:Number.isInteger(t)?10:20,maxP:Math.floor(maxP),why:v=>`Pars de 100${NB}% et ${t>0?'ajoute':'retire'} ${pc(Math.abs(t))}.`,
+      live:()=>S.set({ledHide:true}),onOk:async()=>{S.set({ledHide:false});cap(`${V(V0,c)} × ${D(k)} = ${V(V1,c)}`)}}),
+    act(`La nouvelle valeur devient le nouveau 100${NB}%`,async()=>{SND.stretch();await S.rebase(V1.v,`Nouvelle règle · 100${NB}% = ${V(V1,c)}`,`Règle de départ · 100${NB}% = ${V(V0,c)}`);
+      S.set({read:['hide','off'],baseLab:'objectif : départ'});cap(`Objectif&nbsp;: revenir à <span class="k">${V(V0,c)}</span>`)},{doneLabel:'Nouveau 100 % en place'})];
+  if(o.tryWrong){const kw=Q.of(100+wrong).div(100),Vw=kw.mul(V1);
+    parts.push(act(`Essayer ${ev(wrong)}`,async()=>{await S.moveBar(Vw.v,1100);S.set({gap:{a:Math.min(Vw.v,V0),b:Math.max(Vw.v,V0),t:(Vw.cmp(V0)<0?'il manque ':'trop de ')+V(Q.of(V0).sub(Vw).abs(),c)},read:['hide',{t:pc(100+wrong)}]});
+      cap(`${V(V1,c)} × ${D(kw)} = ${V(Vw,c)} <span class="m">≠</span> <span class="k">${V(V0,c)}</span>`);await S.sleep(500)},{doneLabel:`${ev(wrong)} ne suffit pas`,ask:`Le réflexe&nbsp;: «&nbsp;${ev(wrong)} pour annuler ${ev(t)}&nbsp;». Essaie&nbsp;!`}));}
+  if(o.round){parts.push(act('Ramener la barre au départ',async()=>{S.set({gap:null});await S.moveBar(V0,1100);S.set({read:[{t:pc(100)},{t:'≈ '+pc(kr.mul(100).round(1))}]});cap(`Retour à ${V(V0,c)}&nbsp;: <span class="m">sur la nouvelle règle, la barre est à</span> ≈ ${pc(kr.mul(100).round(1))}`)},{doneLabel:'Retour au départ'}));
+    parts.push(fill('Calcule le coefficient réciproque (arrondi au millième) et l\'évolution (arrondie à 0,1 %)&nbsp;:',`k<sub>réciproque</sub> = ${frac(1,D(k))} ≈ {0}&nbsp;: évolution d'environ {1} %`,[A(kr.round(3)),A(r.round(1))],v=>{const [a,b]=v;
+      if(b&&b.eq(-t))return `C'est le réflexe à éviter&nbsp;: ${ev(-t)} se calcule sur ${V(V1,c)}, pas sur ${V(V0,c)}.`;
+      return `Le coefficient réciproque est l'inverse&nbsp;: 1 ÷ ${D(k)}. Puis (k − 1) × 100, arrondi au dixième.`},{sign:[false,true],specs:[{k:'rk',t,r:3},{k:'r',t,r:1}]}))}
+  else{const tgt=r;
+    parts.push(dragPct(1,Q.of(100).add(tgt).v,{ask:`Fais glisser la barre sur la NOUVELLE règle jusqu'au repère doré du départ.`,step:o.step||1,big:o.step?20:10,from:o.tryWrong?100+wrong:100,maxP:Math.floor(maxP*V0/V1.v),
+      why:v=>`Sur la nouvelle règle, la barre est sur ${pc(Q.of(v))}&nbsp;: le repère doré du départ ${Q.of(v).cmp(Q.of(100).add(tgt))<0?'est plus loin':'est moins loin'}.`,
+      live:()=>S.set({gap:null}),onOk:async()=>{S.set({read:[{t:pc(100)},{t:pc(Q.of(100).add(tgt))}]});cap(`${V(V1,c)} × ${D(kr)} = <span class="k">${V(V0,c)}</span>`)}}));
+    if(o.qcm)parts.push(ch('Quelle évolution ramène au départ&nbsp;?',[OK((tgt.n>0?'hausse':'baisse')+' de '+pc(tgt.abs())),NO((t>0?'baisse':'hausse')+' de '+pc(Math.abs(t)),`C'est le réflexe à éviter&nbsp;: l'évolution de retour se calcule sur le nouveau 100${NB}% (${V(V1,c)}).`),
+      NO((tgt.n>0?'hausse':'baisse')+' de '+pc(kr.mul(100)),`${pc(kr.mul(100))}, c'est la position de la barre sur la nouvelle règle&nbsp;; l'évolution, c'est l'écart avec 100${NB}%.`),
+      NO((tgt.n>0?'baisse':'hausse')+' de '+pc(tgt.abs()),`Attention au sens&nbsp;: pour revenir au départ, la barre doit ${tgt.n>0?'s\'allonger':'raccourcir'}.`)].filter((x,i,a)=>a.findIndex(y=>y.h===x.h)===i).slice(0,4),{meta:{k:'r',t}}));
+    else parts.push(fill('Coefficient réciproque et évolution&nbsp;:',`k<sub>réciproque</sub> = ${frac(1,D(k))} = {0}&nbsp;: évolution de {1} %`,[A(kr),A(tgt)],v=>{const [a,b]=v;
+      if(b&&b.eq(-t))return `C'est le réflexe à éviter&nbsp;: ${ev(-t)} se calcule sur ${V(V1,c)}.`;if(a&&!a.eq(kr))return `Le coefficient réciproque est l'inverse&nbsp;: 1 ÷ ${D(k)}.`;
+      return `L'évolution est (k − 1) × 100, avec son signe.`},{sign:[false,true],specs:[{k:'rk',t},{k:'r',t}]}))}
+  return{scene,prompt:`${K.ttl}&nbsp;: <b>${V(V0,c)}</b>. ${c.money?'Le prix':'La valeur'} évolue de <b>${ev(t)}</b>. Quelle évolution permet de revenir à la valeur de départ&nbsp;?`,parts,
+    cap0:`Départ&nbsp;: ${V(V0,c)} <span class="m">=</span> <span class="k">100${NB}%</span>`,meta:{k:'L7',V:V0,t},
+    done:`k<sub>réciproque</sub> = ${frac(1,D(k))} ${kr.exact()?'= '+D(kr)+'&nbsp;: '+(r.n>0?'hausse':'baisse')+' de '+pc(r.abs()):'≈ '+D(kr.round(3))+'&nbsp;: '+(r.n>0?'hausse':'baisse')+' d\'environ '+pc(r.abs().round(1))}, et non ${ev(-t)}&nbsp;: le retour se calcule sur le nouveau 100${NB}%.`}}}
+LV.push({t:'Le retour',s:'Retour',chap:'Partie 3 · Évolution réciproque',
+ rule:`<p>Le coefficient multiplicateur de l'évolution réciproque est l'inverse&nbsp;: k<sub>réciproque</sub> = ${frac(1,'k')}.</p><p>Exemple du cours&nbsp;: une valeur diminue de 8${NB}%, coefficient 0,92&nbsp;; pour revenir à la valeur initiale&nbsp;: ${frac(1,'0,92')} ≈ 1,087, soit +8,7${NB}%.</p><p>Sur la scène&nbsp;: on part du nouveau 100${NB}% et on vise le repère doré du départ.</p>`,
+ qs:[q7([[-20,25]],{tryWrong:true}),q7([[25,-20],[100,-50]]),q7([[-50,100],[-20,25],[-60,150]],{tryWrong:true}),q7([[-8],[-12],[-30],[15],[-15]].map(x=>[x[0]]),{round:true}),q7([[60,-37.5],[25,-20],[-37.5,60],[100,-50]],{qcm:true,step:.5})]});
+
+/* =========================================================================
+   Le labo
+   ========================================================================= */
+const LAB=(()=>{let running=false,last=null;
+  const rd=id=>{const q=Q.parse($(id).value.replace('%',''));return q};
+  function check(){const v=rd('lv0'),a=rd('la'),b=rd('lb');
+    if(!v||!v.isInt()||v.v<1||v.v>100000)return 'Valeur de départ&nbsp;: un nombre entier de 1 à 100\u202f000.';
+    if(!a||!b||a.v<-90||b.v<-90||a.v>200||b.v>200)return 'Évolutions&nbsp;: entre −90&nbsp;% et +200&nbsp;%.';
+    if(!a.mul(10).isInt()||!b.mul(10).isInt())return 'Évolutions&nbsp;: au dixième de pourcent près.';
+    return ''}
+  function open(){$('lquick').innerHTML=[[20,-20],[10,-5],[-50,50],[-20,25],[50,-50],[3,4]].map(([a,b])=>`<button type="button" data-a="${a}" data-b="${b}">${a>0?'+':MINUS}${Math.abs(a)} puis ${b>0?'+':MINUS}${Math.abs(b)}</button>`).join('');
+    idle()}
+  function idle(){const v=rd('lv0')||Q.of(50);S.cursor(null,null);S.reset({ctx:C.euro,title:'Ma valeur',vmax:v.v*1.3,bar:v.v,base:v.v,rulers:[ruler(v.v,`Règle de départ · 100${NB}% = ${V(v,C.euro)}`)],read:['off']});cap('Choisis tes deux évolutions, puis lance.')}
+  async function go(){if(running)return;const w=check();$('lwarn').innerHTML=w;if(w)return;running=true;busy=true;$('lgo').disabled=true;$('lback').disabled=true;
+    const v=rd('lv0'),a=rd('la'),b=rd('lb'),k1=a.add(100).div(100),k2=b.add(100).div(100),kg=k1.mul(k2),V1=k1.mul(v),V2=kg.mul(v),g=kg.sub(1).mul(100),kr=Q.of(1).div(kg),r=kr.sub(1).mul(100);
+    const mx=Math.max(1.3,k1.v*1.12,kg.v*1.12,1.05);
+    S.reset({ctx:C.euro,title:'Ma valeur',rows:2,vmax:v.v*mx,bar:v.v,base:v.v,rulers:[ruler(v.v,`Règle de départ · 100${NB}% = ${V(v,C.euro)}`)],read:['off']});
+    cap(`${V(v,C.euro)} × ${D(k1)}`);await S.moveBar(V1.v,1100);S.set({read:[{t:pc(k1.mul(100).round(2))}]});await S.sleep(500);
+    SND.stretch();cap(`Nouveau 100${NB}% = <span class="k">${V(V1.round(2),C.euro)}</span>`);await S.rebase(V1.v,`Nouvelle règle · 100${NB}% = ${V(V1.round(2),C.euro)}`,`Règle de départ · 100${NB}% = ${V(v,C.euro)}`);S.set({read:['off','off']});await S.sleep(300);
+    cap(`${V(V1.round(2),C.euro)} × ${D(k2)}`);await S.moveBar(V2.v,1100);
+    S.set({read:[{t:(kg.mul(100).round(2).eq(kg.mul(100))?'':'≈ ')+pc(kg.mul(100).round(2))},{t:pc(k2.mul(100))}],chunkLab:null});
+    cap(`k = ${D(k1)} × ${D(k2)} = ${D(kg)} <span class="m">·</span> <span class="k">${spc(g)}</span>`);
+    $('lk').innerHTML=`k<sub>1</sub> = ${D(k1)}, k<sub>2</sub> = ${D(k2)}`;
+    $('lg').innerHTML=`k<sub>global</sub> = ${D(k1)} × ${D(k2)} = ${D(kg)}, soit ${spc(g)}${a.add(b).eq(g)?'':` (et non ${spc(a.add(b))})`}`;
+    const rex=kr.exact()&&kr.mul(10000).isInt();
+    $('lr').innerHTML=`k<sub>réciproque</sub> = ${frac(1,D(kg))} ${rex?'= '+D(kr)+', soit '+spc(r):'≈ '+D(kr.round(4))+', soit environ '+spc(r.round(1))}`;
+    last={v,V2,kr,r,rex};running=false;busy=false;$('lgo').disabled=false;$('lback').disabled=false}
+  async function back(){if(running||!last)return;running=true;busy=true;$('lback').disabled=true;await S.moveBar(last.v.v,1100);
+    S.set({read:[{t:pc(100)},'off']});cap(`× ${last.rex?D(last.kr):'≈ '+D(last.kr.round(4))} <span class="m">: retour à</span> <span class="k">${V(last.v,C.euro)}</span>`);running=false;busy=false}
+  document.querySelectorAll('#labv .step button').forEach(b=>b.onclick=()=>{const id={v:'lv0',a:'la',b:'lb'}[b.dataset.k],q=Q.parse($(id).value.replace('%',''))||Q.of(0),n=q.add(+b.dataset.d);
+    $(id).value=(b.dataset.k==='v'?'':n.n>0?'+':n.n<0?MINUS:'')+fr(n.abs());if(b.dataset.k==='v')idle()});
+  $('lquick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('la').value=(+b.dataset.a>0?'+':MINUS)+Math.abs(b.dataset.a);$('lb').value=(+b.dataset.b>0?'+':MINUS)+Math.abs(b.dataset.b);go()});
+  $('lgo').onclick=go;$('lback').onclick=back;$('lv0').onchange=()=>{if(!check())idle()};
+  return{open,go,back,get running(){return running}}})();
+
+/* ---------- accès pour les tests ---------- */
+window.CPC={LV,start(){goLevel(0)},goLevel,
+  state(){const p=QN&&QN.parts[pi];return{lvl,qi,nq:LV[lvl].qs.length,busy:busy||LAB.running,mode,pi,ps:partState,
+    part:p?{t:p.t,ans:p.ans,choices:p.ch?p.ch.map(c=>({ok:!!c.ok,h:c.h})):null,target:p.target,k0:p.k0,step:p.step,big:p.big,mode:p.mode,min:p.min,max:p.max}:null}},
+  /* génère une question d'un niveau sans l'afficher (audit) */
+  sample(l,q){const o=LV[l].qs[q]();return{prompt:o.prompt,done:o.done,cap0:o.cap0||'',meta:o.meta,
+    parts:o.parts.map(p=>({t:p.t,ask:p.ask||'',label:p.label||'',tpl:p.tpl||'',ans:p.ans||null,specs:p.specs||null,mode:p.mode||null,target:p.target,step:p.step,ri:p.ri,
+      choices:p.ch?p.ch.map(c=>({ok:!!c.ok,h:c.h,why:c.why||''})):null,meta:p.meta||null}))}},
+  LAB};
+})();
+</script>
+
+<script>
+/* ======================= CENT POUR CENT — épreuves finales (Bronze, Argent, Or) ======================= */
+(function(){
+'use strict';
+const {Q,fr,money,pc,spc,frac,writes,NB,MINUS}=window.CPQ;
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const D=x=>fr(x);
+const P=x=>Q.of(x).div(100);
+const ev=x=>{x=Q.of(x);return (x.n>0?'hausse de ':'baisse de ')+pc(x.abs())};
+const evr=x=>{x=Q.of(x);return (x.n>0?'hausse d\'environ ':'baisse d\'environ ')+pc(x.abs())};
+const sg=x=>{x=Q.of(x);return (x.n>0?'+':x.n<0?MINUS:'')+fr(x.abs())+NB+'%'};
+const gq=(a,b)=>{while(b){[a,b]=[b,a%b]}return a};
+/* QCM : choix distincts, un seul juste */
+function qcm(level,prompt,good,bad,explain,meta){const seen=new Set([good]);const w=[];for(const b of bad){if(!seen.has(b)){seen.add(b);w.push(b)}}
+  if(w.length<2)return null;const choices=[good,...w.slice(0,3)];return{type:'qcm',level,prompt,choices,answer:0,explain,meta}}
+function trous(level,prompt,blanks,explain,meta){return{type:'trous',level,prompt,blanks,explain,meta}}
+const B=(x,o)=>({answers:writes(x,o),size:Math.max(3,fr(x).length+1)});
+const nFor=(T,lo,hi)=>{const s=100/gq(T,100),c=[];for(let N=s;N<=hi;N+=s)if(N>=lo)c.push(N);return pick(c)};
+
+/* ---------------- BRONZE : une étape, nombres simples ---------------- */
+const bq=[
+ ()=>{const [N,n]=pick([[20,8],[25,10],[40,16],[50,20],[20,5],[40,10],[50,25],[25,5],[20,15]]),p=Q.of(n).div(N);
+  return qcm(1,`Dans une classe de ${N} élèves, ${n} font de la musique. Quel pourcentage des élèves cela représente-t-il&nbsp;?`,pc(p.mul(100)),[pc(n),pc(p),pc(Q.of(N).div(n).mul(100))],
+   `p = ${frac(n,N)} = ${D(p)}, soit ${pc(p.mul(100))}&nbsp;: on divise la partie par l'ensemble.`,{spec:{k:'prop',n,N},steps:1,mx:N})},
+ ()=>{const T=pick([10,20,25,50]),N=nFor(T,40,400),r=Q.of(T).mul(N).div(100);
+  return qcm(2,`Combien font ${T}${NB}% de ${N}&nbsp;?`,fr(r),[fr(Q.of(T).mul(N)),fr(N-T),fr(Q.of(N).div(T).round(2))],`${T}${NB}% de ${N}, c'est ${frac(T,100)} × ${N} = ${fr(r)}&nbsp;: on n'oublie pas de diviser par 100.`,{spec:{k:'pctof',T,N},steps:1,mx:N})},
+ ()=>{const T=pick([5,15,20,25,30,40]),k=Q.of(100+T).div(100);
+  return qcm(4,`Augmenter une valeur de ${T}${NB}%, c'est la multiplier par…`,D(k),[D(P(T)),D(Q.of(100-T).div(100)),fr(100+T)],`Augmenter de ${T}${NB}% revient à multiplier par 1 + ${frac(T,100)} = ${D(k)}.`,{spec:{k:'coef',t:T},steps:1,mx:T})},
+ ()=>{const T=pick([10,20,25,30,40,60]),k=Q.of(100-T).div(100);
+  return qcm(4,`Diminuer une valeur de ${T}${NB}%, c'est la multiplier par…`,D(k),[D(P(T)),D(Q.of(100+T).div(100)),fr(100-T)],`Diminuer de ${T}${NB}% revient à multiplier par 1 − ${frac(T,100)} = ${D(k)}.`,{spec:{k:'coef',t:-T},steps:1,mx:T})},
+ ()=>{const V0=pick([20,40,60,80,120,200]),T=pick([10,20,25,50]),s=pick([1,-1]),t=s*T,V1=Q.of(V0).mul(100+t).div(100),d=Q.of(V0).mul(T).div(100);
+  return qcm(4,`Un prix de ${V0}${NB}€ ${s>0?'augmente':'diminue'} de ${T}${NB}%. Quel est le nouveau prix&nbsp;?`,money(V1),[money(V0+s*T),money(d),money(Q.of(V0).sub(d.mul(s)))],
+   `${V0} × ${D(Q.of(100+t).div(100))} = ${fr(V1)}&nbsp;: le nouveau prix est ${money(V1)}.`,{spec:{k:'apply',V:V0,t},steps:1,mx:V0})},
+ ()=>{const V0=pick([20,40,50,80,200]),t=pick([10,20,25,50,-10,-20,-25,-50]),V1=Q.of(V0).mul(100+t).div(100),d=V1.sub(V0);
+  return qcm(5,`Une valeur passe de ${V0} à ${fr(V1)}. Quel est le taux d'évolution&nbsp;?`,sg(t),[sg(-t),sg(V1.div(V0).mul(100)),sg(d.eq(t)?d.mul(2):d)],
+   `t = ${frac(fr(V1)+' − '+V0,V0)} = ${frac(fr(d),V0)} = ${D(Q.of(t).div(100))}, soit ${sg(t)}.`,{spec:{k:'rate',V0,V1:V1.dec()},steps:1,mx:V0})},
+ ()=>{const T=pick([10,20,50]);const g=Q.of(-T*T).div(100);
+  return qcm(6,`Un prix augmente de ${T}${NB}%, puis diminue de ${T}${NB}%. Quelle est l'évolution globale&nbsp;?`,sg(g),['0'+NB+'%',sg(g.neg()),sg(-T)],
+   `k = ${D(Q.of(100+T).div(100))} × ${D(Q.of(100-T).div(100))} = ${D(Q.of(100+T).mul(100-T).div(10000))}, soit ${sg(g)}&nbsp;: la baisse porte sur le prix déjà augmenté.`,{spec:{k:'g',ts:[T,-T]},steps:1,mx:T})},
+ ()=>{const [a,b]=pick([[50,40],[50,20],[40,50],[20,50],[50,60],[10,50]]),g=Q.of(a).mul(b).div(100);
+  return qcm(3,`${a}${NB}% des élèves d'un collège sont des filles et, parmi elles, ${b}${NB}% font du sport. Quelle part des élèves sont des sportives&nbsp;?`,pc(g),[pc(a+b),pc(b),pc(Math.abs(a-b)||a)],
+   `On multiplie les proportions&nbsp;: ${D(P(b))} × ${D(P(a))} = ${D(g.div(100))}, soit ${pc(g)}.`,{spec:{k:'pp',p1:a,p2:b},steps:1,mx:Math.max(a,b)})}
+];
+const bt=[
+ ()=>{const [N,n]=pick([[25,10],[20,7],[50,18],[25,6],[20,9],[50,13]]),p=Q.of(n).div(N).mul(100);
+  return trous(1,`Dans une classe de ${N} élèves, ${n} portent des lunettes. Ils représentent {0} % des élèves.`,[B(p)],`On divise la partie par l'ensemble&nbsp;: ${frac(n,N)} = ${D(p.div(100))}, soit ${pc(p)}.`,{b:[{k:'prop',n,N}],steps:1,mx:N})},
+ ()=>{const T=pick([10,15,20,25,50]),N=nFor(T,40,400),r=Q.of(T).mul(N).div(100);
+  return trous(2,`${T} % de ${N} = {0}`,[B(r)],`Prendre ${T}${NB}% de ${N}, c'est calculer ${frac(T,100)} × ${N} = ${fr(r)}.`,{b:[{k:'pctof',T,N}],steps:1,mx:N})},
+ ()=>{const T=pick([3,7,12,18,45]),s=pick([1,-1]),k=Q.of(100+s*T).div(100);
+  return trous(4,`${s>0?'Augmenter':'Diminuer'} de ${T} %, c'est multiplier par {0}.`,[B(k)],`${s>0?'Augmenter':'Diminuer'} de ${T}${NB}% revient à multiplier par 1 ${s>0?'+':'−'} ${frac(T,100)} = ${D(k)}.`,{b:[{k:'coef',t:s*T}],steps:1,mx:T})},
+ ()=>{const V0=pick([40,60,80,120,200]),T=pick([10,25,50]),s=pick([1,-1]),V1=Q.of(V0).mul(100+s*T).div(100);
+  return trous(4,`Un prix de ${V0} € ${s>0?'augmente':'diminue'} de ${T} %. Il devient {0} €.`,[B(V1,{money:true})],`On multiplie par le coefficient ${D(Q.of(100+s*T).div(100))}&nbsp;: ${V0} × ${D(Q.of(100+s*T).div(100))} = ${fr(V1)}.`,{b:[{k:'apply',V:V0,t:s*T}],steps:1,mx:V0})},
+ ()=>{const [t,r]=pick([[-50,100],[100,-50],[-20,25],[25,-20]]);
+  return trous(7,`Après une ${t>0?'hausse':'baisse'} de ${Math.abs(t)} %, il faut une ${r>0?'hausse':'baisse'} de {0} % pour revenir à la valeur de départ.`,[B(Math.abs(r))],
+   `Le coefficient de retour est l'inverse&nbsp;: ${frac(1,D(Q.of(100+t).div(100)))} = ${D(Q.of(100).div(100+t))}, soit une ${ev(r)}.`,{b:[{k:'r',t,abs:1}],steps:1,mx:Math.abs(t)})}
+];
+
+/* ---------------- ARGENT : toute la notion, pièges classiques ---------------- */
+const aq=[
+ ()=>{const [N,n]=pick([[40,9],[80,18],[200,45],[160,36],[400,90],[240,54],[80,14],[120,27]]),p=Q.of(n).div(N);
+  return qcm(1,`Sur ${N} abonnés d'un compte, ${n} ont partagé une publication. Quelle proportion des abonnés cela représente-t-il&nbsp;?`,pc(p.mul(100)),[pc(p),pc(Q.of(N-n).div(N).mul(100)),pc(n)],
+   `${frac(n,N)} = ${D(p)}, soit ${pc(p.mul(100))}.`,{spec:{k:'prop',n,N},steps:1,mx:N})},
+ ()=>{const T=pick([12,15,18,35,45,6,8]),N=nFor(T,200,900),r=Q.of(T).mul(N).div(100);
+  return qcm(2,`Dans un collège, ${T}${NB}% des ${N} élèves sont internes. Combien d'élèves sont internes&nbsp;?`,fr(r),[fr(Q.of(T).mul(N)),fr(N-T),fr(Q.of(100-T).mul(N).div(100))],
+   `${frac(T,100)} × ${N} = ${fr(r)}.`,{spec:{k:'pctof',T,N},steps:1,mx:N})},
+ ()=>{const [a,b]=pick([[30,40],[40,60],[60,25],[45,20],[80,35],[25,60],[70,30]]),g=Q.of(a).mul(b).div(100);
+  return qcm(3,`Dans une ville, ${a}${NB}% des habitants sont des jeunes et, parmi eux, ${b}${NB}% pratiquent un sport en club. Quelle proportion des habitants cela représente-t-il&nbsp;?`,pc(g),[pc(a+b>100?Math.abs(a-b):a+b),pc(b),pc(g.div(100))],
+   `p = ${D(P(b))} × ${D(P(a))} = ${D(g.div(100))}, soit ${pc(g)}.`,{spec:{k:'pp',p1:a,p2:b},steps:2,mx:Math.max(a,b)})},
+ ()=>{const [V0,t]=pick([[49,8],[160,-35],[420,-15],[750,12],[64,-25],[36,15],[85,-12],[240,6]]),k=Q.of(100+t).div(100),V1=k.mul(V0),T=Math.abs(t);
+  return qcm(4,`Un article coûte ${V0}${NB}€. Son prix ${t>0?'augmente':'diminue'} de ${T}${NB}%. Quel est son nouveau prix&nbsp;?`,money(V1),[money(V0+t),money(Q.of(V0).mul(T).div(100)),money(Q.of(V0).mul(100-t).div(100))],
+   `${V0} × ${D(k)} = ${fr(V1)}&nbsp;: le nouveau prix est ${money(V1)}.`,{spec:{k:'apply',V:V0,t},steps:1,mx:V0})},
+ ()=>{const [V0,V1]=pick([[36,42],[60,70],[45,52],[30,26],[90,100],[120,100],[75,80]]),d=Q.of(V1-V0),t=d.div(V0).mul(100),tw=d.div(V1).mul(100);
+  return qcm(5,`Le prix d'un article passe de ${V0}${NB}€ à ${V1}${NB}€. Quel est le taux d'évolution, arrondi à 0,1${NB}%&nbsp;?`,sg(t.round(1)),[sg(tw.round(1)),sg(d),sg(t.round(1).neg())],
+   `t = ${frac(V1+' − '+V0,V0)} = ${frac(fr(d),V0)} ≈ ${D(t.div(100).round(3))}, soit ${sg(t.round(1))}.`,{spec:{k:'rate',V0,V1,r:1},steps:2,mx:V0})},
+ ()=>{const [a,b]=pick([[10,-5],[20,-10],[5,10],[-10,20],[30,-20],[-20,10]]),kg=Q.of(100+a).mul(100+b).div(10000),g=kg.sub(1).mul(100);
+  return qcm(6,`Les ventes d'un magasin évoluent de ${sg(a)}, puis de ${sg(b)}. Quelle est l'évolution globale&nbsp;?`,sg(g),[sg(a+b),sg(kg.mul(100)),sg(a-b)],
+   `k = ${D(Q.of(100+a).div(100))} × ${D(Q.of(100+b).div(100))} = ${D(kg)}, soit ${sg(g)}.`,{spec:{k:'g',ts:[a,b]},steps:2,mx:Math.max(Math.abs(a),Math.abs(b))})},
+ ()=>{const [t,r]=pick([[25,-20],[-20,25],[100,-50],[-50,100],[60,-37.5],[-60,150]]),kr=Q.of(100).div(100+t);
+  return qcm(7,`Après une ${t>0?'hausse':'baisse'} de ${Math.abs(t)}${NB}%, quelle évolution permet de revenir à la valeur initiale&nbsp;?`,ev(r),[ev(-t),ev(Q.of(r).neg()),ev(kr.mul(100).mul(r>0?1:-1))],
+   `${frac(1,D(Q.of(100+t).div(100)))} = ${D(kr)}&nbsp;: c'est une ${ev(r)}. Le retour se calcule sur la nouvelle valeur.`,{spec:{k:'r',t},steps:2,mx:Math.abs(t)})},
+ ()=>{const c=pick(['0,85','0,9','1,35','1,04','0,65','1,5','0,96']),k=Q.parse(c),e=k.sub(1).mul(100);
+  return qcm(4,`Un prix est multiplié par ${c}. Quelle est l'évolution&nbsp;?`,ev(e),[ev(e.neg()),ev(k.mul(100).mul(e.n>0?1:-1)),ev(e.div(100).mul(e.n>0?1:1))],
+   `${c} = 1 ${e.n>0?'+':'−'} ${D(e.abs().div(100))}&nbsp;: c'est une ${ev(e)}.`,{spec:{k:'ev',c:k.dec()},steps:1,mx:e.abs().v})}
+];
+const at=[
+ ()=>{const [V0,T]=pick([[420,15],[160,35],[80,25],[250,12],[60,30],[90,40]]),k=Q.of(100-T).div(100),V1=k.mul(V0);
+  return trous(4,`Un vélo coûte ${V0} €. Il est soldé à −${T} %. Le coefficient multiplicateur est {0} et le prix soldé est {1} €.`,[B(k),B(V1,{money:true})],`k = 1 − ${frac(T,100)} = ${D(k)}&nbsp;; ${V0} × ${D(k)} = ${fr(V1)}.`,{b:[{k:'coef',t:-T},{k:'apply',V:V0,t:-T}],steps:2,mx:V0})},
+ ()=>{const [V0,V1]=pick([[36,45],[80,68],[250,200],[120,150],[40,46],[200,170],[60,63]]),t=Q.of(V1-V0).div(V0).mul(100);
+  return trous(5,`Une valeur passe de ${V0} à ${V1}. Le taux d'évolution est t = {0} %.`,[B(t,{plus:true})],`t = ${frac(V1+' − '+V0,V0)} = ${D(t.div(100))}, soit ${sg(t)}.`,{b:[{k:'rate',V0,V1}],steps:2,mx:V0})},
+ ()=>{const [a,b]=pick([[3,4],[10,10],[5,2],[20,5],[2,3],[-10,-10]]),kg=Q.of(100+a).mul(100+b).div(10000),g=kg.sub(1).mul(100);
+  return trous(6,`Un salaire évolue de ${sg(a)} puis de ${sg(b)}. Le coefficient global est {0}, soit une évolution globale de {1} %.`,[B(kg),B(g,{plus:true})],
+   `k = ${D(Q.of(100+a).div(100))} × ${D(Q.of(100+b).div(100))} = ${D(kg)}, soit ${sg(g)}.`,{b:[{k:'gk',ts:[a,b]},{k:'g',ts:[a,b]}],steps:2,mx:Math.max(Math.abs(a),Math.abs(b))})},
+ ()=>{const t=pick([-8,-12,-15,-30,20,40]),kr=Q.of(100).div(100+t),r=kr.sub(1).mul(100);
+  return trous(7,`Une valeur ${t>0?'augmente':'diminue'} de ${Math.abs(t)} %. Pour revenir à la valeur initiale, il faut une ${r.n>0?'hausse':'baisse'} d'environ {0} % (arrondi à 0,1 %).`,[B(r.abs().round(1),{dec:1})],
+   `${frac(1,D(Q.of(100+t).div(100)))} ≈ ${D(kr.round(3))}&nbsp;: ${evr(r.round(1))}.`,{b:[{k:'r',t,r:1,abs:1}],steps:2,mx:Math.abs(t)})},
+ ()=>{const [a,b]=pick([[40,60],[30,40],[25,60],[50,30],[60,45]]),g=Q.of(a).mul(b).div(100);
+  return trous(3,`${a} % des spectateurs d'un concert sont des collégiens et, parmi eux, ${b} % sont venus en bus. Cela représente {0} % des spectateurs.`,[B(g)],`${D(P(b))} × ${D(P(a))} = ${D(g.div(100))}, soit ${pc(g)}.`,{b:[{k:'pp',p1:a,p2:b}],steps:2,mx:Math.max(a,b)})},
+ ()=>{const [N,n]=pick([[480,108],[160,36],[640,96],[250,85],[750,120]]),p=Q.of(n).div(N).mul(100);
+  return trous(1,`Sur ${N} élèves, ${n} sont externes. La proportion d'externes est {0} %.`,[B(p)],`${frac(n,N)} = ${D(p.div(100))}, soit ${pc(p)}.`,{b:[{k:'prop',n,N}],steps:1,mx:N})}
+];
+
+/* ---------------- OR : plusieurs étapes, notions mélangées ---------------- */
+const oq=[
+ ()=>{const [N,a,b]=pick([[200,60,25],[400,45,20],[500,30,40],[800,35,40],[1200,45,20],[600,55,20]]),r=Q.of(N).mul(a).mul(b).div(10000);
+  return qcm(3,`Une entreprise compte ${N} employés. ${a}${NB}% sont des hommes et, parmi eux, ${b}${NB}% sont cadres. Combien d'employés sont des hommes cadres&nbsp;?`,fr(r),[fr(Q.of(N).mul(b).div(100)),fr(Q.of(N).mul(a).div(100)),fr(Q.of(N).mul(a+b).div(100))],
+   `${D(P(b))} × ${D(P(a))} = ${D(Q.of(a).mul(b).div(10000))}&nbsp;; ${D(Q.of(a).mul(b).div(10000))} × ${N} = ${fr(r)}.`,{spec:{k:'ppn',N,p1:a,p2:b},steps:3,mx:N})},
+ ()=>{const ts=pick([[10,-20,5],[20,-10,-10],[-10,15,10],[5,5,-10],[30,-20,-10]]),kg=ts.reduce((k,t)=>k.mul(Q.of(100+t).div(100)),Q.of(1)),g=kg.sub(1).mul(100),s=ts.reduce((a,b)=>a+b,0);
+  return qcm(6,`Le nombre d'abonnés d'un compte évolue de ${ts.map(sg).join(', puis de ')}. Quelle est l'évolution globale&nbsp;?`,sg(g),[sg(s),sg(Q.of(100+ts[0]+ts[1]).mul(100+ts[2]).div(100).sub(100)),sg(g.neg())],
+   `k = ${ts.map(t=>D(Q.of(100+t).div(100))).join(' × ')} = ${D(kg)}, soit ${sg(g)}.`,{spec:{k:'g',ts},steps:3,mx:Math.max(...ts.map(Math.abs))})},
+ ()=>{const [V1,T]=pick([[60,25],[36,40],[84,30],[42,30],[51,15],[72,20]]),V0=Q.of(V1).mul(100).div(100-T);
+  return qcm(7,`Pendant les soldes, après une remise de ${T}${NB}%, un sweat coûte ${V1}${NB}€. Quel était son prix avant la remise&nbsp;?`,money(V0),[money(Q.of(V1).mul(100+T).div(100)),money(V1+T),money(Q.of(V1).mul(100-T).div(100))],
+   `Prix soldé = prix initial × ${D(Q.of(100-T).div(100))}, donc prix initial = ${frac(V1,D(Q.of(100-T).div(100)))} = ${fr(V0)}${NB}€ (et non ${V1} × ${D(Q.of(100+T).div(100))}).`,{spec:{k:'orig',V1,t:-T},steps:2,mx:V1})},
+ ()=>{const [a,b]=pick([[30,20],[20,20],[40,10],[25,20],[50,20],[10,30]]),kg=Q.of(100-a).mul(100-b).div(10000),g=kg.sub(1).mul(100);
+  return qcm(6,`Offre A&nbsp;: −${a}${NB}% puis −${b}${NB}% sur le prix réduit. Offre B&nbsp;: −${a+b}${NB}% d'un coup. Quelle est la baisse globale de l'offre A&nbsp;?`,ev(g),[ev(-(a+b)),ev(kg.mul(100).neg()),ev(Q.of(a*b).div(100).neg())],
+   `k = ${D(Q.of(100-a).div(100))} × ${D(Q.of(100-b).div(100))} = ${D(kg)}, soit une ${ev(g)}&nbsp;: l'offre B est plus avantageuse.`,{spec:{k:'g',ts:[-a,-b]},steps:2,mx:a+b})},
+ ()=>{const [V0,V1,V2]=pick([[80,92,69],[50,60,45],[200,250,190],[120,150,108],[40,50,34]]),t=Q.of(V2-V0).div(V0).mul(100),t1=Q.of(V1-V0).div(V0).mul(100),t2=Q.of(V2-V1).div(V1).mul(100);
+  return qcm(5,`Un prix passe de ${V0}${NB}€ à ${V1}${NB}€, puis de ${V1}${NB}€ à ${V2}${NB}€. Quel est le taux d'évolution global&nbsp;?`,sg(t),[sg(t1.add(t2)),sg(Q.of(V2-V1).div(V0).mul(100)),sg(t.neg())],
+   `t = ${frac(V2+' − '+V0,V0)} = ${frac(fr(V2-V0),V0)} = ${D(t.div(100))}, soit ${sg(t)}.`,{spec:{k:'rate',V0,V1:V2},steps:3,mx:Math.max(V0,V1)})},
+ ()=>{const t=pick([20,25,50,60,30]),kr=Q.of(100).div(100+t),r=kr.sub(1).mul(100),ex=r.exact()&&r.mul(10).isInt(),rr=ex?r:r.round(1);
+  return qcm(7,`Un abonnement augmente de ${t}${NB}% puis, l'année suivante, baisse de façon à revenir au prix initial. Quelle est cette baisse${ex?'':', arrondie à 0,1'+NB+'%'}&nbsp;?`,(ex?ev:evr)(rr),[ev(-t),(ex?ev:evr)(kr.mul(100).round(1).neg()),ev(Q.of(-t).div(2))],
+   `${frac(1,D(Q.of(100+t).div(100)))} ${ex?'=':'≈'} ${D(ex?kr:kr.round(3))}&nbsp;: ${(ex?ev:evr)(rr)}, car la baisse porte sur le prix augmenté.`,{spec:{k:'r',t,r:ex?undefined:1},steps:2,mx:t})},
+ ()=>{const [S0,a,b]=pick([[1800,3,2],[1500,2,4],[2000,5,-2],[1600,4,3],[2500,-2,5]]),kg=Q.of(100+a).mul(100+b).div(10000),S1=kg.mul(S0),k1=Q.of(100+a).div(100);
+  return qcm(6,`Un salaire de ${fr(S0)}${NB}€ évolue de ${sg(a)} puis de ${sg(b)}. Quel est le nouveau salaire&nbsp;?`,money(S1),[money(Q.of(S0).mul(100+a+b).div(100)),money(S0+a+b),money(k1.mul(S0))],
+   `${S0} × ${D(k1)} × ${D(Q.of(100+b).div(100))} = ${S0} × ${D(kg)} = ${fr(S1)}.`,{spec:{k:'applyn',V:S0,ts:[a,b]},steps:2,mx:S0})},
+ ()=>{const [N,a,n]=pick([[1200,45,108],[800,40,64],[600,55,66],[1000,35,70],[1500,40,150]]),f=Q.of(N).mul(a).div(100),p=Q.of(n).div(f).mul(100);
+  return qcm(1,`Un collège de ${fr(N)} élèves compte ${a}${NB}% de filles. ${n} filles font partie d'un club de théâtre. Quel pourcentage des filles cela représente-t-il&nbsp;?`,pc(p),[pc(Q.of(n).div(N).mul(100)),pc(a),pc(p.mul(a).div(100))],
+   `Filles&nbsp;: ${frac(a,100)} × ${N} = ${fr(f)}&nbsp;; ${frac(n,fr(f))} = ${D(p.div(100))}, soit ${pc(p)}.`,{spec:{k:'prop',n,N:f.v},steps:2,mx:N})}
+,
+ ()=>{const [N,a,b]=pick([[1250,36,18],[800,45,15],[1500,32,8],[600,55,25],[900,40,15]]),r=Q.of(N).mul(100-a-b).div(100);
+  return qcm(2,`Un collège compte ${fr(N)} élèves&nbsp;: ${a}${NB}% sont demi-pensionnaires et ${b}${NB}% sont internes. Combien d'élèves ne sont ni demi-pensionnaires ni internes&nbsp;?`,fr(r),[fr(Q.of(N).mul(a+b).div(100)),fr(Q.of(N).mul(100-a).div(100)),fr(N-a-b)],
+   `100${NB}% − ${a}${NB}% − ${b}${NB}% = ${100-a-b}${NB}%&nbsp;; ${frac(100-a-b,100)} × ${N} = ${fr(r)}.`,{spec:{k:'pctof',T:100-a-b,N},steps:2,mx:N})}
+];
+const ot=[
+ ()=>{const [S0,a,b]=pick([[1800,3,2],[1500,2,4],[2000,5,-2],[1600,4,3],[1200,10,-10]]),kg=Q.of(100+a).mul(100+b).div(10000),S1=kg.mul(S0),g=kg.sub(1).mul(100);
+  return trous(6,`Un salaire de ${fr(S0)} € évolue de ${sg(a)} puis de ${sg(b)}. Le nouveau salaire est {0} €, soit une évolution globale de {1} %.`,[B(S1,{money:true}),B(g,{plus:true})],
+   `${S0} × ${D(kg)} = ${fr(S1)}&nbsp;; k = ${D(kg)}, soit ${sg(g)}.`,{b:[{k:'applyn',V:S0,ts:[a,b]},{k:'g',ts:[a,b]}],steps:3,mx:S0})},
+ ()=>{const [V1,t]=pick([[56,12],[66,10],[90,20],[60,-25],[72,-10],[126,5]]),V0=Q.of(V1).mul(100).div(100+t);
+  return trous(7,`Après une ${t>0?'hausse':'baisse'} de ${Math.abs(t)} %, un prix vaut ${V1} €. Le prix initial était de {0} €.`,[B(V0,{money:true})],`Prix initial = ${frac(V1,D(Q.of(100+t).div(100)))} = ${fr(V0)}.`,{b:[{k:'orig',V1,t}],steps:2,mx:V1})},
+ ()=>{const [V0,V1]=pick([[250,200],[80,100],[400,320],[150,120],[50,40],[100,200],[40,64]]),a=Q.of(V1-V0).div(V0).mul(100),b=Q.of(V0-V1).div(V1).mul(100);
+  return trous(5,`Une valeur passe de ${V0} à ${V1}, puis revient de ${V1} à ${V0}. Les taux d'évolution sont {0} % puis {1} %.`,[B(a,{plus:true}),B(b,{plus:true})],
+   `${frac(V1+' − '+V0,V0)} = ${D(a.div(100))}, puis ${frac(V0+' − '+V1,V1)} = ${D(b.div(100))}&nbsp;: ${sg(a)} puis ${sg(b)}.`,{b:[{k:'rate',V0,V1},{k:'rate',V0:V1,V1:V0}],steps:3,mx:Math.max(V0,V1)})},
+ ()=>{const [N,a,b]=pick([[1200,45,20],[800,40,25],[1500,60,30],[900,30,40],[2000,35,20]]),g=Q.of(a).mul(b).div(100),r=g.mul(N).div(100);
+  return trous(3,`Sur ${fr(N)} élèves, ${a} % sont des filles et ${b} % d'entre elles font du football. Cela fait {0} % des élèves, soit {1} élèves.`,[B(g),B(r)],
+   `${D(P(b))} × ${D(P(a))} = ${D(g.div(100))}, soit ${pc(g)}&nbsp;; ${frac(D(g),100)} × ${N} = ${fr(r)}.`,{b:[{k:'pp',p1:a,p2:b},{k:'ppn',N,p1:a,p2:b}],steps:3,mx:N})},
+ ()=>{const [V0,T]=pick([[12,25],[40,25],[80,20],[60,50],[20,10]]),V2=Q.of(V0).mul(100+T).mul(100-T).div(10000);
+  return trous(6,`Un abonnement à ${V0} € augmente de ${T} %, puis le nouveau prix baisse de ${T} %. Le prix final est {0} €.`,[B(V2,{money:true})],
+   `${V0} × ${D(Q.of(100+T).div(100))} × ${D(Q.of(100-T).div(100))} = ${fr(V2)}&nbsp;: on ne revient pas à ${V0}${NB}€.`,{b:[{k:'applyn',V:V0,ts:[T,-T]}],steps:2,mx:V0})},
+ ()=>{const [t,r]=pick([[-37.5,60],[-20,25],[60,-37.5],[-60,150],[25,-20]]),k=Q.of(100).add(t).div(100),kr=Q.of(1).div(k);
+  return trous(7,`Une valeur évolue de ${sg(t)}. Son coefficient multiplicateur est {0}, le coefficient réciproque est {1}, soit une évolution de {2} % pour revenir.`,[B(k),B(kr),B(r,{plus:true})],
+   `k = ${D(k)}&nbsp;; ${frac(1,D(k))} = ${D(kr)}, soit ${sg(r)}.`,{b:[{k:'coef',t},{k:'rk',t},{k:'r',t}],steps:3,mx:Math.abs(t)})}
+,
+ ()=>{const [V0,T]=pick([[240,15],[180,35],[460,25],[90,40],[320,15],[750,12]]),V1=Q.of(V0).mul(100-T).div(100),e=Q.of(V0).mul(T).div(100);
+  return trous(4,`Un téléphone coûte ${V0} €. Le vendeur annonce une baisse de ${T} %. Le nouveau prix est {0} € et l'économie réalisée est de {1} €.`,[B(V1,{money:true}),B(e,{money:true})],
+   `${V0} × ${D(Q.of(100-T).div(100))} = ${fr(V1)}&nbsp;; ${V0} − ${fr(V1)} = ${fr(e)}.`,{b:[{k:'apply',V:V0,t:-T},{k:'pctof',T,N:V0}],steps:2,mx:V0})}
+];
+
+/* ---------------- assemblage : 6 QCM + 4 trous, niveaux variés ---------------- */
+function draw(pool,n){const order=shuf(pool.slice());const out=[];for(const f of order){if(out.length>=n)break;let q=null,g=0;while(!q&&g++<20)q=f();if(q)out.push(q)}return out}
+function build(qp,tp,nq,nt){let Q1;do{Q1=[...draw(qp,6),...draw(tp,4)]}while(Q1.length<10||new Set(Q1.map(q=>q.prompt)).size<10);return shuf(Q1)}
+window.CPC_FIN={bronze:()=>build(bq,bt),argent:()=>build(aq,at),or:()=>build(oq,ot)};
+})();
+</script>
+<script>window.SIGMA_MUSIC_STYLE='aventure'</script>
+<script src="/jeux/commun/sigma-music.js?v=2"></script>
+<script src="/jeux/commun/sigma-kit.js?v=3"></script>
+<script>
+SigmaKit.init({game:'cent-pour-cent',title:'Cent pour cent',levels:7,
+  levelNames:['La part','Le pourcentage','La part de la part','Hausses et baisses','Le taux','Le nouveau 100 %','Le retour'],
+  music:'aventure',finals:{bronze:()=>(window.CPC_last=CPC_FIN.bronze()),argent:()=>(window.CPC_last=CPC_FIN.argent()),or:()=>(window.CPC_last=CPC_FIN.or())}});
+CPC.start();
+(function(){ // espace insécable avant « : ; ! ? » et après « dans tout le texte affiché (jeu et fenêtres du kit)
+  const re=/ ([:;!?»%])/g,re2=/« /g;
+  function fix(n){if(n.nodeType===3){const v=n.nodeValue,w=v.replace(re,' $1').replace(re2,'« ');if(w!==v)n.nodeValue=w;return}
+    if(n.nodeType===1&&!/^(SCRIPT|STYLE|INPUT|TEXTAREA|svg)$/i.test(n.nodeName))n.childNodes.forEach(fix)}
+  fix(document.body);
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')fix(m.target);else m.addedNodes.forEach(fix)}})
+    .observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+<!-- PLATINE:debut -->
+<script>
+/* Sigma Arcade · épreuve Platine (ouverte quand l’Or est validé) : raisonnement et démonstration — cent-pour-cent */
+(function(){'use strict';
+if(!window.SigmaKit||!SigmaKit.addFinal)return;
+{const st=document.createElement('style');st.textContent='.sk-pq .m,.sk-pt .m,.sk-fb .m{white-space:nowrap}';document.head.appendChild(st)}
+/* ===== Sigma Arcade · épreuve Platine (raisonnement et démonstration) — bibliothèque commune =====
+   Inséré par /home/claude/conf/out/platine/src/build.py entre les marqueurs PLATINE ; ne pas éditer dans le jeu. */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const nz=(a,b)=>{let v;do{v=ri(a,b)}while(v===0);return v};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const M=n=>n<0?'−'+fx(-n):fx(n);                       // nombre : −3 ; 2,5
+const P=n=>n<0?'('+M(n)+')':M(n);                      // après un signe : (−3)
+const fx=n=>{const s=String(Math.round(n*1e9)/1e9);return s.replace('.',',')};
+const AP=(v,d)=>Math.abs(v*10**d-Math.round(v*10**d))<1e-9?'=':'≈';   // « = » si la valeur arrondie est exacte
+const V=s=>`<i>${s}</i>`;
+const N=s=>`<span class="m">${s}</span>`;              // écriture insécable
+const S=n=>n<0?' − '+fx(-n):' + '+fx(n);                // terme suivant : « + 3 » ou « − 3 »
+// fraction réduite p/q (q ≠ 0) en texte : 3/4, −2/5, 2
+function F(p,q){if(q<0){p=-p;q=-q}const g=gcd(p,q)||1;p/=g;q/=g;return q===1?M(p):(p<0?'−':'')+Math.abs(p)+'/'+q}
+// monôme c·x^k dans une somme ; premier terme sans « + »
+function term(c,x,k,first){if(c===0)return'';const a=Math.abs(c),neg=c<0;
+  const body=k===0?fx(a):(a===1?'':fx(a))+x+(k===1?'':k===2?'²':k===3?'³':'^'+k);
+  return first?(neg?'−':'')+body:(neg?' − ':' + ')+body}
+// polynôme à partir de [[c,k],…] (dans l'ordre d'écriture), variable en italique
+function poly(cs,x){x=x||V('x');let s='',f=true;for(const [c,k] of cs){if(c===0)continue;s+=term(c,x,k,f);f=false}return s||'0'}
+const lin=(a,b,x)=>poly([[a,1],[b,0]],x);              // ax + b
+// sympy : nombre en écriture Python
+const Y=n=>'('+n+')';
+// leurres fractionnaires : fractions distinctes de p/q (au moins 2), complétées par (p ± 1)/q
+function LF(p,q,c){const ok=F(p,q),o=[];for(const [a,b] of c.concat([[p+1,q],[p-1,q],[p+2,q],[p,q+1]]))if(b!==0&&F(a,b)!==ok&&!o.includes(F(a,b)))o.push(F(a,b));return o.slice(0,Math.max(2,c.length))}
+// leurres numériques : valeurs distinctes de v (au moins k), complétées par v ± 1, v ± 2…
+function LN(v,c,k,ex){k=k||2;ex=ex||[];const o=[];for(const z of c.concat([v+1,v-1,v+2,v-2,v+3,v-3,v+4]))if(z!==v&&!o.includes(z)&&!ex.includes(z)&&Number.isFinite(z))o.push(z);return o.slice(0,Math.max(k,c.filter(z=>z!==v).length)).map(M)}
+const tx=s=>String(s).replace(/<[^>]+>/g,'');                 // texte brut (listes déroulantes)
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ---------- constructeurs de questions (format du kit) ---------- */
+const QK={
+  demo:o=>({type:'demo',tag:'Démonstration à compléter',title:o.title,consigne:o.consigne||'Compléter la démonstration : choisir la bonne réponse dans chaque case.',
+    prompt:o.html,blanks:o.blanks.map(b=>({ok:tx(b[0]),bad:b[1].map(tx)})),explain:o.explain,chk:o.chk||[]}),
+  ordre:o=>({type:'ordre',tag:'Étapes à remettre dans l’ordre',title:o.title,consigne:o.consigne||'Remettre les étapes du raisonnement dans l’ordre.',
+    prompt:o.prompt||'',steps:o.steps,explain:o.explain,chk:o.chk||[]}),
+  faute:o=>({type:'faute',tag:'Trouver l’étape fausse',title:o.title,consigne:o.consigne||'Ce raisonnement contient une seule étape fausse. Trouver la ligne fausse, puis expliquer pourquoi.',
+    prompt:o.prompt||'',lines:o.lines,wrong:o.wrong,reasons:[o.why].concat(o.bad),explain:o.explain,chk:o.chk||[]}),
+  vf:o=>{const c=sh(o.choices.map(x=>({t:x[0],ok:!!x[1]})));
+    return{type:'qcm',tag:'Vrai ou faux ?',title:o.title,consigne:o.consigne||'Choisir la réponse correctement justifiée.',prompt:o.prompt,
+      choices:c.map(x=>x.t),answer:c.findIndex(x=>x.ok),explain:o.explain,chk:o.chk||[]}},
+  tpj:o=>({type:'qcm',fixed:true,tag:'Toujours, parfois ou jamais ?',title:o.title,consigne:o.consigne||'Choisir la bonne réponse.',prompt:o.prompt,
+    choices:['Toujours','Parfois','Jamais'],answer:['toujours','parfois','jamais'].indexOf(o.ans),explain:o.explain,chk:o.chk||[]}),
+  prop:o=>{const c=sh([{t:o.ok,ok:1}].concat(o.bad.map(t=>({t,ok:0}))));
+    return{type:'qcm',tag:o.tag||'Quelle propriété justifie l’étape ?',title:o.title,consigne:o.consigne||'Choisir la propriété qui justifie ce passage.',prompt:o.prompt,
+      choices:c.map(x=>x.t),answer:c.findIndex(x=>x.ok),explain:o.explain,chk:o.chk||[]}}
+};
+/* ---------- tirage d'une épreuve : 10 questions, un gabarit au plus une fois ---------- */
+const PATTERN=['demo','qcm','faute','ordre','qcm','demo','faute','qcm','ordre','qcm'];
+function platine(){
+  const bag={};for(const k of ['demo','qcm','faute','ordre'])bag[k]=sh(BANK.filter(g=>g.k===k||(k==='qcm'&&['vf','tpj','prop'].includes(g.k))));
+  return PATTERN.map(k=>{const g=bag[k].pop();const q=QK[g.k](g.f());q.id=g.id;return q});
+}
+
+/* Cent pour cent — 3e, chapitre 11 (information chiffrée) : proportion, proportion de proportion,
+   évolution, coefficient multiplicateur, évolutions successives, évolution réciproque, taux d'évolution. */
+const pc=t=>`${fx(t)} %`;
+const R=(n)=>`Rational('${n}')`;
+const BANK=[
+{id:'D1',k:'demo',f:()=>{const t=pick([10,20,25,40,50]);const c1=1+t/100,c2=1-t/100,c=c1*c2,glob=Math.round((c-1)*10000)/100;
+  return{title:`Une hausse de ${t} % suivie d'une baisse de ${t} %`,
+  html:`<ol><li>Augmenter de ${t} %, c'est multiplier par {0}.</li><li>Diminuer de ${t} %, c'est multiplier par {1}.</li>
+<li>Les deux évolutions successives reviennent à multiplier par ${fx(c1)} × ${fx(c2)} = {2}.</li>
+<li>C'est une {3} de ${fx(-glob)} % : on ne revient pas à la valeur de départ.</li></ol>`,
+  blanks:[[fx(c1),[fx(t/100),fx(1+t)]],[fx(c2),[M(-t/100),M(1-t)]],[fx(c),[ '1',fx(c1+c2)]],['baisse',['hausse','stabilité']]],
+  explain:`Coefficients multiplicateurs : 1 + ${t}/100 = ${fx(c1)} et 1 − ${t}/100 = ${fx(c2)}. Pour des évolutions successives, on <b>multiplie</b> les coefficients : ${fx(c)} < 1, soit une baisse de ${fx(-glob)} %. Les pourcentages ne s'additionnent pas.`,
+  chk:[['eq',`(1+Rational(${t},100))*(1-Rational(${t},100))`,`1-Rational(${t*t},10000)`],['blank',2,`Eq(@,(1+Rational(${t},100))*(1-Rational(${t},100)))`],['blank',0,`Eq(@,1+Rational(${t},100))`],['blank',1,`Eq(@,1-Rational(${t},100))`]]}}},
+{id:'D2',k:'demo',f:()=>{const p1=pick([40,50,60,75,80]),p2=pick([10,20,25,30,50]);const r=p1*p2/100;
+  return{title:'Une proportion de proportion',
+  html:`<p>Dans un collège, ${p1} % des élèves sont demi-pensionnaires et, parmi eux, ${p2} % mangent végétarien.</p><ol>
+<li>La proportion cherchée est ${p2} % de ${p1} %, c'est-à-dire le {0} des deux proportions.</li><li>${fx(p2/100)} × ${fx(p1/100)} = {1}.</li>
+<li>Donc {2} % des élèves du collège sont demi-pensionnaires et mangent végétarien.</li></ol>`,
+  blanks:[['produit',['somme','quotient']],[fx(r/100),[...new Set([fx((p1+p2)/100),fx(p2/p1),fx(p1/100),fx(p2/100)])].filter(x=>x!==fx(r/100)).slice(0,2)],[fx(r),LN(r,[p1+p2,p1-p2])]],
+  explain:`Si A est une sous-population de B, elle-même incluse dans E : ${V('p')}<sub>A/E</sub> = ${V('p')}<sub>A/B</sub> × ${V('p')}<sub>B/E</sub>. On multiplie, on n'additionne pas.`,
+  chk:[['eq',`Rational(${p2},100)*Rational(${p1},100)`,`Rational(${r},100)`],['blank',2,`Eq(@,${r})`]]}}},
+{id:'D3',k:'demo',f:()=>{const t=pick([25,60,100,150]),c=1+t/100,r=Math.round((1/c-1)*10000)/100;
+  return{title:`L'évolution réciproque d'une hausse de ${t} %`,
+  html:`<ol><li>Une hausse de ${t} % multiplie par ${fx(c)}.</li><li>Pour revenir à la valeur de départ, on doit multiplier par {0}.</li>
+<li>1/${fx(c)} = {1}, ce qui correspond à une baisse de {2} %.</li></ol>`,
+  blanks:[[`1/${fx(c)}`,[`−${fx(c)}`,`1 − ${fx(c)}`]],[fx(1/c),[fx(2-c),fx(c-1)].filter(x=>x!==fx(1/c))],[fx(-r),LN(-r,[t])]],
+  explain:`Le coefficient réciproque est l'inverse : 1/${fx(c)} = ${fx(1/c)}, soit ${fx(1/c)} − 1 = ${fx(r/100)}, une baisse de ${fx(-r)} %, et non de ${t} %.`,
+  chk:[['eq',`1/(1+Rational(${t},100))`,R(fx(1/c).replace(',','.'))],['blank',2,`Eq(@,-100*(1/(1+Rational(${t},100))-1))`]]}}},
+{id:'O1',k:'ordre',f:()=>{const v0=ri(4,20)*10,t=pick([5,10,15,20]),u=pick([10,20,25]);const v=v0*(1+t/100)*(1-u/100);
+  return{title:'Deux évolutions successives',prompt:`Un prix de ${v0} € augmente de ${t} %, puis baisse de ${u} %.`,
+  steps:[`Coefficient de la hausse : ${fx(1+t/100)}.`,`Coefficient de la baisse : ${fx(1-u/100)}.`,`Coefficient global : ${fx(1+t/100)} × ${fx(1-u/100)} = ${fx((1+t/100)*(1-u/100))}.`,`Prix final : ${v0} × ${fx((1+t/100)*(1-u/100))} = ${fx(v)} €.`],
+  explain:`Chaque évolution a son coefficient multiplicateur ; pour des évolutions successives, on multiplie les coefficients, puis on applique le coefficient global.`,
+  chk:[['eq',`${v0}*(1+Rational(${t},100))*(1-Rational(${u},100))`,R(fx(v).replace(',','.'))]]}}},
+{id:'O2',k:'ordre',f:()=>{const a=ri(5,20)*10,b=a+pick([1,2,3,5])*a/10;const t=Math.round((b-a)/a*10000)/100;
+  return{title:'Calculer un taux d\'évolution',prompt:`Une quantité passe de ${a} à ${fx(b)}.`,
+  steps:[`On calcule la variation absolue : ${fx(b)} − ${a} = ${fx(b-a)}.`,`On la divise par la valeur de départ : ${fx(b-a)}/${a} = ${fx((b-a)/a)}.`,`On l'écrit en pourcentage : ${fx((b-a)/a)} = ${pc(t)}.`,`Le taux d'évolution est +${pc(t)} : c'est une hausse.`],
+  explain:`Taux d'évolution = (valeur d'arrivée − valeur de départ)/valeur de départ. On divise toujours par la valeur de <b>départ</b>.`,
+  chk:[['eq',`(${b}-${a})/${a}`,`Rational(${t},100)`]]}}},
+{id:'F1',k:'faute',f:()=>{const t=pick([10,20,30]),u=pick([5,10,15]);
+  return{title:'Évolution globale',
+  lines:[`Un loyer augmente de ${t} % une année, puis de ${u} % l'année suivante.`,`Les deux hausses s'additionnent : ${t} % + ${u} % = ${t+u} %.`,`Le loyer a augmenté de ${t+u} % en deux ans.`],wrong:1,
+  why:`On multiplie les coefficients multiplicateurs : ${fx(1+t/100)} × ${fx(1+u/100)} = ${fx((1+t/100)*(1+u/100))}.`,
+  bad:[`À la ligne 1, une hausse de ${t} % multiplie par ${t}.`,`À la ligne 2, il faut soustraire les pourcentages.`],
+  explain:`La seconde hausse porte sur le loyer déjà augmenté : hausse globale de ${fx(Math.round(((1+t/100)*(1+u/100)-1)*10000)/100)} %, un peu plus que ${t+u} %.`,
+  chk:[['ne',`(1+Rational(${t},100))*(1+Rational(${u},100))`,`1+Rational(${t+u},100)`]]}}},
+{id:'F2',k:'faute',f:()=>{const a=ri(4,9)*10,b=a+ri(1,4)*10;const t=Math.round((b-a)/a*10000)/100,tw=Math.round((b-a)/b*10000)/100;
+  return{title:'Taux d\'évolution',
+  lines:[`Une valeur passe de ${a} à ${b}.`,`Variation absolue : ${b} − ${a} = ${b-a}.`,`Taux d'évolution : ${b-a}/${b} ≈ ${pc(tw)}.`],wrong:2,
+  why:`On divise par la valeur de <b>départ</b> ${a}, pas par la valeur d'arrivée.`,
+  bad:[`À la ligne 2, la variation absolue est ${a} − ${b}.`,`À la ligne 1, une valeur ne peut pas évoluer.`],
+  explain:`Taux d'évolution = (valeur d'arrivée − valeur de départ)/valeur de départ = ${b-a}/${a} ≈ ${pc(t)}. En divisant par ${b}, on obtiendrait le taux de la baisse qui ramène de ${b} à ${a} (au signe près).`,
+  chk:[['ne',`Rational(${b-a},${b})`,`Rational(${b-a},${a})`]]}}},
+{id:'F3',k:'faute',f:()=>{const p=ri(3,9)*10,v=pick([20,40,60,80]);const y=v/(1-p/100);   // prix soldé v après une baisse de p %
+  return{title:'Retrouver un prix avant réduction',prompt:`Après une réduction de ${p} %, un article coûte ${v} €.`,
+  lines:[`On note ${V('x')} le prix avant réduction.`,`${V('x')} × ${fx(1-p/100)} = ${v}.`,`Pour retrouver ${V('x')}, on augmente ${v} € de ${p} % : ${V('x')} = ${v} × ${fx(1+p/100)} = ${fx(v*(1+p/100))} €.`],wrong:2,
+  why:`L'évolution réciproque d'une baisse de ${p} % n'est pas une hausse de ${p} % : il faut diviser par ${fx(1-p/100)}.`,
+  bad:[`À la ligne 1, une baisse de ${p} % multiplie par ${fx(p/100)}.`,`À la ligne 1, on ne peut pas utiliser de lettre.`],
+  explain:(()=>{const ex=Math.abs(y*100-Math.round(y*100))<1e-9,e=ex?'=':'≈';return`${V('x')} = ${v}/${fx(1-p/100)} ${e} ${fx(Math.round(y*100)/100)} €. Contrôle : ${fx(Math.round(y*100)/100)} × ${fx(1-p/100)} ${e} ${v}.`})(),
+  chk:[['ne',`${v}/(1-Rational(${p},100))`,`${v}*(1+Rational(${p},100))`]]}}},
+{id:'V1',k:'vf',f:()=>({title:'Vrai ou faux ?',prompt:`« Une baisse de 50 % suivie d'une hausse de 50 % ramène à la valeur de départ. »`,
+  choices:[[`Faux : 100 devient 50, puis 75 ; le coefficient global est 0,5 × 1,5 = 0,75.`,1],[`Vrai : −50 % + 50 % = 0 %.`,0],[`Vrai : 100 devient 50 puis 100.`,0],[`Faux : on arrive à 125.`,0]],
+  explain:`La hausse de 50 % porte sur la valeur déjà diminuée : 50 × 1,5 = 75. Les pourcentages d'évolutions successives ne s'additionnent pas.`,
+  chk:[['eq','100*Rational(1,2)*Rational(3,2)','75']]})},
+{id:'V2',k:'vf',f:()=>{const t=pick([10,20,30]);return{title:'Vrai ou faux ?',prompt:`« Augmenter un prix de ${t} %, c'est le multiplier par ${fx(1+t/100)}. »`,
+  choices:[[`Vrai : ${V('x')} + ${fx(t/100)}${V('x')} = (1 + ${fx(t/100)})${V('x')} = ${fx(1+t/100)}${V('x')}.`,1],[`Faux : c'est le multiplier par ${fx(t/100)}.`,0],[`Faux : c'est lui ajouter ${t}.`,0]],
+  explain:`Ajouter ${t} % de ${V('x')}, c'est ajouter ${fx(t/100)}${V('x')} : on factorise par ${V('x')}. Le coefficient multiplicateur est 1 + ${V('t')}/100.`,
+  chk:[['eq',`x+Rational(${t},100)*x`,`(1+Rational(${t},100))*x`]]}}},
+{id:'P1',k:'tpj',f:()=>{const w=pick([0,1,2]);
+  if(w===0)return{title:'Toujours, parfois ou jamais ?',prompt:`${V('t')} est un nombre strictement compris entre 0 et 100. Une hausse de ${V('t')} % suivie d'une baisse de ${V('t')} % donne une baisse :`,ans:'toujours',
+    explain:`(1 + ${V('t')}/100)(1 − ${V('t')}/100) = 1 − (${V('t')}/100)² < 1.`,chk:[['tpj','(1+x/100)*(1-x/100)<1',['x'],['1','10','50','99','37/2'],'toujours'],['eq','(1+x/100)*(1-x/100)','1-(x/100)**2']]};
+  if(w===1)return{title:'Toujours, parfois ou jamais ?',prompt:`Une proportion de proportion est inférieure ou égale à chacune des deux proportions :`,ans:'toujours',
+    explain:`Les proportions sont entre 0 et 1 : ${V('p')} × ${V('q')} ≤ ${V('p')} et ${V('p')} × ${V('q')} ≤ ${V('q')}.`,chk:[['tpj','And(a*b<=a,a*b<=b)',['a','b'],'unit','toujours']]};
+  return{title:'Toujours, parfois ou jamais ?',prompt:`Une baisse de ${V('t')} % (avec ${V('t')} > 0) suivie d'une hausse de ${V('t')} % ramène à la valeur de départ :`,ans:'jamais',
+    explain:`Le coefficient global est (1 − ${V('t')}/100)(1 + ${V('t')}/100) = 1 − (${V('t')}/100)², différent de 1 dès que ${V('t')} ≠ 0.`,chk:[['tpj','Eq((1-x/100)*(1+x/100),1)',['x'],['1','10','50','100','37/2'],'jamais']]}}},
+{id:'R1',k:'prop',f:()=>{const w=pick([0,1,2]);
+  const Rr=['Pour des évolutions successives, on multiplie les coefficients multiplicateurs.','Une proportion de proportion est le produit des proportions.','Le coefficient de l\'évolution réciproque est l\'inverse du coefficient.','Les pourcentages d\'évolutions successives s\'additionnent.'];
+  const pr=['Un prix augmente de 10 % puis de 20 % : il est multiplié par 1,1 × 1,2 = 1,32.','30 % des élèves sont internes et la moitié d\'entre eux ont 16 ans : 0,3 × 0,5 = 0,15, soit 15 % des élèves.','Après une hausse de 25 %, pour revenir au prix initial, on multiplie par 1/1,25 = 0,8.'][w];
+  return{title:'Quelle propriété justifie ce calcul ?',prompt:pr,ok:Rr[w],bad:Rr.filter((_,j)=>j!==w),explain:`${Rr[w]} La dernière phrase est fausse : +10 % puis +20 % donnent +32 %, pas +30 %.`,
+    chk:[['eq','Rational(11,10)*Rational(12,10)','Rational(132,100)'],['eq','Rational(3,10)*Rational(1,2)','Rational(15,100)'],['eq','1/Rational(125,100)','Rational(8,10)']]}}}
+];
+
+SigmaKit.addFinal('platine',platine,{n:PATTERN.length});
+window.__platine={bank:BANK,draw:platine};
+})();
+</script>
+<!-- PLATINE:fin -->
+</body>
+</html>

@@ -23,7 +23,11 @@ sitemap: false
 {"t":"GeoGebra","u":"https://www.geogebra.org/classic","k":"Outil","c":"Géométrie dynamique, graphiques (site externe)","x":"outil geometrie figure construction"},
 {"t":"Scratch","u":"https://scratch.mit.edu/projects/editor/","k":"Outil","c":"Programmer avec des blocs (site externe)","x":"outil programmation informatique algorithme blocs"},
 {"t":"Calculatrice","u":"https://maclasseti.fr/calculatrice","k":"Outil","c":"Calculatrice en ligne (site externe)","x":"outil calcul calculette"},
-{"t":"Jeux Sigma Arcade","u":"https://ibrahim-rudasingwa.fr/sigma-arcade/","k":"Jeu","c":"Tables, calcul mental et autres jeux","x":"arcade jeux"},
+{"t":"Les jeux de Pi","u":"/jeux/","k":"Jeu","c":"La salle de jeux : par classe et par thème, médailles et défi du jour","x":"jeux arcade jouer medailles passeport defi surprise salle de jeux"},
+{%- for j in site.data.jeux.jeux %}
+{%- assign _jt = site.data.jeux.themes | where: "id", j.theme | first %}
+{"t":{{ j.titre | jsonify }},"u":{{ "/jeux/" | append: j.slug | append: "/" | jsonify }},"k":"Jeu","c":{{ "Les jeux · " | append: _jt.nom | jsonify }},"x":{{ j.accroche | append: " jeu jouer" | jsonify }}},
+{%- endfor %}
 {%- for c in site.data.classes %}
 {%- assign _p = site.pages | where: "url", c.url | first %}
 {"t":{{ "Mathématiques en " | append: c.nom | jsonify }},"u":{{ c.url | jsonify }},"k":"Classe","c":{{ _p.chapitres | size | append: " chapitres" | jsonify }},"x":{{ c.court | append: " " | append: c.id | jsonify }}},
@@ -72,6 +76,13 @@ sitemap: false
 {%- if cp.jeu %}
 {"t":{{ cp.jeu.titre | jsonify }},"u":{{ cp.jeu.url | jsonify }},"k":"Jeu","c":{{ _ctx | jsonify }},"x":{{ cp.jeu.texte | jsonify }}},
 {%- endif %}
+{%- for j in cp.jeux %}
+{"t":{{ j.titre | jsonify }},"u":{{ j.url | jsonify }},"k":"Jeu","c":{{ _ctx | jsonify }},"x":{{ j.texte | jsonify }}},
+{%- endfor %}
+{%- assign _ckey = c.court | append: "-" | append: _qch -%}
+{%- for a in site.data.carnets[_ckey].activites %}
+{"t":{{ "Carnet " | append: a.n | append: " · " | append: a.titre | jsonify }},"u":{{ ch.url | append: "carnet-" | append: a.n | append: "/" | jsonify }},"k":"Carnet","c":{{ _ctx | jsonify }},"x":{{ a.outils | append: " carnet activite en ligne ordinateur" | jsonify }}},
+{%- endfor %}
 {%- else %}
 {"t":{{ ch.titre | jsonify }},"u":{{ c.url | jsonify }},"k":"Bientôt","c":{{ c.nom | append: " · chapitre " | append: ch.num | append: " · en préparation" | jsonify }},"x":{{ _mc | append: " " | append: ch.motscles | jsonify }}},
 {%- endif %}

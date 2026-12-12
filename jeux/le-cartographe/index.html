@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Copie générée par pi-jeux-sync.py depuis sigma-arcade/le-cartographe/ (ne pas modifier ici : relancer coord/pi-jeux-sync.py). -->
+<script>window.PI_JEU={"jeu":"le-cartographe","base":0,"niveaux":[1,2,3,4,5,6],"classes":{"5e":[1,2,3,4],"4e":[1,2,3,4],"3e":[1,2,3,4,5,6]},"natif":true,"cacher":[]};</script>
+<script src="/jeux/commun/pi-niveaux.js?v=3"></script>
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('pi-theme')}catch(e){}if(t!=='light'&&t!=='dark'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)t='light';if(t==='light')d.setAttribute('data-theme','light');d.classList.add('sg-barre')})();</script>
+<script src="/jeux/commun/sigma-progression.js?v=3"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Une carte quadrillée, des points à placer et à lire : l’abscisse d’abord, l’ordonnée ensuite. En 3e, tu lis aussi des images et des antécédents sur une courbe.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<title>Le Cartographe · Les jeux de π Pi</title>
+<link rel="preload" as="font" type="font/woff2" href="/jeux/commun/polices/outfit/outfit-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/jeux/commun/polices/outfit/outfit-latin-600-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/jeux/commun/polices/outfit/outfit-latin-800-normal.woff2" crossorigin>
+<link rel="stylesheet" href="/jeux/commun/css/fonts.css?v=2">
+<link rel="stylesheet" href="/jeux/commun/css/jetons.css?v=2">
+<link rel="stylesheet" href="/jeux/commun/sigma-theme.css?v=3">
+<style>
+/* VOICE : clair, encourageant, vocabulaire du cours (abscisse, ordonnée, image, antécédent, coefficient directeur) ; jamais de mise en échec.
+   IDEA : une carte quadrillée sur laquelle on pose des balises en touchant la grille ; chaque lecture se fait en traçant
+   le chemin du cours (partir de l'axe, aller à la courbe, revenir à l'autre axe), sous les yeux de l'élève.
+   PICTURE : le point qui se pose sur un nœud, les pointillés vers les axes, la droite y = k qui balaie la courbe.
+   COLOUR and TYPE : abscisses en cyan (couleur A), ordonnées en orange (couleur B) ; Outfit, thème sombre Sigma.
+   LAYOUT : téléphone d'abord — consigne, repère, actions empilés ; ordinateur : repère à gauche, actions et relevé à droite. */
+:root{color-scheme:dark;
+--bg:var(--sg-bg2);--ink:var(--sg-text);--mut:var(--sg-muted);--panel:var(--sg-panel);--line:var(--sg-border-strong);--line2:var(--sg-border);
+--or:var(--sg-accent);--orsoft:var(--sg-accent-soft);--gold:var(--sg-gold);--goldb:var(--sg-gold-bright);--ok:var(--sg-ok);--ko:var(--sg-coral);
+--cx:#7fe3ff;--cxb:rgba(127,227,255,.16);   /* couleur A : abscisses */
+--cy:#ffc27a;--cyb:rgba(255,166,64,.16);    /* couleur B : ordonnées */
+--cv:#c9b3ff}                                /* courbes, droites */
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--sg-font);overflow-x:clip}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,summary:focus-visible,svg:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+header{max-width:1320px;margin:auto;padding:18px max(3vw,16px) 2px}
+h1{font-size:clamp(28px,3.6vw,42px);font-weight:800;letter-spacing:-.01em;line-height:1.08;margin:2px 0 6px}
+header p{margin:0;color:var(--mut);max-width:80ch}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;color:var(--ink);border-bottom:2px solid var(--or)}
+.app{max-width:1320px;margin:auto;padding:10px max(3vw,16px) 40px;display:grid;gap:14px clamp(18px,2.4vw,30px);
+  grid-template-columns:minmax(0,1.25fr) minmax(330px,1fr);grid-template-areas:"lv lv" "stage col";align-items:start}
+.lvbox{grid-area:lv}.stagebox{grid-area:stage}.colR{grid-area:col;display:flex;flex-direction:column;gap:14px;position:sticky;top:10px}
+.ax{color:var(--cx);font-weight:700}.ay{color:var(--cy);font-weight:700}
+.m{white-space:nowrap}
+.vx{font-style:italic}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.08;margin:0 .1em}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .14em}
+/* niveaux */
+.lvrow{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin;scroll-snap-type:x proximity}
+.lvrow button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-weight:600;font-size:15px;cursor:pointer;scroll-snap-align:start;white-space:nowrap}
+.lvrow button:hover{border-color:var(--or)}
+.lvrow button[aria-pressed=true]{background:var(--or);color:var(--sg-on-accent);border-color:var(--or)}
+.lvrow button .st{margin-left:6px;color:var(--goldb);font-size:13px}
+.lvrow button[aria-pressed=true] .st{color:var(--sg-on-accent)}
+.lvrow .grp{flex:none;align-self:center;font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;padding:0 2px 0 6px}
+.lvhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 6px}
+.lvhead h2{margin:0;font-size:clamp(20px,2.2vw,24px);line-height:1.2;flex:1 1 220px}
+.dots{display:flex;gap:6px;align-items:center}
+.dots span{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots span.g{background:var(--ok)}.dots span.r{background:var(--ko)}.dots span.c{background:var(--or);box-shadow:0 0 0 3px var(--orsoft)}
+.snd{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px dashed var(--line);background:transparent;font-weight:600;font-size:14px;cursor:pointer}
+.snd[aria-pressed=true]{border-color:var(--or);background:var(--orsoft)}
+.rule{border:1px solid var(--line2);border-radius:14px;background:rgba(108,142,255,.07);padding:0 14px;margin:0}
+.rule summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:var(--goldb)}
+.rule p{margin:0 0 12px;line-height:1.5}
+/* repère */
+.ask{margin:0 0 8px;font-size:clamp(18px,1.9vw,21px);font-weight:600;line-height:1.4}
+.ask .tg{display:inline-block;font-size:13px;font-weight:700;color:var(--mut);margin-right:6px;text-transform:uppercase;letter-spacing:.05em}
+.stage{position:relative;border-radius:18px;border:1px solid var(--line2);box-shadow:var(--sg-shadow-card);overflow:hidden;
+  background:radial-gradient(70% 60% at 50% 0%,rgba(127,227,255,.08),transparent 70%),linear-gradient(180deg,#0f2040,#081326)}
+.scroller{overflow:auto;max-height:min(64vh,600px);display:flex;justify-content:center;-webkit-overflow-scrolling:touch}
+#plot{display:block;width:100%;height:auto;max-height:min(64vh,600px);touch-action:manipulation;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.zoom #plot{width:200%;max-height:none;flex:none}
+.cgsvg text{font-family:var(--sg-font);pointer-events:none}
+.cgsvg .gr{stroke:rgba(140,170,255,.16);stroke-width:1}
+.cgsvg .gr5{stroke:rgba(140,170,255,.26)}
+.cgsvg .axl{stroke:#dfe7ff;stroke-width:1.8}
+.cgsvg .tk{stroke:#dfe7ff;stroke-width:1.4}
+.cgsvg .lbx{fill:var(--cx);font-size:12.5px;font-weight:600}
+.cgsvg .lby{fill:var(--cy);font-size:12.5px;font-weight:600}
+.cgsvg .lbo{fill:#dfe7ff;font-size:12.5px;font-weight:700}
+.cgsvg .axn{fill:#dfe7ff;font-size:14px;font-style:italic;font-weight:700}
+.cgsvg .crv{fill:none;stroke:var(--cv);stroke-width:3;stroke-linecap:round}
+.cgsvg .crvlab{fill:var(--cv);font-size:15px;font-weight:700;font-style:italic}
+.cgsvg .dln{fill:none;stroke:var(--cv);stroke-width:3}
+.cgsvg .kln{stroke:#ffb056;stroke-width:2.4;stroke-dasharray:7 5}
+.cgsvg .klab{fill:#ffb056;font-size:13px;font-weight:700}
+.cgsvg .dash-x{stroke:var(--cx);stroke-width:2;stroke-dasharray:5 4}
+.cgsvg .dash-y{stroke:var(--cy);stroke-width:2;stroke-dasharray:5 4}
+.cgsvg .pt{fill:#fff;stroke:#0b1426;stroke-width:2}
+.cgsvg .ptg{fill:var(--ok);stroke:#0b1426;stroke-width:2}
+.cgsvg .ptk{fill:var(--ko);stroke:#0b1426;stroke-width:2}
+.cgsvg .ptn{fill:#fff;font-size:15px;font-weight:800}
+.cgsvg .cand{fill:var(--or);stroke:#fff;stroke-width:2.2}
+.cgsvg .cand-ring{fill:none;stroke:var(--or);stroke-width:2;opacity:.6}
+.cgsvg .cur{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:3 3}
+.cgsvg .band{fill:rgba(255,255,255,.0);cursor:pointer}
+.cgsvg .band.on{fill:rgba(255,176,86,.20)}
+.cgsvg .band.cur{stroke:#fff;stroke-width:1.5;stroke-dasharray:4 4}
+.cgsvg .bandx{stroke:#ffb056;stroke-width:6;stroke-linecap:round}
+.cgsvg .arrx{stroke:var(--cx);stroke-width:3;fill:none}
+.cgsvg .arry{stroke:var(--cy);stroke-width:3;fill:none}
+.cgsvg .hint{fill:none;stroke:var(--ok);stroke-width:2.5;stroke-dasharray:4 3}
+.cgsvg .pop{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
+.cgsvg .pop{transform-box:fill-box;transform-origin:center}
+.cgsvg .draw{stroke-dasharray:600;stroke-dashoffset:600;animation:draw .7s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.tools .sp{flex:1 1 0}
+.nud{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--sg-raise);font-size:19px;cursor:pointer;display:inline-grid;place-items:center}
+.nud:hover{border-color:var(--or)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin:8px 4px 0}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:4px;margin-right:6px}
+.legend i.a{background:var(--cx)}.legend i.b{background:var(--cy)}
+.cgfig{display:block;width:100%;max-width:360px;margin:8px auto 4px;border-radius:12px;background:linear-gradient(180deg,#0f2040,#081326);border:1px solid var(--line2)}
+.cgfig svg{display:block;width:100%;height:auto}
+/* tableau (variations, signes) */
+.tab{display:grid;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;margin:4px 0 10px;background:var(--bg)}
+.tab .r{display:grid;grid-template-columns:58px minmax(0,1fr);border-top:1px solid var(--line)}
+.tab .r:first-child{border-top:0}
+.tab .h{display:grid;place-items:center;font-weight:700;border-right:1px solid var(--line);padding:6px 2px}
+.tab .cells{position:relative;display:flex;align-items:stretch;min-height:52px;padding:0 18px}
+.tab .xv{position:absolute;top:50%;transform:translate(-50%,-50%);font-weight:700;color:var(--cx);font-size:17px;white-space:nowrap}
+.tab .cell{flex:1 1 0;display:flex;align-items:center;justify-content:center;padding:4px}
+.tab .cell button{min-width:44px;min-height:44px;width:100%;max-width:92px;border-radius:10px;border:1.5px dashed var(--line);background:var(--sg-raise);font:800 22px var(--sg-font);cursor:pointer}
+.tab .cell button.set{border-style:solid;border-color:var(--or)}
+.tab .cell button.ok{border-color:var(--ok);color:var(--ok)}.tab .cell button.ko{border-color:var(--ko);color:var(--ko)}
+.tab .zero{flex:none;width:0;position:relative}
+.tab .zero b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-weight:800;color:var(--ink)}
+/* copie / relevé */
+.copy{background:var(--sg-panel);border:1px solid var(--line2);box-shadow:var(--sg-shadow-card);border-radius:16px;padding:12px 16px 14px}
+.copy h2{font-size:19px;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.copy h2 span{font-size:14px;color:var(--mut);font-weight:600}
+.log{list-style:none;margin:0;padding:0;font-size:clamp(17px,1.5vw,19px);line-height:1.45;max-height:min(46vh,420px);overflow-y:auto;overflow-x:hidden}
+.log li{padding:5px 8px;border-radius:10px;border-bottom:1px dashed rgba(120,160,255,.14)}
+.log li.fin{color:var(--ok);font-weight:700}
+.log li.bad{background:rgba(255,107,107,.12)}
+.log li .ln{display:block;font-size:14px;color:var(--mut);line-height:1.35}
+/* actions */
+.act{background:var(--sg-panel);border:1px solid var(--line2);border-radius:16px;padding:12px 14px 14px}
+.act .q{margin:0 0 10px;font-size:18px;font-weight:600;line-height:1.45}
+.tip{margin:8px 0 0;color:var(--mut);min-height:1.4em;font-size:15px}
+.tip.warn{color:var(--goldb)}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.chips.col{grid-template-columns:minmax(0,1fr)}
+.chip{min-height:54px;padding:6px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--sg-raise);font:700 20px/1.3 var(--sg-font);cursor:pointer;text-align:center}
+.chips.col .chip{text-align:left;font-size:19px;font-weight:600}
+.chip:hover{border-color:var(--or);background:#18305a}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
+.btn{min-height:48px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--sg-raise);font-weight:600;cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--or)}
+.btn.or{background:#ff7a00;color:#1d0e00;border-color:#ff7a00;box-shadow:0 6px 20px -8px rgba(255,122,0,.6)}.btn.or:hover:not(:disabled){background:#ff9333}
+.btn.gh{background:transparent}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.typed{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font:700 21px var(--sg-font);margin:2px 0 10px}
+.ans{width:4.4em;height:50px;padding:0 6px;font:700 22px var(--sg-font);text-align:center;border:1.5px solid var(--line);border-bottom:3px solid var(--or);border-radius:10px;background:var(--bg);color:var(--ink)}
+.ans.on{box-shadow:0 0 0 3px var(--orsoft);border-color:var(--or)}
+.ans.ax-in{border-bottom-color:var(--cx)}.ans.ay-in{border-bottom-color:var(--cy)}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:420px}
+.pad button{height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font:600 21px var(--sg-font);cursor:pointer}
+.pad button:hover{border-color:var(--or)}
+/* retours */
+.fb{border-radius:16px;padding:12px 16px;margin:0 0 12px;background:rgba(200,168,75,.12);border:1.5px solid rgba(232,199,102,.55);display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 12px}
+.fb>*{grid-column:2}.fb .mk{grid-column:1;grid-row:1/span 9}.fb .mk svg{width:56px;height:56px}
+.fb.rv{background:rgba(255,107,107,.10);border-color:rgba(255,107,107,.6)}
+.fb>b{display:block;font-size:19px}
+.fb #fbp p{margin:6px 0}
+.fb .row{margin-top:4px}
+.win{border-radius:16px;padding:14px 18px;margin:0 0 12px;background:linear-gradient(150deg,rgba(200,168,75,.18),rgba(200,168,75,.05));border:1.5px solid rgba(232,199,102,.6)}
+.win .big{font:800 clamp(24px,3.2vw,34px)/1.15 var(--sg-font);color:var(--goldb)}
+.win p{margin:6px 0}
+@media (prefers-reduced-motion:reduce){.cgsvg .pop,.cgsvg .draw{animation:none;stroke-dashoffset:0}}
+@media(max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr);grid-template-areas:"lv" "stage" "col";gap:12px}
+  .colR{position:static}
+  .actbox{order:-1}
+  .log{max-height:180px}
+}
+@media(max-width:520px){
+  header{padding-top:12px}
+  header .intro{display:none}
+  .back{display:flex;width:max-content;margin-bottom:8px}
+  h1{font-size:27px;margin:0 10px 0 0;display:inline-block;vertical-align:middle}
+  header .sk-final-btn{margin:0!important;vertical-align:middle}
+  .app{padding-top:6px}
+  .lvhead h2{font-size:18px}
+  .ask{font-size:17px}
+  .chip{font-size:18px;min-height:52px}
+  .copy{padding:10px 12px}
+  .act{padding:10px 12px 12px}
+  .scroller,#plot{max-height:62vh}
+  .tools{gap:6px}
+  .nud{width:46px;height:46px}
+  .sk-final-btn .s{display:inline!important}
+}
+</style>
+</head>
+<body>
+<header>
+<a class="back" href="/jeux/">← Les jeux de π Pi</a>
+<h1>Le Cartographe</h1>
+<p class="intro">Une carte quadrillée, des points à placer et à lire : l’abscisse d’abord, l’ordonnée ensuite. En 3e, tu lis aussi des images et des antécédents sur une courbe.</p>
+</header>
+
+<main class="app">
+<section class="lvbox" aria-label="Niveau">
+<div class="lvrow" id="lv" role="group" aria-label="Niveaux"></div>
+<div class="lvhead"><h2 id="lvt"></h2><div class="dots" id="dots" role="img" aria-label="Progression du niveau"></div></div>
+</section>
+
+<section class="stagebox" aria-label="Repère">
+<p class="ask" id="ask" aria-live="polite"></p>
+<div class="stage" id="stage"><div class="scroller" id="scroller">
+<svg id="plot" class="cgsvg" tabindex="0" role="application" aria-label="Repère : touche le quadrillage ; au clavier, flèches pour se déplacer, Entrée pour choisir"></svg>
+</div></div>
+<div class="tools" id="tools" hidden>
+<button type="button" class="nud" id="zoomb" aria-pressed="false" aria-label="Loupe : agrandir le repère" title="Loupe">🔍</button>
+<span class="sp"></span>
+<button type="button" class="nud" data-nd="-1,0" aria-label="Déplacer vers la gauche">◀</button>
+<button type="button" class="nud" data-nd="0,-1" aria-label="Déplacer vers le bas">▼</button>
+<button type="button" class="nud" data-nd="0,1" aria-label="Déplacer vers le haut">▲</button>
+<button type="button" class="nud" data-nd="1,0" aria-label="Déplacer vers la droite">▶</button>
+</div>
+<div class="legend" aria-hidden="true"><span><i class="a"></i>abscisses (axe horizontal)</span><span><i class="b"></i>ordonnées (axe vertical)</span></div>
+</section>
+
+<div class="colR">
+<details class="rule" id="rulebox" open><summary>La règle du niveau</summary><p id="rule"></p></details>
+<section class="actbox" aria-label="Actions">
+<div class="fb" id="fb" hidden><div class="mk" id="fbm"></div><b id="fbt"></b><div id="fbp"></div><div class="row" id="fbr"></div></div>
+<div class="act" id="act" aria-live="polite"></div>
+<div class="win" id="win" hidden><div class="big" id="winx"></div><p id="winp"></p><div class="row"><button class="btn or" id="next" type="button">Suivant →</button></div></div>
+</section>
+<aside class="copy" aria-label="Mon relevé">
+<h2>Mon relevé <span id="copyl"></span></h2>
+<ol class="log" id="log" aria-live="polite"></ol>
+</aside>
+</div>
+</main>
+
+<script>
+/* ===== Le Cartographe — repérage et lectures graphiques (cycle 4 → 3e, ch. 7, 9, 14, 15) =====
+   Placer un point (abscisse d'abord) → quadrants → lire des coordonnées → graduations non unitaires →
+   image → antécédents, f(x) = k → f(x) < k → extremums et variations → signe → droite (p et m). */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const nz=(a,b)=>{let v;do{v=ri(a,b)}while(v===0);return v};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MI='−';
+const near=(a,b)=>Math.abs(a-b)<1e-9;
+
+/* ---------------- nombres ---------------- */
+const fm=v=>{v=Math.round(v*1e6)/1e6;if(Object.is(v,-0)||v===0)return '0';const s=String(Math.abs(v)).replace('.',',');return (v<0?MI:'')+s};
+const fmP=v=>v<0?'('+fm(v)+')':fm(v);
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t}return a||1};
+function Q(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d}const g=gcd(n,d);return{n:n/g+0,d:d/g}}
+const qv=q=>q.n/q.d,qeq=(a,b)=>a.n===b.n&&a.d===b.d;
+const toQ=v=>Q(Math.round(v*1000),1000);
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+function qH(q){const s=q.n<0?MI:'',a=Math.abs(q.n);return q.d===1?s+a:s+fr(a,q.d)}
+function qT(q){return (q.n<0?MI:'')+Math.abs(q.n)+(q.d>1?'/'+q.d:'')}
+function parseQ(s){
+  s=String(s||'').replace(/[\s  ]/g,'').replace(/[−–]/g,'-').replace(/^\+/,'');
+  let m=s.match(/^(-?)(\d+)\/(\d+)$/);if(m){const d=+m[3];if(!d)return null;return Q((m[1]?-1:1)*(+m[2]),d)}
+  m=s.match(/^(-?)(\d+)(?:[.,](\d+))?$/);if(!m)return null;
+  const dec=m[3]||'',den=10**dec.length;return Q((m[1]?-1:1)*(+(m[2]+dec)),den);
+}
+const X='<i class="vx">x</i>',Y='<i class="vx">y</i>';
+const cx=v=>`<span class="ax">${fm(v)}</span>`,cy=v=>`<span class="ay">${fm(v)}</span>`;
+const cpl=(x,y)=>`<span class="m">(${cx(x)}&nbsp;; ${cy(y)})</span>`;
+const et=S=>S.length<2?S.map(fm).join(''):S.slice(0,-1).map(fm).join(', ')+' et '+fm(S[S.length-1]);
+const itv=(a,b,l,r)=>`<span class="m">${l?'[':']'}${fm(a)}&nbsp;; ${fm(b)}${r?']':'['}</span>`;
+
+/* ---------------- courbes : interpolation monotone (Fritsch–Carlson) par des nœuds entiers ----------------
+   Entre deux nœuds consécutifs la courbe est strictement monotone ; aux extremums la tangente est horizontale. */
+function mkCurve(xs,ys){
+  const n=xs.length,h=xs[1]-xs[0],d=[],m=[];
+  for(let i=0;i<n-1;i++)d.push((ys[i+1]-ys[i])/h);
+  m[0]=d[0];m[n-1]=d[n-2];
+  for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]);
+  const c={xs,ys,m,h,a:xs[0],b:xs[n-1]};
+  c.f=x=>{let i=Math.min(n-2,Math.max(0,Math.floor((x-xs[0])/h)));const t=(x-xs[i])/h,t2=t*t,t3=t2*t;
+    return (2*t3-3*t2+1)*ys[i]+(t3-2*t2+t)*h*m[i]+(-2*t3+3*t2)*ys[i+1]+(t3-t2)*h*m[i+1]};
+  c.at=x=>ys[xs.findIndex(v=>near(v,x))];
+  return c;
+}
+function fillMono(v0,v1,n){const s=Math.sign(v1-v0),A=Math.abs(v1-v0),inner=[];for(let k=1;k<A;k++)inner.push(v0+s*k);
+  return [v0,...shuf(inner).slice(0,n-1).sort((p,q)=>s*(p-q)),v1]}
+function genCurve(o){
+  o=Object.assign({turns:[1,2],gap:2,lo:-5,hi:5,steep:2},o);
+  for(let g=0;g<2000;g++){
+    const a=o.a!==undefined?o.a:-ri(4,5),b=o.b!==undefined?o.b:ri(4,5),nt=ri(o.turns[0],o.turns[1]);
+    const pool=[];for(let x=a+o.gap;x<=b-o.gap;x++)pool.push(x);
+    const ks=shuf(pool).slice(0,nt).sort((p,q)=>p-q);if(ks.length<nt)continue;
+    let ok=true;for(let i=1;i<ks.length;i++)if(ks[i]-ks[i-1]<o.gap)ok=false;if(!ok)continue;
+    const keys=[a,...ks,b];let dir=Math.random()<.5?1:-1;const vals=[ri(o.lo,o.hi)];
+    for(let i=0;i<keys.length-1&&ok;i++){const dx=keys[i+1]-keys[i],v=vals[i],c=[];
+      for(let dy=dx;dy<=o.steep*dx;dy++){const w=v+dir*dy;if(w>=o.lo&&w<=o.hi)c.push(w)}
+      if(!c.length){ok=false;break}vals.push(pick(c));dir=-dir}
+    if(!ok)continue;
+    let ys=[vals[0]];for(let i=0;i<keys.length-1;i++)ys=ys.concat(fillMono(vals[i],vals[i+1],keys[i+1]-keys[i]).slice(1));
+    const xs=[];for(let x=a;x<=b;x++)xs.push(x);
+    const c=mkCurve(xs,ys);c.keys=keys;c.turns=ks;return c;
+  }
+  throw new Error('genCurve');
+}
+const scaleC=(c,s)=>{const d=mkCurve(c.xs,c.ys.map(v=>v*s));d.keys=c.keys;d.turns=c.turns;return d};
+const shiftC=(c,k)=>{const d=mkCurve(c.xs,c.ys.map(v=>v-k));d.keys=c.keys;d.turns=c.turns;return d};
+// f(x) = k : toutes les solutions sont-elles des nœuds ?
+const inside=(c,k)=>c.ys.some((y,i)=>i<c.ys.length-1&&Math.min(y,c.ys[i+1])<k&&k<Math.max(y,c.ys[i+1]));
+const solsK=(c,k)=>c.xs.filter((x,i)=>near(c.ys[i],k));
+// solutions « franches » (changement de signe), loin des bornes et entre elles
+function cleanK(c,k,gap){if(inside(c,k))return false;const S=solsK(c,k);if(!S.length)return false;
+  for(const s of S){const i=c.xs.indexOf(s);if(i===0||i===c.xs.length-1)return false;if((c.ys[i-1]-k)*(c.ys[i+1]-k)>=0)return false}
+  const B=[c.a,...S,c.b];for(let i=1;i<B.length;i++)if(B[i]-B[i-1]<gap)return false;return true}
+// morceaux [bornes] et signe de f − k sur chacun
+function pieces(c,k){const S=solsK(c,k),B=[c.a,...S,c.b],P=[];
+  for(let i=0;i<B.length-1;i++){const mid=(B[i]+B[i+1])/2;P.push({l:B[i],r:B[i+1],s:Math.sign(c.f(mid)-k)})}return P}
+function varPieces(c){const B=c.keys,P=[];for(let i=0;i<B.length-1;i++)P.push({l:B[i],r:B[i+1],s:Math.sign(c.at(B[i+1])-c.at(B[i]))});return P}
+// ensemble des solutions de f(x) op k : unions d'intervalles (bornes du domaine fermées)
+function solSet(c,k,op){const P=pieces(c,k),want=op==='<'||op==='≤'?-1:1,large=op==='≤'||op==='≥',R=[];
+  for(const p of P)if(p.s===want){const l=p.l===c.a?true:large,r=p.r===c.b?true:large;R.push({a:p.l,b:p.r,l,r})}
+  // fusion (large : deux morceaux qui se touchent en une solution)
+  const M=[];for(const I of R){const L=M[M.length-1];if(L&&near(L.b,I.a)&&L.r&&I.l){L.b=I.b;L.r=I.r}else M.push({...I})}return M}
+const setH=S=>S.length?S.map(I=>itv(I.a,I.b,I.l,I.r)).join(' ∪ '):'∅';
+const setT=S=>S.length?S.map(I=>(I.l?'[':']')+fm(I.a)+' ; '+fm(I.b)+(I.r?']':'[')).join(' ∪ '):'∅';
+
+/* ---------------- dessin du repère (jeu et épreuves) ---------------- */
+const C=30,MG=16;
+function viewCurve(c,extra){const ys=c.ys.concat(extra||[]),sy=c.sy||1;
+  return{x0:Math.min(c.a-1,-1),x1:Math.max(c.b+1,1),y0:Math.min(Math.floor(Math.min(...ys)/sy)*sy-sy,-sy),y1:Math.max(Math.ceil(Math.max(...ys)/sy)*sy+sy,sy),sx:1,sy,lab:'all'}}
+function geo(v){const nx=Math.round((v.x1-v.x0)/v.sx),ny=Math.round((v.y1-v.y0)/v.sy),W=nx*C+2*MG,H=ny*C+2*MG;
+  return{W,H,px:x=>MG+(x-v.x0)/v.sx*C,py:y=>MG+(v.y1-y)/v.sy*C,nx,ny}}
+function curvePath(c,G){let d=`M${G.px(c.xs[0]).toFixed(2)},${G.py(c.ys[0]).toFixed(2)}`;
+  for(let i=0;i<c.xs.length-1;i++){const h=c.h,x0=c.xs[i],x1=c.xs[i+1],y0=c.ys[i],y1=c.ys[i+1];
+    d+=` C${G.px(x0+h/3).toFixed(2)},${G.py(y0+c.m[i]*h/3).toFixed(2)} ${G.px(x1-h/3).toFixed(2)},${G.py(y1-c.m[i+1]*h/3).toFixed(2)} ${G.px(x1).toFixed(2)},${G.py(y1).toFixed(2)}`}
+  return d}
+function lineSeg(m,p,v){const pts=[];const f=x=>qv(m)*x+p;
+  for(const x of [v.x0,v.x1]){const y=f(x);if(y>=v.y0-1e-9&&y<=v.y1+1e-9)pts.push([x,y])}
+  if(m.n!==0)for(const y of [v.y0,v.y1]){const x=(y-p)/qv(m);if(x>v.x0&&x<v.x1)pts.push([x,y])}
+  pts.sort((a,b)=>a[0]-b[0]);return[pts[0],pts[pts.length-1]]}
+function fig(sp){
+  const v=sp.view,G=geo(v);let s='';
+  for(let i=0;i<=G.nx;i++){const x=MG+i*C;s+=`<line class="gr" x1="${x}" y1="${MG}" x2="${x}" y2="${G.H-MG}"/>`}
+  for(let j=0;j<=G.ny;j++){const y=MG+j*C;s+=`<line class="gr" x1="${MG}" y1="${y}" x2="${G.W-MG}" y2="${y}"/>`}
+  const ox=G.px(0),oy=G.py(0);
+  s+=`<line class="axl" x1="${MG-6}" y1="${oy}" x2="${G.W-6}" y2="${oy}"/><path d="M${G.W-4},${oy} l-9,-5 v10z" fill="#dfe7ff"/>`;
+  s+=`<line class="axl" x1="${ox}" y1="${G.H-MG+6}" x2="${ox}" y2="${6}"/><path d="M${ox},4 l-5,9 h10z" fill="#dfe7ff"/>`;
+  s+=`<text class="axn" x="${G.W-10}" y="${oy-8}" text-anchor="end">x</text><text class="axn" x="${ox+9}" y="${16}">y</text>`;
+  const lab=(t,few)=>v.lab==='all'||(t===few);
+  for(let i=0;i<=G.nx;i++){const x=v.x0+i*v.sx;if(near(x,0))continue;const X1=G.px(x);s+=`<line class="tk" x1="${X1}" y1="${oy-4}" x2="${X1}" y2="${oy+4}"/>`;
+    if(lab(Math.round(x*1e6)/1e6,v.sx))s+=`<text class="lbx" x="${X1}" y="${oy+17}" text-anchor="middle">${fm(x)}</text>`}
+  for(let j=0;j<=G.ny;j++){const y=v.y0+j*v.sy;if(near(y,0))continue;const Y1=G.py(y);s+=`<line class="tk" x1="${ox-4}" y1="${Y1}" x2="${ox+4}" y2="${Y1}"/>`;
+    if(lab(Math.round(y*1e6)/1e6,v.sy))s+=`<text class="lby" x="${ox-7}" y="${Y1+4.5}" text-anchor="end">${fm(y)}</text>`}
+  s+=`<text class="lbo" x="${ox-7}" y="${oy+17}" text-anchor="end">O</text>`;
+  if(sp.kline!==undefined){const yk=G.py(sp.kline);s+=`<line class="kln" x1="${MG}" y1="${yk}" x2="${G.W-MG}" y2="${yk}"/><text class="klab" x="${G.W-MG-4}" y="${yk-6}" text-anchor="end">y = ${fm(sp.kline)}</text>`}
+  if(sp.curve){const c=sp.curve;s+=`<path class="crv" d="${curvePath(c,G)}"/>`;
+    s+=`<circle cx="${G.px(c.a)}" cy="${G.py(c.ys[0])}" r="4" fill="var(--cv)"/><circle cx="${G.px(c.b)}" cy="${G.py(c.ys[c.ys.length-1])}" r="4" fill="var(--cv)"/>`;
+    const lx=c.b,ly=c.ys[c.ys.length-1];s+=`<text class="crvlab" x="${G.px(lx)+6}" y="${G.py(ly)+(ly>=0?18:-8)}">𝒞<tspan font-size="11" dy="4">${sp.name||'f'}</tspan></text>`}
+  if(sp.line){const [A,B]=lineSeg(sp.line.m,sp.line.p,v);s+=`<line class="dln" x1="${G.px(A[0])}" y1="${G.py(A[1])}" x2="${G.px(B[0])}" y2="${G.py(B[1])}"/>`;
+    s+=`<text class="crvlab" x="${G.px(B[0])-6}" y="${G.py(B[1])+(B[1]>=v.y1-1e-9?16:-8)}" text-anchor="end">d</text>`}
+  for(const p of sp.pts||[]){s+=`<circle class="pt" cx="${G.px(p.x)}" cy="${G.py(p.y)}" r="6"/>`;
+    if(p.n)s+=`<text class="ptn" x="${G.px(p.x)+8}" y="${G.py(p.y)-8}">${p.n}</text>`}
+  return{svg:s,G,v};
+}
+const figHTML=sp=>{const F=fig(sp);return `<span class="cgfig"><svg class="cgsvg" viewBox="0 0 ${F.G.W} ${F.G.H}" role="img" aria-label="Figure : repère">${F.svg}</svg></span>`};
+
+/* ---------------- niveaux ---------------- */
+const LV=[
+ {t:'L\'abscisse d\'abord',c:'placer (x ; y)',g:'Bases',
+  r:`Le point A(${cx(3)}&nbsp;; ${cy(5)}) : on part de l'origine O, on avance de <b class="ax">3</b> sur l'<b class="ax">axe des abscisses</b> (horizontal), puis de <b class="ay">5</b> parallèlement à l'<b class="ay">axe des ordonnées</b> (vertical). Le premier nombre est toujours l'abscisse.`},
+ {t:'Les quatre quadrants',c:'signes',g:'Bases',
+  r:`Une abscisse négative : on va vers la <b>gauche</b>. Une ordonnée négative : on descend. Un point d'abscisse 0 est sur l'axe des ordonnées ; un point d'ordonnée 0 est sur l'axe des abscisses.`},
+ {t:'Lire les coordonnées',c:'(x ; y)',g:'Bases',
+  r:`Pour lire les coordonnées d'un point, on descend (ou on monte) jusqu'à l'axe des abscisses : c'est <b class="ax">x</b> ; puis on va horizontalement jusqu'à l'axe des ordonnées : c'est <b class="ay">y</b>. On écrit (${X}&nbsp;; ${Y}), abscisse d'abord.`},
+ {t:'Graduations',c:'1 carreau ≠ 1',g:'Bases',
+  r:`Regarde d'abord la graduation de <b>chaque</b> axe : si le premier trait porte « 2 », un carreau vaut 2 ; si c'est « 0,5 », un carreau vaut 0,5. Les deux axes peuvent avoir des graduations différentes.`},
+ {t:'Image',c:'f(a)',g:'Fonctions',
+  r:`Pour lire l'image f(a) : on part de <b class="ax">a</b> sur l'<b class="ax">axe des abscisses</b>, on va verticalement jusqu'à la courbe, puis horizontalement jusqu'à l'<b class="ay">axe des ordonnées</b>, où on lit f(a). Un nombre a <b>une seule</b> image.`},
+ {t:'Antécédents',c:'f(x) = k',g:'Fonctions',
+  r:`Pour lire les antécédents de <b class="ay">k</b> : on part de k sur l'<b class="ay">axe des ordonnées</b>, on trace la droite d'équation ${Y} = k, puis on lit les <b class="ax">abscisses</b> de <b>tous</b> les points d'intersection avec la courbe. Il peut y en avoir aucun, un ou plusieurs. Ce sont les solutions de f(${X}) = k.`},
+ {t:'Inéquations',c:'f(x) < k',g:'3e',
+  r:`Les solutions de f(${X}) &lt; k sont les abscisses des points de la courbe situés <b>strictement en dessous</b> de la droite ${Y} = k ; pour f(${X}) &gt; k, <b>au-dessus</b>. Avec ≤ ou ≥, les solutions de f(${X}) = k sont incluses (crochets fermés).`},
+ {t:'Extremums, variations',c:'max, min, ↗ ↘',g:'3e',
+  r:`Le <b>maximum</b> de f sur [a&nbsp;; b] est la plus grande valeur de f(${X}) : l'ordonnée du point le plus haut ; il est <b>atteint en</b> une abscisse. f est croissante sur un intervalle si la courbe <b>monte</b> quand ${X} augmente, décroissante si elle <b>descend</b>.`},
+ {t:'Signe',c:'tableau de signes',g:'3e',
+  r:`f(${X}) &gt; 0 quand la courbe est <b>au-dessus</b> de l'axe des abscisses, f(${X}) &lt; 0 quand elle est <b>en dessous</b>, et f(${X}) = 0 aux points où elle coupe cet axe. Le signe ne dit rien du sens de variation.`},
+ {t:'Lire une droite',c:'y = mx + p',g:'3e',
+  r:`L'<b>ordonnée à l'origine</b> p est l'ordonnée du point de la droite d'abscisse 0 (sur l'axe des ordonnées). Le <b>coefficient directeur</b> m se lit entre deux points : m = <span class="m">déplacement vertical ÷ déplacement horizontal</span>. Si la droite descend, m &lt; 0.`}
+];
+const NL=LV.length,PERS=[5,5,5,5,5,5,4,4,4,4];
+const NAMES=['A','B','C','D','E','M','N','P','R','S','T'];
+
+/* ---------------- générateurs ---------------- */
+const BAGS={};function bag(k,items){if(!BAGS[k]||!BAGS[k].length)BAGS[k]=shuf(items);return BAGS[k].pop()}
+const V6={x0:-6,x1:6,y0:-6,y1:6,sx:1,sy:1,lab:'all'};
+function qpt(q,R){for(;;){let x=nz(1,R),y=nz(1,R);if(q==='ax'){if(Math.random()<.5)x=0;else y=0;if(x===0)y=nz(-R,R);else x=nz(-R,R);return{x,y}}
+  if(q==='2'||q==='3')x=-x;if(q==='3'||q==='4')y=-y;if(Math.abs(x)!==Math.abs(y))return{x,y}}}
+const G1=()=>{let x,y;if(Math.random()<.2){if(Math.random()<.5){x=0;y=ri(1,7)}else{x=ri(1,7);y=0}}else do{x=ri(1,7);y=ri(1,7)}while(x===y);
+  return{kind:'place',view:{x0:-1,x1:8,y0:-1,y1:8,sx:1,sy:1,lab:'all'},P:{x,y},n:pick(NAMES)}};
+const G2=()=>({kind:'place',view:V6,P:qpt(bag('q2',['1','2','3','4','ax']),6),n:pick(NAMES)});
+const G3=()=>({kind:'read',view:V6,P:qpt(bag('q3',['1','2','3','4','ax']),6),n:pick(NAMES)});
+const SCALES=[[2,2],[1,2],[2,1],[5,5],[0.5,0.5],[1,5],[10,10],[0.5,1],[2,5]];
+function G4(){const [sx,sy]=bag('sc4',SCALES),kind=bag('k4',['place','read','place','read','read']);let i,j;
+  do{i=nz(-5,5);j=nz(-5,5)}while(Math.abs(i)===Math.abs(j)||near(Math.abs(i*sx),Math.abs(j*sy)));
+  if(kind==='place'&&Math.random()<.5){i=Math.abs(i);j=Math.abs(j)}
+  return{kind,view:{x0:-6*sx,x1:6*sx,y0:-6*sy,y1:6*sy,sx,sy,lab:'few'},P:{x:i*sx,y:j*sy},n:pick(NAMES),grad:1}}
+function G5(){const s=bag('s5',[1,1,1,2,2]);for(;;){const c0=genCurve({turns:[1,2]}),c=scaleC(c0,s);c.sy=s;
+  const ok=c.xs.filter((x,i)=>x!==0&&!near(c.ys[i],x)&&!near(c.ys[i],0)&&Math.abs(x)!==Math.abs(c.ys[i]));if(!ok.length)continue;
+  const a=pick(ok);return{kind:'image',curve:c,view:viewCurve(c),a,fa:c.at(a)}}}
+function G6(){const want=bag('n6',[0,1,2,2,3]);for(let g=0;g<4000;g++){const c=genCurve({turns:want===3?[2,3]:[1,2]});c.sy=1;
+  const ks=[];for(let k=Math.min(...c.ys)-2;k<=Math.max(...c.ys)+2;k++){if(k===0||k<-6||k>6||inside(c,k)||k<c.a-1||k>c.b+1)continue;if(solsK(c,k).length===want)ks.push(k)}
+  if(!ks.length)continue;const k=pick(ks);
+  return{kind:'ant',curve:c,view:viewCurve(c,[k]),k,S:solsK(c,k)}}throw new Error('G6')}
+function G7(){const op=bag('o7',['<','>','≤','≥']);for(let g=0;g<4000;g++){const c=genCurve({turns:[1,2]});c.sy=1;const v=viewCurve(c),ks=[];
+  for(let k=v.y0+1;k<v.y1;k++)if(k!==0&&cleanK(c,k,2))ks.push(k);if(!ks.length)continue;const k=pick(ks);
+  return{kind:'ineq',curve:c,view:v,k,op,P:pieces(c,k),S:solSet(c,k,op)}}throw new Error('G7')}
+function G8(){const t=bag('t8',['max','min','var','var']);for(let g=0;g<4000;g++){const c=genCurve({turns:[1,2]});c.sy=1;
+  const v=viewCurve(c);
+  if(t==='var'){const P=varPieces(c),sg=pieces(c,0).map(p=>p.s);if(P.length<2)continue;return{kind:'var',curve:c,view:v,P}}
+  const ext=t==='max'?Math.max(...c.ys):Math.min(...c.ys),ix=c.ys.map((y,i)=>near(y,ext)?i:-1).filter(i=>i>=0);if(ix.length!==1)continue;
+  const xe=c.xs[ix[0]];if(near(xe,ext)||xe===0)continue;
+  // un extremum local qui n'est pas global, pour le piège
+  return{kind:'ext',t,curve:c,view:v,xe,ye:ext}}throw new Error('G8')}
+function G9(){for(let g=0;g<6000;g++){const c0=genCurve({turns:[1,2]}),v0=viewCurve(c0),ks=[];
+  for(let k=v0.y0+1;k<v0.y1;k++)if(cleanK(c0,k,2))ks.push(k);if(!ks.length)continue;const c=shiftC(c0,pick(ks));c.sy=1;
+  if(Math.max(...c.ys)>6||Math.min(...c.ys)<-6)continue;
+  return{kind:'sign',curve:c,view:viewCurve(c),Z:solsK(c,0),P:pieces(c,0)}}throw new Error('G9')}
+const SLOPES=[[1,1],[2,1],[3,1],[-1,1],[-2,1],[-3,1],[1,2],[-1,2],[1,3],[-1,3],[2,3],[-2,3],[3,2],[-3,2]];
+function latt(m,p,v){const o=[];for(let x=v.x0;x<=v.x1;x++){const y=qv(m)*x+p;if(Number.isInteger(Math.round(y*1e9)/1e9)&&near(y,Math.round(y))&&y>=v.y0&&y<=v.y1)o.push({x,y:Math.round(y)})}return o}
+function G10(){for(;;){const [a,b]=pick(SLOPES),m=Q(a,b),p=nz(-4,4),L=latt(m,p,V6);if(L.length<3)continue;
+  if(m.n===p*m.d||qeq(m,Q(1,p)))continue;return{kind:'line',view:V6,m,p,L,line:{m,p}}}}
+const GEN=[G1,G2,G3,G4,G5,G6,G7,G8,G9,G10];
+
+/* ---------------- sons ---------------- */
+let actx=null,snd=true;try{snd=localStorage.getItem('sigma-fanfare')!=='0'}catch(e){}
+function tone(f,d,v,type,dl){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime+(dl||0),o=actx.createOscillator(),g=actx.createGain();
+  o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+const sTap=()=>{if(snd)tone(880,.08,.03,'triangle')};
+const sOk=()=>{if(snd){tone(1568,.22,.05,'triangle');tone(2349,.16,.025)}};
+const sKo=()=>{if(snd){tone(220,.35,.07,'triangle');tone(165,.45,.05,'sine',.08)}};
+const sWin=()=>{if(snd)[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,.45,.07,'triangle',i*.11))};
+
+/* ---------------- état ---------------- */
+let lvl=0,item=null,blem=false,RUN=0,PEND=null,MODE=null,F=null,STEP='',HINT=null;
+const done=LV.map(()=>0),first=LV.map(()=>0),marks=LV.map(()=>[]);
+const ABORT={abort:1};
+function abortRun(){RUN++;if(PEND){const p=PEND;PEND=null;p.rej(ABORT)}MODE=null}
+function wait(st){if(st)STEP=st;return new Promise((res,rej)=>{PEND={res,rej}})}
+function resolve(v){if(PEND){const p=PEND;PEND=null;p.res(v)}}
+const fail=(t,h)=>{throw{err:1,t,h}};
+
+/* ---------------- dessin interactif ---------------- */
+const svg=$('plot');
+function drawStage(it){
+  const sp={view:it.view};if(it.curve)sp.curve=it.curve;if(it.line)sp.line=it.line;
+  if(it.kind==='read'||it.showP)sp.pts=[{x:it.P.x,y:it.P.y,n:it.n}];
+  F=fig(sp);svg.setAttribute('viewBox',`0 0 ${F.G.W} ${F.G.H}`);
+  svg.innerHTML=`<g id="bands"></g>${F.svg}<g id="dyn"></g><g id="ui"></g>`;
+}
+const PX=x=>F.G.px(x),PY=y=>F.G.py(y);
+function add(layer,html){const g=svg.querySelector('#'+layer);g.insertAdjacentHTML('beforeend',html)}
+function clearL(layer){svg.querySelector('#'+layer).innerHTML=''}
+const dashV=(x,y,cls,anim)=>`<line class="${cls||'dash-x'}${anim&&!RM?' draw':''}" x1="${PX(x)}" y1="${PY(0)}" x2="${PX(x)}" y2="${PY(y)}"/>`;
+const dashH=(x,y,cls,anim)=>`<line class="${cls||'dash-y'}${anim&&!RM?' draw':''}" x1="${PX(x)}" y1="${PY(y)}" x2="${PX(0)}" y2="${PY(y)}"/>`;
+const dot=(x,y,cls,n)=>`<circle class="${cls||'pt'} pop" cx="${PX(x)}" cy="${PY(y)}" r="7"/>`+(n?`<text class="ptn" x="${PX(x)+9}" y="${PY(y)-9}">${n}</text>`:'');
+const ring=(x,y)=>`<circle class="hint pop" cx="${PX(x)}" cy="${PY(y)}" r="13"/>`;
+function toMath(ev){const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse()),v=F.v;
+  return{x:v.x0+(q.x-MG)/C*v.sx,y:v.y1-(q.y-MG)/C*v.sy}}
+const clampV=(x,a,b)=>Math.max(a,Math.min(b,x));
+const snapX=x=>clampV(Math.round(x/F.v.sx)*F.v.sx,F.v.x0,F.v.x1),snapY=y=>clampV(Math.round(y/F.v.sy)*F.v.sy,F.v.y0,F.v.y1);
+const R6=v=>Math.round(v*1e6)/1e6;
+// sur un axe, on peut viser chaque entier (même si la graduation est de 2 en 2) : utile pour « partir de a » sur l'axe des ordonnées
+const AXS=()=>F.v.sy>1?1:F.v.sy;
+
+function drawCand(){clearL('ui');const M=MODE;if(!M||!M.cand)return;const c=M.cand;
+  if(M.type==='place'){add('ui',(c.x?dashV(c.x,c.y,'dash-x'):'')+(c.y?`<line class="dash-y" x1="${PX(c.x)}" y1="${PY(c.y)}" x2="${PX(0)}" y2="${PY(c.y)}"/>`:'')+
+    `<circle class="cand-ring" cx="${PX(c.x)}" cy="${PY(c.y)}" r="15"/><circle class="cand" cx="${PX(c.x)}" cy="${PY(c.y)}" r="8"/>`)}
+  else add('ui',`<circle class="cand-ring" cx="${PX(c.x)}" cy="${PY(c.y)}" r="15"/><circle class="cand" cx="${PX(c.x)}" cy="${PY(c.y)}" r="8"/>`);
+  if(M.onCand)M.onCand(c);
+  if($('scroller').classList.contains('zoom'))scrollTo(c);
+}
+function scrollTo(c){const sc=$('scroller'),r=svg.getBoundingClientRect(),k=r.width/F.G.W;sc.scrollLeft=PX(c.x)*k-sc.clientWidth/2;sc.scrollTop=PY(c.y)*(r.height/F.G.H)-sc.clientHeight/2}
+// sélection d'un nœud, d'un point d'axe, d'un point de courbe, d'un nœud de droite
+function setCandFromTap(p){const M=MODE;if(!M)return;
+  if(M.type==='place'||M.type==='lattice')M.cand={x:R6(snapX(p.x)),y:R6(snapY(p.y))};
+  else if(M.type==='axis'){const dx=Math.abs(p.x)/F.v.sx,dy=Math.abs(p.y)/F.v.sy;M.cand=dy<=dx?{x:R6(snapX(p.x)),y:0}:{x:0,y:R6(clampV(Math.round(p.y/AXS()),F.v.y0,F.v.y1)*AXS())}}
+  else if(M.type==='curve'){const c=item.curve;let best=null,bd=1e9;c.xs.forEach((x,i)=>{const d=Math.hypot((x-p.x)/F.v.sx,(c.ys[i]-p.y)/F.v.sy);if(d<bd){bd=d;best={x,y:c.ys[i]}}});M.cand=best}
+  sTap();drawCand();}
+function nudge(dx,dy){const M=MODE;if(!M)return;
+  if(M.type==='multi'||M.type==='bands'){M.move(dx||-dy);return}
+  if(!M.cand){M.cand=M.type==='curve'?{x:item.curve.xs[0],y:item.curve.ys[0]}:{x:0,y:0};drawCand();return}
+  const c=M.cand;
+  if(M.type==='curve'){const xs=item.curve.xs,i=clampV(xs.indexOf(c.x)+(dx||0),0,xs.length-1);M.cand={x:xs[i],y:item.curve.ys[i]}}
+  else if(M.type==='axis'){if(dx){M.cand={x:R6(clampV(c.y!==0?0:c.x+dx*F.v.sx,F.v.x0,F.v.x1)),y:0}}else{M.cand={x:0,y:R6(clampV(c.x!==0?0:c.y+dy*AXS(),F.v.y0,F.v.y1))}}}
+  else M.cand={x:R6(clampV(c.x+dx*F.v.sx,F.v.x0,F.v.x1)),y:R6(clampV(c.y+dy*F.v.sy,F.v.y0,F.v.y1))};
+  sTap();drawCand()}
+svg.addEventListener('click',e=>{const M=MODE;if(!M)return;const p=toMath(e);if(M.tap){M.tap(p);return}setCandFromTap(p)});
+svg.addEventListener('keydown',e=>{const M=MODE;if(!M)return;const K={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];
+  if(K){e.preventDefault();nudge(K[0],K[1]);return}
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();if(M.enter)M.enter();else if(M.cand)resolve({k:'ok'})}});
+$('tools').addEventListener('click',e=>{const b=e.target.closest('[data-nd]');if(b){const [dx,dy]=b.dataset.nd.split(',').map(Number);nudge(dx,dy)}});
+$('zoomb').onclick=()=>{const sc=$('scroller'),z=!sc.classList.contains('zoom');sc.classList.toggle('zoom',z);$('zoomb').setAttribute('aria-pressed',String(z));
+  if(z){const c=(MODE&&MODE.cand)||{x:0,y:0};requestAnimationFrame(()=>scrollTo(c))}};
+function showTools(on,arrows){$('tools').hidden=!on;$('tools').querySelectorAll('[data-nd]').forEach(b=>{const d=b.dataset.nd;b.hidden=arrows==='h'?d.startsWith('0'):false})}
+
+/* ---------------- panneau d'actions ---------------- */
+const ask=h=>{$('ask').innerHTML=h};
+const actH=h=>{$('act').hidden=false;$('act').innerHTML=h};
+const tipH=(h,w)=>{const t=$('act').querySelector('.tip');if(t){t.innerHTML=h;t.classList.toggle('warn',!!w)}};
+function fbShow(t,h,rv,btn){const f=$('fb');f.className='fb'+(rv?' rv':'');$('fbm').innerHTML=window.SigmaKit?SigmaKit.maki('pense'):'';$('fbt').innerHTML=t;$('fbp').innerHTML=h;$('fbr').innerHTML=btn||'';f.hidden=false}
+const fbHide=()=>{$('fb').hidden=true;$('fbp').innerHTML=''};
+let LOG=[];
+function logAdd(h,cls){LOG.push({h,cls});drawLog()}
+function drawLog(){$('log').innerHTML=LOG.map(l=>`<li${l.cls?` class="${l.cls}"`:''}>${l.h}</li>`).join('');const L=$('log');L.scrollTop=L.scrollHeight}
+const COARSE=matchMedia('(pointer: coarse)').matches;
+let ACTIVE=null;
+const inp=(id,cls,lab)=>`<input class="ans ${cls||''}" id="${id}" autocomplete="off" spellcheck="false" aria-label="${lab}"${COARSE?' readonly inputmode="none"':' inputmode="text"'}>`;
+const PAD=`<div class="pad" role="group" aria-label="Pavé numérique">${['1','2','3','4','5','6','7','8','9','0',MI,',','/','⌫','⇥'].map(k=>`<button type="button" data-k="${k}" aria-label="${k==='⌫'?'effacer':k==='⇥'?'case suivante':k}">${k}</button>`).join('')}</div>`;
+function markActive(){$('act').querySelectorAll('input.ans').forEach(i=>i.classList.toggle('on',i===ACTIVE))}
+function padKey(k){const ins=[...$('act').querySelectorAll('input.ans')];if(!ins.length)return;if(!ACTIVE||!ins.includes(ACTIVE))ACTIVE=ins[0];
+  if(k==='⌫')ACTIVE.value=ACTIVE.value.slice(0,-1);else if(k==='⇥'){ACTIVE=ins[(ins.indexOf(ACTIVE)+1)%ins.length]}else ACTIVE.value+=k;markActive();sTap()}
+$('act').addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){padKey(k.dataset.k);return}
+  const b=e.target.closest('[data-ev]');if(b&&!b.disabled)resolve({k:b.dataset.ev,i:+b.dataset.i})});
+$('act').addEventListener('submit',e=>{e.preventDefault();resolve({k:'ok'})});
+$('act').addEventListener('focusin',e=>{if(e.target.matches('input.ans')){ACTIVE=e.target;markActive()}});
+$('act').addEventListener('pointerdown',e=>{if(e.target.matches('input.ans')){ACTIVE=e.target;markActive()}});
+// saisie de nombres : premier écart → conseil ciblé ; deuxième → correction
+async function numbers(html,ids,check){
+  actH(`<form class="nf">${html}${PAD}<div class="row"><button class="btn or" type="submit">Valider</button></div><p class="tip"></p></form>`);
+  ACTIVE=$(ids[0]);markActive();if(!COARSE)ACTIVE.focus({preventScroll:true});let tries=0;
+  for(;;){await wait('numbers');const vals=ids.map(i=>parseQ($(i).value));STEP='numbers';
+    if(vals.some(v=>!v)){tipH('Écris un nombre dans chaque case (entier, décimal avec une virgule, ou fraction a/b).',1);continue}
+    const r=check(vals);if(r===true){fbHide();return vals}
+    tries++;blem=true;sKo();
+    if(tries>=2||r.hard)fail(r.t,r.h+(r.sol?`<p>${r.sol}</p>`:''));
+    fbShow(r.t,r.h+'<p>Corrige, puis valide à nouveau.</p>',false);
+  }
+}
+async function choose(q,choices,col){actH(`<p class="q">${q}</p><div class="chips${col?' col':''}">${choices.map((c,i)=>`<button type="button" class="chip" data-ev="ch" data-i="${i}">${c}</button>`).join('')}</div>`);
+  const r=await wait('choose');return r.i}
+async function pickPoint(type,q,o){o=o||{};MODE={type,cand:null,onCand:o.onCand};showTools(true,o.arrows);
+  actH(`${q?`<p class="q">${q}</p>`:''}<div class="row"><button class="btn or" type="button" data-ev="ok" id="okb" disabled>${o.lab||'Valider ce point'}</button></div><p class="tip">${o.tip||(COARSE?'Touche le repère : le point se pose sur le nœud le plus proche ; ajuste avec les flèches ou la loupe.':'Clique sur le repère (ou utilise les flèches du clavier), puis valide.')}</p>`);
+  const oc=MODE.onCand;MODE.onCand=c=>{const b=$('okb');if(b)b.disabled=false;if(oc)oc(c)};
+  for(;;){await wait(type);if(MODE&&MODE.cand){const c=MODE.cand;MODE=null;clearL('ui');showTools(false);return c}}}
+
+/* ---------------- erreurs ciblées ---------------- */
+const nmP=(n,x,y)=>`<span class="m">${n}(${cx(x)}&nbsp;; ${cy(y)})</span>`;
+function classifyPt(c,t,v,grad,mode){
+  if(near(c.x,t.x)&&near(c.y,t.y))return null;
+  if(near(c.x,t.y)&&near(c.y,t.x))return 'inv';
+  if(near(Math.abs(c.x),Math.abs(t.x))&&near(Math.abs(c.y),Math.abs(t.y)))return 'sgn';
+  if(grad){const kx=mode==='read'?1/v.sx:v.sx,ky=mode==='read'?1/v.sy:v.sy,gx=near(c.x,t.x)||(v.sx!==1&&near(c.x,t.x*kx)),gy=near(c.y,t.y)||(v.sy!==1&&near(c.y,t.y*ky));if(gx&&gy)return 'grad'}
+  return 'oth'}
+function ptErr(k,n,c,t,v,mode){const P=nmP(n,t.x,t.y);
+  if(k==='inv')return{t:'Abscisse d\'abord !',h:`<p>${mode==='read'?`Tu as écrit ${cpl(c.x,c.y)} : les deux nombres sont inversés.`:`Ton point a pour coordonnées ${cpl(c.x,c.y)} : les deux nombres sont inversés.`}</p><p>Dans ${P}, le <b>premier</b> nombre est l'<b class="ax">abscisse</b> (axe horizontal), le <b>second</b> l'<b class="ay">ordonnée</b> (axe vertical).</p>`};
+  if(k==='sgn'){const wx=!near(c.x,t.x),wy=!near(c.y,t.y);return{t:'Attention au signe',h:`<p>${mode==='read'?`Tu as écrit ${cpl(c.x,c.y)}.`:`Ton point a pour coordonnées ${cpl(c.x,c.y)}.`} ${wx?`L'abscisse ${cx(t.x)} est ${t.x<0?'négative : le point est à <b>gauche</b> de l\'axe des ordonnées':'positive : le point est à <b>droite</b> de l\'axe des ordonnées'}. `:''}${wy?`L'ordonnée ${cy(t.y)} est ${t.y<0?'négative : le point est <b>en dessous</b> de l\'axe des abscisses':'positive : le point est <b>au-dessus</b> de l\'axe des abscisses'}.`:''}</p><p class="bs">La bonne réponse est ${P}.</p>`}}
+  if(k==='grad')return{t:'Regarde la graduation',h:`<p>Un carreau ne vaut pas toujours 1 : ici, sur l'axe des abscisses, un carreau vaut <b class="ax">${fm(v.sx)}</b> ; sur l'axe des ordonnées, <b class="ay">${fm(v.sy)}</b>.</p><p>${mode==='read'?`Tu as compté les carreaux (${cpl(c.x,c.y)}) : il faut les multiplier par la valeur d'un carreau.`:`Tu as avancé d'autant de carreaux que le nombre : ton point a pour coordonnées ${cpl(c.x,c.y)}.`} </p><p class="bs">La bonne réponse est ${P}.</p>`};
+  return{t:'Pas tout à fait',h:`<p>${mode==='read'?`Tu as écrit ${cpl(c.x,c.y)}.`:`Ton point a pour coordonnées ${cpl(c.x,c.y)}.`}</p><p>Pour ${P} : on part de l'origine O, on avance de ${cx(t.x)} sur l'axe des abscisses, puis de ${cy(t.y)} parallèlement à l'axe des ordonnées.</p>`}}
+const ERRK={inv:'erreur-inversion',sgn:'erreur-signe',grad:'erreur-graduation',oth:'erreur'};
+
+/* ---------------- déroulés ---------------- */
+async function playPlace(it){const t=it.P,v=it.view;
+  ask(`<span class="tg">Placer</span>Place le point ${nmP(it.n,t.x,t.y)}.`);
+  const c=await pickPoint('place','',{});
+  const k=classifyPt(c,t,v,it.grad,'place');
+  if(k){add('dyn',dot(c.x,c.y,'ptk')+ring(t.x,t.y)+dot(t.x,t.y,'ptg',it.n));logAdd(`${it.n} placé en ${cpl(c.x,c.y)} au lieu de ${cpl(t.x,t.y)}`,'bad');const e=ptErr(k,it.n,c,t,v,'place');e.code=ERRK[k];throw Object.assign({err:1},e)}
+  add('dyn',(t.x?dashV(t.x,t.y,'dash-x',1):'')+(t.y?dashH(t.x,t.y,'dash-y',1):'')+dot(t.x,t.y,'ptg',it.n));
+  logAdd(`${nmP(it.n,t.x,t.y)} : ${t.x===0?'sur l\'axe des ordonnées':t.y===0?'sur l\'axe des abscisses':`${cx(t.x)} ${t.x>0?'vers la droite':'vers la gauche'}, puis ${cy(t.y)} ${t.y>0?'vers le haut':'vers le bas'}`}`);
+  return `Bravo ! ${nmP(it.n,t.x,t.y)} est bien placé.`}
+async function playRead(it){const t=it.P,v=it.view;
+  ask(`<span class="tg">Lire</span>Lis les coordonnées du point ${it.n}.`);
+  let tries=0;
+  const vals=await numbers(`<p class="q">Coordonnées du point ${it.n} :</p><div class="typed">${it.n}( ${inp('i0','ax-in','abscisse')} ; ${inp('i1','ay-in','ordonnée')} )</div>`,['i0','i1'],([a,b])=>{
+    const c={x:qv(a),y:qv(b)},k=classifyPt(c,t,v,it.grad,'read');if(!k)return true;tries++;const e=ptErr(k,it.n,c,t,v,'read');
+    if(tries>=2)add('dyn',dashV(t.x,t.y,'dash-x',1)+dashH(t.x,t.y,'dash-y',1));
+    e.h=e.h.replace(/<p class="bs">.*?<\/p>/,'');e.sol=`La bonne réponse est ${nmP(it.n,t.x,t.y)}.`;
+    if(tries<2)e.h+=`<p>Suis les pointillés du point jusqu'à chaque axe.</p>`;return e});
+  add('dyn',(t.x?dashV(t.x,t.y,'dash-x',1):'')+(t.y?dashH(t.x,t.y,'dash-y',1):''));
+  logAdd(`${nmP(it.n,t.x,t.y)} : abscisse ${cx(t.x)}, ordonnée ${cy(t.y)}`);
+  return `Bravo ! ${nmP(it.n,t.x,t.y)}.`}
+async function axisStep(it,axis,val,q){
+  // axis : 'x' (image : partir de a) ou 'y' (antécédents : partir de k)
+  for(;;){const c=await pickPoint('axis',q,{arrows:'',lab:'Partir de ce nombre'});
+    const onX=c.y===0&&c.x!==0,onY=c.x===0&&c.y!==0,v=onX?c.x:onY?c.y:0;
+    if((axis==='x'&&onX&&near(v,val))||(axis==='y'&&onY&&near(v,val)))return;
+    if((axis==='x'&&onY&&near(v,val))||(axis==='y'&&onX&&near(v,val))){add('dyn',dot(c.x,c.y,'ptk'));
+      fail('Image ou antécédent ?',axis==='x'?`<p>Tu es parti de ${fm(val)} sur l'axe des <b class="ay">ordonnées</b>. Pour l'<b>image</b> de ${fm(val)}, on part de ${fm(val)} sur l'axe des <b class="ax">abscisses</b> : ${fm(val)} est une valeur de ${X}.</p><p>Partir de ${fm(val)} sur l'axe des ordonnées, c'est chercher les <b>antécédents</b> de ${fm(val)}.</p>`
+        :`<p>Tu es parti de ${fm(val)} sur l'axe des <b class="ax">abscisses</b> : cela donnerait l'<b>image</b> de ${fm(val)}. Les <b>antécédents</b> de ${fm(val)} sont les ${X} tels que f(${X}) = ${fm(val)} : on part de ${fm(val)} sur l'axe des <b class="ay">ordonnées</b>.</p>`)}
+    sKo();fbShow('Regarde encore',`<p>Tu as choisi ${onX?`${fm(c.x)} sur l'axe des abscisses`:onY?`${fm(c.y)} sur l'axe des ordonnées`:'l\'origine'} ; on cherche ${fm(val)}${F.v.sy!==1||F.v.sx!==1?' (attention à la graduation)':''}.</p>`)}}
+async function playImage(it){const c=it.curve,a=it.a,fa=it.fa;
+  ask(`<span class="tg">Image</span>Lis l'image de ${cx(a)} par f, c'est-à-dire <span class="m">f(${fm(a)})</span>.`);
+  await axisStep(it,'x',a,`D'abord : touche le nombre ${fm(a)} sur le bon axe.`);fbHide();
+  add('dyn',dashV(a,fa,'dash-x',1)+dot(a,fa,'pt')+dashH(a,fa,'dash-y',1));
+  await numbers(`<p class="q">On monte jusqu'à la courbe, puis on va jusqu'à l'axe des ordonnées.</p><div class="typed">f(${fm(a)}) = ${inp('i0','ay-in','image')}</div>`,['i0'],([v])=>{v=qv(v);if(near(v,fa))return true;
+    const sol=`f(${fm(a)}) = ${fm(fa)} : le point de la courbe d'abscisse ${fm(a)} a pour ordonnée ${fm(fa)}.`;
+    if(near(v,a))return{t:'L\'image se lit sur l\'autre axe',h:`<p>${fm(a)} est le nombre de départ (une abscisse). Son image est l'<b class="ay">ordonnée</b> du point de la courbe : on la lit sur l'axe des ordonnées.</p>`,sol};
+    if(F.v.sy!==1&&near(v,fa/F.v.sy))return{t:'Regarde la graduation',h:`<p>Sur l'axe des ordonnées, un carreau vaut ${fm(F.v.sy)} : il faut compter ${fm(F.v.sy)} par carreau.</p>`,sol};
+    if(near(v,-fa))return{t:'Attention au signe',h:`<p>Le point de la courbe est ${fa>0?'au-dessus':'en dessous'} de l'axe des abscisses : f(${fm(a)}) est ${fa>0?'positif':'négatif'}.</p>`,sol};
+    return{t:'Pas tout à fait',h:`<p>Suis le pointillé horizontal jusqu'à l'axe des ordonnées et lis la graduation.</p>`,sol}});
+  logAdd(`<span class="m">f(${fm(a)}) = ${fm(fa)}</span><span class="ln">de ${fm(a)} sur l'axe des abscisses, à la courbe, puis à l'axe des ordonnées</span>`);
+  return `Bravo ! f(${fm(a)}) = ${fm(fa)}.`}
+async function kStep(it,q){const k=it.k;await axisStep(it,'y',k,q);fbHide();
+  add('dyn',`<line class="kln${RM?'':' draw'}" x1="${MG}" y1="${PY(k)}" x2="${F.G.W-MG}" y2="${PY(k)}"/><text class="klab" x="${F.G.W-MG-4}" y="${PY(k)-6}" text-anchor="end">y = ${fm(k)}</text>`)}
+async function playAnt(it){const c=it.curve,k=it.k,S=it.S;
+  ask(`<span class="tg">Antécédents</span>Trouve tous les antécédents de ${cy(k)} par f (résoudre <span class="m">f(${X}) = ${fm(k)}</span>).`);
+  await kStep(it,`D'abord : touche le nombre ${fm(k)} sur le bon axe.`);
+  // points d'intersection
+  const found=new Set();let cur=0;
+  const drawF=()=>{clearL('ui');for(const x of found)add('ui',dot(x,k,'ptg'));const xs=c.xs;if(MODE&&MODE.kb)add('ui',`<circle class="cur" cx="${PX(xs[cur])}" cy="${PY(c.ys[cur])}" r="13"/>`);
+    const s=$('act').querySelector('.cnt');if(s)s.textContent=found.size?`Points trouvés : ${found.size}`:'Aucun point choisi.'};
+  const toggle=i=>{const x=c.xs[i],y=c.ys[i];if(!near(y,k)){sKo();tipH(`Ce point de la courbe a pour ordonnée ${fm(y)}, pas ${fm(k)} : il n'est pas sur la droite.`,1);return}
+    if(found.has(x))found.delete(x);else{found.add(x);sOk()}tipH('');drawF()};
+  MODE={type:'multi',tap:p=>{let bi=-1,bd=1e9;c.xs.forEach((x,i)=>{const d=Math.hypot(x-p.x,(c.ys[i]-p.y)/F.v.sy);if(d<bd){bd=d;bi=i}});
+      if(bd>1.1){tipH('Touche un point de la courbe, là où la droite la coupe.',1);return}cur=bi;toggle(bi)},
+    move:d=>{MODE.kb=1;cur=clampV(cur+d,0,c.xs.length-1);drawF()},enter:()=>{MODE.kb=1;toggle(cur)}};
+  showTools(true,'h');
+  actH(`<p class="q">Touche chaque point où la droite <span class="m">${Y} = ${fm(k)}</span> coupe la courbe.</p><p class="cnt">Aucun point choisi.</p><div class="row"><button class="btn or" type="button" data-ev="fin">J'ai trouvé tous les points</button></div><p class="tip"></p>`);
+  await wait('multi');
+  MODE=null;showTools(false);
+  if(found.size<S.length){blem=true;for(const x of S)if(!found.has(x))add('dyn',ring(x,k));
+    fail('Il en manque',`<p>La droite ${Y} = ${fm(k)} coupe la courbe en <b>${S.length}</b> point${S.length>1?'s':''}${found.size?` ; tu en as trouvé ${found.size}`:''}. Chaque point d'intersection donne un antécédent : un nombre peut avoir <b>plusieurs</b> antécédents.</p><p>Les antécédents de ${fm(k)} sont ${et(S)}.</p>`)}
+  for(const x of S)add('dyn',dot(x,k,'ptg')+(x?dashV(x,k,'dash-x',1):''));
+  if(!S.length){logAdd(`${fm(k)} n'a pas d'antécédent.`);return `Bravo ! La droite ne coupe pas la courbe : ${fm(k)} n'a aucun antécédent.`}
+  const ids=S.map((_,i)=>'i'+i);
+  await numbers(`<p class="q">Lis leurs abscisses (dans l'ordre croissant).</p><div class="typed">${S.length>1?'Antécédents :':'Antécédent :'} ${ids.map((id,i)=>inp(id,'ax-in','antécédent '+(i+1))).join(' ; ')}</div>`,ids,vals=>{
+    const got=vals.map(qv).slice().sort((p,q)=>p-q);if(got.every((v,i)=>near(v,S[i])))return true;
+    const sol=`Les antécédents de ${fm(k)} sont ${et(S)}.`;
+    if(vals.every(v=>near(qv(v),k)))return{t:'Ce sont des abscisses',h:`<p>${fm(k)} est l'ordonnée des points trouvés. Les antécédents sont leurs <b class="ax">abscisses</b> : suis les pointillés jusqu'à l'axe des abscisses.</p>`,sol};
+    return{t:'Pas tout à fait',h:`<p>Suis chaque pointillé vertical jusqu'à l'axe des abscisses et lis la graduation.</p>`,sol}});
+  logAdd(`Antécédents de ${fm(k)} : ${et(S)}`);
+  return `Bravo ! ${S.length>1?`Les antécédents de ${fm(k)} sont ${et(S)}`:`L'antécédent de ${fm(k)} est ${fm(S[0])}`}.`}
+const OPW={'<':['strictement en dessous','f(x) < k'],'≤':['en dessous ou sur','f(x) ≤ k'],'>':['strictement au-dessus','f(x) > k'],'≥':['au-dessus ou sur','f(x) ≥ k']};
+const OPH={'<':'&lt;','≤':'≤','>':'&gt;','≥':'≥'};
+function badBrackets(S,c){return S.map(I=>({a:I.a,b:I.b,l:I.a===c.a?I.l:!I.l,r:I.b===c.b?I.r:!I.r}))}
+async function playIneq(it){const c=it.curve,k=it.k,op=it.op,P=it.P,S=it.S,below=op==='<'||op==='≤';
+  ask(`<span class="tg">Inéquation</span>Résous graphiquement <span class="m">f(${X}) ${OPH[op]} ${fm(k)}</span> sur <span class="m">[${fm(c.a)}&nbsp;; ${fm(c.b)}]</span>.`);
+  await kStep(it,`D'abord : touche ${fm(k)} sur le bon axe pour tracer la droite ${Y} = ${fm(k)}.`);
+  const on=new Set();let cur=0;
+  const drawB=()=>{const g=svg.querySelector('#bands');g.innerHTML=P.map((p,i)=>`<rect class="band${on.has(i)?' on':''}${MODE&&MODE.kb&&cur===i?' cur':''}" x="${PX(p.l)}" y="${MG}" width="${PX(p.r)-PX(p.l)}" height="${F.G.H-2*MG}"/>`).join('');
+    clearL('ui');for(const i of on)add('ui',`<line class="bandx" x1="${PX(P[i].l)}" y1="${PY(0)}" x2="${PX(P[i].r)}" y2="${PY(0)}"/>`)};
+  MODE={type:'bands',tap:p=>{const i=P.findIndex(q=>p.x>=q.l&&p.x<=q.r);if(i<0){tipH(`Touche une zone entre ${fm(c.a)} et ${fm(c.b)}.`,1);return}cur=i;on.has(i)?on.delete(i):on.add(i);sTap();drawB()},
+    move:d=>{MODE.kb=1;cur=clampV(cur+d,0,P.length-1);drawB()},enter:()=>{MODE.kb=1;on.has(cur)?on.delete(cur):on.add(cur);sTap();drawB()}};
+  showTools(true,'h');drawB();
+  actH(`<p class="q">Touche les bandes verticales où la courbe est <b>${OPW[op][0]}</b> la droite ${Y} = ${fm(k)}.</p><div class="row"><button class="btn or" type="button" data-ev="ok">Valider ma sélection</button></div><p class="tip"></p>`);
+  const want=new Set(P.map((p,i)=>p.s===(below?-1:1)?i:-1).filter(i=>i>=0));
+  for(;;){await wait('bands');if(!on.size){tipH('Choisis au moins une bande.',1);continue}break}
+  MODE=null;showTools(false);drawB();
+  const same=(A,B)=>A.size===B.size&&[...A].every(i=>B.has(i));
+  if(!same(on,want)){const comp=new Set(P.map((p,i)=>i).filter(i=>!want.has(i)));
+    svg.querySelector('#bands').innerHTML=P.map((p,i)=>`<rect class="band${want.has(i)?' on':''}" x="${PX(p.l)}" y="${MG}" width="${PX(p.r)-PX(p.l)}" height="${F.G.H-2*MG}"/>`).join('');
+    fail(same(on,comp)?'Au-dessus ou en dessous ?':'Pas tout à fait',same(on,comp)?`<p>Tu as choisi les zones où la courbe est ${below?'au-dessus':'en dessous'} de la droite : cela correspond à f(${X}) ${below?'&gt;':'&lt;'} ${fm(k)}.</p><p>Pour f(${X}) ${OPH[op]} ${fm(k)}, on garde les points de la courbe <b>${below?'en dessous':'au-dessus'}</b> de la droite ${Y} = ${fm(k)}. Les bonnes zones sont maintenant colorées.</p>`
+      :`<p>Compare, dans chaque bande, la courbe et la droite ${Y} = ${fm(k)} : on garde les bandes où la courbe est ${OPW[op][0]} la droite. Les bonnes zones sont maintenant colorées.</p>`)}
+  sOk();
+  const S2=badBrackets(S,c),comp=solSet(c,k,{'<':'≥','≤':'>','>':'≤','≥':'<'}[op]);
+  const ch=[[setH(S),1],[setH(S2),0],[setH(comp),0]];const Ssol=solsK(c,k);ch.push([`<span class="m">{${Ssol.map(fm).join('&nbsp;; ')}}</span>`,0]);
+  const uniq=[];for(const x of ch)if(!uniq.some(u=>u[0]===x[0]))uniq.push(x);const sh=shuf(uniq);
+  HINT=sh.findIndex(x=>x[1]);const i=await choose(`Quel est l'ensemble S des solutions de <span class="m">f(${X}) ${OPH[op]} ${fm(k)}</span> ?`,sh.map(x=>x[0]),1);
+  if(!sh[i][1]){const t=sh[i][0];
+    fail(t===setH(S2)?'Attention aux crochets':'Pas tout à fait',t===setH(S2)?`<p>${op==='<'||op==='>'?`L'inégalité est <b>stricte</b> : les solutions de f(${X}) = ${fm(k)} (${Ssol.map(fm).join(' ; ')}) ne conviennent pas, le crochet est <b>ouvert</b> de leur côté.`:`L'inégalité est <b>large</b> : les solutions de f(${X}) = ${fm(k)} (${Ssol.map(fm).join(' ; ')}) conviennent, le crochet est <b>fermé</b> de leur côté.`} Les bornes ${fm(c.a)} et ${fm(c.b)} de l'intervalle de définition sont incluses quand elles conviennent.</p><p>S = ${setH(S)}.</p>`
+      :`<p>S est formé des abscisses des bandes choisies : S = ${setH(S)}.</p>`)}
+  logAdd(`<span class="m">f(${X}) ${OPH[op]} ${fm(k)}</span> : S = ${setH(S)}`);
+  return `Bravo ! S = ${setH(S)}.`}
+async function playExt(it){const c=it.curve,isM=it.t==='max',xe=it.xe,ye=it.ye;
+  ask(`<span class="tg">${isM?'Maximum':'Minimum'}</span>Quel est le ${isM?'maximum':'minimum'} de f sur <span class="m">[${fm(c.a)}&nbsp;; ${fm(c.b)}]</span> ?`);
+  const p=await pickPoint('curve',`Touche le point le plus ${isM?'haut':'bas'} de la courbe.`,{arrows:'h',lab:'Choisir ce point'});
+  if(!near(p.x,xe)){add('dyn',dot(p.x,p.y,'ptk')+ring(xe,ye));
+    const i=c.xs.indexOf(p.x),loc=i>0&&i<c.xs.length-1&&(isM?c.ys[i]>c.ys[i-1]&&c.ys[i]>c.ys[i+1]:c.ys[i]<c.ys[i-1]&&c.ys[i]<c.ys[i+1]);
+    fail(loc?`Le plus ${isM?'haut':'bas'} de toute la courbe`:'Pas tout à fait',loc?`<p>Ce point est plus ${isM?'haut':'bas'} que ses voisins, mais pas le plus ${isM?'haut':'bas'} sur tout l'intervalle [${fm(c.a)} ; ${fm(c.b)}] : le point d'abscisse ${fm(xe)} a une ordonnée ${isM?'plus grande':'plus petite'} (${fm(ye)}).</p>`
+      :`<p>Le ${isM?'maximum':'minimum'} est l'ordonnée du point le plus ${isM?'haut':'bas'} de la courbe sur [${fm(c.a)} ; ${fm(c.b)}] : ici le point (${fm(xe)} ; ${fm(ye)}), entouré en vert.</p>`)}
+  add('dyn',dot(xe,ye,'ptg')+dashV(xe,ye,'dash-x',1)+dashH(xe,ye,'dash-y',1));
+  await numbers(`<div class="typed">${isM?'Maximum M':'Minimum m'} = ${inp('i0','ay-in','valeur')} atteint en ${X} = ${inp('i1','ax-in','abscisse')}</div>`,['i0','i1'],([v,x])=>{v=qv(v);x=qv(x);if(near(v,ye)&&near(x,xe))return true;
+    const sol=`Le ${isM?'maximum':'minimum'} de f sur [${fm(c.a)} ; ${fm(c.b)}] est ${fm(ye)}, atteint en ${X} = ${fm(xe)}.`;
+    if(near(v,xe)&&near(x,ye))return{t:'Valeur ou abscisse ?',h:`<p>Le ${isM?'maximum':'minimum'} est une valeur de f(${X}) : c'est l'<b class="ay">ordonnée</b> du point. Il est <b>atteint en</b> une valeur de ${X} : l'<b class="ax">abscisse</b> du point. Tu as inversé les deux.</p>`,sol};
+    return{t:'Pas tout à fait',h:`<p>Lis l'ordonnée (pointillé horizontal) et l'abscisse (pointillé vertical) du point vert.</p>`,sol}});
+  logAdd(`${isM?'Maximum':'Minimum'} : <span class="m">${fm(ye)}</span>, atteint en <span class="m">${X} = ${fm(xe)}</span>`);
+  return `Bravo ! ${isM?'Maximum':'Minimum'} ${fm(ye)}, atteint en ${fm(xe)}.`}
+function tabH(P,row,sym){const W=P[P.length-1].r-P[0].l;
+  const xs=[P[0].l,...P.map(p=>p.r)];
+  return `<div class="tab" role="group" aria-label="Tableau"><div class="r"><div class="h">${X}</div><div class="cells">${xs.map(x=>`<span class="xv" style="left:calc(18px + ${((x-P[0].l)/W*100).toFixed(3)}% - ${((x-P[0].l)/W*36).toFixed(3)}px)">${fm(x)}</span>`).join('')}</div></div>
+  <div class="r"><div class="h">${row}</div><div class="cells">${P.map((p,i)=>(i&&sym==='sg'?`<span class="zero"><b>0</b></span>`:'')+`<div class="cell" style="flex-grow:${p.r-p.l}"><button type="button" data-tc="${i}" aria-label="case ${i+1}">?</button></div>`).join('')}</div></div></div>`}
+async function tabStep(P,row,opts,want,q){const st=P.map(()=>-1);
+  actH(`<p class="q">${q}</p>${tabH(P,row,opts.length===2&&opts[0]==='+'?'sg':'')}<div class="row"><button class="btn or" type="button" data-ev="ok">Valider le tableau</button></div><p class="tip">Touche une case pour changer son contenu.</p>`);
+  const hi=i=>{svg.querySelector('#bands').innerHTML=i<0?'':`<rect class="band on" x="${PX(P[i].l)}" y="${MG}" width="${PX(P[i].r)-PX(P[i].l)}" height="${F.G.H-2*MG}"/>`};
+  $('act').querySelectorAll('[data-tc]').forEach(b=>{const i=+b.dataset.tc;b.onclick=()=>{st[i]=(st[i]+1)%opts.length;b.textContent=opts[st[i]];b.classList.add('set');sTap();hi(i)};
+    b.onfocus=()=>hi(i);b.onmouseenter=()=>hi(i)});
+  for(;;){await wait('tab');if(st.some(s=>s<0)){tipH('Complète chaque case du tableau.',1);continue}break}
+  hi(-1);const got=st.map(s=>opts[s]);
+  $('act').querySelectorAll('[data-tc]').forEach((b,i)=>{b.classList.add(got[i]===want[i]?'ok':'ko');b.disabled=true});
+  return got}
+async function playVar(it){const c=it.curve,P=it.P,want=P.map(p=>p.s>0?'↗':'↘');
+  ask(`<span class="tg">Variations</span>Dresse le tableau de variations de f sur <span class="m">[${fm(c.a)}&nbsp;; ${fm(c.b)}]</span>.`);
+  const got=await tabStep(P,'f',['↗','↘'],want,`Pour chaque intervalle : la courbe monte (↗) ou descend (↘) quand ${X} augmente ?`);
+  if(got.join()!==want.join()){const sg=P.map(p=>Math.sign(c.f((p.l+p.r)/2))>0?'↗':'↘');
+    fail(got.join()===sg.join()&&sg.join()!==want.join()?'Variations ou signe ?':'Pas tout à fait',got.join()===sg.join()&&sg.join()!==want.join()?`<p>Tu as regardé si la courbe est au-dessus ou en dessous de l'axe des abscisses : c'est le <b>signe</b> de f(${X}). Le sens de variation dit si la courbe <b>monte</b> ou <b>descend</b> quand on la parcourt de gauche à droite.</p><p>Ici : ${P.map((p,i)=>`${want[i]==='↗'?'croissante':'décroissante'} sur ${itv(p.l,p.r,1,1)}`).join(', ')}.</p>`
+      :`<p>Parcours la courbe de gauche à droite : ${P.map((p,i)=>`elle ${want[i]==='↗'?'monte':'descend'} sur ${itv(p.l,p.r,1,1)}`).join(', ')}.</p>`)}
+  logAdd(`f est ${P.map((p,i)=>`${want[i]==='↗'?'croissante':'décroissante'} sur ${itv(p.l,p.r,1,1)}`).join(', ')}`);
+  return `Bravo ! Tableau de variations juste.`}
+async function playSign(it){const c=it.curve,Z=it.Z,P=it.P;
+  ask(`<span class="tg">Signe</span>Dresse le tableau de signes de f(${X}) sur <span class="m">[${fm(c.a)}&nbsp;; ${fm(c.b)}]</span>.`);
+  const found=new Set();let cur=0;
+  const drawF=()=>{clearL('ui');for(const x of found)add('ui',dot(x,0,'ptg'));if(MODE&&MODE.kb)add('ui',`<circle class="cur" cx="${PX(c.xs[cur])}" cy="${PY(c.ys[cur])}" r="13"/>`);
+    const s=$('act').querySelector('.cnt');if(s)s.textContent=found.size?`Points trouvés : ${found.size}`:'Aucun point choisi.'};
+  const toggle=i=>{const x=c.xs[i];if(c.ys[i]!==0){sKo();tipH(`Ce point de la courbe n'est pas sur l'axe des abscisses (son ordonnée est ${fm(c.ys[i])}).`,1);return}found.has(x)?found.delete(x):(found.add(x),sOk());tipH('');drawF()};
+  MODE={type:'multi',tap:p=>{let bi=-1,bd=1e9;c.xs.forEach((x,i)=>{const d=Math.hypot(x-p.x,c.ys[i]-p.y);if(d<bd){bd=d;bi=i}});if(bd>1.1){tipH('Touche la courbe, là où elle coupe l\'axe des abscisses.',1);return}cur=bi;toggle(bi)},
+    move:d=>{MODE.kb=1;cur=clampV(cur+d,0,c.xs.length-1);drawF()},enter:()=>{MODE.kb=1;toggle(cur)}};
+  showTools(true,'h');
+  actH(`<p class="q">D'abord : touche chaque point où la courbe coupe l'<b class="ax">axe des abscisses</b> (là où f(${X}) = 0).</p><p class="cnt">Aucun point choisi.</p><div class="row"><button class="btn or" type="button" data-ev="fin">J'ai trouvé tous les points</button></div><p class="tip"></p>`);
+  await wait('multi');MODE=null;showTools(false);
+  if(found.size<Z.length){for(const x of Z)if(!found.has(x))add('dyn',ring(x,0));
+    fail('Il en manque',`<p>La courbe coupe l'axe des abscisses en <b>${Z.length}</b> point${Z.length>1?'s':''} (entourés en vert) : f s'annule en ${et(Z)}. Chacun change le signe de f(${X}).</p>`)}
+  for(const x of Z)add('dyn',dot(x,0,'ptg'));
+  const want=P.map(p=>p.s>0?'+':'−');
+  const got=await tabStep(P,`f(${X})`,['+','−'],want,`Pour chaque intervalle : la courbe est au-dessus (+) ou en dessous (−) de l'axe des abscisses ?`);
+  if(got.join()!==want.join()){const vr=P.map(p=>Math.sign(c.f(p.r)-c.f(p.l))>0?'+':'−');
+    fail(got.join()===vr.join()?'Signe ou variations ?':'Pas tout à fait',got.join()===vr.join()?`<p>Tu as regardé si la courbe monte ou descend : c'est le sens de <b>variation</b>. Le signe de f(${X}) dit si la courbe est <b>au-dessus</b> (+) ou <b>en dessous</b> (−) de l'axe des abscisses.</p><p>Ici : ${P.map((p,i)=>`f(${X}) ${want[i]==='+'?'&gt;':'&lt;'} 0 sur ${itv(p.l,p.r,p.l===c.a,p.r===c.b)}`).join(', ')}.</p>`
+      :`<p>${P.map((p,i)=>`Sur ${itv(p.l,p.r,p.l===c.a,p.r===c.b)}, la courbe est ${want[i]==='+'?'au-dessus':'en dessous'} de l'axe : f(${X}) ${want[i]==='+'?'&gt;':'&lt;'} 0`).join(' ; ')}.</p>`)}
+  logAdd(`f s'annule en ${et(Z)} ; ${P.map((p,i)=>`f(${X}) ${want[i]==='+'?'&gt;':'&lt;'} 0 sur ${itv(p.l,p.r,p.l===c.a,p.r===c.b)}`).join(', ')}`);
+  return `Bravo ! Tableau de signes juste.`}
+const eqLine=(m,p)=>{let s;if(m.n===0)return `${Y} = ${fm(p)}`;const a={n:Math.abs(m.n),d:m.d},coef=a.n===1&&a.d===1?'':qH(a);
+  s=`${Y} = ${m.n<0?MI:''}${coef}${X}`;if(p)s+=` ${p<0?MI:'+'} ${fm(Math.abs(p))}`;return `<span class="m">${s}</span>`};
+async function playLine(it){const m=it.m,p=it.p;
+  ask(`<span class="tg">Droite</span>Trouve l'équation réduite <span class="m">${Y} = m${X} + p</span> de la droite d.`);
+  // 1. ordonnée à l'origine
+  for(;;){const c=await pickPoint('lattice',`D'abord, l'ordonnée à l'origine p : touche le point où d coupe l'axe des ordonnées.`,{lab:'Choisir ce point'});
+    if(c.x===0&&near(c.y,p))break;
+    const onL=near(qv(m)*c.x+p,c.y);
+    if(c.y===0&&c.x!==0){add('dyn',dot(c.x,c.y,'ptk')+ring(0,p));
+      fail('Le bon axe',`<p>Ce point est sur l'axe des <b class="ax">abscisses</b>. L'<b>ordonnée à l'origine</b> est l'ordonnée du point de la droite d'<b>abscisse 0</b> : il est sur l'axe des <b class="ay">ordonnées</b>, ici ${cpl(0,p)}, donc p = ${fm(p)}.</p>`)}
+    sKo();fbShow('Regarde encore',onL?`<p>Ce point est bien sur la droite, mais son abscisse est ${fm(c.x)}, pas 0.</p>`:`<p>Ce point n'est pas sur la droite d.</p>`)}
+  fbHide();add('dyn',dot(0,p,'ptg'));
+  await numbers(`<div class="typed">p = ${inp('i0','ay-in','ordonnée à l\'origine')}</div>`,['i0'],([v])=>near(qv(v),p)?true:{t:'Pas tout à fait',h:`<p>Lis l'ordonnée du point vert sur l'axe des ordonnées.</p>`,sol:`p = ${fm(p)}.`});
+  logAdd(`Ordonnée à l'origine : <span class="m">p = ${fm(p)}</span>`);
+  // 2. coefficient directeur
+  let A=null,B=null;
+  for(;;){const c=await pickPoint('lattice',A?`Touche un deuxième point de d, lui aussi sur un nœud.`:`Coefficient directeur : touche un point de d situé sur un nœud du quadrillage.`,{lab:A?'Choisir le point B':'Choisir le point A'});
+    if(!near(qv(m)*c.x+p,c.y)){sKo();fbShow('Regarde encore',`<p>Ce nœud ${cpl(c.x,c.y)} n'est pas sur la droite d : choisis un nœud que la droite traverse exactement.</p>`);continue}
+    if(A&&c.x===A.x){sKo();fbShow('Un autre point',`<p>Choisis un point différent de A.</p>`);continue}
+    fbHide();if(!A){A=c;add('dyn',dot(c.x,c.y,'pt','A'));continue}B=c;add('dyn',dot(c.x,c.y,'pt','B'));break}
+  add('dyn',`<line class="arrx${RM?'':' draw'}" x1="${PX(A.x)}" y1="${PY(A.y)}" x2="${PX(B.x)}" y2="${PY(A.y)}"/><line class="arry${RM?'':' draw'}" x1="${PX(B.x)}" y1="${PY(A.y)}" x2="${PX(B.x)}" y2="${PY(B.y)}"/>`);
+  const dx=B.x-A.x,dy=B.y-A.y;
+  await numbers(`<p class="q">De A à B : déplacement horizontal (cyan), puis vertical (orange). Vers la gauche ou vers le bas, c'est négatif.</p><div class="typed">horizontal ${inp('i0','ax-in','déplacement horizontal')} vertical ${inp('i1','ay-in','déplacement vertical')}</div><div class="typed">m = ${inp('i2','','coefficient directeur')}</div>`,['i0','i1','i2'],([u,w,mm])=>{
+    const U=qv(u),W=qv(w);const sol=`De A à B : ${fm(dx)} horizontalement et ${fm(dy)} verticalement, donc m = ${fm(dy)} ÷ ${fmP(dx)} = ${qT(m)}.`;
+    if(!near(U,dx)||!near(W,dy)){if(near(U,-dx)||near(W,-dy))return{t:'Le sens du déplacement',h:`<p>On va de A vers B. Vers la droite ou vers le haut : positif ; vers la gauche ou vers le bas : négatif.</p>`,sol};
+      return{t:'Compte les carreaux',h:`<p>Compte les carreaux de la flèche cyan (horizontale) et de la flèche orange (verticale).</p>`,sol}}
+    if(qeq(mm,m))return true;
+    if(dy!==0&&qeq(mm,Q(dx,dy)))return{t:'Vertical sur horizontal',h:`<p>Le coefficient directeur est m = <b>déplacement vertical ÷ déplacement horizontal</b>, pas l'inverse.</p>`,sol};
+    if(qeq(mm,Q(-m.n,m.d)))return{t:'Attention au signe',h:`<p>La droite ${m.n<0?'descend':'monte'} quand ${X} augmente : m est ${m.n<0?'négatif':'positif'}.</p>`,sol};
+    return{t:'Pas tout à fait',h:`<p>m = déplacement vertical ÷ déplacement horizontal = ${fm(W)} ÷ ${fmP(U)}.</p>`,sol}});
+  logAdd(`Coefficient directeur : <span class="m">m = ${fm(dy)} ÷ ${fmP(dx)} = ${qT(m)}</span>`);
+  // 3. équation réduite
+  const ok=eqLine(m,p),bad=[m.d===1?eqLine(Q(p),m.n):null,eqLine(Q(-m.n,m.d),p),m.n?eqLine(Q(m.d,m.n),p):null,eqLine(m,-p)];
+  const ch=[[ok,1]];for(const b of bad)if(b&&!ch.some(c=>c[0]===b))ch.push([b,0]);const sh=shuf(ch.slice(0,4));
+  HINT=sh.findIndex(c=>c[1]);const i=await choose(`Quelle est l'équation réduite de d ?`,sh.map(c=>c[0]));
+  if(!sh[i][1])fail('Pas tout à fait',`<p>Dans ${Y} = m${X} + p, m est le coefficient directeur (ici ${qT(m)}) et p l'ordonnée à l'origine (ici ${fm(p)}) : ${ok}.</p>`);
+  logAdd(`Équation réduite : ${ok}`,'fin');
+  return `Bravo ! d : ${ok}.`}
+const PLAY={place:playPlace,read:playRead,image:playImage,ant:playAnt,ineq:playIneq,ext:playExt,var:playVar,sign:playSign,line:playLine};
+
+/* ---------------- déroulé général ---------------- */
+function drawLv(){
+  let best={};try{best=(JSON.parse(localStorage.getItem('sigma-passeport-v1'))||{games:{}}).games[(window.PiNiveaux&&PiNiveaux.cle)||'le-cartographe'].levels||{}}catch(e){}
+  let g='';$('lv').innerHTML=LV.map((l,i)=>{const h=l.g!==g?`<span class="grp">${l.g}</span>`:'';g=l.g;const s=best[i+1]&&best[i+1].stars;
+    return h+`<button type="button" data-l="${i}" aria-pressed="${i===lvl}">${i+1}. ${l.t}${s?`<span class="st">${'★'.repeat(s)}</span>`:''}</button>`}).join('')+
+    `<button type="button" class="snd" id="snd" aria-pressed="${snd}">♪ Bruitages : ${snd?'oui':'non'}</button>`;
+  $('lvt').innerHTML=`Niveau ${lvl+1} · ${LV[lvl].t}`;$('rule').innerHTML=LV[lvl].r;$('copyl').textContent=`niveau ${lvl+1}`;
+  const b=$('lv').querySelector('[aria-pressed=true]');if(b&&$('lv').scrollWidth>$('lv').clientWidth)$('lv').scrollLeft=b.offsetLeft-12;
+  drawDots()}
+function drawDots(){const n=PERS[lvl];$('dots').innerHTML=Array.from({length:n},(_,i)=>`<span class="${marks[lvl][i]||(i===done[lvl]?'c':'')}"></span>`).join('')}
+function resetView(){fbHide();$('win').hidden=true;$('act').hidden=false;showTools(false);$('scroller').classList.remove('zoom');$('zoomb').setAttribute('aria-pressed','false');}
+let started=false;
+async function start(it){abortRun();resetView();item=it;const my=RUN;drawStage(it);
+  if(started&&window.innerWidth<=900){const s=document.querySelector('.stagebox');s.scrollIntoView&&s.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})}started=true;
+  try{const msg=await PLAY[it.kind](it);if(my!==RUN)return;success(msg)}
+  catch(e){if(e===ABORT||my!==RUN)return;if(e&&e.err)failure(e);else console.error(e)}}
+function success(msg){STEP='win';MODE=null;showTools(false);fbHide();$('act').hidden=true;
+  const before=done[lvl],N=PERS[lvl];done[lvl]=Math.min(N,done[lvl]+1);if(done[lvl]>before){marks[lvl].push(blem?'r':'g');if(!blem)first[lvl]++}blem=false;drawDots();
+  const lvDone=done[lvl]>=N&&before<N;$('winx').innerHTML=msg;$('winp').innerHTML=lvDone?'Niveau terminé !':(done[lvl]<N?`Encore ${N-done[lvl]} pour finir le niveau.`:'Tu peux continuer à t\'entraîner.');
+  $('next').textContent='Suivant →';$('next').hidden=lvDone&&!!window.SigmaKit;$('win').hidden=false;
+  if(!lvDone||!window.SigmaKit)sWin();
+  if(lvDone&&window.SigmaKit){const L=lvl;setTimeout(()=>SigmaKit.levelComplete({level:L+1,score:first[L],total:N}).then(v=>{
+      if(v==='next'&&L<NL-1)goLevel(L+1);else if(v==='replay'){done[L]=0;first[L]=0;marks[L]=[];goLevel(L)}else{drawLv();$('next').hidden=false}}),RM?0:600)}
+  window.innerWidth<=900&&$('win').scrollIntoView&&$('win').scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})}
+function failure(e){STEP='fail';blem=true;MODE=null;showTools(false);sKo();$('act').hidden=true;
+  fbShow(e.t,e.h+'<p>Pas de souci : on recommence avec d\'autres nombres.</p>',true,'<button type="button" class="btn or" id="again">Nouvel essai →</button>');
+  $('again').onclick=()=>again();window.innerWidth<=900&&$('fb').scrollIntoView&&$('fb').scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})}
+function again(){LOG.length>14&&(LOG=LOG.slice(-14));start(GEN[lvl]())}
+function goLevel(i){lvl=i;blem=false;LOG=[];drawLog();$('rulebox').open=window.innerWidth>520;drawLv();start(GEN[lvl]())}
+$('next').onclick=()=>again();
+$('lv').addEventListener('click',e=>{if(e.target.closest('#snd')){snd=!snd;try{localStorage.setItem('sigma-fanfare',snd?'1':'0')}catch(_){}const b=$('snd');b.setAttribute('aria-pressed',String(snd));b.textContent=`♪ Bruitages : ${snd?'oui':'non'}`;if(snd)sOk();return}
+  const b=e.target.closest('button[data-l]');if(b)goLevel(+b.dataset.l)});
+
+let q0=0;try{q0=parseInt(new URLSearchParams(location.search).get('niveau'),10)||0}catch(e){}
+lvl=q0>=1&&q0<=NL?q0-1:0;$('rulebox').open=window.innerWidth>520;drawLv();start(GEN[lvl]());
+window.__carto={LV,PERS,GEN,goLevel,start,fig,figHTML,viewCurve,genCurve,mkCurve,scaleC,shiftC,inside,solsK,cleanK,pieces,varPieces,solSet,setH,setT,
+  fm,fmP,qH,qT,Q,qv,qeq,parseQ,eqLine,latt,SLOPES,V6,qpt,SCALES,itv,X,Y,MI,get item(){return item},get mode(){return MODE},get step(){return STEP},get hint(){return HINT},scr:(x,y)=>{const pt=svg.createSVGPoint();pt.x=PX(x);pt.y=PY(y);const q=pt.matrixTransform(svg.getScreenCTM());return[q.x,q.y]},state:()=>({lvl,done:done.slice(),first:first.slice()})};
+})();
+</script>
+
+<script>window.SIGMA_MUSIC_STYLE='aventure'</script>
+<script src="/jeux/commun/sigma-music.js?v=2"></script>
+<script src="/jeux/commun/sigma-kit.js?v=3"></script>
+<script>
+/* ===== Sigma Arcade : épreuves Bronze / Argent / Or du Cartographe =====
+   Chaque question porte « vk » (données brutes, vérifiées par tests/verif_finals.py, ignorées par le kit) ;
+   les QCM portent « cv » (valeur canonique de chaque choix), les cases « vv » (valeur attendue). */
+(function(){
+'use strict';
+const A=window.__carto;if(!A)return;
+const {fig,figHTML,viewCurve,genCurve,scaleC,shiftC,inside,solsK,cleanK,pieces,varPieces,solSet,setH,setT,fm,qT,Q,qv,qeq,latt,SLOPES,V6,qpt,SCALES,itv,X,Y,MI,eqLine}=A;
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const nz=(a,b)=>{let v;do{v=ri(a,b)}while(v===0);return v};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a};
+const near=(a,b)=>Math.abs(a-b)<1e-9;
+const NM=['A','B','C','D','E','M','N','P','R','S','T'];
+const P2=(x,y)=>`<span class="m">(${fm(x)}&nbsp;; ${fm(y)})</span>`;
+// réponses acceptées pour un nombre (décimal, entier, fraction)
+function AN(v){if(typeof v==='object'){const a=Math.abs(v.n),b=v.d===1?String(a):a+'/'+v.d,o=v.n<0?[MI+b,'-'+b]:[b,'+'+b];
+    if(v.d!==1){let d=v.d;while(d%2===0)d/=2;while(d%5===0)d/=5;if(d===1){const s=String(Math.abs(v.n)/v.d);o.push((v.n<0?'-':'')+s.replace('.',','),(v.n<0?MI:'')+s.replace('.',','),(v.n<0?'-':'')+s)}}return o}
+  const s=fm(v),o=[s,s.replace(MI,'-')];if(s.includes(','))o.push(s.replace(',','.').replace(MI,'-'));if(v>0)o.push('+'+s);return [...new Set(o)]}
+const cvN=v=>typeof v==='object'?v.n+'/'+v.d:String(Math.round(v*1e6)/1e6);
+function mkQ(level,prompt,items,explain,vk){ // items : [[html, cv, juste?], …]
+  const ch=[];for(const it of items){if(!it)continue;if(ch.some(c=>c[1]===it[1]||c[0]===it[0]))continue;ch.push(it)}
+  if(ch.length<3||!ch[0][2])return null;const top=shuf(ch.slice(0,4));
+  return{type:'qcm',level,prompt,choices:top.map(c=>c[0]),answer:top.findIndex(c=>c[2]),explain,vk,cv:top.map(c=>c[1])}}
+const tr=(level,prompt,blanks,explain,vk)=>({type:'trous',level,prompt,blanks:blanks.map(b=>({answers:AN(b),size:4,vv:cvN(b)})),explain,vk});
+const cdat=c=>({xs:c.xs,ys:c.ys});
+
+/* ---- 1 : placer, abscisse d'abord ---- */
+const F1={
+ qcm(){for(;;){const x=ri(1,6),y=ri(1,6);if(x===y)continue;const T=[x,y],cands=[[y,x],[x,y+pick([1,-1])],[x+pick([1,-1]),y],[x+1,y+1]].filter(p=>p[0]>=0&&p[1]>=0&&p[0]<=7&&p[1]<=7);
+   const pts=[T];for(const p of cands)if(!pts.some(q=>q[0]===p[0]&&q[1]===p[1])&&pts.length<4)pts.push(p);if(pts.length<4)continue;
+   const sp=shuf(pts),names=shuf(['A','B','C','D']).slice(0,4).sort(),P={};sp.forEach((p,i)=>P[names[i]]=p);
+   const tn=names[sp.indexOf(T)],vw={x0:-1,x1:8,y0:-1,y1:8,sx:1,sy:1,lab:'all'};
+   return mkQ(1,`Dans le repère ci-dessous, quel point a pour coordonnées ${P2(x,y)} ?${figHTML({view:vw,pts:names.map(n=>({x:P[n][0],y:P[n][1],n}))})}`,
+     [[`le point ${tn}`,tn,1],...names.filter(n=>n!==tn).map(n=>[`le point ${n}`,n,0])],
+     `${P2(x,y)} : abscisse ${fm(x)} (on avance de ${fm(x)} vers la droite), puis ordonnée ${fm(y)} (on monte de ${fm(y)}). C'est le point ${tn}.`,{t:'whichpt',P,T})}},
+ trous(){let x,y;do{x=ri(0,7);y=ri(0,7)}while(x===y);const n=pick(NM),vw={x0:-1,x1:8,y0:-1,y1:8,sx:1,sy:1,lab:'all'};
+   return tr(1,`Lire les coordonnées du point ${n}.${figHTML({view:vw,pts:[{x,y,n}]})}Le point ${n} a pour abscisse {0} et pour ordonnée {1}.`,[x,y],
+     `On lit l'abscisse sur l'axe horizontal (${fm(x)}), puis l'ordonnée sur l'axe vertical (${fm(y)}) : ${n}${P2(x,y)}.`,{t:'pt',P:[x,y]})}
+};
+/* ---- 2 : quadrants ---- */
+const POS={G:'à gauche de l\'axe des ordonnées',D:'à droite de l\'axe des ordonnées',H:'au-dessus de l\'axe des abscisses',B:'en dessous de l\'axe des abscisses'};
+const F2={
+ qcm(){const ax=Math.random()<.3;const n=pick(NM);
+   if(ax){const onX=Math.random()<.5,v=nz(-6,6),x=onX?v:0,y=onX?0:v;
+     return mkQ(2,`Dans un repère, où est situé le point ${n}${P2(x,y)} ?`,[[onX?'sur l\'axe des abscisses':'sur l\'axe des ordonnées',onX?'AX':'AY',1],[onX?'sur l\'axe des ordonnées':'sur l\'axe des abscisses',onX?'AY':'AX',0],['à l\'origine du repère','O',0],[`${POS[v>0?'D':'G']}, ${POS[v>0?'H':'B']}`,v>0?'DH':'GB',0]],
+       onX?`Son ordonnée est 0 : le point est sur l'axe des abscisses.`:`Son abscisse est 0 : le point est sur l'axe des ordonnées.`,{t:'pos',P:[x,y]})}
+   const p=qpt(pick(['1','2','3','4']),6),c=(p.x<0?'G':'D')+(p.y<0?'B':'H'),all=['DH','GH','GB','DB'];
+   const sw=(p.y<0?'G':'D')+(p.x<0?'B':'H');
+   return mkQ(2,`Dans un repère, où est situé le point ${n}${P2(p.x,p.y)} ?`,[[`${POS[c[0]]}, ${POS[c[1]]}`,c,1],...shuf([sw,...all]).filter(k=>k!==c).map(k=>[`${POS[k[0]]}, ${POS[k[1]]}`,k,0])],
+     `L'abscisse ${fm(p.x)} est ${p.x<0?'négative : à gauche':'positive : à droite'} ; l'ordonnée ${fm(p.y)} est ${p.y<0?'négative : en dessous':'positive : au-dessus'}.`,{t:'pos',P:[p.x,p.y]})},
+ trous(){const p=qpt(pick(['1','2','3','4','ax']),6),n=pick(NM);
+   return tr(2,`Lire les coordonnées du point ${n}.${figHTML({view:V6,pts:[{x:p.x,y:p.y,n}]})}${n}( {0} ; {1} )`,[p.x,p.y],
+     `Abscisse d'abord : ${n}${P2(p.x,p.y)}.`,{t:'pt',P:[p.x,p.y]})}
+};
+/* ---- 3 : lire les coordonnées ---- */
+const F3={
+ qcm(){const p=qpt(pick(['1','2','3','4']),6),n=pick(NM);
+   return mkQ(3,`Quelles sont les coordonnées du point ${n} ?${figHTML({view:V6,pts:[{x:p.x,y:p.y,n}]})}`,
+     [[`${n}${P2(p.x,p.y)}`,p.x+';'+p.y,1],[`${n}${P2(p.y,p.x)}`,p.y+';'+p.x,0],[`${n}${P2(-p.x,p.y)}`,(-p.x)+';'+p.y,0],[`${n}${P2(p.x,-p.y)}`,p.x+';'+(-p.y),0]],
+     `On lit d'abord l'abscisse (${fm(p.x)}), puis l'ordonnée (${fm(p.y)}) : ${n}${P2(p.x,p.y)}.`,{t:'pt',P:[p.x,p.y]})},
+ trous(){const p=qpt(pick(['1','2','3','4','ax']),6),n=pick(NM),ab=Math.random()<.5;
+   return tr(3,`Dans le repère ci-dessous, ${ab?'l\'abscisse':'l\'ordonnée'} du point ${n} est {0}.${figHTML({view:V6,pts:[{x:p.x,y:p.y,n}]})}`,[ab?p.x:p.y],
+     `${n}${P2(p.x,p.y)} : son abscisse est ${fm(p.x)} et son ordonnée ${fm(p.y)}.`,{t:ab?'ptx':'pty',P:[p.x,p.y]})}
+};
+/* ---- 4 : graduations ---- */
+function g4(){const [sx,sy]=pick(SCALES);let i,j;do{i=nz(-5,5);j=nz(-5,5)}while(Math.abs(i)===Math.abs(j)||(near(i*sx,j*sy)));return{sx,sy,x:i*sx,y:j*sy,i,j,view:{x0:-6*sx,x1:6*sx,y0:-6*sy,y1:6*sy,sx,sy,lab:'few'}}}
+const F4={
+ qcm(){const g=g4(),n=pick(NM);
+   return mkQ(4,`Observer les graduations. Quelles sont les coordonnées du point ${n} ?${figHTML({view:g.view,pts:[{x:g.x,y:g.y,n}]})}`,
+     [[`${n}${P2(g.x,g.y)}`,cvN(g.x)+';'+cvN(g.y),1],[`${n}${P2(g.i,g.j)}`,cvN(g.i)+';'+cvN(g.j),0],[`${n}${P2(g.y,g.x)}`,cvN(g.y)+';'+cvN(g.x),0],[`${n}${P2(g.x*g.sx,g.y*g.sy)}`,cvN(g.x*g.sx)+';'+cvN(g.y*g.sy),0]],
+     `Sur l'axe des abscisses, un carreau vaut ${fm(g.sx)} ; sur l'axe des ordonnées, ${fm(g.sy)}. ${n} est à ${Math.abs(g.i)} carreaux ${g.i>0?'à droite':'à gauche'} et ${Math.abs(g.j)} ${g.j>0?'au-dessus':'en dessous'} : ${n}${P2(g.x,g.y)}.`,{t:'pt',P:[g.x,g.y],grid:[g.sx,g.sy,g.i,g.j]})},
+ trous(){const g=g4(),n=pick(NM);
+   return tr(4,`Observer les graduations, puis lire les coordonnées du point ${n}.${figHTML({view:g.view,pts:[{x:g.x,y:g.y,n}]})}${n}( {0} ; {1} )`,[g.x,g.y],
+     `Un carreau vaut ${fm(g.sx)} en abscisse et ${fm(g.sy)} en ordonnée : ${n}${P2(g.x,g.y)}.`,{t:'pt',P:[g.x,g.y],grid:[g.sx,g.sy,g.i,g.j]})}
+};
+/* ---- 5 : image ---- */
+function c5(D){const s=D&&Math.random()<.5?2:1;for(;;){const c=scaleC(genCurve({turns:[1,2]}),s);c.sy=s;
+  const ok=c.xs.filter((x,i)=>x!==0&&!near(c.ys[i],x)&&!near(c.ys[i],0));if(!ok.length)continue;const a=pick(ok);return{c,a,fa:c.at(a),v:viewCurve(c)}}}
+const F5={
+ qcm(D){const q=c5(D),c=q.c,ants=solsK(c,q.a).filter(x=>!inside(c,q.a));
+   const it=[[fm(q.fa),cvN(q.fa),1]];if(ants.length&&!inside(c,q.a))it.push([fm(ants[0]),cvN(ants[0]),0]);if(c.sy!==1)it.push([fm(q.fa/c.sy),cvN(q.fa/c.sy),0]);
+   it.push([fm(q.a),cvN(q.a),0],[fm(-q.fa),cvN(-q.fa),0],[fm(q.fa+c.sy),cvN(q.fa+c.sy),0]);
+   return mkQ(5,`La courbe représente une fonction f. Par lecture graphique, <span class="m">f(${fm(q.a)})</span> est égal à :${figHTML({view:q.v,curve:c})}`,it,
+     `On part de ${fm(q.a)} sur l'axe des abscisses, on monte jusqu'à la courbe, puis on lit l'ordonnée : f(${fm(q.a)}) = ${fm(q.fa)}.`,{t:'img',...cdat(c),a:q.a})},
+ trous(D){const q=c5(D);
+   return tr(5,`La courbe représente une fonction f.${figHTML({view:q.v,curve:q.c})}L'image de ${fm(q.a)} par f est {0}.`,[q.fa],
+     `Partir de ${fm(q.a)} sur l'axe des abscisses, aller à la courbe, puis à l'axe des ordonnées : f(${fm(q.a)}) = ${fm(q.fa)}.`,{t:'img',...cdat(q.c),a:q.a})}
+};
+/* ---- 6 : antécédents ---- */
+function c6(n){for(let g=0;g<5000;g++){const c=genCurve({turns:n===3?[2,3]:[1,2]});c.sy=1;const ks=[];
+  for(let k=Math.min(...c.ys)-1;k<=Math.max(...c.ys)+1;k++)if(k!==0&&!inside(c,k)&&solsK(c,k).length===n)ks.push(k);
+  if(!ks.length)continue;const k=pick(ks);return{c,k,S:solsK(c,k),v:viewCurve(c,[k])}}throw new Error('c6')}
+const lst=S=>!S.length?'aucun':S.length===1?fm(S[0]):S.slice(0,-1).map(fm).join(', ')+' et '+fm(S[S.length-1]);
+const F6={
+ qcm(D){const q=c6(pick(D?[2,3,1]:[2,1])),c=q.c,S=q.S,img=(q.k>=c.a&&q.k<=c.b)?c.f(q.k):null;
+   const it=[[S.length?lst(S):`${fm(q.k)} n'a pas d'antécédent`,S.join(';')||'none',1]];
+   if(S.length>1)it.push([lst([S[0]]),String(S[0]),0],[lst(S.slice(1)),S.slice(1).join(';'),0]);
+   if(img!==null&&Number.isInteger(Math.round(img*1e6)/1e6)&&c.xs.includes(q.k))it.push([lst([c.at(q.k)]),String(c.at(q.k)),0]);
+   it.push([`${fm(q.k)} n'a pas d'antécédent`,'none',0],[lst(S.map(x=>-x)),S.map(x=>-x).sort((a,b)=>a-b).join(';')||'none',0]);
+   return mkQ(6,`La courbe représente une fonction f. Les antécédents de ${fm(q.k)} par f sont :${figHTML({view:q.v,curve:c})}`,it,
+     `On trace la droite d'équation ${Y} = ${fm(q.k)} et on lit les abscisses de <b>tous</b> les points d'intersection avec la courbe : ${S.length?lst(S):'il n\'y en a aucun'}.`,{t:'ant',...cdat(c),k:q.k})},
+ trous(D){const n=pick(D?[2,3]:[1,2]),q=c6(n),S=q.S;
+   return tr(6,`La courbe représente une fonction f.${figHTML({view:q.v,curve:q.c})}Les solutions de l'équation <span class="m">f(${X}) = ${fm(q.k)}</span>, rangées dans l'ordre croissant, sont ${S.map((_,i)=>`{${i}}`).join(n===3?' ; ':' et ').replace(/ ; (\{2\})$/,' et $1')}.`,S,
+     `La droite d'équation ${Y} = ${fm(q.k)} coupe la courbe en ${n} point${n>1?'s':''}, d'abscisses ${lst(S)}.`,{t:'ant',...cdat(q.c),k:q.k})}
+};
+/* ---- 7 : inéquations ---- */
+function c7(){for(let g=0;g<5000;g++){const c=genCurve({turns:[1,2]});c.sy=1;const ks=[];for(let k=Math.min(...c.ys);k<=Math.max(...c.ys);k++)if(k!==0&&cleanK(c,k,2))ks.push(k);
+  if(!ks.length)continue;const k=pick(ks),op=pick(['<','>','≤','≥']);return{c,k,op,S:solSet(c,k,op)}}throw new Error('c7')}
+const OPH={'<':'&lt;','≤':'≤','>':'&gt;','≥':'≥'},OPP={'<':'≥','≤':'>','>':'≤','≥':'<'};
+const flipB=(S,c)=>S.map(I=>({a:I.a,b:I.b,l:I.a===c.a?I.l:!I.l,r:I.b===c.b?I.r:!I.r}));
+const F7={
+ qcm(D){const q=c7(),c=q.c;const comp=solSet(c,q.k,OPP[q.op]);
+   return mkQ(7,`La courbe représente une fonction f définie sur <span class="m">[${fm(c.a)}&nbsp;; ${fm(c.b)}]</span>. L'ensemble des solutions de l'inéquation <span class="m">f(${X}) ${OPH[q.op]} ${fm(q.k)}</span> est :${figHTML({view:viewCurve(c,[q.k]),curve:c,kline:D<2?q.k:undefined})}`,
+     [[setH(q.S),setT(q.S),1],[setH(flipB(q.S,c)),setT(flipB(q.S,c)),0],[setH(comp),setT(comp),0],[setH(flipB(comp,c)),setT(flipB(comp,c)),0]],
+     `On garde les abscisses des points de la courbe situés ${q.op==='<'||q.op==='≤'?'en dessous':'au-dessus'} de la droite ${Y} = ${fm(q.k)}${q.op==='<'||q.op==='>'?', sans les solutions de f(x) = '+fm(q.k)+' (inégalité stricte)':', solutions de f(x) = '+fm(q.k)+' comprises (inégalité large)'} : S = ${setH(q.S)}.`,{t:'ineq',...cdat(c),k:q.k,op:q.op})},
+ trous(D){for(;;){const q=c7(),c=q.c;if(q.S.length!==1)continue;const I=q.S[0];
+   return tr(7,`La courbe représente une fonction f définie sur <span class="m">[${fm(c.a)}&nbsp;; ${fm(c.b)}]</span>.${figHTML({view:viewCurve(c,[q.k]),curve:c,kline:D<2?q.k:undefined})}L'ensemble des solutions de <span class="m">f(${X}) ${OPH[q.op]} ${fm(q.k)}</span> est l'intervalle ${I.l?'[':']'} {0} ; {1} ${I.r?']':'['}.`,[I.a,I.b],
+     `La courbe est ${q.op==='<'||q.op==='≤'?'en dessous':'au-dessus'} de la droite ${Y} = ${fm(q.k)} pour ${X} entre ${fm(I.a)} et ${fm(I.b)} : S = ${setH(q.S)}.`,{t:'ineqb',...cdat(c),k:q.k,op:q.op})}}
+};
+/* ---- 8 : extremums et variations ---- */
+function c8(){for(;;){const c=genCurve({turns:[1,2]});c.sy=1;const M=Math.max(...c.ys),m=Math.min(...c.ys);
+  if(c.ys.filter(y=>y===M).length!==1||c.ys.filter(y=>y===m).length!==1)continue;const xM=c.xs[c.ys.indexOf(M)],xm=c.xs[c.ys.indexOf(m)];
+  if(xM===M||xm===m||xM===m||xm===M)continue;return{c,M,m,xM,xm,v:viewCurve(c)}}}
+const F8={
+ qcm(D){const q=c8(),c=q.c;
+   if(Math.random()<.5){const isM=Math.random()<.5,val=isM?q.M:q.m,arg=isM?q.xM:q.xm;
+     return mkQ(8,`La courbe représente une fonction f définie sur <span class="m">[${fm(c.a)}&nbsp;; ${fm(c.b)}]</span>. Le ${isM?'maximum':'minimum'} de f sur cet intervalle est :${figHTML({view:q.v,curve:c})}`,
+       [[fm(val),cvN(val),1],[fm(arg),cvN(arg),0],[fm(isM?q.m:q.M),cvN(isM?q.m:q.M),0],[fm(c.ys[c.ys.length-1]),cvN(c.ys[c.ys.length-1]),0],[fm(c.ys[0]),cvN(c.ys[0]),0]],
+       `Le ${isM?'maximum':'minimum'} est l'ordonnée du point le plus ${isM?'haut':'bas'} : ${fm(val)}, atteint en ${X} = ${fm(arg)}.`,{t:isM?'max':'min',...cdat(c)})}
+   const P=varPieces(c),k=ri(0,P.length-1),up=P[k].s>0,ok=P.filter(p=>p.s===P[k].s),bad=P.filter(p=>p.s!==P[k].s);
+   const it=[[itv(P[k].l,P[k].r,1,1),P[k].l+';'+P[k].r,1],...bad.map(p=>[itv(p.l,p.r,1,1),p.l+';'+p.r,0])];
+   it.push([itv(c.a,c.b,1,1),c.a+';'+c.b,0]);const yr=[Math.min(c.at(P[k].l),c.at(P[k].r)),Math.max(c.at(P[k].l),c.at(P[k].r))];const mono=(l,r)=>{const i=c.xs.indexOf(l),j=c.xs.indexOf(r);if(i<0||j<0||j<=i)return false;for(let t=i;t<j;t++)if(Math.sign(c.ys[t+1]-c.ys[t])!==P[k].s)return false;return true};
+   if(!mono(yr[0],yr[1]))it.push([itv(yr[0],yr[1],1,1),yr[0]+';'+yr[1],0]);
+   const nm=ok.length>1?'sur l\'un des intervalles suivants':'';
+   return mkQ(8,`La courbe représente une fonction f. Sur quel intervalle f est-elle ${up?'croissante':'décroissante'} ?${figHTML({view:q.v,curve:c})}`,it,
+     `f est ${up?'croissante':'décroissante'} là où la courbe ${up?'monte':'descend'} quand ${X} augmente : sur ${ok.map(p=>itv(p.l,p.r,1,1)).join(' et sur ')}. On lit des valeurs de ${X} (abscisses).`,{t:up?'inc':'dec',...cdat(c),keys:c.keys})},
+ trous(D){const q=c8(),c=q.c,isM=Math.random()<.5;
+   return tr(8,`La courbe représente une fonction f définie sur <span class="m">[${fm(c.a)}&nbsp;; ${fm(c.b)}]</span>.${figHTML({view:q.v,curve:c})}Le ${isM?'maximum':'minimum'} de f sur cet intervalle est {0} ; il est atteint en ${X} = {1}.`,[isM?q.M:q.m,isM?q.xM:q.xm],
+     `Point le plus ${isM?'haut':'bas'} : (${fm(isM?q.xM:q.xm)} ; ${fm(isM?q.M:q.m)}). Le ${isM?'maximum':'minimum'} est son ordonnée, atteint en son abscisse.`,{t:isM?'maxa':'mina',...cdat(c)})}
+};
+/* ---- 9 : signe ---- */
+function c9(n){for(let g=0;g<6000;g++){const c0=genCurve({turns:[1,2]}),ks=[];for(let k=Math.min(...c0.ys);k<=Math.max(...c0.ys);k++)if(cleanK(c0,k,2)&&(!n||solsK(c0,k).length===n))ks.push(k);
+  if(!ks.length)continue;const c=shiftC(c0,pick(ks));c.sy=1;if(Math.max(...c.ys)>6||Math.min(...c.ys)<-6)continue;return{c,Z:solsK(c,0),v:viewCurve(c)}}throw new Error('c9')}
+const F9={
+ qcm(D){const q=c9(),c=q.c,op=pick(['>','<','≥','≤']),S=solSet(c,0,op),comp=solSet(c,0,OPP[op]);
+   return mkQ(9,`La courbe représente une fonction f définie sur <span class="m">[${fm(c.a)}&nbsp;; ${fm(c.b)}]</span>. L'ensemble des réels ${X} tels que <span class="m">f(${X}) ${OPH[op]} 0</span> est :${figHTML({view:q.v,curve:c})}`,
+     [[setH(S),setT(S),1],[setH(comp),setT(comp),0],[setH(flipB(S,c)),setT(flipB(S,c)),0],[setH(flipB(comp,c)),setT(flipB(comp,c)),0]],
+     `f(${X}) ${op==='>'||op==='≥'?'&gt;':'&lt;'} 0 quand la courbe est ${op==='>'||op==='≥'?'au-dessus':'en dessous'} de l'axe des abscisses ; f s'annule en ${lst(q.Z)} (${op.length&&(op==='≥'||op==='≤')?'compris':'exclus'}) : ${setH(S)}.`,{t:'ineq',...cdat(c),k:0,op})},
+ trous(D){const n=pick([1,2]),q=c9(n),Z=q.Z;
+   return tr(9,`La courbe représente une fonction f.${figHTML({view:q.v,curve:q.c})}${n===1?'La fonction f s\'annule en {0}.':'La fonction f s\'annule en deux réels ; dans l\'ordre croissant : {0} et {1}.'}`,Z,
+     `f(${X}) = 0 aux abscisses des points où la courbe coupe l'axe des abscisses : ${lst(Z)}.`,{t:'zeros',...cdat(q.c)})}
+};
+/* ---- 10 : droites ---- */
+function c10(){for(;;){const [a,b]=pick(SLOPES),m=Q(a,b),p=nz(-4,4);if(latt(m,p,V6).length<3)continue;if(qeq(m,Q(p))||(m.d===1&&Math.abs(m.n)===1&&Math.abs(p)===1))continue;return{m,p}}}
+const F10={
+ qcm(D){const q=c10(),m=q.m,p=q.p,f=figHTML({view:V6,line:{m,p}}),w=pick(['m','p','eq']),mv=x=>[A.qH(x),x.n+'/'+x.d];
+   if(w==='m')return mkQ(10,`Le coefficient directeur de la droite d est :${f}`,[[...mv(m),1],...(m.n?[[...mv(Q(m.d,m.n)),0]]:[]),[...mv(Q(-m.n,m.d)),0],[fm(p),p+'/1',0]],
+     `Entre deux points de d : m = déplacement vertical ÷ déplacement horizontal = ${qT(m)} ; la droite ${m.n<0?'descend, m est négatif':'monte, m est positif'}.`,{t:'m',m:[m.n,m.d],p});
+   if(w==='p'){const xi=Q(-p*m.d,m.n);return mkQ(10,`L'ordonnée à l'origine de la droite d est :${f}`,[[fm(p),p+'/1',1],[A.qH(xi),xi.n+'/'+xi.d,0],[fm(-p),(-p)+'/1',0],[A.qH(m),m.n+'/'+m.d,0]],
+     `L'ordonnée à l'origine est l'ordonnée du point de d d'abscisse 0 (sur l'axe des ordonnées) : p = ${fm(p)}.`,{t:'p',m:[m.n,m.d],p})}
+   const ok=eqLine(m,p);
+   return mkQ(10,`Une équation réduite de la droite d est :${f}`,[[ok,`${m.n}/${m.d};${p}`,1],[eqLine(Q(-m.n,m.d),p),`${-m.n}/${m.d};${p}`,0],[eqLine(m,-p),`${m.n}/${m.d};${-p}`,0],...(m.n?[[eqLine(Q(m.d,m.n),p),`${m.d*Math.sign(m.n)}/${Math.abs(m.n)};${p}`,0]]:[])],
+     `${Y} = m${X} + p avec p = ${fm(p)} (ordonnée à l'origine) et m = ${qT(m)} (coefficient directeur) : ${ok}.`,{t:'eq',m:[m.n,m.d],p})},
+ trous(D){const q=c10();
+   return tr(10,`Lire sur le graphique.${figHTML({view:V6,line:{m:q.m,p:q.p}})}La droite d a pour coefficient directeur {0} et pour ordonnée à l'origine {1}.`,[q.m,q.p],
+     `p = ${fm(q.p)} se lit sur l'axe des ordonnées ; m = déplacement vertical ÷ déplacement horizontal = ${qT(q.m)}.`,{t:'mp',m:[q.m.n,q.m.d],p:q.p})}
+};
+
+const G=[null,F1,F2,F3,F4,F5,F6,F7,F8,F9,F10];
+const txt=h=>String(h).replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ');
+function assemble(levels,D){
+  const ty=shuf(['qcm','qcm','qcm','qcm','qcm','qcm','trous','trous','trous','trous']),lv=shuf(levels),out=[],seen=new Set();
+  for(let i=0;i<10;i++){let q,g=0;do{q=G[lv[i]][ty[i]](D);g++}while((!q||seen.has(txt(q.prompt)+q.choices))&&g<80);if(!q)continue;seen.add(txt(q.prompt)+q.choices);out.push(q)}
+  return out}
+const bronze=()=>assemble([1,1,2,2,3,3,4,4,5,pick([1,2,3,4,5])],0);
+const argent=()=>assemble([1,2,3,4,5,6,7,8,9,10],1);
+const or=()=>assemble([4,5,6,6,7,7,8,9,9,10],2);
+window.__cartoFinals={bronze,argent,or,G};
+/* Typographie française : espace insécable avant « ! ? : ; » et après « (textes du jeu et du kit). */
+(function(){const R=/(^|[^\s  (])[ \t]([!?:;»])/g,L=/«[ \t]/g,SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1};
+  function fix(root){if(!root||root.nodeType!==1)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+    while((n=w.nextNode())){if(SKIP[n.parentNode.nodeName]||n.parentNode.closest&&n.parentNode.closest('svg'))continue;const v=n.nodeValue,t=v.replace(R,'$1 $2').replace(L,'« ');if(t!==v)n.nodeValue=t}}
+  fix(document.body);
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')fix(m.target.parentNode);else m.addedNodes.forEach(a=>fix(a.nodeType===3?a.parentNode:a))}})
+    .observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+if(window.SigmaKit)SigmaKit.init({game:'le-cartographe',title:'Le Cartographe',levels:A.LV.length,levelNames:A.LV.map(l=>l.t),music:'aventure',finals:{bronze,argent,or}});
+})();
+</script>
+<!-- PLATINE:debut -->
+<script>
+/* Sigma Arcade · épreuve Platine (ouverte quand l’Or est validé) : raisonnement et démonstration — le-cartographe */
+(function(){'use strict';
+if(!window.SigmaKit||!SigmaKit.addFinal)return;
+{const st=document.createElement('style');st.textContent='.sk-pq .m,.sk-pt .m,.sk-fb .m{white-space:nowrap}';document.head.appendChild(st)}
+/* ===== Sigma Arcade · épreuve Platine (raisonnement et démonstration) — bibliothèque commune =====
+   Inséré par /home/claude/conf/out/platine/src/build.py entre les marqueurs PLATINE ; ne pas éditer dans le jeu. */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const nz=(a,b)=>{let v;do{v=ri(a,b)}while(v===0);return v};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const M=n=>n<0?'−'+fx(-n):fx(n);                       // nombre : −3 ; 2,5
+const P=n=>n<0?'('+M(n)+')':M(n);                      // après un signe : (−3)
+const fx=n=>{const s=String(Math.round(n*1e9)/1e9);return s.replace('.',',')};
+const AP=(v,d)=>Math.abs(v*10**d-Math.round(v*10**d))<1e-9?'=':'≈';   // « = » si la valeur arrondie est exacte
+const V=s=>`<i>${s}</i>`;
+const N=s=>`<span class="m">${s}</span>`;              // écriture insécable
+const S=n=>n<0?' − '+fx(-n):' + '+fx(n);                // terme suivant : « + 3 » ou « − 3 »
+// fraction réduite p/q (q ≠ 0) en texte : 3/4, −2/5, 2
+function F(p,q){if(q<0){p=-p;q=-q}const g=gcd(p,q)||1;p/=g;q/=g;return q===1?M(p):(p<0?'−':'')+Math.abs(p)+'/'+q}
+// monôme c·x^k dans une somme ; premier terme sans « + »
+function term(c,x,k,first){if(c===0)return'';const a=Math.abs(c),neg=c<0;
+  const body=k===0?fx(a):(a===1?'':fx(a))+x+(k===1?'':k===2?'²':k===3?'³':'^'+k);
+  return first?(neg?'−':'')+body:(neg?' − ':' + ')+body}
+// polynôme à partir de [[c,k],…] (dans l'ordre d'écriture), variable en italique
+function poly(cs,x){x=x||V('x');let s='',f=true;for(const [c,k] of cs){if(c===0)continue;s+=term(c,x,k,f);f=false}return s||'0'}
+const lin=(a,b,x)=>poly([[a,1],[b,0]],x);              // ax + b
+// sympy : nombre en écriture Python
+const Y=n=>'('+n+')';
+// leurres fractionnaires : fractions distinctes de p/q (au moins 2), complétées par (p ± 1)/q
+function LF(p,q,c){const ok=F(p,q),o=[];for(const [a,b] of c.concat([[p+1,q],[p-1,q],[p+2,q],[p,q+1]]))if(b!==0&&F(a,b)!==ok&&!o.includes(F(a,b)))o.push(F(a,b));return o.slice(0,Math.max(2,c.length))}
+// leurres numériques : valeurs distinctes de v (au moins k), complétées par v ± 1, v ± 2…
+function LN(v,c,k,ex){k=k||2;ex=ex||[];const o=[];for(const z of c.concat([v+1,v-1,v+2,v-2,v+3,v-3,v+4]))if(z!==v&&!o.includes(z)&&!ex.includes(z)&&Number.isFinite(z))o.push(z);return o.slice(0,Math.max(k,c.filter(z=>z!==v).length)).map(M)}
+const tx=s=>String(s).replace(/<[^>]+>/g,'');                 // texte brut (listes déroulantes)
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ---------- constructeurs de questions (format du kit) ---------- */
+const QK={
+  demo:o=>({type:'demo',tag:'Démonstration à compléter',title:o.title,consigne:o.consigne||'Compléter la démonstration : choisir la bonne réponse dans chaque case.',
+    prompt:o.html,blanks:o.blanks.map(b=>({ok:tx(b[0]),bad:b[1].map(tx)})),explain:o.explain,chk:o.chk||[]}),
+  ordre:o=>({type:'ordre',tag:'Étapes à remettre dans l’ordre',title:o.title,consigne:o.consigne||'Remettre les étapes du raisonnement dans l’ordre.',
+    prompt:o.prompt||'',steps:o.steps,explain:o.explain,chk:o.chk||[]}),
+  faute:o=>({type:'faute',tag:'Trouver l’étape fausse',title:o.title,consigne:o.consigne||'Ce raisonnement contient une seule étape fausse. Trouver la ligne fausse, puis expliquer pourquoi.',
+    prompt:o.prompt||'',lines:o.lines,wrong:o.wrong,reasons:[o.why].concat(o.bad),explain:o.explain,chk:o.chk||[]}),
+  vf:o=>{const c=sh(o.choices.map(x=>({t:x[0],ok:!!x[1]})));
+    return{type:'qcm',tag:'Vrai ou faux ?',title:o.title,consigne:o.consigne||'Choisir la réponse correctement justifiée.',prompt:o.prompt,
+      choices:c.map(x=>x.t),answer:c.findIndex(x=>x.ok),explain:o.explain,chk:o.chk||[]}},
+  tpj:o=>({type:'qcm',fixed:true,tag:'Toujours, parfois ou jamais ?',title:o.title,consigne:o.consigne||'Choisir la bonne réponse.',prompt:o.prompt,
+    choices:['Toujours','Parfois','Jamais'],answer:['toujours','parfois','jamais'].indexOf(o.ans),explain:o.explain,chk:o.chk||[]}),
+  prop:o=>{const c=sh([{t:o.ok,ok:1}].concat(o.bad.map(t=>({t,ok:0}))));
+    return{type:'qcm',tag:o.tag||'Quelle propriété justifie l’étape ?',title:o.title,consigne:o.consigne||'Choisir la propriété qui justifie ce passage.',prompt:o.prompt,
+      choices:c.map(x=>x.t),answer:c.findIndex(x=>x.ok),explain:o.explain,chk:o.chk||[]}}
+};
+/* ---------- tirage d'une épreuve : 10 questions, un gabarit au plus une fois ---------- */
+const PATTERN=['demo','qcm','faute','ordre','qcm','demo','faute','qcm','ordre','qcm'];
+function platine(){
+  const bag={};for(const k of ['demo','qcm','faute','ordre'])bag[k]=sh(BANK.filter(g=>g.k===k||(k==='qcm'&&['vf','tpj','prop'].includes(g.k))));
+  return PATTERN.map(k=>{const g=bag[k].pop();const q=QK[g.k](g.f());q.id=g.id;return q});
+}
+
+/* Le Cartographe — repérage (cycle 4, 3e ch. 9), lectures graphiques (ch. 7), variations (ch. 14), droites (ch. 15).
+   Raisonnements : appartenance d'un point à une courbe ou à une droite, image et antécédent, résolution graphique,
+   coefficient directeur et ordonnée à l'origine, étapes de lecture graphique. */
+const X=V('x'),Yv=V('y');
+const pt=(n,a,b)=>N(`${n}(${M(a)} ; ${M(b)})`);
+const Cf=`𝒞<sub>f</sub>`;
+// trinôme ax² + bx + c en texte (variable en italique)
+const tri=(a,b,c)=>poly([[a,2],[b,1],[c,0]],X);
+const triS=(a,b,c)=>`(${a})*x**2+(${b})*x+(${c})`;
+const triV=(a,b,c,x)=>a*x*x+b*x+c;
+// calcul détaillé de f(t) : a × (t)² + b × (t) + c
+function triCalc(a,b,c,t){const p=[];if(a)p.push((a===1?'':a===-1?'−':M(a)+' × ')+P(t)+'²');if(b)p.push((p.length?(b<0?'− ':'+ '):(b<0?'−':''))+(Math.abs(b)===1?'':fx(Math.abs(b))+' × ')+P(t));
+  if(c)p.push((c<0?'− ':'+ ')+fx(Math.abs(c)));return N(p.join(' '))}
+const fracT=(p,q)=>F(p,q);   // fraction réduite en texte
+const BANK=[
+{id:'D1',k:'demo',f:()=>{let a,b,c,t;do{a=pick([1,-1,2]);b=nz(-4,4);c=nz(-6,6);t=nz(-3,3)}while(Math.abs(triV(a,b,c,t))>40);
+  const ft=triV(a,b,c,t),inC=Math.random()<.5,y=inC?ft:ft+pick([1,-1,2,-2]);
+  return{title:`Le point ${pt('A',t,y)} appartient-il à ${Cf} ?`,
+  html:`<p>f est définie sur ℝ par f(${X}) = ${N(tri(a,b,c))} ; ${Cf} est sa courbe représentative.</p><ol>
+<li>Un point M(${X} ; ${Yv}) appartient à ${Cf} si et seulement si {0}.</li>
+<li>On calcule l'image de l'abscisse de A : f(${M(t)}) = ${triCalc(a,b,c,t)} = {1}.</li>
+<li>On compare avec l'ordonnée de A : {2}.</li>
+<li>Donc le point A {3} à ${Cf}.</li></ol>`,
+  blanks:[[`${'y'} = f(x)`,['x = f(y)','y = x']],[M(ft),LN(ft,[-ft,ft+2*a*t*t].filter(v=>v!==ft))],
+    [inC?`f(${M(t)}) = ${M(y)}`:`f(${M(t)}) ≠ ${M(y)}`,[inC?`f(${M(t)}) ≠ ${M(y)}`:`f(${M(t)}) = ${M(y)}`,`${M(t)} = ${M(y)}`]],
+    [inC?'appartient':'n\'appartient pas',[inC?'n\'appartient pas':'appartient','appartient peut-être']]],
+  explain:`On remplace ${X} par l'abscisse de A et on compare l'image obtenue à l'ordonnée de A : f(${M(t)}) = ${M(ft)}, ${inC?'égal':'différent de'} ${M(y)}. ${inC?'A est sur la courbe.':'A n\'est pas sur la courbe : une lecture graphique ne suffit pas à le prouver, le calcul si.'}`,
+  chk:[['blank',1,`Eq(@,${triS(a,b,c).replace(/x/g,'('+t+')')})`],[inC?'T':'F',`Eq(${triS(a,b,c).replace(/x/g,'('+t+')')},${y})`]]}}},
+{id:'D2',k:'demo',f:()=>{const r=ri(2,5),c=nz(-6,6),k=r*r+c;
+  return{title:`Les antécédents de ${M(k)} par f`,
+  html:`<p>f est définie sur ℝ par f(${X}) = ${N(tri(1,0,c))}. On veut tous les antécédents de ${M(k)}.</p><ol>
+<li>Un antécédent de ${M(k)} est un réel ${X} tel que {0}.</li>
+<li>f(${M(r)}) = ${P(r)}² ${S(c)} = ${M(k)} et f(${M(-r)}) = ${P(-r)}² ${S(c)} = {1}.</li>
+<li>f(${X}) = ${M(k)} équivaut à ${N(X+'² = '+M(r*r))}, donc ${X} = ${M(r)} ou ${X} = ${M(-r)} : il n'y a pas d'autre solution.</li>
+<li>Donc ${M(k)} a {2}.</li></ol>`,
+  blanks:[[`f(x) = ${tx(M(k))}`,[`x = f(${tx(M(k))})`,`f(${tx(M(k))}) = x`]],[M(k),LN(k,[-k,k-2*r*r])],
+    [`deux antécédents : ${M(-r)} et ${M(r)}`,[`un seul antécédent : ${M(r)}`,`une seule image : ${M(k)}`]]],
+  explain:`Un nombre a une seule image, mais il peut avoir plusieurs antécédents : ici ${M(-r)} et ${M(r)} ont la même image ${M(k)}. Graphiquement, la droite d'équation ${Yv} = ${M(k)} coupe la courbe en deux points.`,
+  chk:[['eq',`(${r})**2+(${c})`,`${k}`],['blank',1,`Eq(@,(${-r})**2+(${c}))`],['sol',`Eq(x**2+(${c}),${k})`,'x',`FiniteSet(${-r},${r})`]]}}},
+{id:'D3',k:'demo',f:()=>{let xa,ya,xb,yb;do{xa=nz(-4,4);xb=nz(-4,4);ya=nz(-6,6);yb=nz(-6,6)}while(xa===xb||ya===yb||gcd(yb-ya,xb-xa)!==Math.abs(xb-xa));
+  const m=(yb-ya)/(xb-xa),p=ya-m*xa;
+  return{title:`La droite (AB) avec ${pt('A',xa,ya)} et ${pt('B',xb,yb)}`,
+  html:`<ol><li>A et B n'ont pas la même abscisse : (AB) a une équation réduite ${N(Yv+' = m'+X+' + p')}.</li>
+<li>Coefficient directeur : m = ${N('(y<sub>B</sub> − y<sub>A</sub>) ÷ (x<sub>B</sub> − x<sub>A</sub>)')} = ${N('('+M(yb)+' − '+P(ya)+') ÷ ('+M(xb)+' − '+P(xa)+')')} = {0}.</li>
+<li>A appartient à la droite : ${M(ya)} = ${M(m)} × ${P(xa)} + p, donc p = {1}.</li>
+<li>Équation réduite : {2}.</li></ol>`,
+  blanks:[[M(m),LN(m,[(xb-xa)/(yb-ya),-m].filter(v=>Number.isInteger(v)))],[M(p),LN(p,[ya+m*xa,-p])],
+    [tx(N(Yv+' = '+lin(m,p,'x'))),[...new Set([lin(p,m,'x'),lin(-m,p,'x'),lin(m,-p,'x')].map(e=>tx(N(Yv+' = '+e))))].filter(e=>e!==tx(N(Yv+' = '+lin(m,p,'x')))).slice(0,2)]],
+  explain:`m = déplacement vertical ÷ déplacement horizontal entre A et B = ${M(yb-ya)} ÷ ${P(xb-xa)} = ${M(m)} ; puis on écrit que les coordonnées de A vérifient l'équation pour trouver p = ${M(p)}. Vérification avec B : ${M(m)} × ${P(xb)} + ${P(p)} = ${M(yb)}.`,
+  chk:[['blank',0,`Eq(@,Rational(${yb-ya},${xb-xa}))`],['blank',1,`Eq(${ya},(${m})*(${xa})+@)`],['eq',`(${m})*(${xb})+(${p})`,`${yb}`]]}}},
+{id:'F1',k:'faute',f:()=>{const a=pick([2,3,4,5]),b=nz(-7,7),x0=nz(-5,6),k=a*x0+b,fk=a*k+b;if(fk===x0||k===x0)return BANK.find(g=>g.id==='F1').f();
+  return{title:`Antécédent de ${M(k)} par f(${X}) = ${N(lin(a,b))}`,
+  lines:[`On cherche l'antécédent de ${M(k)} par la fonction f définie par f(${X}) = ${N(lin(a,b))}.`,
+    `L'antécédent est le nombre ${X} dont l'image est ${M(k)}.`,`On calcule f(${M(k)}) = ${a} × ${P(k)}${S(b)} = ${M(fk)}.`,`Donc l'antécédent de ${M(k)} est ${M(fk)}.`],wrong:2,
+  why:`On a calculé l'image de ${M(k)} au lieu de résoudre f(${X}) = ${M(k)}.`,
+  bad:[`Le calcul ${a} × ${P(k)}${S(b)} est faux.`,`Un nombre n'a jamais d'antécédent par une fonction affine.`,`Il fallait lire l'antécédent sur l'axe des ordonnées.`],
+  explain:`L'antécédent de ${M(k)} est la solution de ${N(lin(a,b)+' = '+M(k))} : ${X} = ${M(x0)}. Vérification : f(${M(x0)}) = ${M(k)}. Calculer f(${M(k)}) donne l'<b>image</b> de ${M(k)}, pas son antécédent.`,
+  chk:[['eq',`${a}*(${k})+(${b})`,`${fk}`],['sol',`Eq(${a}*x+(${b}),${k})`,'x',`FiniteSet(${x0})`],['ne',`${fk}`,`${x0}`]]}}},
+{id:'F2',k:'faute',f:()=>{let xa,ya,xb,yb;do{xa=nz(-4,4);xb=nz(-4,4);ya=nz(-6,6);yb=nz(-6,6)}while(xa===xb||ya===yb||Math.abs(yb-ya)===Math.abs(xb-xa)||gcd(yb-ya,xb-xa)!==Math.abs(xb-xa));
+  const m=(yb-ya)/(xb-xa),wm=F(xb-xa,yb-ya),p=ya-m*xa;
+  return{title:`Coefficient directeur de (AB)`,
+  lines:[`${pt('A',xa,ya)} et ${pt('B',xb,yb)}. On cherche le coefficient directeur m de la droite (AB).`,
+    `Déplacement horizontal de A à B : ${M(xb)} − ${P(xa)} = ${M(xb-xa)}.`,`Déplacement vertical de A à B : ${M(yb)} − ${P(ya)} = ${M(yb-ya)}.`,
+    `m = ${M(xb-xa)} ÷ ${P(yb-ya)} = ${wm}.`],wrong:3,
+  why:`Le coefficient directeur est le déplacement vertical divisé par le déplacement horizontal, pas l'inverse.`,
+  bad:[`Le déplacement horizontal se calcule x<sub>A</sub> − x<sub>B</sub>.`,`Un coefficient directeur est toujours positif.`,`Il faut additionner les deux déplacements.`],
+  explain:`m = ${N('(y<sub>B</sub> − y<sub>A</sub>) ÷ (x<sub>B</sub> − x<sub>A</sub>)')} = ${M(yb-ya)} ÷ ${P(xb-xa)} = ${M(m)}. La droite (AB) a pour équation réduite ${N(Yv+' = '+lin(m,p))}.`,
+  chk:[['eq',`Rational(${yb-ya},${xb-xa})`,`${m}`],['ne',`Rational(${xb-xa},${yb-ya})`,`${m}`],['eq',`(${m})*(${xa})+(${p})`,`${ya}`]]}}},
+{id:'F3',k:'faute',f:()=>{const t=-ri(2,4),c=nz(-5,5),ft=t*t+c,wr=-t*t+c;
+  return{title:`Le point ${pt('A',t,ft)} et la courbe de f(${X}) = ${N(tri(1,0,c))}`,
+  lines:[`f est définie sur ℝ par f(${X}) = ${N(tri(1,0,c))}. Le point ${pt('A',t,ft)} appartient-il à ${Cf} ?`,
+    `A appartient à ${Cf} si et seulement si f(${M(t)}) = ${M(ft)}.`,`f(${M(t)}) = ${M(t)}² ${S(c)} = ${M(-t*t)} ${S(c)} = ${M(wr)}.`,`${M(wr)} ≠ ${M(ft)}, donc A n'appartient pas à ${Cf}.`],wrong:2,
+  why:`Le carré de ${M(t)} s'écrit ${P(t)}² = ${M(t*t)} : il faut des parenthèses, le carré d'un nombre non nul est positif.`,
+  bad:[`Il fallait calculer f(${M(ft)}) et comparer à ${M(t)}.`,`Un point d'abscisse négative n'est jamais sur une courbe.`,`La ligne 1 est fausse : il fallait comparer f(${M(t)}) à ${M(t)}.`],
+  explain:`f(${M(t)}) = ${P(t)}² ${S(c)} = ${M(t*t)} ${S(c)} = ${M(ft)} : l'image de l'abscisse de A est égale à son ordonnée, donc A <b>appartient</b> à ${Cf}. La conclusion de la copie était fausse à cause du carré.`,
+  chk:[['eq',`(${t})**2+(${c})`,`${ft}`],['ne',`-(${t*t})+(${c})`,`${ft}`]]}}},
+{id:'F4',k:'faute',f:()=>{const a=-ri(3,5),b=ri(3,5),c1=ri(a+1,-1),c2=ri(1,b-1),k=nz(-3,3);
+  return{title:`Résoudre graphiquement f(${X}) &lt; ${M(k)}`,
+  lines:[`f est définie sur [${M(a)} ; ${M(b)}]. Sa courbe est au-dessus de la droite d'équation ${Yv} = ${M(k)} sur [${M(a)} ; ${M(c1)}[ et sur ]${M(c2)} ; ${M(b)}], et en dessous entre ${M(c1)} et ${M(c2)}. Elle coupe cette droite en ${M(c1)} et en ${M(c2)}.`,
+    `On cherche les abscisses des points de la courbe strictement en dessous de la droite ${Yv} = ${M(k)}.`,
+    `Ce sont les réels strictement compris entre ${M(c1)} et ${M(c2)}.`,
+    `L'inégalité est stricte, donc S = [${M(c1)} ; ${M(c2)}].`],wrong:3,
+  why:`L'inégalité est stricte : f(${M(c1)}) = f(${M(c2)}) = ${M(k)} ne vérifie pas f(${X}) &lt; ${M(k)}, il faut des crochets ouverts : S = ]${M(c1)} ; ${M(c2)}[.`,
+  bad:[`Il fallait garder les points au-dessus de la droite.`,`On lit les solutions sur l'axe des ordonnées.`,`S doit contenir les bornes ${M(a)} et ${M(b)}.`],
+  explain:`Pour f(${X}) &lt; ${M(k)}, on garde les abscisses des points strictement en dessous de la droite ; les points d'intersection (où f(${X}) = ${M(k)}) sont exclus : S = ]${M(c1)} ; ${M(c2)}[. Avec ≤, on aurait S = [${M(c1)} ; ${M(c2)}].`,
+  chk:[['T',`${c1}<${c2}`]]}}},
+{id:'O1',k:'ordre',f:()=>{const a=nz(-4,4),fa=nz(-5,5);
+  return{title:`Lire graphiquement l'image de ${M(a)}`,prompt:`La courbe de f passe par le point de coordonnées (${M(a)} ; ${M(fa)}).`,
+  steps:[`On repère ${M(a)} sur l'axe des abscisses.`,`On trace la parallèle à l'axe des ordonnées passant par ce point, jusqu'à la courbe.`,`Depuis le point de la courbe, on trace la parallèle à l'axe des abscisses jusqu'à l'axe des ordonnées.`,`On lit l'ordonnée : f(${M(a)}) = ${M(fa)}.`],
+  explain:`Image : on part de l'axe des abscisses (la valeur de ${X}), on va à la courbe, on revient à l'axe des ordonnées (la valeur de f(${X})).`,chk:[]}}},
+{id:'O2',k:'ordre',f:()=>{const x=nz(-6,6),y=nz(-6,6);if(Math.abs(x)===Math.abs(y))return BANK.find(g=>g.id==='O2').f();
+  return{title:`Placer le point ${pt('A',x,y)}`,
+  steps:[`On part de l'origine O du repère.`,`On se déplace de ${Math.abs(x)} unité${Math.abs(x)>1?'s':''} ${x>0?'vers la droite':'vers la gauche'} sur l'axe des abscisses : abscisse ${M(x)}.`,
+    `On se déplace de ${Math.abs(y)} unité${Math.abs(y)>1?'s':''} ${y>0?'vers le haut':'vers le bas'}, parallèlement à l'axe des ordonnées : ordonnée ${M(y)}.`,`On marque le point A et on écrit son nom.`],
+  explain:`Abscisse d'abord : le premier nombre se lit sur l'axe horizontal, le second sur l'axe vertical. Un nombre négatif indique la gauche (abscisse) ou le bas (ordonnée).`,chk:[]}}},
+{id:'O3',k:'ordre',f:()=>{let xa,ya,xb,yb;do{xa=nz(-4,4);xb=nz(-4,4);ya=nz(-6,6);yb=nz(-6,6)}while(xa===xb||ya===yb||gcd(yb-ya,xb-xa)!==Math.abs(xb-xa));
+  const m=(yb-ya)/(xb-xa),p=ya-m*xa;
+  return{title:`Équation réduite de (AB) avec ${pt('A',xa,ya)} et ${pt('B',xb,yb)}`,
+  steps:[`x<sub>A</sub> ≠ x<sub>B</sub> : la droite (AB) a une équation de la forme ${N(Yv+' = m'+X+' + p')}.`,`m = (${M(yb)} − ${P(ya)}) ÷ (${M(xb)} − ${P(xa)}) = ${M(m)}.`,
+    `A appartient à (AB) : ${M(ya)} = ${M(m)} × ${P(xa)} + p.`,`On en déduit p = ${M(p)}.`,`Conclusion : (AB) a pour équation réduite ${N(Yv+' = '+lin(m,p))}.`],
+  explain:`On calcule d'abord le coefficient directeur, puis on utilise un point de la droite pour trouver l'ordonnée à l'origine, et on conclut.`,
+  chk:[['eq',`Rational(${yb-ya},${xb-xa})`,`${m}`],['eq',`(${m})*(${xa})+(${p})`,`${ya}`],['eq',`(${m})*(${xb})+(${p})`,`${yb}`]]}}},
+{id:'O4',k:'ordre',f:()=>{const k=nz(-4,4),u=-ri(1,4),w=ri(1,4);
+  return{title:`Résoudre graphiquement f(${X}) = ${M(k)}`,prompt:`La courbe de f coupe la droite d'équation ${Yv} = ${M(k)} en deux points, d'abscisses ${M(u)} et ${M(w)}.`,
+  steps:[`On trace la droite d'équation ${Yv} = ${M(k)}, parallèle à l'axe des abscisses.`,`On repère tous les points d'intersection de cette droite avec la courbe.`,`On lit les abscisses de ces points : ${M(u)} et ${M(w)}.`,`On conclut : S = {${M(u)} ; ${M(w)}}.`],
+  explain:`Les solutions de f(${X}) = ${M(k)} sont les antécédents de ${M(k)} : les abscisses de <b>tous</b> les points de la courbe d'ordonnée ${M(k)}.`,chk:[['T',`${u}<${w}`]]}}},
+{id:'P1',k:'tpj',f:()=>{const v=pick([0,1,2]);
+  if(v===0)return{title:'Image d\'un nombre',prompt:`f est une fonction définie sur un intervalle I et ${V('a')} un réel de I. Le réel ${V('a')} a exactement une image par f :`,ans:'toujours',
+    explain:`C'est la définition d'une fonction : à chaque réel ${X} de I, on associe <b>un unique</b> réel f(${X}). Graphiquement, une parallèle à l'axe des ordonnées coupe la courbe en un seul point.`,chk:[['eq','(-3)**2','9']]};
+  if(v===1)return{title:'Antécédent d\'un nombre',prompt:`f est une fonction définie sur ℝ et ${V('k')} un réel. Le réel ${V('k')} a exactement un antécédent par f :`,ans:'parfois',
+    explain:`Avec f(${X}) = ${X}², 4 a deux antécédents (−2 et 2) et −1 n'en a aucun ; avec f(${X}) = 2${X}, chaque réel a exactement un antécédent. Donc « parfois ».`,
+    chk:[['sol','Eq(x**2,4)','x','FiniteSet(-2,2)'],['sol','Eq(x**2,-1)','x','EmptySet'],['sol','Eq(2*x,4)','x','FiniteSet(2)']]};
+  return{title:'Croissante et positive',prompt:`f est croissante sur [0 ; 4]. Alors f(${X}) &gt; 0 pour tout ${X} de [0 ; 4] :`,ans:'parfois',
+    explain:`f(${X}) = ${X} + 1 est croissante et positive sur [0 ; 4] ; f(${X}) = ${X} − 2 est croissante mais f(0) = −2 &lt; 0. Le sens de variation ne donne pas le signe.`,chk:[['T','Eq(0+1,1)'],['eq','0-2','-2']]}}},
+{id:'P2',k:'tpj',f:()=>{const v=pick([0,1]);
+  if(v===0){const y=nz(-6,6);return{title:'Points de l\'axe des abscisses',prompt:`Le point de coordonnées (0 ; ${M(y)}) est situé sur l'axe des abscisses :`,ans:'jamais',
+    explain:`Son abscisse est 0 : il est sur l'axe des <b>ordonnées</b>. Les points de l'axe des abscisses ont une ordonnée nulle ; or ${M(y)} ≠ 0.`,chk:[['ne',`${y}`,'0']]}}
+  const m=nz(-4,4);return{title:'Droite et ordonnée à l\'origine',prompt:`d est la droite d'équation ${N(Yv+' = '+lin(m,0)+' + '+V('p'))}, où ${V('p')} est un réel. La droite d passe par le point (0 ; ${V('p')}) :`,ans:'toujours',
+    explain:`Pour ${X} = 0 : ${Yv} = ${M(m)} × 0 + ${V('p')} = ${V('p')}. Le point (0 ; ${V('p')}) est le point de d situé sur l'axe des ordonnées : ${V('p')} est l'ordonnée à l'origine.`,chk:[['eq',`(${m})*0+p`,'p']]}}},
+{id:'V1',k:'vf',f:()=>{const m=nz(-3,3),p=nz(-5,5),a=nz(-4,4),inL=Math.random()<.5,b=inL?m*a+p:m*a+p+pick([1,-1]);
+  return{title:'Un point sur une droite ?',prompt:`Le point ${pt('A',a,b)} appartient à la droite d'équation ${N(Yv+' = '+lin(m,p))}.`,
+  choices:inL?[[`Vrai, car ${M(m)} × ${P(a)}${S(p)} = ${M(b)}.`,1],[`Faux, car ${M(m)} × ${P(b)}${S(p)} = ${M(m*b+p)}.`,0],[`Faux, car ${M(a)} ≠ ${M(b)}.`,0],[`Vrai, car ${M(b)} est l'ordonnée à l'origine.`,0]]
+    :[[`Faux, car ${M(m)} × ${P(a)}${S(p)} = ${M(m*a+p)} ≠ ${M(b)}.`,1],[`Vrai, car ${M(m*a+p)} est proche de ${M(b)}.`,0],[`Vrai, car ${M(m)} × ${P(b)}${S(p)} = ${M(m*b+p)}.`,0],[`Faux, car l'abscisse de A n'est pas 0.`,0]],
+  explain:`On remplace ${X} par l'abscisse de A : ${M(m)} × ${P(a)}${S(p)} = ${M(m*a+p)}, ${inL?'égal à':'différent de'} l'ordonnée ${M(b)}. ${inL?'A est sur d.':'A n\'est pas sur d.'}`,
+  chk:[[inL?'T':'F',`Eq((${m})*(${a})+(${p}),${b})`]]}}},
+{id:'V2',k:'vf',f:()=>{const m=pick([-3,-2,-1,1,2,3]),p=nz(-5,5);
+  return{title:'Sens de variation d\'une fonction affine',prompt:`La fonction f définie sur ℝ par f(${X}) = ${N(lin(m,p))} est ${m>0?'croissante':'décroissante'} sur ℝ.`,
+  choices:[[`Vrai, car son coefficient directeur ${M(m)} est ${m>0?'positif':'négatif'}.`,1],[`Faux, car son ordonnée à l'origine ${M(p)} est ${p>0?'positive':'négative'}.`,0],[`${m>0?'Faux':'Vrai'}, car f(0) = ${M(p)}.`,0],[`Faux, une fonction affine n'est ni croissante ni décroissante.`,0]],
+  explain:`Une fonction affine ${X} ↦ m${X} + p est croissante si m &gt; 0, décroissante si m &lt; 0 : sa droite monte ou descend. L'ordonnée à l'origine ne joue aucun rôle. Ici m = ${M(m)}.`,
+  chk:[[m>0?'T':'F',`(${m}*1+(${p}))-(${m}*0+(${p}))>0`]]}}},
+{id:'R1',k:'prop',f:()=>{const v=pick([0,1,2]);let pr,ok;const Pi='On lit l\'image : on part de l\'axe des abscisses.',Pa='On lit des antécédents : on part de l\'axe des ordonnées.',Pm='Le maximum est l\'ordonnée du point le plus haut de la courbe.',Pz='f(x) = 0 aux abscisses des points d\'intersection avec l\'axe des abscisses.';
+  const a=nz(-4,4),b=nz(-5,5);
+  if(v===0){pr=`« Sur le graphique, f(${M(a)}) = ${M(b)}. »`;ok=Pi}else if(v===1){pr=`« Sur le graphique, les solutions de f(${X}) = ${M(b)} sont ${M(a)} et ${M(a+3)}. »`;ok=Pa}else{pr=`« Sur le graphique, le maximum de f sur [−5 ; 5] est ${M(b)}, atteint en ${M(a)}. »`;ok=Pm}
+  return{tag:'Quelle méthode de lecture ?',title:'Justifier une lecture graphique',prompt:`<div class="sk-eq">${pr}</div>`,ok,bad:sh([Pi,Pa,Pm,Pz].filter(t=>t!==ok)).slice(0,2).concat(['On lit le premier nombre sur l\'axe des ordonnées.']),
+  explain:`${ok} Une image se lit en partant d'une abscisse ; des antécédents (solutions de f(${X}) = k) en partant d'une ordonnée ; le maximum est une ordonnée, atteint en une abscisse.`,chk:[['T',`${a+3}>${a}`]]}}}
+];
+
+SigmaKit.addFinal('platine',platine,{n:PATTERN.length});
+window.__platine={bank:BANK,draw:platine};
+})();
+</script>
+<!-- PLATINE:fin -->
+</body>
+</html>
