@@ -49,6 +49,9 @@ themes:
   - id: informatique
     nom: "Pensée informatique"
     picto: "▶"
+  - id: geometrie
+    nom: "Géométrie et transformations"
+    picto: "△"
 
 jeux:
   - slug: rally
@@ -466,3 +469,51 @@ jeux:
         chapitres:
           - url: /3e/a3/
             texte: "Niveaux 19 à 21 : rends une fraction irréductible, enchaîne les quatre opérations et résous des problèmes de parts."
+
+  - slug: atelier-filou
+    source: pi            # jeu écrit pour Pi (pas de copie depuis Sigma Arcade)
+    titre: "L’Atelier de Filou"
+    accroche: "Une planche à clous : glisse les points du bout du doigt pour construire milieux, symétriques, parallèles et parallélogrammes."
+    theme: geometrie
+    duree: "3 min par niveau"
+    couleur: "#f7c873"
+    niveaux: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
+    base: 1
+    natif: true            # le jeu lit lui-même ?classe=, ?niveaux=, ?niveau=
+    platine: true          # médaille Platine (les rapides : 9 bonnes réponses sur 10 en 5 minutes)
+    intro: "Sur la planche à clous de Filou, déplace les points pour construire les figures de ton cours : symétries, angles, triangles, parallélogrammes, translations et vecteurs."
+    classes:
+      6e:
+        niv: [1, 2, 3, 4, 5, 6]
+        quoi: "Niveaux 1 à 6 · milieu, symétrie axiale, médiatrice, cercle, triangles, rectangle, carré, axes de symétrie"
+        chapitres:
+          - url: /6e/g1/
+            texte: "Niveaux 1 à 6 : milieu, symétrique d’un point et d’une figure, équidistance (médiatrice, cercle), triangles rectangle et isocèle, rectangle, carré, axes de symétrie."
+      5e:
+        niv: [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+        quoi: "Niveaux 7 à 19 · demi-tour, angles et parallèles, hauteurs, médianes, cercle circonscrit, parallélogrammes"
+        chapitres:
+          - url: /5e/b2/
+            niv: [7, 8, 9, 10]
+            texte: "Niveaux 7 à 10 : symétrie d’axe en diagonale, demi-tour d’un point et d’une figure, centre de symétrie."
+          - url: /5e/b3/
+            niv: [11, 12, 13]
+            texte: "Niveaux 11 à 13 : angles alternes-internes et correspondants, tracer une parallèle, angles égaux et droites parallèles."
+          - url: /5e/b4/
+            niv: [14, 15, 16]
+            texte: "Niveaux 14 à 16 : hauteur, médiane et centre du cercle circonscrit d’un triangle."
+          - url: /5e/b5/
+            niv: [17, 18, 19]
+            texte: "Niveaux 17 à 19 : finir un parallélogramme, ses diagonales, losange, rectangle, carré, et reconnaître la nature d’un quadrilatère."
+      4e:
+        niv: [20, 21, 22, 23]
+        quoi: "Niveaux 20 à 23 · translation d’un point et d’une figure, reconnaître une transformation, deux translations"
+        chapitres:
+          - url: /4e/d2/
+            texte: "Niveaux 20 à 23 : image par une translation, lien avec le parallélogramme, symétrie, demi-tour ou translation, enchaîner deux translations."
+      3e:
+        niv: [24, 25, 26, 27]
+        quoi: "Niveaux 24 à 27 · vecteurs égaux, opposé, nul, somme, Chasles, les trois transformations"
+        chapitres:
+          - url: /3e/d2/
+            texte: "Niveaux 24 à 27 : vecteurs égaux, vecteur opposé et vecteur nul, somme de vecteurs et relation de Chasles, symétries et translations."

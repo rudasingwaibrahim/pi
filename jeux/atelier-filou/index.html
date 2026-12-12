@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- L'Atelier de Filou — π Pi, famille F2 « L'Atelier des formes / Le Miroir » (6e G1 ; 5e B2, B3, B4, B5 ; 4e D2 ; 3e D2).
+     Jeu autonome : tout se passe dans le navigateur, rien n'est envoyé (aucune requête hors du site, aucun traceur).
+     Adresse : /jeux/atelier-filou/?classe=5e&niveaux=7-10&niveau=8 (conventions de la salle de jeux de Pi). -->
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('pi-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff8ec">
+<meta name="description" content="L'Atelier de Filou : sur une planche à clous, déplace les points du bout du doigt pour construire milieux, symétriques, parallèles, hauteurs, parallélogrammes, translations et vecteurs, de la 6e à la 3e.">
+<title>L’Atelier de Filou · Les jeux de π Pi</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="/assets/polices/fredoka-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/polices/nunito-latin-400-normal.woff2" crossorigin>
+<script>window.SIGMA_PAS_DE_CHOIX = true; /* le jeu pose lui-même la question de l’appareil */</script>
+<script src="/jeux/commun/sigma-progression.js"></script>
+<link rel="stylesheet" href="af.css?v=1">
+</head>
+<body class="af">
+<a class="af-saut" href="#af-main">Aller au jeu</a>
+<header class="af-barre">
+  <a class="af-retour" href="/jeux/" aria-label="Retour à la salle de jeux"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Les jeux</span></a>
+  <p class="af-marque"><b>L’Atelier de Filou</b><span id="af-marque-classe"></span></p>
+  <div class="af-regls">
+    <button class="af-regl" type="button" id="af-sons" aria-pressed="true" title="Couper les sons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="af-onde" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="af-barre-son" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="af-sr">Sons</span></button>
+    <button class="af-regl af-ciel" type="button" id="af-theme" aria-pressed="false" title="Passer au mode nuit"><svg class="af-astre af-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><svg class="af-astre af-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg><span class="af-sr">Mode jour ou nuit</span></button>
+  </div>
+</header>
+
+<main id="af-main" class="af-main">
+  <section id="ecran-accueil" class="af-ecran" aria-labelledby="af-titre">
+    <div class="af-hero">
+      <div class="af-hero__txt">
+        <p class="af-sur">L’atelier des formes</p>
+        <h1 id="af-titre">L’Atelier de <span class="af-surligne">Filou</span></h1>
+        <p class="af-chapeau">Sur la planche à clous de Filou, déplace les points du bout du doigt&#8239;: ils s’accrochent aux clous. Construis milieux, symétriques, parallèles, parallélogrammes… et vérifie avec Nomi&#8239;!</p>
+      </div>
+      <div class="af-hero__scene" aria-hidden="true" id="af-hero-scene"></div>
+    </div>
+    <div class="af-classes" role="tablist" aria-label="Ta classe" id="af-classes"></div>
+    <div id="af-accueil-corps"></div>
+  </section>
+
+  <section id="ecran-jeu" class="af-ecran" hidden aria-label="Partie en cours">
+    <div class="af-haut">
+      <button class="af-mini" type="button" id="af-quitter" aria-label="Quitter la partie"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+      <div class="af-progres" id="af-progres" aria-hidden="true"></div>
+      <p class="af-niv" id="af-niv"></p>
+      <p class="af-chrono" id="af-chrono" hidden></p>
+    </div>
+    <div class="af-jeu">
+      <div class="af-carte af-consigne" id="af-consigne" aria-live="polite"></div>
+      <div class="af-col-planche">
+        <div class="af-planche" id="af-planche" tabindex="0" role="application" aria-label="Planche à clous" aria-describedby="af-planche-aide">
+          <svg id="af-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+        </div>
+        <p class="af-planche-aide" id="af-planche-aide">Glisse un point rond avec le doigt (ou touche un clou pour l’y poser). Clavier&#8239;: flèches pour déplacer, Espace pour changer de point, Entrée pour valider.</p>
+        <p class="af-sr" id="af-annonce" aria-live="polite"></p>
+      </div>
+      <div class="af-choix" id="af-choix" role="group" aria-label="Réponses"></div>
+      <div class="af-actions" id="af-actions">
+        <button type="button" class="af-aide-btn" id="af-aide-btn" aria-expanded="false" aria-controls="af-aide">Coup de pouce</button>
+        <button type="button" class="af-btn af-btn--go" id="af-valider">Valider</button>
+      </div>
+      <div class="af-aide" id="af-aide" hidden></div>
+      <div class="af-retour-q" id="af-retour-q" hidden role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="ecran-bilan" class="af-ecran" hidden aria-live="polite"></section>
+</main>
+
+<div class="af-voile" id="af-appareil" hidden role="dialog" aria-modal="true" aria-labelledby="af-app-t"></div>
+<div class="af-fete" id="af-fete" hidden role="dialog" aria-modal="true" aria-label="Médaille"></div>
+
+<script src="af-outils.js?v=1"></script>
+<script src="af-niveaux.js?v=1"></script>
+<script src="af-jeu.js?v=1"></script>
+</body>
+</html>
