@@ -835,3 +835,17 @@ html[data-theme="dark"] .pi-calc .calc-k { box-shadow: 2px 2px 0 #0a0818; }
 /* graphique lisible sur téléphone : largeur minimale, défilement horizontal dans son cadre */
 .pi-tab .tb-g-sortie { overflow-x: auto; }
 .pi-tab .tb-g-sortie .tb-svg { min-width: 520px; }
+/* Barre du carnet : sur Pi, elle reste en tête du carnet sans être collante (elle ne passe jamais par-dessus le contenu ;
+   l'en-tête du site est déjà collant). « Télécharger mon travail » est aussi dans « Rendre mon travail », en bas du carnet.
+   Le message d'enregistrement tient sur une ligne (texte complet dans l'infobulle). */
+.pi-carnet .atl-barre, .pi-carnet .atl--carnet .atl-barre { position: relative; top: auto; }
+.pi-carnet .atl--carnet .atl-sauv { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 900px) and (min-height: 600px) {
+  html:has(.atl--carnet) { scroll-padding-top: 84px; }
+}
+@media (min-width: 1200px) {
+  .pi-carnet .atl--carnet.is-ancre .atl-carnet > .atl-outil.is-ancre { top: 80px; max-height: calc(100vh - 96px); }
+}
+@media (min-width: 900px) { .pi-lutin .lu-droite { top: 84px; } }
+.pi-carnet .atl--carnet .atl-sauv { flex: 0 1 auto; }
+@media (min-width: 641px) { .pi-carnet .atl--carnet .atl-prog { flex: 1 1 60px; max-width: 160px; } }

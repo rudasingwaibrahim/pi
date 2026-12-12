@@ -1329,7 +1329,7 @@
     if (this.carnet && !this.lecture) { var rd = R.querySelector('.atl-rendre'); if (rd) { rd.insertBefore(pastille('✉', 'atl-disc--rendre'), rd.firstChild); doc0.appendChild(rd); } }
     this.majBilan(); this.majAppareil(); this.katex();
     if (!this.lecture && !mode()) this.demanderAppareil(false);
-    if (!this.lecture && this.etat.maj) this.direSauv('Travail repris : enregistré le ' + dateFr(this.etat.maj) + '.');
+    if (!this.lecture && this.etat.maj) { var dm = new Date(this.etat.maj); this.direSauv(isNaN(dm) ? 'Travail repris.' : 'Travail repris (enregistré le ' + dm.toLocaleDateString('fr-FR', { day: 'numeric', month: 'numeric' }) + ' à ' + dm.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }).replace(':', '\u202fh\u202f') + ').'); }
     window.addEventListener('sigma-appareil', function () { self.majAppareil(); });
     if (this.cellules.some(function (c) { return c.def.langage === 'python'; }) && !Py.demarre && !this.lecture) setTimeout(function () { if (!Py.demarre) Py.boot(); }, 600);
   };
@@ -1379,12 +1379,13 @@
     this.prog.firstChild.style.width = (b.total ? Math.round(100 * b.reussies / b.total) : 0) + '%';
     this.etat.bilan = b;
   };
-  Atelier.prototype.direSauv = function (t) { if (this.etatSauv) this.etatSauv.textContent = t; };
+  Atelier.prototype.direSauv = function (t) { if (this.etatSauv) { this.etatSauv.textContent = t; this.etatSauv.title = t; } };
   Atelier.prototype.sauver = function () {
     if (this.lecture) return;
     this.etat.maj = new Date().toISOString(); this.etat.version = this.def.version || 1;
     var ok = ecrireJSON(this.cle, this.etat), m = mode();
-    this.direSauv(ok ? (m === 'perso' ? 'Enregistré sur cet appareil à ' : 'Enregistré pour cette session à ') + heure() + (m === 'perso' ? '' : ' (effacé à la fermeture du navigateur)') + '.' : 'Enregistrement impossible sur ce navigateur : télécharge ton travail.');
+    /* Pi : message court, sur une ligne (le détail est dans l'infobulle et dans le bouton du choix d'appareil) */
+    this.direSauv(ok ? 'Enregistré à ' + heure() + (m === 'perso' ? ' sur cet appareil' : ', pour cette session') + '.' : 'Enregistrement impossible sur ce navigateur : télécharge ton travail.');
   };
   Atelier.prototype.sauverPlusTard = function (vite) {
     var self = this; clearTimeout(this.tSauv);
