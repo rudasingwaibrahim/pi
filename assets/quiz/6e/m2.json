@@ -652,7 +652,7 @@
     "src": "Cahier Sésamath 6e, M2 série 2 ex. 12"
    },
    {
-    "q": "RATP est un carré de côté $1{,}5$ dm. Quelle est son aire en cm² ?",
+    "q": "ABCD est un carré de côté $1{,}5$ dm. Quelle est son aire en cm² ?",
     "choix": [
      "$225$ cm²",
      "$2{,}25$ cm²",
@@ -664,7 +664,7 @@
     "src": "Cahier Sésamath 6e, M2 série 2, exercice corrigé p. 81"
    },
    {
-    "q": "SNCF est un rectangle de longueur $4$ dm et de largeur $3{,}3$ dm. Quelle est son aire en dm² ?",
+    "q": "EFGH est un rectangle de longueur $4$ dm et de largeur $3{,}3$ dm. Quelle est son aire en dm² ?",
     "choix": [
      "$13{,}2$ dm²",
      "$1320$ dm²",

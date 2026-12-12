@@ -1,11 +1,11 @@
-- q: 'Au Tournoi des Six Nations 2024 : pays de Galles 13 essais, Angleterre 13, Irlande 19, France 13, Italie 9, Écosse 12. Quelle équipe a marqué le plus d’essais ?'
+- q: 'Dans un tournoi de rugby à six équipes : équipe A 13 essais, B 13, C 19, D 13, E 9, F 12. Quelle équipe a marqué le plus d’essais ?'
   choix:
-  - Irlande
-  - France
-  - Italie
-  - Écosse
+  - L’équipe C
+  - L’équipe D
+  - L’équipe E
+  - L’équipe F
   bonne: 0
-  explication: 'Dans la ligne des essais, la plus grande valeur est 19 : c’est l’Irlande.'
+  explication: 'Dans la ligne des essais, la plus grande valeur est 19 : c’est l’équipe C.'
 - q: 'Un tableau à double entrée présente des données classées selon :'
   choix:
   - un seul critère
@@ -38,14 +38,14 @@
   - choisis au hasard
   bonne: 0
   explication: 'Plus la quantité est grande, plus la part est grande : les angles sont proportionnels aux quantités.'
-- q: Dans le diagramme du ski de fond, la part du Jura est marquée 22,7 %. Que représente 22,7 % ?
+- q: Dans le diagramme du ski de fond, la part du massif C est marquée 22,7 %. Que représente 22,7 % ?
   choix:
-  - Le nombre de skieurs du Jura
-  - La part du Jura dans le chiffre d’affaires du ski de fond
-  - L’altitude du Jura
-  - La part des Alpes du Nord
+  - Le nombre de skieurs du massif C
+  - La part du massif C dans le chiffre d’affaires du ski de fond
+  - L’altitude du massif C
+  - La part du massif A
   bonne: 1
-  explication: 'Le titre du diagramme indique qu’il s’agit de la répartition du chiffre d’affaires : 22,7 % de ce chiffre d’affaires est réalisé dans le Jura.'
+  explication: 'Le titre du diagramme indique qu’il s’agit de la répartition du chiffre d’affaires : 22,7 % de ce chiffre d’affaires est réalisé dans le massif C.'
 - q: Sur route sèche, une voiture freine sur 12,3 m à 50 km/h. Sur route mouillée, la distance est doublée. Quelle est-elle ?
   choix:
   - 12,3 m

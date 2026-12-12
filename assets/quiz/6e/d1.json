@@ -6,29 +6,30 @@
   "servir": 10,
   "questions": [
    {
-    "q": "Essais marqués au Tournoi des Six Nations 2024 : pays de Galles $13$, Angleterre $13$, Irlande $19$, France $13$, Italie $9$, Écosse $12$. Combien d’essais la France a-t-elle marqués ?",
+    "q": "Essais marqués par les six équipes d’un tournoi de rugby : équipe A $13$, B $13$, C $19$, D $13$, E $9$, F $12$. Combien d’essais l’équipe D a-t-elle marqués ?",
     "type": "saisie",
     "rep": [
      "13"
     ],
     "mode": "num",
-    "expl": "On lit la valeur de la colonne « France » : $13$ essais.",
+    "expl": "On lit la valeur de la colonne « D » : $13$ essais.",
     "src": "Cahier Sésamath 6e, D1 série 1 ex. 1 a"
    },
    {
-    "q": "Essais marqués au Tournoi des Six Nations 2024 : pays de Galles $13$, Angleterre $13$, Irlande $19$, France $13$, Italie $9$, Écosse $12$. Quelle équipe a marqué le plus d’essais ?",
+    "q": "Essais marqués par les six équipes d’un tournoi de rugby : équipe A $13$, B $13$, C $19$, D $13$, E $9$, F $12$. Quelle équipe a marqué le plus d’essais ? (Réponds par sa lettre.)",
     "type": "saisie",
     "rep": [
-     "Irlande",
-     "l'Irlande",
-     "L’Irlande"
+     "C",
+     "équipe C",
+     "l'équipe C",
+     "L’équipe C"
     ],
-    "aff": "l’Irlande",
-    "expl": "La plus grande valeur est $19$ : c’est l’Irlande.",
+    "aff": "l’équipe C",
+    "expl": "La plus grande valeur est $19$ : c’est l’équipe C.",
     "src": "Cahier Sésamath 6e, D1 série 1 ex. 1 c"
    },
    {
-    "q": "Essais marqués au Tournoi des Six Nations 2024 : pays de Galles $13$, Angleterre $13$, Irlande $19$, France $13$, Italie $9$, Écosse $12$. Combien d’essais ont été marqués en tout ?",
+    "q": "Essais marqués par les six équipes d’un tournoi de rugby : équipe A $13$, B $13$, C $19$, D $13$, E $9$, F $12$. Combien d’essais ont été marqués en tout ?",
     "type": "saisie",
     "rep": [
      "79"
@@ -150,7 +151,7 @@
     "src": "Cahier Sésamath 6e, D1 série 2 ex. 10 c, prénom remplacé"
    },
    {
-    "q": "Jours de pluie par an : Paris $136$, Lyon $146$, Marseille $72$, Bordeaux $205$, Toulouse $124$. Combien de ces villes ont moins de $150$ jours de pluie par an ?",
+    "q": "Jours de pluie par an : ville A $136$, ville B $146$, ville C $72$, ville D $205$, ville E $124$. Combien de ces villes ont moins de $150$ jours de pluie par an ?",
     "type": "saisie",
     "rep": [
      "4"
@@ -160,13 +161,16 @@
     "src": "Cahier Sésamath 6e, D1 série 2 ex. 11 b"
    },
    {
-    "q": "Jours de pluie par an : Paris $136$, Lyon $146$, Marseille $72$, Bordeaux $205$, Toulouse $124$. Quelle ville a le moins de jours de pluie ?",
+    "q": "Jours de pluie par an : ville A $136$, ville B $146$, ville C $72$, ville D $205$, ville E $124$. Quelle ville a le moins de jours de pluie ? (Réponds par sa lettre.)",
     "type": "saisie",
     "rep": [
-     "Marseille"
+     "C",
+     "ville C",
+     "la ville C",
+     "La ville C"
     ],
-    "aff": "Marseille",
-    "expl": "La plus petite valeur est $72$ : Marseille.",
+    "aff": "la ville C",
+    "expl": "La plus petite valeur est $72$ : la ville C.",
     "src": "Cahier Sésamath 6e, D1 série 2 ex. 11 c"
    },
    {
@@ -236,13 +240,16 @@
     "src": "Pi 6e D1, DS blanc 1 ex. 1 d (Cahier Sésamath 6e, D1 série 1 ex. 1, contexte modifié)"
    },
    {
-    "q": "Tableau des distances : Lille–Paris $224$ km, Lille–Lyon $668$ km, Lille–Marseille $979$ km, Lille–Bordeaux $786$ km. Quelle ville est la plus proche de Lille ?",
+    "q": "Tableau des distances : B–E $224$ km, B–C $668$ km, B–D $979$ km, B–A $786$ km. Quelle ville est la plus proche de la ville B ? (Réponds par sa lettre.)",
     "type": "saisie",
     "rep": [
-     "Paris"
+     "E",
+     "ville E",
+     "la ville E",
+     "La ville E"
     ],
-    "aff": "Paris",
-    "expl": "La plus petite distance est $224$ km : Paris.",
+    "aff": "la ville E",
+    "expl": "La plus petite distance est $224$ km : la ville E.",
     "src": "Cahier Sésamath 6e, D1 série 1 ex. 6 c"
    },
    {
@@ -355,15 +362,15 @@
     "src": "Cahier Sésamath 6e, D1 série 2 ex. 11 f"
    },
    {
-    "q": "Essais marqués : pays de Galles $13$, Angleterre $13$, Irlande $19$, France $13$, Italie $9$, Écosse $12$. Quelles équipes ont marqué le même nombre d’essais ?",
+    "q": "Essais marqués : équipe A $13$, B $13$, C $19$, D $13$, E $9$, F $12$. Quelles équipes ont marqué le même nombre d’essais ?",
     "choix": [
-     "pays de Galles, Angleterre et France",
-     "Irlande et Italie",
-     "Angleterre et Écosse",
-     "France et Italie"
+     "A, B et D",
+     "C et E",
+     "B et F",
+     "D et E"
     ],
     "bonne": 0,
-    "expl": "Trois équipes ont marqué $13$ essais : le pays de Galles, l’Angleterre et la France.",
+    "expl": "Trois équipes ont marqué $13$ essais : les équipes A, B et D.",
     "src": "Cahier Sésamath 6e, D1 série 1 ex. 1 b"
    },
    {
@@ -391,15 +398,15 @@
     "src": "Pi 6e D1, cours 1.2 ; Cahier Sésamath 6e, D1 série 2 ex. 3"
    },
    {
-    "q": "Distances : Lille–Paris $224$ km, Lyon–Marseille $316$ km, Bordeaux–Toulouse $250$ km, Marseille–Toulouse $400$ km. Quelles sont les deux villes les plus proches ?",
+    "q": "Distances : B–E $224$ km, C–D $316$ km, A–F $250$ km, D–F $400$ km. Quelles sont les deux villes les plus proches ?",
     "choix": [
-     "Lille et Paris",
-     "Bordeaux et Toulouse",
-     "Lyon et Marseille",
-     "Marseille et Toulouse"
+     "B et E",
+     "A et F",
+     "C et D",
+     "D et F"
     ],
     "bonne": 0,
-    "expl": "La plus petite distance est $224$ km : Lille et Paris.",
+    "expl": "La plus petite distance est $224$ km : les villes B et E.",
     "src": "Cahier Sésamath 6e, D1 série 1 ex. 6 c"
    },
    {
@@ -475,11 +482,11 @@
     "src": "Pi 6e D1, cours 3.1"
    },
    {
-    "q": "Jours de pluie par an : Bordeaux $205$, Cherbourg $158$, Besançon $159$, Brest $189$. Quelles villes ont plus de $180$ jours de pluie ?",
+    "q": "Jours de pluie par an : ville D $205$, ville F $158$, ville G $159$, ville J $189$. Quelles villes ont plus de $180$ jours de pluie ?",
     "choix": [
-     "Bordeaux et Brest",
-     "Bordeaux seulement",
-     "Cherbourg et Besançon",
+     "D et J",
+     "D seulement",
+     "F et G",
      "les quatre villes"
     ],
     "bonne": 0,
@@ -558,7 +565,7 @@
   "seuil": 9,
   "questions": [
    {
-    "q": "Dans un tableau des distances, on lit Paris–Toulouse $681$ km dans la ligne « Paris » et $682$ km dans la ligne « Toulouse ». Que peut-on dire ?",
+    "q": "Dans un tableau des distances, on lit E–F $681$ km dans la ligne « E » et $682$ km dans la ligne « F ». Que peut-on dire ?",
     "choix": [
      "Il y a une erreur : ces deux nombres devraient être égaux",
      "C’est normal : l’aller et le retour sont différents",
@@ -566,16 +573,16 @@
      "La bonne distance est la moyenne"
     ],
     "bonne": 0,
-    "expl": "La distance de Paris à Toulouse est la même que celle de Toulouse à Paris : le tableau contient une erreur.",
+    "expl": "La distance de E à F est la même que celle de F à E : le tableau contient une erreur.",
     "src": "Cahier Sésamath 6e, D1 série 1 ex. 6 e"
    },
    {
-    "q": "Distances : Lille–Marseille $979$ km, Lille–Toulouse $905$ km, Bordeaux–Lille $786$ km, Marseille–Paris $769$ km. Quelles sont les deux villes les plus éloignées ?",
+    "q": "Distances : B–D $979$ km, B–F $905$ km, A–B $786$ km, D–E $769$ km. Quelles sont les deux villes les plus éloignées ?",
     "choix": [
-     "Lille et Marseille",
-     "Lille et Toulouse",
-     "Bordeaux et Lille",
-     "Marseille et Paris"
+     "B et D",
+     "B et F",
+     "A et B",
+     "D et E"
     ],
     "bonne": 0,
     "expl": "La plus grande distance est $979$ km.",
@@ -666,7 +673,7 @@
     "src": "Cahier Sésamath 6e, D1 série 2 ex. 5 c"
    },
    {
-    "q": "Jours de pluie par an : Paris $136$, Lyon $146$, Marseille $72$, Bordeaux $205$, Toulouse $124$, Cherbourg $158$, Besançon $159$, Le Havre $159$, Saint-Étienne $117$, Brest $189$. Combien de ces villes ont moins de $150$ jours de pluie ?",
+    "q": "Jours de pluie par an : ville A $136$, ville B $146$, ville C $72$, ville D $205$, ville E $124$, ville F $158$, ville G $159$, ville H $159$, ville I $117$, ville J $189$. Combien de ces villes ont moins de $150$ jours de pluie ?",
     "choix": [
      "$5$",
      "$4$",
@@ -674,31 +681,31 @@
      "$10$"
     ],
     "bonne": 0,
-    "expl": "Paris, Lyon, Marseille, Toulouse et Saint-Étienne : $5$ villes. Il faut parcourir toutes les valeurs.",
+    "expl": "Les villes A, B, C, E et I : $5$ villes. Il faut parcourir toutes les valeurs.",
     "src": "Cahier Sésamath 6e, D1 série 2 ex. 11 b"
    },
    {
-    "q": "Pluie par an — Paris : $481$ mm et $136$ jours ; Marseille : $547$ mm et $72$ jours ; Toulouse : $642$ mm et $124$ jours. Est-ce dans la ville où il tombe le moins de pluie qu’il y a le moins de jours de pluie ?",
+    "q": "Pluie par an — ville A : $481$ mm et $136$ jours ; ville C : $547$ mm et $72$ jours ; ville E : $642$ mm et $124$ jours. Est-ce dans la ville où il tombe le moins de pluie qu’il y a le moins de jours de pluie ?",
     "choix": [
-     "Non : le moins de pluie est à Paris, le moins de jours à Marseille",
-     "Oui, c’est à Paris",
-     "Oui, c’est à Marseille",
-     "Non : c’est à Toulouse dans les deux cas"
+     "Non : le moins de pluie est dans la ville A, le moins de jours dans la ville C",
+     "Oui, c’est la ville A",
+     "Oui, c’est la ville C",
+     "Non : c’est la ville E dans les deux cas"
     ],
     "bonne": 0,
-    "expl": "Paris a la plus petite quantité ($481$ mm), Marseille le moins de jours ($72$) : ce n’est pas la même ville.",
+    "expl": "La ville A a la plus petite quantité ($481$ mm), la ville C le moins de jours ($72$) : ce n’est pas la même ville.",
     "src": "Cahier Sésamath 6e, D1 série 2 ex. 11 d"
    },
    {
-    "q": "Saint-Étienne : altitude $550$ m, $741$ mm de pluie par an. Brest : altitude $56$ m, $960$ mm. Peut-on dire que plus une ville est haute, plus il y pleut ?",
+    "q": "Ville I : altitude $550$ m, $741$ mm de pluie par an. Ville J : altitude $56$ m, $960$ mm. Peut-on dire que plus une ville est haute, plus il y pleut ?",
     "choix": [
-     "Non : Saint-Étienne est plus haute mais il y pleut moins qu’à Brest",
+     "Non : la ville I est plus haute mais il y pleut moins que dans la ville J",
      "Oui, toujours",
      "Oui, car $550>56$",
-     "Non, car il pleut plus à Saint-Étienne"
+     "Non, car il pleut plus dans la ville I"
     ],
     "bonne": 0,
-    "expl": "Un seul contre-exemple suffit : Saint-Étienne est plus haute que Brest et reçoit moins de pluie.",
+    "expl": "Un seul contre-exemple suffit : la ville I est plus haute que la ville J et reçoit moins de pluie.",
     "src": "Cahier Sésamath 6e, D1 série 2 ex. 11 e"
    },
    {
@@ -786,15 +793,15 @@
     "src": "Pi 6e D1, cours 3.2 ; Cahier Sésamath 6e, D1 série 1 ex. 4 c"
    },
    {
-    "q": "Essais marqués : pays de Galles $13$, Angleterre $13$, Irlande $19$, France $13$, Italie $9$, Écosse $12$. Le pays de Galles est arrivé dernier du tournoi. Que peut-on remarquer ?",
+    "q": "Essais marqués par les six équipes d’un tournoi de rugby : équipe A $13$, B $13$, C $19$, D $13$, E $9$, F $12$. L’équipe A est arrivée dernière du tournoi. Que peut-on remarquer ?",
     "choix": [
      "Le classement ne dépend pas seulement du nombre d’essais",
-     "Le pays de Galles a marqué le moins d’essais",
+     "L’équipe A a marqué le moins d’essais",
      "Le tableau est faux",
-     "L’Italie a gagné le tournoi"
+     "L’équipe E a gagné le tournoi"
     ],
     "bonne": 0,
-    "expl": "Le pays de Galles a marqué autant d’essais que l’Angleterre et la France, et plus que l’Italie et l’Écosse.",
+    "expl": "L’équipe A a marqué autant d’essais que les équipes B et D, et plus que les équipes E et F.",
     "src": "Cahier Sésamath 6e, D1 série 1 ex. 1 d"
    },
    {
