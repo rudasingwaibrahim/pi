@@ -175,12 +175,12 @@
   function nomBloc(b) {
     if (b.titre) return b.titre;
     if (b.type === 'geogebra') return /^S/.test(b.perspective || '') ? 'Tableur de GeoGebra' : 'GeoGebra';
-    return { python: 'Python', numworks: 'Calculatrice NumWorks', scratch: 'Scratch', pyimage: 'Python sur une image', lutin: 'Scratch simulé', tableur: 'Tableur' }[b.type] || 'Outil de l\'activité';
+    return { python: 'Python', numworks: 'Calculatrice NumWorks', scratch: 'Scratch', pyimage: 'Python sur une image', lutin: 'Scratch simulé', tableur: 'Tableur', calculatrice: 'Calculatrice' }[b.type] || 'Outil de l\'activité';
   }
   /* ce qu'il faut de l'outil pour la vue du professeur (pas les données volumineuses) */
   function resumeBloc(b) {
     var r = { type: b.type, titre: nomBloc(b) };
-    ["app", "perspective", "code", "url", "cellules", "colonnes", "lignes"].forEach(function (k) { if (b[k] != null) r[k] = b[k]; });
+    ["app", "perspective", "code", "url", "cellules", "colonnes", "lignes", "graphique", "trigo"].forEach(function (k) { if (b[k] != null) r[k] = b[k]; });
     return r;
   }
 

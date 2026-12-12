@@ -104,7 +104,7 @@
     return { arbre: racine, defs: defs, erreurs: erreurs, vars: nomsVars };
 
     /* expressions */
-    function exprTexte(s, L) { s = s.trim(); if (/^".*"$/.test(s) || /^«.*»$/.test(s)) return { k: 'str', v: s.slice(1, -1).trim() }; return exprOuTexte(s, L); }
+    function exprTexte(s, L) { s = s.trim(); if (/^"\s*(…|\.\.\.)+\s*"$/.test(s)) throw new Erreur(L, 'complète les pointillés : « ' + s + ' ».'); if (/^".*"$/.test(s)) return { k: 'str', v: s.slice(1, -1) }; if (/^«.*»$/.test(s)) return { k: 'str', v: s.slice(1, -1).trim() }; return exprOuTexte(s, L); }
     function exprOuTexte(s, L) {
       try { return expr(s, L); }
       catch (e) { if (/\.\.\.|…/.test(s)) throw e; return { k: 'str', v: s }; }
@@ -335,7 +335,13 @@
 
   Lutin.prototype.go = function () {
     var self = this;
-    if (this.enCours) { this.stop(); }
+    /* un script encore en cours est d'abord arrêté : le nouveau ne démarre qu'une fois l'ancien sorti de sa boucle
+       (sinon les deux exécutions modifieraient en même temps les variables et le dessin) */
+    if (this.enCours || this.promesse) {
+      if (this.enCours) this.stop();
+      var p0 = this.promesse; this.promesse = null;
+      if (p0) { p0.then(function () { self.go(); }, function () { self.go(); }); return; }
+    }
     var r = this.afficher();
     if (r.erreurs.length) { this.dire('Ligne ' + r.erreurs[0].ligne + ' : ' + r.erreurs[0].message, 'err'); return; }
     this.codeJoue = this.ta.value;
@@ -346,7 +352,9 @@
     this.sec.classList.add('is-running');
     this.dire('Le lutin exécute ton script…', 'wait');
     var principal = r.arbre.corps.filter(function (n) { return n.type !== 'definir'; });
-    this.bloc(principal, 0).then(function () {
+    var pr = this.promesse = this.bloc(principal, 0);
+    pr.then(function () { if (self.promesse === pr) self.promesse = null; }, function () { if (self.promesse === pr) self.promesse = null; });
+    pr.then(function () {
       if (jeton !== self.jeton) return;
       self.fin(self.arret ? 'Script arrêté.' : 'Script terminé.', self.arret ? '' : 'ok');
     }).catch(function (e) {
@@ -455,9 +463,10 @@
       var inp = f.querySelector('input'), lab = f.querySelector('label');
       lab.textContent = q || 'Ta réponse'; inp.value = ''; f.hidden = false; inp.focus();
       self.dire('Le lutin attend ta réponse sous la scène.', 'wait');
-      function sub(e) { e.preventDefault(); f.removeEventListener('submit', sub); f.hidden = true; self.dire('Le lutin exécute ton script…', 'wait'); ok(inp.value); }
+      var t = null;
+      function sub(e) { e.preventDefault(); clearInterval(t); f.removeEventListener('submit', sub); f.hidden = true; self.dire('Le lutin exécute ton script…', 'wait'); ok(inp.value); }
       f.addEventListener('submit', sub);
-      var j = self.jeton, t = setInterval(function () { if (self.jeton !== j || self.arret) { clearInterval(t); f.removeEventListener('submit', sub); f.hidden = true; ko(0); } }, 200);
+      var j = self.jeton; t = setInterval(function () { if (self.jeton !== j || self.arret) { clearInterval(t); f.removeEventListener('submit', sub); f.hidden = true; ko(0); } }, 200);
     });
   };
 

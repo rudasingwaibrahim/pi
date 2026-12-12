@@ -792,3 +792,46 @@ html[data-theme="dark"] .pi-carnet .atl { --tk-k: #ff9ecf; --tk-s: #a5e3a1; --tk
   .pi-lutin .lu-droite { order: 4; } .pi-lutin .lu-vue { order: 5; margin: 0; }
 }
 .pi-tab input.tb-saisie { border: 0; border-radius: 0; background: transparent; box-shadow: none; max-width: none; }
+/* figures des consignes (quadrillages SVG) */
+.pi-carnet svg.pi-fig { max-width: 100%; height: auto; vertical-align: middle; background: #fff; border-radius: 6px; padding: 2px; }
+/* tableur-grapheur */
+.pi-tab .tb-g { margin-top: var(--s-e4); padding: 10px 14px 14px; border: 2px dashed color-mix(in srgb, var(--pi-trait) 45%, transparent); border-radius: var(--s-r2); }
+.pi-tab .tb-g > summary { cursor: pointer; font: 700 1rem/1.3 var(--s-titre); min-height: 40px; display: flex; align-items: center; }
+.pi-tab .tb-g-champs { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); margin-top: 6px; }
+@media (min-width: 760px) { .pi-tab .tb-g-champs { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.3fr); align-items: end; } }
+.pi-tab .tb-g-champs label { display: grid; gap: 4px; font-weight: 700; font-size: .93rem; }
+.pi-tab .tb-g-champs select, .pi-tab .tb-g-champs input { min-height: 44px; font: 16px var(--s-police); padding: 6px 10px; border: 2px solid var(--pi-encre-2); border-radius: 10px; background: var(--pi-carte); color: var(--pi-encre); max-width: 100%; }
+.pi-tab .tb-g-sortie { margin-top: var(--s-e3); border: 2px solid var(--pi-trait); border-radius: var(--s-r2); overflow: hidden; background: #fff; }
+.pi-tab .tb-g-sortie svg, .pi-lu-tableur svg { display: block; width: 100%; height: auto; }
+.pi-tab .tb-g-sortie .tb-etat { margin: 10px; }
+/* calculatrice du carnet */
+.pi-calc .calc-corps { display: grid; gap: var(--s-e3); grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+@media (min-width: 900px) { .pi-calc .calc-corps { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-width: none; align-items: start; } }
+.pi-calc .calc-ecran { position: relative; padding: 20px 12px 10px; border: 2px solid var(--pi-trait); border-radius: var(--s-r2); background: #eef5ec; color: #1d1b3a; box-shadow: inset 0 2px 0 rgba(0,0,0,.06); color-scheme: light; }
+html[data-theme="dark"] .pi-calc .calc-ecran { background: #dfeadc; }
+.pi-calc .calc-hist { list-style: none; margin: 0 0 6px; padding: 0; max-height: 11em; overflow: auto; font: 15px/1.5 var(--s-mono); }
+.pi-calc .calc-hist li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; padding: 2px 0; border-bottom: 1px dashed rgba(29,27,58,.15); }
+.pi-calc .calc-h-e { overflow-wrap: anywhere; }
+.pi-calc .calc-h-r { margin-left: auto; border: 0; background: none; color: #1d1b3a; font: 700 15px/1.5 var(--s-mono); cursor: pointer; padding: 0 2px; border-radius: 4px; }
+.pi-calc .calc-h-r:hover { background: rgba(29,27,58,.08); }
+.pi-calc .calc-h-r:focus-visible { outline: 3px solid var(--pi-rose-texte); }
+.pi-calc .calc-h-vide { color: #3d3a5c; font: italic 14px/1.4 var(--s-police); border: 0; }
+.pi-calc input.calc-saisie { width: 100%; box-sizing: border-box; min-height: 46px; padding: 6px 10px; font: 20px/1.3 var(--s-mono); color: #1d1b3a; background: #fff; border: 2px solid #5b5878; border-radius: 10px; max-width: none; }
+.pi-calc input.calc-saisie:focus { outline: none; border-color: var(--s-niv); box-shadow: var(--ring); }
+.pi-calc .calc-res { margin: 6px 0 0; min-height: 1.6em; text-align: right; font: 700 20px/1.3 var(--s-mono); overflow-wrap: anywhere; }
+.pi-calc .calc-res--err { color: #b3261e; font: 700 15px/1.4 var(--s-police); text-align: left; }
+.pi-calc .calc-mode { position: absolute; top: 6px; right: 10px; margin: 0; font: 700 11px/1 var(--s-mono); color: #3d3a5c; }
+.pi-calc .calc-clavier { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.pi-calc .calc-k { min-height: 46px; border: 2px solid var(--pi-trait); border-radius: 12px; background: var(--pi-carte); color: var(--pi-encre); font: 700 1.15rem/1 var(--s-titre); cursor: pointer; box-shadow: 2px 2px 0 var(--pi-trait); }
+.pi-calc .calc-k:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--pi-trait); }
+.pi-calc .calc-k:focus-visible { outline: 3px solid var(--pi-rose-texte); outline-offset: 2px; }
+.pi-calc .calc-k--f { background: var(--pi-teinte); font-size: 1rem; }
+.pi-calc .calc-k--op { background: color-mix(in srgb, var(--s-niv) 16%, var(--pi-carte)); }
+.pi-calc .calc-k--del { background: #fde2e2; color: #5c1410; }
+.pi-calc .calc-k--exe { background: var(--s-or-plein); color: #1d1b3a; }
+.pi-calc .calc-trig { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+html[data-theme="dark"] .pi-calc .calc-k { box-shadow: 2px 2px 0 #0a0818; }
+.pi-calc .calc-k--2 { grid-column: span 2; }
+/* graphique lisible sur téléphone : largeur minimale, défilement horizontal dans son cadre */
+.pi-tab .tb-g-sortie { overflow-x: auto; }
+.pi-tab .tb-g-sortie .tb-svg { min-width: 520px; }

@@ -8,10 +8,11 @@
   Données : _data/carnets.yml, clé « <niveau court>-<chapitre> » (ex. 3e-e1) → classe, chapitre, url (page du chapitre),
     activites [{ n, titre, duree, outils, source, fiche {titre, url}, outil_apres, consigne (HTML), blocs [ … ] }].
   Blocs (champ « type ») :
-    lutin    : code (script de départ, une ligne par bloc Scratch), titre, aide, palette (false pour la masquer) — Scratch simulé (assets/carnet/pi-lutin.js) ;
-    tableur  : cellules { A1: …, B2: "=…" }, colonnes, lignes, titre, aide — tableur de Pi (assets/carnet/pi-tableur.js) ;
+    lutin    : code (script de départ, une ligne par bloc Scratch), titre, aide, palette (false pour la masquer ; « base » : sans variables, conditions, « définir » ni « ajouter … à x », pour la 6e) — Scratch simulé (assets/carnet/pi-lutin.js) ;
+    tableur  : cellules { A1: …, B2: "=…" }, colonnes, lignes, graphique (true : outil graphique), titre, aide — tableur de Pi (assets/carnet/pi-tableur.js) ;
     geogebra : app, perspective, commandes, fenetre, commandes_aide, aide — appliquette officielle de geogebra.org (moteur de Sigma) ;
     scratch  : url (projet Scratch ; par défaut l'éditeur vierge), aide — le vrai Scratch, dans un nouvel onglet ;
+    calculatrice : trigo (true : sin, cos, tan et réciproques, en degrés), simple (true : sans √ ni xⁿ, pour la 6e), titre, aide — calculatrice du carnet (assets/carnet/pi-calculatrice.js), historique joint au travail ;
     numworks : aide — émulateur officiel de la calculatrice NumWorks, dans un nouvel onglet.
   Découpage de la consigne en questions et place de l'outil : voir assets/carnet/pi-carnet.js (<b>1.</b>, <b>2.</b>… ; outil_apres).
   Sans JavaScript : l'énoncé reste lisible (consigne, puis outils).
@@ -75,15 +76,25 @@
           <button class="lu-p lu-p--mvt" type="button" data-lu-ins="tourner ↺ de 15 degrés">tourner ↺ de 15 degrés</button>
           <button class="lu-p lu-p--mvt" type="button" data-lu-ins="s'orienter à 90">s’orienter à 90</button>
           <button class="lu-p lu-p--mvt" type="button" data-lu-ins="aller à x: 0 y: 0">aller à x: 0 y: 0</button>
+          {%- unless b.palette == "base" %}
           <button class="lu-p lu-p--mvt" type="button" data-lu-ins="ajouter 10 à x">ajouter 10 à x</button>
+          {%- endunless %}
           <button class="lu-p lu-p--sty" type="button" data-lu-ins="stylo en position d'écriture">stylo en position d’écriture</button>
           <button class="lu-p lu-p--sty" type="button" data-lu-ins="relever le stylo">relever le stylo</button>
           <button class="lu-p lu-p--ctl" type="button" data-lu-ins="répéter 10 fois|avancer de 10 pas|fin">répéter 10 fois … fin</button>
+          {%- unless b.palette == "base" %}
           <button class="lu-p lu-p--ctl" type="button" data-lu-ins="si réponse > 0 alors|dire &quot;positif&quot;|fin">si … alors … fin</button>
+          {%- endunless %}
+          {%- unless b.palette == "base" %}
           <button class="lu-p lu-p--vars" type="button" data-lu-ins="mettre compteur à 0">mettre compteur à 0</button>
+          {%- endunless %}
+          {%- unless b.palette == "base" %}
           <button class="lu-p lu-p--vars" type="button" data-lu-ins="ajouter 1 à compteur">ajouter 1 à compteur</button>
+          {%- endunless %}
           <button class="lu-p lu-p--app" type="button" data-lu-ins="dire &quot;Bonjour&quot;">dire Bonjour</button>
+          {%- unless b.palette == "base" %}
           <button class="lu-p lu-p--perso" type="button" data-lu-ins="définir Mon bloc|avancer de 10 pas|fin">définir Mon bloc … fin</button>
+          {%- endunless %}
         </div>
         {%- endunless %}
         <label class="ael-lbl" for="{{ _id }}-code">Ton script <small>(un bloc par ligne ; « fin » ferme une boucle ou un bloc ; Tab ajoute un retrait : Échap puis Tab pour sortir du script)</small></label>
@@ -133,6 +144,18 @@
       <button class="btn btn--ghost btn--sm" type="button" data-tb-act="reset"><span aria-hidden="true">↺</span> Feuille de départ</button>
     </div>
     <p class="tb-etat" data-tb-etat role="status" aria-live="polite"></p>
+    {%- if b.graphique %}
+    <details class="tb-g" data-tb-graphe open>
+      <summary>Graphique (tableur-grapheur)</summary>
+      <div class="tb-g-champs">
+        <label>Type <select data-tb-g-type><option value="barres">Diagramme en barres</option><option value="courbe">Graphique cartésien (courbe)</option><option value="points">Nuage de points</option></select></label>
+        <label>Abscisses ou étiquettes <input type="text" data-tb-g-x placeholder="ex. B1:H1" spellcheck="false" autocapitalize="characters"></label>
+        <label>Ordonnées <small>(une plage par série, séparées par ;)</small> <input type="text" data-tb-g-y placeholder="ex. B2:H2 ; B3:H3" spellcheck="false" autocapitalize="characters"></label>
+      </div>
+      <div class="ael-btns"><button class="btn btn--sm" type="button" data-tb-act="graphe">Tracer le graphique</button><button class="btn btn--ghost btn--sm" type="button" data-tb-act="sansGraphe">Effacer le graphique</button></div>
+      <div class="tb-g-sortie" data-tb-g-sortie hidden></div>
+    </details>
+    {%- endif %}
     <details class="ael-details">
       <summary>Mode d’emploi et formules connues</summary>
       <p>Touche une cellule, puis écris dans la barre du haut et valide avec <kbd>Entrée</kbd> ou ✓. Au clavier : flèches pour se déplacer, <kbd>Entrée</kbd> pour modifier, <kbd>Suppr</kbd> pour effacer. Une formule commence par <code>=</code> ; les arguments sont séparés par <code>;</code> ; la virgule est le séparateur décimal.</p>
@@ -170,6 +193,35 @@
     {%- endif %}
     <script type="application/json">{{ b | jsonify | replace: "</", "<\/" }}</script>
   </section>
+  {%- elsif b.type == "calculatrice" %}
+  <section data-ael-bloc="{{ forloop.index0 }}" class="ael-bloc pi-calc" data-calc aria-labelledby="{{ _id }}-t">
+    <h2 class="ael-h" id="{{ _id }}-t"><span class="ael-ico" aria-hidden="true">▤</span>{{ b.titre | default: "Calculatrice" }}</h2>
+    {%- if b.aide %}<div class="ael-aide">{{ b.aide }}</div>{% endif %}
+    <div class="calc-corps">
+      <div class="calc-ecran">
+        <ol class="calc-hist" data-calc-hist aria-label="Historique des calculs"></ol>
+        <label class="pi-sr" for="{{ _id }}-calc">Calcul à effectuer</label>
+        <input class="calc-saisie" id="{{ _id }}-calc" data-calc-saisie type="text" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" enterkeyhint="done" placeholder="Écris ou tape ton calcul">
+        <p class="calc-res" data-calc-res role="status" aria-live="polite"></p>
+        <p class="calc-mode" aria-hidden="true">{% if b.trigo %}DEG{% endif %}</p>
+      </div>
+      <div class="calc-clavier" role="group" aria-label="Clavier de la calculatrice">
+        {%- if b.trigo %}
+        <div class="calc-trig"><button type="button" class="calc-k calc-k--f" data-calc-k="sin(">sin</button><button type="button" class="calc-k calc-k--f" data-calc-k="cos(">cos</button><button type="button" class="calc-k calc-k--f" data-calc-k="tan(">tan</button><button type="button" class="calc-k calc-k--f" data-calc-k="sin⁻¹(">sin⁻¹</button><button type="button" class="calc-k calc-k--f" data-calc-k="cos⁻¹(">cos⁻¹</button><button type="button" class="calc-k calc-k--f" data-calc-k="tan⁻¹(">tan⁻¹</button></div>
+        {%- endif %}
+        {%- if b.simple %}<button type="button" class="calc-k calc-k--f calc-k--2" data-calc-k="²" aria-label="au carré">x²</button><button type="button" class="calc-k calc-k--f" data-calc-k="π">π</button><button type="button" class="calc-k calc-k--f calc-k--2" data-calc-k="rép" aria-label="résultat précédent">rép</button>{%- else %}<button type="button" class="calc-k calc-k--f" data-calc-k="√(" aria-label="racine carrée">√</button><button type="button" class="calc-k calc-k--f" data-calc-k="²" aria-label="au carré">x²</button><button type="button" class="calc-k calc-k--f" data-calc-k="^" aria-label="puissance">xⁿ</button><button type="button" class="calc-k calc-k--f" data-calc-k="π">π</button><button type="button" class="calc-k calc-k--f" data-calc-k="rép" aria-label="résultat précédent">rép</button>{%- endif %}
+        <button type="button" class="calc-k" data-calc-k="7">7</button><button type="button" class="calc-k" data-calc-k="8">8</button><button type="button" class="calc-k" data-calc-k="9">9</button><button type="button" class="calc-k calc-k--f" data-calc-k="(">(</button><button type="button" class="calc-k calc-k--f" data-calc-k=")">)</button>
+        <button type="button" class="calc-k" data-calc-k="4">4</button><button type="button" class="calc-k" data-calc-k="5">5</button><button type="button" class="calc-k" data-calc-k="6">6</button><button type="button" class="calc-k calc-k--op" data-calc-k="×" aria-label="multiplié par">×</button><button type="button" class="calc-k calc-k--op" data-calc-k="÷" aria-label="divisé par">÷</button>
+        <button type="button" class="calc-k" data-calc-k="1">1</button><button type="button" class="calc-k" data-calc-k="2">2</button><button type="button" class="calc-k" data-calc-k="3">3</button><button type="button" class="calc-k calc-k--op" data-calc-k="+" aria-label="plus">+</button><button type="button" class="calc-k calc-k--op" data-calc-k="−" aria-label="moins">−</button>
+        <button type="button" class="calc-k" data-calc-k="0">0</button><button type="button" class="calc-k" data-calc-k="," aria-label="virgule">,</button><button type="button" class="calc-k calc-k--del" data-calc-k="DEL" aria-label="Effacer le dernier caractère">⌫</button><button type="button" class="calc-k calc-k--del" data-calc-k="AC" aria-label="Tout effacer">AC</button><button type="button" class="calc-k calc-k--exe" data-calc-k="EXE" aria-label="Calculer">=</button>
+      </div>
+    </div>
+    <div class="ael-btns ael-btns--fin">
+      <button class="btn btn--ghost btn--sm" type="button" data-calc-vider>Effacer l’historique</button>
+    </div>
+    <p class="ael-note">Calculatrice du carnet : priorités, parenthèses{% unless b.simple %}, puissances, √{% endunless %}, π{% if b.trigo %}, trigonométrie en degrés{% endif %}. Ta calculatrice du collège convient aussi ; tu peux aussi <a href="https://www.numworks.com/fr/emulateur/graphique/" target="_blank" rel="noopener">ouvrir l’émulateur NumWorks<span class="sr-only"> (nouvel onglet)</span></a>.</p>
+    <textarea data-pi-code hidden aria-hidden="true" tabindex="-1"></textarea>
+  </section>
   {%- elsif b.type == "numworks" %}
   <section data-ael-bloc="{{ forloop.index0 }}" class="ael-bloc ael-nw" aria-labelledby="{{ _id }}-t">
     <h2 class="ael-h" id="{{ _id }}-t"><span class="ael-ico" aria-hidden="true">▤</span>{{ b.titre | default: "Calculatrice NumWorks" }}</h2>
@@ -190,18 +242,21 @@
   <p class="ael-note ael-vie">Sans compte et sans inscription : {% if _types contains "geogebra" %}GeoGebra est fourni par geogebra.org ; le reste{% else %}l’outil{% endif %} fonctionne sur ton appareil et ton travail y reste enregistré. Rien n’est envoyé, sauf si tu choisis toi-même « Envoyer au professeur ».<span data-carnet-sans> Rédige tes réponses sur ta feuille, comme en classe.</span></p>
 </div>
 {%- comment -%} Ordre des scripts (tous « defer », exécutés dans cet ordre) : le moteur du carnet (pi-atelier.js) et pi-carnet.js
-  placent les outils dans le carnet AVANT que les outils (GeoGebra, Scratch simulé, tableur) ne démarrent. {%- endcomment %}
-<link rel="stylesheet" href="/assets/carnet/pi-carnet.css?v=1">
-<script src="/assets/carnet/pi-atelier.js?v=1" defer></script>
-<script src="/assets/carnet/pi-carnet.js?v=1" defer></script>
+  placent les outils dans le carnet AVANT que les outils (GeoGebra, Scratch simulé, tableur, calculatrice) ne démarrent. {%- endcomment %}
+<link rel="stylesheet" href="/assets/carnet/pi-carnet.css?v=3">
+<script src="/assets/carnet/pi-atelier.js?v=3" defer></script>
+<script src="/assets/carnet/pi-carnet.js?v=2" defer></script>
 {%- if _types contains "geogebra" %}
-<script src="/assets/carnet/pi-en-ligne.js?v=1" defer></script>
+<script src="/assets/carnet/pi-en-ligne.js?v=2" defer></script>
 {%- endif %}
 {%- if _types contains "lutin" %}
-<script src="/assets/carnet/pi-lutin.js?v=1" defer></script>
+<script src="/assets/carnet/pi-lutin.js?v=3" defer></script>
+{%- endif %}
+{%- if _types contains "calculatrice" %}
+<script src="/assets/carnet/pi-calculatrice.js?v=2" defer></script>
 {%- endif %}
 {%- if _types contains "tableur" %}
-<script src="/assets/carnet/pi-tableur.js?v=1" defer></script>
+<script src="/assets/carnet/pi-tableur.js?v=4" defer></script>
 {%- endif %}
 {%- else %}
 <p class="pi-cadre">Ce carnet est en préparation.</p>

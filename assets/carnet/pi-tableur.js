@@ -6,7 +6,9 @@
    - fonctions : SOMME, MOYENNE, MEDIANE, MIN, MAX, NB, NBVAL, NB.SI, ARRONDI, ENT, ABS, RACINE, PUISSANCE, MOD,
      SI, ET, OU, NON, PI, ALEA, ALEA.ENTRE.BORNES (accents et minuscules acceptés : médiane, moyenne…) ;
    - recopie d'une formule vers le bas ou vers la droite (références relatives décalées, $ bloque) ;
-   - erreurs affichées comme dans un tableur : #DIV/0!, #NOM?, #REF!, #VALEUR!, #CIRC! (référence circulaire).
+   - erreurs affichées comme dans un tableur : #DIV/0!, #NOM?, #REF!, #VALEUR!, #CIRC! (référence circulaire) ;
+   - graphique (tableur-grapheur) : diagramme en barres, graphique cartésien (courbe) ou nuage de points, à partir d'une plage
+     d'abscisses (ou d'étiquettes) et d'une ou plusieurs plages d'ordonnées ; gardé avec la feuille (clé « _graphe »).
    Feuille de départ : champ « cellules » du bloc ({ "A1": "mois", "B2": "60457", … }), « colonnes » et « lignes ».
    État : la feuille entière (JSON { ref: contenu }) dans le champ [data-pi-code], enregistrée par le carnet.
    Rien n'est envoyé : tout se calcule sur l'appareil.
@@ -187,7 +189,11 @@
     }
     throw new Err('#NOM?');
   };
-  function calculer(cellules) { var F = new Feuille(cellules), out = {}; Object.keys(cellules || {}).forEach(function (r) { out[r] = F.val(r); }); return out; }
+  /* valeurs affichées à l'élève, par feuille (clé : contenu de la feuille) : le fichier rendu reprend exactement
+     les tirages ALEA que l'élève a vus, au lieu de les refaire */
+  var VUES = {};
+  function cleFeuille(c) { return JSON.stringify(Object.keys(c || {}).filter(function (k) { return lireRef(k); }).sort().map(function (k) { return [k, String(c[k])]; })); }
+  function calculer(cellules) { var F = new Feuille(cellules), out = {}; Object.keys(cellules || {}).forEach(function (r) { if (lireRef(r)) out[r] = F.val(r); }); return out; }
 
   function fmt(v) {
     if (v == null) return '';
@@ -216,6 +222,79 @@
     });
   }
 
+  /* ── Graphique (SVG) ──────────────────────────────────────────────── */
+  var COUL = ['#c2264a', '#1f6fd6', '#08795a', '#9a5b00', '#6b3fd1'];
+  function cellulesPlage(p) {
+    var m = /^\s*\$?([A-Za-z]{1,2})\$?(\d{1,4})\s*:\s*\$?([A-Za-z]{1,2})\$?(\d{1,4})\s*$/.exec(p || '');
+    if (!m) return null;
+    var a = { c: colDe(m[1].toUpperCase()), l: +m[2] - 1 }, b = { c: colDe(m[3].toUpperCase()), l: +m[4] - 1 }, out = [];
+    if (a.l === b.l) for (var c = Math.min(a.c, b.c); c <= Math.max(a.c, b.c); c++) out.push(ref(c, a.l));
+    else if (a.c === b.c) for (var l = Math.min(a.l, b.l); l <= Math.max(a.l, b.l); l++) out.push(ref(a.c, l));
+    else return null;
+    return { refs: out, ligne: a.l === b.l, debut: a.l === b.l ? { c: Math.min(a.c, b.c), l: a.l } : { c: a.c, l: Math.min(a.l, b.l) } };
+  }
+  function graduations(min, max) {
+    if (min === max) { min -= 1; max += 1; }
+    var brut = (max - min) / 6, p = Math.pow(10, Math.floor(Math.log10(brut))), pas = [1, 2, 2.5, 5, 10].map(function (k) { return k * p; }).filter(function (x) { return x >= brut; })[0];
+    var a = Math.floor(min / pas) * pas, b = Math.ceil(max / pas) * pas, t = [];
+    for (var v = a; v <= b + pas / 2; v += pas) t.push(Math.round(v * 1e9) / 1e9);
+    return t;
+  }
+  /* g : { type: barres | courbe | points, x: "B1:H1", y: "B2:H2 ; B3:H3" } ; renvoie le SVG ou un message d'erreur */
+  function grapheSVG(cells, g) {
+    if (!g || !g.y) return { err: 'Indique au moins une plage d\'ordonnées, par exemple B2:H2.' };
+    var F = new Feuille(cells), vu = VUES[cleFeuille(cells)]; if (vu) F.memo = Object.assign({}, vu);
+    var X = g.x ? cellulesPlage(g.x) : null;
+    if (g.x && !X) return { err: 'Plage des abscisses incorrecte : écris par exemple B1:H1 (une ligne ou une colonne).' };
+    var series = [];
+    String(g.y).split(/[;]/).forEach(function (p) {
+      if (!p.trim()) return;
+      var Y = cellulesPlage(p); if (!Y) { series.err = 'Plage d\'ordonnées incorrecte : « ' + p.trim() + ' ».'; return; }
+      var nomRef = Y.ligne ? (Y.debut.c > 0 ? ref(Y.debut.c - 1, Y.debut.l) : null) : (Y.debut.l > 0 ? ref(Y.debut.c, Y.debut.l - 1) : null);
+      var nom = nomRef ? fmt(F.val(nomRef)) : '';
+      series.push({ nom: nom || p.trim().toUpperCase(), v: Y.refs.map(function (r) { var v = F.val(r); return typeof v === 'number' ? v : null; }) });
+    });
+    if (series.err) return { err: series.err };
+    if (!series.length) return { err: 'Indique au moins une plage d\'ordonnées.' };
+    var n = Math.max.apply(null, series.map(function (s) { return s.v.length; }));
+    var xs = X ? X.refs.map(function (r) { return F.val(r); }) : [];
+    var type = g.type || 'barres', numX = type !== 'barres' && xs.length && xs.every(function (v) { return typeof v === 'number'; });
+    var tous = []; series.forEach(function (s) { s.v.forEach(function (v) { if (v != null) tous.push(v); }); });
+    if (!tous.length) return { err: 'Les cellules des ordonnées ne contiennent aucun nombre.' };
+    var ymin = Math.min.apply(null, tous), ymax = Math.max.apply(null, tous);
+    if (type === 'barres') { ymin = Math.min(0, ymin); ymax = Math.max(0, ymax); }
+    var ty = graduations(ymin, ymax); ymin = ty[0]; ymax = ty[ty.length - 1];
+    var W = 640, H = 380, g0 = 58, d0 = 16, h0 = 20, b0 = 70, pw = W - g0 - d0, ph = H - h0 - b0;
+    var sy = function (v) { return h0 + ph - (v - ymin) / (ymax - ymin) * ph; };
+    var tx = numX ? graduations(Math.min.apply(null, xs), Math.max.apply(null, xs)) : null;
+    var sx = numX ? function (v) { return g0 + (v - tx[0]) / (tx[tx.length - 1] - tx[0]) * pw; } : function (i) { return g0 + (i + .5) * pw / n; };
+    var h = ['<svg class="tb-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Graphique de la feuille de calcul" xmlns="http://www.w3.org/2000/svg" font-family="Nunito, system-ui, sans-serif" font-size="14">',
+      '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#fff"/>'];
+    ty.forEach(function (v) { var y = sy(v).toFixed(1); h.push('<line x1="' + g0 + '" x2="' + (W - d0) + '" y1="' + y + '" y2="' + y + '" stroke="#e3def0"/><text x="' + (g0 - 6) + '" y="' + y + '" dy="4" text-anchor="end" fill="#3d3a5c">' + esc(fmt(v)) + '</text>'); });
+    if (numX) tx.forEach(function (v) { var x = sx(v).toFixed(1); h.push('<line x1="' + x + '" x2="' + x + '" y1="' + h0 + '" y2="' + (h0 + ph) + '" stroke="#f0ecf8"/><text x="' + x + '" y="' + (h0 + ph + 18) + '" text-anchor="middle" fill="#3d3a5c">' + esc(fmt(v)) + '</text>'); });
+    else for (var i = 0; i < n; i++) h.push('<text x="' + sx(i).toFixed(1) + '" y="' + (h0 + ph + 18) + '" text-anchor="middle" fill="#3d3a5c">' + esc(xs[i] != null ? fmt(xs[i]) : String(i + 1)) + '</text>');
+    /* titre de l'axe des abscisses : la cellule à gauche (plage en ligne) ou au-dessus (plage en colonne) de la plage X */
+    if (X) { var tr = X.ligne ? (X.debut.c > 0 ? ref(X.debut.c - 1, X.debut.l) : null) : (X.debut.l > 0 ? ref(X.debut.c, X.debut.l - 1) : null), tt = tr ? fmt(F.val(tr)) : '';
+      if (tt) h.push('<text x="' + (W - d0) + '" y="' + (h0 + ph + 38) + '" text-anchor="end" fill="#1d1b3a" font-weight="700">' + esc(String(tt).slice(0, 40)) + '</text>'); }
+    var y0 = sy(Math.max(ymin, Math.min(0, ymax)));
+    h.push('<line x1="' + g0 + '" x2="' + (W - d0) + '" y1="' + y0.toFixed(1) + '" y2="' + y0.toFixed(1) + '" stroke="#1d1b3a" stroke-width="1.5"/><line x1="' + g0 + '" x2="' + g0 + '" y1="' + h0 + '" y2="' + (h0 + ph) + '" stroke="#1d1b3a" stroke-width="1.5"/>');
+    series.forEach(function (s, k) {
+      var c = COUL[k % COUL.length];
+      if (type === 'barres') {
+        var bw = pw / n * .72 / series.length;
+        s.v.forEach(function (v, i) { if (v == null) return; var x = sx(i) - pw / n * .36 + k * bw, y = sy(Math.max(v, 0)), hh = Math.abs(sy(v) - sy(0)); h.push('<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + (bw - 2).toFixed(1) + '" height="' + hh.toFixed(1) + '" fill="' + c + '"><title>' + esc(s.nom + ' : ' + fmt(v)) + '</title></rect>'); });
+      } else {
+        var pts = []; s.v.forEach(function (v, i) { if (v == null) return; var x = numX ? sx(xs[i]) : sx(i); if (numX && typeof xs[i] !== 'number') return; pts.push([x, sy(v), v]); });
+        if (numX) pts.sort(function (a, b) { return a[0] - b[0]; });
+        if (type === 'courbe' && pts.length > 1) h.push('<polyline fill="none" stroke="' + c + '" stroke-width="2.5" points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>');
+        pts.forEach(function (p) { h.push('<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4" fill="' + c + '"><title>' + esc(s.nom + ' : ' + fmt(p[2])) + '</title></circle>'); });
+      }
+      h.push('<rect x="' + (g0 + 8 + k * 150) + '" y="' + (H - 18) + '" width="14" height="10" fill="' + c + '"/><text x="' + (g0 + 28 + k * 150) + '" y="' + (H - 9) + '" fill="#1d1b3a">' + esc(String(s.nom).slice(0, 18)) + '</text>');
+    });
+    h.push('</svg>');
+    return { svg: h.join('') };
+  }
+
   /* ── Interface ─────────────────────────────────────────────────────── */
   function lireJSON(s) { try { var o = JSON.parse(s || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
   function Tableur(sec) {
@@ -224,7 +303,7 @@
     this.ta = sec.querySelector('[data-pi-code]');
     var b = {}; try { b = JSON.parse(sec.querySelector('script[type="application/json"]').textContent); } catch (e) {}
     this.bloc = b;
-    this.nc = Math.max(3, Math.min(26, +b.colonnes || 8)); this.nl = Math.max(3, Math.min(200, +b.lignes || 12));
+    this.nc = Math.max(3, Math.min(26, +b.colonnes || 8)); this.nl = Math.max(3, Math.min(1100, +b.lignes || 12));
     this.grille = sec.querySelector('[data-tb-grille]');
     this.saisie = sec.querySelector('[data-tb-saisie]');
     this.lab = sec.querySelector('[data-tb-ref]');
@@ -243,10 +322,35 @@
       else if (e.key === 'Escape') { e.preventDefault(); self.saisie.value = self.brut(self.sel); self.focusCellule(); }
     });
     this.saisie.addEventListener('input', function () { self.sec.classList.add('is-saisie'); });
+    this.gZone = sec.querySelector('[data-tb-graphe]');
+    if (this.gZone) {
+      this.gType = sec.querySelector('[data-tb-g-type]'); this.gX = sec.querySelector('[data-tb-g-x]'); this.gY = sec.querySelector('[data-tb-g-y]');
+      this.gSortie = sec.querySelector('[data-tb-g-sortie]');
+      this.majGrapheChamps();
+      this.ta.addEventListener('pi-restaure', function () { self.majGrapheChamps(); });
+    }
   }
+  Tableur.prototype.majGrapheChamps = function () {
+    var g = this.cells._graphe;
+    if (g && typeof g === 'object') { this.gType.value = g.type || 'barres'; this.gX.value = g.x || ''; this.gY.value = g.y || ''; this.dessinerGraphe(); }
+    else { this.gType.value = 'barres'; this.gX.value = ''; this.gY.value = ''; this.gSortie.innerHTML = ''; this.gSortie.hidden = true; }
+  };
+  Tableur.prototype.graphe = function () {
+    var g = { type: this.gType.value, x: this.gX.value.trim().toUpperCase(), y: this.gY.value.trim().toUpperCase() };
+    this.cells._graphe = g; this.ecrire(); this.dessinerGraphe(true);
+  };
+  Tableur.prototype.sansGraphe = function () { delete this.cells._graphe; this.ecrire(); this.gSortie.innerHTML = ''; this.gSortie.hidden = true; this.dire('Graphique effacé.', 'ok'); };
+  Tableur.prototype.dessinerGraphe = function (annonce) {
+    if (!this.gSortie || !this.cells._graphe) return;
+    var r = grapheSVG(this.cells, this.cells._graphe);
+    this.gSortie.hidden = false;
+    if (r.err) { this.gSortie.innerHTML = '<p class="tb-etat tb-etat--err">' + esc(r.err) + '</p>'; if (annonce) this.dire(r.err, 'err'); return; }
+    this.gSortie.innerHTML = r.svg;
+    if (annonce) this.dire('Graphique tracé. Il se met à jour quand tu modifies la feuille.', 'ok');
+  };
   Tableur.prototype.lire = function () { this.cells = lireJSON(this.ta.value); };
   Tableur.prototype.ecrire = function () {
-    var o = {}, self = this; Object.keys(this.cells).sort().forEach(function (k) { if (self.cells[k] !== '' && self.cells[k] != null) o[k] = self.cells[k]; });
+    var o = {}, self = this; Object.keys(this.cells).sort().forEach(function (k) { if (self.cells[k] !== '' && self.cells[k] != null) o[k] = self.cells[k]; });   /* « _graphe » : réglages du graphique */
     var v = JSON.stringify(o);
     if (v !== this.ta.value) { this.ta.value = v; this.ta.dispatchEvent(new Event('input', { bubbles: true })); }
   };
@@ -277,6 +381,8 @@
   };
   Tableur.prototype.peindre = function () {
     var F = new Feuille(this.cells), self = this;
+    this.F = F;
+    if (this.gSortie && this.cells._graphe && !this.enGraphe) { this.enGraphe = true; try { this.dessinerGraphe(); } finally { this.enGraphe = false; } }
     this.valeurs = F;
     Array.prototype.forEach.call(this.grille.querySelectorAll('td[data-r]'), function (td) {
       var r = td.getAttribute('data-r'), brut = self.cells[r], v = F.val(r), f = brut != null && String(brut).charAt(0) === '=';
@@ -284,6 +390,7 @@
       td.className = (typeof v === 'number' ? 'tb-num' : '') + (v instanceof Err ? ' tb-err' : '') + (f ? ' tb-f' : '');
       td.setAttribute('aria-label', r + (brut == null || brut === '' ? ', vide' : ' : ' + fmt(v) + (f ? ', formule ' + brut : '')));
     });
+    VUES[cleFeuille(this.cells)] = F.memo;
   };
   Tableur.prototype.selectionner = function (c, l, focus) {
     var prec = this.grille.querySelector('td.is-sel'); if (prec) { prec.classList.remove('is-sel'); prec.tabIndex = -1; prec.removeAttribute('aria-selected'); }
@@ -346,12 +453,13 @@
     var b = this.sec.querySelector('[data-tb-act="formules"]'); if (b) b.setAttribute('aria-pressed', this.voirFormules ? 'true' : 'false');
   };
   Tableur.prototype.alea = function () { this.peindre(); this.selectionner(this.sel.c, this.sel.l, false); this.dire('Nouveaux tirages : les cellules qui utilisent ALEA ont été recalculées.', 'ok'); };
-  Tableur.prototype.reset = function () { this.ta.value = this.ta.defaultValue; this.ta.dispatchEvent(new Event('input', { bubbles: true })); this.lire(); this.peindre(); this.selectionner(this.sel.c, this.sel.l, false); this.dire('Feuille de départ rétablie.', 'ok'); };
+  Tableur.prototype.reset = function () { this.ta.value = this.ta.defaultValue; this.ta.dispatchEvent(new Event('input', { bubbles: true })); this.lire(); if (this.gZone) this.majGrapheChamps(); this.peindre(); this.selectionner(this.sel.c, this.sel.l, false); this.dire('Feuille de départ rétablie.', 'ok'); };
 
   /* tableau HTML de la feuille, pour le fichier rendu et la vue du professeur (tout est échappé) */
   function tableauHTML(json, bloc) {
     var cells = typeof json === 'string' ? (json ? lireJSON(json) : (bloc && bloc.cellules) || {}) : json || {};
-    var F = new Feuille(cells), nc = 0, nl = 0;
+    var F = new Feuille(cells), nc = 0, nl = 0, vu = VUES[cleFeuille(cells)];
+    if (vu) F.memo = Object.assign({}, vu);
     Object.keys(cells).forEach(function (r) { var p = lireRef(r); if (p) { nc = Math.max(nc, p.c + 1); nl = Math.max(nl, p.l + 1); } });
     if (!nc) return '<p>(feuille vide)</p>';
     var h = ['<table><thead><tr><th></th>'];
@@ -365,6 +473,8 @@
     }
     h.push('</tbody></table>');
     if (formules.length) h.push('<p><b>Formules saisies :</b></p><pre>' + esc(formules.join('\n')) + '</pre>');
+    if (formules.some(function (f) { return /ALEA/i.test(f); })) h.push(vu ? '<p><i>Cette feuille contient des tirages au hasard (ALEA) : les nombres ci-dessus sont ceux que l’élève voyait au moment du rendu.</i></p>' : '<p><i>Cette feuille contient des tirages au hasard (ALEA) : ils ont été refaits pour cet affichage, les nombres peuvent différer de ceux que l’élève a notés.</i></p>');
+    if (cells._graphe && typeof cells._graphe === 'object') { var gr = grapheSVG(cells, cells._graphe); h.push('<p><b>Graphique</b> (' + esc([cells._graphe.type, cells._graphe.x, cells._graphe.y].filter(Boolean).join(' · ')) + ')</p>' + (gr.svg || '<p>' + esc(gr.err) + '</p>')); }
     return h.join('');
   }
 

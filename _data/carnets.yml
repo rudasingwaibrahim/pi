@@ -6,6 +6,1013 @@
 # Les carnets du chapitre sont listés dans l'étape « S'entraîner » de la page du chapitre (_includes/pi-chapitre.html).
 # Identifiant de rendu : pi-<clé>-a<n> (ex. pi-3e-e1-a1), accepté par le script du professeur.
 
+6e-d2:
+  classe: 6e
+  chapitre: D2 · Probabilités
+  url: /6e/d2/
+  activites:
+  - n: 1
+    titre: Deux dés tétraédriques
+    duree: 40 min
+    outils: Tableur
+    source: D’après la planche 2 du chapitre, exercice 4 « Deux dés tétraédriques » (Cahier Sésamath 6e 2025, D2, série 1, ex. 21) ; à la question 4, l’élève fait lui-même la simulation au lieu de lire un graphique.
+    fiche:
+      titre: Planche 2 (PDF)
+      url: /pdf/6e/6e-d2-planche-02.pdf
+    outil_apres: 0
+    consigne: |
+      <p>On lance deux dés tétraédriques (leurs 4 faces sont des triangles), équilibrés, dont les faces sont numérotées de 1 à 4. On calcule la somme des nombres lus sur les faces sur lesquelles reposent les dés.</p>
+      <p>Dans le tableur, le tableau des sommes commence en A1 ; la cellule B2 contient déjà 1 + 1 = 2. À droite, à partir de la colonne G, une simulation de lancers est préparée.</p>
+      <p><b>1.</b> Complète le tableau des sommes possibles (cellules B2 à E5).</p>
+      <p><b>2.</b> Décris les lancers qui permettent d’obtenir une somme égale à 3.</p>
+      <p><b>3.</b> D’après ce tableau, dans quelle proportion la somme 3 va-t-elle se produire ? Exprime cette proportion sous forme de fraction, en écriture décimale, puis en pourcentage.</p>
+      <p><b>4.</b> Simule 1 000 lancers : recopie vers le bas jusqu’à la ligne 1001 la colonne « lancer » (écris <code>=G2+1</code> en G3 puis recopie G3), puis les formules de H2, I2 et J2. Dans L2, écris <code>=NB.SI(J2:J1001;1)/1000</code> et dans M2 <code>=NB.SI(J2:J1001;3)/1000</code>. Quelle est la proportion d’apparition de la somme 1 ? de la somme 3 ? Explique pourquoi la proportion de la somme 3 n’est pas exactement celle de la question 3.</p>
+    blocs:
+    - type: tableur
+      titre: 'Tableur : sommes et simulation'
+      aide: <p>Touche une cellule, écris dans la barre du haut, puis valide avec <kbd>Entrée</kbd> ou ✓. Une formule commence par <code>=</code> ; les arguments sont séparés par <code>;</code>. Pour recopier une formule, choisis sa cellule, indique la dernière ligne (ou la dernière colonne) dans « jusqu’à », puis touche « Recopier ».</p>
+      colonnes: 13
+      lignes: 1001
+      cellules:
+        A1: et
+        B1: '1'
+        C1: '2'
+        D1: '3'
+        E1: '4'
+        A2: '1'
+        A3: '2'
+        A4: '3'
+        A5: '4'
+        B2: '2'
+        G1: lancer
+        H1: dé 1
+        I1: dé 2
+        J1: somme
+        G2: '1'
+        H2: =ALEA.ENTRE.BORNES(1;4)
+        I2: =ALEA.ENTRE.BORNES(1;4)
+        J2: =H2+I2
+        L1: somme 1
+        M1: somme 3
+        K2: fréquence
+
+6e-i1:
+  classe: 6e
+  chapitre: I1 · Initiation informatique
+  url: /6e/i1/
+  activites:
+  - n: 1
+    titre: Le motif de la grenouille
+    duree: 30 min
+    outils: Scratch simulé
+    source: D’après le cours (exemple du 2.1) et la planche 1, exercice 5 (Cahier Sésamath 6e 2025, I1, série 1, ex. 4).
+    fiche:
+      titre: Planche 1 (PDF)
+      url: /pdf/6e/6e-i1-planche-01.pdf
+    outil_apres: 0
+    consigne: |
+      <p>La grenouille (disque vert, la flèche donne le sens du regard) utilise les instructions Avancer, Tourner à gauche de 90° et Tourner à droite de 90°. Un « Avancer » fait parcourir un côté de carreau.</p>
+      <p>Dans le Scratch simulé, un côté de carreau mesure 30 pas : « Avancer » s’écrit <code>avancer de 30 pas</code>, « Tourner à gauche de 90° » s’écrit <code>tourner ↺ de 90 degrés</code> et « Tourner à droite de 90° » s’écrit <code>tourner ↻ de 90 degrés</code>.</p>
+      <p><svg class="pi-fig" viewBox="0 0 46 68" width="46" height="68" role="img" aria-label="Chemin de la grenouille : trois côtés de carreau"><g stroke="#9a96b8" stroke-width="1"><line x1="1" y1="1" x2="1" y2="67"/><line x1="23" y1="1" x2="23" y2="67"/><line x1="45" y1="1" x2="45" y2="67"/><line x1="1" y1="67" x2="45" y2="67"/><line x1="1" y1="45" x2="45" y2="45"/><line x1="1" y1="23" x2="45" y2="23"/><line x1="1" y1="1" x2="45" y2="1"/></g><polyline points="1,45 23,45 23,23 45,23" fill="none" stroke="#c2264a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="1" cy="45" r="6.5" fill="#1f7a3f"/><path d="M-1,45 h6" stroke="#fff" stroke-width="2"/><path d="M5,42 l3,3 l-3,3" fill="none" stroke="#fff" stroke-width="1.6"/></svg> &nbsp; <svg class="pi-fig" viewBox="0 0 112 112" width="112" height="112" role="img" aria-label="Motif obtenu en répétant le chemin"><g stroke="#9a96b8" stroke-width="1"><line x1="1" y1="1" x2="1" y2="111"/><line x1="23" y1="1" x2="23" y2="111"/><line x1="45" y1="1" x2="45" y2="111"/><line x1="67" y1="1" x2="67" y2="111"/><line x1="89" y1="1" x2="89" y2="111"/><line x1="111" y1="1" x2="111" y2="111"/><line x1="1" y1="111" x2="111" y2="111"/><line x1="1" y1="89" x2="111" y2="89"/><line x1="1" y1="67" x2="111" y2="67"/><line x1="1" y1="45" x2="111" y2="45"/><line x1="1" y1="23" x2="111" y2="23"/><line x1="1" y1="1" x2="111" y2="1"/></g><polyline points="23,45 45,45 45,23 67,23 67,45 89,45 89,67 67,67 67,89 45,89 45,67 23,67 23,45" fill="none" stroke="#c2264a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="23" cy="45" r="6.5" fill="#1f7a3f"/><path d="M21,45 h6" stroke="#fff" stroke-width="2"/><path d="M27,42 l3,3 l-3,3" fill="none" stroke="#fff" stroke-width="1.6"/></svg></p>
+      <p><b>1.</b> Donne la séquence qui permet à la grenouille de tracer le chemin de gauche et d’arriver en regardant vers le bas. Écris-la dans le script, sous « stylo en position d’écriture », puis vérifie avec le drapeau vert.</p>
+      <p><b>2.</b> Combien de fois faut-il répéter cette séquence pour obtenir le motif de droite ? Trace le motif avec le bloc « répéter … fois » et vérifie que la grenouille revient à son point de départ.</p>
+      <p><b>3.</b> Donne les instructions pour obtenir le motif ci-dessous (tu peux utiliser « répéter … fois »), puis vérifie avec le drapeau vert.<br><svg class="pi-fig" viewBox="0 0 156 156" width="156" height="156" role="img" aria-label="Nouveau motif de la grenouille"><g stroke="#9a96b8" stroke-width="1"><line x1="1" y1="1" x2="1" y2="155"/><line x1="23" y1="1" x2="23" y2="155"/><line x1="45" y1="1" x2="45" y2="155"/><line x1="67" y1="1" x2="67" y2="155"/><line x1="89" y1="1" x2="89" y2="155"/><line x1="111" y1="1" x2="111" y2="155"/><line x1="133" y1="1" x2="133" y2="155"/><line x1="155" y1="1" x2="155" y2="155"/><line x1="1" y1="155" x2="155" y2="155"/><line x1="1" y1="133" x2="155" y2="133"/><line x1="1" y1="111" x2="155" y2="111"/><line x1="1" y1="89" x2="155" y2="89"/><line x1="1" y1="67" x2="155" y2="67"/><line x1="1" y1="45" x2="155" y2="45"/><line x1="1" y1="23" x2="155" y2="23"/><line x1="1" y1="1" x2="155" y2="1"/></g><polyline points="45,45 67,45 67,23 89,23 89,45 111,45 111,67 133,67 133,89 111,89 111,111 89,111 89,133 67,133 67,111 45,111 45,89 23,89 23,67 45,67 45,45" fill="none" stroke="#c2264a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="45" cy="45" r="6.5" fill="#1f7a3f"/><path d="M43,45 h6" stroke="#fff" stroke-width="2"/><path d="M49,42 l3,3 l-3,3" fill="none" stroke="#fff" stroke-width="1.6"/></svg></p>
+    blocs:
+    - type: lutin
+      titre: 'Scratch simulé : la grenouille'
+      aide: <p>Écris un bloc par ligne, avec les mêmes mots que dans Scratch ; une boucle ou un bloc se ferme par la ligne <code>fin</code>. Les boutons colorés ajoutent un bloc sous la ligne de ton curseur. À chaque drapeau vert, le lutin repart du centre de la scène (0 ; 0), tourné vers la droite.</p>
+      lignes: 14
+      code: |
+        quand le drapeau vert est cliqué
+        effacer tout
+        s'orienter à 90
+        aller à x: 0 y: 0
+        stylo en position d'écriture
+      palette: base
+
+6e-n2:
+  classe: 6e
+  chapitre: N2 · Fractions
+  url: /6e/n2/
+  activites:
+  - n: 1
+    titre: Valeurs approchées
+    duree: 20 min
+    outils: Calculatrice
+    source: D’après la planche 2 du chapitre, exercice 6 « Valeurs approchées » (Cahier Sésamath 6e 2025, N2, série 5, ex. 16).
+    fiche:
+      titre: Planche 2 (PDF)
+      url: /pdf/6e/6e-n2-planche-02.pdf
+    outil_apres: 0
+    consigne: |
+      <p>Calcule et donne une valeur approchée décimale du résultat au centième. Tu peux utiliser la calculatrice : la fraction <sup>4</sup>⁄<sub>3</sub> se tape <code>4÷3</code>.</p>
+      <p><b>1.</b> <sup>4</sup>⁄<sub>3</sub> × 25</p>
+      <p><b>2.</b> <sup>5</sup>⁄<sub>9</sub> × 50</p>
+      <p><b>3.</b> <sup>7</sup>⁄<sub>11</sub> × 5</p>
+      <p><b>4.</b> <sup>11</sup>⁄<sub>14</sub> × 9</p>
+      <p><b>5.</b> <sup>6</sup>⁄<sub>7</sub> × 20</p>
+    blocs:
+    - type: calculatrice
+      titre: Calculatrice
+      aide: <p>Tape ton calcul avec le clavier (ou celui de l’ordinateur), puis touche <b>=</b>. Chaque calcul s’ajoute à l’historique, qui fait partie de ton travail ; touche un résultat de l’historique pour le réutiliser.</p>
+      simple: true
+
+5e-a5:
+  classe: 5e
+  chapitre: A5 · Calcul littéral
+  url: /5e/a5/
+  activites:
+  - n: 1
+    titre: Programmes Scratch et expressions
+    duree: 20 min
+    outils: Scratch simulé
+    source: D’après la planche 2 du chapitre, exercice 8 « Programmes Scratch » (Cahier Sésamath 5e 2026, A5, série 2, ex. 7 et ex. 6 b) ; question 2 ajoutée.
+    fiche:
+      titre: Planche 2 (PDF)
+      url: /pdf/5e/5e-a5-planche-02.pdf
+    outil_apres: 1
+    consigne: |
+      <p>Voici deux blocs tirés de programmes Scratch. Les blocs verts (opérateurs) sont emboîtés les uns dans les autres :</p>
+      <p><code>mettre résultat à ((3 * t) - 2)</code><br><code>mettre résultat à ((y * y) + y)</code></p>
+      <p>Les parenthèses jouent le rôle des blocs emboîtés. Dans le Scratch simulé, « y » désigne déjà l’ordonnée du lutin : pour tester le second programme, nomme la variable <code>n</code> au lieu de y.</p>
+      <p><b>1.</b> Exprime chaque programme par une phrase, puis par une expression littérale.</p>
+      <p><b>2.</b> Dans le Scratch simulé, teste le premier programme pour t = 5, puis écris et teste le second pour n = 5. Que dit le lutin dans chaque cas ? Vérifie avec tes expressions de la question 1.</p>
+      <p><b>3.</b> Comment fait-on pour indiquer à Scratch quelle opération effectuer en premier ?</p>
+    blocs:
+    - type: lutin
+      titre: 'Scratch simulé : programmes de calcul'
+      aide: <p>Écris un bloc par ligne, avec les mêmes mots que dans Scratch ; une boucle ou un bloc se ferme par la ligne <code>fin</code>. Les boutons colorés ajoutent un bloc sous la ligne de ton curseur. À chaque drapeau vert, le lutin repart du centre de la scène (0 ; 0), tourné vers la droite ; les variables gardent leur valeur, comme dans Scratch.</p>
+      lignes: 8
+      code: |
+        quand le drapeau vert est cliqué
+        mettre t à 5
+        mettre résultat à ((3 * t) - 2)
+        dire résultat
+
+5e-c1:
+  classe: 5e
+  chapitre: C1 · Statistiques
+  url: /5e/c1/
+  activites:
+  - n: 1
+    titre: Le dé
+    duree: 35 min
+    outils: Tableur
+    source: D’après la planche 1 du chapitre, exercice 1 « Le dé » (Cahier Sésamath 5e 2026, C1, série 1, ex. 1, a à d) ; question 5 (diagramme au tableur-grapheur) ajoutée.
+    fiche:
+      titre: Planche 1 (PDF)
+      url: /pdf/5e/5e-c1-planche-01.pdf
+    outil_apres: 0
+    consigne: |
+      <p>On a lancé un dé 60 fois et on a relevé le numéro sorti : les 60 résultats sont dans les cellules A1 à J6 du tableur. Le tableau des effectifs commence à la ligne 8.</p>
+      <p><b>1.</b> Complète les effectifs (ligne 9) et le total (H9). Tu peux compter, ou utiliser la formule <code>=NB.SI($A$1:$J$6;B8)</code> en B9 et la recopier vers la droite. Écris les effectifs trouvés.</p>
+      <p><b>2.</b> Complète la ligne des fréquences (ligne 10). Donne la fréquence d’apparition du 5 sous forme fractionnaire.</p>
+      <p><b>3.</b> Donne la fréquence d’apparition du 2 en pourcentage arrondi à l’unité.</p>
+      <p><b>4.</b> Donne la fréquence d’apparition des nombres pairs, sous forme décimale arrondie au centième.</p>
+      <p><b>5.</b> Avec l’outil Graphique, représente les effectifs par un diagramme en barres (étiquettes : B8:G8 ; ordonnées : B9:G9). Quel numéro est sorti le plus souvent ?</p>
+    blocs:
+    - type: tableur
+      titre: 'Tableur : les 60 lancers'
+      aide: <p>Touche une cellule, écris dans la barre du haut, puis valide avec <kbd>Entrée</kbd> ou ✓. Une formule commence par <code>=</code> ; les arguments sont séparés par <code>;</code>. Pour recopier une formule, choisis sa cellule, indique la dernière ligne (ou la dernière colonne) dans « jusqu’à », puis touche « Recopier ».</p>
+      colonnes: 10
+      lignes: 12
+      graphique: true
+      cellules:
+        A1: '6'
+        B1: '4'
+        C1: '4'
+        D1: '2'
+        E1: '4'
+        F1: '2'
+        G1: '3'
+        H1: '2'
+        I1: '5'
+        J1: '5'
+        A2: '3'
+        B2: '2'
+        C2: '5'
+        D2: '1'
+        E2: '4'
+        F2: '2'
+        G2: '5'
+        H2: '3'
+        I2: '5'
+        J2: '5'
+        A3: '2'
+        B3: '2'
+        C3: '1'
+        D3: '2'
+        E3: '3'
+        F3: '4'
+        G3: '4'
+        H3: '3'
+        I3: '4'
+        J3: '4'
+        A4: '4'
+        B4: '2'
+        C4: '5'
+        D4: '3'
+        E4: '6'
+        F4: '2'
+        G4: '4'
+        H4: '2'
+        I4: '3'
+        J4: '2'
+        A5: '2'
+        B5: '2'
+        C5: '2'
+        D5: '2'
+        E5: '3'
+        F5: '4'
+        G5: '2'
+        H5: '2'
+        I5: '3'
+        J5: '5'
+        A6: '2'
+        B6: '4'
+        C6: '5'
+        D6: '5'
+        E6: '4'
+        F6: '3'
+        G6: '4'
+        H6: '5'
+        I6: '2'
+        J6: '6'
+        A8: Numéro
+        B8: '1'
+        C8: '2'
+        D8: '3'
+        E8: '4'
+        F8: '5'
+        G8: '6'
+        H8: Total
+        A9: Effectif
+        A10: Fréquence
+  - n: 2
+    titre: Les températures
+    duree: 20 min
+    outils: Tableur
+    source: D’après la planche 2 du chapitre, exercice 4 « Les températures » (Cahier Sésamath 5e 2026, C1, série 3, ex. 2) ; le graphique est tracé au tableur-grapheur ; question 3 ajoutée.
+    fiche:
+      titre: Planche 2 (PDF)
+      url: /pdf/5e/5e-c1-planche-02.pdf
+    outil_apres: 0
+    consigne: |
+      <p>Voici les prévisions des températures maximales et minimales (en °C) pour une semaine, saisies dans le tableur.</p>
+      <p><b>1.</b> On veut représenter l’évolution des températures sur un graphique cartésien. Quelles valeurs mettre en abscisses ? en ordonnées ?</p>
+      <p><b>2.</b> Avec l’outil Graphique (type « Graphique cartésien »), trace la courbe des températures maximales (en rouge, première série) et celle des minimales (en bleu, seconde série). Quelles plages as-tu indiquées ?</p>
+      <p><b>3.</b> Quel jour l’écart entre la température maximale et la température minimale est-il le plus grand ? Justifie avec le graphique, puis avec un calcul.</p>
+    blocs:
+    - type: tableur
+      titre: 'Tableur : les températures'
+      aide: <p>Touche une cellule, écris dans la barre du haut, puis valide avec <kbd>Entrée</kbd> ou ✓. Une formule commence par <code>=</code> ; les arguments sont séparés par <code>;</code>. Pour recopier une formule, choisis sa cellule, indique la dernière ligne (ou la dernière colonne) dans « jusqu’à », puis touche « Recopier ».</p>
+      colonnes: 8
+      lignes: 6
+      graphique: true
+      cellules:
+        A1: Jour
+        B1: Mer
+        C1: Jeu
+        D1: Ven
+        E1: Sam
+        F1: Dim
+        G1: Lun
+        H1: Mar
+        A2: Maximale
+        B2: '18'
+        C2: '21'
+        D2: '21'
+        E2: '18'
+        F2: '19'
+        G2: '14'
+        H2: '13'
+        A3: Minimale
+        B3: '4'
+        C3: '3'
+        D3: '7'
+        E3: '12'
+        F3: '13'
+        G3: '9'
+        H3: '8'
+
+5e-c2:
+  classe: 5e
+  chapitre: C2 · Probabilités
+  url: /5e/c2/
+  activites:
+  - n: 1
+    titre: La somme de deux dés
+    duree: 35 min
+    outils: Tableur
+    source: D’après la planche 2 du chapitre, exercice 5 « La somme de deux dés » (Cahier Sésamath 5e 2026, C2, série 3, ex. 3, parties 1 et 2) ; à la question 4, l’effectif 170 est donné au lieu d’être lu sur le diagramme ; question 5 (simulation faite par l’élève) ajoutée.
+    fiche:
+      titre: Planche 2 (PDF)
+      url: /pdf/5e/5e-c2-planche-02.pdf
+    outil_apres: 0
+    consigne: |
+      <p>On lance deux dés équilibrés de couleurs différentes, aux faces numérotées de 1 à 6, et on calcule la somme des deux valeurs obtenues. Les résultats de 14 lancers sont dans les colonnes A à D du tableur.</p>
+      <p><b>1.</b> La somme peut-elle être égale à 1 ? Justifie.</p>
+      <p><b>2.</b> La somme 12 n’apparaît pas dans ce tableau. Est-il toutefois possible de l’obtenir ?</p>
+      <p><b>3.</b> Combien de fois obtient-on la somme 7 ? Déduis-en sa fréquence, en pourcentage arrondi au dixième. Tu peux utiliser <code>=NB.SI(D2:D15;7)</code>.</p>
+      <p><b>4.</b> On a simulé 1 000 lancers avec un tableur : 170 lancers ont donné la somme 7. Quelle est la fréquence de cette somme, en pourcentage ?</p>
+      <p><b>5.</b> À ton tour : en colonne F, numérote les lancers (<code>=F2+1</code> en F3, puis recopie jusqu’à la ligne 1001) ; recopie la formule de G2 jusqu’à la ligne 1001. Dans I2, compte les 7 avec <code>=NB.SI(G2:G1001;7)</code>, puis calcule la fréquence en J2. Compare avec la question 4.</p>
+    blocs:
+    - type: tableur
+      titre: 'Tableur : la somme de deux dés'
+      aide: <p>Touche une cellule, écris dans la barre du haut, puis valide avec <kbd>Entrée</kbd> ou ✓. Une formule commence par <code>=</code> ; les arguments sont séparés par <code>;</code>. Pour recopier une formule, choisis sa cellule, indique la dernière ligne (ou la dernière colonne) dans « jusqu’à », puis touche « Recopier ».</p>
+      colonnes: 12
+      lignes: 1001
+      cellules:
+        A1: N°
+        B1: Dé 1
+        C1: Dé 2
+        D1: Somme
+        A2: '1'
+        B2: '5'
+        C2: '1'
+        D2: '6'
+        A3: '2'
+        B3: '1'
+        C3: '1'
+        D3: '2'
+        A4: '3'
+        B4: '1'
+        C4: '4'
+        D4: '5'
+        A5: '4'
+        B5: '1'
+        C5: '6'
+        D5: '7'
+        A6: '5'
+        B6: '4'
+        C6: '4'
+        D6: '8'
+        A7: '6'
+        B7: '6'
+        C7: '4'
+        D7: '10'
+        A8: '7'
+        B8: '6'
+        C8: '3'
+        D8: '9'
+        A9: '8'
+        B9: '5'
+        C9: '6'
+        D9: '11'
+        A10: '9'
+        B10: '5'
+        C10: '3'
+        D10: '8'
+        A11: '10'
+        B11: '5'
+        C11: '6'
+        D11: '11'
+        A12: '11'
+        B12: '3'
+        C12: '6'
+        D12: '9'
+        A13: '12'
+        B13: '2'
+        C13: '5'
+        D13: '7'
+        A14: '13'
+        B14: '3'
+        C14: '5'
+        D14: '8'
+        A15: '14'
+        B15: '1'
+        C15: '6'
+        D15: '7'
+        F1: lancer
+        G1: somme simulée
+        F2: '1'
+        G2: =ALEA.ENTRE.BORNES(1;6)+ALEA.ENTRE.BORNES(1;6)
+        I1: nombre de 7
+        J1: fréquence
+
+5e-e1:
+  classe: 5e
+  chapitre: E1 · La pensée informatique
+  url: /5e/e1/
+  activites:
+  - n: 1
+    titre: Quelle figure ?
+    duree: 20 min
+    outils: Scratch simulé
+    source: D’après la planche 2 du chapitre, exercice 6 « Quelle figure ? » (Cahier Sésamath 5e 2026, E1, série 3, ex. 2).
+    fiche:
+      titre: Planche 2 (PDF)
+      url: /pdf/5e/5e-e1-planche-02.pdf
+    outil_apres: 0
+    consigne: |
+      <p>Le lutin regarde vers la droite au départ. Le script ci-dessous est déjà saisi dans le Scratch simulé.</p>
+      <p><b>1.</b> Avant de cliquer sur le drapeau vert, prévois la figure tracée par ce programme. Vérifie, puis décris la figure obtenue.</p>
+      <p><b>2.</b> Modifie le script pour qu’il trace un triangle équilatéral de côté 50, la pointe en bas : quels nombres faut-il écrire dans « répéter … fois » et dans « tourner ↻ de … degrés » ? Justifie, puis vérifie avec le drapeau vert.</p>
+    blocs:
+    - type: lutin
+      titre: 'Scratch simulé : quelle figure ?'
+      aide: <p>Écris un bloc par ligne, avec les mêmes mots que dans Scratch ; une boucle ou un bloc se ferme par la ligne <code>fin</code>. Les boutons colorés ajoutent un bloc sous la ligne de ton curseur. À chaque drapeau vert, le lutin repart du centre de la scène (0 ; 0), tourné vers la droite ; les variables gardent leur valeur, comme dans Scratch.</p>
+      lignes: 9
+      code: |
+        quand le drapeau vert est cliqué
+        stylo en position d'écriture
+        répéter 6 fois
+          avancer de 50 pas
+          tourner ↻ de 60 degrés
+        fin
+  - n: 2
+    titre: Un dessin
+    duree: 30 min
+    outils: Scratch simulé
+    source: D’après la planche 2 du chapitre, exercice 7 « Un dessin » (Cahier Sésamath 5e 2026, E1, série 3, ex. 3).
+    fiche:
+      titre: Planche 2 (PDF)
+      url: /pdf/5e/5e-e1-planche-02.pdf
+    outil_apres: 0
+    consigne: |
+      <p>La scène de Scratch est un repère : x va de −240 à 240 et y de −180 à 180 ; le centre de la scène est le point (0 ; 0). Le script ci-dessous contient des pointillés.</p>
+      <p><b>1.</b> Complète le script pour que le lutin dessine un carré de 150 pas de côté. Écris les coordonnées choisies.</p>
+      <p><b>2.</b> Écris un programme qui dessine le même carré avec les instructions « s’orienter à », « avancer » et « tourner » à la place de « aller à ». Recopie-le ci-dessous.</p>
+      <p><b>3.</b> Modifie ton programme pour qu’il ait le moins de lignes possible, en utilisant une boucle « répéter ». Combien de lignes as-tu gagnées ?</p>
+    blocs:
+    - type: lutin
+      titre: 'Scratch simulé : un carré de 150 pas'
+      aide: <p>Écris un bloc par ligne, avec les mêmes mots que dans Scratch ; une boucle ou un bloc se ferme par la ligne <code>fin</code>. Les boutons colorés ajoutent un bloc sous la ligne de ton curseur. À chaque drapeau vert, le lutin repart du centre de la scène (0 ; 0), tourné vers la droite ; les variables gardent leur valeur, comme dans Scratch.</p>
+      lignes: 13
+      code: |
+        quand le drapeau vert est cliqué
+        effacer tout
+        relever le stylo
+        aller à x: 0 y: 0
+        stylo en position d'écriture
+        aller à x: 150 y: …
+        attendre 1 secondes
+        aller à x: … y: …
+        attendre 1 secondes
+        aller à x: … y: …
+        attendre 1 secondes
+        aller à x: 0 y: 0
+
+4e-a2:
+  classe: 4e
+  chapitre: A2 · Nombres relatifs
+  url: /4e/a2/
+  activites:
+  - n: 1
+    titre: Avec la calculatrice
+    duree: 20 min
+    outils: Calculatrice
+    source: D’après la planche 2 du chapitre, exercice 3 « Avec la calculatrice » (Cahier Sésamath 4e 2021, A2, série 2, ex. 6).
+    fiche:
+      titre: Planche 2 (PDF)
+      url: /pdf/4e/4e-a2-planche-02.pdf
+    outil_apres: 0
+    consigne: |
+      <p>Un seul calcul se fait à la calculatrice : tous les autres s’en déduisent, sans autre calcul.</p>
+      <p><b>1.</b> À l’aide de la calculatrice, calcule 452,5 × 12,24.</p>
+      <p><b>2.</b> Déduis-en, sans autre calcul : (−452,5) × 12,24 ; (−452,5) × (−12,24) ; 452,5 × (−12,24). Explique la règle des signes utilisée.</p>
+      <p><b>3.</b> Déduis-en aussi : (−4 525) × 122,4 et (−45,25) × (−122,4). Explique, puis vérifie tes deux réponses à la calculatrice.</p>
+    blocs:
+    - type: calculatrice
+      titre: Calculatrice
+      aide: <p>Tape ton calcul avec le clavier (ou celui de l’ordinateur), puis touche <b>=</b>. Chaque calcul s’ajoute à l’historique, qui fait partie de ton travail ; touche un résultat de l’historique pour le réutiliser.</p>
+
+4e-a4:
+  classe: 4e
+  chapitre: A4 · Puissances
+  url: /4e/a4/
+  activites:
+  - n: 1
+    titre: Puissances à la calculatrice
+    duree: 30 min
+    outils: Calculatrice
+    source: D’après la planche 1, exercice 6, et la planche 2, exercices 1 et 2 (Cahier Sésamath 4e 2021, A4, série 1, ex. 7, 12 et 16).
+    fiche:
+      titre: Planche 2 (PDF) ; la question 1 vient de la planche 1
+      url: /pdf/4e/4e-a4-planche-02.pdf
+    outil_apres: 0
+    consigne: |
+      <p>La touche <b>xⁿ</b> de la calculatrice (ou <code>^</code>) calcule une puissance : 6<sup>5</sup> se tape <code>6^5</code>. Attention : pour un nombre négatif, mets des parenthèses, comme <code>(-8)^6</code>.</p>
+      <p><b>1.</b> Calcule en utilisant ta calculatrice : 6<sup>5</sup> ; (−8)<sup>6</sup> ; 1,3<sup>4</sup> ; 2<sup>20</sup> ; (−1)<sup>255</sup> ; (−0,5)<sup>7</sup>.</p>
+      <p><b>2.</b> À l’aide de ta calculatrice, écris chaque nombre à l’aide d’une puissance de 2, 3 ou 5 : 256 ; 15 625 ; 1 024 ; 81 ; 125 ; 243.</p>
+      <p><b>3.</b> À l’aide de ta calculatrice, écris les nombres suivants sous la forme d’une puissance d’un nombre : 0,04 ; 19 683 ; 78 125 ; 0,000 32 ; 161 051 ; 512.</p>
+    blocs:
+    - type: calculatrice
+      titre: Calculatrice
+      aide: <p>Tape ton calcul avec le clavier (ou celui de l’ordinateur), puis touche <b>=</b>. Chaque calcul s’ajoute à l’historique, qui fait partie de ton travail ; touche un résultat de l’historique pour le réutiliser.</p>
+
+4e-a5:
+  classe: 4e
+  chapitre: A5 · Racine carrée
+  url: /4e/a5/
+  activites:
+  - n: 1
+    titre: Racines carrées à la calculatrice
+    duree: 30 min
+    outils: Calculatrice
+    source: D’après la planche 2 du chapitre, partie II, exercices 3 « Au centième », 4 « Au dixième » et 8 « Un grand disque » (Cahier Sésamath, D3, série 1, ex. 12, 13 et 21).
+    fiche:
+      titre: Planche 2 (PDF)
+      url: /pdf/4e/4e-a5-planche-02.pdf
+    outil_apres: 0
+    consigne: |
+      <p>La touche <b>√</b> de la calculatrice donne une valeur approchée de la racine carrée d’un nombre positif : √48 se tape <code>√(48)</code>.</p>
+      <p><b>1.</b> À l’aide de la calculatrice, donne l’arrondi au centième de chacun des nombres suivants : √48 ; √18 ; √97 ; √2 ; √6.</p>
+      <p><b>2.</b> À l’aide de la calculatrice, donne l’arrondi au dixième de chacun des nombres suivants : √163 ; √32 ; √17 ; √846 ; √3 ; √5.</p>
+      <p><b>3.</b> L’aire d’un disque est égale à 108 cm². Détermine un ordre de grandeur du rayon de ce disque (au millimètre près, avec la calculatrice). Écris le calcul fait.</p>
+    blocs:
+    - type: calculatrice
+      titre: Calculatrice
+      aide: <p>Tape ton calcul avec le clavier (ou celui de l’ordinateur), puis touche <b>=</b>. Chaque calcul s’ajoute à l’historique, qui fait partie de ton travail ; touche un résultat de l’historique pour le réutiliser.</p>
+
+4e-a7:
+  classe: 4e
+  chapitre: A7 · Calcul littéral
+  url: /4e/a7/
+  activites:
+  - n: 1
+    titre: Un programme Scratch
+    duree: 25 min
+    outils: Scratch simulé
+    source: D’après la planche 2 du chapitre, exercice 10 « Un programme Scratch » (Cahier Sésamath 4e 2021, A7, série 3, ex. 8, prénom remplacé) ; réduction (question 2) et tests au lutin (questions 1 et 3) ajoutés.
+    fiche:
+      titre: Planche 2 (PDF)
+      url: /pdf/4e/4e-a7-planche-02.pdf
+    outil_apres: 0
+    consigne: |
+      <p>Le programme ci-dessous est saisi dans le Scratch simulé. Quand on clique sur le drapeau vert, le lutin demande un nombre : réponds sous la scène.</p>
+      <p><b>1.</b> Donne le résultat pour un nombre de ton choix : fais le calcul à la main, puis vérifie avec le lutin.</p>
+      <p><b>2.</b> Exprime le résultat obtenu par le programme pour un nombre x, puis réduis cette expression.</p>
+      <p><b>3.</b> Mei remarque que, pour un nombre entier, le résultat est toujours un multiple de 3. Teste quelques nombres entiers avec le lutin, puis justifie.</p>
+    blocs:
+    - type: lutin
+      titre: 'Scratch simulé : le programme de Mei'
+      aide: <p>Écris un bloc par ligne, avec les mêmes mots que dans Scratch ; une boucle ou un bloc se ferme par la ligne <code>fin</code>. Les boutons colorés ajoutent un bloc sous la ligne de ton curseur. À chaque drapeau vert, le lutin repart du centre de la scène (0 ; 0), tourné vers la droite ; les variables gardent leur valeur, comme dans Scratch.</p>
+      lignes: 8
+      code: |
+        quand le drapeau vert est cliqué
+        demander "Choisis un nombre" et attendre
+        mettre Résultat à (3 * réponse) + 7
+        mettre Résultat à Résultat * réponse
+        mettre Résultat à Résultat - réponse
+        dire Résultat
+
+4e-a8:
+  classe: 4e
+  chapitre: A8 · Équations
+  url: /4e/a8/
+  activites:
+  - n: 1
+    titre: Vidéo à la demande
+    duree: 30 min
+    outils: Tableur
+    source: D’après la planche 2 du chapitre, exercice 14 « Vidéo à la demande » (Cahier Sésamath 3e 2021, A8, série 3, ex. 12, prénom remplacé).
+    fiche:
+      titre: Planche 2 (PDF)
+      url: /pdf/4e/4e-a8-planche-02.pdf
+    outil_apres: 0
+    consigne: |
+      <p>Isabel désire regarder des films à la demande. Deux tarifs lui sont proposés. <b>Option A</b> : 3 € par film visualisé. <b>Option B</b> : un abonnement de 15 € pour 6 mois et 1,50 € par film visualisé.</p>
+      <p><b>1.</b> Complète le tableau du tableur : écris en B2 une formule qui calcule le prix avec l’option A, en B3 une formule pour l’option B, puis recopie-les vers la droite jusqu’à la colonne E. Écris tes deux formules et les prix obtenus.</p>
+      <p><b>2.</b> Précise dans chaque cas l’option la plus avantageuse.</p>
+      <p><b>3.</b> On appelle x le nombre de films vus. Exprime en fonction de x la somme S<sub>A</sub> payée avec l’option A, puis la somme S<sub>B</sub> payée avec l’option B.</p>
+      <p><b>4.</b> Résous S<sub>A</sub> = S<sub>B</sub>. À partir de combien de films l’option B est-elle plus avantageuse ? Vérifie ta réponse avec le tableur, en ajoutant des nombres de films en F1 et G1.</p>
+    blocs:
+    - type: tableur
+      titre: 'Tableur : options A et B'
+      aide: <p>Touche une cellule, écris dans la barre du haut, puis valide avec <kbd>Entrée</kbd> ou ✓. Une formule commence par <code>=</code> ; les arguments sont séparés par <code>;</code>. Pour recopier une formule, choisis sa cellule, indique la dernière ligne (ou la dernière colonne) dans « jusqu’à », puis touche « Recopier ».</p>
+      colonnes: 8
+      lignes: 6
+      cellules:
+        A1: Films vus en 6 mois
+        B1: '4'
+        C1: '8'
+        D1: '12'
+        E1: '16'
+        A2: Prix avec l’option A (€)
+        A3: Prix avec l’option B (€)
+
+4e-b1:
+  classe: 4e
+  chapitre: B1 · Proportionnalité
+  url: /4e/b1/
+  activites:
+  - n: 1
+    titre: Calculatrice cassée
+    duree: 25 min
+    outils: Calculatrice
+    source: D’après la planche 2 du chapitre, exercice 6 « Calculatrice cassée » (Cahier Sésamath 3e 2021, B1, série 1, ex. 5, a, b, c, prénom remplacé).
+    fiche:
+      titre: Planche 2 (PDF)
+      url: /pdf/4e/4e-b1-planche-02.pdf
+    outil_apres: 0
+    consigne: |
+      <p>Ma calculatrice est cassée : les touches <b>+</b>, <b>−</b> et <b>(−)</b> ne fonctionnent plus ! Malik me dit que je peux tout de même l’utiliser pour cet exercice. Dans la calculatrice du carnet, n’utilise donc que les touches <b>×</b> et <b>÷</b> : ton historique de calculs le montrera.</p>
+      <p><b>1.</b> Que représentent, en litres, 35 % de 5,4 L ?</p>
+      <p><b>2.</b> Ma voiture consomme 5 % de moins que celle de mon voisin, qui consomme 6,7 L/100 km. Quelle est ma consommation en L/100 km ?</p>
+      <p><b>3.</b> Le prix de l’essence a augmenté de 3 % et coûte maintenant 1,442 €/L. Quel était le prix avant l’augmentation ?</p>
+    blocs:
+    - type: calculatrice
+      titre: Calculatrice
+      aide: <p>Tape ton calcul avec le clavier (ou celui de l’ordinateur), puis touche <b>=</b>. Chaque calcul s’ajoute à l’historique, qui fait partie de ton travail ; touche un résultat de l’historique pour le réutiliser.</p>
+
+4e-b2:
+  classe: 4e
+  chapitre: B2 · Statistiques et probabilités
+  url: /4e/b2/
+  activites:
+  - n: 1
+    titre: Le tableur au service des statistiques
+    duree: 30 min
+    outils: Tableur
+    source: D’après la planche 2 du chapitre, exercices 2 « Avec un tableur » et 3 « La finale du 200 m » (Cahier Sésamath 4e 2021, B2, série 1, ex. 4 et 7).
+    fiche:
+      titre: Planche 2 (PDF)
+      url: /pdf/4e/4e-b2-planche-02.pdf
+    outil_apres: 0
+    consigne: |
+      <p>Une station de ski a relevé le nombre de forfaits « journée » vendus de décembre à avril : ces nombres sont déjà saisis dans la ligne 2 du tableur. Plus bas, dans la ligne 6, on a saisi les temps, en secondes, des huit finalistes d’une course de 200 m.</p>
+      <p>Dans le tableur, une formule commence par le signe <code>=</code> et les arguments d’une fonction sont séparés par un point-virgule, par exemple <code>=ARRONDI(B8;2)</code>.</p>
+      <p><b>1.</b> Quel est le mois durant lequel la station a vendu le plus de forfaits ?</p>
+      <p><b>2.</b> Saisis dans la cellule G2 une formule qui calcule le nombre total de forfaits vendus. Recopie ta formule et le résultat obtenu.</p>
+      <p><b>3.</b> Saisis dans la cellule H2 une formule qui calcule le nombre moyen de forfaits vendus par mois, arrondi à l’unité. Recopie ta formule et le résultat obtenu.</p>
+      <p><b>4.</b> Dans les cellules B8, B9 et B10, calcule la moyenne des temps arrondie au centième, la médiane et l’étendue de la série des temps. Recopie tes trois formules et les résultats.</p>
+      <p><b>5.</b> Lors d’une finale plus ancienne, la moyenne des temps était de 20,68 s. Compare avec la finale étudiée.</p>
+    blocs:
+    - type: tableur
+      titre: 'Tableur : forfaits et finale du 200 m'
+      aide: <p>Touche une cellule, écris dans la barre du haut, puis valide avec <kbd>Entrée</kbd> ou ✓. Le bouton « Afficher les formules » montre les formules à la place des résultats.</p>
+      colonnes: 9
+      lignes: 12
+      cellules:
+        A1: mois
+        B1: Déc.
+        C1: Janv.
+        D1: Fév.
+        E1: Mars
+        F1: Avril
+        G1: total
+        H1: moyenne
+        A2: N
+        B2: '60457'
+        C2: '60457'
+        D2: '148901'
+        E2: '100058'
+        F2: '10035'
+        A5: Finale du 200 m
+        A6: temps (s)
+        B6: 19,78
+        C6: 20,02
+        D6: 20,12
+        E6: 20,12
+        F6: 20,13
+        G6: 20,19
+        H6: 20,23
+        I6: 20,43
+        A8: moyenne
+        A9: médiane
+        A10: étendue
+
+4e-b3:
+  classe: 4e
+  chapitre: B3 · Fonctions
+  url: /4e/b3/
+  activites:
+  - n: 1
+    titre: Le logiciel de la bibliothèque
+    duree: 35 min
+    outils: Tableur
+    source: D’après la planche 2 du chapitre, exercice 7 « Le logiciel de la bibliothèque » (Cahier Sésamath 3e 2021, B3, série 7, ex. 2 ; question d ajoutée) ; le graphique est tracé au tableur-grapheur.
+    fiche:
+      titre: Planche 2 (PDF)
+      url: /pdf/4e/4e-b3-planche-02.pdf
+    outil_apres: 0
+    consigne: |
+      <p>Un collège veut acheter un logiciel. Trois tarifs : <b>A</b> : 19 € quel que soit le nombre d’élèves ; <b>B</b> : 10 centimes par élève ; <b>C</b> : 8 € plus 5 centimes par élève. Le tableau de la planche est saisi dans le tableur, avec ses trois valeurs déjà connues.</p>
+      <p><b>1.</b> Complète le tableau (tu peux écrire des formules, par exemple <code>=0,1*C1</code>). Écris les prix obtenus.</p>
+      <p><b>2.</b> On note x le nombre d’élèves. Écris le prix au tarif B et le prix au tarif C en fonction de x.</p>
+      <p><b>3.</b> Avec l’outil Graphique (type « Graphique cartésien »), représente les trois tarifs dans un même repère : abscisses B1:D1, ordonnées B2:D2 ; B3:D3 ; B4:D4. Ajoute d’abord une colonne pour 0 élève (en E1, puis tes formules) et étends les plages à E. Décris les trois représentations.</p>
+      <p><b>4.</b> Quel est le tarif le plus avantageux pour 100 élèves ? pour 200 ? pour 300 ?</p>
+    blocs:
+    - type: tableur
+      titre: 'Tableur : trois tarifs'
+      aide: <p>Touche une cellule, écris dans la barre du haut, puis valide avec <kbd>Entrée</kbd> ou ✓. Une formule commence par <code>=</code> ; les arguments sont séparés par <code>;</code>. Pour recopier une formule, choisis sa cellule, indique la dernière ligne (ou la dernière colonne) dans « jusqu’à », puis touche « Recopier ».</p>
+      colonnes: 6
+      lignes: 6
+      graphique: true
+      cellules:
+        A1: Nombre d’élèves
+        B1: '100'
+        C1: '200'
+        D1: '300'
+        A2: Tarif A (€)
+        B2: '19'
+        A3: Tarif B (€)
+        D3: '30'
+        A4: Tarif C (€)
+        C4: '18'
+
+4e-c:
+  classe: 4e
+  chapitre: C · Grandeurs et mesures
+  url: /4e/c/
+  activites:
+  - n: 1
+    titre: Le volume d’une pyramide au tableur
+    duree: 15 min
+    outils: Tableur
+    source: D’après la planche 1 du chapitre, exercice 5 « Avec un tableur » (Cahier Sésamath 4e 2021, C, série 1, ex. 5, prénom remplacé) ; question 3 ajoutée.
+    fiche:
+      titre: Planche 1 (PDF)
+      url: /pdf/4e/4e-c-planche-01.pdf
+    outil_apres: 0
+    consigne: |
+      <p>Hugo a réalisé une feuille de calcul pour déterminer le volume d’une pyramide à base carrée : le côté de la base est en A2, la hauteur en B2.</p>
+      <p><b>1.</b> Quelle formule doit-il écrire dans la cellule C2 pour obtenir le volume souhaité ? Saisis-la.</p>
+      <p><b>2.</b> Quel résultat s’affiche ? Donne aussi la valeur exacte du volume, sous forme de fraction.</p>
+      <p><b>3.</b> Dans les lignes 3 et 4, saisis deux autres pyramides de ton choix et recopie la formule de C2. Vérifie un des résultats à la main.</p>
+    blocs:
+    - type: tableur
+      titre: 'Tableur : volume d’une pyramide'
+      aide: <p>Touche une cellule, écris dans la barre du haut, puis valide avec <kbd>Entrée</kbd> ou ✓. Une formule commence par <code>=</code> ; les arguments sont séparés par <code>;</code>. Pour recopier une formule, choisis sa cellule, indique la dernière ligne (ou la dernière colonne) dans « jusqu’à », puis touche « Recopier ».</p>
+      colonnes: 5
+      lignes: 6
+      cellules:
+        A1: Côté
+        B1: Hauteur
+        C1: Volume
+        A2: '5'
+        B2: '7'
+
+4e-d2:
+  classe: 4e
+  chapitre: D2 · Transformations et parallélogramme
+  url: /4e/d2/
+  activites:
+  - n: 1
+    titre: La frise de Kofi
+    duree: 35 min
+    outils: GeoGebra
+    source: D’après la planche 2 du chapitre, exercice 1 « La frise de Kofi » (Cahier Sésamath 4e 2021, D2, série 1, ex. 9, d’après brevet) ; la frise est construite dans GeoGebra.
+    fiche:
+      titre: Planche 2 (PDF)
+      url: /pdf/4e/4e-d2-planche-02.pdf
+    outil_apres: 0
+    consigne: |
+      <p>Avec un logiciel de géométrie, Kofi a construit un triangle ABC isocèle en B (motif 1), puis il a obtenu le losange ABCD (motif 2), et enfin une frise de losanges (motif 3). Le triangle ABC est déjà construit dans GeoGebra.</p>
+      <p><b>1.</b> Construis le losange ABCD à partir du triangle ABC avec une seule transformation. Quelle transformation as-tu utilisée ? Pourquoi obtient-on bien un losange ?</p>
+      <p><b>2.</b> Construis la frise : trois nouveaux losanges, chacun obtenu à partir du précédent. Quelle transformation as-tu utilisée ?</p>
+      <p><b>3.</b> Décris les transformations qui permettent de passer du motif 1 au motif 2, puis du motif 2 au motif 3.</p>
+    blocs:
+    - type: geogebra
+      titre: 'GeoGebra : la frise de Kofi'
+      app: classic
+      perspective: G
+      fenetre:
+      - -1
+      - -5
+      - 16
+      - 3
+      commandes:
+      - B=(0,0)
+      - A=(3,1)
+      - C=(3,-1)
+      - t1=Polygon(B,A,C)
+      aide: <p>Tu peux utiliser les outils de GeoGebra (Symétrie axiale, Translation) ou taper les commandes dans la zone de saisie. La construction est enregistrée avec ton travail.</p>
+      aide_titre: 'Coup de pouce : des commandes à taper dans la saisie'
+      commandes_aide:
+      - t2 = Symétrie(t1, Droite(A, C))
+      - u = Vecteur(B, C)
+      - t3 = Translation(t1, u)
+      - t4 = Translation(t2, u)
+      - t5 = Translation(t3, u)
+      - t6 = Translation(t4, u)
+      - t7 = Translation(t5, u)
+      - t8 = Translation(t6, u)
+
+4e-e1:
+  classe: 4e
+  chapitre: E1 · La pensée informatique
+  url: /4e/e1/
+  activites:
+  - n: 1
+    titre: Multiple de 3 ?
+    duree: 20 min
+    outils: Scratch simulé
+    source: D’après la planche 1 du chapitre, exercice 6 « Multiple de 3 ? » (Cahier Sésamath 3e 2021, A5, série 1, ex. 4, nombres modifiés).
+    fiche:
+      titre: Planche 1 (PDF)
+      url: /pdf/4e/4e-e1-planche-01.pdf
+    outil_apres: 0
+    consigne: |
+      <p>Dans Scratch, <code>a modulo b</code> donne le reste de la division euclidienne de a par b. Le script ci-dessous contient deux pointillés entre guillemets.</p>
+      <p><b>1.</b> Complète les pointillés pour que le lutin indique si le nombre est un multiple de 3. Écris les deux textes choisis.</p>
+      <p><b>2.</b> Que dit le lutin si on répond 51 ? si on répond 82 ? Prévois, puis vérifie.</p>
+      <p><b>3.</b> Pour quels nombres la condition <code>(réponse modulo 3) = 0</code> est-elle vraie ?</p>
+    blocs:
+    - type: lutin
+      titre: 'Scratch simulé : multiple de 3 ?'
+      aide: <p>Écris un bloc par ligne, avec les mêmes mots que dans Scratch ; une boucle ou un bloc se ferme par la ligne <code>fin</code>. Les boutons colorés ajoutent un bloc sous la ligne de ton curseur. À chaque drapeau vert, le lutin repart du centre de la scène (0 ; 0), tourné vers la droite ; les variables gardent leur valeur, comme dans Scratch.</p>
+      lignes: 9
+      code: |
+        quand le drapeau vert est cliqué
+        demander "Donnez-moi un nombre entier, s'il vous plaît." et attendre
+        si (réponse modulo 3) = 0 alors
+          dire regrouper réponse et "…" pendant 2 secondes
+        sinon
+          dire regrouper réponse et "…" pendant 2 secondes
+        fin
+  - n: 2
+    titre: Des carrés espacés
+    duree: 25 min
+    outils: Scratch simulé
+    source: D’après la planche 2 du chapitre, exercice 5 « Des carrés espacés » (Cahier Sésamath 5e, E1, série 3, ex. 1, nombres modifiés).
+    fiche:
+      titre: Planche 2 (PDF)
+      url: /pdf/4e/4e-e1-planche-02.pdf
+    outil_apres: 0
+    consigne: |
+      <p>On veut tracer trois carrés de 40 pas, alignés, avec un espace de 20 pas entre deux carrés. Le Scratch simulé contient le programme du carré ; le lutin regarde vers la droite.</p>
+      <p><b>1.</b> Modifie le programme pour tracer les trois carrés, avec deux boucles « répéter » emboîtées. Recopie ta boucle extérieure et explique de combien de pas le lutin avance entre deux carrés.</p>
+      <p><b>2.</b> Que faut-il modifier pour obtenir 5 carrés accolés (sans espace) ? Vérifie avec le drapeau vert.</p>
+    blocs:
+    - type: lutin
+      titre: 'Scratch simulé : des carrés espacés'
+      aide: <p>Écris un bloc par ligne, avec les mêmes mots que dans Scratch ; une boucle ou un bloc se ferme par la ligne <code>fin</code>. Les boutons colorés ajoutent un bloc sous la ligne de ton curseur. À chaque drapeau vert, le lutin repart du centre de la scène (0 ; 0), tourné vers la droite ; les variables gardent leur valeur, comme dans Scratch.</p>
+      lignes: 12
+      code: |
+        quand le drapeau vert est cliqué
+        effacer tout
+        aller à x: -150 y: 50
+        s'orienter à 90
+        stylo en position d'écriture
+        répéter 4 fois
+          avancer de 40 pas
+          tourner ↻ de 90 degrés
+        fin
+
+3e-a4:
+  classe: 3e
+  chapitre: A4 · Puissances
+  url: /3e/a4/
+  activites:
+  - n: 1
+    titre: Exposants négatifs à la calculatrice
+    duree: 20 min
+    outils: Calculatrice
+    source: D’après la planche 2 du chapitre, exercice 11 « Exposants négatifs à la calculatrice » (Cahier Sésamath 3e 2021, A4, série 2, ex. 2) ; question 3 ajoutée.
+    fiche:
+      titre: Planche 2 (PDF)
+      url: /pdf/3e/3e-a4-planche-02.pdf
+    outil_apres: 0
+    consigne: |
+      <p>Une puissance d’exposant négatif se tape avec des parenthèses ou directement : 2<sup>−3</sup> se tape <code>2^-3</code> ou <code>2^(-3)</code>.</p>
+      <p><b>1.</b> À l’aide de ta calculatrice, écris chaque nombre sous la forme d’une puissance de 2 ou de 5 avec un exposant négatif : 0,25 ; 0,5 ; 0,2.</p>
+      <p><b>2.</b> Même question pour : 0,04 ; 0,008 ; 0,062 5.</p>
+      <p><b>3.</b> Pour l’un de ces nombres, explique ta méthode (par exemple en écrivant d’abord le nombre sous forme de fraction de numérateur 1).</p>
+    blocs:
+    - type: calculatrice
+      titre: Calculatrice
+      aide: <p>Tape ton calcul avec le clavier (ou celui de l’ordinateur), puis touche <b>=</b>. Chaque calcul s’ajoute à l’historique, qui fait partie de ton travail ; touche un résultat de l’historique pour le réutiliser.</p>
+
+3e-b1:
+  classe: 3e
+  chapitre: B1 · Proportionnalité
+  url: /3e/b1/
+  activites:
+  - n: 1
+    titre: Calculatrice cassée
+    duree: 25 min
+    outils: Calculatrice
+    source: D’après la planche 2 du chapitre, exercice 2 « Calculatrice cassée » (Cahier Sésamath 3e 2021, B1, série 1, ex. 5).
+    fiche:
+      titre: Planche 2 (PDF)
+      url: /pdf/3e/3e-b1-planche-02.pdf
+    outil_apres: 0
+    consigne: |
+      <p>Ma calculatrice est cassée : les touches <b>+</b>, <b>−</b> et <b>(−)</b> ne fonctionnent plus ! Nia me dit que je peux tout de même l’utiliser pour cet exercice. Comment dois-je m’y prendre ? Dans la calculatrice du carnet, n’utilise que les touches <b>×</b> et <b>÷</b> : ton historique le montrera.</p>
+      <p><b>1.</b> Que représentent, en litres, 35 % de 5,4 L ?</p>
+      <p><b>2.</b> Ma voiture consomme 5 % de moins que celle de mon voisin, qui consomme 6,7 L/100 km. Quelle est ma consommation en L/100 km ?</p>
+      <p><b>3.</b> Le prix de l’essence a augmenté de 3 % et coûte maintenant 1,442 €/L. Quel était le prix de l’essence avant l’augmentation ?</p>
+      <p><b>4.</b> Le pull que j’ai vu à 45,95 € est soldé à 36,76 €. Quel est le pourcentage de réduction ?</p>
+    blocs:
+    - type: calculatrice
+      titre: Calculatrice
+      aide: <p>Tape ton calcul avec le clavier (ou celui de l’ordinateur), puis touche <b>=</b>. Chaque calcul s’ajoute à l’historique, qui fait partie de ton travail ; touche un résultat de l’historique pour le réutiliser.</p>
+
+3e-b2:
+  classe: 3e
+  chapitre: B2 · Statistiques et probabilités
+  url: /3e/b2/
+  activites:
+  - n: 1
+    titre: Les notes d’un devoir
+    duree: 25 min
+    outils: Tableur
+    source: D’après la planche 1 du chapitre, exercice 3 « Avec le tableur » (Cahier Sésamath 3e 2021, B2, série 2, ex. 2).
+    fiche:
+      titre: Planche 1 (PDF)
+      url: /pdf/3e/3e-b2-planche-01.pdf
+    outil_apres: 0
+    consigne: |
+      <p>Voici les notes d’un devoir dans une feuille de calcul : la ligne 1 donne les notes, la ligne 2 leurs effectifs.</p>
+      <p><b>1.</b> Quelle formule écrire en L2 pour obtenir l’effectif total ? Saisis-la et donne le résultat.</p>
+      <p><b>2.</b> Calcule la note moyenne de ce devoir. Tu peux écrire en B3 la formule <code>=B1*B2</code>, la recopier jusqu’en K3, puis diviser la somme de la ligne 3 par l’effectif total. Écris tes formules et le résultat.</p>
+      <p><b>3.</b> Détermine la note médiane. Explique ta méthode (effectifs cumulés).</p>
+    blocs:
+    - type: tableur
+      titre: 'Tableur : notes et effectifs'
+      aide: <p>Touche une cellule, écris dans la barre du haut, puis valide avec <kbd>Entrée</kbd> ou ✓. Une formule commence par <code>=</code> ; les arguments sont séparés par <code>;</code>. Pour recopier une formule, choisis sa cellule, indique la dernière ligne (ou la dernière colonne) dans « jusqu’à », puis touche « Recopier ».</p>
+      colonnes: 13
+      lignes: 6
+      cellules:
+        A1: Note
+        B1: '8'
+        C1: '9'
+        D1: '10'
+        E1: '11'
+        F1: '12'
+        G1: '13'
+        H1: '14'
+        I1: '15'
+        J1: '16'
+        K1: '17'
+        A2: Eff.
+        B2: '2'
+        C2: '3'
+        D2: '1'
+        E2: '3'
+        F2: '5'
+        G2: '4'
+        H2: '1'
+        I2: '3'
+        J2: '2'
+        K2: '1'
+        A3: Note × Eff.
+
+3e-b3:
+  classe: 3e
+  chapitre: B3 · Fonctions
+  url: /3e/b3/
+  activites:
+  - n: 1
+    titre: Trois tarifs
+    duree: 35 min
+    outils: Tableur
+    source: D’après la planche 2 du chapitre, exercice 10 « Trois tarifs » (Cahier Sésamath 3e 2021, B3, série 7, ex. 2) ; le graphique est tracé au tableur-grapheur.
+    fiche:
+      titre: Planche 2 (PDF)
+      url: /pdf/3e/3e-b3-planche-02.pdf
+    outil_apres: 0
+    consigne: |
+      <p>Une école achète un logiciel. Tarif A : 19 € quel que soit le nombre d’élèves ; tarif B : 10 centimes par élève ; tarif C : 8 € plus 5 centimes par élève.</p>
+      <p><b>1.</b> Calcule avec le tableur le prix payé avec chaque tarif pour 100, 200 et 300 élèves (lignes 2 à 4). Écris tes formules et les prix obtenus.</p>
+      <p><b>2.</b> x représente le nombre d’élèves. Quelle fonction correspond au tarif C : x ⟼ 8 + 5x ; x ⟼ 8 + 0,05x ; x ⟼ 0,05 + 8x ? Quelle est sa nature ?</p>
+      <p><b>3.</b> Ajoute la colonne de 0 élève (en E1) et complète-la. Avec l’outil Graphique (type « Graphique cartésien »), représente les trois tarifs dans un même repère. Décris les trois représentations.</p>
+      <p><b>4.</b> Par lecture graphique, à partir de combien d’élèves le tarif A est-il plus intéressant que le tarif C ? Vérifie par un calcul.</p>
+      <p><b>5.</b> Dans l’école, il y a 209 élèves. Quel est le tarif le plus intéressant ? Vérifie avec le tableur (colonne F).</p>
+    blocs:
+    - type: tableur
+      titre: 'Tableur : trois tarifs'
+      aide: <p>Touche une cellule, écris dans la barre du haut, puis valide avec <kbd>Entrée</kbd> ou ✓. Une formule commence par <code>=</code> ; les arguments sont séparés par <code>;</code>. Pour recopier une formule, choisis sa cellule, indique la dernière ligne (ou la dernière colonne) dans « jusqu’à », puis touche « Recopier ».</p>
+      colonnes: 7
+      lignes: 6
+      graphique: true
+      cellules:
+        A1: Nombre d’élèves
+        B1: '100'
+        C1: '200'
+        D1: '300'
+        A2: Tarif A (€)
+        A3: Tarif B (€)
+        A4: Tarif C (€)
+
+3e-d3:
+  classe: 3e
+  chapitre: D3 · Triangle rectangle
+  url: /3e/d3/
+  activites:
+  - n: 1
+    titre: Trigonométrie à la calculatrice
+    duree: 25 min
+    outils: Calculatrice
+    source: D’après la planche 1 du chapitre, exercices 11 et 17 « À la calculatrice » (Cahier Sésamath 3e 2021, D3, série 2, ex. 1 et série 3, ex. 1).
+    fiche:
+      titre: Planche 1 (PDF)
+      url: /pdf/3e/3e-d3-planche-01.pdf
+    outil_apres: 0
+    consigne: |
+      <p>La calculatrice du carnet travaille en <b>degrés</b> (indication DEG sur l’écran). Les touches sin⁻¹, cos⁻¹ et tan⁻¹ donnent la mesure d’un angle aigu à partir de son sinus, de son cosinus ou de sa tangente.</p>
+      <p><b>1.</b> Calcule les valeurs, arrondies au centième, du sinus des angles : 30° ; 45° ; 20° ; 83° ; 60°.</p>
+      <p><b>2.</b> Calcule les valeurs, arrondies au centième, de la tangente des mêmes angles : 30° ; 45° ; 20° ; 83° ; 60°.</p>
+      <p><b>3.</b> Calcule la mesure, arrondie au degré, de l’angle aigu dont le sinus vaut 0,4 ; 0,32 ; 0,9 ; 0,5.</p>
+      <p><b>4.</b> Calcule la mesure, arrondie au degré, de l’angle aigu dont la tangente vaut 0,28 ; 1,5 ; 2,3 ; 3,5.</p>
+    blocs:
+    - type: calculatrice
+      titre: Calculatrice
+      aide: <p>Tape ton calcul avec le clavier (ou celui de l’ordinateur), puis touche <b>=</b>. Chaque calcul s’ajoute à l’historique, qui fait partie de ton travail ; touche un résultat de l’historique pour le réutiliser.</p>
+      trigo: true
+
 3e-e1:
   classe: 3e
   chapitre: E1 · La pensée informatique
@@ -15,8 +1022,10 @@
     titre: Losange et rosace
     duree: 30 min
     outils: Scratch simulé
-    source: "D’après la planche 2 du chapitre, exercice 2 « Losange et rosace » (Cahier Sésamath 3e 2021, D2, série 2, ex. 7, d’après brevet) ; question 3 ajoutée."
-    fiche: { titre: "Planche 2 (PDF)", url: /pdf/3e/3e-e1-planche-02.pdf }
+    source: D’après la planche 2 du chapitre, exercice 2 « Losange et rosace » (Cahier Sésamath 3e 2021, D2, série 2, ex. 7, d’après brevet) ; question 3 ajoutée.
+    fiche:
+      titre: Planche 2 (PDF)
+      url: /pdf/3e/3e-e1-planche-02.pdf
     outil_apres: 0
     consigne: |
       <p>On veut représenter avec Scratch un <b>losange</b> dont les côtés mesurent 50 pas et dont les angles mesurent 30° et 150°. Le lutin part du sommet de l’angle de 30°, en regardant vers la droite. On veut ensuite tracer une <b>rosace</b> de 12 losanges.</p>
@@ -26,8 +1035,8 @@
       <p><b>3.</b> Sans modifier le bloc « Losange », trace maintenant une rosace de 6 losanges régulièrement répartis. Quels nombres as-tu changés dans le script principal ? Les losanges se touchent-ils ? Explique.</p>
     blocs:
     - type: lutin
-      titre: "Scratch simulé : le losange et la rosace"
-      aide: "<p>Écris un bloc par ligne, avec les mêmes mots que dans Scratch ; une boucle ou un bloc se ferme par la ligne <code>fin</code>. Les boutons colorés ajoutent un bloc sous la ligne de ton curseur. À chaque drapeau vert, le lutin repart du centre de la scène (0 ; 0), tourné vers la droite.</p>"
+      titre: 'Scratch simulé : le losange et la rosace'
+      aide: <p>Écris un bloc par ligne, avec les mêmes mots que dans Scratch ; une boucle ou un bloc se ferme par la ligne <code>fin</code>. Les boutons colorés ajoutent un bloc sous la ligne de ton curseur. À chaque drapeau vert, le lutin repart du centre de la scène (0 ; 0), tourné vers la droite.</p>
       lignes: 15
       code: |
         quand le drapeau vert est cliqué
@@ -44,58 +1053,83 @@
             tourner ↻ de … degrés
           fin
         fin
-
-4e-b2:
-  classe: 4e
-  chapitre: B2 · Statistiques et probabilités
-  url: /4e/b2/
-  activites:
-  - n: 1
-    titre: Le tableur au service des statistiques
+  - n: 2
+    titre: Simuler un tirage
     duree: 30 min
-    outils: Tableur
-    source: "D’après la planche 2 du chapitre, exercices 2 « Avec un tableur » et 3 « La finale du 200 m » (Cahier Sésamath 4e 2021, B2, série 1, ex. 4 et 7)."
-    fiche: { titre: "Planche 2 (PDF)", url: /pdf/4e/4e-b2-planche-02.pdf }
+    outils: Scratch simulé
+    source: D’après la planche 1 du chapitre, exercice 5 « Simuler un tirage » (Cahier Sésamath 3e 2021, B2, série 1, ex. 10, questions f à i) ; les lettres A, B et C sont remplacées par des pointillés.
+    fiche:
+      titre: Planche 1 (PDF)
+      url: /pdf/3e/3e-e1-planche-01.pdf
     outil_apres: 0
     consigne: |
-      <p>Une station de ski a relevé le nombre de forfaits « journée » vendus de décembre à avril : ces nombres sont déjà saisis dans la ligne 2 du tableur. Plus bas, dans la ligne 6, on a saisi les temps, en secondes, des huit finalistes d’une course de 200 m.</p>
-      <p>Dans le tableur, une formule commence par le signe <code>=</code> et les arguments d’une fonction sont séparés par un point-virgule, par exemple <code>=ARRONDI(B8;2)</code>.</p>
-      <p><b>1.</b> Quel est le mois durant lequel la station a vendu le plus de forfaits ?</p>
-      <p><b>2.</b> Saisis dans la cellule G2 une formule qui calcule le nombre total de forfaits vendus. Recopie ta formule et le résultat obtenu.</p>
-      <p><b>3.</b> Saisis dans la cellule H2 une formule qui calcule le nombre moyen de forfaits vendus par mois, arrondi à l’unité. Recopie ta formule et le résultat obtenu.</p>
-      <p><b>4.</b> Dans les cellules B8, B9 et B10, calcule la moyenne des temps arrondie au centième, la médiane et l’étendue de la série des temps. Recopie tes trois formules et les résultats.</p>
-      <p><b>5.</b> Lors d’une finale plus ancienne, la moyenne des temps était de 20,68 s. Compare avec la finale étudiée.</p>
+      <p>Une urne bleue contient trois boules numérotées 2, 3 et 4 ; une urne rouge contient quatre boules numérotées 2, 3, 4 et 5. On tire au hasard une boule bleue, puis une boule rouge. On obtient un « double » lorsque les deux boules portent le même numéro : la probabilité d’obtenir un double est égale à 1/4.</p>
+      <p>On souhaite simuler cette expérience 1 000 fois. <i>Boule bleue</i>, <i>Boule rouge</i> et <i>Nombre de doubles</i> sont des variables. Le bloc « Tirer deux boules » est défini sous le script principal ; il reste à l’insérer. Les pointillés remplacent les lettres A (répétitions), B et C de la planche.</p>
+      <p><b>1.</b> Par quels nombres faut-il remplacer les pointillés A, B et C ? Complète le script.</p>
+      <p><b>2.</b> Dans le script principal, où faut-il placer le bloc « Tirer deux boules » ? Place-le et explique.</p>
+      <p><b>3.</b> Où faut-il placer le bloc « mettre Nombre de doubles à 0 » ? Ajoute provisoirement, à la fin du script principal, après la boucle, le bloc <code>dire Nombre de doubles</code>. Lance deux fois le drapeau vert sans le bloc « mettre Nombre de doubles à 0 », puis deux fois avec : qu’observes-tu ?</p>
+      <p><b>4.</b> On veut obtenir la fréquence d’apparition des doubles. Laquelle de ces instructions faut-il placer à la fin du script principal, après la boucle : (1) <code>dire Nombre de doubles</code> ; (2) <code>dire Nombre de doubles / 1000</code> ; (3) <code>dire Nombre de doubles * 1000</code> ? Ajoute-la, lance plusieurs fois la simulation (case « Instantané » cochée) et note les fréquences obtenues.</p>
     blocs:
-    - type: tableur
-      titre: "Tableur : forfaits et finale du 200 m"
-      aide: "<p>Touche une cellule, écris dans la barre du haut, puis valide avec <kbd>Entrée</kbd> ou ✓. Le bouton « Afficher les formules » montre les formules à la place des résultats.</p>"
-      colonnes: 9
-      lignes: 12
-      cellules:
-        A1: mois
-        B1: Déc.
-        C1: Janv.
-        D1: Fév.
-        E1: Mars
-        F1: Avril
-        G1: total
-        H1: moyenne
-        A2: N
-        B2: "60457"
-        C2: "60457"
-        D2: "148901"
-        E2: "100058"
-        F2: "10035"
-        A5: Finale du 200 m
-        A6: temps (s)
-        B6: "19,78"
-        C6: "20,02"
-        D6: "20,12"
-        E6: "20,12"
-        F6: "20,13"
-        G6: "20,19"
-        H6: "20,23"
-        I6: "20,43"
-        A8: moyenne
-        A9: médiane
-        A10: étendue
+    - type: lutin
+      titre: 'Scratch simulé : 1 000 tirages'
+      aide: <p>Écris un bloc par ligne, avec les mêmes mots que dans Scratch ; une boucle ou un bloc se ferme par la ligne <code>fin</code>. Les boutons colorés ajoutent un bloc sous la ligne de ton curseur. À chaque drapeau vert, le lutin repart du centre de la scène (0 ; 0), tourné vers la droite ; les variables gardent leur valeur, comme dans Scratch.</p>
+      lignes: 13
+      code: |
+        quand le drapeau vert est cliqué
+        répéter … fois
+          si Boule bleue = Boule rouge alors
+            ajouter 1 à Nombre de doubles
+          fin
+        fin
+
+        définir Tirer deux boules
+          mettre Boule bleue à nombre aléatoire entre 2 et …
+          mettre Boule rouge à nombre aléatoire entre 2 et …
+        fin
+  - n: 3
+    titre: Le motif de Hiro
+    duree: 35 min
+    outils: Scratch simulé
+    source: D’après la planche 2 du chapitre, exercice 3 « Le motif de Hiro » (Cahier Sésamath 3e 2021, D2, série 2, ex. 8).
+    fiche:
+      titre: Planche 2 (PDF)
+      url: /pdf/3e/3e-e1-planche-02.pdf
+    outil_apres: 0
+    consigne: |
+      <p>Hiro souhaite tracer un motif à l’aide de Scratch. « s’orienter à 90 » signifie se tourner vers la droite. Le motif est dessiné sur un quadrillage dont les carreaux mesurent 10 pas de côté ; le lutin part du point vert, vers la droite.</p>
+      <p><svg class="pi-fig" viewBox="0 0 90 112" width="90" height="112" role="img" aria-label="Motif de Hiro sur un quadrillage de carreaux de 10 pas ; départ au point vert, vers la droite"><g stroke="#9a96b8" stroke-width="1"><line x1="1" y1="1" x2="1" y2="111"/><line x1="23" y1="1" x2="23" y2="111"/><line x1="45" y1="1" x2="45" y2="111"/><line x1="67" y1="1" x2="67" y2="111"/><line x1="89" y1="1" x2="89" y2="111"/><line x1="1" y1="111" x2="89" y2="111"/><line x1="1" y1="89" x2="89" y2="89"/><line x1="1" y1="67" x2="89" y2="67"/><line x1="1" y1="45" x2="89" y2="45"/><line x1="1" y1="23" x2="89" y2="23"/><line x1="1" y1="1" x2="89" y2="1"/></g><polyline points="45,89 67,89 67,23 45,23 45,45 23,45 23,67 45,67 45,89" fill="none" stroke="#c2264a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="45" cy="89" r="6.5" fill="#1f7a3f"/><path d="M43,89 h6" stroke="#fff" stroke-width="2"/><path d="M49,86 l3,3 l-3,3" fill="none" stroke="#fff" stroke-width="1.6"/></svg></p>
+      <p>Le bloc « Motif » et le script principal sont saisis dans le Scratch simulé, avec des pointillés.</p>
+      <p><b>1.</b> Complète les six pointillés de la boucle dans le bloc « Motif ». Pour le vérifier seul, remplace provisoirement « répéter … fois » par « répéter 1 fois » et le second pointillé par 0.</p>
+      <p><b>2.</b> Quelle est l’aire du motif, en choisissant un carreau comme unité d’aire ?</p>
+      <p><b>3.</b> Le script principal trace quatre motifs. Sans comptage, quelle est l’aire de la figure formée par ces quatre motifs ? Justifie.</p>
+      <p><b>4.</b> Complète les pointillés du script principal qui permet d’obtenir la figure, puis vérifie avec le drapeau vert.</p>
+    blocs:
+    - type: lutin
+      titre: 'Scratch simulé : le motif de Hiro'
+      aide: <p>Écris un bloc par ligne, avec les mêmes mots que dans Scratch ; une boucle ou un bloc se ferme par la ligne <code>fin</code>. Les boutons colorés ajoutent un bloc sous la ligne de ton curseur. À chaque drapeau vert, le lutin repart du centre de la scène (0 ; 0), tourné vers la droite ; les variables gardent leur valeur, comme dans Scratch.</p>
+      lignes: 18
+      code: |
+        quand le drapeau vert est cliqué
+        s'orienter à 90
+        effacer tout
+        mettre la taille du stylo à 4
+        stylo en position d'écriture
+        répéter … fois
+          Motif
+          tourner ↺ de … degrés
+        fin
+
+        définir Motif
+          avancer de 10 pas
+          tourner ↺ de 90 degrés
+          avancer de 30 pas
+          répéter 2 fois
+            tourner ↺ de … degrés
+            avancer de … pas
+            tourner ↺ de … degrés
+            avancer de … pas
+            tourner ↻ de … degrés
+            avancer de … pas
+          fin
+          tourner ↺ de 90 degrés
+        fin

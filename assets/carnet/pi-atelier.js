@@ -1107,12 +1107,12 @@
   CEtape.prototype.charger = function () { this.ta.value = this.etat().texte || ''; this.auto(); this.peindre(); };
   CEtape.prototype.reinitialiser = function () { var e = this.etat(); e.texte = ''; e.fait = false; this.charger(); };
 
-  var OUTIL_ICO = { python: '&gt;_', pyimage: '&gt;_', geogebra: '△', tableur: '▦', numworks: '▤', scratch: '◆', lutin: '◆' };
+  var OUTIL_ICO = { python: '&gt;_', pyimage: '&gt;_', geogebra: '△', tableur: '▦', numworks: '▤', scratch: '◆', lutin: '◆', calculatrice: '▤' };
   function nomOutil(b) {
     if (!b) return 'Outil';
     if (b.titre) return b.titre;
     if (b.type === 'geogebra') return b.perspective === 'S' ? 'Tableur de GeoGebra' : 'GeoGebra';
-    return { python: 'Python', numworks: 'Calculatrice NumWorks', scratch: 'Scratch', pyimage: 'Python sur une image', lutin: 'Scratch simulé', tableur: 'Tableur' }[b.type] || 'Outil de l\'activité';
+    return { python: 'Python', numworks: 'Calculatrice NumWorks', scratch: 'Scratch', pyimage: 'Python sur une image', lutin: 'Scratch simulé', tableur: 'Tableur', calculatrice: 'Calculatrice' }[b.type] || 'Outil de l\'activité';
   }
   function COutil(at, def, n) { Cellule.call(this, at, def, n); }
   COutil.prototype = Object.create(Cellule.prototype);
@@ -1208,6 +1208,10 @@
       sec.appendChild(el('p', 'atl-lbl', 'Programme' + (e.code != null ? ' de l\'élève' : ' (programme de départ, non modifié)')));
       var pl = el('pre', 'atl-console'); pl.textContent = code || '(vide)'; pl.tabIndex = 0; sec.appendChild(pl);
       if (e.dessin) { var im = el('img', 'pi-lu-dessin'); attr(im, { src: e.dessin, alt: 'Dessin obtenu par le programme de l\'élève', width: 480, height: 360 }); sec.appendChild(im); }
+    } else if (b.type === 'calculatrice') {
+      var hc = el('div', 'pi-lu-tableur');
+      hc.innerHTML = window.PiCalculatrice ? window.PiCalculatrice.historiqueHTML(e.code || '') : '';
+      sec.appendChild(el('p', 'atl-lbl', 'Calculs de l\'élève')); sec.appendChild(hc);
     } else if (b.type === 'tableur') {
       var tb = el('div', 'pi-lu-tableur');
       if (window.PiTableur) tb.innerHTML = window.PiTableur.tableauHTML(e.code != null ? e.code : '', b); else tb.textContent = e.code || '(feuille non modifiée)';
@@ -1287,6 +1291,8 @@
         plus.appendChild(sm); plus.appendChild(menu); bar.appendChild(plus);
         doc.addEventListener('click', function (ev) { if (plus.open && ev.target.isConnected && !plus.contains(ev.target)) plus.open = false; });
         plus.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && plus.open) { plus.open = false; sm.focus(); } });
+        /* Pi : le menu reste dans l'écran quand la barre passe à la ligne (téléphone en paysage) */
+        plus.addEventListener('toggle', function () { menu.style.left = menu.style.right = ''; if (plus.open && menu.getBoundingClientRect().left < 8) { menu.style.left = '0'; menu.style.right = 'auto'; } });
         /* un travail choisi ou le choix de l'appareil ouvert : le menu se referme */
         inp.addEventListener('change', function () { plus.open = false; });
         bApp.addEventListener('click', function () { plus.open = false; });
@@ -1565,6 +1571,8 @@
         } else if (bo.type === 'lutin') {
           h.push('<p class="f">Programme' + (e.code != null ? '' : ' (programme de départ, non modifié)') + '</p><pre>' + esc(e.code != null ? e.code : (bo.code || '')) + '</pre>');
           if (e.dessin && /^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(e.dessin)) h.push('<p class="f">Dessin obtenu</p><img alt="Dessin obtenu par le programme" width="480" height="360" src="' + e.dessin + '">');
+        } else if (bo.type === 'calculatrice') {
+          h.push('<p class="f">Calculs faits avec la calculatrice du carnet</p>' + (window.PiCalculatrice ? window.PiCalculatrice.historiqueHTML(e.code || '') : '<pre>' + esc(e.code || '') + '</pre>'));
         } else if (bo.type === 'tableur') {
           h.push('<p class="f">Feuille de calcul' + (e.code != null ? '' : ' (non modifiée)') + '</p>' + (window.PiTableur ? window.PiTableur.tableauHTML(e.code != null ? e.code : '', bo) : '<pre>' + esc(e.code || '') + '</pre>'));
         } else if (bo.type === 'geogebra') h.push('<p class="meta">' + (e.ggb ? 'Construction GeoGebra jointe à ce fichier : elle réapparaît quand on rouvre le travail dans l\'activité.' : 'Construction GeoGebra non modifiée.') + '</p>');
