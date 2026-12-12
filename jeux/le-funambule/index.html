@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Le Funambule — π Pi, famille F1 « La Ligne graduée » (6e N1, N2 ; 5e A1, A3 ; 4e A3 ; 3e A3).
+     Jeu autonome : tout se passe dans le navigateur, rien n'est envoyé (aucune requête hors du site, aucun traceur).
+     Adresse : /jeux/le-funambule/?classe=6e&niveaux=1-5&niveau=2 (conventions de la salle de jeux de Pi). -->
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('pi-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff8ec">
+<meta name="description" content="Le Funambule : Nomi marche sur une droite graduée que tu zoomes du bout des doigts. Placer, lire, encadrer, arrondir, comparer et calculer avec des décimaux et des fractions, de la 6e à la 3e.">
+<title>Le Funambule · Les jeux de π Pi</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="/assets/polices/fredoka-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/polices/nunito-latin-400-normal.woff2" crossorigin>
+<script>window.SIGMA_PAS_DE_CHOIX = true; /* le jeu pose lui-même la question de l’appareil */</script>
+<script src="/jeux/commun/sigma-progression.js"></script>
+<link rel="stylesheet" href="lg.css?v=1">
+</head>
+<body class="lg">
+<a class="lg-saut" href="#lg-main">Aller au jeu</a>
+<header class="lg-barre">
+  <a class="lg-retour" href="/jeux/" aria-label="Retour à la salle de jeux"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Les jeux</span></a>
+  <p class="lg-marque"><b>Le Funambule</b><span id="lg-marque-classe"></span></p>
+  <div class="lg-regls">
+    <button class="lg-regl" type="button" id="lg-sons" aria-pressed="true" title="Couper les sons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="lg-onde" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="lg-barre-son" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="lg-sr">Sons</span></button>
+    <button class="lg-regl lg-ciel" type="button" id="lg-theme" aria-pressed="false" title="Passer au mode nuit"><svg class="lg-astre lg-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><svg class="lg-astre lg-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg><span class="lg-sr">Mode jour ou nuit</span></button>
+  </div>
+</header>
+
+<main id="lg-main" class="lg-main">
+  <!-- Accueil : classe, niveaux, épreuves -->
+  <section id="ecran-accueil" class="lg-ecran" aria-labelledby="lg-titre">
+    <div class="lg-hero">
+      <div class="lg-hero__txt">
+        <p class="lg-sur">La ligne graduée</p>
+        <h1 id="lg-titre">Le <span class="lg-surligne">Funambule</span></h1>
+        <p class="lg-chapeau">Nomi marche sur une droite graduée. Glisse-le du bout du doigt, zoome pour voir les petites graduations, et amène-le pile au bon endroit&#8239;!</p>
+      </div>
+      <div class="lg-hero__scene" aria-hidden="true" id="lg-hero-scene"></div>
+    </div>
+    <div class="lg-classes" role="tablist" aria-label="Ta classe" id="lg-classes"></div>
+    <div id="lg-accueil-corps"></div>
+  </section>
+
+  <!-- Partie -->
+  <section id="ecran-jeu" class="lg-ecran" hidden aria-label="Partie en cours">
+    <div class="lg-haut">
+      <button class="lg-mini" type="button" id="lg-quitter" aria-label="Quitter la partie"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+      <div class="lg-progres" id="lg-progres" aria-hidden="true"></div>
+      <p class="lg-niv" id="lg-niv"></p>
+      <p class="lg-chrono" id="lg-chrono" hidden></p>
+    </div>
+    <div class="lg-carte lg-consigne" id="lg-consigne" aria-live="polite"></div>
+    <div class="lg-machine" id="lg-machine" hidden></div>
+    <div class="lg-scene-boite" id="lg-scene-boite">
+      <div class="lg-scene" id="lg-scene" tabindex="0" role="slider" aria-label="Droite graduée : glisse Nomi" aria-valuetext="">
+        <svg id="lg-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+        <p class="lg-bulle-val" id="lg-val" aria-hidden="true"></p>
+      </div>
+      <div class="lg-outils" id="lg-outils">
+        <div class="lg-zoom" id="lg-zoom">
+          <button type="button" class="lg-rond" id="lg-gauche" aria-label="Décaler la droite vers la gauche">‹</button>
+          <button type="button" class="lg-rond" id="lg-moins" aria-label="Dézoomer">−</button>
+          <button type="button" class="lg-rond" id="lg-plus" aria-label="Zoomer">+</button>
+          <button type="button" class="lg-rond" id="lg-droite" aria-label="Décaler la droite vers la droite">›</button>
+        </div>
+        <div class="lg-partage" id="lg-partage" hidden>
+          <span class="lg-partage__t" id="lg-partage-t">Partage de l’unité</span>
+          <button type="button" class="lg-rond lg-rond--p" id="lg-p-moins" aria-label="Moins de parts">−</button>
+          <input type="number" inputmode="numeric" min="1" max="60" value="1" id="lg-p-n" aria-labelledby="lg-partage-t">
+          <button type="button" class="lg-rond lg-rond--p" id="lg-p-plus" aria-label="Plus de parts">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="lg-choix" id="lg-choix" role="group" aria-label="Réponses"></div>
+    <div class="lg-actions">
+      <button type="button" class="lg-aide-btn" id="lg-aide-btn" aria-expanded="false" aria-controls="lg-aide">Coup de pouce</button>
+      <button type="button" class="lg-btn lg-btn--go" id="lg-valider">Valider</button>
+    </div>
+    <div class="lg-aide" id="lg-aide" hidden></div>
+    <div class="lg-retour-q" id="lg-retour-q" hidden role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- Bilan -->
+  <section id="ecran-bilan" class="lg-ecran" hidden aria-live="polite"></section>
+</main>
+
+<div class="lg-voile" id="lg-appareil" hidden role="dialog" aria-modal="true" aria-labelledby="lg-app-t"></div>
+<div class="lg-fete" id="lg-fete" hidden role="dialog" aria-modal="true" aria-label="Médaille"></div>
+
+<script src="lg-outils.js?v=1"></script>
+<script src="lg-packs.js?v=1"></script>
+<script src="lg-jeu.js?v=1"></script>
+</body>
+</html>

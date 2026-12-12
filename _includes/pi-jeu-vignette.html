@@ -90,6 +90,26 @@
     <circle cx="60" cy="88" r="9" fill="#ff5c7a"/><circle cx="80" cy="90" r="9" fill="#ffd34d"/><circle cx="70" cy="70" r="9" fill="#fff"/>
     <rect x="118" y="38" width="50" height="50" rx="10" fill="#fff" transform="rotate(12 143 63)"/>
     <g fill="#1d1b3a" stroke="none"><circle cx="133" cy="52" r="4.5"/><circle cx="145" cy="64" r="4.5"/><circle cx="155" cy="76" r="4.5"/></g>
+  {%- when "robot-lutin" %}
+    <path d="M70 34V20" fill="none"/><circle cx="70" cy="17" r="5" fill="#ff5c7a"/>
+    <rect x="44" y="34" width="52" height="42" rx="14" fill="#fff8ec"/>
+    <rect x="52" y="42" width="36" height="24" rx="8" fill="#1d1b3a"/>
+    <circle cx="62" cy="54" r="4" fill="#9ff3ff" stroke="none"/><circle cx="78" cy="54" r="4" fill="#9ff3ff" stroke="none"/>
+    <rect x="54" y="76" width="32" height="16" rx="6" fill="#c9b3ff"/>
+    <rect x="46" y="92" width="18" height="12" rx="6" fill="#3d3a5c"/><rect x="76" y="92" width="18" height="12" rx="6" fill="#3d3a5c"/>
+    <rect x="114" y="30" width="66" height="22" rx="6" fill="#1f6fd6"/><text x="147" y="46" font-size="12" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" stroke="none" fill="#fff">avancer</text>
+    <rect x="114" y="58" width="66" height="22" rx="6" fill="#9a5b00"/><text x="147" y="74" font-size="12" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" stroke="none" fill="#fff">répéter</text>
+  {%- when "le-funambule" %}
+    <path d="M14 84 H186" stroke-width="4" fill="none"/>
+    <path d="M30 78v12M62 78v12M94 78v12M126 78v12M158 78v12M46 81v6M78 81v6M110 81v6M142 81v6M174 81v6" stroke-width="2.4" fill="none"/>
+    <text x="30" y="108" font-size="14" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" stroke="none" fill="#1d1b3a">0</text>
+    <text x="94" y="108" font-size="14" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" stroke="none" fill="#1d1b3a">1</text>
+    <text x="158" y="108" font-size="14" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" stroke="none" fill="#1d1b3a">2</text>
+    <path d="M62 56 Q110 62 158 56" stroke="#7a5a00" stroke-width="3.5" fill="none"/><circle cx="62" cy="56" r="5" fill="#ff5c7a"/><circle cx="158" cy="56" r="5" fill="#ff5c7a"/>
+    <path d="M110 30 C126 30 132 44 132 56 C132 70 122 80 110 80 C98 80 88 70 88 56 C88 44 94 30 110 30 Z" fill="#f4d06f"/>
+    <circle cx="103" cy="52" r="4" fill="#fff" stroke-width="2"/><circle cx="117" cy="52" r="4" fill="#fff" stroke-width="2"/>
+    <path d="M104 63 Q110 68 116 63" fill="none" stroke-width="2.4"/>
+    <path d="M110 84 l-5 9 h10 z" fill="#ff5c7a" stroke-width="2"/>
   {%- else %}
     <circle cx="100" cy="60" r="30" fill="#fff8ec"/>
   {%- endcase %}

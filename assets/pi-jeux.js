@@ -124,14 +124,17 @@
       else choix.push({ slug: j.slug, n: null, niv: null });
     });
     if (!choix.length) { box.hidden = true; return; }
-    var pas = choix.filter(function (c) { var r = P.games[cle(c.slug, classe)]; return c.n === null || !(r && r.pct && r.pct[c.n] >= 0.7); });
+    var pas = choix.filter(function (c) { var r = P.games[cle(c.slug, classe)]; return c.n === null || !(r && r.pct && r.pct[c.n] >= (J[c.slug].unite && J[c.slug].unite !== 'niveau' ? 1 : 0.7)); });
     var liste = pas.length ? pas : choix, c = liste[hash(jour() + classe) % liste.length], j = J[c.slug];
     var url = '/jeux/' + c.slug + '/' + (c.niv ? '?classe=' + classe + '&niveau=' + c.n : '');
-    box.querySelector('[data-pj-defi-txt]').innerHTML = c.n ? 'Dans le jeu <b>' + j.titre + '</b>, réussis le <b>niveau ' + c.n + '</b> avec au moins 70&nbsp;% de bonnes réponses.' : 'Fais une partie de <b>' + j.titre + '</b> et gagne de nouvelles étoiles.';
+    var puzzle = j.unite && j.unite !== 'niveau', seuil = puzzle ? 1 : 0.7;   // jeu à puzzles : le puzzle doit être entièrement réussi
+    box.querySelector('[data-pj-defi-txt]').innerHTML = !c.n ? 'Fais une partie de <b>' + j.titre + '</b> et gagne de nouvelles étoiles.'
+      : puzzle ? 'Dans le jeu <b>' + j.titre + '</b>, réussis le <b>' + j.unite + ' ' + c.n + '</b>.'
+      : 'Dans le jeu <b>' + j.titre + '</b>, réussis le <b>niveau ' + c.n + '</b> avec au moins 70&nbsp;% de bonnes réponses.';
     var lien = box.querySelector('[data-pj-defi-lien]'); lien.href = url;
     var k = cle(c.slug, classe), mem = jget('pi-jeux-defi'), r = P.games[k], fait = false;
     if (mem && mem.jour === jour() && mem.slug === c.slug && mem.n === c.n) {
-      fait = c.n ? !!(r && r.pct && r.pct[c.n] >= 0.7) : etoiles(k) > (mem.etoiles || 0);
+      fait = c.n ? !!(r && r.pct && r.pct[c.n] >= seuil) : etoiles(k) > (mem.etoiles || 0);
     }
     box.querySelector('[data-pj-defi-etat]').innerHTML = fait ? '<span class="pj-defi__ok">Défi relevé&#8239;! Reviens demain pour un nouveau défi.</span>' : 'Un nouveau défi chaque jour, pour ta classe.';
     box.classList.toggle('est-fait', fait);

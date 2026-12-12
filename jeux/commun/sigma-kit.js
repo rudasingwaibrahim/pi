@@ -405,7 +405,7 @@
   /* jeu ouvert avec un filtre de chapitre (?ch=N) : les autres niveaux ne sont pas affichés ; on indique où les trouver */
   function chHint() {
     var f = false; try { f = new URLSearchParams(location.search).has('ch') || new URLSearchParams(location.search).has('niveaux'); } catch (e) {}
-    return f ? '<span class="sk-ti-st lock">Ce lien n’affiche que les niveaux de ton chapitre&nbsp;: <a href="./" style="color:inherit;text-decoration:underline">ouvre le jeu complet</a> pour travailler les autres niveaux.</span>' : '';
+    return f ? '<span class="sk-ti-st lock">Ce lien n’affiche que les niveaux de ton chapitre. Les médailles de ta classe demandent aussi ceux de ton autre chapitre&nbsp;: <a href="./' + (PN && PN.classe ? '?classe=' + PN.classe : '') + '" style="color:inherit;text-decoration:underline">joue tous les niveaux' + (PN && PN.classe ? ' de ' + PN.classe : '') + '</a>.</span>' : '';
   }
   function unlocked(id) {
     var F = finalsOf(); if (!F[id]) return false; if (prof()) return true;

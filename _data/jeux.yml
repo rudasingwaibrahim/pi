@@ -3,6 +3,10 @@
 # et les liens « jeux: » des chapitres (page.yml des dossiers pi6e…pi3e/build/<c>/ et index.html des chapitres, écrits par le même script).
 #
 # Champs d'un jeu :
+#   source       « pi » pour un jeu original de Pi (pas de copie depuis Sigma Arcade : fichiers dans jeux/<slug>/, recopiés depuis leur
+#                dossier de travail par pi-jeux-sync.py s'il figure dans coord/pi-jeux-src/originaux.yml) ; absent = copie de Sigma Arcade
+#   platine      true : le jeu propose aussi la médaille Platine (4 médailles affichées) ; unite : nom d'un niveau (« puzzle »)
+#                pour le défi du jour (« réussis le puzzle N », relevé quand il est entièrement réussi)
 #   slug         dossier du jeu dans Sigma Arcade et dans /jeux/ de Pi
 #   titre        nom affiché ; accroche : phrase courte de la carte ; theme : identifiant de la liste « themes »
 #   duree        durée indicative d'une partie ; couleur : couleur de la vignette
@@ -42,9 +46,13 @@ themes:
   - id: probas
     nom: "Probabilités"
     picto: "⚂"
+  - id: informatique
+    nom: "Pensée informatique"
+    picto: "▶"
 
 jeux:
   - slug: rally
+    platine: true
     titre: "Rally, la course aux tables"
     accroche: "Pilote ta voiture et fonce vers la bonne porte. À chaque tour, tes tables deviennent plus rapides."
     theme: nombres
@@ -373,3 +381,88 @@ jeux:
         chapitres:
           - url: /3e/b2/
             texte: "Niveaux 5 et 6 : événement contraire, « A et B », « A ou B »."
+
+  - slug: robot-lutin
+    source: pi            # jeu écrit pour Pi (pas de copie depuis Sigma Arcade) : voir la note sur pi-jeux-sync.py ci-dessous
+    titre: "Boulon, le robot-lutin"
+    accroche: "Programme Boulon avec les blocs de ton cours : allume les lanternes, trace des dessins, ouvre les portes."
+    theme: informatique
+    duree: "2 à 5 min par puzzle"
+    couleur: "#ffd34d"
+    niveaux: [1, 2, 3, 4, 5, 6, 7, 8]   # 8 puzzles par classe, numérotés 1 à 8 dans chaque classe (puzzles différents d'une classe à l'autre)
+    base: 1
+    natif: true            # le jeu lit lui-même ?classe=, ?niveaux=, ?niveau=
+    platine: true          # médaille Platine (les rapides)
+    unite: puzzle
+    intro: "Kamé a construit un petit robot. Programme-le avec les vrais blocs de ton cours, avec le moins de blocs possible."
+    classes:
+      6e:
+        niv: [1, 2, 3, 4, 5, 6, 7, 8]
+        quoi: "8 puzzles · séquences, déplacements absolus et relatifs, répéter"
+        chapitres:
+          - url: /6e/i1/
+            texte: "Programme Boulon pas à pas : avancer, tourner, s’orienter et répéter, comme dans ton cours."
+      5e:
+        niv: [1, 2, 3, 4, 5, 6, 7, 8]
+        quoi: "8 puzzles · coordonnées, orientation, entrées et sorties, variable, répéter"
+        chapitres:
+          - url: /5e/e1/
+            texte: "Coordonnées de la scène, « s’orienter à », une variable pour un programme de calcul et la boucle « répéter »."
+      4e:
+        niv: [1, 2, 3, 4, 5, 6, 7, 8]
+        quoi: "8 puzzles · conditions simples, si … alors … sinon, variable, programmes à réparer"
+        chapitres:
+          - url: /4e/e1/
+            texte: "Ouvre la bonne porte avec « si … alors … sinon », fais grandir une variable et répare des programmes."
+      3e:
+        niv: [1, 2, 3, 4, 5, 6, 7, 8]
+        quoi: "8 puzzles · conditions composées, répéter jusqu’à ce que, mes blocs"
+        chapitres:
+          - url: /3e/e1/
+            texte: "Conditions composées (et, ou), boucle « répéter jusqu’à ce que » et ton propre bloc « Motif »."
+
+  - slug: le-funambule
+    source: pi            # jeu écrit pour Pi (pas de copie depuis Sigma Arcade)
+    titre: "Le Funambule"
+    accroche: "Nomi marche sur une droite graduée : glisse-le du bout du doigt, zoome, et pose-le pile au bon endroit."
+    theme: nombres
+    duree: "4 min par niveau"
+    couleur: "#8fd3ff"
+    niveaux: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+    base: 1
+    natif: true            # le jeu lit lui-même ?classe=, ?niveaux=, ?niveau=
+    platine: true          # médaille Platine (les rapides : 9 bonnes réponses sur 10 en 3 minutes)
+    intro: "Une droite graduée que tu zoomes du bout des doigts : place, lis, encadre, arrondis, compare et calcule avec des décimaux et des fractions."
+    classes:
+      6e:
+        niv: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+        quoi: "Niveaux 1 à 9 · décimaux et fractions sur la demi-droite graduée"
+        chapitres:
+          - url: /6e/n1/
+            niv: [1, 2, 3, 4, 5]
+            texte: "Niveaux 1 à 5 : lire et placer des décimaux sur la demi-droite, comparer, encadrer, intercaler, arrondir."
+          - url: /6e/n2/
+            niv: [6, 7, 8, 9]
+            texte: "Niveaux 6 à 9 : partage l’unité pour lire et placer des fractions, encadre-les, compare-les et additionne-les."
+      5e:
+        niv: [10, 11, 12, 13, 14]
+        quoi: "Niveaux 10 à 14 · machine à priorités, fractions sur la droite"
+        chapitres:
+          - url: /5e/a1/
+            niv: [10, 11]
+            texte: "Niveaux 10 et 11 : la machine à priorités, puis place le résultat sur la droite graduée."
+          - url: /5e/a3/
+            niv: [12, 13, 14]
+            texte: "Niveaux 12 à 14 : lis une abscisse sous plusieurs écritures, compare des fractions, additionne et soustrais."
+      4e:
+        niv: [15, 16, 17, 18]
+        quoi: "Niveaux 15 à 18 · signe, opposé, produit, inverse, priorités avec fractions"
+        chapitres:
+          - url: /4e/a3/
+            texte: "Niveaux 15 à 18 : place des nombres rationnels négatifs ou positifs : opposé, produit, inverse, quotient, priorités."
+      3e:
+        niv: [19, 20, 21]
+        quoi: "Niveaux 19 à 21 · fraction irréductible, quatre opérations, priorités et problèmes"
+        chapitres:
+          - url: /3e/a3/
+            texte: "Niveaux 19 à 21 : rends une fraction irréductible, enchaîne les quatre opérations et résous des problèmes de parts."

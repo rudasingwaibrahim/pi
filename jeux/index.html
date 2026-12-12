@@ -103,7 +103,7 @@ description: "La salle de jeux de π Pi : des jeux de maths pour le collège, ra
                 {%- endfor %}
               </p>
               <div class="pj-carte__bas">
-                <span class="pj-meds" data-pj-meds="{{ _cle }}" data-pj-tiers="{% if E.epreuves %}{{ E.epreuves | join: ',' }}{% elsif j.slug == 'rally' %}bronze,argent,or,platine{% else %}bronze,argent,or{% endif %}"></span>
+                <span class="pj-meds" data-pj-meds="{{ _cle }}" data-pj-tiers="{% if E.epreuves %}{{ E.epreuves | join: ',' }}{% elsif j.platine %}bronze,argent,or,platine{% else %}bronze,argent,or{% endif %}"></span>
                 <span class="pj-jouer" aria-hidden="true">Jouer <span class="pj-fleche">›</span></span>
               </div>
             </div>
@@ -136,7 +136,7 @@ description: "La salle de jeux de π Pi : des jeux de maths pour le collège, ra
           <li class="pj-tampon" style="--pj-c: {{ j.couleur }}" data-pj-tampon="{{ _cle }}">
             <span class="pj-tampon__vig">{% include pi-jeu-vignette.html j=j %}</span>
             <b>{{ j.titre }}</b>
-            <span class="pj-meds" data-pj-meds="{{ _cle }}" data-pj-tiers="{% if E.epreuves %}{{ E.epreuves | join: ',' }}{% elsif j.slug == 'rally' %}bronze,argent,or,platine{% else %}bronze,argent,or{% endif %}"></span>
+            <span class="pj-meds" data-pj-meds="{{ _cle }}" data-pj-tiers="{% if E.epreuves %}{{ E.epreuves | join: ',' }}{% elsif j.platine %}bronze,argent,or,platine{% else %}bronze,argent,or{% endif %}"></span>
           </li>
           {%- endif %}
           {%- endfor %}
@@ -156,7 +156,7 @@ description: "La salle de jeux de π Pi : des jeux de maths pour le collège, ra
 
 <script type="application/json" id="pj-donnees">{
   "jeux": [{%- for j in _J.jeux %}{% unless forloop.first %},{% endunless %}
-    {"slug": {{ j.slug | jsonify }}, "restreint": {% if j.niveaux.size > 0 %}true{% else %}false{% endif %}, "titre": {{ j.titre | jsonify }}, "theme": {{ j.theme | jsonify }}, "niveaux": {{ j.niveaux | jsonify }}, "classes": { {%- for e in j.classes %}{% unless forloop.first %},{% endunless %}{{ e[0] | jsonify }}: {"niv": {{ e[1].niv | default: "" | jsonify }}}{%- endfor %} }}
+    {"slug": {{ j.slug | jsonify }}, "restreint": {% if j.niveaux.size > 0 %}true{% else %}false{% endif %}, "unite": {{ j.unite | default: "niveau" | jsonify }}, "titre": {{ j.titre | jsonify }}, "theme": {{ j.theme | jsonify }}, "niveaux": {{ j.niveaux | jsonify }}, "classes": { {%- for e in j.classes %}{% unless forloop.first %},{% endunless %}{{ e[0] | jsonify }}: {"niv": {{ e[1].niv | default: "" | jsonify }}}{%- endfor %} }}
   {%- endfor %}]
 }</script>
-<script src="/assets/pi-jeux.js?v=3" defer></script>
+<script src="/assets/pi-jeux.js?v=4" defer></script>
