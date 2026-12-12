@@ -1,7 +1,8 @@
 {%- comment -%}
   _includes/pi-chapitre.html — page d'un chapitre de π Pi : les quatre étapes de Sigma (Comprendre, S'entraîner, Jouer, Vérifier).
   Front matter : niveau, chapitre (code, ex. N1), num, titre, nomi (1 à 4), nomi_dit, docs { cours_eleve, cours_complet }, planches / ds_blancs [{ num, pdf, corrige, contenu, duree }], dm [{ num, pdf, contenu, duree }] (jamais de corrigé de DM), erreurs [ … ],
-  quiz (nom du fichier _data/quiz/<nom>.yml), objectifs [« Je sais … »], jeu { titre, url, texte } (facultatif).
+  quiz (nom du fichier _data/quiz/<nom>.yml), objectifs [« Je sais … »], jeu { titre, url, texte } (facultatif, ouvert dans un nouvel onglet).
+  Carnets d'activité (outil Scratch simulé, tableur, Python, GeoGebra) : _data/carnets.yml, clé « <niveau court>-<chapitre> » ; listés dans l'étape 2, ouverts dans un nouvel onglet.
   Entraînement interactif (moteur assets/pi-quiz.js, repris de Sigma) : affiché seulement si /assets/quiz/<niveau>/<chapitre>.json
   existe (détection par site.static_files ; clé facultative « entrainement » pour donner une autre adresse).
   Progression enregistrée seulement sur l'appareil (localStorage « pi-prog »), par assets/pi.js ; scores de l'entraînement dans « pi-quiz-v1 ».
@@ -32,7 +33,7 @@
         <div>
           <p class="pi-fil"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <a href="{{ _niv.url }}">{{ _niv.nom }}</a> <span aria-hidden="true">›</span> <span aria-current="page">Chapitre {{ page.num }}</span></p>
           <h1 class="pi-entete__titre"><span class="pi-entete__niv">{{ page.chapitre }}</span> {{ page.titre }}</h1>
-          <p class="pi-programme">{{ _niv.nom }} · chapitre {{ page.num }}. D’après le Cahier Sésamath 6<sup>e</sup> (édition 2025, licence libre).</p>
+          <p class="pi-programme">{{ _niv.nom }} · chapitre {{ page.num }}. {%- case _niv.court -%}{%- when '6e' -%}{%- assign _cah = '6<sup>e</sup> (édition 2025' -%}{%- when '5e' -%}{%- assign _cah = '5<sup>e</sup> (édition 2026' -%}{%- when '4e' -%}{%- assign _cah = '4<sup>e</sup> (édition 2021' -%}{%- else -%}{%- assign _cah = '3<sup>e</sup> (édition 2021' -%}{%- endcase -%} D’après le Cahier Sésamath {{ _cah }}, licence libre).</p>
           {%- if _ami %}
           <div class="pi-ami">
             <img class="pi-ami__img" src="/assets/amis/{{ _ami.id }}.svg" alt="" width="136" height="147">
@@ -87,6 +88,17 @@
         </div>
         {%- endfor %}
         {%- endif %}
+        {%- assign _ck = _qdir | append: "-" | append: _qch -%}
+        {%- assign _carnets = site.data.carnets[_ck] -%}
+        {%- if _carnets %}
+        <h3 class="pi-ch__sous">Sur ordinateur ou tablette : les carnets</h3>
+        <p>Chaque carnet s’ouvre dans un nouvel onglet, pour garder le cours ouvert à côté. Consignes, outil et réponses sont au même endroit ; à la fin, tu télécharges ton travail ou tu l’envoies au professeur.</p>
+        {%- for a in _carnets.activites %}
+        <div class="pi-paire">
+          <a class="pi-doc pi-doc--carnet" href="{{ page.url }}carnet-{{ a.n }}/" target="_blank" rel="noopener"><b>Carnet {{ a.n }} · {{ a.titre }}</b><span>{{ a.outils }}{% if a.duree %} · {{ a.duree }}{% endif %} · s’ouvre dans un nouvel onglet</span></a>
+        </div>
+        {%- endfor %}
+        {%- endif %}
         <label class="pi-coche"><input type="checkbox" data-pi-etape="e"> Je me suis entraîné(e)</label>
       </section>
 
@@ -102,7 +114,7 @@
         {%- endif %}
         {%- if page.jeu %}
         <div class="pi-docs">
-          <a class="pi-doc" href="{{ page.jeu.url }}"><b>{{ page.jeu.titre }}</b><span>{{ page.jeu.texte }}</span></a>
+          <a class="pi-doc" href="{{ page.jeu.url }}" target="_blank" rel="noopener"><b>{{ page.jeu.titre }}</b><span>{{ page.jeu.texte }}</span></a>
         </div>
         {%- endif %}
       </section>
