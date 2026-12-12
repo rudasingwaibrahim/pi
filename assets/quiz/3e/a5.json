@@ -1,0 +1,723 @@
+{
+ "chapitre": 3,
+ "titre": "Nombres entiers",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Quel est le reste de la division euclidienne de $2\\,854$ par $12$ (le quotient est $237$) ?",
+    "type": "saisie",
+    "rep": [
+     "10"
+    ],
+    "mode": "num",
+    "expl": "$12 \\times 237 = 2\\,844$ et $2\\,854 - 2\\,844 = 10$.",
+    "src": "Cahier Sésamath 4e (2021), A5 série 1 ex. 1"
+   },
+   {
+    "q": "Dans la division euclidienne de $71$ par $n$, le quotient est $5$ et le reste $6$. Trouve $n$.",
+    "type": "saisie",
+    "rep": [
+     "13",
+     "n=13"
+    ],
+    "mode": "num",
+    "expl": "$71 - 6 = 65$ et $65 \\div 5 = 13$.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 1 ex. 1"
+   },
+   {
+    "q": "$9\\,462 = 219 \\times 43 + 45$. Quel est le reste de la division de $9\\,462$ par $43$ ?",
+    "type": "saisie",
+    "rep": [
+     "2"
+    ],
+    "mode": "num",
+    "expl": "$45 > 43$ : $9\\,462 = 43 \\times 220 + 2$.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 1 ex. 2"
+   },
+   {
+    "q": "Quel est le diviseur si le dividende est $194$, le quotient $21$ et le reste $5$ ?",
+    "type": "saisie",
+    "rep": [
+     "9"
+    ],
+    "mode": "num",
+    "expl": "$194 - 5 = 189 = 21 \\times 9$.",
+    "src": "Cahier Sésamath 4e (2021), A5 série 1 ex. 2"
+   },
+   {
+    "q": "Cite le nombre compris entre $20$ et $50$ divisible à la fois par $2$ et par $9$.",
+    "type": "saisie",
+    "rep": [
+     "36"
+    ],
+    "mode": "num",
+    "expl": "Les multiples de $18$ entre $20$ et $50$ : seulement $36$.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 1 ex. 6"
+   },
+   {
+    "q": "Compris entre $2\\,336$ et $2\\,352$, je suis divisible par $2$ et $3$ mais pas par $4$ ni par $9$. Qui suis-je ?",
+    "type": "saisie",
+    "rep": [
+     "2346",
+     "2 346"
+    ],
+    "mode": "num",
+    "aff": "$2\\,346$",
+    "expl": "$2\\,340$ est divisible par $4$ ; $2\\,346$ convient.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 1 ex. 7"
+   },
+   {
+    "q": "Quel chiffre faut-il écrire à la place de « … » pour que $80\\ldots$ soit divisible par $3$ ? (donne le plus petit)",
+    "type": "saisie",
+    "rep": [
+     "1"
+    ],
+    "mode": "num",
+    "expl": "$8 + 0 + 1 = 9$ est un multiple de $3$ : $801$.",
+    "src": "Cahier Sésamath 5e (2026), A1 série 6 ex. 12"
+   },
+   {
+    "q": "Quel est le plus petit multiple commun non nul à $6$ et $14$ ?",
+    "type": "saisie",
+    "rep": [
+     "42"
+    ],
+    "mode": "num",
+    "expl": "$6 \\times 7 = 42 = 14 \\times 3$.",
+    "src": "Cahier Sésamath 4e (2021), A5 série 1 ex. 7"
+   },
+   {
+    "q": "Quel est le plus petit multiple commun non nul à $30$ et $42$ ?",
+    "type": "saisie",
+    "rep": [
+     "210"
+    ],
+    "mode": "num",
+    "expl": "$42 \\times 5 = 210 = 30 \\times 7$.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 1 ex. 10"
+   },
+   {
+    "q": "Quel est le premier nombre impair qui a trois facteurs premiers différents ?",
+    "type": "saisie",
+    "rep": [
+     "105"
+    ],
+    "mode": "num",
+    "expl": "$3 \\times 5 \\times 7 = 105$.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 2 ex. 4"
+   },
+   {
+    "q": "Décompose $60$ en produit de facteurs premiers (écris par exemple 2^2*3*5).",
+    "type": "saisie",
+    "rep": [
+     "2^2*3*5"
+    ],
+    "mode": "prod",
+    "aff": "$2^2 \\times 3 \\times 5$",
+    "expl": "$60 = 2 \\times 2 \\times 3 \\times 5 = 2^2 \\times 3 \\times 5$.",
+    "src": "Programme 3e (exemple officiel) ; Cahier Sésamath 4e, A5 série 2"
+   },
+   {
+    "q": "Décompose $360$ en produit de facteurs premiers.",
+    "type": "saisie",
+    "rep": [
+     "2^3*3^2*5"
+    ],
+    "mode": "prod",
+    "aff": "$2^3 \\times 3^2 \\times 5$",
+    "expl": "$360 = 2^3 \\times 3^2 \\times 5$.",
+    "src": "Cahier Sésamath 4e (2021), A5 série 2 exercice corrigé"
+   },
+   {
+    "q": "Décompose $484$ en produit de facteurs premiers.",
+    "type": "saisie",
+    "rep": [
+     "2^2*11^2"
+    ],
+    "mode": "prod",
+    "aff": "$2^2 \\times 11^2$",
+    "expl": "$484 = 4 \\times 121 = 2^2 \\times 11^2$.",
+    "src": "Cahier Sésamath 4e (2021), A5 série 2 ex. 1"
+   },
+   {
+    "q": "Décompose $1\\,001$ en produit de facteurs premiers.",
+    "type": "saisie",
+    "rep": [
+     "7*11*13"
+    ],
+    "mode": "prod",
+    "aff": "$7 \\times 11 \\times 13$",
+    "expl": "$1\\,001 = 7 \\times 143 = 7 \\times 11 \\times 13$.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 1 ex. 8"
+   },
+   {
+    "q": "Rends irréductible $\\dfrac{66}{30}$.",
+    "type": "saisie",
+    "rep": [
+     "11/5"
+    ],
+    "aff": "$\\dfrac{11}{5}$",
+    "expl": "On divise par $6$.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 2 ex. 6"
+   },
+   {
+    "q": "Rends irréductible $\\dfrac{120}{90}$.",
+    "type": "saisie",
+    "rep": [
+     "4/3"
+    ],
+    "aff": "$\\dfrac{4}{3}$",
+    "expl": "On divise par $30$.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 2 ex. 6"
+   },
+   {
+    "q": "Rends irréductible $\\dfrac{280}{448}$.",
+    "type": "saisie",
+    "rep": [
+     "5/8"
+    ],
+    "aff": "$\\dfrac{5}{8}$",
+    "expl": "$280 = 2^3 \\times 5 \\times 7$ et $448 = 2^6 \\times 7$.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 2 exercice corrigé"
+   },
+   {
+    "q": "Rends irréductible $\\dfrac{15}{35}$.",
+    "type": "saisie",
+    "rep": [
+     "3/7"
+    ],
+    "aff": "$\\dfrac{3}{7}$",
+    "expl": "$15$ et $35$ sont dans la table de $5$.",
+    "src": "Programme 3e (exemple officiel)"
+   },
+   {
+    "q": "Rends irréductible $\\dfrac{63}{14}$.",
+    "type": "saisie",
+    "rep": [
+     "9/2"
+    ],
+    "aff": "$\\dfrac{9}{2}$",
+    "expl": "$63$ et $14$ sont dans la table de $7$.",
+    "src": "Programme 3e (exemple officiel)"
+   },
+   {
+    "q": "Combien de diviseurs a le nombre $100$ ?",
+    "type": "saisie",
+    "rep": [
+     "9"
+    ],
+    "mode": "num",
+    "expl": "$1$ ; $2$ ; $4$ ; $5$ ; $10$ ; $20$ ; $25$ ; $50$ ; $100$.",
+    "src": "Cahier Sésamath 4e (2021), A5 série 2 ex. 3 (nombres modifiés)"
+   },
+   {
+    "q": "$111$ est-il un nombre premier ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "expl": "$111 = 3 \\times 37$ (somme des chiffres : $3$).",
+    "src": "Cahier Sésamath 4e (2021), A5 série 1 ex. 14"
+   },
+   {
+    "q": "$47$ est-il un nombre premier ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 0,
+    "expl": "$47$ n’est divisible ni par $2$, ni par $3$, ni par $5$ (et $7 \\times 7 > 47$).",
+    "src": "Cahier Sésamath 4e (2021), A5 série 1 ex. 13"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Quel nombre est divisible par $9$ ?",
+    "choix": [
+     "$21\\,501$",
+     "$952$",
+     "$787$",
+     "$732$"
+    ],
+    "bonne": 0,
+    "expl": "$2 + 1 + 5 + 0 + 1 = 9$.",
+    "src": "Cahier Sésamath 4e (2021), A5 série 1 ex. 5"
+   },
+   {
+    "q": "Quel nombre est divisible par $3$ mais pas par $9$ ?",
+    "choix": [
+     "$732$",
+     "$675$",
+     "$3\\,402$",
+     "$952$"
+    ],
+    "bonne": 0,
+    "expl": "$7 + 3 + 2 = 12$ : divisible par $3$, pas par $9$.",
+    "src": "Cahier Sésamath 4e (2021), A5 série 1 ex. 5"
+   },
+   {
+    "q": "« 15 est un diviseur de 45 » signifie aussi :",
+    "choix": [
+     "45 est un multiple de 15",
+     "15 est un multiple de 45",
+     "45 divise 15",
+     "15 est divisible par 45"
+    ],
+    "bonne": 0,
+    "expl": "$45 = 15 \\times 3$.",
+    "src": "Cahier Sésamath 4e (2021), A5 série 1 ex. 4"
+   },
+   {
+    "q": "Quelle liste ne contient que des nombres premiers ?",
+    "choix": [
+     "$3$ ; $17$ ; $23$ ; $37$",
+     "$3$ ; $17$ ; $39$ ; $47$",
+     "$1$ ; $2$ ; $3$ ; $5$",
+     "$23$ ; $37$ ; $57$ ; $47$"
+    ],
+    "bonne": 0,
+    "expl": "$39 = 3 \\times 13$, $57 = 3 \\times 19$ et $1$ n’est pas premier.",
+    "src": "Cahier Sésamath 4e (2021), A5 série 1 ex. 13"
+   },
+   {
+    "q": "Quelle affirmation est vraie ?",
+    "choix": [
+     "$1$ n’est pas premier",
+     "aucun nombre pair n’est premier",
+     "tous les nombres impairs sont premiers",
+     "$111$ est premier"
+    ],
+    "bonne": 0,
+    "expl": "$1$ n’a qu’un seul diviseur ; $2$ est pair et premier ; $9$ est impair et non premier.",
+    "src": "Cahier Sésamath 4e (2021), A5 série 1 ex. 14"
+   },
+   {
+    "q": "La décomposition de $348$ en produit de facteurs premiers est :",
+    "choix": [
+     "$2^2 \\times 3 \\times 29$",
+     "$4 \\times 87$",
+     "$2 \\times 174$",
+     "$2^2 \\times 87$"
+    ],
+    "bonne": 0,
+    "expl": "$348 = 4 \\times 87 = 2^2 \\times 3 \\times 29$.",
+    "src": "Cahier Sésamath 4e (2021), A5 série 2 ex. 1"
+   },
+   {
+    "q": "La décomposition de $540$ est :",
+    "choix": [
+     "$2^2 \\times 3^3 \\times 5$",
+     "$2^3 \\times 3^2 \\times 5$",
+     "$2^2 \\times 3^2 \\times 15$",
+     "$2 \\times 3^3 \\times 10$"
+    ],
+    "bonne": 0,
+    "expl": "$540 = 4 \\times 135 = 2^2 \\times 27 \\times 5$.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 2 ex. 2"
+   },
+   {
+    "q": "$7 \\times 3^2 \\times 9 \\times 21$ s’écrit en facteurs premiers :",
+    "choix": [
+     "$3^5 \\times 7^2$",
+     "$3^4 \\times 7^2$",
+     "$3^5 \\times 7$",
+     "$3^3 \\times 7^2$"
+    ],
+    "bonne": 0,
+    "expl": "$9 = 3^2$ et $21 = 3 \\times 7$ : $3^{2 + 2 + 1} \\times 7^2$.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 2 ex. 1"
+   },
+   {
+    "q": "Quelle fraction est simplifiable ?",
+    "choix": [
+     "$\\dfrac{42}{39}$",
+     "$\\dfrac{3}{19}$",
+     "$\\dfrac{1}{82}$",
+     "$\\dfrac{7}{29}$"
+    ],
+    "bonne": 0,
+    "expl": "$42$ et $39$ sont divisibles par $3$.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 2 ex. 5"
+   },
+   {
+    "q": "$\\dfrac{385}{165}$ est égale à :",
+    "choix": [
+     "$\\dfrac{7}{3}$",
+     "$\\dfrac{77}{35}$",
+     "$\\dfrac{11}{5}$",
+     "$\\dfrac{5}{3}$"
+    ],
+    "bonne": 0,
+    "expl": "On divise par $5$ puis par $11$.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 2 ex. 6"
+   },
+   {
+    "q": "$\\dfrac{153}{189}$ est égale à :",
+    "choix": [
+     "$\\dfrac{17}{21}$",
+     "$\\dfrac{51}{61}$",
+     "$\\dfrac{3}{7}$",
+     "$\\dfrac{17}{23}$"
+    ],
+    "bonne": 0,
+    "expl": "$153 = 9 \\times 17$ et $189 = 9 \\times 21$.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 2 ex. 6"
+   },
+   {
+    "q": "$\\dfrac{1}{6} + \\dfrac{-3}{14}$ est égal à :",
+    "choix": [
+     "$-\\dfrac{1}{21}$",
+     "$-\\dfrac{2}{20}$",
+     "$\\dfrac{1}{21}$",
+     "$-\\dfrac{1}{14}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{7}{42} - \\dfrac{9}{42} = -\\dfrac{2}{42}$.",
+    "src": "Cahier Sésamath 4e (2021), A5 série 1 ex. 7"
+   },
+   {
+    "q": "$\\dfrac{3}{8} + \\dfrac{7}{12}$ est égal à :",
+    "choix": [
+     "$\\dfrac{23}{24}$",
+     "$\\dfrac{10}{20}$",
+     "$\\dfrac{10}{24}$",
+     "$\\dfrac{23}{96}$"
+    ],
+    "bonne": 0,
+    "expl": "$24$ est le plus petit multiple commun : $\\dfrac{9}{24} + \\dfrac{14}{24}$.",
+    "src": "Cahier Sésamath 4e (2021), A5 série 1 ex. 7"
+   },
+   {
+    "q": "$y = 2 \\times 3^5 \\times 7^2$ et $x = 3^4 \\times 7$. Alors :",
+    "choix": [
+     "$y = 42x$",
+     "$y = 6x$",
+     "$y$ n’est pas un multiple de $x$",
+     "$y = 21x$"
+    ],
+    "bonne": 0,
+    "expl": "$y = 3^4 \\times 7 \\times (2 \\times 3 \\times 7)$.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 1 ex. 9"
+   },
+   {
+    "q": "Quel nombre est divisible à la fois par $2$ et par $3$ ?",
+    "choix": [
+     "$204$",
+     "$87$",
+     "$59$",
+     "$103$"
+    ],
+    "bonne": 0,
+    "expl": "$204$ est pair et $2 + 0 + 4 = 6$.",
+    "src": "Cahier Sésamath 5e (2026), A1 série 6 ex. 11"
+   },
+   {
+    "q": "Un nombre impair :",
+    "choix": [
+     "n’a pas $2$ dans sa décomposition",
+     "est toujours premier",
+     "est divisible par $3$",
+     "a toujours deux diviseurs"
+    ],
+    "bonne": 0,
+    "expl": "S’il avait le facteur $2$, il serait pair.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 2 ex. 4"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Multiple et diviseur",
+    "texte": "Comme $45 = 15 \\times 3$, on dit que $45$ est un {{multiple}} de $15$ et que $15$ est un {{diviseur}} de $45$.",
+    "expl": "$45$ est divisible par $15$.",
+    "src": "Cours A5 §1.1"
+   },
+   {
+    "titre": "Critère par 3",
+    "texte": "Un entier est divisible par $3$ si la {{somme}} de ses chiffres est divisible par $3$ ; il est divisible par $5$ si son chiffre des unités est $0$ ou {{5|cinq}}.",
+    "expl": "Critères de divisibilité du cours.",
+    "src": "Cours A5 §1.1"
+   },
+   {
+    "titre": "Nombre premier",
+    "texte": "Un nombre premier a exactement {{2|deux}} diviseurs : $1$ et lui-même. Le plus petit nombre premier est {{2|deux}}.",
+    "expl": "$1$ n’est pas premier.",
+    "src": "Cours A5 §2.1"
+   },
+   {
+    "titre": "Décomposition",
+    "texte": "$60 = 2^2 \\times 3 \\times 5$ est la décomposition de $60$ en produit de facteurs {{premiers}}. Dans $360 = 2^3 \\times 3^2 \\times 5$, l’exposant de $2$ est {{3|trois}}.",
+    "expl": "$360 = 8 \\times 9 \\times 5$.",
+    "src": "Cours A5 §2.1"
+   },
+   {
+    "titre": "Fraction irréductible",
+    "texte": "Pour rendre $\\dfrac{280}{448}$ irréductible, on supprime les facteurs communs : on obtient une fraction de dénominateur {{8|huit}}.",
+    "expl": "$\\dfrac{280}{448} = \\dfrac{5}{8}$.",
+    "src": "Cours A5 §3.1"
+   },
+   {
+    "titre": "Multiple commun",
+    "texte": "Pour additionner deux fractions, on cherche un {{multiple}} commun aux dénominateurs. Pour $30$ et $42$, le plus petit est {{210}}.",
+    "expl": "$210 = 30 \\times 7 = 42 \\times 5$.",
+    "src": "Cours A5 §3.2"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Rends irréductible $\\dfrac{504}{540}$.",
+    "choix": [
+     "$\\dfrac{14}{15}$",
+     "$\\dfrac{7}{15}$",
+     "$\\dfrac{28}{30}$",
+     "$\\dfrac{56}{60}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{2^3 \\times 3^2 \\times 7}{2^2 \\times 3^3 \\times 5} = \\dfrac{14}{15}$.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 2 ex. 9"
+   },
+   {
+    "q": "Rends irréductible $\\dfrac{1\\,204}{258}$.",
+    "choix": [
+     "$\\dfrac{14}{3}$",
+     "$\\dfrac{602}{129}$",
+     "$\\dfrac{7}{3}$",
+     "$\\dfrac{28}{6}$"
+    ],
+    "bonne": 0,
+    "expl": "On divise par $86 = 2 \\times 43$.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 2 ex. 10"
+   },
+   {
+    "q": "La fraction $\\dfrac{231}{712}$ :",
+    "choix": [
+     "est irréductible",
+     "se simplifie par $3$",
+     "se simplifie par $7$",
+     "se simplifie par $11$"
+    ],
+    "bonne": 0,
+    "expl": "$231 = 3 \\times 7 \\times 11$ et $712 = 2^3 \\times 89$.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 2 ex. 11"
+   },
+   {
+    "q": "$\\dfrac{4 \\times 15 \\times 14}{21 \\times 10 \\times 22}$ est égal à :",
+    "choix": [
+     "$\\dfrac{2}{11}$",
+     "$\\dfrac{4}{11}$",
+     "$\\dfrac{1}{11}$",
+     "$\\dfrac{2}{7}$"
+    ],
+    "bonne": 0,
+    "expl": "Après simplification, il reste $\\dfrac{2}{11}$.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 2 ex. 8"
+   },
+   {
+    "q": "$\\dfrac{2^2 \\times 3 \\times 5^3}{2 \\times 3^3 \\times 5^2}$ est égal à :",
+    "choix": [
+     "$\\dfrac{10}{9}$",
+     "$\\dfrac{10}{3}$",
+     "$\\dfrac{5}{9}$",
+     "$\\dfrac{20}{9}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{2 \\times 5}{3^2}$.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 2 ex. 8"
+   },
+   {
+    "q": "$\\dfrac{270}{96}$ sous forme irréductible :",
+    "choix": [
+     "$\\dfrac{45}{16}$",
+     "$\\dfrac{135}{48}$",
+     "$\\dfrac{90}{32}$",
+     "$\\dfrac{15}{16}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{2 \\times 3^3 \\times 5}{2^5 \\times 3} = \\dfrac{3^2 \\times 5}{2^4}$.",
+    "src": "Cahier Sésamath 4e (2021), A5 série 2 ex. 4"
+   },
+   {
+    "q": "$\\dfrac{252}{198}$ sous forme irréductible :",
+    "choix": [
+     "$\\dfrac{14}{11}$",
+     "$\\dfrac{126}{99}$",
+     "$\\dfrac{28}{22}$",
+     "$\\dfrac{7}{11}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{2^2 \\times 3^2 \\times 7}{2 \\times 3^2 \\times 11} = \\dfrac{14}{11}$.",
+    "src": "Cahier Sésamath 4e (2021), A5 série 2 ex. 5 (nombres modifiés)"
+   },
+   {
+    "q": "$\\dfrac{7}{30} - \\dfrac{-3}{42}$ est égal à :",
+    "choix": [
+     "$\\dfrac{32}{105}$",
+     "$\\dfrac{4}{105}$",
+     "$\\dfrac{10}{72}$",
+     "$\\dfrac{64}{105}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{49}{210} + \\dfrac{15}{210} = \\dfrac{64}{210} = \\dfrac{32}{105}$.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 1 ex. 10"
+   },
+   {
+    "q": "$\\dfrac{12}{21} - \\dfrac{9}{14}$ est égal à :",
+    "choix": [
+     "$-\\dfrac{1}{14}$",
+     "$\\dfrac{3}{7}$",
+     "$\\dfrac{1}{14}$",
+     "$-\\dfrac{1}{7}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{8}{14} - \\dfrac{9}{14}$.",
+    "src": "Cahier Sésamath 4e (2021), A5 série 1 ex. 7"
+   },
+   {
+    "q": "Le nombre $43\\,467$ est divisible :",
+    "choix": [
+     "par $3$ mais pas par $9$",
+     "par $9$",
+     "par $2$",
+     "par $5$"
+    ],
+    "bonne": 0,
+    "expl": "$4 + 3 + 4 + 6 + 7 = 24$ : multiple de $3$, pas de $9$.",
+    "src": "Cahier Sésamath 5e (2026), A1 série 6 ex. 11"
+   },
+   {
+    "q": "Quel chiffre écrire à la place de « … » pour que $217\\ldots$ soit divisible par $9$ ?",
+    "choix": [
+     "$8$",
+     "$7$",
+     "$2$",
+     "$0$"
+    ],
+    "bonne": 0,
+    "expl": "$2 + 1 + 7 + 8 = 18$.",
+    "src": "Cahier Sésamath 5e (2026), A1 série 6 ex. 12"
+   },
+   {
+    "q": "$165$ pommes et $105$ framboises, tartelettes identiques avec tous les fruits. On peut en faire :",
+    "choix": [
+     "$5$",
+     "$9$",
+     "$10$",
+     "$2$"
+    ],
+    "bonne": 0,
+    "expl": "$165$ et $105$ finissent par $5$ ; $1 + 6 + 5 = 12$ n’est pas un multiple de $9$.",
+    "src": "Cahier Sésamath 5e (2026), A1 série 6 ex. 18"
+   },
+   {
+    "q": "$252 = 2^2 \\times 3^2 \\times 7$ et $308 = 2^2 \\times 7 \\times 11$. Alors $252 \\times 308$ s’écrit :",
+    "choix": [
+     "$2^4 \\times 3^2 \\times 7^2 \\times 11$",
+     "$2^4 \\times 3^2 \\times 7 \\times 11$",
+     "$2^2 \\times 3^2 \\times 7^2 \\times 11$",
+     "$2^4 \\times 3^4 \\times 7^2 \\times 11$"
+    ],
+    "bonne": 0,
+    "expl": "On ajoute les exposants de chaque facteur.",
+    "src": "Cahier Sésamath 4e (2021), A5 série 2 ex. 1"
+   },
+   {
+    "q": "$1\\,001 = 7 \\times 11 \\times 13$. Lequel n’est pas un diviseur de $1\\,001$ ?",
+    "choix": [
+     "$21$",
+     "$77$",
+     "$91$",
+     "$143$"
+    ],
+    "bonne": 0,
+    "expl": "$21 = 3 \\times 7$ et $3$ n’est pas dans la décomposition.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 1 ex. 8"
+   },
+   {
+    "q": "Sans calculer : $A = 45 \\times 28$ et $B = 35 \\times 36$. Alors :",
+    "choix": [
+     "$\\dfrac{A}{B} = 1$",
+     "$A > B$",
+     "$A < B$",
+     "$\\dfrac{A}{B} = \\dfrac{4}{5}$"
+    ],
+    "bonne": 0,
+    "expl": "$A$ et $B$ ont la même décomposition $2^2 \\times 3^2 \\times 5 \\times 7$.",
+    "src": "Cahier Sésamath 4e (2021), A5 série 2 ex. 2"
+   },
+   {
+    "q": "$\\dfrac{180}{420}$ sous forme irréductible :",
+    "choix": [
+     "$\\dfrac{3}{7}$",
+     "$\\dfrac{18}{42}$",
+     "$\\dfrac{9}{21}$",
+     "$\\dfrac{3}{14}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{2^2 \\times 3^2 \\times 5}{2^2 \\times 3 \\times 5 \\times 7} = \\dfrac{3}{7}$.",
+    "src": "Cahier Sésamath 4e (2021), A5 série 2 ex. 5 (nombres modifiés)"
+   },
+   {
+    "q": "La décomposition de $1\\,470$ en produit de facteurs premiers est :",
+    "choix": [
+     "$2 \\times 3 \\times 5 \\times 7^2$",
+     "$2 \\times 3 \\times 5 \\times 49$",
+     "$2 \\times 3^2 \\times 5 \\times 7$",
+     "$2 \\times 3 \\times 7^2$"
+    ],
+    "bonne": 0,
+    "expl": "$1\\,470 = 10 \\times 147 = 2 \\times 5 \\times 3 \\times 7^2$.",
+    "src": "Cahier Sésamath 4e (2021), A5 série 2 ex. 1"
+   },
+   {
+    "q": "$15$ et $35$ sont dans la table de $5$. Simplifiée, $\\dfrac{15}{35}$ vaut :",
+    "choix": [
+     "$\\dfrac{3}{7}$",
+     "$\\dfrac{1}{2}$",
+     "$\\dfrac{5}{7}$",
+     "$\\dfrac{3}{5}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{3 \\times 5}{7 \\times 5} = \\dfrac{3}{7}$.",
+    "src": "Programme 3e (exemple officiel)"
+   },
+   {
+    "q": "Quel nombre est une fraction décimale cachée ?",
+    "choix": [
+     "$\\dfrac{7}{16}$",
+     "$\\dfrac{2}{45}$",
+     "$\\dfrac{25}{75}$",
+     "$\\dfrac{1}{3}$"
+    ],
+    "bonne": 0,
+    "expl": "$16 = 2^4$ : $\\dfrac{7}{16} = \\dfrac{4\\,375}{10\\,000}$.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 3 ex. 8"
+   },
+   {
+    "q": "Une somme de deux multiples de $24$ :",
+    "choix": [
+     "est un multiple de $24$",
+     "est un multiple de $48$",
+     "est impaire",
+     "n’est jamais un multiple de $24$"
+    ],
+    "bonne": 0,
+    "expl": "$24k + 24k' = 24(k + k')$.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 1 ex. 11"
+   }
+  ]
+ }
+}

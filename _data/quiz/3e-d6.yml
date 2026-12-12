@@ -1,0 +1,96 @@
+- q: 'La sphère de centre O et de rayon 5 cm est formée des points M tels que :'
+  choix:
+  - OM ≤ 5 cm
+  - OM = 5 cm
+  - OM = 10 cm
+  - OM < 5 cm
+  bonne: 1
+  explication: 'Sphère : OM = r. La boule, elle, contient aussi l’intérieur (OM ≤ r).'
+- q: 'Un grand cercle d’une sphère de rayon 4 cm a pour rayon :'
+  choix:
+  - 2 cm
+  - 8 cm
+  - 4 cm
+  - on ne peut pas savoir
+  bonne: 2
+  explication: Un grand cercle a le même centre et le même rayon que la sphère.
+- q: 'La section d’un cylindre par un plan perpendiculaire à son axe est :'
+  choix:
+  - un disque de même rayon que la base
+  - un rectangle
+  - un triangle
+  - un disque plus petit
+  bonne: 0
+  explication: Chaque tranche perpendiculaire à l’axe est identique à la base.
+- q: 'La section d’un cylindre par un plan parallèle à son axe est :'
+  choix:
+  - un disque
+  - un cercle
+  - un triangle
+  - un rectangle
+  bonne: 3
+  explication: Un des côtés du rectangle est la hauteur du cylindre.
+- q: 'La section d’un pavé droit par un plan parallèle à une face est :'
+  choix:
+  - un triangle
+  - un rectangle de mêmes dimensions que la face
+  - un disque
+  - un carré toujours
+  bonne: 1
+  explication: On découpe une tranche identique à la face.
+- q: 'Une sphère de rayon 13 cm est coupée à 5 cm de son centre. Le rayon de la section est :'
+  choix:
+  - 8 cm
+  - 18 cm
+  - 12 cm
+  - 5 cm
+  bonne: 2
+  explication: 'Pythagore : 13² − 5² = 144, donc le rayon vaut 12 cm.'
+- q: 'Le volume d’une pyramide de base 𝓑 et de hauteur h est :'
+  choix:
+  - 𝓑 × h ÷ 3
+  - 𝓑 × h
+  - 𝓑 × h ÷ 2
+  - 3 × 𝓑 × h
+  bonne: 0
+  explication: C’est le tiers du volume du prisme de même base et de même hauteur.
+- q: 'Le volume d’une boule de rayon r est :'
+  choix:
+  - (4/3)πr²
+  - πr²
+  - (4/3)πr³
+  - (1/3)πr³
+  bonne: 2
+  explication: 'V = (4/3) × π × r³ : le rayon est au cube.'
+- q: 'Le volume d’une boule de rayon 3 cm vaut environ :'
+  choix:
+  - 113 cm³
+  - 28 cm³
+  - 38 cm³
+  - 339 cm³
+  bonne: 0
+  explication: (4/3) × π × 27 = 36π ≈ 113 cm³.
+- q: 'Le volume d’un cône de rayon 6 cm et de hauteur 5 cm vaut :'
+  choix:
+  - 180π cm³
+  - 60π cm³
+  - 20π cm³
+  - 150π cm³
+  bonne: 1
+  explication: π × 6² × 5 ÷ 3 = 60π cm³.
+- q: 'Un patron formé d’un rectangle et de deux disques est celui :'
+  choix:
+  - d’un cône
+  - d’une pyramide
+  - d’un prisme
+  - d’un cylindre
+  bonne: 3
+  explication: Les deux disques sont les bases, le rectangle est la face latérale enroulée.
+- q: 'Dans un pavé ABCDEFGH (ABCD en haut, E sous A), la face EAB de la pyramide EABCD est :'
+  choix:
+  - équilatérale
+  - rectangle en A
+  - rectangle en E
+  - isocèle en B
+  bonne: 1
+  explication: (AE) est perpendiculaire à la face ABCD, donc à (AB).

@@ -75,6 +75,39 @@ chapitres:
     d1: moka
     d2: zelie
     e1: kame
+  4e:
+    a2: tikou
+    a3: moka
+    a4: tikou
+    d2: filou
+    d3: filou
+    d4: filou
+    d5: filou
+    d6: filou
+    a6: tikou
+    a7: tikou
+    a8: tikou
+    b1: moka
+    b2: zelie
+    a5: tikou
+    c: pitou
+    b3: zelie
+    e1: kame
+  3e:
+    a3: moka
+    a4: tikou
+    a5: tikou
+    a7: tikou
+    a8: tikou
+    b1: moka
+    b2: zelie
+    b3: zelie
+    d2: filou
+    d3: lino
+    d4: moka
+    d5: filou
+    d6: filou
+    e1: kame
 
 prefixes:
   6e: { n: tikou, m: pitou, g: filou, d: zelie, p: moka, i: kame }

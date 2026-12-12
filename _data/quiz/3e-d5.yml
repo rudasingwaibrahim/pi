@@ -1,0 +1,96 @@
+- q: 'Sur une droite graduée, −8 et 4 sont séparés par 6 intervalles. Un intervalle vaut :'
+  choix:
+  - '6'
+  - '2'
+  - '12'
+  - '4'
+  bonne: 1
+  explication: 'L’écart est 4 − (−8) = 12, pour 6 intervalles : 12 ÷ 6 = 2.'
+- q: 'Deux points symétriques par rapport à l’origine d’une droite graduée ont des abscisses :'
+  choix:
+  - égales
+  - inverses
+  - opposées
+  - nulles
+  bonne: 2
+  explication: Par exemple 3 et −3.
+- q: 'Un intervalle vaut 0,1. Le point situé 6 graduations à droite de −4 a pour abscisse :'
+  choix:
+  - −3,4
+  - −4,6
+  - '2'
+  - −3,6
+  bonne: 0
+  explication: −4 + 0,6 = −3,4.
+- q: 'Dans les coordonnées (x ; y) d’un point, on écrit d’abord :'
+  choix:
+  - l’ordonnée
+  - l’origine
+  - le nom du point
+  - l’abscisse
+  bonne: 3
+  explication: L’abscisse (axe horizontal), puis l’ordonnée (axe vertical).
+- q: 'Pour placer P(−2 ; 1), on part de O et on va :'
+  choix:
+  - 2 à droite et 1 en bas
+  - 2 à gauche et 1 en haut
+  - 1 à gauche et 2 en haut
+  - 2 en bas et 1 à gauche
+  bonne: 1
+  explication: 'Abscisse −2 : vers la gauche. Ordonnée 1 : vers le haut.'
+- q: 'Le point (−3 ; −2) est situé :'
+  choix:
+  - en bas à gauche
+  - en haut à gauche
+  - en bas à droite
+  - sur un axe
+  bonne: 0
+  explication: Ses deux coordonnées sont négatives.
+- q: Quel point est sur l’axe des ordonnées ?
+  choix:
+  - (−5 ; 0)
+  - (3 ; 3)
+  - (0 ; −3)
+  - (−1 ; 1)
+  bonne: 2
+  explication: Sur l’axe des ordonnées, l’abscisse est nulle.
+- q: 'Le symétrique de M(−2 ; 1) par rapport à l’axe des abscisses est :'
+  choix:
+  - (2 ; 1)
+  - (2 ; −1)
+  - (1 ; −2)
+  - (−2 ; −1)
+  bonne: 3
+  explication: Même abscisse, ordonnée opposée.
+- q: 'Le symétrique de M(−2 ; 1) par rapport à l’origine est :'
+  choix:
+  - (2 ; −1)
+  - (−2 ; −1)
+  - (2 ; 1)
+  - (−1 ; 2)
+  bonne: 0
+  explication: Les deux coordonnées sont opposées.
+- q: 'Le rectangle EFGH a pour sommets opposés E(−5 ; −2) et G(3 ; 4). Le centre de son cercle circonscrit est :'
+  choix:
+  - (−2 ; 2)
+  - (−1 ; 1)
+  - (4 ; 3)
+  - (−1 ; 3)
+  bonne: 1
+  explication: 'C’est le milieu de la diagonale [EG] : ((−5 + 3) ÷ 2 ; (−2 + 4) ÷ 2).'
+- q: 'Les points A(2 ; 2) et C(2 ; −1) ont :'
+  choix:
+  - la même ordonnée
+  - des coordonnées opposées
+  - la même abscisse
+  - rien en commun
+  bonne: 2
+  explication: Leur abscisse est 2.
+- q: 'Le point (x ; y) devient (−y ; x). L’image de (2 ; 1) est :'
+  choix:
+  - (1 ; 2)
+  - (−2 ; −1)
+  - (1 ; −2)
+  - (−1 ; 2)
+  bonne: 3
+  explication: '−y = −1 et x = 2 : l’image est (−1 ; 2).'

@@ -1,0 +1,96 @@
+- q: Laquelle de ces expressions est un produit ?
+  choix:
+  - 3x + 2
+  - 5(x + 4)
+  - x² − 4
+  - 2x − 1
+  bonne: 1
+  explication: La dernière opération de 5(x + 4) est une multiplication.
+- q: Comment écrit-on un nombre impair (n entier) ?
+  choix:
+  - 2n
+  - n + 1
+  - 2n + 1
+  - n²
+  bonne: 2
+  explication: Un nombre pair 2n, plus 1.
+- q: '−(5 − 4x) est égal à :'
+  choix:
+  - −5 − 4x
+  - 5 + 4x
+  - −5 + 4x
+  - 5 − 4x
+  bonne: 2
+  explication: Devant des parenthèses précédées de −, on change tous les signes.
+- q: '5x − (2x − 3) est égal à :'
+  choix:
+  - 3x + 3
+  - 3x − 3
+  - 7x − 3
+  - 3x
+  bonne: 0
+  explication: 5x − 2x + 3 = 3x + 3.
+- q: Développe (x + 1)(x + 5).
+  choix:
+  - x² + 5
+  - x² + 6x + 5
+  - x² + 5x + 5
+  - 2x + 6
+  bonne: 1
+  explication: x² + 5x + x + 5 = x² + 6x + 5.
+- q: '(a + b)² est égal à :'
+  choix:
+  - a² + b²
+  - a² + ab + b²
+  - 2a + 2b
+  - a² + 2ab + b²
+  bonne: 3
+  explication: N’oublie pas le double produit 2ab.
+- q: Développe (7x + 2)(7x − 2).
+  choix:
+  - 49x² − 4
+  - 49x² + 4
+  - 14x² − 4
+  - 49x² − 28x − 4
+  bonne: 0
+  explication: (a + b)(a − b) = a² − b² avec a = 7x et b = 2.
+- q: Factorise x² − 49.
+  choix:
+  - (x − 7)²
+  - (x − 49)(x + 49)
+  - (x − 7)(x + 7)
+  - x(x − 49)
+  bonne: 2
+  explication: a² − b² = (a − b)(a + b) avec a = x et b = 7.
+- q: Factorise (x + 2)(2x − 1) + (x + 2)(3x + 2).
+  choix:
+  - (x + 2)(5x + 1)
+  - (x + 2)(5x + 3)
+  - (x + 2)²(5x)
+  - (x + 2)(x + 3)
+  bonne: 0
+  explication: 'Le facteur commun est (x + 2) : (x + 2)(2x − 1 + 3x + 2).'
+- q: Factorise 64x² − 49.
+  choix:
+  - (8x − 7)²
+  - (8x − 7)(8x + 7)
+  - (64x − 49)(64x + 49)
+  - (32x − 7)(32x + 7)
+  bonne: 1
+  explication: 64x² = (8x)² et 49 = 7².
+- q: Combien vaut 101² − 99² ?
+  choix:
+  - '2'
+  - '200'
+  - '400'
+  - '4'
+  bonne: 2
+  explication: (101 − 99)(101 + 99) = 2 × 200 = 400.
+- q: 'La somme de deux entiers consécutifs n et n + 1 est :'
+  choix:
+  - toujours paire
+  - toujours impaire
+  - un multiple de 3
+  - égale à 2n
+  bonne: 1
+  explication: n + (n + 1) = 2n + 1, qui est impair.

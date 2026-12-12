@@ -1,0 +1,744 @@
+{
+ "chapitre": 7,
+ "titre": "Statistiques et probabilités",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Calcule la moyenne de la série $12$ ; $15$ ; $9$ ; $14$.",
+    "type": "saisie",
+    "rep": [
+     "12,5",
+     "12.5"
+    ],
+    "mode": "num",
+    "aff": "$12{,}5$",
+    "expl": "$(12 + 15 + 9 + 14) \\div 4 = 50 \\div 4 = 12{,}5$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 1 ex. 1 (nombres modifiés)"
+   },
+   {
+    "q": "Donne la médiane de la série $34$ ; $39$ ; $31$ ; $45$ ; $40$ ; $32$ ; $36$ ; $45$ ; $42$.",
+    "type": "saisie",
+    "rep": [
+     "39"
+    ],
+    "mode": "num",
+    "expl": "Rangée : $31$ ; $32$ ; $34$ ; $36$ ; $39$ ; … : la $5^{\\text{e}}$ valeur est $39$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 2 ex. 4 (neuf valeurs)"
+   },
+   {
+    "q": "Calcule l’étendue de la série $34$ ; $39$ ; $31$ ; $45$ ; $40$ ; $32$.",
+    "type": "saisie",
+    "rep": [
+     "14"
+    ],
+    "mode": "num",
+    "expl": "$45 - 31 = 14$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 2 ex. 4 (six valeurs)"
+   },
+   {
+    "q": "Donne la médiane de la série $9{,}81$ ; $9{,}89$ ; $9{,}91$ ; $9{,}93$ ; $9{,}94$ ; $9{,}96$ ; $10{,}04$ ; $10{,}06$.",
+    "type": "saisie",
+    "rep": [
+     "9,935",
+     "9.935"
+    ],
+    "mode": "num",
+    "aff": "$9{,}935$",
+    "expl": "$8$ valeurs : moyenne des $4^{\\text{e}}$ et $5^{\\text{e}}$, $\\dfrac{9{,}93 + 9{,}94}{2} = 9{,}935$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 3 ex. 4"
+   },
+   {
+    "q": "Effectifs : $3$ ; $5$ ; $5$ ; $7$. Quel est le dernier effectif cumulé croissant ?",
+    "type": "saisie",
+    "rep": [
+     "20"
+    ],
+    "mode": "num",
+    "expl": "$3 + 5 + 5 + 7 = 20$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 2 ex. 1"
+   },
+   {
+    "q": "Une série a $500$ valeurs. Quel est le rang du premier quartile ?",
+    "type": "saisie",
+    "rep": [
+     "125"
+    ],
+    "mode": "num",
+    "expl": "$500 \\div 4 = 125$.",
+    "src": "Cahier Sésamath 3e (2021), B2 exercice corrigé p. 54 (question ajoutée)"
+   },
+   {
+    "q": "Une série a $25$ valeurs. Quel est le rang du troisième quartile ?",
+    "type": "saisie",
+    "rep": [
+     "19"
+    ],
+    "mode": "num",
+    "expl": "$3 \\times 25 \\div 4 = 18{,}75$, arrondi à l’entier supérieur : $19$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 3 ex. 3"
+   },
+   {
+    "q": "Une série a $108$ valeurs. Quel est le rang du premier quartile ?",
+    "type": "saisie",
+    "rep": [
+     "27"
+    ],
+    "mode": "num",
+    "expl": "$108 \\div 4 = 27$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 3 ex. 1"
+   },
+   {
+    "q": "Série rangée de $9$ valeurs : $31$ ; $32$ ; $34$ ; $36$ ; $39$ ; $40$ ; $42$ ; $45$ ; $45$. Quel est son premier quartile ?",
+    "type": "saisie",
+    "rep": [
+     "34"
+    ],
+    "mode": "num",
+    "expl": "$9 \\div 4 = 2{,}25$ : rang $3$, soit $34$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 2 ex. 4 (neuf valeurs)"
+   },
+   {
+    "q": "Même série. Quel est son troisième quartile ?",
+    "type": "saisie",
+    "rep": [
+     "42"
+    ],
+    "mode": "num",
+    "expl": "$27 \\div 4 = 6{,}75$ : rang $7$, soit $42$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 2 ex. 4 (neuf valeurs)"
+   },
+   {
+    "q": "Une urne contient $7$ boules blanches, $5$ noires et $6$ grises. Probabilité de tirer une noire ? (fraction)",
+    "type": "saisie",
+    "rep": [
+     "5/18"
+    ],
+    "mode": "num",
+    "expl": "$5$ noires sur $18$ boules.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 2"
+   },
+   {
+    "q": "La probabilité d’un événement est $0{,}35$. Quelle est celle de l’événement contraire ?",
+    "type": "saisie",
+    "rep": [
+     "0,65",
+     "0.65"
+    ],
+    "mode": "num",
+    "aff": "$0{,}65$",
+    "expl": "$1 - 0{,}35 = 0{,}65$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 4 ex. 4 (nombres modifiés)"
+   },
+   {
+    "q": "Sur $180$ billets, $4$ font gagner une enceinte. Probabilité de gagner l’enceinte ? (fraction simplifiée)",
+    "type": "saisie",
+    "rep": [
+     "1/45"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{4}{180} = \\dfrac{1}{45}$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 1"
+   },
+   {
+    "q": "$P(A) = 0{,}5$ ; $P(B) = 0{,}4$ ; $P(A \\cap B) = 0{,}2$. Calcule $P(A \\cup B)$.",
+    "type": "saisie",
+    "rep": [
+     "0,7",
+     "0.7"
+    ],
+    "mode": "num",
+    "aff": "$0{,}7$",
+    "expl": "$0{,}5 + 0{,}4 - 0{,}2 = 0{,}7$.",
+    "src": "Pi 3e B2, cours 2.2"
+   },
+   {
+    "q": "$P(A) = \\dfrac{20}{45}$ ; $P(B) = \\dfrac{18}{45}$ ; $P(A \\cap B) = \\dfrac{5}{45}$. Calcule $P(A \\cup B)$ (fraction de dénominateur $45$).",
+    "type": "saisie",
+    "rep": [
+     "33/45",
+     "11/15"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{20 + 18 - 5}{45} = \\dfrac{33}{45}$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 4 (question ajoutée)"
+   },
+   {
+    "q": "On lance deux pièces. Combien y a-t-il d’issues ?",
+    "type": "saisie",
+    "rep": [
+     "4"
+    ],
+    "mode": "num",
+    "expl": "(P ; P), (P ; F), (F ; P), (F ; F).",
+    "src": "Cahier Sésamath 3e (2021), B2 exercice corrigé p. 46"
+   },
+   {
+    "q": "On tire deux fois avec remise dans une urne de $15$ boules. Combien de tirages possibles ?",
+    "type": "saisie",
+    "rep": [
+     "225"
+    ],
+    "mode": "num",
+    "expl": "$15 \\times 15 = 225$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 6"
+   },
+   {
+    "q": "Urne de $15$ boules dont $5$ rouges, deux tirages avec remise. Probabilité de deux rouges ? (fraction simplifiée)",
+    "type": "saisie",
+    "rep": [
+     "1/9"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{5 \\times 5}{15 \\times 15} = \\dfrac{25}{225} = \\dfrac{1}{9}$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 6"
+   },
+   {
+    "q": "On lance deux dés. Combien d’issues donnent la somme $7$ ?",
+    "type": "saisie",
+    "rep": [
+     "6"
+    ],
+    "mode": "num",
+    "expl": "(1 ; 6), (2 ; 5), (3 ; 4), (4 ; 3), (5 ; 2), (6 ; 1).",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 13"
+   },
+   {
+    "q": "Malik obtient $13$ fois pile sur $20$ lancers. Fréquence de pile ?",
+    "type": "saisie",
+    "rep": [
+     "0,65",
+     "0.65"
+    ],
+    "mode": "num",
+    "aff": "$0{,}65$",
+    "expl": "$13 \\div 20 = 0{,}65$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 11"
+   },
+   {
+    "q": "$170$ fois la somme $7$ sur $1\\,000$ lancers : quelle fréquence en pourcentage ? (nombre seul)",
+    "type": "saisie",
+    "rep": [
+     "17",
+     "17 %"
+    ],
+    "mode": "num",
+    "expl": "$170 \\div 1\\,000 = 0{,}17 = 17~\\%$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 13"
+   },
+   {
+    "q": "Avec $20$ lancers, la fréquence de pile est $0{,}65$. Peut-on affirmer que la pièce est truquée ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "expl": "$20$ lancers, c’est trop peu pour conclure.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 11"
+   },
+   {
+    "q": "La somme des probabilités d’un événement et de son contraire vaut-elle $1$ ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 0,
+    "expl": "$P(A) + P(\\overline{A}) = 1$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 4 ex. 4"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Salaires : $950$ € (×4), $1\\,250$ € (×8), $1\\,500$ € (×6), $2\\,500$ € (×2), $3\\,500$ € (×1). La médiane est :",
+    "choix": [
+     "$1\\,250$ €",
+     "$1\\,500$ €",
+     "$1\\,490$ €",
+     "$2\\,500$ €"
+    ],
+    "bonne": 0,
+    "expl": "$21$ salaires : la $11^{\\text{e}}$ valeur est $1\\,250$ €.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 2 ex. 5"
+   },
+   {
+    "q": "Dans la série précédente, la moyenne ($\\approx 1\\,490$ €) est supérieure à la médiane car :",
+    "choix": [
+     "quelques salaires élevés font monter la moyenne",
+     "la médiane est toujours plus petite",
+     "il y a beaucoup de petits salaires",
+     "l’étendue est petite"
+    ],
+    "bonne": 0,
+    "expl": "Les salaires de $2\\,500$ € et $3\\,500$ € tirent la moyenne vers le haut.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 2 ex. 5"
+   },
+   {
+    "q": "Le premier quartile $Q_1$ d’une série est :",
+    "choix": [
+     "la plus petite valeur telle qu’au moins $25~\\%$ des valeurs lui sont inférieures ou égales",
+     "la valeur qui partage la série en deux",
+     "le quart de la plus grande valeur",
+     "la moyenne du premier quart"
+    ],
+    "bonne": 0,
+    "expl": "C’est la définition du cours.",
+    "src": "Pi 3e B2, cours 1.2"
+   },
+   {
+    "q": "Une boîte à moustaches représente :",
+    "choix": [
+     "minimum, $Q_1$, médiane, $Q_3$, maximum",
+     "moyenne, médiane, étendue",
+     "les effectifs de chaque valeur",
+     "minimum, moyenne, maximum"
+    ],
+    "bonne": 0,
+    "expl": "Ce sont les cinq valeurs de position.",
+    "src": "Pi 3e B2, cours 1.2"
+   },
+   {
+    "q": "Notes de $108$ élèves : $Q_1 = 9$ et $Q_3 = 15$. Alors :",
+    "choix": [
+     "au moins $75~\\%$ des élèves ont $15$ ou moins",
+     "exactement $25~\\%$ des élèves ont $9$",
+     "la moyenne vaut $12$",
+     "l’étendue vaut $6$"
+    ],
+    "bonne": 0,
+    "expl": "Par définition de $Q_3$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 3 ex. 1 (question ajoutée)"
+   },
+   {
+    "q": "Colis : $1$ kg (3), $2$ kg (5), $3$ kg (6), $4$ kg (5), $5$ kg (2), $6$ kg (2), $7$ kg (1). La médiane est :",
+    "choix": [
+     "$3$ kg",
+     "$4$ kg",
+     "$3{,}5$ kg",
+     "$2$ kg"
+    ],
+    "bonne": 0,
+    "expl": "$24$ colis : $12^{\\text{e}}$ et $13^{\\text{e}}$ valeurs égales à $3$ kg.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 3 ex. 2"
+   },
+   {
+    "q": "Quelle formule de tableur donne la médiane des cellules B2 à B26 ?",
+    "choix": [
+     "=MEDIANE(B2:B26)",
+     "=MOYENNE(B2:B26)",
+     "=MAX(B2:B26)-MIN(B2:B26)",
+     "=SOMME(B2:B26)"
+    ],
+    "bonne": 0,
+    "expl": "MEDIANE donne la médiane ; MAX − MIN donne l’étendue.",
+    "src": "Pi 3e B2, cours 1.3"
+   },
+   {
+    "q": "Une urne contient $7$ blanches, $5$ noires et $6$ grises. Le contraire de « tirer une noire » est :",
+    "choix": [
+     "tirer une blanche ou une grise",
+     "tirer une blanche",
+     "tirer une grise",
+     "ne pas tirer de boule"
+    ],
+    "bonne": 0,
+    "expl": "Toutes les issues qui ne sont pas « noire ».",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 2"
+   },
+   {
+    "q": "$296$ carreaux dont $162$ noirs et $2$ blancs. Probabilité de piocher un noir ou un blanc :",
+    "choix": [
+     "$\\dfrac{41}{74}$",
+     "$\\dfrac{162}{296}$",
+     "$\\dfrac{2}{296}$",
+     "$\\dfrac{81}{74}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{164}{296} = \\dfrac{41}{74}$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 5"
+   },
+   {
+    "q": "La relation entre réunion et intersection est :",
+    "choix": [
+     "$P(A \\cup B) + P(A \\cap B) = P(A) + P(B)$",
+     "$P(A \\cup B) = P(A) \\times P(B)$",
+     "$P(A \\cap B) = P(A) + P(B)$",
+     "$P(A \\cup B) = 1 - P(A)$"
+    ],
+    "bonne": 0,
+    "expl": "C’est la propriété du cours.",
+    "src": "Pi 3e B2, cours 2.2"
+   },
+   {
+    "q": "Classe de $25$ élèves : $14$ filles, $5$ externes dont $3$ filles. Probabilité de choisir une fille ou un externe :",
+    "choix": [
+     "$\\dfrac{16}{25}$",
+     "$\\dfrac{19}{25}$",
+     "$\\dfrac{3}{25}$",
+     "$\\dfrac{22}{25}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{14 + 5 - 3}{25} = \\dfrac{16}{25}$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 3 (question ajoutée)"
+   },
+   {
+    "q": "Un couple a deux enfants. Probabilité d’avoir deux filles :",
+    "choix": [
+     "$\\dfrac{1}{4}$",
+     "$\\dfrac{1}{2}$",
+     "$\\dfrac{1}{3}$",
+     "$\\dfrac{3}{4}$"
+    ],
+    "bonne": 0,
+    "expl": "Issues : FF, FG, GF, GG.",
+    "src": "Cahier Sésamath 3e (2021), B2 exercice corrigé p. 46"
+   },
+   {
+    "q": "Roues A (1 ; 2 ; 3 ; 4) et B (6 ; 7 ; 8 ; 9) forment un nombre à deux chiffres. Probabilité d’un nombre supérieur à $40$ :",
+    "choix": [
+     "$0{,}25$",
+     "$0{,}5$",
+     "$0{,}4$",
+     "$0{,}75$"
+    ],
+    "bonne": 0,
+    "expl": "$46$, $47$, $48$, $49$ : $4$ issues sur $16$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 7"
+   },
+   {
+    "q": "Quand on augmente le nombre de répétitions d’une expérience, la fréquence d’un résultat :",
+    "choix": [
+     "se stabilise autour de sa probabilité",
+     "devient égale à la probabilité",
+     "augmente toujours",
+     "diminue toujours"
+    ],
+    "bonne": 0,
+    "expl": "Elle s’en approche sans forcément l’égaler.",
+    "src": "Pi 3e B2, cours 2.4"
+   },
+   {
+    "q": "Pour simuler $1\\,000$ tirages et calculer la fréquence du rouge en C2 (A : nombre de tirages, B : nombre de rouges), on écrit :",
+    "choix": [
+     "=B2/A2",
+     "=A2/B2",
+     "=B2*A2",
+     "=B2-A2"
+    ],
+    "bonne": 0,
+    "expl": "Fréquence = effectif ÷ nombre de tirages.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 12"
+   },
+   {
+    "q": "Urne bleue (2 ; 3 ; 4), urne rouge (2 ; 3 ; 4 ; 5). Probabilité d’un « double » :",
+    "choix": [
+     "$\\dfrac{1}{4}$",
+     "$\\dfrac{1}{3}$",
+     "$\\dfrac{3}{7}$",
+     "$\\dfrac{1}{12}$"
+    ],
+    "bonne": 0,
+    "expl": "$3$ doubles sur $12$ tirages.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 10"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Médiane",
+    "texte": "Pour une série de $25$ valeurs rangées, la médiane est la valeur de rang {{13|treize}}. Pour $24$ valeurs, c’est la moyenne des valeurs de rangs $12$ et {{13|treize}}.",
+    "expl": "Rang $\\dfrac{N+1}{2}$ si $N$ est impair ; sinon moyenne des rangs $\\dfrac{N}{2}$ et $\\dfrac{N}{2} + 1$.",
+    "src": "Pi 3e B2, cours 1.1"
+   },
+   {
+    "titre": "Quartiles",
+    "texte": "Pour $N = 30$ valeurs, $Q_1$ est la valeur de rang {{8|huit}} et $Q_3$ celle de rang {{23}}.",
+    "expl": "$30 \\div 4 = 7{,}5$ donne $8$ ; $90 \\div 4 = 22{,}5$ donne $23$.",
+    "src": "Pi 3e B2, cours 1.2"
+   },
+   {
+    "titre": "Étendue",
+    "texte": "L’étendue est la {{différence}} entre la plus grande et la plus petite valeur. Pour $32$ ; $48$, elle vaut {{16}}.",
+    "expl": "$48 - 32 = 16$.",
+    "src": "Pi 3e B2, cours 1.1"
+   },
+   {
+    "titre": "Événement contraire",
+    "texte": "Si $P(A) = 0{,}3$, alors $P(\\overline{A}) =$ {{0,7|0.7}}, car $P(A) + P(\\overline{A}) =$ {{1|un}}.",
+    "expl": "$1 - 0{,}3 = 0{,}7$.",
+    "src": "Pi 3e B2, cours 2.1"
+   },
+   {
+    "titre": "Réunion et intersection",
+    "texte": "$P(A \\cup B) + P(A \\cap B) = P(A) + P(B)$. Avec $P(A) = 0{,}6$, $P(B) = 0{,}3$ et $P(A \\cap B) = 0{,}1$, on obtient $P(A \\cup B) =$ {{0,8|0.8}}.",
+    "expl": "$0{,}6 + 0{,}3 - 0{,}1 = 0{,}8$.",
+    "src": "Pi 3e B2, cours 2.2"
+   },
+   {
+    "titre": "Deux épreuves",
+    "texte": "On lance deux dés : il y a {{36|trente-six}} issues. La probabilité d’obtenir un double est {{1/6|6/36}}.",
+    "expl": "$6 \\times 6 = 36$ ; $6$ doubles.",
+    "src": "Pi 3e B2, cours 2.3 ; Cahier Sésamath 3e (2021), B2 série 1 ex. 13"
+   },
+   {
+    "titre": "Fréquences",
+    "texte": "Quand on répète une expérience un grand nombre de fois, la fréquence d’un résultat se {{stabilise}} autour de sa {{probabilité}}.",
+    "expl": "C’est la propriété du cours.",
+    "src": "Pi 3e B2, cours 2.4"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Série de $150$ notes. Le rang du troisième quartile est :",
+    "choix": [
+     "$113$",
+     "$112$",
+     "$75$",
+     "$38$"
+    ],
+    "bonne": 0,
+    "expl": "$3 \\times 150 \\div 4 = 112{,}5$, arrondi à l’entier supérieur : $113$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 1 ex. 3 (nombres modifiés)"
+   },
+   {
+    "q": "$25$ tas de sel ; série rangée : $30$, $31$, $31$, $32$, $32$, $33$, $34$, $34$, $36$, … La valeur de $Q_1$ est :",
+    "choix": [
+     "$34$",
+     "$33$",
+     "$32$",
+     "$36$"
+    ],
+    "bonne": 0,
+    "expl": "$25 \\div 4 = 6{,}25$ : rang $7$, soit $34$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 2 ex. 4 (question ajoutée)"
+   },
+   {
+    "q": "Javelot : $Q_3 = 44$ m. Que peut-on dire ?",
+    "choix": [
+     "Les $25~\\%$ meilleurs lancers mesurent au moins $44$ m",
+     "La moyenne vaut $44$ m",
+     "La moitié des lancers dépassent $44$ m",
+     "Le record est $44$ m"
+    ],
+    "bonne": 0,
+    "expl": "Au moins $75~\\%$ des lancers mesurent $44$ m ou moins ; les autres sont au-dessus.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 3 ex. 3"
+   },
+   {
+    "q": "Gousses : $12$ cm (600), $15$ cm (800), $17$ cm (1 800), $22$ cm (1 200), $23$ cm (600). La moyenne est :",
+    "choix": [
+     "$18$ cm",
+     "$17$ cm",
+     "$17{,}8$ cm",
+     "$19$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$90\\,000 \\div 5\\,000 = 18$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 3 ex. 5"
+   },
+   {
+    "q": "Dans la série précédente, la médiane est :",
+    "choix": [
+     "$17$ cm",
+     "$18$ cm",
+     "$19{,}5$ cm",
+     "$22$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Les $2\\,500^{\\text{e}}$ et $2\\,501^{\\text{e}}$ valeurs valent $17$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 3 ex. 5"
+   },
+   {
+    "q": "Une ville a une médiane de concentration de $92$ sur $12$ jours. Le seuil est $90$. Alors :",
+    "choix": [
+     "au moins $6$ jours ont dépassé $90$",
+     "exactement $6$ jours ont dépassé $90$",
+     "la moyenne dépasse $90$",
+     "aucun jour n’a dépassé $100$"
+    ],
+    "bonne": 0,
+    "expl": "Au moins la moitié des valeurs sont supérieures ou égales à $92$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 2 ex. 6 (nombres modifiés)"
+   },
+   {
+    "q": "Finale précédente : temps le plus long $11{,}99$ s, étendue $2{,}36$ s. Le meilleur temps est :",
+    "choix": [
+     "$9{,}63$ s",
+     "$14{,}35$ s",
+     "$9{,}84$ s",
+     "$10{,}01$ s"
+    ],
+    "bonne": 0,
+    "expl": "$11{,}99 - 2{,}36 = 9{,}63$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 3 ex. 4"
+   },
+   {
+    "q": "Sablier : $38$ tests, médiane $2$ min $29$ s, étendue $16$ s, moyenne $\\approx 2$ min $29{,}7$ s. Conditions : étendue $< 20$ s, médiane et moyenne proches de $2$ min $30$ s. Le sablier est :",
+    "choix": [
+     "mis en vente",
+     "éliminé à cause de l’étendue",
+     "éliminé à cause de la médiane",
+     "éliminé à cause de la moyenne"
+    ],
+    "bonne": 0,
+    "expl": "Les trois conditions sont vérifiées.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 3 ex. 6"
+   },
+   {
+    "q": "Urnes D (1 ; 2 ; 3) et U (2 ; 3 ; 5 ; 6) : probabilité de former un nombre premier :",
+    "choix": [
+     "$\\dfrac{1}{6}$",
+     "$\\dfrac{1}{4}$",
+     "$\\dfrac{1}{3}$",
+     "$\\dfrac{1}{12}$"
+    ],
+    "bonne": 0,
+    "expl": "$13$ et $23$ : $2$ issues sur $12$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 8"
+   },
+   {
+    "q": "Boîte 1 : $5$ macarons dont $2$ qui plaisent ; boîte 2 : $3$ dont $1$ qui plaît. Probabilité que les deux plaisent :",
+    "choix": [
+     "$\\dfrac{2}{15}$",
+     "$\\dfrac{3}{8}$",
+     "$\\dfrac{11}{15}$",
+     "$\\dfrac{1}{5}$"
+    ],
+    "bonne": 0,
+    "expl": "$2 \\times 1 = 2$ issues favorables sur $5 \\times 3 = 15$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 9"
+   },
+   {
+    "q": "Urne de $15$ boules dont $5$ rouges, deux tirages avec remise. Probabilité d’au moins une rouge :",
+    "choix": [
+     "$\\dfrac{5}{9}$",
+     "$\\dfrac{1}{9}$",
+     "$\\dfrac{2}{3}$",
+     "$\\dfrac{4}{9}$"
+    ],
+    "bonne": 0,
+    "expl": "$1 - \\dfrac{10 \\times 10}{15 \\times 15} = 1 - \\dfrac{4}{9}$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 6"
+   },
+   {
+    "q": "Vitrine : $P(N) = \\dfrac{18}{40}$, $P(S) = \\dfrac{15}{40}$, $P(N \\cap S) = \\dfrac{6}{40}$. Alors $P(N \\cup S)$ vaut :",
+    "choix": [
+     "$0{,}675$",
+     "$0{,}825$",
+     "$0{,}15$",
+     "$0{,}525$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{18 + 15 - 6}{40} = \\dfrac{27}{40}$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 4 (nombres modifiés)"
+   },
+   {
+    "q": "Si $A$ et $B$ ne peuvent pas se réaliser en même temps, alors :",
+    "choix": [
+     "$P(A \\cup B) = P(A) + P(B)$",
+     "$P(A \\cup B) = 0$",
+     "$P(A) = P(B)$",
+     "$P(A \\cap B) = 1$"
+    ],
+    "bonne": 0,
+    "expl": "$P(A \\cap B) = 0$ dans la relation du cours.",
+    "src": "Pi 3e B2, cours 2.2"
+   },
+   {
+    "q": "Sur $14$ lancers de deux dés, la somme $7$ sort $3$ fois ; sur $1\\,000$ lancers simulés, $170$ fois. La probabilité est $\\dfrac{1}{6} \\approx 0{,}167$. Laquelle des fréquences en est la plus proche ?",
+    "choix": [
+     "celle des $1\\,000$ lancers",
+     "celle des $14$ lancers",
+     "elles sont aussi proches",
+     "aucune"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}17$ est plus proche de $0{,}167$ que $0{,}214$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 13"
+   },
+   {
+    "q": "Après $1\\,000$ tirages avec remise dans un sac de $20$ jetons, la fréquence du jaune est $0{,}5$. Combien de jetons jaunes y a-t-il probablement ?",
+    "choix": [
+     "$10$",
+     "$5$",
+     "$500$",
+     "$2$"
+    ],
+    "bonne": 0,
+    "expl": "$20 \\times 0{,}5 = 10$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 12"
+   },
+   {
+    "q": "Quinze boules numérotées de $1$ à $15$ ; on enlève les diviseurs de $12$. Probabilité d’un nombre premier :",
+    "choix": [
+     "$\\dfrac{4}{9}$",
+     "$\\dfrac{5}{9}$",
+     "$\\dfrac{1}{3}$",
+     "$\\dfrac{6}{15}$"
+    ],
+    "bonne": 0,
+    "expl": "Restent $9$ boules, dont $5$, $7$, $11$ et $13$ premiers.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 4 ex. 5 (nombres modifiés)"
+   },
+   {
+    "q": "$400$ bonbons : $100$ bleus, $25~\\%$ rouges, $90$ verts, le reste jaune. Le plus probable entre vert et jaune est :",
+    "choix": [
+     "jaune",
+     "vert",
+     "autant de chances",
+     "on ne peut pas savoir"
+    ],
+    "bonne": 0,
+    "expl": "$400 - 100 - 100 - 90 = 110$ jaunes contre $90$ verts.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 4 ex. 7 (nombres modifiés)"
+   },
+   {
+    "q": "Effectif total $40$ ; effectifs cumulés $4$ ; $10$ ; $22$ ; $30$ ; $36$ ; $40$ pour $8$ à $13$ ans. L’âge médian est :",
+    "choix": [
+     "$10$ ans",
+     "$11$ ans",
+     "$10{,}5$ ans",
+     "$9$ ans"
+    ],
+    "bonne": 0,
+    "expl": "$20^{\\text{e}}$ et $21^{\\text{e}}$ valeurs : $10$ ans (cumul $22$).",
+    "src": "Cahier Sésamath 4e (2021), B2 série 2 ex. 3 (nombres modifiés)"
+   },
+   {
+    "q": "Quelle formule de tableur donne l’étendue des cellules B2 à B10 ?",
+    "choix": [
+     "=MAX(B2:B10)-MIN(B2:B10)",
+     "=MEDIANE(B2:B10)",
+     "=MAX(B2:B10)",
+     "=SOMME(B2:B10)/9"
+    ],
+    "bonne": 0,
+    "expl": "Étendue = plus grande valeur − plus petite valeur.",
+    "src": "Pi 3e B2, cours 1.3"
+   },
+   {
+    "q": "Contrôle : $150$ notes, $Q_1 = 8$, médiane $12$, $Q_3 = 14$. Quelle affirmation est sûre ?",
+    "choix": [
+     "au moins la moitié des élèves ont $12$ ou moins",
+     "la moyenne vaut $12$",
+     "un quart des élèves a exactement $8$",
+     "personne n’a plus de $14$"
+    ],
+    "bonne": 0,
+    "expl": "C’est la propriété de la médiane.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 1 ex. 3 (nombres modifiés)"
+   }
+  ]
+ }
+}

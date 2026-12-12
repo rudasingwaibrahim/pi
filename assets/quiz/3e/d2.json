@@ -1,0 +1,737 @@
+{
+ "chapitre": 9,
+ "titre": "Transformations et parallélogramme",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Complète la relation de Chasles : $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{\\ldots}$ (deux lettres).",
+    "type": "saisie",
+    "rep": [
+     "AC",
+     "ac",
+     "\\overrightarrow{AC}"
+    ],
+    "expl": "On enchaîne A → B puis B → C.",
+    "src": "Pi 3e D2, cours 2.2"
+   },
+   {
+    "q": "Simplifie $\\overrightarrow{BO} + \\overrightarrow{OE}$ (deux lettres).",
+    "type": "saisie",
+    "rep": [
+     "BE",
+     "be",
+     "\\overrightarrow{BE}"
+    ],
+    "expl": "Relation de Chasles.",
+    "src": "Pi 3e D2, cours 2.2 ; Cahier Sésamath 3e (2021), D2 série 2 ex. 1"
+   },
+   {
+    "q": "Simplifie $\\overrightarrow{CO} + \\overrightarrow{OF}$ (deux lettres).",
+    "type": "saisie",
+    "rep": [
+     "CF",
+     "cf",
+     "\\overrightarrow{CF}"
+    ],
+    "expl": "Relation de Chasles.",
+    "src": "Pi 3e D2, cours 2.2"
+   },
+   {
+    "q": "Simplifie $\\overrightarrow{AE} + \\overrightarrow{EO}$ (deux lettres).",
+    "type": "saisie",
+    "rep": [
+     "AO",
+     "ao",
+     "\\overrightarrow{AO}"
+    ],
+    "expl": "Relation de Chasles.",
+    "src": "Cahier Sésamath 3e (2021), D2 série 2 ex. 2 (calcul vectoriel)"
+   },
+   {
+    "q": "$\\overrightarrow{AB} + \\overrightarrow{BA}$ est le vecteur nul. Comment le note-t-on avec $\\overrightarrow{AA}$ ? Écris les deux lettres.",
+    "type": "saisie",
+    "rep": [
+     "AA",
+     "aa",
+     "\\overrightarrow{AA}"
+    ],
+    "expl": "$\\overrightarrow{AA} = \\vec{0}$.",
+    "src": "Pi 3e D2, cours 2.1"
+   },
+   {
+    "q": "Quel est l’opposé de $\\overrightarrow{AB}$ ? (deux lettres)",
+    "type": "saisie",
+    "rep": [
+     "BA",
+     "ba",
+     "\\overrightarrow{BA}"
+    ],
+    "expl": "Même direction, même longueur, sens contraire.",
+    "src": "Pi 3e D2, cours 2.1"
+   },
+   {
+    "q": "ABC est rectangle en A et $\\widehat{\\mathrm{ACB}} = 32°$. Par une translation, il a pour image MNP. Combien mesure $\\widehat{\\mathrm{MNP}}$ (en degrés) ?",
+    "type": "saisie",
+    "rep": [
+     "58",
+     "58°"
+    ],
+    "mode": "num",
+    "expl": "$180 - 90 - 32 = 58$ ; la translation conserve les angles.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 3"
+   },
+   {
+    "q": "Même situation avec $\\widehat{\\mathrm{ACB}} = 36°$ : combien mesure $\\widehat{\\mathrm{MNP}}$ (en degrés) ?",
+    "type": "saisie",
+    "rep": [
+     "54",
+     "54°"
+    ],
+    "mode": "num",
+    "expl": "$180 - 90 - 36 = 54$.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 3 (angle modifié)"
+   },
+   {
+    "q": "Une translation transforme un segment de $7$ cm. Quelle est la longueur de son image (en cm) ?",
+    "type": "saisie",
+    "rep": [
+     "7",
+     "7 cm"
+    ],
+    "mode": "num",
+    "expl": "Une translation conserve les longueurs.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 5"
+   },
+   {
+    "q": "Un triangle d’aire $4{,}5$ cm² a pour image un triangle par une translation. Aire de l’image (en cm²) ?",
+    "type": "saisie",
+    "rep": [
+     "4,5",
+     "4.5",
+     "4,5 cm²"
+    ],
+    "mode": "num",
+    "expl": "Une translation conserve les aires.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 2"
+   },
+   {
+    "q": "EFG est rectangle isocèle en E avec $\\text{EF} = \\text{EG} = 3$ cm. Aire du triangle EFG (en cm²) ?",
+    "type": "saisie",
+    "rep": [
+     "4,5",
+     "4.5"
+    ],
+    "mode": "num",
+    "expl": "$3 \\times 3 \\div 2 = 4{,}5$.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 2"
+   },
+   {
+    "q": "Dans la même figure, JGEK est un carré de côté $3$ cm. Aire du quadrilatère FGJK, formé de EFG et du carré (en cm²) ?",
+    "type": "saisie",
+    "rep": [
+     "13,5",
+     "13.5"
+    ],
+    "mode": "num",
+    "expl": "$4{,}5 + 9 = 13{,}5$.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 2"
+   },
+   {
+    "q": "Une figure a une aire de $25$ cm². BDFE a une aire double. Aire de BDFE (en cm²) ?",
+    "type": "saisie",
+    "rep": [
+     "50",
+     "50 cm²"
+    ],
+    "mode": "num",
+    "expl": "$2 \\times 25 = 50$.",
+    "src": "Cahier Sésamath 3e (2021), D2 série 3 ex. 2"
+   },
+   {
+    "q": "Sur un quadrillage, de A à B on fait $3$ carreaux à droite et $1$ vers le haut. Combien de carreaux à droite faut-il faire à partir de C pour placer son image D ?",
+    "type": "saisie",
+    "rep": [
+     "3"
+    ],
+    "mode": "num",
+    "expl": "Même vecteur : même déplacement.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 1 ex. 4"
+   },
+   {
+    "q": "Deux demi-tours de centres I puis J donnent une translation de vecteur deux fois $\\overrightarrow{IJ}$. Si I et J sont à $2$ carreaux, de combien de carreaux la figure glisse-t-elle ?",
+    "type": "saisie",
+    "rep": [
+     "4"
+    ],
+    "mode": "num",
+    "expl": "Deux fois la longueur IJ.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 2 ex. 6"
+   },
+   {
+    "q": "ABDC est un parallélogramme. Complète : $\\overrightarrow{AB} = \\overrightarrow{C\\ldots}$ (une lettre).",
+    "type": "saisie",
+    "rep": [
+     "D",
+     "d"
+    ],
+    "expl": "$\\overrightarrow{AB} = \\overrightarrow{CD}$ équivaut à ABDC parallélogramme.",
+    "src": "Pi 3e D2, cours 2.1"
+   },
+   {
+    "q": "ABCDEF est un hexagone régulier de centre O (sommets dans l’ordre). Par la translation de vecteur $\\overrightarrow{CD}$, quelle est l’image de B ? (une lettre)",
+    "type": "saisie",
+    "rep": [
+     "O",
+     "o"
+    ],
+    "expl": "$\\overrightarrow{CD} = \\overrightarrow{BO}$.",
+    "src": "Cahier Sésamath 3e (2021), D2 série 2 ex. 1"
+   },
+   {
+    "q": "ABCDEF est un hexagone régulier de centre O (sommets dans l’ordre). Par la symétrie de centre O, quelle est l’image de A ? (une lettre)",
+    "type": "saisie",
+    "rep": [
+     "D",
+     "d"
+    ],
+    "expl": "O est le milieu de [AD].",
+    "src": "Cahier Sésamath 3e (2021), D2 série 2 ex. 1"
+   },
+   {
+    "q": "ABCDEF est un hexagone régulier de centre O (sommets dans l’ordre). Simplifie $\\overrightarrow{AB} + \\overrightarrow{CD}$ (deux lettres ; remplace $\\overrightarrow{CD}$ par $\\overrightarrow{BO}$).",
+    "type": "saisie",
+    "rep": [
+     "AO",
+     "ao",
+     "\\overrightarrow{AO}"
+    ],
+    "expl": "$\\overrightarrow{AB} + \\overrightarrow{BO} = \\overrightarrow{AO}$.",
+    "src": "Cahier Sésamath 3e (2021), D2 série 2 ex. 1 (question ajoutée)"
+   },
+   {
+    "q": "ABC est isocèle en A et D est l’image de A par la translation de vecteur $\\overrightarrow{BC}$. Quelle est la nature de ABDC ? (un mot)",
+    "type": "saisie",
+    "rep": [
+     "losange",
+     "un losange"
+    ],
+    "expl": "Parallélogramme avec deux côtés consécutifs égaux.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 4"
+   },
+   {
+    "q": "Une translation conserve-t-elle les angles ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 0,
+    "expl": "Elle conserve longueurs, angles, aires, alignement, parallélisme.",
+    "src": "Pi 3e D2, cours 1.1"
+   },
+   {
+    "q": "$\\overrightarrow{AB} = \\overrightarrow{CD}$ signifie-t-il que ABCD est un parallélogramme ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "expl": "C’est ABDC qui est un parallélogramme (attention à l’ordre).",
+    "src": "Pi 3e D2, cours 2.1"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "L’image de C par la translation qui transforme A en B est le point D tel que :",
+    "choix": [
+     "ABDC est un parallélogramme",
+     "ABCD est un parallélogramme",
+     "D est le milieu de [AB]",
+     "C est le milieu de [BD]"
+    ],
+    "bonne": 0,
+    "expl": "Définition du cours.",
+    "src": "Pi 3e D2, cours 1.2"
+   },
+   {
+    "q": "Deux vecteurs égaux ont :",
+    "choix": [
+     "même direction, même sens et même longueur",
+     "même origine",
+     "même direction et sens contraires",
+     "seulement la même longueur"
+    ],
+    "bonne": 0,
+    "expl": "Définition.",
+    "src": "Pi 3e D2, cours 2.1"
+   },
+   {
+    "q": "L’opposé de $\\overrightarrow{AB}$ est :",
+    "choix": [
+     "$\\overrightarrow{BA}$",
+     "$\\overrightarrow{AB}$",
+     "$\\vec{0}$",
+     "$\\overrightarrow{AA}$"
+    ],
+    "bonne": 0,
+    "expl": "Sens contraire.",
+    "src": "Pi 3e D2, cours 2.1"
+   },
+   {
+    "q": "$\\overrightarrow{AB} + \\overrightarrow{BC}$ est égal à :",
+    "choix": [
+     "$\\overrightarrow{AC}$",
+     "$\\overrightarrow{CA}$",
+     "$\\overrightarrow{BB}$",
+     "$\\overrightarrow{AB}$"
+    ],
+    "bonne": 0,
+    "expl": "Relation de Chasles.",
+    "src": "Pi 3e D2, cours 2.2"
+   },
+   {
+    "q": "Enchaîner la translation de vecteur $\\vec{u}$ puis celle de vecteur $\\vec{v}$, c’est faire :",
+    "choix": [
+     "la translation de vecteur $\\vec{u} + \\vec{v}$",
+     "une symétrie centrale",
+     "la translation de vecteur $\\vec{u}$",
+     "une symétrie axiale"
+    ],
+    "bonne": 0,
+    "expl": "Définition de la somme.",
+    "src": "Pi 3e D2, cours 2.2"
+   },
+   {
+    "q": "ABCDEF est un hexagone régulier de centre O (sommets dans l’ordre). L’image du triangle ABO par la translation de vecteur $\\overrightarrow{CD}$ est :",
+    "choix": [
+     "FOE",
+     "BCO",
+     "DEO",
+     "OCD"
+    ],
+    "bonne": 0,
+    "expl": "A → F, B → O, O → E.",
+    "src": "Cahier Sésamath 3e (2021), D2 série 2 ex. 1"
+   },
+   {
+    "q": "ABCDEF est un hexagone régulier de centre O (sommets dans l’ordre). Quel vecteur n’est pas égal à $\\overrightarrow{AB}$ ?",
+    "choix": [
+     "$\\overrightarrow{BC}$",
+     "$\\overrightarrow{FO}$",
+     "$\\overrightarrow{OC}$",
+     "$\\overrightarrow{ED}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\overrightarrow{BC}$ n’a pas la même direction.",
+    "src": "Cahier Sésamath 3e (2021), D2 série 2 ex. 1 (question ajoutée)"
+   },
+   {
+    "q": "ABCDEF est un hexagone régulier de centre O (sommets dans l’ordre). Par la symétrie de centre O, le triangle qui a pour image AOF est :",
+    "choix": [
+     "DOC",
+     "BOC",
+     "EOD",
+     "AOB"
+    ],
+    "bonne": 0,
+    "expl": "A ↔ D, F ↔ C.",
+    "src": "Cahier Sésamath 3e (2021), D2 série 2 ex. 1"
+   },
+   {
+    "q": "ABCD est un parallélogramme de centre O. La transformation qui envoie A en C et B en D est :",
+    "choix": [
+     "la symétrie de centre O",
+     "la translation de vecteur $\\overrightarrow{AC}$",
+     "la translation de vecteur $\\overrightarrow{AB}$",
+     "une symétrie axiale"
+    ],
+    "bonne": 0,
+    "expl": "O est le milieu des diagonales.",
+    "src": "Cahier Sésamath 3e (2021), D2 série 2 ex. 3"
+   },
+   {
+    "q": "ABCD est un parallélogramme. La transformation qui envoie A en D et B en C est :",
+    "choix": [
+     "la translation de vecteur $\\overrightarrow{AD}$",
+     "la translation de vecteur $\\overrightarrow{AB}$",
+     "la symétrie de centre A",
+     "la translation de vecteur $\\overrightarrow{DA}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\overrightarrow{AD} = \\overrightarrow{BC}$.",
+    "src": "Cahier Sésamath 3e (2021), D2 série 2 ex. 3"
+   },
+   {
+    "q": "Deux symétries centrales de centres I puis J, enchaînées, donnent :",
+    "choix": [
+     "une translation",
+     "une symétrie axiale",
+     "une symétrie centrale",
+     "aucune transformation connue"
+    ],
+    "bonne": 0,
+    "expl": "Translation de vecteur deux fois $\\overrightarrow{IJ}$.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 2 ex. 6"
+   },
+   {
+    "q": "Une translation ne conserve pas :",
+    "choix": [
+     "la position des points",
+     "les longueurs",
+     "les angles",
+     "les aires"
+    ],
+    "bonne": 0,
+    "expl": "Les points bougent, mais les mesures sont conservées.",
+    "src": "Pi 3e D2, cours 1.1"
+   },
+   {
+    "q": "ABC est isocèle en A et $\\overrightarrow{AD} = \\overrightarrow{BC}$. ABDC est :",
+    "choix": [
+     "un losange",
+     "un rectangle",
+     "un carré",
+     "un trapèze non parallélogramme"
+    ],
+    "bonne": 0,
+    "expl": "Parallélogramme avec $\\text{AB} = \\text{AC}$.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 4"
+   },
+   {
+    "q": "$\\overrightarrow{AB} + \\overrightarrow{BA}$ est égal à :",
+    "choix": [
+     "$\\vec{0}$",
+     "$2\\overrightarrow{AB}$",
+     "$\\overrightarrow{AA} + \\overrightarrow{BB} + \\overrightarrow{AB}$",
+     "$\\overrightarrow{BB} + \\overrightarrow{AB}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\overrightarrow{AA} = \\vec{0}$.",
+    "src": "Pi 3e D2, cours 2.2"
+   },
+   {
+    "q": "ABCO, CDEO, EFGO, GHAO sont des carrés autour de O (B, C, D en haut ; A, O, E au milieu ; H, G, F en bas). L’image de ABC par la translation de vecteur $\\overrightarrow{OF}$ est :",
+    "choix": [
+     "GOE",
+     "OCD",
+     "EFG",
+     "AHG"
+    ],
+    "bonne": 0,
+    "expl": "Un carreau à droite et un vers le bas.",
+    "src": "Cahier Sésamath 3e (2021), D2 série 2 ex. 2"
+   },
+   {
+    "q": "Même figure. L’image de ABC par la symétrie d’axe (AE) est :",
+    "choix": [
+     "AHG",
+     "GOE",
+     "EFG",
+     "EDC"
+    ],
+    "bonne": 0,
+    "expl": "A reste en place, B → H, C → G.",
+    "src": "Cahier Sésamath 3e (2021), D2 série 2 ex. 2"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Définition",
+    "texte": "L’image de C par la translation qui transforme A en B est le point D tel que ABDC est un {{parallélogramme}}.",
+    "expl": "Définition ponctuelle.",
+    "src": "Pi 3e D2, cours 1.2"
+   },
+   {
+    "titre": "Vecteurs égaux",
+    "texte": "Deux vecteurs égaux ont même {{direction}}, même {{sens}} et même longueur.",
+    "expl": "Définition.",
+    "src": "Pi 3e D2, cours 2.1"
+   },
+   {
+    "titre": "Vecteur nul et opposé",
+    "texte": "$\\overrightarrow{AA}$ est le vecteur {{nul}} ; $\\overrightarrow{BA}$ est l’{{opposé}} de $\\overrightarrow{AB}$.",
+    "expl": "Définitions.",
+    "src": "Pi 3e D2, cours 2.1"
+   },
+   {
+    "titre": "Chasles",
+    "texte": "Pour tous points A, B, C : $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$ : c’est la relation de {{Chasles}}.",
+    "expl": "Enchaînement de deux translations.",
+    "src": "Pi 3e D2, cours 2.2"
+   },
+   {
+    "titre": "Somme",
+    "texte": "Enchaîner deux translations revient à faire une seule {{translation}}, dont le vecteur est la {{somme}} des deux vecteurs.",
+    "expl": "Définition de la somme.",
+    "src": "Pi 3e D2, cours 2.2"
+   },
+   {
+    "titre": "Ce qui est conservé",
+    "texte": "Une translation conserve les longueurs, les {{angles}}, les aires, l’alignement et le {{parallélisme}}.",
+    "expl": "Propriété.",
+    "src": "Pi 3e D2, cours 1.1"
+   },
+   {
+    "titre": "Demi-tour",
+    "texte": "Dans une symétrie centrale de centre O, O est le {{milieu}} du segment qui joint un point à son image.",
+    "expl": "Rappel de 5e.",
+    "src": "Pi 3e D2, cours 1.1"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "$\\overrightarrow{AB} = \\overrightarrow{DC}$. Alors :",
+    "choix": [
+     "ABCD est un parallélogramme",
+     "ABDC est un parallélogramme",
+     "A, B, C, D sont alignés",
+     "$\\text{AB} = \\text{AD}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\overrightarrow{AB} = \\overrightarrow{DC}$ : ABCD parallélogramme.",
+    "src": "Pi 3e D2, cours 2.1"
+   },
+   {
+    "q": "ABCDEF est un hexagone régulier de centre O (sommets dans l’ordre). $\\overrightarrow{AB} + \\overrightarrow{CD}$ est égal à :",
+    "choix": [
+     "$\\overrightarrow{AO}$",
+     "$\\overrightarrow{AD}$",
+     "$\\overrightarrow{AC}$",
+     "$\\vec{0}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\overrightarrow{CD} = \\overrightarrow{BO}$.",
+    "src": "Cahier Sésamath 3e (2021), D2 série 2 ex. 1 (question ajoutée)"
+   },
+   {
+    "q": "ABCDEF est un hexagone régulier de centre O (sommets dans l’ordre). $\\overrightarrow{FA} + \\overrightarrow{OD}$ est égal à :",
+    "choix": [
+     "$\\overrightarrow{OC}$",
+     "$\\overrightarrow{FD}$",
+     "$\\overrightarrow{AD}$",
+     "$\\overrightarrow{OB}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\overrightarrow{FA} = \\overrightarrow{OB}$ et $\\overrightarrow{OD} = \\overrightarrow{BC}$.",
+    "src": "Cahier Sésamath 3e (2021), D2 série 2 ex. 1 (question ajoutée)"
+   },
+   {
+    "q": "ABCDEF est un hexagone régulier de centre O (sommets dans l’ordre). L’image du losange ABCO par la translation de vecteur $\\overrightarrow{BO}$ est :",
+    "choix": [
+     "FODE",
+     "OCDE",
+     "AOEF",
+     "BCDO"
+    ],
+    "bonne": 0,
+    "expl": "A → F, B → O, C → D, O → E.",
+    "src": "Cahier Sésamath 3e (2021), D2 série 2 ex. 1"
+   },
+   {
+    "q": "Carrés autour de O (B, C, D en haut ; A, O, E au milieu ; H, G, F en bas) : $\\overrightarrow{BC} + \\overrightarrow{OG}$ vaut :",
+    "choix": [
+     "$\\overrightarrow{BO}$",
+     "$\\overrightarrow{BG}$",
+     "$\\overrightarrow{CG}$",
+     "$\\overrightarrow{AO}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\overrightarrow{OG} = \\overrightarrow{CO}$.",
+    "src": "Cahier Sésamath 3e (2021), D2 série 2 ex. 2 (calcul vectoriel)"
+   },
+   {
+    "q": "Même figure : $\\overrightarrow{HA} + \\overrightarrow{CD}$ vaut :",
+    "choix": [
+     "$\\overrightarrow{HO}$",
+     "$\\overrightarrow{HD}$",
+     "$\\overrightarrow{AD}$",
+     "$\\overrightarrow{HC}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\overrightarrow{CD} = \\overrightarrow{AO}$.",
+    "src": "Cahier Sésamath 3e (2021), D2 série 2 ex. 2 (calcul vectoriel)"
+   },
+   {
+    "q": "Par la translation de vecteur $\\overrightarrow{AC}$, B → E et D → F (ABCD convexe). L’aire de BDFE est :",
+    "choix": [
+     "le double de celle de ABCD",
+     "égale à celle de ABCD",
+     "la moitié de celle de ABCD",
+     "le triple de celle de ABCD"
+    ],
+    "bonne": 0,
+    "expl": "BDFE est formé de quatre triangles dont les aires valent celles de ADC, ABD, ABC et BCD : deux fois l’aire de ABCD.",
+    "src": "Cahier Sésamath 3e (2021), D2 série 3 ex. 2"
+   },
+   {
+    "q": "Dans cette figure, ABEC est :",
+    "choix": [
+     "un parallélogramme",
+     "un losange",
+     "un rectangle",
+     "un trapèze non parallélogramme"
+    ],
+    "bonne": 0,
+    "expl": "$\\overrightarrow{AC} = \\overrightarrow{BE}$.",
+    "src": "Cahier Sésamath 3e (2021), D2 série 3 ex. 2"
+   },
+   {
+    "q": "ABCD parallélogramme, $\\text{AC} = 5$ cm ; G est l’image de C par la translation de vecteur $\\overrightarrow{AC}$. Alors $\\text{AG}$ mesure :",
+    "choix": [
+     "$10$ cm",
+     "$5$ cm",
+     "$2{,}5$ cm",
+     "$7{,}5$ cm"
+    ],
+    "bonne": 0,
+    "expl": "C est le milieu de [AG].",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 5 (question ajoutée)"
+   },
+   {
+    "q": "Dans cette même figure, DBEF est :",
+    "choix": [
+     "un parallélogramme",
+     "un rectangle",
+     "un carré",
+     "un trapèze non parallélogramme"
+    ],
+    "bonne": 0,
+    "expl": "$\\overrightarrow{BE} = \\overrightarrow{DF}$.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 5"
+   },
+   {
+    "q": "EFG rectangle isocèle en E, K symétrique de F par rapport à E. K est l’image de E par la translation de vecteur :",
+    "choix": [
+     "$\\overrightarrow{FE}$",
+     "$\\overrightarrow{EF}$",
+     "$\\overrightarrow{EG}$",
+     "$\\overrightarrow{KF}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\overrightarrow{FE} = \\overrightarrow{EK}$.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 2"
+   },
+   {
+    "q": "Avec $\\text{EF} = \\text{EG} = 6$ cm, l’aire de FGJK (triangle EFG et carré JGEK) est :",
+    "choix": [
+     "$54$ cm²",
+     "$36$ cm²",
+     "$18$ cm²",
+     "$48$ cm²"
+    ],
+    "bonne": 0,
+    "expl": "$18 + 36 = 54$.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 2 (nombres modifiés)"
+   },
+   {
+    "q": "ABC rectangle en A, $\\widehat{\\mathrm{ACB}} = 25°$, image MNP par une translation. $\\widehat{\\mathrm{MNP}}$ mesure :",
+    "choix": [
+     "$65°$",
+     "$25°$",
+     "$90°$",
+     "$155°$"
+    ],
+    "bonne": 0,
+    "expl": "$180 - 90 - 25 = 65$.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 3 (angle modifié)"
+   },
+   {
+    "q": "Sur un quadrillage, de B à C : $2$ carreaux à gauche et $2$ vers le haut. L’image E de A par la translation de vecteur $\\overrightarrow{BC}$ est :",
+    "choix": [
+     "$2$ carreaux à gauche et $2$ au-dessus de A",
+     "$2$ carreaux à droite et $2$ au-dessous de A",
+     "au milieu de [BC]",
+     "en C"
+    ],
+    "bonne": 0,
+    "expl": "Même déplacement que de B à C.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 1 ex. 4"
+   },
+   {
+    "q": "Pour démontrer qu’un quadrilatère ABDC est un parallélogramme, il suffit de montrer :",
+    "choix": [
+     "$\\overrightarrow{AB} = \\overrightarrow{CD}$",
+     "$\\text{AB} = \\text{CD}$",
+     "$\\overrightarrow{AB} = \\overrightarrow{DC}$",
+     "$\\overrightarrow{AC} = \\overrightarrow{BC}$"
+    ],
+    "bonne": 0,
+    "expl": "Définition du cours (attention à l’ordre des lettres).",
+    "src": "Pi 3e D2, cours 2.1"
+   },
+   {
+    "q": "Les points A, B, C sont alignés. Leurs images par une translation sont :",
+    "choix": [
+     "alignées",
+     "jamais alignées",
+     "sur un cercle",
+     "confondues"
+    ],
+    "bonne": 0,
+    "expl": "Une translation conserve l’alignement.",
+    "src": "Pi 3e D2, cours 1.1 ; Cahier Sésamath 3e (2021), D2 série 3 ex. 1 c"
+   },
+   {
+    "q": "Rectangle ABCD de centre O : la transformation qui envoie A en D et B en C est :",
+    "choix": [
+     "la translation de vecteur $\\overrightarrow{AD}$",
+     "la symétrie de centre O",
+     "la translation de vecteur $\\overrightarrow{AB}$",
+     "la translation de vecteur $\\overrightarrow{DA}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\overrightarrow{AD} = \\overrightarrow{BC}$.",
+    "src": "Cahier Sésamath 3e (2021), D2 série 2 ex. 3 (rectangle)"
+   },
+   {
+    "q": "Carré ABCD : la transformation qui envoie A en B et D en C peut être :",
+    "choix": [
+     "la translation de vecteur $\\overrightarrow{AB}$",
+     "la symétrie de centre de ABCD",
+     "la translation de vecteur $\\overrightarrow{AC}$",
+     "la translation de vecteur $\\overrightarrow{BA}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\overrightarrow{AB} = \\overrightarrow{DC}$.",
+    "src": "Cahier Sésamath 3e (2021), D2 série 2 ex. 3"
+   },
+   {
+    "q": "$\\overrightarrow{u} = \\overrightarrow{AB}$ et $\\overrightarrow{v} = \\overrightarrow{BC}$. Le point image de A par la translation de vecteur $\\vec{u} + \\vec{v}$ est :",
+    "choix": [
+     "C",
+     "B",
+     "A",
+     "le milieu de [AC]"
+    ],
+    "bonne": 0,
+    "expl": "$\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$.",
+    "src": "Pi 3e D2, cours 2.2"
+   },
+   {
+    "q": "Deux demi-tours de centres I puis J (avec $\\text{IJ} = 3$ cm) déplacent chaque point de :",
+    "choix": [
+     "$6$ cm",
+     "$3$ cm",
+     "$1{,}5$ cm",
+     "$9$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Translation de vecteur deux fois $\\overrightarrow{IJ}$.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 2 ex. 6"
+   }
+  ]
+ }
+}

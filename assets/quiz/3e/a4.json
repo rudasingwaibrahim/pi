@@ -1,0 +1,740 @@
+{
+ "chapitre": 2,
+ "titre": "Puissances",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Calcule $(-5)^2$.",
+    "type": "saisie",
+    "rep": [
+     "25"
+    ],
+    "mode": "num",
+    "expl": "$(-5) \\times (-5) = 25$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 6"
+   },
+   {
+    "q": "Calcule $-5^2$.",
+    "type": "saisie",
+    "rep": [
+     "-25"
+    ],
+    "mode": "num",
+    "expl": "L’exposant ne porte que sur $5$ : $-(5 \\times 5) = -25$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 6"
+   },
+   {
+    "q": "Calcule $(-1)^6$.",
+    "type": "saisie",
+    "rep": [
+     "1"
+    ],
+    "mode": "num",
+    "expl": "Six facteurs $-1$ : nombre pair de signes moins.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 6"
+   },
+   {
+    "q": "Calcule $2^5$.",
+    "type": "saisie",
+    "rep": [
+     "32"
+    ],
+    "mode": "num",
+    "expl": "$2 \\times 2 \\times 2 \\times 2 \\times 2 = 32$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 1 ex. 1"
+   },
+   {
+    "q": "Écris $2^{-3}$ sous forme de fraction.",
+    "type": "saisie",
+    "rep": [
+     "1/8",
+     "0,125",
+     "0.125"
+    ],
+    "mode": "num",
+    "aff": "$\\dfrac{1}{8}$",
+    "expl": "$2^{-3} = \\dfrac{1}{2^3} = \\dfrac{1}{8}$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 2 ex. 1"
+   },
+   {
+    "q": "Écris $3^{-2}$ sous forme de fraction.",
+    "type": "saisie",
+    "rep": [
+     "1/9"
+    ],
+    "mode": "num",
+    "aff": "$\\dfrac{1}{9}$",
+    "expl": "$3^{-2} = \\dfrac{1}{3^2} = \\dfrac{1}{9}$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 2 ex. 1"
+   },
+   {
+    "q": "Donne l’écriture décimale de $10^{-3}$.",
+    "type": "saisie",
+    "rep": [
+     "0,001",
+     "0.001"
+    ],
+    "mode": "num",
+    "aff": "$0{,}001$",
+    "expl": "$10^{-3} = \\dfrac{1}{1\\,000} = 0{,}001$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 2 exercice corrigé"
+   },
+   {
+    "q": "Complète : $10^2 \\times 10^4 = 10^{\\ldots}$",
+    "type": "saisie",
+    "rep": [
+     "6"
+    ],
+    "mode": "num",
+    "expl": "$10^{2 + 4} = 10^6$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 3 ex. 3"
+   },
+   {
+    "q": "Complète : $10^7 \\times 10^{-3} = 10^{\\ldots}$",
+    "type": "saisie",
+    "rep": [
+     "4"
+    ],
+    "mode": "num",
+    "expl": "$10^{7 + (-3)} = 10^4$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 3 ex. 3"
+   },
+   {
+    "q": "Complète : $\\dfrac{10^2}{10^7} = 10^{\\ldots}$",
+    "type": "saisie",
+    "rep": [
+     "-5"
+    ],
+    "mode": "num",
+    "expl": "$10^{2 - 7} = 10^{-5}$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 3 ex. 5"
+   },
+   {
+    "q": "Complète : $2^4 \\times 2^{-3} = 2^{\\ldots}$",
+    "type": "saisie",
+    "rep": [
+     "1"
+    ],
+    "mode": "num",
+    "expl": "$2^{4 + (-3)} = 2^1$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 2 ex. 9"
+   },
+   {
+    "q": "Complète : $\\dfrac{5^{-4}}{5^2} = 5^{\\ldots}$",
+    "type": "saisie",
+    "rep": [
+     "-6"
+    ],
+    "mode": "num",
+    "expl": "$5^{-4 - 2} = 5^{-6}$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 2 ex. 10"
+   },
+   {
+    "q": "Complète : $\\dfrac{3^3}{3^{-4}} = 3^{\\ldots}$",
+    "type": "saisie",
+    "rep": [
+     "7"
+    ],
+    "mode": "num",
+    "expl": "$3^{3 - (-4)} = 3^7$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 2 ex. 10"
+   },
+   {
+    "q": "Complète : $7^{\\ldots} \\times 7^8 = 7^{11}$",
+    "type": "saisie",
+    "rep": [
+     "3"
+    ],
+    "mode": "num",
+    "expl": "$3 + 8 = 11$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 2 ex. 6"
+   },
+   {
+    "q": "Complète : $625\\,000 = 6{,}25 \\times 10^{\\ldots}$",
+    "type": "saisie",
+    "rep": [
+     "5"
+    ],
+    "mode": "num",
+    "expl": "On déplace la virgule de $5$ rangs.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 1 ex. 3"
+   },
+   {
+    "q": "Complète : $0{,}004 = 4 \\times 10^{\\ldots}$",
+    "type": "saisie",
+    "rep": [
+     "-3"
+    ],
+    "mode": "num",
+    "expl": "$0{,}004 = \\dfrac{4}{1\\,000} = 4 \\times 10^{-3}$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 1 ex. 3"
+   },
+   {
+    "q": "Complète : $12 \\times 10^7 = 1{,}2 \\times 10^{\\ldots}$",
+    "type": "saisie",
+    "rep": [
+     "8"
+    ],
+    "mode": "num",
+    "expl": "$12 = 1{,}2 \\times 10$, donc $1{,}2 \\times 10^8$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 1 ex. 3"
+   },
+   {
+    "q": "Donne l’écriture décimale de $1{,}35 \\times 10^5$.",
+    "type": "saisie",
+    "rep": [
+     "135000",
+     "135 000"
+    ],
+    "mode": "num",
+    "aff": "$135\\,000$",
+    "expl": "On décale la virgule de $5$ rangs vers la droite.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 4 ex. 1"
+   },
+   {
+    "q": "Donne l’écriture décimale de $2 \\times 10^{-4}$.",
+    "type": "saisie",
+    "rep": [
+     "0,0002",
+     "0.0002"
+    ],
+    "mode": "num",
+    "aff": "$0{,}000\\,2$",
+    "expl": "$2 \\div 10\\,000 = 0{,}000\\,2$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 4 ex. 1"
+   },
+   {
+    "q": "Sur un disque de $1$ To ($10^{12}$ octets), combien de vidéos de $8$ Go ($8 \\times 10^9$ octets) peut-on stocker ?",
+    "type": "saisie",
+    "rep": [
+     "125",
+     "125 vidéos"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{10^{12}}{8 \\times 10^9} = \\dfrac{1\\,000}{8} = 125$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 3 ex. 1"
+   },
+   {
+    "q": "Un cadenas a $3$ chiffres (de $0$ à $9$). Combien de codes différents peut-on choisir ?",
+    "type": "saisie",
+    "rep": [
+     "1000",
+     "1 000",
+     "10^3"
+    ],
+    "mode": "num",
+    "aff": "$1\\,000$",
+    "expl": "$10 \\times 10 \\times 10 = 10^3 = 1\\,000$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 3 ex. 12 (nombres modifiés)"
+   },
+   {
+    "q": "$\\left(-\\dfrac{1}{3}\\right)^{-11}$ est-il positif ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "expl": "Exposant impair et base négative : le nombre est négatif.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 2 ex. 3"
+   },
+   {
+    "q": "$(-5)^{-40}$ est-il positif ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 0,
+    "expl": "Exposant pair : le nombre est positif.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 2 ex. 3 (nombres modifiés)"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "$3 \\times 3 \\times 3 \\times 3 \\times 3$ s’écrit :",
+    "choix": [
+     "$3^5$",
+     "$5^3$",
+     "$3 \\times 5$",
+     "$15$"
+    ],
+    "bonne": 0,
+    "expl": "Cinq facteurs égaux à $3$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 exercice corrigé"
+   },
+   {
+    "q": "$(-5)^{-3}$ est égal à :",
+    "choix": [
+     "$-\\dfrac{1}{125}$",
+     "$\\dfrac{1}{125}$",
+     "$-125$",
+     "$15$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{1}{(-5)^3} = \\dfrac{1}{-125}$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 2 ex. 1"
+   },
+   {
+    "q": "$\\left(\\dfrac{2}{5}\\right)^{-2}$ est égal à :",
+    "choix": [
+     "$\\dfrac{25}{4}$",
+     "$\\dfrac{4}{25}$",
+     "$-\\dfrac{4}{25}$",
+     "$-\\dfrac{25}{4}$"
+    ],
+    "bonne": 0,
+    "expl": "L’inverse de $\\dfrac{4}{25}$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 2 ex. 1"
+   },
+   {
+    "q": "$(-3)^{-4} \\times (-3)^{-1}$ est égal à :",
+    "choix": [
+     "$(-3)^{-5}$",
+     "$(-3)^{4}$",
+     "$(-3)^{-3}$",
+     "$9^{-5}$"
+    ],
+    "bonne": 0,
+    "expl": "On additionne les exposants : $-4 + (-1) = -5$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 2 ex. 9"
+   },
+   {
+    "q": "$\\left(\\dfrac{1}{5}\\right)^2 \\times 5^{-3}$ est égal à :",
+    "choix": [
+     "$5^{-5}$",
+     "$5^{-1}$",
+     "$5^{1}$",
+     "$5^{-6}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\left(\\dfrac{1}{5}\\right)^2 = 5^{-2}$, puis $5^{-2 - 3}$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 2 ex. 9"
+   },
+   {
+    "q": "$\\dfrac{(-4)^{-2}}{(-4)^{-6}}$ est égal à :",
+    "choix": [
+     "$(-4)^{4}$",
+     "$(-4)^{-8}$",
+     "$(-4)^{3}$",
+     "$(-4)^{-4}$"
+    ],
+    "bonne": 0,
+    "expl": "$-2 - (-6) = 4$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 2 ex. 10"
+   },
+   {
+    "q": "$5^4 \\times 3^{-4}$ est égal à :",
+    "choix": [
+     "$\\left(\\dfrac{5}{3}\\right)^4$",
+     "$15^{0}$",
+     "$(5 \\times 3)^4$",
+     "$\\left(\\dfrac{3}{5}\\right)^4$"
+    ],
+    "bonne": 0,
+    "expl": "$5^4 \\times \\dfrac{1}{3^4} = \\dfrac{5^4}{3^4}$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 2 ex. 11"
+   },
+   {
+    "q": "$10^{-2} \\times 10^5$ est égal à :",
+    "choix": [
+     "$10^3$",
+     "$10^{-10}$",
+     "$10^7$",
+     "$10^{-3}$"
+    ],
+    "bonne": 0,
+    "expl": "On ajoute les exposants : $-2 + 5 = 3$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 3 exercice corrigé"
+   },
+   {
+    "q": "La notation scientifique de $1\\,500\\,000\\,000$ est :",
+    "choix": [
+     "$1{,}5 \\times 10^9$",
+     "$1{,}5 \\times 10^8$",
+     "$15 \\times 10^8$",
+     "$15 \\times 10^9$"
+    ],
+    "bonne": 0,
+    "expl": "Un seul chiffre non nul avant la virgule.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 1 ex. 6"
+   },
+   {
+    "q": "La notation scientifique de $0{,}075 \\times 10^{-3}$ est :",
+    "choix": [
+     "$7{,}5 \\times 10^{-5}$",
+     "$7{,}5 \\times 10^{-1}$",
+     "$75 \\times 10^{-6}$",
+     "$7{,}5 \\times 10^{-4}$"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}075 = 7{,}5 \\times 10^{-2}$, puis $10^{-2} \\times 10^{-3}$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 1 ex. 3"
+   },
+   {
+    "q": "La notation scientifique de $98{,}4 \\times 10^8$ est :",
+    "choix": [
+     "$9{,}84 \\times 10^9$",
+     "$9{,}84 \\times 10^7$",
+     "$984 \\times 10^7$",
+     "$0{,}984 \\times 10^{10}$"
+    ],
+    "bonne": 0,
+    "expl": "$98{,}4 = 9{,}84 \\times 10^1$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 1 ex. 3"
+   },
+   {
+    "q": "Quel nombre est le plus grand ?",
+    "choix": [
+     "$1{,}57 \\times 10^5$",
+     "$2{,}65 \\times 10^3$",
+     "$9{,}9 \\times 10^4$",
+     "$1{,}4 \\times 10^5$"
+    ],
+    "bonne": 0,
+    "expl": "Exposant le plus grand, puis $1{,}57 > 1{,}4$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 5 ex. 1"
+   },
+   {
+    "q": "$2 \\times 3^5 \\times 7^2$ est égal à :",
+    "choix": [
+     "$23\\,814$",
+     "$381\\,024$",
+     "$3\\,602\\,177\\,082$",
+     "$2\\,940$"
+    ],
+    "bonne": 0,
+    "expl": "$2 \\times 243 \\times 49 = 23\\,814$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 1 ex. 6"
+   },
+   {
+    "q": "L’inverse de $2^3$ est :",
+    "choix": [
+     "$2^{-3}$",
+     "$-2^3$",
+     "$3^2$",
+     "$-2^{-3}$"
+    ],
+    "bonne": 0,
+    "expl": "$2^3 \\times 2^{-3} = 2^0 = 1$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 2 ex. 7"
+   },
+   {
+    "q": "$10^{-6}$ est :",
+    "choix": [
+     "le millième de $10^{-3}$",
+     "le double de $10^{-3}$",
+     "la moitié de $10^{-3}$",
+     "l’opposé de $10^{6}$"
+    ],
+    "bonne": 0,
+    "expl": "$10^{-6} = 10^{-3} \\times 10^{-3}$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 2 ex. 7"
+   },
+   {
+    "q": "Échelle d’une maquette : $12$ cm pour $3 \\times 10^{-13}$ cm en réalité.",
+    "choix": [
+     "$4 \\times 10^{13}$",
+     "$4 \\times 10^{-13}$",
+     "$3{,}6 \\times 10^{-12}$",
+     "$36 \\times 10^{13}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{12}{3 \\times 10^{-13}} = 4 \\times 10^{13}$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 3 ex. 3 (nombres adaptés)"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Exposant positif",
+    "texte": "$a^n$ est le produit de {{n}} facteurs égaux à $a$. Par convention, pour $a$ non nul, $a^0$ est égal à {{1|un}}.",
+    "expl": "Par exemple $5^0 = 1$.",
+    "src": "Cours A4 §1.1"
+   },
+   {
+    "titre": "Exposant négatif",
+    "texte": "Pour $a$ non nul, $a^{-n}$ est l’{{inverse}} de $a^n$. Ainsi $10^{-2}$ s’écrit en décimal {{0,01|0.01}}.",
+    "expl": "$10^{-2} = \\dfrac{1}{100}$.",
+    "src": "Cours A4 §1.2"
+   },
+   {
+    "titre": "Produit de puissances",
+    "texte": "Pour multiplier deux puissances d’un même nombre, on {{additionne}} les exposants : $10^3 \\times 10^2 = 10^{\\ldots}$ avec l’exposant {{5|cinq}}.",
+    "expl": "$3 + 2 = 5$.",
+    "src": "Cours A4 §2.1 (Cahier Sésamath 4e, A4 série 3)"
+   },
+   {
+    "titre": "Quotient de puissances",
+    "texte": "Pour diviser deux puissances d’un même nombre, on {{soustrait}} les exposants : $\\dfrac{10^8}{10^5}$ a pour exposant {{3|trois}}.",
+    "expl": "$8 - 5 = 3$.",
+    "src": "Cours A4 §2.1"
+   },
+   {
+    "titre": "Notation scientifique",
+    "texte": "En notation scientifique $a \\times 10^n$, le nombre $a$ a un seul chiffre non nul avant la {{virgule}}. Ainsi $35\\,700\\,000 = 3{,}57 \\times 10^n$ avec $n =$ {{7|sept}}.",
+    "expl": "On déplace la virgule de $7$ rangs.",
+    "src": "Cours A4 §3.1 (Cahier Sésamath 4e, A4 série 4)"
+   },
+   {
+    "titre": "Comparer",
+    "texte": "Pour comparer deux nombres positifs en notation scientifique, on compare d’abord les {{exposants}} des puissances de 10. Le plus grand de $5{,}6 \\times 10^5$ et $5{,}42 \\times 10^7$ a pour exposant {{7|sept}}.",
+    "expl": "$10^7 > 10^5$.",
+    "src": "Cours A4 §3.2"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "$\\dfrac{6 \\times 10^{12} \\times 35 \\times 10^8}{14 \\times (10^5)^3}$ en notation scientifique :",
+    "choix": [
+     "$1{,}5 \\times 10^6$",
+     "$1{,}5 \\times 10^5$",
+     "$15 \\times 10^5$",
+     "$1{,}5 \\times 10^{35}$"
+    ],
+    "bonne": 0,
+    "expl": "$(10^5)^3 = 10^5 \\times 10^5 \\times 10^5 = 10^{15}$ ; $\\dfrac{210}{14} \\times 10^{20 - 15} = 15 \\times 10^5$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 1 ex. 5"
+   },
+   {
+    "q": "$\\dfrac{3 \\times 10^5 - 6 \\times 10^3}{3 \\times 10^3}$ vaut :",
+    "choix": [
+     "$98$",
+     "$-2$",
+     "$100$",
+     "$9{,}8 \\times 10^{2}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{294\\,000}{3\\,000} = 98$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 1 ex. 5"
+   },
+   {
+    "q": "$\\dfrac{4 \\times 10^2 - 4}{4{,}3 \\times 10^1 + 1}$ vaut :",
+    "choix": [
+     "$9$",
+     "$10$",
+     "$\\dfrac{400}{43}$",
+     "$8$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{396}{44} = 9$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 1 ex. 5"
+   },
+   {
+    "q": "$3 \\times 10^4 + 2 \\times 10^2 + 5 \\times 10^0$ en notation scientifique :",
+    "choix": [
+     "$3{,}020\\,5 \\times 10^4$",
+     "$3{,}25 \\times 10^4$",
+     "$3{,}025 \\times 10^4$",
+     "$30{,}205 \\times 10^3$"
+    ],
+    "bonne": 0,
+    "expl": "$30\\,000 + 200 + 5 = 30\\,205$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 1 ex. 5"
+   },
+   {
+    "q": "$45 \\times 10^{12} \\times 4 \\times 10^{-26}$ en notation scientifique :",
+    "choix": [
+     "$1{,}8 \\times 10^{-12}$",
+     "$1{,}8 \\times 10^{-14}$",
+     "$180 \\times 10^{-14}$",
+     "$1{,}8 \\times 10^{-13}$"
+    ],
+    "bonne": 0,
+    "expl": "$180 \\times 10^{-14} = 1{,}8 \\times 10^{-12}$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 6 ex. 1"
+   },
+   {
+    "q": "$(2\\,500\\,000\\,000)^2$ en notation scientifique :",
+    "choix": [
+     "$6{,}25 \\times 10^{18}$",
+     "$6{,}25 \\times 10^{17}$",
+     "$5 \\times 10^{9}$",
+     "$6{,}25 \\times 10^{81}$"
+    ],
+    "bonne": 0,
+    "expl": "$(2{,}5 \\times 10^9)^2 = 6{,}25 \\times 10^{18}$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 6 ex. 1"
+   },
+   {
+    "q": "$\\dfrac{36 \\times 10^{15}}{3 \\times 10^{-17}}$ en notation scientifique :",
+    "choix": [
+     "$1{,}2 \\times 10^{33}$",
+     "$1{,}2 \\times 10^{-1}$",
+     "$12 \\times 10^{-2}$",
+     "$1{,}2 \\times 10^{31}$"
+    ],
+    "bonne": 0,
+    "expl": "$12 \\times 10^{15 + 17} = 1{,}2 \\times 10^{33}$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 6 ex. 1"
+   },
+   {
+    "q": "L’écriture scientifique de $\\dfrac{49 \\times 10^{-6} \\times 6 \\times 10^5}{3 \\times 10^4 \\times 7 \\times 10^{-2}}$ est :",
+    "choix": [
+     "$1{,}4 \\times 10^{-2}$",
+     "$1{,}4 \\times 10^{-1}$",
+     "$1{,}4 \\times 10^{2}$",
+     "$1{,}4 \\times 10^{1}$"
+    ],
+    "bonne": 0,
+    "expl": "$14 \\times 10^{-3} = 1{,}4 \\times 10^{-2}$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 2 ex. 8"
+   },
+   {
+    "q": "$8^{13} \\times \\dfrac{8^{-8}}{8^7}$ est égal à :",
+    "choix": [
+     "$8^{-2}$",
+     "$8^{14}$",
+     "$8^{12}$",
+     "$8^{2}$"
+    ],
+    "bonne": 0,
+    "expl": "$13 - 8 - 7 = -2$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 2 ex. 8"
+   },
+   {
+    "q": "$2^3 \\times 2^{-5} \\times 2^7 \\times 2^{-9}$ est égal à :",
+    "choix": [
+     "$2^{-4}$",
+     "$2^{945}$",
+     "$2^{0}$",
+     "$2^{4}$"
+    ],
+    "bonne": 0,
+    "expl": "$3 - 5 + 7 - 9 = -4$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 2 ex. 8"
+   },
+   {
+    "q": "$\\left(\\dfrac{2}{3}\\right)^{-4} \\times \\left(\\dfrac{3}{2}\\right)^5$ est égal à :",
+    "choix": [
+     "$\\left(\\dfrac{3}{2}\\right)^9$",
+     "$\\left(\\dfrac{3}{2}\\right)^1$",
+     "$1$",
+     "$\\left(\\dfrac{2}{3}\\right)^{1}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\left(\\dfrac{2}{3}\\right)^{-4} = \\left(\\dfrac{3}{2}\\right)^4$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 2 ex. 9"
+   },
+   {
+    "q": "$\\dfrac{7^{\\ldots}}{14^{\\ldots}} = \\left(\\dfrac{1}{2}\\right)^{-3}$ : l’exposant manquant est",
+    "choix": [
+     "$-3$",
+     "$3$",
+     "$-6$",
+     "$6$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{7^{-3}}{14^{-3}} = \\left(\\dfrac{7}{14}\\right)^{-3}$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 2 ex. 6"
+   },
+   {
+    "q": "$2^{-3} + 9 + 10^{-2}$ vaut :",
+    "choix": [
+     "$9{,}135$",
+     "$9{,}125$",
+     "$3{,}01$",
+     "$9{,}01$"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}125 + 9 + 0{,}01$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 2 ex. 12"
+   },
+   {
+    "q": "$\\dfrac{5^{3}}{5^{-4}}$ est égal à :",
+    "choix": [
+     "$5^{7}$",
+     "$5^{-1}$",
+     "$5^{-12}$",
+     "$1^{7}$"
+    ],
+    "bonne": 0,
+    "expl": "On soustrait les exposants : $3 - (-4) = 7$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 2 ex. 10 (nombres modifiés)"
+   },
+   {
+    "q": "La lumière parcourt $3 \\times 10^5$ km/s. Pour $151{,}38 \\times 10^6$ km, il lui faut :",
+    "choix": [
+     "$504{,}6$ s",
+     "$50{,}46$ s",
+     "$5\\,046$ s",
+     "$454{,}14$ s"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{151{,}38 \\times 10^6}{3 \\times 10^5} = 504{,}6$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 3 ex. 5"
+   },
+   {
+    "q": "Un adulte a $5$ L de sang et chaque litre contient $4{,}5 \\times 10^{12}$ globules rouges. Total :",
+    "choix": [
+     "$2{,}25 \\times 10^{13}$",
+     "$2{,}25 \\times 10^{12}$",
+     "$22{,}5 \\times 10^{60}$",
+     "$9{,}5 \\times 10^{12}$"
+    ],
+    "bonne": 0,
+    "expl": "$5 \\times 4{,}5 = 22{,}5$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 3 ex. 8"
+   },
+   {
+    "q": "$4$ containers $\\times 4$ caisses $\\times 4$ cartons $\\times 16$ paires. Total :",
+    "choix": [
+     "$2^{10}$",
+     "$2^{8}$",
+     "$4^{4}$",
+     "$2^{12}$"
+    ],
+    "bonne": 0,
+    "expl": "$4^3 \\times 16 = 2^{6} \\times 2^4 = 2^{10}$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 3 ex. 13 (nombres modifiés)"
+   },
+   {
+    "q": "Une population de $5\\,000$ bactéries double tous les quarts d’heure. Au bout de $1$ heure :",
+    "choix": [
+     "$8 \\times 10^4$",
+     "$4 \\times 10^4$",
+     "$2 \\times 10^4$",
+     "$5 \\times 10^{8}$"
+    ],
+    "bonne": 0,
+    "expl": "$4$ quarts d’heure : $5\\,000 \\times 2^4 = 80\\,000$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 3 ex. 10 (nombres modifiés)"
+   },
+   {
+    "q": "Un atome a un rayon de $6{,}5 \\times 10^{-11}$ m (diamètre $1{,}3 \\times 10^{-10}$ m). Combien d’atomes côte à côte sur $1$ mm, environ ?",
+    "choix": [
+     "$7{,}7 \\times 10^6$",
+     "$1{,}5 \\times 10^7$",
+     "$7{,}7 \\times 10^{-8}$",
+     "$1{,}3 \\times 10^7$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{10^{-3}}{1{,}3 \\times 10^{-10}} \\approx 7{,}7 \\times 10^6$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 3 ex. 6 (« diamètre » corrigé en « rayon »)"
+   },
+   {
+    "q": "Quel nombre est écrit en notation scientifique ?",
+    "choix": [
+     "$8{,}7 \\times 10^{12}$",
+     "$56 \\times 10^{-5}$",
+     "$0{,}56 \\times 10^{-1}$",
+     "$10 \\times 10^5$"
+    ],
+    "bonne": 0,
+    "expl": "$8{,}7$ a un seul chiffre non nul avant la virgule.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 4 ex. 6"
+   }
+  ]
+ }
+}

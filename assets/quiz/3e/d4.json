@@ -1,0 +1,736 @@
+{
+ "chapitre": 12,
+ "titre": "Triangle et proportionnalité",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Les droites (CD) et (HT) sont parallèles et (DH), (CT) se coupent en G ; GD $= 25$ mm, GH $= 45$ mm, GC $= 20$ mm. Combien mesure GT, en mm ?",
+    "type": "saisie",
+    "rep": [
+     "36",
+     "36 mm"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{20}{\\mathrm{GT}} = \\dfrac{25}{45}$, donc $\\mathrm{GT} = \\dfrac{45 \\times 20}{25} = 36$ mm.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 1, exercice corrigé"
+   },
+   {
+    "q": "(MI) est parallèle à (HB), M est sur [FH] et I sur [FB] ; FI $= 3{,}6$ cm, MI $= 4$ cm et HB $= 4{,}8$ cm. Combien mesure FB, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "4,32",
+     "4.32",
+     "4,32 cm",
+     "4.32 cm"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{3{,}6}{\\mathrm{FB}} = \\dfrac{4}{4{,}8}$, donc $\\mathrm{FB} = \\dfrac{3{,}6 \\times 4{,}8}{4} = 4{,}32$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 1 ex. 6"
+   },
+   {
+    "q": "(MN) est parallèle à (BC) dans un papillon de centre A ; MA $= 0{,}6$ cm, AC $= 1{,}8$ cm et BC $= 2{,}1$ cm. Combien mesure MN, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "0,7",
+     "0.7",
+     "0,7 cm",
+     "0.7 cm"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{\\mathrm{MN}}{2{,}1} = \\dfrac{0{,}6}{1{,}8}$, donc $\\mathrm{MN} = 0{,}7$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 1 ex. 7"
+   },
+   {
+    "q": "Dans le triangle POT, PO $= 4$ cm et PT $= 2{,}5$ cm. K est sur [PT) avec PK $= 4$ cm ; la parallèle à (OT) par K coupe [PO) en I. Combien mesure PI, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "6,4",
+     "6.4",
+     "6,4 cm",
+     "6.4 cm"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{\\mathrm{PI}}{4} = \\dfrac{4}{2{,}5}$, donc $\\mathrm{PI} = 6{,}4$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 1 ex. 8"
+   },
+   {
+    "q": "Même figure : OT $= 3{,}3$ cm. Combien mesure KI, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "5,28",
+     "5.28",
+     "5,28 cm",
+     "5.28 cm"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{\\mathrm{KI}}{3{,}3} = \\dfrac{4}{2{,}5}$, donc $\\mathrm{KI} = 5{,}28$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 1 ex. 8"
+   },
+   {
+    "q": "S, N, O alignés et S, E, C alignés, (EN) parallèle à (CO) ; SN $= 4$, NO $= 2$, SE $= 5$ et EC $= x$. Combien vaut $x$ ?",
+    "type": "saisie",
+    "rep": [
+     "2,5",
+     "2.5"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{4}{6} = \\dfrac{5}{5 + x}$, donc $5 + x = 7{,}5$ et $x = 2{,}5$.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 1 ex. 11"
+   },
+   {
+    "q": "Deux cônes ont le même sommet S ; SB $= 2{,}6$ cm, SH $= 5{,}2$ cm et le grand rayon HJ $= 7{,}3$ cm. Combien mesure le petit rayon AB, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "3,65",
+     "3.65",
+     "3,65 cm",
+     "3.65 cm"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{\\mathrm{AB}}{7{,}3} = \\dfrac{2{,}6}{5{,}2} = 0{,}5$, donc $\\mathrm{AB} = 3{,}65$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 1 ex. 9"
+   },
+   {
+    "q": "Une ligne de téléphérique de $1\\,437$ m monte jusqu’à l’altitude $584$ m. Après $450$ m de montée, à quelle altitude est la cabine, arrondie au mètre ?",
+    "type": "saisie",
+    "rep": [
+     "183",
+     "183 m"
+    ],
+    "mode": "num",
+    "expl": "$\\mathrm{DH} = \\dfrac{450 \\times 584}{1\\,437} \\approx 183$ m.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 1 ex. 10"
+   },
+   {
+    "q": "Un bâton de $2$ m a une ombre de $1{,}10$ m ; au même moment, l’ombre d’une tour mesure $82$ m. Quelle est la hauteur de la tour, arrondie au mètre ?",
+    "type": "saisie",
+    "rep": [
+     "149",
+     "149 m"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{\\mathrm{SH}}{2} = \\dfrac{82}{1{,}1}$, donc $\\mathrm{SH} \\approx 149$ m.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 1 ex. 8"
+   },
+   {
+    "q": "Une voile PMW : PM $= 4{,}20$ m et MW $= 3{,}40$ m ; C est sur [PM] avec PC $= 3{,}78$ m et (CT) est parallèle à (MW). Combien mesure CT, en m ?",
+    "type": "saisie",
+    "rep": [
+     "3,06",
+     "3.06",
+     "3,06 m",
+     "3.06 m"
+    ],
+    "mode": "num",
+    "expl": "$\\mathrm{CT} = \\dfrac{3{,}78 \\times 3{,}40}{4{,}20} = 3{,}06$ m.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 2 ex. 7"
+   },
+   {
+    "q": "Calcule le quotient $\\dfrac{72}{20}$ (écriture décimale).",
+    "type": "saisie",
+    "rep": [
+     "3,6",
+     "3.6"
+    ],
+    "mode": "num",
+    "expl": "$72 \\div 20 = 3{,}6$, comme $\\dfrac{18}{5}$.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 3 ex. 1"
+   },
+   {
+    "q": "Calcule le quotient $\\dfrac{4{,}55}{6{,}5}$ (écriture décimale).",
+    "type": "saisie",
+    "rep": [
+     "0,7",
+     "0.7"
+    ],
+    "mode": "num",
+    "expl": "$4{,}55 \\div 6{,}5 = 0{,}7$.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 3 ex. 11"
+   },
+   {
+    "q": "ABS est rectangle en B, AB $= 2{,}5$ m et BS $= 6$ m. Combien mesure AS, en m ?",
+    "type": "saisie",
+    "rep": [
+     "6,5",
+     "6.5",
+     "6,5 m",
+     "6.5 m"
+    ],
+    "mode": "num",
+    "expl": "Pythagore : $\\mathrm{AS}^2 = 6{,}25 + 36 = 42{,}25$, donc $\\mathrm{AS} = 6{,}5$ m.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 3 ex. 11"
+   },
+   {
+    "q": "La planche à repasser : AF $= 110$ cm et OA $= 60$ cm, O étant sur [AF]. Combien mesure OF, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "50",
+     "50 cm"
+    ],
+    "mode": "num",
+    "expl": "$110 - 60 = 50$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 3 ex. 8"
+   },
+   {
+    "q": "Dans RST, S, P, R alignés et S, M, T alignés ; SR $= 4$ cm, SP $= 3$ cm, ST $= 6$ cm. Pour que (MP) soit parallèle à (RT), combien doit mesurer SM, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "4,5",
+     "4.5",
+     "4,5 cm",
+     "4.5 cm"
+    ],
+    "mode": "num",
+    "expl": "Il faut $\\dfrac{\\mathrm{SM}}{6} = \\dfrac{3}{4}$, soit $\\mathrm{SM} = 4{,}5$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 3 ex. 5"
+   },
+   {
+    "q": "Sur [OT), X est à la 1re graduation et T à la 3e ; sur [OZ), Z est à la 12e. À quelle graduation doit être U pour que (XU) soit parallèle à (ZT) ?",
+    "type": "saisie",
+    "rep": [
+     "4",
+     "4e",
+     "la 4e"
+    ],
+    "mode": "num",
+    "expl": "Il faut $\\dfrac{\\mathrm{OU}}{\\mathrm{OZ}} = \\dfrac{1}{3}$ : $12 \\div 3 = 4$.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 3 ex. 7"
+   },
+   {
+    "q": "Dans un parallélogramme BCRE, A est sur (CR) au-delà de R, avec CR $= 2$ RA et CA $= 6$. Combien mesure AR ?",
+    "type": "saisie",
+    "rep": [
+     "2"
+    ],
+    "mode": "num",
+    "expl": "$\\mathrm{CA} = \\mathrm{CR} + \\mathrm{RA} = 3\\,\\mathrm{RA} = 6$, donc $\\mathrm{AR} = 2$.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 1 ex. 12"
+   },
+   {
+    "q": "Dans un triangle ABC, M et N sont les milieux de [AB] et [AC] ; BC $= 8$ cm. Combien mesure MN, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "4",
+     "4 cm"
+    ],
+    "mode": "num",
+    "expl": "Droite des milieux : $\\dfrac{\\mathrm{AM}}{\\mathrm{AB}} = \\dfrac{1}{2}$, donc $\\mathrm{MN} = \\dfrac{8}{2} = 4$ cm.",
+    "src": "Cours π Pi 3e D4, § 1.3 (droite des milieux, rappel de 4e)"
+   },
+   {
+    "q": "O, M, N alignés et O, V, S alignés ; OM $= 3$, ON $= 7$, OV $= 5$, OS $= 8$. Les droites (MV) et (NS) sont-elles parallèles ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "expl": "$\\dfrac{3}{7} \\neq \\dfrac{5}{8}$ : d’après la contraposée du théorème de Thalès, elles ne sont pas parallèles.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 2 ex. 1"
+   },
+   {
+    "q": "R, T, P alignés et R, M, S alignés dans le même ordre ; RT $= 6$, RP $= 8$, RM $= 4{,}5$, RS $= 6$. Les droites (MT) et (SP) sont-elles parallèles ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{6}{8} = \\dfrac{4{,}5}{6} = 0{,}75$ et l’ordre est le même : réciproque de Thalès.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 3 ex. 3"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "(BM) et (CN) sont sécantes en A et (MN) est parallèle à (BC). Quelle égalité est vraie ?",
+    "choix": [
+     "$\\dfrac{\\mathrm{AM}}{\\mathrm{AB}}$ $=$ $\\dfrac{\\mathrm{AN}}{\\mathrm{AC}}$",
+     "$\\dfrac{\\mathrm{AM}}{\\mathrm{MB}}$ $=$ $\\dfrac{\\mathrm{AC}}{\\mathrm{AN}}$",
+     "$\\dfrac{\\mathrm{AB}}{\\mathrm{AM}}$ $=$ $\\dfrac{\\mathrm{AN}}{\\mathrm{AC}}$",
+     "$\\dfrac{\\mathrm{MN}}{\\mathrm{AB}}$ $=$ $\\dfrac{\\mathrm{BC}}{\\mathrm{AC}}$"
+    ],
+    "bonne": 0,
+    "expl": "Chaque rapport compare un côté du petit triangle AMN au côté correspondant de ABC.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 1"
+   },
+   {
+    "q": "Les droites (TC) et (SR) sont parallèles ; A, T, S et A, C, R sont alignés. Quel rapport est égal à $\\dfrac{\\mathrm{AT}}{\\mathrm{AS}}$ ?",
+    "choix": [
+     "$\\dfrac{\\mathrm{AC}}{\\mathrm{AR}}$",
+     "$\\dfrac{\\mathrm{AR}}{\\mathrm{AC}}$",
+     "$\\dfrac{\\mathrm{TC}}{\\mathrm{AS}}$",
+     "$\\dfrac{\\mathrm{TS}}{\\mathrm{AS}}$"
+    ],
+    "bonne": 0,
+    "expl": "Triangles ATC et ASR : $\\dfrac{\\mathrm{AT}}{\\mathrm{AS}} = \\dfrac{\\mathrm{AC}}{\\mathrm{AR}} = \\dfrac{\\mathrm{TC}}{\\mathrm{SR}}$.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 1 ex. 1"
+   },
+   {
+    "q": "Papillon de centre V : (UR) parallèle à (TS), U, V, S alignés et R, V, T alignés. Quel rapport est égal à $\\dfrac{\\mathrm{VU}}{\\mathrm{VS}}$ ?",
+    "choix": [
+     "$\\dfrac{\\mathrm{VR}}{\\mathrm{VT}}$",
+     "$\\dfrac{\\mathrm{VT}}{\\mathrm{VR}}$",
+     "$\\dfrac{\\mathrm{VU}}{\\mathrm{UR}}$",
+     "$\\dfrac{\\mathrm{VS}}{\\mathrm{ST}}$"
+    ],
+    "bonne": 0,
+    "expl": "Triangles VUR et VST : $\\dfrac{\\mathrm{VU}}{\\mathrm{VS}} = \\dfrac{\\mathrm{VR}}{\\mathrm{VT}} = \\dfrac{\\mathrm{UR}}{\\mathrm{ST}}$.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 1 ex. 1"
+   },
+   {
+    "q": "(MS) est parallèle à (RN) ; M, O, N et S, O, R sont alignés. Quel rapport est égal à $\\dfrac{\\mathrm{OM}}{\\mathrm{ON}}$ ?",
+    "choix": [
+     "$\\dfrac{\\mathrm{OS}}{\\mathrm{OR}}$",
+     "$\\dfrac{\\mathrm{OR}}{\\mathrm{OS}}$",
+     "$\\dfrac{\\mathrm{ON}}{\\mathrm{OM}}$",
+     "$\\dfrac{\\mathrm{RS}}{\\mathrm{RN}}$"
+    ],
+    "bonne": 0,
+    "expl": "Triangles OMS et ONR.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 1 ex. 3"
+   },
+   {
+    "q": "Pour appliquer le théorème de Thalès, il faut :",
+    "choix": [
+     "deux droites sécantes et deux droites parallèles",
+     "un triangle rectangle",
+     "deux triangles isocèles",
+     "quatre points alignés"
+    ],
+    "bonne": 0,
+    "expl": "Les droites sécantes donnent le sommet commun, les parallèles donnent les côtés proportionnels.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 1"
+   },
+   {
+    "q": "Deux droites (CB) et (RP) sont toutes les deux perpendiculaires à la droite (CR). Alors :",
+    "choix": [
+     "elles sont parallèles",
+     "elles sont perpendiculaires",
+     "elles sont sécantes",
+     "on ne peut rien dire"
+    ],
+    "bonne": 0,
+    "expl": "Deux droites perpendiculaires à une même droite sont parallèles.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 1 ex. 5"
+   },
+   {
+    "q": "Pour démontrer que deux droites sont parallèles avec des longueurs, on utilise :",
+    "choix": [
+     "la réciproque du théorème de Thalès",
+     "le théorème de Thalès",
+     "la contraposée du théorème de Thalès",
+     "le cosinus"
+    ],
+    "bonne": 0,
+    "expl": "La réciproque conclut au parallélisme.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 3"
+   },
+   {
+    "q": "Pour démontrer que deux droites ne sont pas parallèles, on utilise :",
+    "choix": [
+     "la contraposée du théorème de Thalès",
+     "la réciproque du théorème de Thalès",
+     "la droite des milieux",
+     "l’égalité de Pythagore"
+    ],
+    "bonne": 0,
+    "expl": "Si les rapports sont différents, les droites ne peuvent pas être parallèles.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 2"
+   },
+   {
+    "q": "$\\dfrac{\\mathrm{AB}}{\\mathrm{AC}} = \\dfrac{3}{4}$ et $\\dfrac{\\mathrm{AD}}{\\mathrm{AE}} = \\dfrac{3}{4}$, mais A est entre B et C alors que D et E sont du même côté de A. Les droites (BE) et (CD) :",
+    "choix": [
+     "ne sont pas parallèles",
+     "sont parallèles",
+     "sont perpendiculaires",
+     "sont confondues"
+    ],
+    "bonne": 0,
+    "expl": "La réciproque exige le même ordre des points.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 2 ex. 2"
+   },
+   {
+    "q": "$\\dfrac{18}{5}$ et $\\dfrac{72}{20}$ sont-ils égaux ?",
+    "choix": [
+     "oui, ils valent $3{,}6$",
+     "non",
+     "oui, ils valent $3{,}5$",
+     "non, car $18 \\neq 72$"
+    ],
+    "bonne": 0,
+    "expl": "$18 \\times 20 = 360 = 5 \\times 72$.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 3 ex. 1"
+   },
+   {
+    "q": "$\\dfrac{2}{3}$ et $\\dfrac{7}{10{,}5}$ sont-ils égaux ?",
+    "choix": [
+     "oui",
+     "non",
+     "oui, ils valent $0{,}7$",
+     "impossible de le savoir"
+    ],
+    "bonne": 0,
+    "expl": "$2 \\times 10{,}5 = 21 = 3 \\times 7$.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 3 ex. 1"
+   },
+   {
+    "q": "I, B, E et L, B, R sont alignés dans le même ordre ; BE $= 1{,}5$, BI $= 9$, BR $= 2{,}5$, BL $= 15$. Les droites (IL) et (RE) :",
+    "choix": [
+     "sont parallèles",
+     "ne sont pas parallèles",
+     "sont perpendiculaires",
+     "se coupent en B"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{1{,}5}{9} = \\dfrac{2{,}5}{15} = \\dfrac{1}{6}$ : réciproque de Thalès.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 3 ex. 4"
+   },
+   {
+    "q": "Desserte : OB $= 45$, OC $= 50$, AB $= 76$ et CD $= 100$ (en cm). Les plateaux (AB) et (CD) :",
+    "choix": [
+     "ne sont pas parallèles",
+     "sont parallèles",
+     "sont perpendiculaires",
+     "on ne peut rien dire"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{45}{50} = 0{,}9$ et $\\dfrac{76}{100} = 0{,}76$ : rapports différents.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 2 ex. 4"
+   },
+   {
+    "q": "Dans un triangle, une droite passe par les milieux de deux côtés. Alors elle est :",
+    "choix": [
+     "parallèle au troisième côté",
+     "perpendiculaire au troisième côté",
+     "la médiatrice du troisième côté",
+     "une hauteur"
+    ],
+    "bonne": 0,
+    "expl": "C’est la droite des milieux (cas particulier du théorème de Thalès).",
+    "src": "Cours π Pi 3e D4, § 1.3 (droite des milieux, rappel de 4e)"
+   },
+   {
+    "q": "Dans un triangle ABC, la droite qui passe par le milieu de [AB] et qui est parallèle à (BC) coupe [AC] :",
+    "choix": [
+     "en son milieu",
+     "au tiers",
+     "en A",
+     "en C"
+    ],
+    "bonne": 0,
+    "expl": "Rapport $\\dfrac{1}{2}$ : c’est le milieu de [AC].",
+    "src": "Cours π Pi 3e D4, § 1.3 (droite des milieux, rappel de 4e)"
+   },
+   {
+    "q": "Planche à repasser : OA $= 60$, OF $= 50$, OB $= 72$, OE $= 60$ (en cm), A, O, F et B, O, E alignés dans le même ordre. La planche (AB) est :",
+    "choix": [
+     "parallèle au sol (EF)",
+     "non parallèle au sol",
+     "perpendiculaire au sol",
+     "confondue avec le sol"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{60}{50} = \\dfrac{72}{60} = 1{,}2$.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 3 ex. 8"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Théorème de Thalès",
+    "texte": "Si deux droites sécantes en A sont coupées par deux droites {{parallèles|paralleles}}, alors les longueurs des côtés des deux triangles sont {{proportionnelles}}.",
+    "expl": "C’est le théorème de Thalès.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 1"
+   },
+   {
+    "titre": "Réciproque",
+    "texte": "Si les points A, M, B et A, N, C sont alignés dans le même {{ordre}} et si les rapports AM/AB et AN/AC sont {{égaux|egaux}}, alors les droites (MN) et (BC) sont parallèles.",
+    "expl": "C’est la réciproque du théorème de Thalès.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 3"
+   },
+   {
+    "titre": "Contraposée",
+    "texte": "Si les rapports AM/AB et AN/AC sont {{différents|differents}}, alors les droites (MN) et (BC) ne sont pas {{parallèles|paralleles}}.",
+    "expl": "C’est la contraposée du théorème de Thalès.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 2"
+   },
+   {
+    "titre": "Deux configurations",
+    "texte": "Quand M est sur [AB] et N sur [AC], on parle de triangles {{emboîtés|emboites|emboités}} ; quand A est entre M et B et entre N et C, on parle de configuration {{papillon}}.",
+    "expl": "Le théorème s’applique dans les deux configurations.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 1"
+   },
+   {
+    "titre": "Droite des milieux",
+    "texte": "Dans un triangle, la droite qui passe par les {{milieux}} de deux côtés est parallèle au troisième côté, et le segment qui les joint mesure la {{moitié|moitie}} du troisième côté.",
+    "expl": "Cas particulier du théorème de Thalès avec un rapport $\\dfrac{1}{2}$.",
+    "src": "Cours π Pi 3e D4, § 1.3 (droite des milieux, rappel de 4e)"
+   },
+   {
+    "titre": "Produits en croix",
+    "texte": "Si $\\dfrac{20}{\\mathrm{GT}} = \\dfrac{25}{45}$, alors $25 \\times \\mathrm{GT} = 45 \\times 20$, donc GT $=$ {{36}} mm.",
+    "expl": "On calcule $900 \\div 25 = 36$.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 1, exercice corrigé"
+   },
+   {
+    "titre": "Calcul des rapports",
+    "texte": "Pour comparer deux rapports, on les calcule {{séparément|separement}}, sans écrire d’égalité avant de les avoir comparés.",
+    "expl": "Sinon, on suppose ce que l’on veut démontrer.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 2, exercice corrigé"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "(CD) parallèle à (HT), (DH) et (CT) sécantes en G ; GD $= 2{,}5$ cm, GH $= 4{,}5$ cm, HT $= 2{,}7$ cm. CD vaut :",
+    "choix": [
+     "$1{,}5$ cm",
+     "$4{,}86$ cm",
+     "$1{,}9$ cm",
+     "$2{,}25$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{\\mathrm{CD}}{2{,}7} = \\dfrac{2{,}5}{4{,}5}$, donc $\\mathrm{CD} = 1{,}5$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 1, exercice corrigé"
+   },
+   {
+    "q": "(MI) parallèle à (HB), M sur [FH], I sur [FB] ; FH $= 8$ cm, MI $= 4$ cm, HB $= 4{,}8$ cm. FM vaut environ :",
+    "choix": [
+     "$6{,}7$ cm",
+     "$9{,}6$ cm",
+     "$1{,}3$ cm",
+     "$4{,}8$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$\\mathrm{FM} = \\dfrac{8 \\times 4}{4{,}8} \\approx 6{,}7$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 1 ex. 6"
+   },
+   {
+    "q": "S, N, O alignés, S, E, C alignés, (EN) parallèle à (CO) ; SN $= 4$, NO $= 6$, SE $= 6$, EC $= x$. Alors $x$ vaut :",
+    "choix": [
+     "$9$",
+     "$15$",
+     "$4$",
+     "$3{,}6$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{4}{10} = \\dfrac{6}{6 + x}$, donc $6 + x = 15$ et $x = 9$.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 1 ex. 11, nombres modifiés"
+   },
+   {
+    "q": "Une ligne de téléphérique de $1\\,200$ m monte jusqu’à l’altitude $480$ m. Après $300$ m de montée, la cabine est à l’altitude :",
+    "choix": [
+     "$120$ m",
+     "$360$ m",
+     "$750$ m",
+     "$180$ m"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{300 \\times 480}{1\\,200} = 120$ m.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 1 ex. 10, nombres modifiés"
+   },
+   {
+    "q": "Un bâton de $1{,}2$ m a une ombre de $0{,}8$ m ; l’ombre d’une tour mesure $50$ m. La tour mesure :",
+    "choix": [
+     "$75$ m",
+     "$33{,}3$ m",
+     "$60$ m",
+     "$48$ m"
+    ],
+    "bonne": 0,
+    "expl": "$\\mathrm{SH} = \\dfrac{50 \\times 1{,}2}{0{,}8} = 75$ m.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 1 ex. 8, nombres modifiés"
+   },
+   {
+    "q": "Papillon de centre A, (MN) parallèle à (BC) ; MA $= 0{,}8$ cm, AC $= 2$ cm, BC $= 3$ cm. MN vaut :",
+    "choix": [
+     "$1{,}2$ cm",
+     "$7{,}5$ cm",
+     "$0{,}53$ cm",
+     "$2{,}4$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$\\mathrm{MN} = \\dfrac{0{,}8 \\times 3}{2} = 1{,}2$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 1 ex. 7"
+   },
+   {
+    "q": "Triangle POT : PO $= 5$ cm, PT $= 3$ cm ; K sur [PT) avec PK $= 4{,}5$ cm ; la parallèle à (OT) par K coupe [PO) en I. PI vaut :",
+    "choix": [
+     "$7{,}5$ cm",
+     "$2{,}7$ cm",
+     "$3{,}3$ cm",
+     "$8{,}3$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$\\mathrm{PI} = \\dfrac{5 \\times 4{,}5}{3} = 7{,}5$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 1 ex. 8"
+   },
+   {
+    "q": "O, M, N et O, V, S alignés dans cet ordre ; OM $= 5$, ON $= 8$, OV $= 6$, OS $= 10$. Que peut-on conclure ?",
+    "choix": [
+     "(MV) et (NS) ne sont pas parallèles",
+     "(MV) et (NS) sont parallèles",
+     "(MV) et (NS) sont perpendiculaires",
+     "on ne peut rien conclure"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{5}{8} = 0{,}625$ et $\\dfrac{6}{10} = 0{,}6$ : contraposée du théorème de Thalès.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 2 ex. 1, nombres modifiés"
+   },
+   {
+    "q": "C, S, V et A, S, G alignés ; SV $= 0{,}6$, SC $= 1$, SG $= 0{,}9$, SA $= 2{,}1$. Les droites (GV) et (CA) :",
+    "choix": [
+     "ne sont pas parallèles",
+     "sont parallèles",
+     "sont perpendiculaires",
+     "sont confondues"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}6 \\neq \\dfrac{0{,}9}{2{,}1} \\approx 0{,}43$.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 2 ex. 3"
+   },
+   {
+    "q": "Tane trouve $\\dfrac{\\mathrm{EM}}{\\mathrm{EF}} = \\dfrac{\\mathrm{EP}}{\\mathrm{EG}} = \\dfrac{2}{3}$ et conclut que (PM) et (FG) sont parallèles, alors que M est sur [EF] et que E est entre P et G. Son erreur :",
+    "choix": [
+     "les points ne sont pas dans le même ordre",
+     "ses calculs sont faux",
+     "il fallait utiliser la contraposée",
+     "il fallait un triangle rectangle"
+    ],
+    "bonne": 0,
+    "expl": "La réciproque n’est valable que si les points sont alignés dans le même ordre.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 3 ex. 2"
+   },
+   {
+    "q": "RST : RS $= 5$, ST $= 8$ ; P sur [RS] avec SP $= 3$, M sur [ST] avec TM $= 3{,}2$. Les droites (MP) et (RT) :",
+    "choix": [
+     "sont parallèles",
+     "ne sont pas parallèles",
+     "sont perpendiculaires",
+     "on ne peut pas savoir"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{3}{5} = \\dfrac{4{,}8}{8} = 0{,}6$ et l’ordre est le même.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 3 ex. 5"
+   },
+   {
+    "q": "VOU : OV $= 2{,}5$, OU $= 3{,}5$ ; T sur [VO) avec VT $= 3{,}5$ et E sur [UO) avec UE $= 4{,}9$. Les droites (UV) et (ET) :",
+    "choix": [
+     "sont parallèles",
+     "ne sont pas parallèles",
+     "sont perpendiculaires",
+     "sont confondues"
+    ],
+    "bonne": 0,
+    "expl": "$\\mathrm{OT} = 1$ et $\\mathrm{OE} = 1{,}4$ ; $\\dfrac{1}{2{,}5} = \\dfrac{1{,}4}{3{,}5} = 0{,}4$ (papillon).",
+    "src": "Cahier Sésamath 3e (2021), D4 série 3 ex. 6"
+   },
+   {
+    "q": "EFG rectangle en G, EG $= 4{,}8$ cm, FG $= 6{,}4$ cm ; M sur [EG] avec EM $= 3$ cm, P sur [EF] avec EP $= 5$ cm. Alors :",
+    "choix": [
+     "(MP) et (FG) sont parallèles car $\\dfrac{3}{4{,}8} = \\dfrac{5}{8}$",
+     "(MP) et (FG) ne sont pas parallèles",
+     "EF $= 11{,}2$ cm",
+     "(MP) est perpendiculaire à (FG)"
+    ],
+    "bonne": 0,
+    "expl": "$\\mathrm{EF} = 8$ cm (Pythagore) et $\\dfrac{3}{4{,}8} = \\dfrac{5}{8} = 0{,}625$.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 3 ex. 9"
+   },
+   {
+    "q": "(CE) parallèle à (DF), G, C, D alignés et G, E, F alignés ; GC $= 4$, GD $= 11{,}2$, CE $= 5$. DF vaut :",
+    "choix": [
+     "$14$",
+     "$12{,}2$",
+     "$8{,}96$",
+     "$1{,}8$"
+    ],
+    "bonne": 0,
+    "expl": "$\\mathrm{DF} = \\dfrac{5 \\times 11{,}2}{4} = 14$.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 3 ex. 10"
+   },
+   {
+    "q": "Contrefort : SA $= 6{,}5$, SM $= 4{,}55$, SB $= 6$, SN $= 4{,}2$ (en m), S, M, A et S, N, B alignés dans le même ordre, (AB) est le sol. Alors :",
+    "choix": [
+     "la traverse (MN) est parallèle au sol",
+     "la traverse n’est pas parallèle au sol",
+     "SMN est isocèle",
+     "MN $= 2{,}5$ m"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{4{,}55}{6{,}5} = \\dfrac{4{,}2}{6} = 0{,}7$ : réciproque de Thalès.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 3 ex. 11"
+   },
+   {
+    "q": "Dans le contrefort, (MN) est parallèle à (AB) et (AB) est perpendiculaire à (BS). Le triangle SMN est :",
+    "choix": [
+     "rectangle en N",
+     "rectangle en M",
+     "isocèle en S",
+     "équilatéral"
+    ],
+    "bonne": 0,
+    "expl": "(MN) est aussi perpendiculaire à (BS).",
+    "src": "Cahier Sésamath 3e (2021), D4 série 3 ex. 11"
+   },
+   {
+    "q": "Voile PMW : PC $= 3{,}78$ m, PM $= 4{,}20$ m, PT $= 2{,}07$ m, PW $= 2{,}30$ m. La couture (CT) est :",
+    "choix": [
+     "parallèle au bord (MW)",
+     "non parallèle au bord (MW)",
+     "perpendiculaire à (PM)",
+     "plus longue que MW"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{2{,}07}{2{,}30} = \\dfrac{3{,}78}{4{,}20} = 0{,}9$.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 2 ex. 7"
+   },
+   {
+    "q": "RST rectangle en R, RS $= 4{,}5$ cm, ST $= 7{,}5$ cm. RT vaut :",
+    "choix": [
+     "$6$ cm",
+     "$3$ cm",
+     "$8{,}7$ cm",
+     "$12$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$\\mathrm{RT}^2 = 7{,}5^2 - 4{,}5^2 = 36$.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 2 ex. 6"
+   },
+   {
+    "q": "BCRE est un parallélogramme, A est sur (CR) au-delà de R avec CR $= 2$ RA, et (BA) coupe [ER] en P. Alors :",
+    "choix": [
+     "BP $= 2$ AP",
+     "BP $=$ AP",
+     "AP $= 2$ BP",
+     "BP $= 3$ AP"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{\\mathrm{AP}}{\\mathrm{AB}} = \\dfrac{\\mathrm{AR}}{\\mathrm{AC}} = \\dfrac{1}{3}$, donc $\\mathrm{BP} = 2\\,\\mathrm{AP}$.",
+    "src": "Cahier Sésamath 3e (2021), D4 série 1 ex. 12"
+   },
+   {
+    "q": "M et N sont les milieux de [AB] et [AC] dans le triangle ABC, et MN $= 3{,}5$ cm. BC vaut :",
+    "choix": [
+     "$7$ cm",
+     "$1{,}75$ cm",
+     "$3{,}5$ cm",
+     "$10{,}5$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Le segment des milieux mesure la moitié du troisième côté : $\\mathrm{BC} = 2 \\times 3{,}5 = 7$ cm.",
+    "src": "Cours π Pi 3e D4, § 1.3 (droite des milieux, rappel de 4e)"
+   }
+  ]
+ }
+}

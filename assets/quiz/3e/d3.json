@@ -1,0 +1,793 @@
+{
+ "chapitre": 11,
+ "titre": "Triangle rectangle",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "À la calculatrice, donne $\\sin(30^\\circ)$.",
+    "type": "saisie",
+    "rep": [
+     "0,5",
+     "0.5",
+     "1/2"
+    ],
+    "mode": "num",
+    "expl": "$\\sin(30^\\circ) = 0{,}5$ exactement.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 2 ex. 1"
+   },
+   {
+    "q": "À la calculatrice, donne $\\tan(45^\\circ)$.",
+    "type": "saisie",
+    "rep": [
+     "1"
+    ],
+    "mode": "num",
+    "expl": "Dans un triangle rectangle isocèle, côté opposé et côté adjacent sont égaux : la tangente vaut $1$.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 2 ex. 1"
+   },
+   {
+    "q": "Donne $\\tan(60^\\circ)$ arrondi au centième.",
+    "type": "saisie",
+    "rep": [
+     "1,73",
+     "1.73"
+    ],
+    "mode": "num",
+    "expl": "La calculatrice affiche $1{,}732\\ldots$, soit $1{,}73$ au centième.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 2 ex. 1"
+   },
+   {
+    "q": "Donne $\\sin(20^\\circ)$ arrondi au centième.",
+    "type": "saisie",
+    "rep": [
+     "0,34",
+     "0.34"
+    ],
+    "mode": "num",
+    "expl": "La calculatrice affiche $0{,}342\\ldots$, soit $0{,}34$.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 2 ex. 1"
+   },
+   {
+    "q": "Donne $\\cos(60^\\circ)$.",
+    "type": "saisie",
+    "rep": [
+     "0,5",
+     "0.5",
+     "1/2"
+    ],
+    "mode": "num",
+    "expl": "$\\cos(60^\\circ) = 0{,}5$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 5 ex. 6"
+   },
+   {
+    "q": "Quelle est, en degrés, la mesure de l’angle aigu dont le sinus vaut $0{,}5$ ?",
+    "type": "saisie",
+    "rep": [
+     "30",
+     "30 °"
+    ],
+    "mode": "num",
+    "aff": "$30^\\circ$",
+    "expl": "$\\sin^{-1}(0{,}5) = 30^\\circ$.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 3 ex. 1"
+   },
+   {
+    "q": "Arrondie au degré, quelle est la mesure de l’angle aigu dont la tangente vaut $1{,}5$ ?",
+    "type": "saisie",
+    "rep": [
+     "56",
+     "56 °"
+    ],
+    "mode": "num",
+    "aff": "$56^\\circ$",
+    "expl": "$\\tan^{-1}(1{,}5) \\approx 56{,}3^\\circ$, soit $56^\\circ$.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 3 ex. 1"
+   },
+   {
+    "q": "Arrondie au degré, quelle est la mesure de l’angle aigu dont le sinus vaut $0{,}9$ ?",
+    "type": "saisie",
+    "rep": [
+     "64",
+     "64 °"
+    ],
+    "mode": "num",
+    "aff": "$64^\\circ$",
+    "expl": "$\\sin^{-1}(0{,}9) \\approx 64{,}2^\\circ$.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 3 ex. 1"
+   },
+   {
+    "q": "KID est rectangle en K, ID $= 7$ cm et $\\widehat{\\mathrm{KID}}$ $= 50^\\circ$. Combien mesure IK, en cm, arrondi au millimètre ?",
+    "type": "saisie",
+    "rep": [
+     "4,5",
+     "4.5",
+     "4,5 cm",
+     "4.5 cm"
+    ],
+    "mode": "num",
+    "aff": "$4{,}5$ cm",
+    "expl": "$[\\mathrm{IK}]$ est adjacent à l’angle : $\\mathrm{IK} = 7 \\times \\cos(50^\\circ) \\approx 4{,}5$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 2 ex. 3"
+   },
+   {
+    "q": "ABC est rectangle en A, AB $= 5$ cm et $\\widehat{\\mathrm{ABC}}$ $= 35^\\circ$. Combien mesure BC, en cm, arrondi au millimètre ?",
+    "type": "saisie",
+    "rep": [
+     "6,1",
+     "6.1",
+     "6,1 cm",
+     "6.1 cm"
+    ],
+    "mode": "num",
+    "aff": "$6{,}1$ cm",
+    "expl": "$\\cos(35^\\circ) = \\dfrac{5}{\\mathrm{BC}}$, donc $\\mathrm{BC} = \\dfrac{5}{\\cos(35^\\circ)} \\approx 6{,}1$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 2 ex. 5"
+   },
+   {
+    "q": "IJK est rectangle en K, IJ $= 6$ cm et $\\widehat{\\mathrm{IJK}}$ $= 53^\\circ$. Combien mesure JK, en cm, arrondi au millimètre ?",
+    "type": "saisie",
+    "rep": [
+     "3,6",
+     "3.6",
+     "3,6 cm",
+     "3.6 cm"
+    ],
+    "mode": "num",
+    "aff": "$3{,}6$ cm",
+    "expl": "$[\\mathrm{JK}]$ est adjacent à $\\widehat{\\mathrm{IJK}}$ : $\\mathrm{JK} = 6 \\times \\cos(53^\\circ) \\approx 3{,}6$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 2 ex. 6"
+   },
+   {
+    "q": "IJK est rectangle en K, IJ $= 6$ cm et $\\widehat{\\mathrm{IJK}}$ $= 53^\\circ$. Combien mesure IK, en cm, arrondi au millimètre ?",
+    "type": "saisie",
+    "rep": [
+     "4,8",
+     "4.8",
+     "4,8 cm",
+     "4.8 cm"
+    ],
+    "mode": "num",
+    "aff": "$4{,}8$ cm",
+    "expl": "$[\\mathrm{IK}]$ est opposé à $\\widehat{\\mathrm{IJK}}$ : $\\mathrm{IK} = 6 \\times \\sin(53^\\circ) \\approx 4{,}8$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 2 ex. 6"
+   },
+   {
+    "q": "KLM est rectangle en K, KL $= 7{,}2$ cm et $\\widehat{\\mathrm{LMK}}$ $= 53^\\circ$. Combien mesure LM, en cm, arrondi au millimètre ?",
+    "type": "saisie",
+    "rep": [
+     "9",
+     "9 cm",
+     "9,0",
+     "9,0 cm",
+     "9.0",
+     "9.0 cm"
+    ],
+    "mode": "num",
+    "aff": "$9{,}0$ cm",
+    "expl": "$\\sin(53^\\circ) = \\dfrac{7{,}2}{\\mathrm{LM}}$, donc $\\mathrm{LM} = \\dfrac{7{,}2}{\\sin(53^\\circ)} \\approx 9{,}0$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 2, exercice corrigé"
+   },
+   {
+    "q": "NRV est rectangle en N, RN $= 5$ cm et RV $= 7$ cm. Combien mesure $\\widehat{\\mathrm{NRV}}$, en degrés, arrondi au degré ?",
+    "type": "saisie",
+    "rep": [
+     "44",
+     "44 °"
+    ],
+    "mode": "num",
+    "aff": "$44^\\circ$",
+    "expl": "$\\cos(\\widehat{\\mathrm{NRV}}) = \\dfrac{5}{7}$, donc $\\widehat{\\mathrm{NRV}} \\approx 44^\\circ$.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 3 ex. 3"
+   },
+   {
+    "q": "RST est rectangle en S, RS $= 4$ cm et ST $= 7$ cm. Combien mesure $\\widehat{\\mathrm{SRT}}$, en degrés, arrondi au degré ?",
+    "type": "saisie",
+    "rep": [
+     "60",
+     "60 °"
+    ],
+    "mode": "num",
+    "aff": "$60^\\circ$",
+    "expl": "$\\tan(\\widehat{\\mathrm{SRT}}) = \\dfrac{7}{4}$, donc $\\widehat{\\mathrm{SRT}} \\approx 60^\\circ$.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 3 ex. 4"
+   },
+   {
+    "q": "IJK est rectangle en I, IJ $= 3{,}2$ cm et JK $= 5{,}3$ cm. Combien mesure $\\widehat{\\mathrm{IKJ}}$, en degrés, arrondi au degré ?",
+    "type": "saisie",
+    "rep": [
+     "37",
+     "37 °"
+    ],
+    "mode": "num",
+    "aff": "$37^\\circ$",
+    "expl": "$\\sin(\\widehat{\\mathrm{IKJ}}) = \\dfrac{3{,}2}{5{,}3}$, donc $\\widehat{\\mathrm{IKJ}} \\approx 37^\\circ$.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 3 ex. 5"
+   },
+   {
+    "q": "Résous $5{,}6 = \\dfrac{x}{3{,}5}$. Combien vaut $x$ ?",
+    "type": "saisie",
+    "rep": [
+     "19,6",
+     "19.6"
+    ],
+    "mode": "num",
+    "expl": "$x = 5{,}6 \\times 3{,}5 = 19{,}6$.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 2 ex. 2"
+   },
+   {
+    "q": "Un plan incliné fait un angle de $30^\\circ$ avec le sol ; sa base mesure $15$ cm. Combien mesure la pente, en cm, arrondie au millimètre ?",
+    "type": "saisie",
+    "rep": [
+     "17,3",
+     "17.3",
+     "17,3 cm",
+     "17.3 cm"
+    ],
+    "mode": "num",
+    "aff": "$17{,}3$ cm",
+    "expl": "La base est le côté adjacent, la pente l’hypoténuse : $\\dfrac{15}{\\cos(30^\\circ)} \\approx 17{,}3$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 2 ex. 9"
+   },
+   {
+    "q": "Un lampadaire de $2{,}60$ m dessine au sol un disque de $95$ cm de rayon. Quel angle, arrondi au degré, le cône de lumière fait-il avec le sol ?",
+    "type": "saisie",
+    "rep": [
+     "70",
+     "70 °"
+    ],
+    "mode": "num",
+    "aff": "$70^\\circ$",
+    "expl": "$\\tan(\\alpha) = \\dfrac{260}{95}$, donc $\\alpha \\approx 70^\\circ$.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 3 ex. 7"
+   },
+   {
+    "q": "HIJ est rectangle en H, HI $= 5$ cm et HJ $= 7$ cm. Combien vaut $\\mathrm{IJ}^2$ ?",
+    "type": "saisie",
+    "rep": [
+     "74"
+    ],
+    "mode": "num",
+    "expl": "Égalité de Pythagore : $\\mathrm{IJ}^2 = 5^2 + 7^2 = 25 + 49 = 74$.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 3 ex. 6"
+   },
+   {
+    "q": "Dans un triangle rectangle, un angle aigu mesure $34^\\circ$. Combien mesure l’autre angle aigu, en degrés ?",
+    "type": "saisie",
+    "rep": [
+     "56",
+     "56 °"
+    ],
+    "mode": "num",
+    "aff": "$56^\\circ$",
+    "expl": "Les deux angles aigus ont pour somme $90^\\circ$ : $90 - 34 = 56$.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 3, exercice corrigé"
+   },
+   {
+    "q": "Dans un triangle ABC rectangle en A, l’hypoténuse est [BC].",
+    "type": "choix",
+    "choix": [
+     "Vrai",
+     "Faux"
+    ],
+    "bonne": 0,
+    "expl": "L’hypoténuse est le côté opposé à l’angle droit : en A, c’est [BC].",
+    "src": "Cahier Sésamath 3e (2021), D3 série 1 ex. 2"
+   },
+   {
+    "q": "Le cosinus d’un angle aigu peut valoir $1{,}2$.",
+    "type": "choix",
+    "choix": [
+     "Vrai",
+     "Faux"
+    ],
+    "bonne": 1,
+    "expl": "L’hypoténuse est le plus long côté : le cosinus est toujours inférieur à $1$.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 1"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "COR est rectangle en R. Que vaut $\\cos($$\\widehat{\\mathrm{RCO}}$$)$ ?",
+    "choix": [
+     "$\\dfrac{\\mathrm{CR}}{\\mathrm{CO}}$",
+     "$\\dfrac{\\mathrm{RO}}{\\mathrm{CO}}$",
+     "$\\dfrac{\\mathrm{RO}}{\\mathrm{RC}}$",
+     "$\\dfrac{\\mathrm{CO}}{\\mathrm{CR}}$"
+    ],
+    "bonne": 0,
+    "expl": "Côté adjacent sur hypoténuse : [CR] touche le sommet C, [CO] est l’hypoténuse.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 1, exercice corrigé"
+   },
+   {
+    "q": "COR est rectangle en R. Que vaut $\\sin($$\\widehat{\\mathrm{RCO}}$$)$ ?",
+    "choix": [
+     "$\\dfrac{\\mathrm{RO}}{\\mathrm{CO}}$",
+     "$\\dfrac{\\mathrm{CR}}{\\mathrm{CO}}$",
+     "$\\dfrac{\\mathrm{RO}}{\\mathrm{RC}}$",
+     "$\\dfrac{\\mathrm{CO}}{\\mathrm{RO}}$"
+    ],
+    "bonne": 0,
+    "expl": "Côté opposé sur hypoténuse : [RO] ne touche pas C.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 1, exercice corrigé"
+   },
+   {
+    "q": "COR est rectangle en R. Que vaut $\\tan($$\\widehat{\\mathrm{RCO}}$$)$ ?",
+    "choix": [
+     "$\\dfrac{\\mathrm{RO}}{\\mathrm{RC}}$",
+     "$\\dfrac{\\mathrm{RC}}{\\mathrm{RO}}$",
+     "$\\dfrac{\\mathrm{RO}}{\\mathrm{CO}}$",
+     "$\\dfrac{\\mathrm{CR}}{\\mathrm{CO}}$"
+    ],
+    "bonne": 0,
+    "expl": "Côté opposé sur côté adjacent.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 1, exercice corrigé"
+   },
+   {
+    "q": "MNO est rectangle en O. Que vaut $\\cos($$\\widehat{\\mathrm{MNO}}$$)$ ?",
+    "choix": [
+     "$\\dfrac{\\mathrm{NO}}{\\mathrm{MN}}$",
+     "$\\dfrac{\\mathrm{MO}}{\\mathrm{MN}}$",
+     "$\\dfrac{\\mathrm{NO}}{\\mathrm{MO}}$",
+     "$\\dfrac{\\mathrm{MN}}{\\mathrm{NO}}$"
+    ],
+    "bonne": 0,
+    "expl": "L’hypoténuse est [MN] ; le côté adjacent à l’angle en N est [NO].",
+    "src": "Cahier Sésamath 3e (2021), D3 série 1 ex. 5"
+   },
+   {
+    "q": "HJK est rectangle en K. Que vaut $\\sin($$\\widehat{\\mathrm{KHJ}}$$)$ ?",
+    "choix": [
+     "$\\dfrac{\\mathrm{KJ}}{\\mathrm{HJ}}$",
+     "$\\dfrac{\\mathrm{HK}}{\\mathrm{HJ}}$",
+     "$\\dfrac{\\mathrm{KJ}}{\\mathrm{HK}}$",
+     "$\\dfrac{\\mathrm{HJ}}{\\mathrm{KJ}}$"
+    ],
+    "bonne": 0,
+    "expl": "Côté opposé à l’angle en H : [KJ] ; hypoténuse : [HJ].",
+    "src": "Cahier Sésamath 3e (2021), D3 série 1 ex. 5"
+   },
+   {
+    "q": "HJK est rectangle en K. Que vaut $\\tan($$\\widehat{\\mathrm{KHJ}}$$)$ ?",
+    "choix": [
+     "$\\dfrac{\\mathrm{KJ}}{\\mathrm{HK}}$",
+     "$\\dfrac{\\mathrm{HK}}{\\mathrm{KJ}}$",
+     "$\\dfrac{\\mathrm{KJ}}{\\mathrm{HJ}}$",
+     "$\\dfrac{\\mathrm{HK}}{\\mathrm{HJ}}$"
+    ],
+    "bonne": 0,
+    "expl": "Côté opposé [KJ] sur côté adjacent [HK].",
+    "src": "Cahier Sésamath 3e (2021), D3 série 1 ex. 5"
+   },
+   {
+    "q": "TUV est rectangle en V. Quelle est son hypoténuse ?",
+    "choix": [
+     "[TU]",
+     "[TV]",
+     "[UV]",
+     "on ne peut pas savoir"
+    ],
+    "bonne": 0,
+    "expl": "C’est le côté opposé à l’angle droit V.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 1 ex. 6"
+   },
+   {
+    "q": "TUV est rectangle en V. Que vaut $\\cos($$\\widehat{\\mathrm{VUT}}$$)$ ?",
+    "choix": [
+     "$\\dfrac{\\mathrm{UV}}{\\mathrm{TU}}$",
+     "$\\dfrac{\\mathrm{TV}}{\\mathrm{TU}}$",
+     "$\\dfrac{\\mathrm{TV}}{\\mathrm{UV}}$",
+     "$\\dfrac{\\mathrm{UV}}{\\mathrm{TV}}$"
+    ],
+    "bonne": 0,
+    "expl": "Pour l’angle en U, le côté adjacent est [UV].",
+    "src": "Cahier Sésamath 3e (2021), D3 série 1 ex. 6"
+   },
+   {
+    "q": "ABC est rectangle en A. Quel est le côté adjacent à $\\widehat{\\mathrm{ABC}}$ ?",
+    "choix": [
+     "[AB]",
+     "[AC]",
+     "[BC]",
+     "[BA] et [BC]"
+    ],
+    "bonne": 0,
+    "expl": "Le côté adjacent forme l’angle avec l’hypoténuse et n’est pas l’hypoténuse : [AB].",
+    "src": "Cahier Sésamath 3e (2021), D3 série 1 ex. 2"
+   },
+   {
+    "q": "DEF est rectangle en E. Quel est le côté opposé à $\\widehat{\\mathrm{EDF}}$ ?",
+    "choix": [
+     "[EF]",
+     "[DE]",
+     "[DF]",
+     "[DE] et [DF]"
+    ],
+    "bonne": 0,
+    "expl": "Il ne touche pas le sommet D : c’est [EF].",
+    "src": "Cahier Sésamath 3e (2021), D3 série 1 ex. 2"
+   },
+   {
+    "q": "Dans quel cas a-t-on $\\cos($$\\widehat{\\mathrm{ABC}}$$) = $ $\\dfrac{\\mathrm{AB}}{\\mathrm{BC}}$ ?",
+    "choix": [
+     "ABC rectangle en A",
+     "ABC rectangle en B",
+     "ABC rectangle en C",
+     "dans tous les cas"
+    ],
+    "bonne": 0,
+    "expl": "[BC] doit être l’hypoténuse : l’angle droit est en A.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 1 ex. 8"
+   },
+   {
+    "q": "Dans quel cas a-t-on $\\tan($$\\widehat{\\mathrm{ABC}}$$) = $ $\\dfrac{\\mathrm{AC}}{\\mathrm{BC}}$ ?",
+    "choix": [
+     "ABC rectangle en C",
+     "ABC rectangle en A",
+     "ABC rectangle en B",
+     "jamais"
+    ],
+    "bonne": 0,
+    "expl": "[AC] opposé et [BC] adjacent à l’angle en B : l’angle droit est en C.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 1 ex. 8"
+   },
+   {
+    "q": "KLM est rectangle en K. On connaît KL et $\\widehat{\\mathrm{LMK}}$, on cherche LM. Quel rapport utiliser ?",
+    "choix": [
+     "le sinus",
+     "le cosinus",
+     "la tangente",
+     "l’égalité de Pythagore"
+    ],
+    "bonne": 0,
+    "expl": "[KL] est opposé à l’angle en M et [LM] est l’hypoténuse : sinus.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 2, exercice corrigé"
+   },
+   {
+    "q": "MNP est rectangle en M. On connaît PN et $\\widehat{\\mathrm{MPN}}$, on cherche MP. Quel rapport utiliser ?",
+    "choix": [
+     "le cosinus",
+     "le sinus",
+     "la tangente",
+     "l’égalité de Pythagore"
+    ],
+    "bonne": 0,
+    "expl": "[MP] est adjacent à l’angle en P et [PN] est l’hypoténuse : cosinus.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 2 ex. 4"
+   },
+   {
+    "q": "FUN est rectangle en U. On connaît UF et UN, on cherche $\\widehat{\\mathrm{UNF}}$. Quel rapport utiliser ?",
+    "choix": [
+     "la tangente",
+     "le sinus",
+     "le cosinus",
+     "aucun"
+    ],
+    "bonne": 0,
+    "expl": "[UF] est opposé et [UN] adjacent à l’angle en N : tangente.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 3, exercice corrigé"
+   },
+   {
+    "q": "RST est rectangle en S, RS $= 4$ cm et ST $= 7$ cm. Que vaut $\\tan($$\\widehat{\\mathrm{SRT}}$$)$ ?",
+    "choix": [
+     "$\\dfrac{7}{4}$",
+     "$\\dfrac{4}{7}$",
+     "$\\dfrac{7}{11}$",
+     "$\\dfrac{4}{11}$"
+    ],
+    "bonne": 0,
+    "expl": "Côté opposé [ST] sur côté adjacent [RS].",
+    "src": "Cahier Sésamath 3e (2021), D3 série 3 ex. 4"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Hypoténuse",
+    "texte": "Dans un triangle rectangle, l’hypoténuse est le côté {{opposé|oppose}} à l’angle droit ; c’est le plus {{long|grand}} des trois côtés.",
+    "expl": "L’hypoténuse fait face à l’angle droit.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 1"
+   },
+   {
+    "titre": "Cosinus",
+    "texte": "Le cosinus d’un angle aigu est égal au côté {{adjacent}} divisé par l’{{hypoténuse|hypotenuse}}.",
+    "expl": "CAH : Cosinus, Adjacent, Hypoténuse.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 1"
+   },
+   {
+    "titre": "Sinus",
+    "texte": "Le sinus d’un angle aigu est égal au côté {{opposé|oppose}} divisé par l’{{hypoténuse|hypotenuse}}.",
+    "expl": "SOH : Sinus, Opposé, Hypoténuse.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 1"
+   },
+   {
+    "titre": "Tangente",
+    "texte": "La tangente d’un angle aigu est égale au côté {{opposé|oppose}} divisé par le côté {{adjacent}}.",
+    "expl": "TOA : Tangente, Opposé, Adjacent.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 1"
+   },
+   {
+    "titre": "Cercle circonscrit",
+    "texte": "Le centre du cercle circonscrit à un triangle rectangle est le {{milieu}} de l’hypoténuse : l’hypoténuse est un {{diamètre|diametre}} du cercle.",
+    "expl": "Propriété du triangle rectangle et de son cercle circonscrit.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 3 ex. 6"
+   },
+   {
+    "titre": "Pythagore",
+    "texte": "Dans un triangle rectangle, le carré de l’{{hypoténuse|hypotenuse}} est égal à la {{somme}} des carrés des deux autres côtés.",
+    "expl": "Égalité de Pythagore : si ABC est rectangle en A, $\\mathrm{BC}^2 = \\mathrm{AB}^2 + \\mathrm{AC}^2$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 2 ex. 2"
+   },
+   {
+    "titre": "Angles aigus",
+    "texte": "Dans un triangle rectangle, les deux angles aigus ont pour somme {{90|90°}} degrés. Pour les calculs de trigonométrie, la calculatrice doit être réglée en {{degrés|degres|degré|degre}}.",
+    "expl": "La somme des trois angles vaut $180^\\circ$ et l’angle droit mesure $90^\\circ$.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 3"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "MNP est rectangle en M, PN $= 5{,}4$ cm et $\\widehat{\\mathrm{MPN}}$ $= 42^\\circ$. MP vaut environ :",
+    "choix": [
+     "$4{,}0$ cm",
+     "$3{,}6$ cm",
+     "$7{,}3$ cm",
+     "$4{,}9$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$\\mathrm{MP} = 5{,}4 \\times \\cos(42^\\circ) \\approx 4{,}0$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 2 ex. 4"
+   },
+   {
+    "q": "ABC est rectangle en B, AB $= 8$ cm et $\\widehat{\\mathrm{BAC}}$ $= 30^\\circ$. BC vaut environ :",
+    "choix": [
+     "$4{,}6$ cm",
+     "$6{,}9$ cm",
+     "$9{,}2$ cm",
+     "$4$ cm"
+    ],
+    "bonne": 0,
+    "expl": "[BC] est opposé, [AB] adjacent : $\\mathrm{BC} = 8 \\times \\tan(30^\\circ) \\approx 4{,}6$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 2 ex. 10"
+   },
+   {
+    "q": "ABC est rectangle en B, AB $= 8$ cm, $\\widehat{\\mathrm{BAC}}$ $= 30^\\circ$ et H est le pied de la hauteur issue de B. AH vaut environ :",
+    "choix": [
+     "$6{,}9$ cm",
+     "$4{,}6$ cm",
+     "$9{,}2$ cm",
+     "$4$ cm"
+    ],
+    "bonne": 0,
+    "expl": "ABH est rectangle en H : $\\mathrm{AH} = 8 \\times \\cos(30^\\circ) \\approx 6{,}9$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 2 ex. 10"
+   },
+   {
+    "q": "PKL est rectangle en K, PK $= 3$ cm et $\\widehat{\\mathrm{KPL}}$ $= 38^\\circ$. PL vaut environ :",
+    "choix": [
+     "$3{,}8$ cm",
+     "$2{,}4$ cm",
+     "$2{,}3$ cm",
+     "$4{,}9$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$\\mathrm{PL} = \\dfrac{3}{\\cos(38^\\circ)} \\approx 3{,}8$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 2 ex. 11"
+   },
+   {
+    "q": "Dans un cratère, BCD est rectangle en D, CD $= 29$ km et l’angle en C mesure $4{,}3^\\circ$. La profondeur BD vaut environ :",
+    "choix": [
+     "$2{,}2$ km",
+     "$29{,}1$ km",
+     "$2{,}17$ m",
+     "$0{,}2$ km"
+    ],
+    "bonne": 0,
+    "expl": "$\\mathrm{BD} = 29 \\times \\tan(4{,}3^\\circ) \\approx 2{,}2$ km.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 2 ex. 13"
+   },
+   {
+    "q": "LPT est rectangle en L, LP $= 2$ km, $\\widehat{\\mathrm{LPO}}$ $= 16^\\circ$ et $\\widehat{\\mathrm{LPT}}$ $= 70^\\circ$, O étant sur [LT]. OT vaut environ :",
+    "choix": [
+     "$4{,}9$ km",
+     "$5{,}5$ km",
+     "$6{,}1$ km",
+     "$0{,}6$ km"
+    ],
+    "bonne": 0,
+    "expl": "$\\mathrm{OT} = 2\\tan(70^\\circ) - 2\\tan(16^\\circ) \\approx 5{,}49 - 0{,}57 \\approx 4{,}9$ km.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 2 ex. 14"
+   },
+   {
+    "q": "Une échelle de $6$ m fait un angle de $75^\\circ$ avec le sol. À quelle hauteur touche-t-elle le mur (au centimètre) ?",
+    "choix": [
+     "$5{,}80$ m",
+     "$1{,}55$ m",
+     "$6{,}21$ m",
+     "$22{,}39$ m"
+    ],
+    "bonne": 0,
+    "expl": "La hauteur est le côté opposé à l’angle : $6 \\times \\sin(75^\\circ) \\approx 5{,}80$ m.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 2 ex. 16"
+   },
+   {
+    "q": "Le câble d’un télésiège mesure $1\\,453$ m et monte de $422$ m. Il fait avec l’horizontale un angle d’environ :",
+    "choix": [
+     "$17^\\circ$",
+     "$16^\\circ$",
+     "$73^\\circ$",
+     "$29^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "$\\sin(\\alpha) = \\dfrac{422}{1\\,453}$, donc $\\alpha \\approx 17^\\circ$.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 3 ex. 8"
+   },
+   {
+    "q": "Une échelle de $2{,}20$ m a son pied à $1{,}20$ m du mur. Il faut un angle d’au moins $65^\\circ$ avec le sol. Est-elle stable ?",
+    "choix": [
+     "non, l’angle mesure environ $57^\\circ$",
+     "oui, l’angle mesure environ $57^\\circ$",
+     "oui, l’angle mesure environ $65^\\circ$",
+     "non, l’angle mesure environ $33^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "$\\cos(\\alpha) = \\dfrac{1{,}2}{2{,}2}$, donc $\\alpha \\approx 57^\\circ < 65^\\circ$.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 3 ex. 11"
+   },
+   {
+    "q": "APB est rectangle en P, AP $= 0{,}12$ m et PB $= 5$ m. L’angle en B mesure environ :",
+    "choix": [
+     "$1{,}4^\\circ$",
+     "$88{,}6^\\circ$",
+     "$1{,}2^\\circ$",
+     "$2{,}4^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "$\\tan(\\widehat{\\mathrm{ABP}}) = \\dfrac{0{,}12}{5}$, donc l’angle mesure environ $1{,}4^\\circ$.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 3 ex. 12"
+   },
+   {
+    "q": "Dans un pavé droit, FBC est rectangle en B, FB $= 6{,}4$ cm et BC $= 4{,}8$ cm. FC vaut :",
+    "choix": [
+     "$8$ cm",
+     "$11{,}2$ cm",
+     "$4{,}2$ cm",
+     "$64$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$\\mathrm{FC}^2 = 6{,}4^2 + 4{,}8^2 = 64$, donc $\\mathrm{FC} = 8$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 3 ex. 13"
+   },
+   {
+    "q": "EFC est rectangle en F, EF $= 10$ cm et FC $= 8$ cm. $\\widehat{\\mathrm{FCE}}$ mesure environ :",
+    "choix": [
+     "$51^\\circ$",
+     "$39^\\circ$",
+     "$37^\\circ$",
+     "$53^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "$\\tan(\\widehat{\\mathrm{FCE}}) = \\dfrac{10}{8}$, donc l’angle mesure environ $51^\\circ$.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 3 ex. 13"
+   },
+   {
+    "q": "ADC est rectangle en D, AD $= 4{,}5$ cm et DC $= 6$ cm. $\\widehat{\\mathrm{ACD}}$ mesure environ :",
+    "choix": [
+     "$37^\\circ$",
+     "$53^\\circ$",
+     "$41^\\circ$",
+     "$49^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "$\\tan(\\widehat{\\mathrm{ACD}}) = \\dfrac{4{,}5}{6}$, donc l’angle mesure environ $37^\\circ$.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 3 ex. 10"
+   },
+   {
+    "q": "EFG est rectangle en F, EF $= 4$ cm et EG $= 7$ cm. $\\widehat{\\mathrm{FEG}}$ mesure environ :",
+    "choix": [
+     "$55^\\circ$",
+     "$35^\\circ$",
+     "$30^\\circ$",
+     "$60^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "$\\cos(\\widehat{\\mathrm{FEG}}) = \\dfrac{4}{7}$, donc l’angle mesure environ $55^\\circ$.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 3 ex. 2"
+   },
+   {
+    "q": "IJKL est un losange, IK $= 10$ cm et JK $= 8$ cm. $\\widehat{\\mathrm{JKI}}$ mesure environ :",
+    "choix": [
+     "$51^\\circ$",
+     "$36^\\circ$",
+     "$37^\\circ$",
+     "$39^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "Les diagonales sont perpendiculaires et se coupent en leur milieu : $\\cos(\\widehat{\\mathrm{JKI}}) = \\dfrac{5}{8}$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 6 ex. 4"
+   },
+   {
+    "q": "EFGH est un rectangle, EF $= 5$ cm et FG $= 6$ cm. $\\widehat{\\mathrm{EGF}}$ mesure environ :",
+    "choix": [
+     "$40^\\circ$",
+     "$34^\\circ$",
+     "$39^\\circ$",
+     "$50^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "EFG est rectangle en F : $\\tan(\\widehat{\\mathrm{EGF}}) = \\dfrac{5}{6}$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 6 ex. 4"
+   },
+   {
+    "q": "ABC est rectangle en A, AC $= 3{,}5$ cm et BC $= 7$ cm. $\\widehat{\\mathrm{ACB}}$ mesure :",
+    "choix": [
+     "$60^\\circ$",
+     "$30^\\circ$",
+     "$45^\\circ$",
+     "$27^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "$\\cos(\\widehat{\\mathrm{ACB}}) = \\dfrac{3{,}5}{7} = 0{,}5$, donc l’angle mesure $60^\\circ$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 6 ex. 4"
+   },
+   {
+    "q": "AEF a pour côtés AE $= 8$ cm, EF $= 6$ cm et AF $= 10$ cm. $\\widehat{\\mathrm{EAF}}$ mesure environ :",
+    "choix": [
+     "$37^\\circ$",
+     "$53^\\circ$",
+     "$90^\\circ$",
+     "$31^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "$8^2 + 6^2 = 10^2$ : AEF est rectangle en E, et $\\cos(\\widehat{\\mathrm{EAF}}) = \\dfrac{8}{10}$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 6 ex. 3"
+   },
+   {
+    "q": "Un voilier va de C à B puis de B à A ; ABC est rectangle en B, AC $= 5{,}6$ km et AB $= 4{,}8$ km. Il parcourt environ :",
+    "choix": [
+     "$7{,}7$ km",
+     "$10{,}4$ km",
+     "$5{,}6$ km",
+     "$8{,}3$ km"
+    ],
+    "bonne": 0,
+    "expl": "$\\mathrm{BC}^2 = 5{,}6^2 - 4{,}8^2 = 8{,}32$, donc BC $\\approx 2{,}88$ km et $4{,}8 + 2{,}88 \\approx 7{,}7$ km.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 6 ex. 1"
+   },
+   {
+    "q": "ABH est rectangle en H, AB $= 8$ cm et $\\widehat{\\mathrm{ABH}}$ $= 60^\\circ$. AH vaut environ :",
+    "choix": [
+     "$6{,}9$ cm",
+     "$4$ cm",
+     "$13{,}9$ cm",
+     "$9{,}2$ cm"
+    ],
+    "bonne": 0,
+    "expl": "[AH] est opposé à l’angle en B : $\\mathrm{AH} = 8 \\times \\sin(60^\\circ) \\approx 6{,}9$ cm.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 5 ex. 15, nombres modifiés"
+   },
+   {
+    "q": "FSE est rectangle en S, FS $= 3$ cm et SE $= 8$ cm. $\\widehat{\\mathrm{SFE}}$ mesure, à $0{,}1^\\circ$ près :",
+    "choix": [
+     "$69{,}4^\\circ$",
+     "$20{,}6^\\circ$",
+     "$22{,}0^\\circ$",
+     "$68{,}0^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "$\\tan(\\widehat{\\mathrm{SFE}}) = \\dfrac{8}{3}$, donc l’angle mesure environ $69{,}4^\\circ$.",
+    "src": "Cahier Sésamath 3e (2021), D3 série 3 ex. 9"
+   }
+  ]
+ }
+}

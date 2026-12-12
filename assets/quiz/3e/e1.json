@@ -1,0 +1,752 @@
+{
+ "chapitre": 14,
+ "titre": "La pensée informatique",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Le programme dit « réponse $*$ $(-7)$ $*$ $2$ $*$ réponse ». Que dit-il si on tape $-1$ ?",
+    "type": "saisie",
+    "rep": [
+     "-14"
+    ],
+    "mode": "num",
+    "expl": "$(-1) \\times (-7) \\times 2 \\times (-1) = -14$.",
+    "src": "Cahier Sésamath 4e (2021), A2, série 2 ex. 9"
+   },
+   {
+    "q": "Même programme (« réponse $*$ $(-7)$ $*$ $2$ $*$ réponse »). Que dit-il si on tape $2$ ?",
+    "type": "saisie",
+    "rep": [
+     "-56"
+    ],
+    "mode": "num",
+    "expl": "$2 \\times (-7) \\times 2 \\times 2 = -56$.",
+    "src": "Cahier Sésamath 4e (2021), A2, série 2 ex. 9 (nombres modifiés)"
+   },
+   {
+    "q": "Le programme dit « réponse $*$ $4$ $*$ $(-3)$ $*$ réponse ». Que dit-il si on tape $3$ ?",
+    "type": "saisie",
+    "rep": [
+     "-108"
+    ],
+    "mode": "num",
+    "expl": "$3 \\times 4 \\times (-3) \\times 3 = -108$.",
+    "src": "Cahier Sésamath 4e (2021), A2, série 2 ex. 9 (nombres modifiés)"
+   },
+   {
+    "q": "Le programme dit « réponse $*$ $(-2)$ $*$ $5$ $*$ réponse ». Que dit-il si on tape $-2$ ?",
+    "type": "saisie",
+    "rep": [
+     "-40"
+    ],
+    "mode": "num",
+    "expl": "$(-2) \\times (-2) \\times 5 \\times (-2) = -40$.",
+    "src": "Cahier Sésamath 4e (2021), A2, série 2 ex. 9 (nombres modifiés)"
+   },
+   {
+    "q": "Script : mettre ma variable à réponse ; mettre ma variable à $2 *$ ma variable ; mettre ma variable à ma variable $+ 5$ ; mettre ma variable à ma variable $* 4$ ; dire ma variable. Que dit le lutin si on tape $5$ ?",
+    "type": "saisie",
+    "rep": [
+     "60"
+    ],
+    "mode": "num",
+    "expl": "Ma variable vaut successivement $5$ ; $10$ ; $15$ ; $60$.",
+    "src": "Pi 3e E1, cours 1.1 ; Cahier Sésamath 5e (2026), E1 série 1 ex. 5"
+   },
+   {
+    "q": "Même script (fois $2$, plus $5$, fois $4$). Que dit le lutin si on tape $-3$ ?",
+    "type": "saisie",
+    "rep": [
+     "-4"
+    ],
+    "mode": "num",
+    "expl": "$-3$ ; $-6$ ; $-1$ ; $-4$.",
+    "src": "Pi 3e E1, cours 1.1 ; Cahier Sésamath 5e (2026), E1 série 1 ex. 5"
+   },
+   {
+    "q": "Le bloc vaut $7 + ($ma variable $* 1{,}5)$. Que vaut-il quand ma variable vaut $7$ ?",
+    "type": "saisie",
+    "rep": [
+     "17,5"
+    ],
+    "mode": "num",
+    "expl": "$7 + 7 \\times 1{,}5 = 7 + 10{,}5 = 17{,}5$.",
+    "src": "Cahier Sésamath 5e (2026), E1 série 2 ex. 6"
+   },
+   {
+    "q": "Le bloc vaut ma variable $/ (8{,}7 + 11{,}3)$. Que vaut-il quand ma variable vaut $160$ ?",
+    "type": "saisie",
+    "rep": [
+     "8"
+    ],
+    "mode": "num",
+    "expl": "$160 \\div 20 = 8$.",
+    "src": "Cahier Sésamath 5e (2026), E1 série 2 ex. 6"
+   },
+   {
+    "q": "Le bloc vaut $15 - ($ma variable $* 0{,}01)$. Que vaut-il quand ma variable vaut $150$ ?",
+    "type": "saisie",
+    "rep": [
+     "13,5"
+    ],
+    "mode": "num",
+    "expl": "$15 - 150 \\times 0{,}01 = 15 - 1{,}5 = 13{,}5$.",
+    "src": "Cahier Sésamath 5e (2026), E1 série 2 ex. 6"
+   },
+   {
+    "q": "Le bloc vaut $($ma variable $+ 15) * (7 -$ ma variable$)$. Que vaut-il quand ma variable vaut $5$ ?",
+    "type": "saisie",
+    "rep": [
+     "40"
+    ],
+    "mode": "num",
+    "expl": "$(5 + 15) \\times (7 - 5) = 20 \\times 2 = 40$.",
+    "src": "Cahier Sésamath 5e (2026), E1 série 2 ex. 6"
+   },
+   {
+    "q": "Le bloc vaut $2 + ($ma variable $- 3{,}4)$. Que vaut-il quand ma variable vaut $10$ ?",
+    "type": "saisie",
+    "rep": [
+     "8,6"
+    ],
+    "mode": "num",
+    "expl": "$2 + 6{,}6 = 8{,}6$.",
+    "src": "Cahier Sésamath 5e (2026), E1 série 2 ex. 7"
+   },
+   {
+    "q": "Le bloc vaut $($ma variable $/ 5) /$ ma variable. Que vaut-il quand ma variable vaut $10$ ?",
+    "type": "saisie",
+    "rep": [
+     "0,2"
+    ],
+    "mode": "num",
+    "expl": "$(10 \\div 5) \\div 10 = 2 \\div 10 = 0{,}2$.",
+    "src": "Cahier Sésamath 5e (2026), E1 série 2 ex. 7"
+   },
+   {
+    "q": "Le bloc vaut $3{,}14 * ($ma variable $- 2)$. Que vaut-il quand ma variable vaut $12$ ?",
+    "type": "saisie",
+    "rep": [
+     "31,4"
+    ],
+    "mode": "num",
+    "expl": "$3{,}14 \\times 10 = 31{,}4$.",
+    "src": "Cahier Sésamath 5e (2026), E1 série 2 ex. 7"
+   },
+   {
+    "q": "Le bloc vaut ma variable $* ($ma variable $* ($ma variable $+ 1{,}1))$. Que vaut-il quand ma variable vaut $5$ ?",
+    "type": "saisie",
+    "rep": [
+     "152,5"
+    ],
+    "mode": "num",
+    "expl": "$5 \\times (5 \\times 6{,}1) = 5 \\times 30{,}5 = 152{,}5$.",
+    "src": "Cahier Sésamath 5e (2026), E1 série 2 ex. 7"
+   },
+   {
+    "q": "Le lutin trace un triangle équilatéral avec « répéter $3$ fois : avancer de $50$ ; tourner de … degrés ». Quel angle ?",
+    "type": "saisie",
+    "rep": [
+     "120"
+    ],
+    "mode": "num",
+    "expl": "$3 \\times 120 = 360$ : un tour complet.",
+    "src": "Cahier Sésamath 5e (2026), E1 série 3 ex. 2"
+   },
+   {
+    "q": "« Répéter $6$ fois : avancer de $50$ ; tourner de $60$ degrés » trace un polygone régulier à combien de côtés ?",
+    "type": "saisie",
+    "rep": [
+     "6",
+     "six"
+    ],
+    "mode": "num",
+    "expl": "Un hexagone : $6 \\times 60 = 360$.",
+    "src": "Pi 3e E1, cours 3.1 ; Cahier Sésamath 5e (2026), E1 série 3 ex. 2"
+   },
+   {
+    "q": "Pour tracer un octogone régulier, le lutin tourne de $45$ degrés à chaque sommet. Combien de fois faut-il répéter « avancer ; tourner » ?",
+    "type": "saisie",
+    "rep": [
+     "8",
+     "huit"
+    ],
+    "mode": "num",
+    "expl": "$8 \\times 45 = 360$.",
+    "src": "Cahier Sésamath 5e (2026), E1 série 3 ex. 2 (nombres modifiés)"
+   },
+   {
+    "q": "Combien de fois faut-il répéter « avancer de $50$ ; tourner de $90$ degrés » pour tracer un carré ?",
+    "type": "saisie",
+    "rep": [
+     "4",
+     "quatre"
+    ],
+    "mode": "num",
+    "expl": "$4 \\times 90 = 360$.",
+    "src": "Pi 3e E1, cours 5.1 ; Cahier Sésamath 5e (2026), E1 série 3 ex. 1"
+   },
+   {
+    "q": "Une rosace est formée de $12$ losanges identiques : après chaque losange, le lutin tourne d’un même angle. Quel est cet angle (en degrés) ?",
+    "type": "saisie",
+    "rep": [
+     "30"
+    ],
+    "mode": "num",
+    "expl": "$360 \\div 12 = 30$.",
+    "src": "Cahier Sésamath 3e (2021), D2, série 2 ex. 7"
+   },
+   {
+    "q": "Même question pour une rosace de $10$ losanges : angle dont tourne le lutin, en degrés ?",
+    "type": "saisie",
+    "rep": [
+     "36"
+    ],
+    "mode": "num",
+    "expl": "$360 \\div 10 = 36$.",
+    "src": "Cahier Sésamath 3e (2021), D2, série 2 ex. 7 (nombres modifiés)"
+   },
+   {
+    "q": "Le bloc « Motif » trace un carré de côté $40$ ; le script répète : Motif ; ajouter $65$ à x. Combien de pas séparent deux carrés voisins ?",
+    "type": "saisie",
+    "rep": [
+     "25"
+    ],
+    "mode": "num",
+    "expl": "$65 - 40 = 25$.",
+    "src": "Pi 3e E1, cours 4.1 ; Cahier Sésamath 4e (2021), D2, série 2 ex. 7"
+   },
+   {
+    "q": "La frise compte $6$ carrés de côté $40$ qui ne se recouvrent pas. Quelle est son aire (en pas$^2$) ?",
+    "type": "saisie",
+    "rep": [
+     "9600",
+     "9 600"
+    ],
+    "mode": "num",
+    "aff": "$9\\,600$",
+    "expl": "$6 \\times 40 \\times 40 = 9\\,600$.",
+    "src": "Cahier Sésamath 4e (2021), D2, série 2 ex. 7"
+   },
+   {
+    "q": "Une urne bleue contient des boules numérotées $2$, $3$, $4$ ; une urne rouge, $2$, $3$, $4$, $5$. On tire une boule de chaque urne. Combien y a-t-il de tirages possibles ?",
+    "type": "saisie",
+    "rep": [
+     "12",
+     "douze"
+    ],
+    "mode": "num",
+    "expl": "$3 \\times 4 = 12$.",
+    "src": "Cahier Sésamath 3e (2021), B2, série 1 ex. 10"
+   },
+   {
+    "q": "« Répéter $10$ fois » est une boucle…",
+    "type": "choix",
+    "choix": [
+     "inconditionnelle",
+     "conditionnelle"
+    ],
+    "bonne": 0,
+    "expl": "On connaît le nombre de tours à l’avance.",
+    "src": "Pi 3e E1, cours 3.1"
+   },
+   {
+    "q": "« Répéter jusqu’à ce que … » est une boucle…",
+    "type": "choix",
+    "choix": [
+     "inconditionnelle",
+     "conditionnelle"
+    ],
+    "bonne": 1,
+    "expl": "Elle s’arrête quand la condition devient vraie.",
+    "src": "Pi 3e E1, cours 3.1"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "La condition composée « A et B » est vraie quand :",
+    "choix": [
+     "A et B sont toutes les deux vraies",
+     "au moins l’une des deux est vraie",
+     "aucune des deux n’est vraie",
+     "A seulement est vraie"
+    ],
+    "bonne": 0,
+    "expl": "Avec « et », il faut que les deux soient vraies.",
+    "src": "Pi 3e E1, cours 2.1"
+   },
+   {
+    "q": "La condition composée « A ou B » est vraie quand :",
+    "choix": [
+     "au moins l’une des deux est vraie",
+     "les deux sont vraies, et seulement dans ce cas",
+     "aucune des deux n’est vraie",
+     "B seulement est vraie"
+    ],
+    "bonne": 0,
+    "expl": "Avec « ou », une seule suffit.",
+    "src": "Pi 3e E1, cours 2.1"
+   },
+   {
+    "q": "Si (réponse $> 0$) et (réponse $< 10$) alors dire Oui, sinon dire Non. On tape $12$. Le lutin dit :",
+    "choix": [
+     "Non",
+     "Oui",
+     "$12$",
+     "rien"
+    ],
+    "bonne": 0,
+    "expl": "$12 < 10$ est faux : la condition composée est fausse.",
+    "src": "Pi 3e E1, cours 2.1"
+   },
+   {
+    "q": "Même script (réponse $> 0$ et réponse $< 10$). On tape $5$. Le lutin dit :",
+    "choix": [
+     "Oui",
+     "Non",
+     "$5$",
+     "rien"
+    ],
+    "bonne": 0,
+    "expl": "$5 > 0$ et $5 < 10$ : les deux sont vraies.",
+    "src": "Pi 3e E1, cours 2.1"
+   },
+   {
+    "q": "Même script (réponse $> 0$ et réponse $< 10$). On tape $0$. Le lutin dit :",
+    "choix": [
+     "Non",
+     "Oui",
+     "$0$",
+     "rien"
+    ],
+    "bonne": 0,
+    "expl": "$0 > 0$ est faux.",
+    "src": "Pi 3e E1, cours 2.1"
+   },
+   {
+    "q": "Le lutin part de l’abscisse $0$, tourné vers la droite, et répète « avancer de $10$ » jusqu’à ce que son abscisse soit supérieure à $200$. Combien de fois avance-t-il ?",
+    "choix": [
+     "$21$",
+     "$20$",
+     "$200$",
+     "$10$"
+    ],
+    "bonne": 0,
+    "expl": "Après $20$ pas, il est en $200$, qui n’est pas supérieur à $200$ ; il avance encore une fois.",
+    "src": "Pi 3e E1, cours 3.1"
+   },
+   {
+    "q": "Une boucle « répéter jusqu’à ce que condition » s’arrête :",
+    "choix": [
+     "dès que la condition devient vraie",
+     "dès que la condition devient fausse",
+     "après $10$ tours",
+     "jamais"
+    ],
+    "bonne": 0,
+    "expl": "Elle tourne tant que la condition est fausse.",
+    "src": "Pi 3e E1, cours 3.1"
+   },
+   {
+    "q": "Le bloc « mettre ma variable à $10 - ($ma variable $* 3)$ » correspond à :",
+    "choix": [
+     "$10 - n \\times 3$",
+     "$(10 - n) \\times 3$",
+     "$10 + n \\times 3$",
+     "$(10 + n) \\times 3$"
+    ],
+    "bonne": 0,
+    "expl": "La multiplication est emboîtée : elle se calcule d’abord.",
+    "src": "Cahier Sésamath 5e (2026), E1 série 2 ex. 5"
+   },
+   {
+    "q": "Le bloc « mettre ma variable à $(10 +$ ma variable$) * 3$ » correspond à :",
+    "choix": [
+     "$(10 + n) \\times 3$",
+     "$10 + n \\times 3$",
+     "$10 - n \\times 3$",
+     "$10 \\times n + 3$"
+    ],
+    "bonne": 0,
+    "expl": "L’addition est emboîtée dans la multiplication.",
+    "src": "Cahier Sésamath 5e (2026), E1 série 2 ex. 5"
+   },
+   {
+    "q": "Ma variable vaut $15$. Après « mettre ma variable à ma variable $* 4$ », elle vaut :",
+    "choix": [
+     "$60$",
+     "$15$",
+     "$4$",
+     "$19$"
+    ],
+    "bonne": 0,
+    "expl": "On calcule avec l’ancienne valeur : $15 \\times 4 = 60$.",
+    "src": "Pi 3e E1, cours 1.1"
+   },
+   {
+    "q": "Nombre de doubles vaut $7$. Après « ajouter $1$ à Nombre de doubles », il vaut :",
+    "choix": [
+     "$8$",
+     "$1$",
+     "$7$",
+     "$71$"
+    ],
+    "bonne": 0,
+    "expl": "« Ajouter » augmente la valeur : $7 + 1 = 8$.",
+    "src": "Pi 3e E1, cours 1.1 ; Cahier Sésamath 3e (2021), B2, série 1 ex. 10"
+   },
+   {
+    "q": "Dans la simulation des urnes, où placer « mettre Nombre de doubles à $0$ » ?",
+    "choix": [
+     "avant la boucle",
+     "au début de la boucle",
+     "après la boucle",
+     "dans le bloc « si »"
+    ],
+    "bonne": 0,
+    "expl": "Le compteur doit partir de $0$ une seule fois.",
+    "src": "Cahier Sésamath 3e (2021), B2, série 1 ex. 10"
+   },
+   {
+    "q": "Pour que le lutin dise la fréquence des doubles sur $1\\,000$ tirages, il faut écrire :",
+    "choix": [
+     "dire Nombre de doubles $/ 1\\,000$",
+     "dire Nombre de doubles",
+     "dire Nombre de doubles $* 1\\,000$",
+     "dire $1\\,000 /$ Nombre de doubles"
+    ],
+    "bonne": 0,
+    "expl": "Fréquence $=$ effectif $\\div$ nombre de tirages.",
+    "src": "Cahier Sésamath 3e (2021), B2, série 1 ex. 10"
+   },
+   {
+    "q": "Urnes $\\{2 ; 3 ; 4\\}$ et $\\{2 ; 3 ; 4 ; 5\\}$ : probabilité d’obtenir un double ?",
+    "choix": [
+     "$\\dfrac{1}{4}$",
+     "$\\dfrac{3}{7}$",
+     "$\\dfrac{1}{3}$",
+     "$\\dfrac{1}{12}$"
+    ],
+    "bonne": 0,
+    "expl": "$3$ doubles sur $12$ tirages : $\\dfrac{3}{12} = \\dfrac{1}{4}$.",
+    "src": "Cahier Sésamath 3e (2021), B2, série 1 ex. 10"
+   },
+   {
+    "q": "Pourquoi crée-t-on un bloc « Motif » dans « mes blocs » ?",
+    "choix": [
+     "pour un programme plus court et plus lisible",
+     "pour que le lutin aille plus vite",
+     "parce que Scratch l’impose",
+     "pour créer une variable"
+    ],
+    "bonne": 0,
+    "expl": "On écrit une fois les instructions et on les réutilise.",
+    "src": "Pi 3e E1, cours 4.1"
+   },
+   {
+    "q": "Losange d’angles $30$° et $150$°, côtés de $50$ : le lutin part du sommet de l’angle de $30$°. Après le premier côté, il tourne de :",
+    "choix": [
+     "$30$ degrés",
+     "$150$ degrés",
+     "$60$ degrés",
+     "$90$ degrés"
+    ],
+    "bonne": 0,
+    "expl": "Au sommet de l’angle de $150$°, il tourne de $180 - 150 = 30$ degrés.",
+    "src": "Cahier Sésamath 3e (2021), D2, série 2 ex. 7"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Variable",
+    "texte": "Une variable est une case de la mémoire qui porte un {{nom}} et contient une {{valeur}}, qui peut changer pendant le programme.",
+    "expl": "Par exemple « ma variable » contient $5$.",
+    "src": "Pi 3e E1, cours 1.1"
+   },
+   {
+    "titre": "Ajouter à une variable",
+    "texte": "Si ma variable vaut $7$, après « ajouter $3$ à ma variable » elle vaut {{10|dix}} ; après « mettre ma variable à $3$ », elle vaut {{3|trois}}.",
+    "expl": "« Ajouter » augmente ; « mettre » remplace.",
+    "src": "Pi 3e E1, cours 1.1"
+   },
+   {
+    "titre": "Conditions composées",
+    "texte": "« A et B » est vraie quand les {{2|deux}} conditions sont vraies ; « A {{ou}} B » est vraie quand au moins l’une des deux est vraie.",
+    "expl": "Avec « non A », on obtient le contraire de A.",
+    "src": "Pi 3e E1, cours 2.1"
+   },
+   {
+    "titre": "Boucles",
+    "texte": "Une boucle « répéter $10$ fois » est {{inconditionnelle}} ; une boucle qui s’arrête quand une condition devient vraie est {{conditionnelle}}.",
+    "expl": "On ne connaît pas toujours à l’avance le nombre de tours d’une boucle conditionnelle.",
+    "src": "Pi 3e E1, cours 3.1"
+   },
+   {
+    "titre": "Structurer",
+    "texte": "Pour structurer un programme, on crée un bloc dans la catégorie « mes {{blocs}} » ; ses instructions sont placées sous le chapeau « {{définir|definir}} ».",
+    "expl": "Le script principal appelle ensuite ce bloc.",
+    "src": "Pi 3e E1, cours 4.1"
+   },
+   {
+    "titre": "Polygones réguliers",
+    "texte": "Pour un polygone régulier, on répète « avancer ; tourner ». Pour un triangle équilatéral, le lutin tourne de {{120}} degrés ; pour un octogone, de {{45}} degrés.",
+    "expl": "$3 \\times 120 = 360$ et $8 \\times 45 = 360$.",
+    "src": "Cahier Sésamath 5e (2026), E1 série 3 ex. 2 (nombres modifiés)"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Le programme dit « réponse $*$ $(-7)$ $*$ $2$ $*$ réponse ». En notant $x$ le nombre tapé, il calcule :",
+    "choix": [
+     "$-14x^2$",
+     "$-14x$",
+     "$14x^2$",
+     "$-5x^2$"
+    ],
+    "bonne": 0,
+    "expl": "$x \\times (-7) \\times 2 \\times x = -14x^2$.",
+    "src": "Cahier Sésamath 4e (2021), A2, série 2 ex. 9"
+   },
+   {
+    "q": "Le bloc vaut $($ma variable $- 2) * ($ma variable $+ 3)$. Pour ma variable $= 5$, il vaut :",
+    "choix": [
+     "$24$",
+     "$11$",
+     "$3$",
+     "$8$"
+    ],
+    "bonne": 0,
+    "expl": "$3 \\times 8 = 24$.",
+    "src": "Cahier Sésamath 5e (2026), E1 série 2 ex. 6 (nombres modifiés)"
+   },
+   {
+    "q": "Le bloc vaut ma variable $/ (1{,}2 + 0{,}8)$. Pour ma variable $= 7$, il vaut :",
+    "choix": [
+     "$3{,}5$",
+     "$14$",
+     "$2$",
+     "$7$"
+    ],
+    "bonne": 0,
+    "expl": "$7 \\div 2 = 3{,}5$.",
+    "src": "Cahier Sésamath 5e (2026), E1 série 2 ex. 6 (nombres modifiés)"
+   },
+   {
+    "q": "Le bloc vaut $5 + ($ma variable $* 2{,}5)$. Pour ma variable $= 4$, il vaut :",
+    "choix": [
+     "$15$",
+     "$22{,}5$",
+     "$10$",
+     "$12{,}5$"
+    ],
+    "bonne": 0,
+    "expl": "$5 + 10 = 15$.",
+    "src": "Cahier Sésamath 5e (2026), E1 série 2 ex. 6 (nombres modifiés)"
+   },
+   {
+    "q": "Le bloc vaut $3 + ($ma variable $- 1{,}5)$. Pour ma variable $= 10$, il vaut :",
+    "choix": [
+     "$11{,}5$",
+     "$14{,}5$",
+     "$8{,}5$",
+     "$13$"
+    ],
+    "bonne": 0,
+    "expl": "$3 + 8{,}5 = 11{,}5$.",
+    "src": "Cahier Sésamath 5e (2026), E1 série 2 ex. 7 (nombres modifiés)"
+   },
+   {
+    "q": "Le bloc vaut $($ma variable $/ 4) /$ ma variable. Pour ma variable $= 8$, il vaut :",
+    "choix": [
+     "$0{,}25$",
+     "$2$",
+     "$4$",
+     "$0{,}5$"
+    ],
+    "bonne": 0,
+    "expl": "$2 \\div 8 = 0{,}25$.",
+    "src": "Cahier Sésamath 5e (2026), E1 série 2 ex. 7 (nombres modifiés)"
+   },
+   {
+    "q": "Le bloc vaut ma variable $* ($ma variable $+ 2)$. Pour ma variable $= 5$, il vaut :",
+    "choix": [
+     "$35$",
+     "$27$",
+     "$12$",
+     "$70$"
+    ],
+    "bonne": 0,
+    "expl": "$5 \\times 7 = 35$.",
+    "src": "Cahier Sésamath 5e (2026), E1 série 2 ex. 7 (nombres modifiés)"
+   },
+   {
+    "q": "Urnes $\\{1 ; 2\\}$ et $\\{1 ; 2 ; 3\\}$ : probabilité d’obtenir deux numéros égaux ?",
+    "choix": [
+     "$\\dfrac{1}{3}$",
+     "$\\dfrac{2}{5}$",
+     "$\\dfrac{1}{2}$",
+     "$\\dfrac{1}{6}$"
+    ],
+    "bonne": 0,
+    "expl": "$2$ doubles sur $2 \\times 3 = 6$ tirages.",
+    "src": "Cahier Sésamath 3e (2021), B2, série 1 ex. 10 (nombres modifiés)"
+   },
+   {
+    "q": "Urnes $\\{2 ; 3 ; 4 ; 5\\}$ et $\\{2 ; 3 ; 4 ; 5 ; 6\\}$ : probabilité d’obtenir un double ?",
+    "choix": [
+     "$\\dfrac{1}{5}$",
+     "$\\dfrac{4}{9}$",
+     "$\\dfrac{1}{4}$",
+     "$\\dfrac{1}{20}$"
+    ],
+    "bonne": 0,
+    "expl": "$4$ doubles sur $20$ tirages.",
+    "src": "Cahier Sésamath 3e (2021), B2, série 1 ex. 10 (nombres modifiés)"
+   },
+   {
+    "q": "Simulation de $2\\,000$ tirages : « répéter A fois », boules bleues de $2$ à B, rouges de $2$ à C (urnes $\\{2 ; … ; 5\\}$ et $\\{2 ; … ; 6\\}$). A vaut :",
+    "choix": [
+     "$2\\,000$",
+     "$5$",
+     "$6$",
+     "$1$"
+    ],
+    "bonne": 0,
+    "expl": "On répète autant de fois qu’il y a de tirages.",
+    "src": "Cahier Sésamath 3e (2021), B2, série 1 ex. 10 (nombres modifiés)"
+   },
+   {
+    "q": "Rosace de $8$ losanges d’angles $45$° et $135$° : de quel angle le lutin tourne-t-il entre deux losanges ?",
+    "choix": [
+     "$45$°",
+     "$8$°",
+     "$135$°",
+     "$90$°"
+    ],
+    "bonne": 0,
+    "expl": "$360 \\div 8 = 45$.",
+    "src": "Cahier Sésamath 3e (2021), D2, série 2 ex. 7 (nombres modifiés)"
+   },
+   {
+    "q": "Script : répéter $5$ fois : Motif (carré de côté $35$) ; ajouter $60$ à x. Écart entre deux carrés ?",
+    "choix": [
+     "$25$ pas",
+     "$60$ pas",
+     "$35$ pas",
+     "$95$ pas"
+    ],
+    "bonne": 0,
+    "expl": "$60 - 35 = 25$.",
+    "src": "Cahier Sésamath 4e (2021), D2, série 2 ex. 7 (nombres modifiés)"
+   },
+   {
+    "q": "Carrés de côté $25$ qui se touchent par un sommet, en escalier montant : que mettre dans les blocs « ajouter … à x » et « ajouter … à y » ?",
+    "choix": [
+     "$25$ à x et $25$ à y",
+     "$45$ à x et $0$ à y",
+     "$25$ à x et $0$ à y",
+     "$50$ à x et $50$ à y"
+    ],
+    "bonne": 0,
+    "expl": "Chaque carré est décalé d’un côté vers la droite et d’un côté vers le haut.",
+    "src": "Cahier Sésamath 4e (2021), D2, série 2 ex. 7 (nombres modifiés)"
+   },
+   {
+    "q": "Aire de la frise de $4$ carrés de côté $35$ (sans recouvrement), en pas$^2$ ?",
+    "choix": [
+     "$4\\,900$",
+     "$140$",
+     "$1\\,225$",
+     "$560$"
+    ],
+    "bonne": 0,
+    "expl": "$4 \\times 35 \\times 35 = 4\\,900$.",
+    "src": "Cahier Sésamath 4e (2021), D2, série 2 ex. 7 (nombres modifiés)"
+   },
+   {
+    "q": "Le motif de Hiro a une aire de $4$ carreaux. Le lutin le trace $4$ fois, en tournant de $90$° entre deux motifs, sans recouvrement : aire de la figure ?",
+    "choix": [
+     "$16$ carreaux",
+     "$4$ carreaux",
+     "$8$ carreaux",
+     "$360$ carreaux"
+    ],
+    "bonne": 0,
+    "expl": "Quatre motifs superposables, sans recouvrement : $4 \\times 4 = 16$.",
+    "src": "Cahier Sésamath 3e (2021), D2, série 2 ex. 8"
+   },
+   {
+    "q": "Script principal : répéter $4$ fois : Motif ; tourner de $90$ degrés. Après les $4$ motifs, le lutin a tourné en tout de :",
+    "choix": [
+     "$360$ degrés",
+     "$90$ degrés",
+     "$4$ degrés",
+     "$180$ degrés"
+    ],
+    "bonne": 0,
+    "expl": "$4 \\times 90 = 360$ : un tour complet.",
+    "src": "Cahier Sésamath 3e (2021), D2, série 2 ex. 8"
+   },
+   {
+    "q": "Pour dessiner un carré de $150$ pas avec « aller à », le lutin part de $(0 ; 0)$ puis va en $(150 ; 0)$. Où va-t-il ensuite ?",
+    "choix": [
+     "$(150 ; 150)$",
+     "$(0 ; 150)$",
+     "$(150 ; 0)$",
+     "$(300 ; 0)$"
+    ],
+    "bonne": 0,
+    "expl": "Il monte de $150$ pas : $(150 ; 150)$, puis $(0 ; 150)$.",
+    "src": "Cahier Sésamath 5e (2026), E1 série 3 ex. 3"
+   },
+   {
+    "q": "Bloc Carré (côté $30$) ; programme : répéter $5$ fois : Carré ; avancer de $30$. Le lutin part de $(0 ; 0)$ vers la droite. Où finit-il ?",
+    "choix": [
+     "$(150 ; 0)$",
+     "$(30 ; 0)$",
+     "$(0 ; 0)$",
+     "$(150 ; 150)$"
+    ],
+    "bonne": 0,
+    "expl": "Il avance $5$ fois de $30$.",
+    "src": "Cahier Sésamath 5e (2026), E1 série 3 ex. 1 (nombres modifiés)"
+   },
+   {
+    "q": "Quel programme trace un triangle équilatéral de côté $50$ ?",
+    "choix": [
+     "répéter $3$ fois : avancer de $50$ ; tourner de $120$ degrés",
+     "répéter $3$ fois : avancer de $50$ ; tourner de $60$ degrés",
+     "répéter $4$ fois : avancer de $50$ ; tourner de $90$ degrés",
+     "répéter $3$ fois : avancer de $120$ ; tourner de $50$ degrés"
+    ],
+    "bonne": 0,
+    "expl": "$3 \\times 120 = 360$.",
+    "src": "Cahier Sésamath 5e (2026), E1 série 3 ex. 2"
+   },
+   {
+    "q": "Si (réponse $> 0$) et (réponse $< 10$) alors dire Oui, sinon dire Non. Pour quelle réponse le lutin dit-il Oui ?",
+    "choix": [
+     "$9$",
+     "$10$",
+     "$0$",
+     "$-3$"
+    ],
+    "bonne": 0,
+    "expl": "Seul $9$ vérifie les deux conditions.",
+    "src": "Pi 3e E1, cours 2.1"
+   }
+  ]
+ }
+}

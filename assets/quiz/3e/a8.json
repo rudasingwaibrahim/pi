@@ -1,0 +1,756 @@
+{
+ "chapitre": 5,
+ "titre": "Équations",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Résous $x + 3 = 8$.",
+    "type": "saisie",
+    "rep": [
+     "5",
+     "x=5"
+    ],
+    "mode": "num",
+    "expl": "$x = 8 - 3$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 1"
+   },
+   {
+    "q": "Résous $5 - x = -12$.",
+    "type": "saisie",
+    "rep": [
+     "17",
+     "x=17"
+    ],
+    "mode": "num",
+    "expl": "$-x = -17$, donc $x = 17$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 1"
+   },
+   {
+    "q": "Résous $8x = 3$.",
+    "type": "saisie",
+    "rep": [
+     "3/8",
+     "0,375",
+     "0.375",
+     "x=3/8"
+    ],
+    "mode": "num",
+    "aff": "$\\dfrac{3}{8}$",
+    "expl": "$x = 3 \\div 8$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 1"
+   },
+   {
+    "q": "Résous $2 + 2x = 4$.",
+    "type": "saisie",
+    "rep": [
+     "1",
+     "x=1"
+    ],
+    "mode": "num",
+    "expl": "$2x = 2$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 2"
+   },
+   {
+    "q": "Résous $5 - 3x = -15$.",
+    "type": "saisie",
+    "rep": [
+     "20/3",
+     "x=20/3"
+    ],
+    "mode": "num",
+    "aff": "$\\dfrac{20}{3}$",
+    "expl": "$-3x = -20$, $x = \\dfrac{20}{3}$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 2"
+   },
+   {
+    "q": "Résous $\\dfrac{x}{9} = 3$.",
+    "type": "saisie",
+    "rep": [
+     "27",
+     "x=27"
+    ],
+    "mode": "num",
+    "expl": "$x = 3 \\times 9$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 2"
+   },
+   {
+    "q": "Résous $7x - 4 = 5x + 6$.",
+    "type": "saisie",
+    "rep": [
+     "5",
+     "x=5"
+    ],
+    "mode": "num",
+    "expl": "$2x = 10$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 3"
+   },
+   {
+    "q": "Résous $3 - 2x = -9 + 3x$.",
+    "type": "saisie",
+    "rep": [
+     "12/5",
+     "2,4",
+     "2.4",
+     "x=12/5"
+    ],
+    "mode": "num",
+    "aff": "$\\dfrac{12}{5}$",
+    "expl": "$12 = 5x$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 3"
+   },
+   {
+    "q": "Résous $4{,}3x + 12 = 33 - 5{,}7x$.",
+    "type": "saisie",
+    "rep": [
+     "2,1",
+     "2.1",
+     "21/10",
+     "x=2,1"
+    ],
+    "mode": "num",
+    "aff": "$2{,}1$",
+    "expl": "$10x = 21$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 3"
+   },
+   {
+    "q": "Résous $4 - (3x + 1) = 3(x + 5)$.",
+    "type": "saisie",
+    "rep": [
+     "-2",
+     "x=-2"
+    ],
+    "mode": "num",
+    "expl": "$3 - 3x = 3x + 15$, $-6x = 12$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 6"
+   },
+   {
+    "q": "Résous $5(x + 3) = 3 + (2x - 6)$.",
+    "type": "saisie",
+    "rep": [
+     "-6",
+     "x=-6"
+    ],
+    "mode": "num",
+    "expl": "$5x + 15 = 2x - 3$, $3x = -18$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 9"
+   },
+   {
+    "q": "Résous $3x + 8 = 9$.",
+    "type": "saisie",
+    "rep": [
+     "1/3",
+     "x=1/3"
+    ],
+    "aff": "$\\dfrac{1}{3}$",
+    "expl": "$3x = 1$.",
+    "src": "Cahier Sésamath 4e (2021), A8 série 1 exercice corrigé"
+   },
+   {
+    "q": "Quelle est la solution positive de $x^2 = 36$ ?",
+    "type": "saisie",
+    "rep": [
+     "6",
+     "x=6"
+    ],
+    "mode": "num",
+    "expl": "$6^2 = 36$ ; l’autre solution est $-6$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 14"
+   },
+   {
+    "q": "Quelle est la solution positive de $x^2 = 20{,}25$ ?",
+    "type": "saisie",
+    "rep": [
+     "4,5",
+     "4.5",
+     "x=4,5"
+    ],
+    "mode": "num",
+    "aff": "$4{,}5$",
+    "expl": "$4{,}5^2 = 20{,}25$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 14"
+   },
+   {
+    "q": "Quelle est la solution négative de $(x + 1)^2 = 9$ ?",
+    "type": "saisie",
+    "rep": [
+     "-4",
+     "x=-4"
+    ],
+    "mode": "num",
+    "expl": "$x + 1 = -3$ donne $x = -4$ ; l’autre solution est $2$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 16"
+   },
+   {
+    "q": "Quelle est la solution non nulle de $2x(3x + 2) = 0$ ?",
+    "type": "saisie",
+    "rep": [
+     "-2/3",
+     "x=-2/3"
+    ],
+    "aff": "$-\\dfrac{2}{3}$",
+    "expl": "$3x + 2 = 0$ donne $x = -\\dfrac{2}{3}$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 10"
+   },
+   {
+    "q": "Donne le carré de $12$.",
+    "type": "saisie",
+    "rep": [
+     "144"
+    ],
+    "mode": "num",
+    "expl": "$12 \\times 12 = 144$.",
+    "src": "Programme 3e (carrés de 0 à 12)"
+   },
+   {
+    "q": "Donne le carré de $9$.",
+    "type": "saisie",
+    "rep": [
+     "81"
+    ],
+    "mode": "num",
+    "expl": "$9 \\times 9 = 81$.",
+    "src": "Programme 3e (carrés de 0 à 12)"
+   },
+   {
+    "q": "Un manga coûte $6{,}90$ € et les frais de port sont de $10$ €. Combien de mangas au plus avec $50$ € ?",
+    "type": "saisie",
+    "rep": [
+     "5",
+     "5 mangas"
+    ],
+    "mode": "num",
+    "expl": "$6{,}90x + 10 = 50$ donne $x \\approx 5{,}79$ : $5$ mangas.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 3 exercice corrigé"
+   },
+   {
+    "q": "Pour quel nombre $x$ a-t-on $\\dfrac{4 + x}{5 + x} = \\dfrac{2}{3}$ ?",
+    "type": "saisie",
+    "rep": [
+     "-2",
+     "x=-2"
+    ],
+    "mode": "num",
+    "expl": "$3(4 + x) = 2(5 + x)$ donne $x = -2$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 3 ex. 2"
+   },
+   {
+    "q": "Résous l’inéquation $2x \\geqslant 6$ : $x \\geqslant \\ldots$",
+    "type": "saisie",
+    "rep": [
+     "3"
+    ],
+    "mode": "num",
+    "expl": "On divise par $2$, positif : le sens ne change pas.",
+    "src": "Cours A8 §5.1"
+   },
+   {
+    "q": "$3$ est-il solution de $5x - 2 = 4x + 1$ ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 0,
+    "expl": "$13 = 13$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 1 ex. 1"
+   },
+   {
+    "q": "$-2$ est-il solution de $x(3x + 4) = (2x + 5)(x - 2)$ ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "expl": "$4 \\neq -4$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 1 ex. 1"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Les solutions de $(x + 3)(x - 7) = 0$ sont :",
+    "choix": [
+     "$-3$ et $7$",
+     "$3$ et $-7$",
+     "$-21$",
+     "$4$"
+    ],
+    "bonne": 0,
+    "expl": "Un facteur nul : $x + 3 = 0$ ou $x - 7 = 0$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 exercice corrigé"
+   },
+   {
+    "q": "Les solutions de $(5x - 3)(6 + x) = 0$ sont :",
+    "choix": [
+     "$\\dfrac{3}{5}$ et $-6$",
+     "$\\dfrac{5}{3}$ et $6$",
+     "$3$ et $-6$",
+     "$-\\dfrac{3}{5}$ et $6$"
+    ],
+    "bonne": 0,
+    "expl": "$5x - 3 = 0$ ou $6 + x = 0$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 10"
+   },
+   {
+    "q": "L’équation $(7 - x)(x - 7) = 0$ a :",
+    "choix": [
+     "une seule solution, $7$",
+     "deux solutions, $7$ et $-7$",
+     "aucune solution",
+     "une infinité de solutions"
+    ],
+    "bonne": 0,
+    "expl": "Les deux facteurs s’annulent pour $x = 7$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 10"
+   },
+   {
+    "q": "L’équation $x^2 = -5$ a :",
+    "choix": [
+     "aucune solution",
+     "une solution",
+     "deux solutions",
+     "une infinité de solutions"
+    ],
+    "bonne": 0,
+    "expl": "Un carré n’est jamais négatif.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 14"
+   },
+   {
+    "q": "Les solutions de $x^2 = 15$ sont :",
+    "choix": [
+     "$-\\sqrt{15}$ et $\\sqrt{15}$",
+     "$\\sqrt{15}$ seulement",
+     "$-7{,}5$ et $7{,}5$",
+     "aucune"
+    ],
+    "bonne": 0,
+    "expl": "Si $a > 0$, $x^2 = a$ a deux solutions opposées.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 14"
+   },
+   {
+    "q": "Les solutions de $x^2 = \\dfrac{25}{16}$ sont :",
+    "choix": [
+     "$-\\dfrac{5}{4}$ et $\\dfrac{5}{4}$",
+     "$\\dfrac{5}{4}$",
+     "$-\\dfrac{25}{32}$ et $\\dfrac{25}{32}$",
+     "$\\dfrac{5}{16}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\left(\\dfrac{5}{4}\\right)^2 = \\dfrac{25}{16}$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 14"
+   },
+   {
+    "q": "$\\sqrt{5}$ est-il solution de $x^2 - 22 = 3$ ?",
+    "choix": [
+     "non, car $5 - 22 = -17$",
+     "oui",
+     "non, car $\\sqrt{5}$ n’est pas entier",
+     "on ne peut pas savoir"
+    ],
+    "bonne": 0,
+    "expl": "On remplace : $5 - 22 = -17 \\neq 3$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 1 ex. 6"
+   },
+   {
+    "q": "L’équation $2(x + 3) - (2x - 7) = 12$ :",
+    "choix": [
+     "n’a aucune solution",
+     "a pour solution $0$",
+     "a pour solution $13$",
+     "a une infinité de solutions"
+    ],
+    "bonne": 0,
+    "expl": "Elle devient $13 = 12$, toujours fausse.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 8"
+   },
+   {
+    "q": "L’équation $5x + 3(8 - 2x) = 15 - (x - 9)$ :",
+    "choix": [
+     "a une infinité de solutions",
+     "n’a aucune solution",
+     "a une seule solution",
+     "a deux solutions"
+    ],
+    "bonne": 0,
+    "expl": "Elle devient $24 - x = 24 - x$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 7"
+   },
+   {
+    "q": "Résous $-7x + 4 = 3$.",
+    "choix": [
+     "$\\dfrac{1}{7}$",
+     "$-\\dfrac{1}{7}$",
+     "$7$",
+     "$-7$"
+    ],
+    "bonne": 0,
+    "expl": "$-7x = -1$, $x = \\dfrac{1}{7}$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 2"
+   },
+   {
+    "q": "Résous $x - 9 = 12x$.",
+    "choix": [
+     "$-\\dfrac{9}{11}$",
+     "$\\dfrac{9}{11}$",
+     "$-\\dfrac{9}{13}$",
+     "$-9$"
+    ],
+    "bonne": 0,
+    "expl": "$-9 = 11x$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 2"
+   },
+   {
+    "q": "Résous $-2(2x - 4) = 6x - (-3 + x)$.",
+    "choix": [
+     "$\\dfrac{5}{9}$",
+     "$-\\dfrac{5}{9}$",
+     "$\\dfrac{11}{9}$",
+     "$\\dfrac{5}{3}$"
+    ],
+    "bonne": 0,
+    "expl": "$-4x + 8 = 5x + 3$, $5 = 9x$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 9"
+   },
+   {
+    "q": "Quand on divise les deux membres d’une inéquation par un nombre négatif :",
+    "choix": [
+     "on change le sens de l’inégalité",
+     "on garde le sens",
+     "on obtient une équation",
+     "c’est interdit"
+    ],
+    "bonne": 0,
+    "expl": "Par exemple $-2x \\geqslant 6$ équivaut à $x \\leqslant -3$.",
+    "src": "Cours A8 §5.1"
+   },
+   {
+    "q": "Les solutions de $-2x \\geqslant 6$ sont les nombres :",
+    "choix": [
+     "$x \\leqslant -3$",
+     "$x \\geqslant -3$",
+     "$x \\geqslant 3$",
+     "$x \\leqslant 3$"
+    ],
+    "bonne": 0,
+    "expl": "On divise par $-2$ et on change le sens.",
+    "src": "Cours A8 §5.1"
+   },
+   {
+    "q": "Option A : $3$ € par film ; option B : $15$ € puis $1{,}50$ € par film. B est plus avantageuse :",
+    "choix": [
+     "à partir de $11$ films",
+     "à partir de $10$ films",
+     "à partir de $5$ films",
+     "jamais"
+    ],
+    "bonne": 0,
+    "expl": "$1{,}5x + 15 < 3x$ donne $x > 10$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 3 ex. 12"
+   },
+   {
+    "q": "Diego et Amina ont $144$ timbres ; si Amina en donne $2$ à Diego, il en a deux fois plus qu’elle. Amina a :",
+    "choix": [
+     "$50$ timbres",
+     "$48$ timbres",
+     "$94$ timbres",
+     "$72$ timbres"
+    ],
+    "bonne": 0,
+    "expl": "$146 - x = 2(x - 2)$ donne $x = 50$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 3 ex. 1"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Solution",
+    "texte": "Un nombre est {{solution}} d’une équation si l’égalité est vraie quand on remplace l’inconnue par ce nombre. $5$ est solution de $x + 3 = 8$ ; la solution de $x + 3 = 10$ est {{7|sept}}.",
+    "expl": "$7 + 3 = 10$.",
+    "src": "Cours A8 §1.1"
+   },
+   {
+    "titre": "Les règles",
+    "texte": "On ne change pas les solutions en ajoutant un même nombre aux deux membres, ou en les multipliant par un même nombre {{non nul|non-nul}}. Ainsi $2x = 10$ donne $x =$ {{5|cinq}}.",
+    "expl": "On divise par $2$.",
+    "src": "Cours A8 §2.1"
+   },
+   {
+    "titre": "Produit nul",
+    "texte": "Un produit est nul si et seulement si l’un au moins de ses {{facteurs}} est nul. L’équation $(x + 3)(x - 7) = 0$ a pour plus grande solution {{7|sept}}.",
+    "expl": "$x - 7 = 0$ donne $7$.",
+    "src": "Cours A8 §3.1"
+   },
+   {
+    "titre": "Équation x² = a",
+    "texte": "Si $a$ est strictement positif, l’équation $x^2 = a$ a {{2|deux}} solutions ; si $a$ est strictement négatif, elle n’en a {{aucune}}.",
+    "expl": "Un carré est toujours positif.",
+    "src": "Cours A8 §4.1"
+   },
+   {
+    "titre": "Inéquation",
+    "texte": "Quand on multiplie ou divise les deux membres d’une inéquation par un nombre {{négatif|negatif}}, on change le {{sens}} de l’inégalité.",
+    "expl": "$-2x \\geqslant 6$ équivaut à $x \\leqslant -3$.",
+    "src": "Cours A8 §5.1"
+   },
+   {
+    "titre": "Analyse-synthèse",
+    "texte": "Pour résoudre, on cherche d’abord la valeur possible (analyse), puis on {{vérifie|verifie}} qu’elle convient : c’est la {{synthèse|synthese}}.",
+    "expl": "Les deux étapes du raisonnement.",
+    "src": "Cours A8 §2.1"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Résous $\\dfrac{2x}{3} + 5 = \\dfrac{x}{4} + \\dfrac{1}{2}$.",
+    "choix": [
+     "$-\\dfrac{54}{5}$",
+     "$\\dfrac{54}{5}$",
+     "$-\\dfrac{54}{11}$",
+     "$-\\dfrac{9}{2}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\times 12$ : $8x + 60 = 3x + 6$, $5x = -54$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 4"
+   },
+   {
+    "q": "Résous $\\dfrac{2x}{5} - \\dfrac{1}{10} = \\dfrac{1}{2}$.",
+    "choix": [
+     "$\\dfrac{3}{2}$",
+     "$\\dfrac{2}{3}$",
+     "$\\dfrac{3}{5}$",
+     "$\\dfrac{1}{4}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\times 10$ : $4x - 1 = 5$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 5"
+   },
+   {
+    "q": "Résous $\\dfrac{2}{5} - \\dfrac{x}{3} = 4x - \\dfrac{1}{15}$.",
+    "choix": [
+     "$\\dfrac{7}{65}$",
+     "$\\dfrac{1}{13}$",
+     "$-\\dfrac{7}{65}$",
+     "$\\dfrac{7}{55}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\times 15$ : $6 - 5x = 60x - 1$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 5"
+   },
+   {
+    "q": "Résous $\\dfrac{x + 3}{3} - \\dfrac{4x - 1}{6} = 3 + \\dfrac{x}{3}$.",
+    "choix": [
+     "$-\\dfrac{11}{4}$",
+     "$\\dfrac{11}{4}$",
+     "$-\\dfrac{11}{2}$",
+     "$-\\dfrac{7}{4}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\times 6$ : $-2x + 7 = 18 + 2x$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 9"
+   },
+   {
+    "q": "Résous $\\dfrac{x + 5}{2} - \\dfrac{2x - 7}{5} = 2 + \\dfrac{3x}{10}$.",
+    "choix": [
+     "$\\dfrac{19}{2}$",
+     "$-\\dfrac{19}{2}$",
+     "$\\dfrac{39}{2}$",
+     "$19$"
+    ],
+    "bonne": 0,
+    "expl": "$\\times 10$ : $x + 39 = 20 + 3x$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 9"
+   },
+   {
+    "q": "$E = (3x + 2)(4x - 2) + (4x - 2)(x - 6)$. Les solutions de $E = 0$ sont :",
+    "choix": [
+     "$\\dfrac{1}{2}$ et $1$",
+     "$-\\dfrac{2}{3}$ et $6$",
+     "$\\dfrac{1}{2}$ et $-1$",
+     "$2$ et $4$"
+    ],
+    "bonne": 0,
+    "expl": "$E = (4x - 2)(4x - 4)$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 12"
+   },
+   {
+    "q": "Les solutions de $(7x - 2)(2 - 3x) + (4x + 3)(7x - 2) = 0$ sont :",
+    "choix": [
+     "$\\dfrac{2}{7}$ et $-5$",
+     "$\\dfrac{2}{7}$ et $5$",
+     "$\\dfrac{2}{3}$ et $-\\dfrac{3}{4}$",
+     "$-\\dfrac{2}{7}$ et $-5$"
+    ],
+    "bonne": 0,
+    "expl": "Facteur commun $(7x - 2)$ : $(7x - 2)(x + 5) = 0$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 13"
+   },
+   {
+    "q": "Les solutions de $(9x - 4)(-2 + 5x) - (9x - 4)(3x - 5) = 0$ sont :",
+    "choix": [
+     "$\\dfrac{4}{9}$ et $-\\dfrac{3}{2}$",
+     "$\\dfrac{4}{9}$ et $\\dfrac{3}{2}$",
+     "$\\dfrac{9}{4}$ et $-\\dfrac{3}{2}$",
+     "$\\dfrac{4}{9}$ et $-\\dfrac{7}{8}$"
+    ],
+    "bonne": 0,
+    "expl": "$(9x - 4)(2x + 3) = 0$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 13"
+   },
+   {
+    "q": "Les deux nombres dont le carré du double est égal à $49$ sont :",
+    "choix": [
+     "$-\\dfrac{7}{2}$ et $\\dfrac{7}{2}$",
+     "$-7$ et $7$",
+     "$-\\dfrac{49}{4}$ et $\\dfrac{49}{4}$",
+     "$-\\dfrac{7}{4}$ et $\\dfrac{7}{4}$"
+    ],
+    "bonne": 0,
+    "expl": "$4x^2 - 49 = (2x - 7)(2x + 7) = 0$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 17 (nombres modifiés)"
+   },
+   {
+    "q": "Les solutions de $5x^2 - 2 = 4x^2 + 19$ sont :",
+    "choix": [
+     "$-\\sqrt{21}$ et $\\sqrt{21}$",
+     "$-\\sqrt{17}$ et $\\sqrt{17}$",
+     "$21$",
+     "aucune"
+    ],
+    "bonne": 0,
+    "expl": "On obtient $x^2 = 21$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 15 (nombres modifiés)"
+   },
+   {
+    "q": "Les solutions de $5 + 3x^2 = 32$ sont :",
+    "choix": [
+     "$-3$ et $3$",
+     "$-9$ et $9$",
+     "$3$",
+     "$-\\sqrt{12}$ et $\\sqrt{12}$"
+    ],
+    "bonne": 0,
+    "expl": "$3x^2 = 27$, $x^2 = 9$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 15 (nombres modifiés)"
+   },
+   {
+    "q": "Triangle rectangle : côtés de l’angle droit $x$ et $6$, hypoténuse $x + 3$. Alors $x$ vaut :",
+    "choix": [
+     "$4{,}5$",
+     "$3$",
+     "$6$",
+     "$27$"
+    ],
+    "bonne": 0,
+    "expl": "$(x + 3)^2 = x^2 + 36$ donne $6x = 27$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 3 ex. 3"
+   },
+   {
+    "q": "Rectangle de périmètre $36$ cm ; longueur triplée et largeur doublée : périmètre $92$ cm. Dimensions :",
+    "choix": [
+     "$10$ cm sur $8$ cm",
+     "$12$ cm sur $6$ cm",
+     "$11$ cm sur $7$ cm",
+     "$9$ cm sur $9$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$L + \\ell = 18$ et $3L + 2\\ell = 46$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 3 ex. 4"
+   },
+   {
+    "q": "$65$ véhicules (autos et motos) et $180$ roues. Nombre de motos :",
+    "choix": [
+     "$40$",
+     "$25$",
+     "$45$",
+     "$20$"
+    ],
+    "bonne": 0,
+    "expl": "$2m + 4(65 - m) = 180$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 3 ex. 5"
+   },
+   {
+    "q": "On donne les $\\dfrac{2}{7}$ de $420\\,000$ € ; on place une somme à $4{,}5\\,\\%$ et on reçoit $9\\,900$ € d’intérêts. Somme placée :",
+    "choix": [
+     "$220\\,000$ €",
+     "$120\\,000$ €",
+     "$44\\,550$ €",
+     "$80\\,000$ €"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}045 \\times p = 9\\,900$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 3 ex. 6"
+   },
+   {
+    "q": "Carré ABCD de côté $8$, E sur $[AB]$, $EB = x$. L’aire du carré est le triple de celle de ADE pour :",
+    "choix": [
+     "$x = \\dfrac{8}{3}$",
+     "$x = 4$",
+     "$x = \\dfrac{16}{3}$",
+     "$x = 2$"
+    ],
+    "bonne": 0,
+    "expl": "$64 = 3 \\times \\dfrac{8(8 - x)}{2}$, soit $8 - x = \\dfrac{16}{3}$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 3 ex. 7 (nombres modifiés)"
+   },
+   {
+    "q": "Carré de côté $x$ et rectangle de côtés $\\dfrac{x}{4}$ et $\\dfrac{3}{4}x + 3$ : même périmètre pour :",
+    "choix": [
+     "$x = 3$",
+     "$x = 6$",
+     "$x = 1$",
+     "$x = 2$"
+    ],
+    "bonne": 0,
+    "expl": "$4x = 2x + 6$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 3 ex. 8 (nombres modifiés)"
+   },
+   {
+    "q": "Programme : double, moins $1$, au carré, moins $64$. Il donne $0$ pour :",
+    "choix": [
+     "$4{,}5$ et $-3{,}5$",
+     "$4{,}5$ seulement",
+     "$32{,}5$",
+     "$8$ et $-8$"
+    ],
+    "bonne": 0,
+    "expl": "$(2x - 1)^2 - 64 = (2x - 9)(2x + 7)$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 3 ex. 11"
+   },
+   {
+    "q": "Programme : carré, plus $5$ fois le nombre, plus $6$. Il donne $0$ pour :",
+    "choix": [
+     "$-2$ et $-3$",
+     "$2$ et $3$",
+     "$-2$ seulement",
+     "aucun nombre"
+    ],
+    "bonne": 0,
+    "expl": "$x^2 + 5x + 6 = (x + 2)(x + 3)$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 3 ex. 13 (nombres modifiés)"
+   },
+   {
+    "q": "Kofi a $28$ ans de plus que son fils ; dans $4$ ans il aura le double de son âge. Le fils a :",
+    "choix": [
+     "$24$ ans",
+     "$28$ ans",
+     "$20$ ans",
+     "$32$ ans"
+    ],
+    "bonne": 0,
+    "expl": "$x + 32 = 2(x + 4)$.",
+    "src": "Cahier Sésamath 4e (2021), A8 série 2 ex. 4 (nombres modifiés ; prénom changé)"
+   }
+  ]
+ }
+}

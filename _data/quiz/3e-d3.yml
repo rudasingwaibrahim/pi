@@ -1,0 +1,96 @@
+- q: Dans un triangle ABC rectangle en A, quelle est l’hypoténuse ?
+  choix:
+  - '[AB]'
+  - '[AC]'
+  - '[BC]'
+  - Il n’y en a pas
+  bonne: 2
+  explication: 'L’hypoténuse est le côté opposé à l’angle droit : ici [BC].'
+- q: 'Le cosinus d’un angle aigu est égal à :'
+  choix:
+  - côté adjacent ÷ hypoténuse
+  - côté opposé ÷ hypoténuse
+  - côté opposé ÷ côté adjacent
+  - hypoténuse ÷ côté adjacent
+  bonne: 0
+  explication: 'CAH : Cosinus = Adjacent ÷ Hypoténuse.'
+- q: 'La tangente d’un angle aigu est égale à :'
+  choix:
+  - côté adjacent ÷ hypoténuse
+  - côté opposé ÷ hypoténuse
+  - hypoténuse ÷ côté opposé
+  - côté opposé ÷ côté adjacent
+  bonne: 3
+  explication: 'TOA : Tangente = Opposé ÷ Adjacent.'
+- q: COR est rectangle en R. Que vaut le sinus de l’angle RCO ?
+  choix:
+  - CR ÷ CO
+  - RO ÷ CO
+  - RO ÷ RC
+  - CO ÷ RO
+  bonne: 1
+  explication: 'Côté opposé à l’angle en C : [RO]. Hypoténuse : [CO].'
+- q: 'KLM est rectangle en K, KL = 7,2 cm et l’angle LMK mesure 53°. Pour calculer LM, on utilise :'
+  choix:
+  - le cosinus de l’angle LMK
+  - la tangente de l’angle LMK
+  - le sinus de l’angle LMK
+  - l’égalité de Pythagore seule
+  bonne: 2
+  explication: '[KL] est le côté opposé à l’angle en M et [LM] est l’hypoténuse : sinus.'
+- q: 'ABC est rectangle en A, AB = 5 cm et l’angle ABC mesure 35°. BC vaut environ :'
+  choix:
+  - 4,1 cm
+  - 6,1 cm
+  - 3,5 cm
+  - 8,7 cm
+  bonne: 1
+  explication: cos(35°) = 5 ÷ BC, donc BC = 5 ÷ cos(35°) ≈ 6,1 cm.
+- q: 'KID est rectangle en K, ID = 7 cm et l’angle KID mesure 50°. IK vaut environ :'
+  choix:
+  - 4,5 cm
+  - 5,4 cm
+  - 8,3 cm
+  - 9,1 cm
+  bonne: 0
+  explication: '[IK] est adjacent à l’angle en I : IK = 7 × cos(50°) ≈ 4,5 cm.'
+- q: 'FUN est rectangle en U, UF = 5,5 cm et UN = 8,2 cm. L’angle UNF mesure environ :'
+  choix:
+  - 56°
+  - 42°
+  - 34°
+  - 48°
+  bonne: 2
+  explication: tan(UNF) = 5,5 ÷ 8,2, puis la touche tan⁻¹ donne environ 34°.
+- q: Quelle touche de la calculatrice donne un angle dont on connaît le cosinus ?
+  choix:
+  - cos
+  - cos⁻¹ (ou Arccos)
+  - x²
+  - tan
+  bonne: 1
+  explication: La touche inverse cos⁻¹ (Arccos) donne l’angle à partir de son cosinus, en mode degrés.
+- q: 'Dans un triangle rectangle, un angle aigu mesure 37°. L’autre angle aigu mesure :'
+  choix:
+  - 143°
+  - 63°
+  - 37°
+  - 53°
+  bonne: 3
+  explication: 'Les deux angles aigus ont pour somme 90° : 90 − 37 = 53°.'
+- q: Où se trouve le centre du cercle circonscrit à un triangle rectangle ?
+  choix:
+  - au sommet de l’angle droit
+  - au milieu de l’hypoténuse
+  - au milieu du plus petit côté
+  - à l’extérieur du triangle
+  bonne: 1
+  explication: L’hypoténuse est un diamètre du cercle circonscrit.
+- q: 'Une échelle de 2,20 m a son pied à 1,20 m du mur. L’angle qu’elle fait avec le sol mesure environ :'
+  choix:
+  - 57°
+  - 33°
+  - 29°
+  - 61°
+  bonne: 0
+  explication: cos(angle) = 1,2 ÷ 2,2, donc l’angle mesure environ 57°.

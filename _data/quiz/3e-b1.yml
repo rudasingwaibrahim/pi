@@ -1,0 +1,96 @@
+- q: Pour augmenter un prix de 20 %, par quel nombre le multiplie-t-on ?
+  choix:
+  - 0,2
+  - 1,02
+  - 1,2
+  - '20'
+  bonne: 2
+  explication: Augmenter de 20 %, c’est multiplier par 1 + 0,20 = 1,2.
+- q: Une paire de chaussures à 120 € est soldée à 35 %. Quel est son nouveau prix ?
+  choix:
+  - 78 €
+  - 85 €
+  - 42 €
+  - 155 €
+  bonne: 0
+  explication: 'Diminuer de 35 %, c’est multiplier par 0,65 : 120 × 0,65 = 78 €.'
+- q: Après une hausse de 7 %, un scooter coûte 1 050 €. Comment retrouver l’ancien prix ?
+  choix:
+  - 1 050 × 0,93
+  - 1 050 − 7
+  - 1 050 ÷ 1,07
+  - 1 050 × 1,07
+  bonne: 2
+  explication: Ancien prix × 1,07 = 1 050, donc on divise par 1,07 (environ 981 €).
+- q: 'Un prix baisse de 20 %, puis de 30 %. Au total, il a baissé de :'
+  choix:
+  - 50 %
+  - 44 %
+  - 56 %
+  - 25 %
+  bonne: 1
+  explication: '0,8 × 0,7 = 0,56 = 1 − 0,44 : la baisse totale est de 44 %.'
+- q: Un pull passe de 45,95 € à 36,76 €. Quel est le pourcentage de réduction ?
+  choix:
+  - 20 %
+  - 9,19 %
+  - 80 %
+  - 25 %
+  bonne: 0
+  explication: '36,76 ÷ 45,95 = 0,8 = 1 − 0,2 : c’est une réduction de 20 %.'
+- q: Mei (320 €) et Kofi (480 €) se partagent 15 000 € selon leur mise. Combien reçoit Kofi ?
+  choix:
+  - 7 500 €
+  - 6 000 €
+  - 10 000 €
+  - 9 000 €
+  bonne: 3
+  explication: '320 : 480, c’est le ratio 2 : 3. Cinq parts de 3 000 € : Kofi en reçoit 3, soit 9 000 €.'
+- q: Sur une carte, 3 cm représentent 15 km. Que représentent 10 cm ?
+  choix:
+  - 45 km
+  - 50 km
+  - 30 km
+  - 150 km
+  bonne: 1
+  explication: 1 cm représente 15 ÷ 3 = 5 km, donc 10 cm représentent 50 km.
+- q: Quelle fonction est une fonction linéaire ?
+  choix:
+  - f(x) = 3x + 2
+  - f(x) = x²
+  - f(x) = 0,85x
+  - f(x) = 5
+  bonne: 2
+  explication: 'Une fonction linéaire s’écrit f(x) = ax : ici a = 0,85.'
+- q: Comment est la représentation graphique d’une fonction linéaire ?
+  choix:
+  - Une droite qui passe par l’origine
+  - Une droite qui ne passe pas par l’origine
+  - Une courbe arrondie
+  - Un segment horizontal
+  bonne: 0
+  explication: 'Une fonction linéaire modélise une situation de proportionnalité : ses points sont alignés avec l’origine.'
+- q: '« 50 % de produit gratuit en plus » : la boîte contient…'
+  choix:
+  - le double
+  - le triple
+  - la moitié
+  - une fois et demie la quantité habituelle
+  bonne: 3
+  explication: 'On ajoute la moitié de la quantité : 1 + 0,5 = 1,5.'
+- q: 'Sur 175 élèves, 38 n’ont pas obtenu le DNB. Cela fait environ :'
+  choix:
+  - 21,7 %
+  - 38 %
+  - 4,6 %
+  - 78,3 %
+  bonne: 0
+  explication: 38 ÷ 175 ≈ 0,217, soit environ 21,7 %.
+- q: Diego a 5 fois plus de points qu’Arjun et 2 fois plus qu’Amina. Ensemble, ils ont 4 216 points. Combien en a Diego ?
+  choix:
+  - 1 240
+  - 2 480
+  - '496'
+  - '843'
+  bonne: 1
+  explication: 'Ratio Diego : Amina : Arjun = 10 : 5 : 2, soit 17 parts de 248 points. Diego : 10 × 248 = 2 480.'

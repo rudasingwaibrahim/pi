@@ -1,0 +1,96 @@
+- q: Le nombre 3 est-il solution de 5x − 2 = 4x + 1 ?
+  choix:
+  - non
+  - oui
+  - on ne peut pas savoir
+  - seulement si x est positif
+  bonne: 1
+  explication: Pour x = 3, les deux membres valent 13.
+- q: Quelle est la solution de 7x − 4 = 5x + 6 ?
+  choix:
+  - '1'
+  - '10'
+  - '5'
+  - −5
+  bonne: 2
+  explication: 2x = 10, donc x = 5.
+- q: Quelle est la solution de 5 − x = −12 ?
+  choix:
+  - '17'
+  - −17
+  - '7'
+  - −7
+  bonne: 0
+  explication: −x = −17, donc x = 17.
+- q: Quelles sont les solutions de (x + 3)(x − 7) = 0 ?
+  choix:
+  - 3 et −7
+  - −21
+  - −3 et 7
+  - '4'
+  bonne: 2
+  explication: 'Un produit est nul si l’un de ses facteurs est nul : x + 3 = 0 ou x − 7 = 0.'
+- q: Combien de solutions a l’équation x² = 36 ?
+  choix:
+  - une
+  - deux
+  - aucune
+  - une infinité
+  bonne: 1
+  explication: 6 et −6 ont pour carré 36.
+- q: Combien de solutions a l’équation x² = −5 ?
+  choix:
+  - aucune
+  - une
+  - deux
+  - une infinité
+  bonne: 0
+  explication: Un carré n’est jamais négatif.
+- q: 'Les solutions de x² = 15 sont :'
+  choix:
+  - 7,5 et −7,5
+  - √15 seulement
+  - aucune
+  - √15 et −√15
+  bonne: 3
+  explication: 'Si a > 0, x² = a a deux solutions opposées : √a et −√a.'
+- q: 'L’équation 2(x + 3) − (2x − 7) = 12 :'
+  choix:
+  - a pour solution 0
+  - n’a aucune solution
+  - a une infinité de solutions
+  - a pour solution 13
+  bonne: 1
+  explication: Elle devient 13 = 12, ce qui est toujours faux.
+- q: 'Les solutions de −2x ≥ 6 sont les nombres :'
+  choix:
+  - x ≥ −3
+  - x ≤ 3
+  - x ≤ −3
+  - x ≥ 3
+  bonne: 2
+  explication: 'On divise par −2, qui est négatif : le sens de l’inégalité change.'
+- q: 'Pour résoudre (x + 5)(x − 2) − 6(x + 5) = 0, on commence par :'
+  choix:
+  - développer
+  - factoriser
+  - diviser par x
+  - mettre au carré
+  bonne: 1
+  explication: 'On fait apparaître un produit nul : (x + 5)(x − 8) = 0.'
+- q: '65 véhicules (autos et motos) et 180 roues : combien de motos ?'
+  choix:
+  - '25'
+  - '45'
+  - '20'
+  - '40'
+  bonne: 3
+  explication: 2m + 4(65 − m) = 180, donc 260 − 2m = 180 et m = 40.
+- q: 'Option A : 3 € par film ; option B : 15 € puis 1,50 € par film. B devient plus avantageuse :'
+  choix:
+  - à partir de 11 films
+  - à partir de 10 films
+  - à partir de 5 films
+  - jamais
+  bonne: 0
+  explication: 1,5x + 15 < 3x donne x > 10.

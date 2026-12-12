@@ -1,0 +1,96 @@
+- q: Quel nombre est divisible par 9 ?
+  choix:
+  - '952'
+  - 21 501
+  - '787'
+  - '732'
+  bonne: 1
+  explication: '2 + 1 + 5 + 0 + 1 = 9 : la somme des chiffres est divisible par 9.'
+- q: Quel nombre est premier ?
+  choix:
+  - '47'
+  - '57'
+  - '39'
+  - '111'
+  bonne: 0
+  explication: 47 n’a que deux diviseurs ; 57 = 3 × 19, 39 = 3 × 13, 111 = 3 × 37.
+- q: Le nombre 1 est-il premier ?
+  choix:
+  - oui
+  - seulement s’il est seul
+  - cela dépend
+  - non
+  bonne: 3
+  explication: Un nombre premier a exactement deux diviseurs ; 1 n’en a qu’un.
+- q: Quelle est la décomposition de 60 en facteurs premiers ?
+  choix:
+  - 4 × 15
+  - 2 × 30
+  - 2² × 3 × 5
+  - 6 × 10
+  bonne: 2
+  explication: '60 = 2 × 2 × 3 × 5 : tous les facteurs sont premiers.'
+- q: Quelle est la décomposition de 360 ?
+  choix:
+  - 2³ × 3² × 5
+  - 2² × 3³ × 5
+  - 8 × 45
+  - 2³ × 45
+  bonne: 0
+  explication: 360 = 8 × 9 × 5 = 2³ × 3² × 5.
+- q: Quelle est la forme irréductible de 280/448 ?
+  choix:
+  - 35/56
+  - 5/8
+  - 10/16
+  - 7/8
+  bonne: 1
+  explication: '280 = 2³ × 5 × 7 et 448 = 2⁶ × 7 : il reste 5/2³ = 5/8.'
+- q: Quelle est la forme irréductible de 15/35 ?
+  choix:
+  - 5/7
+  - 1/2
+  - 3/5
+  - 3/7
+  bonne: 3
+  explication: '15 et 35 sont dans la table de 5 : 15/35 = 3/7.'
+- q: Quel est le plus petit multiple commun non nul à 12 et 15 ?
+  choix:
+  - '30'
+  - '60'
+  - '180'
+  - '3'
+  bonne: 1
+  explication: 'Multiples de 15 : 15, 30, 45, 60, et 60 = 12 × 5.'
+- q: Combien vaut 7/30 + 3/42 ?
+  choix:
+  - 10/72
+  - 32/105
+  - 64/105
+  - 10/42
+  bonne: 1
+  explication: 'Avec le dénominateur commun 210 : 49/210 + 15/210 = 64/210 = 32/105.'
+- q: Quel nombre est divisible à la fois par 2, 3, 5 et 9 ?
+  choix:
+  - '945'
+  - 1 352
+  - 4 230
+  - 7 215
+  bonne: 2
+  explication: 4 230 finit par 0 (divisible par 2 et 5) et 4 + 2 + 3 + 0 = 9 (divisible par 3 et 9).
+- q: 63 et 14 sont dans la table de 7. Quelle est la forme simplifiée de 63/14 ?
+  choix:
+  - 7/2
+  - 9/2
+  - 9/7
+  - 21/2
+  bonne: 1
+  explication: 63/14 = (9 × 7)/(2 × 7) = 9/2.
+- q: La fraction 231/712 est-elle irréductible ?
+  choix:
+  - oui
+  - non, on simplifie par 3
+  - non, on simplifie par 7
+  - non, on simplifie par 2
+  bonne: 0
+  explication: '231 = 3 × 7 × 11 et 712 = 2³ × 89 : aucun facteur commun.'

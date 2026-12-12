@@ -1,0 +1,990 @@
+{
+ "chapitre": 14,
+ "titre": "Espace",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Une sphère a pour rayon $5$ cm. Combien mesure un de ses diamètres, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "10",
+     "10 cm"
+    ],
+    "mode": "num",
+    "expl": "Un diamètre mesure deux rayons.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 1 ex. 6"
+   },
+   {
+    "q": "Une sphère a pour rayon $4$ cm. Quel est le rayon d’un grand cercle, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "4",
+     "4 cm"
+    ],
+    "mode": "num",
+    "expl": "Un grand cercle a le même centre et le même rayon que la sphère.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 1 ex. 6"
+   },
+   {
+    "q": "Volume d’une boule de rayon $5$ cm, arrondi au cm³ ?",
+    "type": "saisie",
+    "rep": [
+     "524",
+     "524 cm³",
+     "524 cm3"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{4}{3}\\pi \\times 5^3 = \\dfrac{500}{3}\\pi \\approx 524$ cm³.",
+    "src": "Cahier Sésamath 3e (2021), C série 1, exercice corrigé"
+   },
+   {
+    "q": "Volume d’une boule de rayon $3$ cm, arrondi au cm³ ?",
+    "type": "saisie",
+    "rep": [
+     "113",
+     "113 cm³",
+     "113 cm3"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{4}{3}\\pi \\times 27 = 36\\pi \\approx 113$ cm³.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 10"
+   },
+   {
+    "q": "Volume d’une boule de diamètre $30$ cm, arrondi au cm³ ?",
+    "type": "saisie",
+    "rep": [
+     "14137",
+     "14137 cm³",
+     "14137 cm3"
+    ],
+    "mode": "num",
+    "expl": "Rayon $15$ cm : $4\\,500\\pi \\approx 14\\,137$ cm³.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 3"
+   },
+   {
+    "q": "Volume d’une pyramide de hauteur $3$ cm dont la base est un carré de côté $6$ cm, en cm³ ?",
+    "type": "saisie",
+    "rep": [
+     "36",
+     "36 cm³",
+     "36 cm3"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{6 \\times 6 \\times 3}{3} = 36$.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 10"
+   },
+   {
+    "q": "Volume d’une pyramide de hauteur $4$ dm dont la base est un carré de côté $5$ dm, arrondi au dm³ ?",
+    "type": "saisie",
+    "rep": [
+     "33",
+     "33 dm³",
+     "33 dm3"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{25 \\times 4}{3} \\approx 33{,}3$ dm³.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 2"
+   },
+   {
+    "q": "Volume d’un cône de rayon $6$ cm et de hauteur $5$ cm, arrondi au cm³ ?",
+    "type": "saisie",
+    "rep": [
+     "188",
+     "188 cm³",
+     "188 cm3"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{\\pi \\times 36 \\times 5}{3} = 60\\pi \\approx 188$ cm³.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 4, nombres modifiés"
+   },
+   {
+    "q": "Volume d’un cône de rayon $4{,}5$ m et de hauteur $2{,}5$ m, arrondi au m³ ?",
+    "type": "saisie",
+    "rep": [
+     "53",
+     "53 m³",
+     "53 m3"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{\\pi \\times 4{,}5^2 \\times 2{,}5}{3} \\approx 53$ m³.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 4"
+   },
+   {
+    "q": "Une sphère de rayon $6$ cm est coupée par un plan à $5$ cm du centre. Rayon de la section, arrondi au dixième, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "3,3",
+     "3.3",
+     "3,3 cm",
+     "3.3 cm"
+    ],
+    "mode": "num",
+    "expl": "$\\sqrt{36 - 25} = \\sqrt{11} \\approx 3{,}3$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 2 ex. 5"
+   },
+   {
+    "q": "Une sphère de rayon $13$ cm est coupée par un plan à $5$ cm du centre. Rayon de la section, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "12",
+     "12 cm"
+    ],
+    "mode": "num",
+    "expl": "$\\sqrt{169 - 25} = \\sqrt{144} = 12$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 2 ex. 5, nombres modifiés"
+   },
+   {
+    "q": "Une sphère de rayon $5$ cm est coupée par un plan à $3$ cm du centre. Rayon de la section, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "4",
+     "4 cm"
+    ],
+    "mode": "num",
+    "expl": "$\\sqrt{25 - 9} = 4$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 2 ex. 5"
+   },
+   {
+    "q": "Un cylindre de rayon $2$ cm et de hauteur $4$ cm est coupé perpendiculairement à son axe. Rayon du disque obtenu, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "2",
+     "2 cm"
+    ],
+    "mode": "num",
+    "expl": "La section est un disque de même rayon que la base.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 2 ex. 1"
+   },
+   {
+    "q": "Un pavé de $6$ cm sur $4$ cm sur $3$ cm (base $6 \\times 4$) est coupé parallèlement à la base. Aire de la section, en cm² ?",
+    "type": "saisie",
+    "rep": [
+     "24",
+     "24 cm²",
+     "24 cm2"
+    ],
+    "mode": "num",
+    "expl": "La section est un rectangle de mêmes dimensions que la base : $6 \\times 4$.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 2 ex. 1"
+   },
+   {
+    "q": "Combien de faces a une pyramide à base carrée ?",
+    "type": "saisie",
+    "rep": [
+     "5",
+     "cinq"
+    ],
+    "mode": "num",
+    "expl": "Une base et quatre faces latérales.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2"
+   },
+   {
+    "q": "Combien de faces latérales a une pyramide à base hexagonale ?",
+    "type": "saisie",
+    "rep": [
+     "6",
+     "six"
+    ],
+    "mode": "num",
+    "expl": "Une face triangulaire par côté de la base.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 1 ex. 2"
+   },
+   {
+    "q": "Patron d’un cylindre de diamètre $3$ cm : longueur du rectangle, arrondie au dixième de cm ?",
+    "type": "saisie",
+    "rep": [
+     "9,4",
+     "9.4",
+     "9,4 cm",
+     "9.4 cm"
+    ],
+    "mode": "num",
+    "expl": "C’est le périmètre de la base : $\\pi \\times 3 \\approx 9{,}4$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 1 ex. 8"
+   },
+   {
+    "q": "Un verre conique a pour rayon $r$ et pour hauteur $2r$. Combien de ces verres faut-il pour remplir une boule de rayon $r$ ?",
+    "type": "saisie",
+    "rep": [
+     "2",
+     "deux"
+    ],
+    "mode": "num",
+    "expl": "Verre : $\\dfrac{\\pi r^2 \\times 2r}{3} = \\dfrac{2\\pi r^3}{3}$ ; boule : $\\dfrac{4\\pi r^3}{3}$ ; $4 \\div 2 = 2$.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 15, données modifiées"
+   },
+   {
+    "q": "Un cône a pour rayon $6$ cm et pour hauteur $8$ cm. Combien mesure une génératrice, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "10",
+     "10 cm"
+    ],
+    "mode": "num",
+    "expl": "Pythagore : $\\sqrt{36 + 64} = 10$.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 1 ex. 5, nombres ajoutés"
+   },
+   {
+    "q": "La section d’une boule par un plan passant par son centre est limitée par un grand cercle.",
+    "type": "choix",
+    "choix": [
+     "Vrai",
+     "Faux"
+    ],
+    "bonne": 0,
+    "expl": "Son centre et son rayon sont ceux de la boule.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 1 ex. 6"
+   },
+   {
+    "q": "La section d’un cylindre par un plan parallèle à son axe est un disque.",
+    "type": "choix",
+    "choix": [
+     "Vrai",
+     "Faux"
+    ],
+    "bonne": 1,
+    "expl": "C’est un rectangle ; le disque est obtenu perpendiculairement à l’axe.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 2, exercice corrigé"
+   },
+   {
+    "q": "Volume d’une pyramide : base $8$ cm², hauteur $6{,}3$ cm (en cm³) ?",
+    "type": "saisie",
+    "rep": [
+     "16,8",
+     "16.8",
+     "16,8 cm³",
+     "16.8 cm³"
+    ],
+    "mode": "num",
+    "aff": "$16{,}8$ cm³",
+    "expl": "$8 \\times 6{,}3 \\div 3 = 16{,}8$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 1"
+   },
+   {
+    "q": "Volume d’une pyramide : base $9$ cm², hauteur $5{,}4$ cm (en cm³) ?",
+    "type": "saisie",
+    "rep": [
+     "16,2",
+     "16.2",
+     "16,2 cm³",
+     "16.2 cm³"
+    ],
+    "mode": "num",
+    "aff": "$16{,}2$ cm³",
+    "expl": "$9 \\times 5{,}4 \\div 3 = 16{,}2$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 1"
+   },
+   {
+    "q": "Pyramide à base carrée de côté $2{,}4$ cm et de hauteur $5$ cm : volume en cm³ ?",
+    "type": "saisie",
+    "rep": [
+     "9,6",
+     "9.6",
+     "9,6 cm³",
+     "9.6 cm³"
+    ],
+    "mode": "num",
+    "aff": "$9{,}6$ cm³",
+    "expl": "$2{,}4^2 \\times 5 \\div 3 = 5{,}76 \\times 5 \\div 3 = 9{,}6$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 3"
+   },
+   {
+    "q": "Pyramide à base rectangulaire $4$ cm sur $2{,}5$ cm, hauteur $7{,}2$ cm : volume en cm³ ?",
+    "type": "saisie",
+    "rep": [
+     "24",
+     "24 cm³"
+    ],
+    "mode": "num",
+    "expl": "$4 \\times 2{,}5 \\times 7{,}2 \\div 3 = 24$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 6"
+   },
+   {
+    "q": "Base de $56$ mm², hauteur $9$ cm : volume de la pyramide en mm³ ?",
+    "type": "saisie",
+    "rep": [
+     "1680",
+     "1680 mm³",
+     "1 680"
+    ],
+    "mode": "num",
+    "aff": "$1\\,680$ mm³",
+    "expl": "$9$ cm $= 90$ mm ; $56 \\times 90 \\div 3 = 1\\,680$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 2"
+   },
+   {
+    "q": "Une demi-boule de rayon $9$ cm a pour volume $k\\pi$ cm³. Donne $k$.",
+    "type": "saisie",
+    "rep": [
+     "486"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{1}{2} \\times \\dfrac{4}{3} \\times 729 = 486$.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 7"
+   },
+   {
+    "q": "Un cylindre de rayon $9$ cm a le volume $486\\pi$ cm³. Quelle est sa hauteur en cm ?",
+    "type": "saisie",
+    "rep": [
+     "6",
+     "6 cm"
+    ],
+    "mode": "num",
+    "expl": "$81h = 486$ donne $h = 6$.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 7"
+   },
+   {
+    "q": "Gélule : cylindre de rayon $3$ mm et de longueur $10$ mm, avec deux demi-sphères. Volume $= k\\pi$ mm³ ; donne $k$.",
+    "type": "saisie",
+    "rep": [
+     "126"
+    ],
+    "mode": "num",
+    "expl": "$90\\pi + 36\\pi = 126\\pi$.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 5"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "La sphère de centre O et de rayon $r$ est l’ensemble des points M tels que :",
+    "choix": [
+     "$\\mathrm{OM} = r$",
+     "$\\mathrm{OM} \\leqslant r$",
+     "$\\mathrm{OM} < r$",
+     "$\\mathrm{OM} = 2r$"
+    ],
+    "bonne": 0,
+    "expl": "La boule, elle, correspond à OM $\\leqslant r$.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 1 ex. 6"
+   },
+   {
+    "q": "La boule de centre O et de rayon $r$ est l’ensemble des points M tels que :",
+    "choix": [
+     "$\\mathrm{OM} \\leqslant r$",
+     "$\\mathrm{OM} = r$",
+     "$\\mathrm{OM} \\geqslant r$",
+     "$\\mathrm{OM} = 2r$"
+    ],
+    "bonne": 0,
+    "expl": "La boule est la sphère et son intérieur.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 1 ex. 6"
+   },
+   {
+    "q": "Un grand cercle d’une sphère est un cercle :",
+    "choix": [
+     "de même centre et de même rayon que la sphère",
+     "tracé sur l’équateur seulement",
+     "de rayon double",
+     "qui ne passe pas par la sphère"
+    ],
+    "bonne": 0,
+    "expl": "Il est obtenu par un plan passant par le centre.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 1 ex. 6"
+   },
+   {
+    "q": "La section d’un pavé droit par un plan parallèle à une face est :",
+    "choix": [
+     "un rectangle de mêmes dimensions que la face",
+     "un triangle",
+     "un disque",
+     "un rectangle plus petit que la face"
+    ],
+    "bonne": 0,
+    "expl": "Le plan découpe une « tranche » identique à la face.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 2 ex. 1"
+   },
+   {
+    "q": "La section d’un cylindre par un plan perpendiculaire à son axe est :",
+    "choix": [
+     "un disque de même rayon que la base",
+     "un rectangle",
+     "un disque plus petit",
+     "un triangle"
+    ],
+    "bonne": 0,
+    "expl": "Toutes les tranches perpendiculaires à l’axe sont identiques à la base.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 2 ex. 1"
+   },
+   {
+    "q": "La section d’un cylindre par un plan parallèle à son axe est :",
+    "choix": [
+     "un rectangle",
+     "un disque",
+     "un carré toujours",
+     "un triangle"
+    ],
+    "bonne": 0,
+    "expl": "Un de ses côtés est la hauteur du cylindre.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 2, exercice corrigé"
+   },
+   {
+    "q": "La formule du volume d’une pyramide est :",
+    "choix": [
+     "$\\dfrac{\\mathcal{B} \\times h}{3}$",
+     "$\\mathcal{B} \\times h$",
+     "$\\dfrac{\\mathcal{B} \\times h}{2}$",
+     "$3 \\times \\mathcal{B} \\times h$"
+    ],
+    "bonne": 0,
+    "expl": "Un tiers du prisme de même base et même hauteur.",
+    "src": "Cahier Sésamath 3e (2021), C série 1"
+   },
+   {
+    "q": "La formule du volume d’une boule de rayon $r$ est :",
+    "choix": [
+     "$\\dfrac{4}{3}\\pi r^3$",
+     "$\\pi r^2$",
+     "$\\dfrac{4}{3}\\pi r^2$",
+     "$\\dfrac{1}{3}\\pi r^3$"
+    ],
+    "bonne": 0,
+    "expl": "Le rayon est au cube : $\\dfrac{4}{3}\\pi r^3$.",
+    "src": "Cahier Sésamath 3e (2021), C série 1, exercice corrigé"
+   },
+   {
+    "q": "Un patron formé d’un rectangle et de deux disques est celui :",
+    "choix": [
+     "d’un cylindre",
+     "d’un cône",
+     "d’un prisme",
+     "d’une pyramide"
+    ],
+    "bonne": 0,
+    "expl": "Les deux disques sont les bases.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 1 ex. 2"
+   },
+   {
+    "q": "Un patron formé d’un pentagone et de cinq triangles est celui :",
+    "choix": [
+     "d’une pyramide à base pentagonale",
+     "d’un prisme pentagonal",
+     "d’un cône",
+     "d’un cube"
+    ],
+    "bonne": 0,
+    "expl": "Une base et cinq faces latérales triangulaires.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 1 ex. 2"
+   },
+   {
+    "q": "Dans un cône de sommet S et de hauteur [SO], K étant sur le cercle de base, le triangle SKO est :",
+    "choix": [
+     "rectangle en O",
+     "isocèle en S",
+     "équilatéral",
+     "rectangle en K"
+    ],
+    "bonne": 0,
+    "expl": "La hauteur est perpendiculaire à la base.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 1 ex. 5"
+   },
+   {
+    "q": "K et M sont sur le cercle de base d’un cône de sommet S. Le triangle SKM est :",
+    "choix": [
+     "isocèle en S",
+     "rectangle en S",
+     "équilatéral toujours",
+     "rectangle en K"
+    ],
+    "bonne": 0,
+    "expl": "SK et SM sont deux génératrices, de même longueur.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 1 ex. 5"
+   },
+   {
+    "q": "Dans un pavé droit ABCDEFGH (ABCD en haut, E sous A), la face EAB de la pyramide EABCD est :",
+    "choix": [
+     "rectangle en A",
+     "rectangle en E",
+     "équilatérale",
+     "isocèle en B"
+    ],
+    "bonne": 0,
+    "expl": "(AE) est perpendiculaire à la face ABCD.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 5"
+   },
+   {
+    "q": "Dans un cube, une face d’une pyramide a pour côtés trois diagonales de faces du cube. Cette face est :",
+    "choix": [
+     "équilatérale",
+     "rectangle",
+     "isocèle rectangle",
+     "quelconque"
+    ],
+    "bonne": 0,
+    "expl": "Toutes les diagonales de faces d’un cube ont la même longueur.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 1 ex. 9"
+   },
+   {
+    "q": "Dans un patron de pyramide, deux arêtes qui se collent :",
+    "choix": [
+     "ont la même longueur",
+     "sont perpendiculaires",
+     "sont parallèles",
+     "peuvent avoir des longueurs différentes"
+    ],
+    "bonne": 0,
+    "expl": "Sinon le patron ne se referme pas.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 1 ex. 3"
+   },
+   {
+    "q": "Une sphère a pour rayon $5$ cm. Le segment [AD] passe par son centre et A, D sont sur la sphère. AD mesure :",
+    "choix": [
+     "$10$ cm",
+     "$5$ cm",
+     "$2{,}5$ cm",
+     "on ne peut pas savoir"
+    ],
+    "bonne": 0,
+    "expl": "C’est un diamètre.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 1 ex. 6"
+   },
+   {
+    "q": "Base rectangulaire de $54$ cm sur $50$ cm, hauteur $38$ cm : le volume de la pyramide est :",
+    "choix": [
+     "$34\\,200$ cm³",
+     "$102\\,600$ cm³",
+     "$47\\,500$ cm³",
+     "$11\\,400$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "$54 \\times 50 \\times 38 \\div 3$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 3"
+   },
+   {
+    "q": "Base triangulaire de côté $4$ cm et de hauteur relative $3$ cm ; hauteur $5{,}1$ cm. Volume :",
+    "choix": [
+     "$10{,}2$ cm³",
+     "$20{,}4$ cm³",
+     "$61{,}2$ cm³",
+     "$6$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "Base : $6$ cm² ; $6 \\times 5{,}1 \\div 3 = 10{,}2$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 3"
+   },
+   {
+    "q": "Cône de rayon $3{,}3$ cm et de hauteur $5{,}6$ cm : volume exact :",
+    "choix": [
+     "$20{,}328\\pi$ cm³",
+     "$60{,}984\\pi$ cm³",
+     "$6{,}16\\pi$ cm³",
+     "$18{,}48\\pi$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "$10{,}89 \\times 5{,}6 \\div 3 = 20{,}328$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 4"
+   },
+   {
+    "q": "Culbuto : cône (hauteur $20$ cm, rayon $10$ cm) sur une demi-boule de rayon $10$ cm. Proportion occupée par la demi-boule :",
+    "choix": [
+     "la moitié",
+     "le tiers",
+     "les deux tiers",
+     "le quart"
+    ],
+    "bonne": 0,
+    "expl": "Les deux volumes valent $\\dfrac{2\\,000}{3}\\pi$.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 6"
+   },
+   {
+    "q": "Moule : pavé $10 \\times 10 \\times 4$ cm évidé d’une demi-boule de diamètre $8$ cm. Volume de plastique :",
+    "choix": [
+     "$400 - \\dfrac{128}{3}\\pi$ cm³",
+     "$400 - \\dfrac{256}{3}\\pi$ cm³",
+     "$400 - \\dfrac{1\\,024}{3}\\pi$ cm³",
+     "$400 + \\dfrac{128}{3}\\pi$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "Demi-boule de rayon $4$ : $\\dfrac{1}{2} \\times \\dfrac{4}{3}\\pi \\times 64$.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 9"
+   },
+   {
+    "q": "Verre conique (diamètre $7$ cm, hauteur $15$ cm) et verre cylindrique (diamètre $5$ cm, hauteur $10$ cm) :",
+    "choix": [
+     "le cylindre peut recevoir toute l’eau du cône",
+     "le cylindre déborde",
+     "les volumes sont égaux",
+     "on ne peut pas comparer"
+    ],
+    "bonne": 0,
+    "expl": "$61{,}25\\pi < 62{,}5\\pi$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 9"
+   },
+   {
+    "q": "Une boule a pour rayon $2$ cm. Son volume exact est :",
+    "choix": [
+     "$\\dfrac{32}{3}\\pi$ cm³",
+     "$\\dfrac{16}{3}\\pi$ cm³",
+     "$8\\pi$ cm³",
+     "$\\dfrac{8}{3}\\pi$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{4}{3}\\pi \\times 2^3 = \\dfrac{32}{3}\\pi$.",
+    "src": "Cahier Sésamath 3e (2021), C série 1, exercice corrigé (nombres modifiés)"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Sphère et boule",
+    "texte": "La sphère de centre O et de rayon $r$ est formée des points situés à une distance {{égale|egale}} à $r$ de O ; la boule contient aussi tous les points {{intérieurs|interieurs}}.",
+    "expl": "Boule : OM $\\leqslant r$.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 1 ex. 6"
+   },
+   {
+    "titre": "Grand cercle",
+    "texte": "Un grand cercle d’une sphère a le même {{centre}} et le même {{rayon}} que la sphère.",
+    "expl": "Exemple : l’équateur sur un globe.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 1 ex. 6"
+   },
+   {
+    "titre": "Sections du cylindre",
+    "texte": "Coupé perpendiculairement à son axe, un cylindre donne un {{disque}} ; coupé parallèlement à son axe, il donne un {{rectangle}}.",
+    "expl": "Voir le cours, partie 3.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 2"
+   },
+   {
+    "titre": "Volume pyramide et cône",
+    "texte": "Le volume d’une pyramide ou d’un cône est égal à l’aire de la {{base}} multipliée par la hauteur, le tout divisé par {{3|trois}}.",
+    "expl": "$\\mathcal{V} = \\dfrac{\\mathcal{B} \\times h}{3}$.",
+    "src": "Cahier Sésamath 3e (2021), C série 1"
+   },
+   {
+    "titre": "Volume de la boule",
+    "texte": "Pour le volume d’une boule, on multiplie quatre tiers de $\\pi$ par le rayon élevé à la puissance {{3|trois}}.",
+    "expl": "$\\mathcal{V} = \\dfrac{4}{3}\\pi r^3$ : le rayon est au cube.",
+    "src": "Cahier Sésamath 3e (2021), C série 1, exercice corrigé"
+   },
+   {
+    "titre": "Section d’une sphère",
+    "texte": "Une sphère de rayon $6$ cm coupée à $5$ cm de son centre donne un {{cercle}} ; le carré de son rayon vaut {{11}}.",
+    "expl": "Pythagore : $36 - 25 = 11$, rayon $\\sqrt{11}$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 2 ex. 5"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Volume exact d’une boule de rayon $5$ cm :",
+    "choix": [
+     "$\\dfrac{500}{3}\\pi$ cm³",
+     "$100\\pi$ cm³",
+     "$\\dfrac{100}{3}\\pi$ cm³",
+     "$500\\pi$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{4}{3}\\pi \\times 125 = \\dfrac{500}{3}\\pi$.",
+    "src": "Cahier Sésamath 3e (2021), C série 1, exercice corrigé"
+   },
+   {
+    "q": "Volume d’une boule de diamètre $56$ mm, arrondi au cm³ :",
+    "choix": [
+     "$92$ cm³",
+     "$736$ cm³",
+     "$12$ cm³",
+     "$9$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "Rayon $28$ mm : $\\approx 91\\,952$ mm³ $\\approx 92$ cm³.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 1"
+   },
+   {
+    "q": "Le plus grand volume parmi : boule de rayon $21$ cm, pyramide de base $50 \\times 50$ cm et de hauteur $40$ cm, cylindre de rayon $20$ cm et de hauteur $30$ cm, pavé $15 \\times 32 \\times 45$ cm :",
+    "choix": [
+     "la boule",
+     "le cylindre",
+     "la pyramide",
+     "le pavé"
+    ],
+    "bonne": 0,
+    "expl": "Boule $\\approx 38\\,792$ ; cylindre $\\approx 37\\,699$ ; pyramide $\\approx 33\\,333$ ; pavé $21\\,600$ (cm³).",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 2"
+   },
+   {
+    "q": "Un ballon de diamètre $30$ cm se gonfle de $0{,}5$ L à chaque souffle. Nombre de souffles nécessaires :",
+    "choix": [
+     "$29$",
+     "$28$",
+     "$57$",
+     "$226$"
+    ],
+    "bonne": 0,
+    "expl": "$14{,}137$ L $\\div 0{,}5 \\approx 28{,}3$ : il faut $29$ souffles.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 3"
+   },
+   {
+    "q": "Silo : cylindre de rayon $4{,}5$ m et de hauteur $10$ m surmonté d’un cône de même rayon et de hauteur $2{,}5$ m. Volume arrondi au m³ :",
+    "choix": [
+     "$689$ m³",
+     "$795$ m³",
+     "$636$ m³",
+     "$742$ m³"
+    ],
+    "bonne": 0,
+    "expl": "$202{,}5\\pi + 16{,}875\\pi = 219{,}375\\pi \\approx 689$.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 4"
+   },
+   {
+    "q": "Récipient $6 \\times 6 \\times 15$ cm contenant un cube d’arête $6$ cm, une pyramide de $36$ cm³ et une boule de $113$ cm³. Volume libre :",
+    "choix": [
+     "$175$ cm³",
+     "$365$ cm³",
+     "$540$ cm³",
+     "$211$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "$540 - 216 - 36 - 113 = 175$.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 10"
+   },
+   {
+    "q": "Un cylindre de rayon $2$ cm et de hauteur $4$ cm est coupé parallèlement à son axe, à $1{,}5$ cm du centre. La section est un rectangle de :",
+    "choix": [
+     "$4$ cm sur environ $2{,}6$ cm",
+     "$4$ cm sur $4$ cm",
+     "$4$ cm sur $1{,}5$ cm",
+     "$2$ cm sur $4$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Largeur : $2\\sqrt{4 - 2{,}25} \\approx 2{,}6$ cm.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 2, exercice corrigé"
+   },
+   {
+    "q": "Une sphère de rayon $6$ cm est coupée à $5$ cm du centre. Le rayon de la section vaut :",
+    "choix": [
+     "$\\sqrt{11}$ cm",
+     "$1$ cm",
+     "$\\sqrt{61}$ cm",
+     "$11$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$\\sqrt{36 - 25}$.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 2 ex. 5"
+   },
+   {
+    "q": "Une sphère de rayon $5$ cm est coupée par un plan passant par son centre. La section est :",
+    "choix": [
+     "un grand cercle de rayon $5$ cm",
+     "un cercle de rayon $2{,}5$ cm",
+     "réduite à un point",
+     "un cercle de rayon $10$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Un plan passant par le centre donne un grand cercle, de même rayon que la sphère.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 2 ex. 5"
+   },
+   {
+    "q": "Cube RSTUMNVH de côté $2$ cm : la base NRUV de la pyramide SNRUV est :",
+    "choix": [
+     "un rectangle de $2$ cm sur environ $2{,}8$ cm",
+     "un carré de côté $2$ cm",
+     "un losange",
+     "un triangle"
+    ],
+    "bonne": 0,
+    "expl": "Deux arêtes verticales et deux diagonales de faces.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 1 ex. 9"
+   },
+   {
+    "q": "Cube RSTUMNVH : la face SUV de la pyramide SNRUV est :",
+    "choix": [
+     "équilatérale",
+     "rectangle en U",
+     "isocèle rectangle",
+     "quelconque"
+    ],
+    "bonne": 0,
+    "expl": "Ses trois côtés sont des diagonales de faces du cube.",
+    "src": "Cahier Sésamath 3e (2021), D6 série 1 ex. 9"
+   },
+   {
+    "q": "Cube LMNOPQRS (O au-dessus de S), T milieu de [PS]. La face ORT de la pyramide ORST est :",
+    "choix": [
+     "isocèle en T",
+     "rectangle en T",
+     "équilatérale",
+     "rectangle en O"
+    ],
+    "bonne": 0,
+    "expl": "OT et RT sont les hypoténuses de deux triangles rectangles superposables.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 3"
+   },
+   {
+    "q": "Pavé ABCDEFGH (ABCD en haut, E sous A…) : la face EBC de la pyramide EABCD est :",
+    "choix": [
+     "rectangle en B",
+     "rectangle en E",
+     "isocèle en E",
+     "équilatérale"
+    ],
+    "bonne": 0,
+    "expl": "(BC) est perpendiculaire à la face ABFE, donc à (EB).",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 5"
+   },
+   {
+    "q": "Pavé (ABCD en haut, E sous A, F sous B…) : la face BGF de la pyramide BEFGH est :",
+    "choix": [
+     "rectangle en F",
+     "rectangle en G",
+     "rectangle en B",
+     "isocèle en F"
+    ],
+    "bonne": 0,
+    "expl": "(BF) est perpendiculaire à la base EFGH.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 6"
+   },
+   {
+    "q": "MATH : (MA) perpendiculaire à la face ATH, ATH rectangle en T. La face MTH est :",
+    "choix": [
+     "rectangle en T",
+     "rectangle en H",
+     "rectangle en M",
+     "isocèle en T"
+    ],
+    "bonne": 0,
+    "expl": "(TH) est perpendiculaire à (AT) et à (MA), donc au plan MAT.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 3 ex. 3"
+   },
+   {
+    "q": "Un cône de rayon $r$ et de hauteur $4r$ et une boule de rayon $r$ :",
+    "choix": [
+     "ont le même volume",
+     "le cône a un volume $4$ fois plus grand",
+     "la boule a un volume $4$ fois plus grand",
+     "le cône a un volume $3$ fois plus grand"
+    ],
+    "bonne": 0,
+    "expl": "Cône : $\\dfrac{\\pi r^2 \\times 4r}{3} = \\dfrac{4}{3}\\pi r^3$, comme la boule.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 15, données modifiées"
+   },
+   {
+    "q": "Une boule de rayon $3$ cm et un cône de rayon $3$ cm et de hauteur $4$ cm. Combien de cônes remplissent la boule ?",
+    "choix": [
+     "$3$",
+     "$4$",
+     "$2$",
+     "$9$"
+    ],
+    "bonne": 0,
+    "expl": "$36\\pi \\div 12\\pi = 3$.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 15"
+   },
+   {
+    "q": "Une pyramide régulière à base carrée de côté $1{,}8$ cm a des arêtes latérales de $2{,}3$ cm. Dans son patron, chaque face latérale est :",
+    "choix": [
+     "un triangle isocèle de côtés $2{,}3$ ; $2{,}3$ ; $1{,}8$ cm",
+     "un triangle équilatéral de côté $1{,}8$ cm",
+     "un triangle rectangle",
+     "un carré"
+    ],
+    "bonne": 0,
+    "expl": "Les arêtes latérales sont égales.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 3 ex. 1"
+   },
+   {
+    "q": "Le volume d’une pyramide est le tiers du volume :",
+    "choix": [
+     "du prisme droit de même base et de même hauteur",
+     "du cube de même hauteur",
+     "de la boule de même rayon",
+     "du cône de même base"
+    ],
+    "bonne": 0,
+    "expl": "D’où le facteur $\\dfrac{1}{3}$.",
+    "src": "Cahier Sésamath 3e (2021), C série 1"
+   },
+   {
+    "q": "Le volume d’un cône de rayon $3$ m et de hauteur $3$ m vaut :",
+    "choix": [
+     "$9\\pi$ m³",
+     "$27\\pi$ m³",
+     "$3\\pi$ m³",
+     "$18\\pi$ m³"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{\\pi \\times 9 \\times 3}{3} = 9\\pi$.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 4"
+   },
+   {
+    "q": "Gélule : cylindre de longueur $10$ mm et de rayon $3$ mm, et deux demi-sphères. Volume arrondi :",
+    "choix": [
+     "$396$ mm³",
+     "$283$ mm³",
+     "$509$ mm³",
+     "$126$ mm³"
+    ],
+    "bonne": 0,
+    "expl": "$126\\pi \\approx 396$.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 5"
+   },
+   {
+    "q": "Culbuto (cône $h = 20$, $r = 10$ ; demi-boule $r = 10$) : volume arrondi au cm³ :",
+    "choix": [
+     "$4\\,189$ cm³",
+     "$2\\,094$ cm³",
+     "$6\\,283$ cm³",
+     "$8\\,378$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{4\\,000}{3}\\pi \\approx 4\\,189$.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 6"
+   },
+   {
+    "q": "Boule de glace de diamètre $4{,}2$ cm : volume arrondi au cm³ :",
+    "choix": [
+     "$39$ cm³",
+     "$310$ cm³",
+     "$55$ cm³",
+     "$13$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{4}{3}\\pi \\times 2{,}1^3 \\approx 38{,}8$.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 11"
+   },
+   {
+    "q": "Demi-sphère de rayon $12$ cm et cylindre de même rayon et même volume. Hauteur du cylindre :",
+    "choix": [
+     "$8$ cm",
+     "$12$ cm",
+     "$16$ cm",
+     "$6$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$1\\,152\\pi = 144\\pi h$.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 7 (rayon modifié)"
+   },
+   {
+    "q": "Cône de diamètre $20$ mm et de hauteur $6$ cm : volume exact :",
+    "choix": [
+     "$2\\,000\\pi$ mm³",
+     "$6\\,000\\pi$ mm³",
+     "$8\\,000\\pi$ mm³",
+     "$200\\pi$ mm³"
+    ],
+    "bonne": 0,
+    "expl": "$\\pi \\times 10^2 \\times 60 \\div 3$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 6 c"
+   },
+   {
+    "q": "Pyramide de hauteur $0{,}8$ m, base parallélogramme de côté $5$ dm et hauteur relative $3$ dm. Volume :",
+    "choix": [
+     "$40$ dm³",
+     "$4$ dm³",
+     "$120$ dm³",
+     "$0{,}4$ dm³"
+    ],
+    "bonne": 0,
+    "expl": "$15 \\times 8 \\div 3 = 40$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 6 b"
+   }
+  ]
+ }
+}

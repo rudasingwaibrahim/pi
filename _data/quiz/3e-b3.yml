@@ -1,0 +1,96 @@
+- q: f(x) = x² − 4. Quelle est l’image de −5 ?
+  choix:
+  - −29
+  - '21'
+  - '29'
+  - −21
+  bonne: 1
+  explication: (−5)² − 4 = 25 − 4 = 21.
+- q: g(x) = 5x − 1. Quel est l’antécédent de 14 ?
+  choix:
+  - '3'
+  - '69'
+  - 2,6
+  - '13'
+  bonne: 0
+  explication: 5x − 1 = 14 donne 5x = 15, donc x = 3.
+- q: 'L’égalité f(4) = 32 signifie :'
+  choix:
+  - 4 est l’image de 32
+  - 32 est un antécédent de 4
+  - l’image de 4 par f est 32
+  - f vaut 4 fois 32
+  bonne: 2
+  explication: Le nombre entre parenthèses a pour image le résultat.
+- q: Un nombre peut avoir combien d’images par une fonction ?
+  choix:
+  - Plusieurs
+  - Aucune
+  - Deux
+  - Une seule
+  bonne: 3
+  explication: Une fonction associe à chaque nombre une unique image ; c’est le nombre d’antécédents qui peut varier.
+- q: Laquelle de ces fonctions est linéaire ?
+  choix:
+  - x ↦ 5x − 3,2x
+  - x ↦ 6x − 1
+  - x ↦ −3x²
+  - x ↦ 5/x
+  bonne: 0
+  explication: '5x − 3,2x = 1,8x : c’est de la forme ax.'
+- q: Pour f(x) = −2x + 5, quelle est l’ordonnée à l’origine ?
+  choix:
+  - −2
+  - '2'
+  - '5'
+  - −5
+  bonne: 2
+  explication: 'f(0) = 5 : la droite coupe l’axe des ordonnées en (0 ; 5).'
+- q: f est affine, f(−1) = −5 et f(3) = 7. Quel est son coefficient ?
+  choix:
+  - −3
+  - '3'
+  - '2'
+  - '12'
+  bonne: 1
+  explication: a = (7 − (−5)) ÷ (3 − (−1)) = 12 ÷ 4 = 3.
+- q: k est linéaire et k(4) = 3. Que vaut k(−8) ?
+  choix:
+  - −5
+  - −6
+  - '6'
+  - −3
+  bonne: 1
+  explication: −8 = −2 × 4, donc k(−8) = −2 × 3 = −6.
+- q: Comment résoudre graphiquement f(x) = g(x) ?
+  choix:
+  - On lit l’ordonnée à l’origine
+  - On lit l’abscisse du point d’intersection des deux courbes
+  - On compare les coefficients
+  - On lit f(0) et g(0)
+  bonne: 1
+  explication: Au point d’intersection, les deux fonctions ont la même image.
+- q: 'Les droites de x ↦ 2x − 3 et x ↦ 2x + 5 sont :'
+  choix:
+  - sécantes
+  - perpendiculaires
+  - confondues
+  - parallèles
+  bonne: 3
+  explication: Elles ont le même coefficient directeur 2.
+- q: Quels sont les antécédents de 9 par la fonction carré ?
+  choix:
+  - 3 et −3
+  - 3 seulement
+  - '81'
+  - 4,5
+  bonne: 0
+  explication: 3² = 9 et (−3)² = 9.
+- q: Comment est la courbe de la fonction carré ?
+  choix:
+  - Une droite qui passe par l’origine
+  - Une droite horizontale
+  - Une parabole symétrique par rapport à l’axe des ordonnées
+  - Une courbe toujours sous l’axe des abscisses
+  bonne: 2
+  explication: Deux nombres opposés ont la même image, et un carré est toujours positif ou nul.

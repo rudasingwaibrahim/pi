@@ -1,0 +1,96 @@
+- q: Combien vaut −5² ?
+  choix:
+  - '25'
+  - −25
+  - −10
+  - '10'
+  bonne: 1
+  explication: 'L’exposant ne porte que sur 5 : −5² = −(5 × 5) = −25.'
+- q: Combien vaut (−5)² ?
+  choix:
+  - −25
+  - −10
+  - '25'
+  - '10'
+  bonne: 2
+  explication: '(−5) × (−5) = 25 : les parenthèses comptent.'
+- q: Que vaut 2⁻³ ?
+  choix:
+  - −8
+  - −6
+  - 1/6
+  - 1/8
+  bonne: 3
+  explication: 2⁻³ est l’inverse de 2³ = 8, donc 1/8.
+- q: Quelle est l’écriture décimale de 10⁻³ ?
+  choix:
+  - 0,001
+  - −1 000
+  - 0,000 1
+  - −0,001
+  bonne: 0
+  explication: 10⁻³ = 1/1 000 = 0,001.
+- q: '10⁷ × 10⁻³ est égal à :'
+  choix:
+  - 10⁻²¹
+  - 10⁴
+  - 10¹⁰
+  - 10⁻⁴
+  bonne: 1
+  explication: 'On additionne les exposants : 7 + (−3) = 4.'
+- q: '10² divisé par 10⁷ est égal à :'
+  choix:
+  - 10⁵
+  - 10⁹
+  - 10⁻⁵
+  - 10⁻⁹
+  bonne: 2
+  explication: 'On soustrait les exposants : 2 − 7 = −5.'
+- q: '5⁴ × 3⁻⁴ est égal à :'
+  choix:
+  - (5/3)⁴
+  - 15⁰
+  - (3/5)⁴
+  - 15⁴
+  bonne: 0
+  explication: 5⁴ × 1/3⁴ = 5⁴/3⁴ = (5/3)⁴.
+- q: Quelle est la notation scientifique de 625 000 ?
+  choix:
+  - 62,5 × 10⁴
+  - 6,25 × 10⁵
+  - 625 × 10³
+  - 6,25 × 10⁴
+  bonne: 1
+  explication: 'Un seul chiffre non nul avant la virgule : 6,25, et la virgule se déplace de 5 rangs.'
+- q: Quelle est la notation scientifique de 0,004 ?
+  choix:
+  - 4 × 10³
+  - 0,4 × 10⁻²
+  - 4 × 10⁻²
+  - 4 × 10⁻³
+  bonne: 3
+  explication: 0,004 = 4/1 000 = 4 × 10⁻³.
+- q: Quel nombre est le plus grand ?
+  choix:
+  - 5,42 × 10⁷
+  - 8,5 × 10⁵
+  - 9,9 × 10⁶
+  - 5,6 × 10⁵
+  bonne: 0
+  explication: 'On compare d’abord les exposants : 10⁷ est le plus grand.'
+- q: '3,2 × 10⁻⁴ × 4,5 × 10¹¹ en notation scientifique :'
+  choix:
+  - 14,4 × 10⁷
+  - 1,44 × 10⁷
+  - 1,44 × 10⁸
+  - 7,7 × 10⁷
+  bonne: 2
+  explication: 3,2 × 4,5 = 14,4 et 10⁻⁴ + 11) = 10⁷ ; 14,4 × 10⁷ = 1,44 × 10⁸.
+- q: Sur un disque de 1 To (10¹² octets), combien de vidéos de 8 Go (8 × 10⁹ octets) ?
+  choix:
+  - 12,5
+  - '125'
+  - 1 250
+  - 8 000
+  bonne: 1
+  explication: 10¹² ÷ (8 × 10⁹) = 1 000 ÷ 8 = 125.

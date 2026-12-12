@@ -1,0 +1,96 @@
+- q: 'Pour appliquer le théorème de Thalès, il faut :'
+  choix:
+  - un triangle rectangle
+  - deux droites sécantes coupées par deux droites parallèles
+  - deux triangles isocèles
+  - trois points alignés
+  bonne: 1
+  explication: 'Deux droites sécantes en A, coupées par deux droites parallèles : les côtés des deux triangles sont proportionnels.'
+- q: (MN) est parallèle à (BC), M sur [AB] et N sur [AC]. Quelle égalité est vraie ?
+  choix:
+  - AM ÷ AB = AN ÷ AC
+  - AM ÷ MB = AC ÷ AN
+  - AB ÷ AM = AN ÷ AC
+  - MN ÷ AB = BC ÷ AC
+  bonne: 0
+  explication: Chaque rapport compare un côté du petit triangle AMN au côté correspondant du grand triangle ABC.
+- q: 'Avec GD = 25 mm, GH = 45 mm et GC = 20 mm, on écrit 20 ÷ GT = 25 ÷ 45. GT vaut :'
+  choix:
+  - 11,1 mm
+  - 16 mm
+  - 36 mm
+  - 56,25 mm
+  bonne: 2
+  explication: 25 × GT = 45 × 20 = 900, donc GT = 36 mm.
+- q: 'Papillon de centre A, (MN) parallèle à (BC) : MA = 0,6 cm, AC = 1,8 cm et BC = 2,1 cm. MN vaut :'
+  choix:
+  - 0,7 cm
+  - 6,3 cm
+  - 0,5 cm
+  - 1,4 cm
+  bonne: 0
+  explication: MN ÷ 2,1 = 0,6 ÷ 1,8, donc MN = 0,7 cm.
+- q: 'Pour prouver que deux droites sont parallèles avec des longueurs, on utilise :'
+  choix:
+  - le théorème de Thalès
+  - la contraposée du théorème de Thalès
+  - le cosinus
+  - la réciproque du théorème de Thalès
+  bonne: 3
+  explication: La réciproque conclut au parallélisme, si les rapports sont égaux et les points dans le même ordre.
+- q: 'OM ÷ ON = 3 ÷ 7 et OV ÷ OS = 5 ÷ 8. Les droites (MV) et (NS) :'
+  choix:
+  - sont parallèles
+  - ne sont pas parallèles
+  - sont perpendiculaires
+  - on ne peut rien dire
+  bonne: 1
+  explication: 'Les rapports sont différents : d’après la contraposée du théorème de Thalès, les droites ne sont pas parallèles.'
+- q: Les rapports sont égaux mais les points ne sont pas alignés dans le même ordre. Peut-on conclure que les droites sont parallèles ?
+  choix:
+  - Oui, toujours
+  - Non, il faut aussi le même ordre
+  - Oui, si les rapports valent 1
+  - Seulement en configuration papillon
+  bonne: 1
+  explication: La réciproque exige que les points soient alignés dans le même ordre.
+- q: 'RT ÷ RP = 6 ÷ 8 et RM ÷ RS = 4,5 ÷ 6, points dans le même ordre. Les droites (MT) et (SP) :'
+  choix:
+  - ne sont pas parallèles
+  - sont perpendiculaires
+  - sont parallèles
+  - sont confondues
+  bonne: 2
+  explication: '6 ÷ 8 = 4,5 ÷ 6 = 0,75 : d’après la réciproque du théorème de Thalès, elles sont parallèles.'
+- q: 'Un bâton de 2 m a une ombre de 1,10 m ; l’ombre d’une tour mesure 82 m. La tour mesure environ :'
+  choix:
+  - 45 m
+  - 149 m
+  - 90 m
+  - 164 m
+  bonne: 1
+  explication: Hauteur ÷ 2 = 82 ÷ 1,1, donc hauteur = 164 ÷ 1,1 ≈ 149 m.
+- q: 'Dans un triangle ABC, M et N sont les milieux de [AB] et [AC], et BC = 8 cm. Alors :'
+  choix:
+  - (MN) est parallèle à (BC) et MN = 4 cm
+  - (MN) est perpendiculaire à (BC)
+  - MN = 8 cm
+  - MN = 16 cm
+  bonne: 0
+  explication: C’est la droite des milieux, un cas particulier du théorème de Thalès avec le rapport 1/2.
+- q: 'S, N, O et S, E, C sont alignés, (EN) parallèle à (CO) : SN = 4, NO = 2, SE = 5. EC vaut :'
+  choix:
+  - '2'
+  - 7,5
+  - '3'
+  - 2,5
+  bonne: 3
+  explication: 4 ÷ 6 = 5 ÷ SC, donc SC = 7,5 et EC = 7,5 − 5 = 2,5.
+- q: 'Planche à repasser : OA ÷ OF = 60 ÷ 50 et OB ÷ OE = 72 ÷ 60, points dans le même ordre. La planche est-elle parallèle au sol ?'
+  choix:
+  - Non, car 60 ≠ 72
+  - On ne peut pas savoir
+  - Oui, car les deux rapports valent 1,2
+  - Non, car 50 ≠ 60
+  bonne: 2
+  explication: '60 ÷ 50 = 72 ÷ 60 = 1,2 : réciproque du théorème de Thalès.'

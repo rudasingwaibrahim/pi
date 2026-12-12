@@ -1,0 +1,745 @@
+{
+ "chapitre": 4,
+ "titre": "Calcul littéral",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Réduis $5x \\times 3x$.",
+    "type": "saisie",
+    "rep": [
+     "15x^2"
+    ],
+    "mode": "dev",
+    "aff": "$15x^2$",
+    "expl": "$5 \\times 3 = 15$ et $x \\times x = x^2$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 2 ex. 4"
+   },
+   {
+    "q": "Réduis $3x \\times (-4x)$.",
+    "type": "saisie",
+    "rep": [
+     "-12x^2"
+    ],
+    "mode": "dev",
+    "aff": "$-12x^2$",
+    "expl": "$3 \\times (-4) = -12$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 2 ex. 4"
+   },
+   {
+    "q": "Réduis $2 \\times 3x - 5 \\times 2x$.",
+    "type": "saisie",
+    "rep": [
+     "-4x"
+    ],
+    "mode": "dev",
+    "aff": "$-4x$",
+    "expl": "$6x - 10x = -4x$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 2 ex. 6"
+   },
+   {
+    "q": "Donne l’opposé de $5 - 4x$, sans parenthèses.",
+    "type": "saisie",
+    "rep": [
+     "-5+4x"
+    ],
+    "mode": "dev",
+    "aff": "$-5 + 4x$",
+    "expl": "On change tous les signes : $-5 + 4x$.",
+    "src": "Programme 3e (exemple officiel)"
+   },
+   {
+    "q": "Supprime les parenthèses et réduis : $5x - (2x - 3)$.",
+    "type": "saisie",
+    "rep": [
+     "3x+3"
+    ],
+    "mode": "dev",
+    "aff": "$3x + 3$",
+    "expl": "$5x - 2x + 3$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 1 ex. 5"
+   },
+   {
+    "q": "Supprime les parenthèses et réduis : $4 + 6x - (-2x + 7)$.",
+    "type": "saisie",
+    "rep": [
+     "8x-3"
+    ],
+    "mode": "dev",
+    "aff": "$8x - 3$",
+    "expl": "$4 + 6x + 2x - 7$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 1 ex. 5"
+   },
+   {
+    "q": "Supprime les parenthèses et réduis : $(6a + 8) - (4a + 2)$.",
+    "type": "saisie",
+    "rep": [
+     "2a+6"
+    ],
+    "mode": "dev",
+    "aff": "$2a + 6$",
+    "expl": "$6a + 8 - 4a - 2$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 1 ex. 5"
+   },
+   {
+    "q": "Développe et réduis $5(10x + 8)$.",
+    "type": "saisie",
+    "rep": [
+     "50x+40"
+    ],
+    "mode": "dev",
+    "aff": "$50x + 40$",
+    "expl": "$5 \\times 10x + 5 \\times 8$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 3 ex. 1"
+   },
+   {
+    "q": "Développe et réduis $3(4x + 7) + 4(2x - 9)$.",
+    "type": "saisie",
+    "rep": [
+     "20x-15"
+    ],
+    "mode": "dev",
+    "aff": "$20x - 15$",
+    "expl": "$12x + 21 + 8x - 36$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 3 ex. 1"
+   },
+   {
+    "q": "Développe et réduis $(x + 1)(x + 5)$.",
+    "type": "saisie",
+    "rep": [
+     "x^2+6x+5"
+    ],
+    "mode": "dev",
+    "aff": "$x^2 + 6x + 5$",
+    "expl": "$x^2 + 5x + x + 5$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 3 ex. 3"
+   },
+   {
+    "q": "Développe et réduis $(2x - 3)(4 + x)$.",
+    "type": "saisie",
+    "rep": [
+     "2x^2+5x-12"
+    ],
+    "mode": "dev",
+    "aff": "$2x^2 + 5x - 12$",
+    "expl": "$8x + 2x^2 - 12 - 3x$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 3 ex. 2"
+   },
+   {
+    "q": "Développe $(x + 7)(x - 7)$.",
+    "type": "saisie",
+    "rep": [
+     "x^2-49"
+    ],
+    "mode": "dev",
+    "aff": "$x^2 - 49$",
+    "expl": "$(a + b)(a - b) = a^2 - b^2$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 3 ex. 7"
+   },
+   {
+    "q": "Développe $(4z + 3)^2$.",
+    "type": "saisie",
+    "rep": [
+     "16z^2+24z+9"
+    ],
+    "mode": "dev",
+    "aff": "$16z^2 + 24z + 9$",
+    "expl": "$(a + b)^2 = a^2 + 2ab + b^2$ avec $a = 4z$ et $b = 3$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 3 ex. 5"
+   },
+   {
+    "q": "Développe $(3 + 4x)(4x - 3)$.",
+    "type": "saisie",
+    "rep": [
+     "16x^2-9"
+    ],
+    "mode": "dev",
+    "aff": "$16x^2 - 9$",
+    "expl": "C’est $(4x + 3)(4x - 3) = (4x)^2 - 3^2$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 3 ex. 8"
+   },
+   {
+    "q": "Factorise $9y + 12$.",
+    "type": "saisie",
+    "rep": [
+     "3(3y+4)"
+    ],
+    "mode": "fact",
+    "aff": "$3(3y + 4)$",
+    "expl": "$9y = 3 \\times 3y$ et $12 = 3 \\times 4$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 2 ex. 1"
+   },
+   {
+    "q": "Factorise $x^2 + 5x$.",
+    "type": "saisie",
+    "rep": [
+     "x(x+5)"
+    ],
+    "mode": "fact",
+    "aff": "$x(x + 5)$",
+    "expl": "Le facteur commun est $x$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 2 ex. 1"
+   },
+   {
+    "q": "Factorise $x^2 - 49$.",
+    "type": "saisie",
+    "rep": [
+     "(x-7)(x+7)"
+    ],
+    "mode": "fact",
+    "aff": "$(x - 7)(x + 7)$",
+    "expl": "$a^2 - b^2 = (a - b)(a + b)$ avec $a = x$ et $b = 7$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 2 ex. 9"
+   },
+   {
+    "q": "Factorise $64x^2 - 49$.",
+    "type": "saisie",
+    "rep": [
+     "(8x-7)(8x+7)"
+    ],
+    "mode": "fact",
+    "aff": "$(8x - 7)(8x + 7)$",
+    "expl": "$64x^2 = (8x)^2$ et $49 = 7^2$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 2 exercice corrigé"
+   },
+   {
+    "q": "Factorise $(x + 2)(2x - 1) + (x + 2)(3x + 2)$, puis réduis.",
+    "type": "saisie",
+    "rep": [
+     "(x+2)(5x+1)"
+    ],
+    "mode": "fact",
+    "aff": "$(x + 2)(5x + 1)$",
+    "expl": "Facteur commun $(x + 2)$ : $(x + 2)(2x - 1 + 3x + 2)$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 2 ex. 2"
+   },
+   {
+    "q": "Calcule $101^2 - 99^2$ astucieusement.",
+    "type": "saisie",
+    "rep": [
+     "400"
+    ],
+    "mode": "num",
+    "expl": "$(101 - 99)(101 + 99) = 2 \\times 200$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 4 ex. 1"
+   },
+   {
+    "q": "Calcule $3x^2 + x + 2$ pour $x = -5$.",
+    "type": "saisie",
+    "rep": [
+     "72"
+    ],
+    "mode": "num",
+    "expl": "$3 \\times 25 - 5 + 2 = 72$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 3 ex. 6"
+   },
+   {
+    "q": "$5(x + 4)$ est-il une somme ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "expl": "La dernière opération est une multiplication : c’est un produit.",
+    "src": "Programme 3e (exemple officiel)"
+   },
+   {
+    "q": "$3x + 2$ est-il une somme ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 0,
+    "expl": "La dernière opération est une addition.",
+    "src": "Programme 3e (exemple officiel)"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Quelle expression est un produit ?",
+    "choix": [
+     "$(12 - 2{,}4) \\times 2{,}4$",
+     "$12 - 2{,}4 \\times 2{,}4$",
+     "$12 + 2{,}4$",
+     "$12 \\times 2{,}4 - 2{,}4 \\times 2{,}4$"
+    ],
+    "bonne": 0,
+    "expl": "La dernière opération effectuée est la multiplication.",
+    "src": "Cahier Sésamath 5e (2026), A1 série 4 ex. 3"
+   },
+   {
+    "q": "Un nombre impair s’écrit ($n$ entier) :",
+    "choix": [
+     "$2n + 1$",
+     "$2n$",
+     "$n + 1$",
+     "$n^2$"
+    ],
+    "bonne": 0,
+    "expl": "Un pair plus $1$.",
+    "src": "Cahier Sésamath 5e (2026), A5 série 2 ex. 12"
+   },
+   {
+    "q": "La somme de deux entiers consécutifs $n$ et $n + 1$ vaut :",
+    "choix": [
+     "$2n + 1$",
+     "$2n$",
+     "$n^2 + n$",
+     "$2n + 2$"
+    ],
+    "bonne": 0,
+    "expl": "$n + n + 1 = 2n + 1$ : elle est impaire.",
+    "src": "Cahier Sésamath 5e (2026), A5 série 2 ex. 12"
+   },
+   {
+    "q": "$-(2x^2 - 3x + 5)$ est égal à :",
+    "choix": [
+     "$-2x^2 + 3x - 5$",
+     "$-2x^2 - 3x + 5$",
+     "$2x^2 + 3x - 5$",
+     "$-2x^2 - 3x - 5$"
+    ],
+    "bonne": 0,
+    "expl": "On change tous les signes.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 1 ex. 3"
+   },
+   {
+    "q": "$G = 5x^2 + (3x - 4) - (2x^2 - 3) + 2x$ est égal à :",
+    "choix": [
+     "$3x^2 + 5x - 1$",
+     "$3x^2 + 5x - 7$",
+     "$7x^2 + 5x - 1$",
+     "$3x^2 + x - 1$"
+    ],
+    "bonne": 0,
+    "expl": "$5x^2 + 3x - 4 - 2x^2 + 3 + 2x$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 1 exercice corrigé"
+   },
+   {
+    "q": "Quelles expressions sont égales ? $A = 8x + 3 - (6x + 2)$, $B = 8x + 3 - 6x - 2$, $C = 8x + 3 - 6x + 2$",
+    "choix": [
+     "$A$ et $B$",
+     "$A$ et $C$",
+     "$B$ et $C$",
+     "les trois"
+    ],
+    "bonne": 0,
+    "expl": "$A = 8x + 3 - 6x - 2 = 2x + 1$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 1 ex. 4"
+   },
+   {
+    "q": "$9x(6 - 6x)$ développé :",
+    "choix": [
+     "$54x - 54x^2$",
+     "$54x - 6x$",
+     "$54 - 54x^2$",
+     "$15x - 54x^2$"
+    ],
+    "bonne": 0,
+    "expl": "$9x \\times 6 - 9x \\times 6x$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 3 ex. 1"
+   },
+   {
+    "q": "$(3x - 1)(y - 4)$ développé :",
+    "choix": [
+     "$3xy - 12x - y + 4$",
+     "$3xy - 12x - y - 4$",
+     "$3xy + 4$",
+     "$3xy - 12x + y + 4$"
+    ],
+    "bonne": 0,
+    "expl": "Quatre produits : $3xy - 12x - y + 4$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 3 exercice corrigé"
+   },
+   {
+    "q": "$(2x + 5)(3x + 7)$ développé et réduit :",
+    "choix": [
+     "$6x^2 + 29x + 35$",
+     "$6x^2 + 35$",
+     "$5x^2 + 29x + 35$",
+     "$6x^2 + 12x + 35$"
+    ],
+    "bonne": 0,
+    "expl": "$6x^2 + 14x + 15x + 35$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 3 ex. 4"
+   },
+   {
+    "q": "$(a + b)^2$ est égal à :",
+    "choix": [
+     "$a^2 + 2ab + b^2$",
+     "$a^2 + b^2$",
+     "$2a + 2b$",
+     "$a^2 + ab + b^2$"
+    ],
+    "bonne": 0,
+    "expl": "Il ne faut pas oublier le double produit $2ab$.",
+    "src": "Cours A7 §3.2"
+   },
+   {
+    "q": "$(7x + 2)(7x - 2)$ est égal à :",
+    "choix": [
+     "$49x^2 - 4$",
+     "$49x^2 + 4$",
+     "$14x^2 - 4$",
+     "$49x^2 - 28x - 4$"
+    ],
+    "bonne": 0,
+    "expl": "$(7x)^2 - 2^2$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 3 exercice corrigé"
+   },
+   {
+    "q": "$(-6x + 3)(6x + 3)$ est égal à :",
+    "choix": [
+     "$9 - 36x^2$",
+     "$36x^2 - 9$",
+     "$-36x^2 - 9$",
+     "$9 + 36x^2$"
+    ],
+    "bonne": 0,
+    "expl": "$(3 - 6x)(3 + 6x) = 3^2 - (6x)^2$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 3 ex. 7"
+   },
+   {
+    "q": "$(9x - 4)(5x + 6) - (9x - 4)(3x + 11)$ factorisé :",
+    "choix": [
+     "$(9x - 4)(2x - 5)$",
+     "$(9x - 4)(8x + 17)$",
+     "$(9x - 4)(2x + 17)$",
+     "$(9x - 4)(2x - 17)$"
+    ],
+    "bonne": 0,
+    "expl": "$(9x - 4)[(5x + 6) - (3x + 11)]$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 2 exercice corrigé"
+   },
+   {
+    "q": "$81 - t^2$ factorisé :",
+    "choix": [
+     "$(9 - t)(9 + t)$",
+     "$(9 - t)^2$",
+     "$(81 - t)(81 + t)$",
+     "$(t - 9)(t + 9)$"
+    ],
+    "bonne": 0,
+    "expl": "$9^2 - t^2$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 2 ex. 9"
+   },
+   {
+    "q": "$(x + 4)^2 - 49$ factorisé :",
+    "choix": [
+     "$(x - 3)(x + 11)$",
+     "$(x + 4 - 49)(x + 4 + 49)$",
+     "$(x - 3)^2$",
+     "$(x + 3)(x - 11)$"
+    ],
+    "bonne": 0,
+    "expl": "$(x + 4 - 7)(x + 4 + 7)$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 2 ex. 10"
+   },
+   {
+    "q": "$(2x + 1)(x - 3) + (2x + 1)$ factorisé :",
+    "choix": [
+     "$(2x + 1)(x - 2)$",
+     "$(2x + 1)(x - 3)$",
+     "$(2x + 1)^2(x - 3)$",
+     "$(2x + 1)(x - 4)$"
+    ],
+    "bonne": 0,
+    "expl": "$(2x + 1)$ vaut $(2x + 1) \\times 1$ : $(2x + 1)(x - 3 + 1)$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 2 ex. 5"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Somme ou produit",
+    "texte": "Une expression est un {{produit}} si la dernière opération effectuée est une multiplication. Ainsi $3x + 2$ est une {{somme}}.",
+    "expl": "Exemples du programme.",
+    "src": "Cours A7 §1.1"
+   },
+   {
+    "titre": "Pair, impair",
+    "texte": "Si $n$ est un entier, un nombre pair s’écrit {{2n}} et un nombre impair s’écrit {{2n+1|2n + 1}}.",
+    "expl": "Cours.",
+    "src": "Cours A7 §1.2"
+   },
+   {
+    "titre": "Opposé",
+    "texte": "Des parenthèses précédées du signe moins se suppriment en changeant tous les {{signes}} : $-(5 - 4x) = -5 + 4x$. L’opposé d’une somme est la somme des {{opposés}}.",
+    "expl": "$-(a + b) = -a - b$.",
+    "src": "Cours A7 §2.1"
+   },
+   {
+    "titre": "Développer",
+    "texte": "Développer, c’est transformer un produit en {{somme}}. Factoriser, c’est transformer une somme en {{produit}}.",
+    "expl": "Définitions du cours.",
+    "src": "Cours A7 §3 et §4"
+   },
+   {
+    "titre": "Identité remarquable",
+    "texte": "$(a + b)^2 = a^2 + {{2ab}} + b^2$ et $(a - b)(a + b) = a^2 - {{b^2|b²}}$.",
+    "expl": "Les identités remarquables.",
+    "src": "Cours A7 §3.2"
+   },
+   {
+    "titre": "Facteur commun",
+    "texte": "Dans $(9x - 4)(5x + 6) - (9x - 4)(3x + 11)$, le facteur commun est $9x -$ {{4|quatre}} ; il reste $(5x + 6) - (3x + 11) = 2x -$ {{5|cinq}}.",
+    "expl": "$5x - 3x = 2x$ et $6 - 11 = -5$.",
+    "src": "Cours A7 §4.1"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "$-5x - (-5x^2 + x - 1)$ réduit :",
+    "choix": [
+     "$5x^2 - 6x + 1$",
+     "$5x^2 - 4x - 1$",
+     "$-5x^2 - 6x + 1$",
+     "$5x^2 - 6x - 1$"
+    ],
+    "bonne": 0,
+    "expl": "$-5x + 5x^2 - x + 1$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 1 ex. 5"
+   },
+   {
+    "q": "$A = 5(t + 3) + 2(3t + 4) - (5t - 3)$ réduit :",
+    "choix": [
+     "$6t + 26$",
+     "$6t + 20$",
+     "$16t + 26$",
+     "$6t + 23$"
+    ],
+    "bonne": 0,
+    "expl": "$5t + 15 + 6t + 8 - 5t + 3$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 1 ex. 7"
+   },
+   {
+    "q": "$(4x - 1)(3x + 5) - (x - 7)$ réduit :",
+    "choix": [
+     "$12x^2 + 16x + 2$",
+     "$12x^2 + 18x - 12$",
+     "$12x^2 + 16x - 12$",
+     "$12x^2 + 17x + 2$"
+    ],
+    "bonne": 0,
+    "expl": "$12x^2 + 17x - 5 - x + 7$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 1 ex. 7"
+   },
+   {
+    "q": "$C = 9 - (c + 4) - (3 - b) + 21 - (17 - c)$ réduit :",
+    "choix": [
+     "$b + 6$",
+     "$b - 2c + 6$",
+     "$-b + 6$",
+     "$b + 2c + 6$"
+    ],
+    "bonne": 0,
+    "expl": "Les $c$ s’annulent : $9 - 4 - 3 + 21 - 17 = 6$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 1 ex. 8"
+   },
+   {
+    "q": "$5z - (4z + 3)(-2z - 5)$ réduit :",
+    "choix": [
+     "$8z^2 + 31z + 15$",
+     "$-8z^2 - 21z - 15$",
+     "$8z^2 + 21z + 15$",
+     "$8z^2 + 31z - 15$"
+    ],
+    "bonne": 0,
+    "expl": "$(4z + 3)(-2z - 5) = -8z^2 - 26z - 15$, puis on soustrait.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 3 ex. 5"
+   },
+   {
+    "q": "$6(2x - 1)(3 - x)$ développé :",
+    "choix": [
+     "$-12x^2 + 42x - 18$",
+     "$-12x^2 + 7x - 3$",
+     "$12x^2 + 42x - 18$",
+     "$-2x^2 + 7x - 3$"
+    ],
+    "bonne": 0,
+    "expl": "$(2x - 1)(3 - x) = -2x^2 + 7x - 3$, puis $\\times 6$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 3 ex. 5"
+   },
+   {
+    "q": "$H = (2x - 5)^2 - (4x + 1)^2$ développé :",
+    "choix": [
+     "$-12x^2 - 28x + 24$",
+     "$-12x^2 + 24$",
+     "$-12x^2 - 12x + 26$",
+     "$20x^2 - 28x + 24$"
+    ],
+    "bonne": 0,
+    "expl": "$4x^2 - 20x + 25 - 16x^2 - 8x - 1$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 3 ex. 9"
+   },
+   {
+    "q": "Avec $H = (-2x - 6)(6x - 4)$, la valeur de $H$ pour $x = 3$ est :",
+    "choix": [
+     "$-168$",
+     "$168$",
+     "$-24$",
+     "$24$"
+    ],
+    "bonne": 0,
+    "expl": "$(-12) \\times 14 = -168$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 3 ex. 9"
+   },
+   {
+    "q": "$(x - 4)^2 - (2x - 1)^2$ factorisé :",
+    "choix": [
+     "$(-x - 3)(3x - 5)$",
+     "$(-x - 5)(3x - 3)$",
+     "$(x - 3)(3x - 5)$",
+     "$(-x + 3)(3x + 5)$"
+    ],
+    "bonne": 0,
+    "expl": "$[(x - 4) - (2x - 1)][(x - 4) + (2x - 1)]$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 2 ex. 10"
+   },
+   {
+    "q": "$(7x + 8)^2 - (9 - 5x)^2$ factorisé :",
+    "choix": [
+     "$(12x - 1)(2x + 17)$",
+     "$(2x - 1)(12x + 17)$",
+     "$(12x - 1)(2x - 17)$",
+     "$(2x + 17)(12x + 1)$"
+    ],
+    "bonne": 0,
+    "expl": "$[(7x + 8) - (9 - 5x)][(7x + 8) + (9 - 5x)]$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 2 ex. 11"
+   },
+   {
+    "q": "$(x - 1)^2 + (x - 1)(2x + 3)$ factorisé :",
+    "choix": [
+     "$(x - 1)(3x + 2)$",
+     "$(x - 1)(3x + 3)$",
+     "$(x - 1)^2(2x + 3)$",
+     "$(x - 1)(x + 4)$"
+    ],
+    "bonne": 0,
+    "expl": "$(x - 1)[(x - 1) + (2x + 3)]$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 2 ex. 6"
+   },
+   {
+    "q": "$(3t - 5) - (4t + 1)(3t - 5)$ factorisé :",
+    "choix": [
+     "$(3t - 5)(-4t)$",
+     "$(3t - 5)(-4t - 1)$",
+     "$(3t - 5)(4t + 2)$",
+     "$-(3t - 5)(4t + 1)$"
+    ],
+    "bonne": 0,
+    "expl": "$(3t - 5)[1 - (4t + 1)]$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 2 ex. 7 (nombres modifiés)"
+   },
+   {
+    "q": "$235^2 - 234^2$ vaut :",
+    "choix": [
+     "$469$",
+     "$1$",
+     "$1\\,369$",
+     "$4\\,690$"
+    ],
+    "bonne": 0,
+    "expl": "$(235 - 234)(235 + 234) = 469$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 4 ex. 1"
+   },
+   {
+    "q": "Programme : choisir $n$, le mettre au carré, doubler, soustraire $n(n + 1)$. Le résultat est :",
+    "choix": [
+     "$n(n - 1)$",
+     "$n(n + 1)$",
+     "$n^2$",
+     "$2n^2 - 1$"
+    ],
+    "bonne": 0,
+    "expl": "$2n^2 - n^2 - n = n^2 - n$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 4 ex. 3"
+   },
+   {
+    "q": "Programme : soustraire $8$, multiplier par $-4$, ajouter le quadruple du nombre de départ. Le résultat vaut toujours :",
+    "choix": [
+     "$32$",
+     "$-32$",
+     "$0$",
+     "$8$"
+    ],
+    "bonne": 0,
+    "expl": "$-4(x - 8) + 4x = 32$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 3 ex. 1"
+   },
+   {
+    "q": "La somme de cinq entiers consécutifs est toujours :",
+    "choix": [
+     "un multiple de $5$",
+     "un nombre pair",
+     "un multiple de $10$",
+     "un nombre impair"
+    ],
+    "bonne": 0,
+    "expl": "$5n + 10 = 5(n + 2)$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 3 ex. 3"
+   },
+   {
+    "q": "$n(n + 10) - n^2$ est égal à :",
+    "choix": [
+     "$10n$",
+     "$10$",
+     "$2n^2 + 10n$",
+     "$n + 10$"
+    ],
+    "bonne": 0,
+    "expl": "$n^2 + 10n - n^2$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 3 ex. 7"
+   },
+   {
+    "q": "Programme A : $6x + (x - 3)^2$ ; programme B : $x^2 + 13$. Pour un même nombre, les résultats :",
+    "choix": [
+     "diffèrent toujours de $4$",
+     "sont toujours égaux",
+     "sont toujours impairs",
+     "diffèrent de $6x$"
+    ],
+    "bonne": 0,
+    "expl": "$6x + (x - 3)^2 = x^2 + 9$ ; $(x^2 + 13) - (x^2 + 9) = 4$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 4 ex. 7 (nombres modifiés)"
+   },
+   {
+    "q": "ABC rectangle en A, $BC = x + 7$ et $AB = 5$. Alors $AC^2$ vaut :",
+    "choix": [
+     "$x^2 + 14x + 24$",
+     "$x^2 + 24$",
+     "$x^2 + 14x + 74$",
+     "$x^2 - 14x + 24$"
+    ],
+    "bonne": 0,
+    "expl": "$AC^2 = (x + 7)^2 - 25$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 4 ex. 2"
+   },
+   {
+    "q": "$S = (2t - 5) + (2t - 5)(x - 1) - x(t - 5)$ est égal à :",
+    "choix": [
+     "$tx$",
+     "$2tx$",
+     "$tx - 5$",
+     "$0$"
+    ],
+    "bonne": 0,
+    "expl": "Tout se simplifie sauf $tx$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 4 ex. 6"
+   }
+  ]
+ }
+}

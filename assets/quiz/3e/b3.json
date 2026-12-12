@@ -1,0 +1,750 @@
+{
+ "chapitre": 8,
+ "titre": "Fonctions",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "$f(x) = x^2 - 4$. Calcule $f(-5)$.",
+    "type": "saisie",
+    "rep": [
+     "21"
+    ],
+    "mode": "num",
+    "expl": "$(-5)^2 - 4 = 25 - 4 = 21$.",
+    "src": "Cahier Sésamath 3e (2021), B3 exercice corrigé p. 58"
+   },
+   {
+    "q": "$g(x) = 5x - 1$. Quel est l’antécédent de $14$ ?",
+    "type": "saisie",
+    "rep": [
+     "3"
+    ],
+    "mode": "num",
+    "expl": "$5x - 1 = 14$ donne $x = 3$.",
+    "src": "Cahier Sésamath 3e (2021), B3 exercice corrigé p. 58"
+   },
+   {
+    "q": "$h$ associe à un nombre sa moitié. Calcule $h(9)$.",
+    "type": "saisie",
+    "rep": [
+     "4,5",
+     "4.5"
+    ],
+    "mode": "num",
+    "aff": "$4{,}5$",
+    "expl": "$9 \\div 2 = 4{,}5$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 1 ex. 5"
+   },
+   {
+    "q": "$g(x) = 9x$. Calcule l’image de $5{,}2$.",
+    "type": "saisie",
+    "rep": [
+     "46,8",
+     "46.8"
+    ],
+    "mode": "num",
+    "aff": "$46{,}8$",
+    "expl": "$9 \\times 5{,}2 = 46{,}8$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 1 ex. 9"
+   },
+   {
+    "q": "$g(x) = 9x$. Quel est l’antécédent de $27$ ?",
+    "type": "saisie",
+    "rep": [
+     "3"
+    ],
+    "mode": "num",
+    "expl": "$9x = 27$ donne $x = 3$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 1 ex. 9"
+   },
+   {
+    "q": "$f(x) = -3x + 7$. Calcule $f(8)$.",
+    "type": "saisie",
+    "rep": [
+     "-17",
+     "−17"
+    ],
+    "mode": "num",
+    "expl": "$-24 + 7 = -17$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 1 ex. 11"
+   },
+   {
+    "q": "$f(x) = -3x + 7$. Quel nombre a pour image $10$ ?",
+    "type": "saisie",
+    "rep": [
+     "-1",
+     "−1"
+    ],
+    "mode": "num",
+    "expl": "$-3x + 7 = 10$ donne $x = -1$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 1 ex. 11"
+   },
+   {
+    "q": "$f(x) = -2x^2 + 8$. Calcule $f(5)$.",
+    "type": "saisie",
+    "rep": [
+     "-42",
+     "−42"
+    ],
+    "mode": "num",
+    "expl": "$-2 \\times 25 + 8 = -42$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 1 ex. 13"
+   },
+   {
+    "q": "Tableau : $x$ : $-3$ ; $-1$ ; $0$ ; $2$ et $f(x)$ : $7$ ; $-2$ ; $3$ ; $5$. Quelle est l’image de $0$ ?",
+    "type": "saisie",
+    "rep": [
+     "3"
+    ],
+    "mode": "num",
+    "expl": "On lit sous $0$ : $f(0) = 3$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 4 ex. 1"
+   },
+   {
+    "q": "Même tableau. Donne un antécédent de $7$.",
+    "type": "saisie",
+    "rep": [
+     "-3",
+     "−3"
+    ],
+    "mode": "num",
+    "expl": "$7$ est sous $-3$ : $f(-3) = 7$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 4 ex. 1"
+   },
+   {
+    "q": "$f$ est linéaire de coefficient $-5$. Calcule $f(-3)$.",
+    "type": "saisie",
+    "rep": [
+     "15"
+    ],
+    "mode": "num",
+    "expl": "$-5 \\times (-3) = 15$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 2 ex. 2"
+   },
+   {
+    "q": "$f$ est linéaire et $f(7) = -2$. Calcule $f(21)$ sans chercher le coefficient.",
+    "type": "saisie",
+    "rep": [
+     "-6",
+     "−6"
+    ],
+    "mode": "num",
+    "expl": "$21 = 3 \\times 7$, donc $f(21) = 3 \\times (-2) = -6$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 2 ex. 4"
+   },
+   {
+    "q": "$f_1$ est linéaire et $f_1(3) = 18$. Quel est son coefficient ?",
+    "type": "saisie",
+    "rep": [
+     "6"
+    ],
+    "mode": "num",
+    "expl": "$3a = 18$ donne $a = 6$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 2 ex. 14"
+   },
+   {
+    "q": "$f$ est affine, $f(-1) = -5$ et $f(3) = 7$. Quel est son coefficient ?",
+    "type": "saisie",
+    "rep": [
+     "3"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{7 - (-5)}{3 - (-1)} = 3$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 2 ex. 15 (nombres modifiés)"
+   },
+   {
+    "q": "$g(x) = 2x - 5$. Quel est l’antécédent de $0$ ?",
+    "type": "saisie",
+    "rep": [
+     "2,5",
+     "2.5"
+    ],
+    "mode": "num",
+    "aff": "$2{,}5$",
+    "expl": "$2x - 5 = 0$ donne $x = 2{,}5$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 2 ex. 7"
+   },
+   {
+    "q": "Quelle est l’ordonnée à l’origine de la droite de $x \\longmapsto -2x + 5$ ?",
+    "type": "saisie",
+    "rep": [
+     "5"
+    ],
+    "mode": "num",
+    "expl": "$f(0) = 5$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 2 ex. 12"
+   },
+   {
+    "q": "Programme : ajoute $5$, multiplie par $3$, soustrais $6$. Quel nombre choisir pour obtenir $18$ ?",
+    "type": "saisie",
+    "rep": [
+     "3"
+    ],
+    "mode": "num",
+    "expl": "$g(x) = 3x + 9 = 18$ donne $x = 3$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 2"
+   },
+   {
+    "q": "$R(v) = 3{,}06v^2$. Calcule $R(30)$.",
+    "type": "saisie",
+    "rep": [
+     "2754",
+     "2 754"
+    ],
+    "mode": "num",
+    "aff": "$2\\,754$",
+    "expl": "$3{,}06 \\times 900 = 2\\,754$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 6"
+   },
+   {
+    "q": "$f(x) = 1{,}7x - 2$ et $g(x) = 1{,}2x + 0{,}8$. Pour quel $x$ a-t-on $f(x) = g(x)$ ?",
+    "type": "saisie",
+    "rep": [
+     "5,6",
+     "5.6"
+    ],
+    "mode": "num",
+    "aff": "$5{,}6$",
+    "expl": "$0{,}5x = 2{,}8$ donne $x = 5{,}6$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 7 ex. 1"
+   },
+   {
+    "q": "Fonction carré : calcule $f(-3{,}6)$.",
+    "type": "saisie",
+    "rep": [
+     "12,96",
+     "12.96"
+    ],
+    "mode": "num",
+    "aff": "$12{,}96$",
+    "expl": "$(-3{,}6)^2 = 12{,}96$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 1 ex. 7"
+   },
+   {
+    "q": "Tarif C : $8 + 0{,}05x$ euros pour $x$ élèves. Combien paie-t-on pour $300$ élèves (en €) ?",
+    "type": "saisie",
+    "rep": [
+     "23",
+     "23 €"
+    ],
+    "mode": "num",
+    "expl": "$8 + 0{,}05 \\times 300 = 23$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 7 ex. 2"
+   },
+   {
+    "q": "La fonction $x \\longmapsto 5x - 3{,}2x$ est-elle linéaire ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 0,
+    "expl": "$5x - 3{,}2x = 1{,}8x$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 2 ex. 1"
+   },
+   {
+    "q": "La fonction $x \\longmapsto \\dfrac{5}{x}$ est-elle affine ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "expl": "$x$ est au dénominateur : elle ne s’écrit pas $ax + b$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 2 ex. 1"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "$f(4) = 32$ se traduit par :",
+    "choix": [
+     "l’image de $4$ par $f$ est $32$",
+     "l’image de $32$ par $f$ est $4$",
+     "$4$ est l’image de $32$",
+     "$32$ est un antécédent de $4$"
+    ],
+    "bonne": 0,
+    "expl": "Le nombre entre parenthèses a pour image le résultat.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 1 ex. 1"
+   },
+   {
+    "q": "« Un antécédent de $-5$ par $k$ est $-8$ » s’écrit :",
+    "choix": [
+     "$k(-8) = -5$",
+     "$k(-5) = -8$",
+     "$k(-8) = 5$",
+     "$-8 = k$"
+    ],
+    "bonne": 0,
+    "expl": "L’antécédent est entre parenthèses.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 1 ex. 3"
+   },
+   {
+    "q": "Un nombre peut avoir par une fonction :",
+    "choix": [
+     "une seule image",
+     "plusieurs images",
+     "aucune image s’il est négatif",
+     "deux images opposées"
+    ],
+    "bonne": 0,
+    "expl": "Une fonction associe à chaque nombre une unique image.",
+    "src": "Pi 3e B3, cours 1.1"
+   },
+   {
+    "q": "$f(x) = -2x^2 + 8$. Les antécédents de $0$ sont :",
+    "choix": [
+     "$2$ et $-2$",
+     "$4$ et $-4$",
+     "$8$",
+     "$0$"
+    ],
+    "bonne": 0,
+    "expl": "$-2x^2 + 8 = 0$ donne $x^2 = 4$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 1 ex. 13"
+   },
+   {
+    "q": "$h(x) = -\\dfrac{2}{3}x$. L’antécédent de $1$ est :",
+    "choix": [
+     "$-\\dfrac{3}{2}$",
+     "$-\\dfrac{2}{3}$",
+     "$\\dfrac{3}{2}$",
+     "$1$"
+    ],
+    "bonne": 0,
+    "expl": "$-\\dfrac{2}{3}x = 1$ donne $x = -\\dfrac{3}{2}$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 1 ex. 10"
+   },
+   {
+    "q": "Quelle fonction est linéaire ?",
+    "choix": [
+     "$x \\longmapsto 3(1 - x) - 3$",
+     "$x \\longmapsto -3(x - 2)$",
+     "$x \\longmapsto 6x - 1$",
+     "$x \\longmapsto -3x^2$"
+    ],
+    "bonne": 0,
+    "expl": "$3(1 - x) - 3 = -3x$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 2 ex. 1"
+   },
+   {
+    "q": "$k$ est linéaire et $k(4) = 3$. Alors $k(-8)$ vaut :",
+    "choix": [
+     "$-6$",
+     "$-5$",
+     "$6$",
+     "$-1$"
+    ],
+    "bonne": 0,
+    "expl": "$-8 = -2 \\times 4$, donc $k(-8) = -2 \\times 3$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 2 ex. 3"
+   },
+   {
+    "q": "Pour $x \\longmapsto ax + b$, le nombre $b$ est :",
+    "choix": [
+     "l’ordonnée à l’origine",
+     "le coefficient directeur",
+     "l’antécédent de $0$",
+     "l’image de $1$"
+    ],
+    "bonne": 0,
+    "expl": "$f(0) = b$ : la droite coupe l’axe des ordonnées en $(0\\,;b)$.",
+    "src": "Pi 3e B3, cours 2.1"
+   },
+   {
+    "q": "Une droite passe par $(0\\,;1)$ et monte de $2$ quand $x$ augmente de $1$. C’est la droite de :",
+    "choix": [
+     "$x \\longmapsto 2x + 1$",
+     "$x \\longmapsto x + 2$",
+     "$x \\longmapsto 2x$",
+     "$x \\longmapsto -2x + 1$"
+    ],
+    "bonne": 0,
+    "expl": "$b = 1$ et $a = 2$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 2 ex. 11"
+   },
+   {
+    "q": "Les droites de $x \\longmapsto 2x - 3$ et $x \\longmapsto 2x + 5$ sont :",
+    "choix": [
+     "parallèles",
+     "sécantes en l’origine",
+     "confondues",
+     "perpendiculaires"
+    ],
+    "bonne": 0,
+    "expl": "Même coefficient directeur $2$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 2 ex. 12"
+   },
+   {
+    "q": "Le tableau $x$ : $30$ ; $33$ ; $36$ et $y$ : $10$ ; $11$ ; $12$ correspond à :",
+    "choix": [
+     "$x \\longmapsto \\dfrac{1}{3}x$",
+     "$x \\longmapsto 3x$",
+     "$x \\longmapsto x - 20$",
+     "aucune fonction linéaire"
+    ],
+    "bonne": 0,
+    "expl": "$10 \\div 30 = 11 \\div 33 = 12 \\div 36 = \\dfrac{1}{3}$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 2 ex. 13"
+   },
+   {
+    "q": "La fonction « aire d’un disque en fonction du rayon » est :",
+    "choix": [
+     "ni linéaire ni affine",
+     "linéaire",
+     "affine non linéaire",
+     "constante"
+    ],
+    "bonne": 0,
+    "expl": "$\\pi r^2$ : $r$ est au carré.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 5"
+   },
+   {
+    "q": "Pour résoudre graphiquement $f(x) = g(x)$, on cherche :",
+    "choix": [
+     "l’abscisse du point d’intersection des deux courbes",
+     "l’ordonnée à l’origine de $f$",
+     "les points où $f$ coupe l’axe des abscisses",
+     "le coefficient de $g$"
+    ],
+    "bonne": 0,
+    "expl": "C’est la méthode du cours.",
+    "src": "Pi 3e B3, cours 2.3"
+   },
+   {
+    "q": "La courbe de la fonction carré est :",
+    "choix": [
+     "une parabole symétrique par rapport à l’axe des ordonnées",
+     "une droite passant par l’origine",
+     "une droite horizontale",
+     "une parabole sous l’axe des abscisses"
+    ],
+    "bonne": 0,
+    "expl": "$f(-x) = f(x)$ et $x^2 \\geqslant 0$.",
+    "src": "Pi 3e B3, cours 3.1"
+   },
+   {
+    "q": "Par la fonction carré, le nombre $-4$ a :",
+    "choix": [
+     "aucun antécédent",
+     "un antécédent : $-2$",
+     "deux antécédents : $2$ et $-2$",
+     "un antécédent : $16$"
+    ],
+    "bonne": 0,
+    "expl": "Un carré n’est jamais négatif.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 1 ex. 7"
+   },
+   {
+    "q": "$f$ est la fonction carré. $f(-3)$ et $f(3)$ sont :",
+    "choix": [
+     "égaux à $9$",
+     "égaux à $-9$ et $9$",
+     "égaux à $-6$ et $6$",
+     "égaux à $6$"
+    ],
+    "bonne": 0,
+    "expl": "$(-3)^2 = 3^2 = 9$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 1 ex. 7"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Image et antécédent",
+    "texte": "Si $f(2) = 7$, alors $7$ est l’{{image}} de $2$ et $2$ est un {{antécédent}} de $7$ par $f$.",
+    "expl": "L’image se lit sur l’axe des ordonnées.",
+    "src": "Pi 3e B3, cours 1.1"
+   },
+   {
+    "titre": "Lecture graphique",
+    "texte": "Sur la courbe de $f$, le point d’abscisse $x$ a pour {{ordonnée}} $f(x)$.",
+    "expl": "On lit les images sur l’axe des ordonnées.",
+    "src": "Pi 3e B3, cours 1.2"
+   },
+   {
+    "titre": "Fonction affine",
+    "texte": "Pour $f(x) = 3x - 7$, le coefficient directeur est {{3|trois}} et l’ordonnée à l’origine est {{-7|−7}}.",
+    "expl": "$f(x) = ax + b$ avec $a = 3$ et $b = -7$.",
+    "src": "Pi 3e B3, cours 2.1"
+   },
+   {
+    "titre": "Fonction linéaire",
+    "texte": "Une fonction linéaire s’écrit $x \\longmapsto ax$ ; sa représentation est une {{droite}} qui passe par l’{{origine}}.",
+    "expl": "Elle modélise une situation de proportionnalité.",
+    "src": "Pi 3e B3, cours 2.2"
+   },
+   {
+    "titre": "Coefficient",
+    "texte": "$f$ est affine avec $f(2) = 5$ et $f(5) = 11$. Son coefficient est {{2|deux}} et $f(0) =$ {{1|un}}.",
+    "expl": "$a = \\dfrac{11 - 5}{5 - 2} = 2$ ; $b = 5 - 4 = 1$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 2 ex. 17 (nombres modifiés)"
+   },
+   {
+    "titre": "Résolution graphique",
+    "texte": "Pour résoudre $f(x) = g(x)$, on lit l’{{abscisse}} du point d’intersection des deux droites.",
+    "expl": "C’est la méthode du cours.",
+    "src": "Pi 3e B3, cours 2.3"
+   },
+   {
+    "titre": "Fonction carré",
+    "texte": "La fonction carré est $x \\longmapsto x^2$. Les antécédents de $9$ sont $3$ et {{-3|−3}} ; sa courbe s’appelle une {{parabole}}.",
+    "expl": "$(-3)^2 = 9$.",
+    "src": "Pi 3e B3, cours 3.1"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "On sait que $k(1) = k(-3) = k(40) = 7$. Alors :",
+    "choix": [
+     "$7$ a au moins trois antécédents par $k$",
+     "$7$ a trois images par $k$",
+     "$k(7) = 1$",
+     "$1$ est l’image de $7$"
+    ],
+    "bonne": 0,
+    "expl": "$1$, $-3$ et $40$ ont la même image $7$ : ce sont des antécédents de $7$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 4 ex. 4 (nombres modifiés)"
+   },
+   {
+    "q": "$f(x) = \\dfrac{x + 2}{x - 1}$. Un antécédent de $3$ est :",
+    "choix": [
+     "$2{,}5$",
+     "$3$",
+     "$-2$",
+     "$5$"
+    ],
+    "bonne": 0,
+    "expl": "$f(2{,}5) = \\dfrac{4{,}5}{1{,}5} = 3$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 1 ex. 8 (nombre modifié)"
+   },
+   {
+    "q": "$h(x) = (3x - 2)^2 - 16$. Le nombre $-25$ :",
+    "choix": [
+     "n’a pas d’antécédent",
+     "a un antécédent",
+     "a deux antécédents",
+     "est l’image de $0$"
+    ],
+    "bonne": 0,
+    "expl": "Il faudrait $(3x - 2)^2 = -9$ : impossible.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 1 ex. 12"
+   },
+   {
+    "q": "$h(x) = (3x - 2)^2 - 16$. L’image de $-1$ est :",
+    "choix": [
+     "$9$",
+     "$-7$",
+     "$-15$",
+     "$25$"
+    ],
+    "bonne": 0,
+    "expl": "$(-5)^2 - 16 = 9$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 1 ex. 12"
+   },
+   {
+    "q": "$g$ est linéaire, $g(4) = 10$ et $g(6) = 15$. Alors $g(14)$ vaut :",
+    "choix": [
+     "$35$",
+     "$24$",
+     "$30$",
+     "$45$"
+    ],
+    "bonne": 0,
+    "expl": "Coefficient $2{,}5$ : $2{,}5 \\times 14 = 35$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 2 ex. 5 (nombres modifiés)"
+   },
+   {
+    "q": "$f$ est affine, $f(0) = 3$ et $f(2) = -7$. Alors $f(x) =$",
+    "choix": [
+     "$-5x + 3$",
+     "$5x + 3$",
+     "$-2x + 3$",
+     "$-5x - 7$"
+    ],
+    "bonne": 0,
+    "expl": "$a = \\dfrac{-7 - 3}{2} = -5$ et $b = 3$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 2 ex. 16 (nombres modifiés)"
+   },
+   {
+    "q": "$f_2$ est affine, $f_2(1) = 4$ et $f_2(-2) = 7$. Alors $f_2(x) =$",
+    "choix": [
+     "$-x + 5$",
+     "$x + 3$",
+     "$-x + 3$",
+     "$-3x + 7$"
+    ],
+    "bonne": 0,
+    "expl": "$a = \\dfrac{4 - 7}{1 + 2} = -1$ ; $b = 5$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 2 ex. 17 (nombres modifiés)"
+   },
+   {
+    "q": "Pour $h(x) = 4x - 1$, le quotient $\\dfrac{h(6) - h(-2)}{6 - (-2)}$ vaut :",
+    "choix": [
+     "$4$",
+     "$-1$",
+     "$8$",
+     "$32$"
+    ],
+    "bonne": 0,
+    "expl": "C’est toujours le coefficient directeur.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 2 ex. 8 (nombres modifiés)"
+   },
+   {
+    "q": "Trapèze AMCB : $\\text{AB} = 16$, $\\text{AD} = 6$, $\\text{MC} = x$. L’aire vaut :",
+    "choix": [
+     "$3x + 48$",
+     "$6x + 16$",
+     "$16x$",
+     "$3x + 96$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{(x + 16) \\times 6}{2} = 3x + 48$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 1"
+   },
+   {
+    "q": "$R(v) = 3{,}06v^2$. L’antécédent positif de $51\\,714$ est :",
+    "choix": [
+     "$130$",
+     "$16\\,900$",
+     "$169$",
+     "$1\\,300$"
+    ],
+    "bonne": 0,
+    "expl": "$51\\,714 \\div 3{,}06 = 16\\,900 = 130^2$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 6"
+   },
+   {
+    "q": "Tarif A : $19$ € ; tarif C : $8 + 0{,}05x$ €. Le tarif A devient plus intéressant à partir de :",
+    "choix": [
+     "$221$ élèves",
+     "$220$ élèves",
+     "$200$ élèves",
+     "$380$ élèves"
+    ],
+    "bonne": 0,
+    "expl": "$8 + 0{,}05x > 19$ pour $x > 220$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 7 ex. 2"
+   },
+   {
+    "q": "Pour $209$ élèves (tarifs A : $19$ € ; B : $0{,}10x$ € ; C : $8 + 0{,}05x$ €), le moins cher est :",
+    "choix": [
+     "le tarif C",
+     "le tarif A",
+     "le tarif B",
+     "les trois sont égaux"
+    ],
+    "bonne": 0,
+    "expl": "A : $19$ ; B : $20{,}90$ ; C : $18{,}45$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 7 ex. 2"
+   },
+   {
+    "q": "$f(x) = 1{,}7x - 2$ et $g(x) = 1{,}2x + 0{,}8$. On a $f(x) < g(x)$ pour :",
+    "choix": [
+     "$x < 5{,}6$",
+     "$x > 5{,}6$",
+     "$x < 7{,}52$",
+     "tout $x$"
+    ],
+    "bonne": 0,
+    "expl": "$1{,}7x - 2 < 1{,}2x + 0{,}8$ équivaut à $0{,}5x < 2{,}8$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 7 ex. 1"
+   },
+   {
+    "q": "Deux aires valent $2x$ et $12 - 3x$. Elles sont égales pour :",
+    "choix": [
+     "$x = 2{,}4$",
+     "$x = 3$",
+     "$x = 4$",
+     "$x = 12$"
+    ],
+    "bonne": 0,
+    "expl": "$5x = 12$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 7 ex. 3 (nombres modifiés)"
+   },
+   {
+    "q": "Quelle droite passe par l’origine ?",
+    "choix": [
+     "celle de $x \\longmapsto -1{,}5x$",
+     "celle de $x \\longmapsto 2x + 1$",
+     "celle de $x \\longmapsto 5$",
+     "celle de $x \\longmapsto -x + 5$"
+    ],
+    "bonne": 0,
+    "expl": "Seules les fonctions linéaires donnent une droite passant par l’origine.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 6 ex. 3"
+   },
+   {
+    "q": "Sur la courbe de $g(x) = (x + 1)(x - 3)$, les points d’ordonnée $-3$ ont pour abscisses :",
+    "choix": [
+     "$0$ et $2$",
+     "$-1$ et $3$",
+     "$1$",
+     "$-3$"
+    ],
+    "bonne": 0,
+    "expl": "$g(0) = g(2) = -3$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 5 ex. 5"
+   },
+   {
+    "q": "$f(x) = x^2$. Les antécédents de $5$ sont :",
+    "choix": [
+     "$\\sqrt{5}$ et $-\\sqrt{5}$",
+     "$25$",
+     "$2{,}5$ et $-2{,}5$",
+     "$\\sqrt{5}$ seulement"
+    ],
+    "bonne": 0,
+    "expl": "Deux nombres opposés ont le même carré.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 1 ex. 7"
+   },
+   {
+    "q": "Les points $(0\\,;0)$, $(1\\,;1)$, $(2\\,;4)$ de la courbe de la fonction carré sont :",
+    "choix": [
+     "non alignés",
+     "alignés",
+     "sur une droite passant par l’origine",
+     "sur l’axe des abscisses"
+    ],
+    "bonne": 0,
+    "expl": "De $0$ à $1$, $y$ augmente de $1$ ; de $1$ à $2$, de $3$.",
+    "src": "Pi 3e B3, cours 3.1"
+   },
+   {
+    "q": "$f$ et $g$ ont $f(0) = -1$, $f(4) = 7$, $g(0) = 2$, $g(4) = 4$. Les droites se coupent au point :",
+    "choix": [
+     "$(2\\,;3)$",
+     "$(3\\,;2)$",
+     "$(4\\,;7)$",
+     "$(0\\,;2)$"
+    ],
+    "bonne": 0,
+    "expl": "$2x - 1 = 0{,}5x + 2$ donne $x = 2$, $y = 3$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 7 ex. 1 (nombres modifiés)"
+   },
+   {
+    "q": "Quelle fonction a un coefficient directeur négatif ?",
+    "choix": [
+     "$x \\longmapsto 5 - 2x$",
+     "$x \\longmapsto 4{,}5x$",
+     "$x \\longmapsto 4x - 3$",
+     "$x \\longmapsto -4$"
+    ],
+    "bonne": 0,
+    "expl": "$5 - 2x = -2x + 5$ : $a = -2$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 2 ex. 6"
+   }
+  ]
+ }
+}

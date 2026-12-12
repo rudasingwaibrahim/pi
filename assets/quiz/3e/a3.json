@@ -1,0 +1,772 @@
+{
+ "chapitre": 1,
+ "titre": "Nombres rationnels",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Calcule $\\dfrac{4}{9} + \\dfrac{3}{9}$.",
+    "type": "saisie",
+    "rep": [
+     "7/9"
+    ],
+    "aff": "$\\dfrac{7}{9}$",
+    "expl": "Même dénominateur : on additionne les numérateurs.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 3 ex. 1"
+   },
+   {
+    "q": "Calcule $\\dfrac{15}{8} - \\dfrac{7}{8}$.",
+    "type": "saisie",
+    "rep": [
+     "1"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{8}{8} = 1$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 3 ex. 1"
+   },
+   {
+    "q": "Calcule $-\\dfrac{9}{5} + \\dfrac{7}{5}$.",
+    "type": "saisie",
+    "rep": [
+     "-2/5",
+     "-0,4",
+     "-0.4"
+    ],
+    "mode": "num",
+    "aff": "$-\\dfrac{2}{5}$",
+    "expl": "$\\dfrac{-9 + 7}{5} = -\\dfrac{2}{5}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 3 ex. 3"
+   },
+   {
+    "q": "Calcule $-\\dfrac{2}{7} + \\dfrac{3}{14}$.",
+    "type": "saisie",
+    "rep": [
+     "-1/14"
+    ],
+    "aff": "$-\\dfrac{1}{14}$",
+    "expl": "$-\\dfrac{4}{14} + \\dfrac{3}{14} = -\\dfrac{1}{14}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 3 ex. 3"
+   },
+   {
+    "q": "Calcule $\\dfrac{7}{35} + \\dfrac{8}{15}$ (forme irréductible).",
+    "type": "saisie",
+    "rep": [
+     "11/15"
+    ],
+    "aff": "$\\dfrac{11}{15}$",
+    "expl": "$\\dfrac{7}{35} = \\dfrac{1}{5} = \\dfrac{3}{15}$, puis $\\dfrac{3}{15} + \\dfrac{8}{15} = \\dfrac{11}{15}$.",
+    "src": "Cahier Sésamath 3e (2021), A3 série 1 ex. 2"
+   },
+   {
+    "q": "Calcule $\\dfrac{1}{3} \\times \\dfrac{-4}{5}$.",
+    "type": "saisie",
+    "rep": [
+     "-4/15"
+    ],
+    "aff": "$-\\dfrac{4}{15}$",
+    "expl": "On multiplie les numérateurs entre eux et les dénominateurs entre eux.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 4 ex. 3"
+   },
+   {
+    "q": "Calcule $\\dfrac{-10}{3} \\times \\dfrac{-5}{7}$.",
+    "type": "saisie",
+    "rep": [
+     "50/21"
+    ],
+    "aff": "$\\dfrac{50}{21}$",
+    "expl": "Deux facteurs négatifs : le produit est positif ; $\\dfrac{10 \\times 5}{3 \\times 7} = \\dfrac{50}{21}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 4 ex. 3"
+   },
+   {
+    "q": "Rends irréductible $\\dfrac{2 \\times 15}{3 \\times 20}$.",
+    "type": "saisie",
+    "rep": [
+     "1/2"
+    ],
+    "aff": "$\\dfrac{1}{2}$",
+    "expl": "$\\dfrac{2 \\times 3 \\times 5}{3 \\times 2 \\times 2 \\times 5} = \\dfrac{1}{2}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 4 ex. 4"
+   },
+   {
+    "q": "Rends irréductible $\\dfrac{9 \\times 8}{4 \\times 15}$.",
+    "type": "saisie",
+    "rep": [
+     "6/5"
+    ],
+    "aff": "$\\dfrac{6}{5}$",
+    "expl": "$\\dfrac{3 \\times 3 \\times 4 \\times 2}{4 \\times 3 \\times 5} = \\dfrac{6}{5}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 4 ex. 4"
+   },
+   {
+    "q": "Calcule $12 \\times \\dfrac{11}{12}$.",
+    "type": "saisie",
+    "rep": [
+     "11"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{12 \\times 11}{12} = 11$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 4 ex. 4"
+   },
+   {
+    "q": "Donne l’inverse de $5$ sous forme décimale.",
+    "type": "saisie",
+    "rep": [
+     "0,2",
+     "0.2",
+     "1/5"
+    ],
+    "mode": "num",
+    "aff": "$0{,}2$",
+    "expl": "$5 \\times 0{,}2 = 1$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 5 ex. 1"
+   },
+   {
+    "q": "Donne l’inverse de $0{,}4$.",
+    "type": "saisie",
+    "rep": [
+     "2,5",
+     "2.5",
+     "5/2"
+    ],
+    "mode": "num",
+    "aff": "$2{,}5$",
+    "expl": "$0{,}4 \\times 2{,}5 = 1$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 5 ex. 1"
+   },
+   {
+    "q": "Donne l’inverse de $\\dfrac{-5}{3}$.",
+    "type": "saisie",
+    "rep": [
+     "-3/5",
+     "-0,6",
+     "-0.6"
+    ],
+    "mode": "num",
+    "aff": "$-\\dfrac{3}{5}$",
+    "expl": "$\\dfrac{-5}{3} \\times \\dfrac{-3}{5} = 1$ : l’inverse garde le signe.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 5 ex. 2"
+   },
+   {
+    "q": "Donne l’inverse de $\\dfrac{1}{-17}$.",
+    "type": "saisie",
+    "rep": [
+     "-17"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{1}{-17} \\times (-17) = 1$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 5 ex. 2"
+   },
+   {
+    "q": "Donne l’opposé de $\\dfrac{1}{3}$.",
+    "type": "saisie",
+    "rep": [
+     "-1/3"
+    ],
+    "mode": "num",
+    "aff": "$-\\dfrac{1}{3}$",
+    "expl": "L’opposé change le signe : $-\\dfrac{1}{3}$ (l’inverse serait $3$).",
+    "src": "Cahier Sésamath 4e (2021), A3 série 5 ex. 5"
+   },
+   {
+    "q": "Calcule $5 \\div 3$ sous forme de fraction.",
+    "type": "saisie",
+    "rep": [
+     "5/3"
+    ],
+    "aff": "$\\dfrac{5}{3}$",
+    "expl": "Le quotient de $5$ par $3$ s’écrit $\\dfrac{5}{3}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 5 ex. 7"
+   },
+   {
+    "q": "Calcule $\\dfrac{3}{4} \\div 4$.",
+    "type": "saisie",
+    "rep": [
+     "3/16"
+    ],
+    "aff": "$\\dfrac{3}{16}$",
+    "expl": "Diviser par $4$, c’est multiplier par $\\dfrac{1}{4}$ : $\\dfrac{3}{16}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 5 ex. 7"
+   },
+   {
+    "q": "Calcule $\\dfrac{1}{4} \\div \\dfrac{1}{3}$.",
+    "type": "saisie",
+    "rep": [
+     "3/4",
+     "0,75",
+     "0.75"
+    ],
+    "mode": "num",
+    "aff": "$\\dfrac{3}{4}$",
+    "expl": "$\\dfrac{1}{4} \\times 3 = \\dfrac{3}{4}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 5 ex. 9"
+   },
+   {
+    "q": "Calcule $\\dfrac{5}{3} \\div \\dfrac{7}{2}$.",
+    "type": "saisie",
+    "rep": [
+     "10/21"
+    ],
+    "aff": "$\\dfrac{10}{21}$",
+    "expl": "$\\dfrac{5}{3} \\times \\dfrac{2}{7} = \\dfrac{10}{21}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 5 ex. 9"
+   },
+   {
+    "q": "Calcule $\\dfrac{18}{4} \\div \\dfrac{6}{8}$.",
+    "type": "saisie",
+    "rep": [
+     "6"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{18}{4} \\times \\dfrac{8}{6} = \\dfrac{144}{24} = 6$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 5 ex. 10"
+   },
+   {
+    "q": "Combien valent les $\\dfrac{3}{4}$ de $240$ ?",
+    "type": "saisie",
+    "rep": [
+     "180"
+    ],
+    "mode": "num",
+    "expl": "$240 \\div 4 \\times 3 = 180$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 6 ex. 5 (nombres modifiés)"
+   },
+   {
+    "q": "Le nombre $\\dfrac{-6}{-31}$ est-il positif ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 0,
+    "expl": "Deux signes moins : le quotient est positif.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 1 ex. 1"
+   },
+   {
+    "q": "Le produit $\\dfrac{-2}{3} \\times \\dfrac{3}{-4} \\times \\dfrac{-1}{3}$ est-il positif ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "expl": "Trois signes moins : le produit est négatif.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 4 ex. 1"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Quelle fraction est irréductible ?",
+    "choix": [
+     "$\\dfrac{21}{10}$",
+     "$\\dfrac{15}{35}$",
+     "$\\dfrac{52}{39}$",
+     "$\\dfrac{40}{72}$"
+    ],
+    "bonne": 0,
+    "expl": "$21 = 3 \\times 7$ et $10 = 2 \\times 5$ n’ont pas de diviseur commun autre que $1$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 4 ex. 4"
+   },
+   {
+    "q": "Forme irréductible de $\\dfrac{15 \\times 9}{6 \\times 25}$ :",
+    "choix": [
+     "$\\dfrac{9}{10}$",
+     "$\\dfrac{27}{50}$",
+     "$\\dfrac{3}{5}$",
+     "$\\dfrac{9}{25}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{3 \\times 5 \\times 9}{2 \\times 3 \\times 5 \\times 5} = \\dfrac{9}{10}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 4 ex. 4"
+   },
+   {
+    "q": "$\\dfrac{5}{-9}$ est égal à :",
+    "choix": [
+     "$-\\dfrac{5}{9}$",
+     "$\\dfrac{5}{9}$",
+     "$\\dfrac{-5}{-9}$",
+     "$\\dfrac{9}{5}$"
+    ],
+    "bonne": 0,
+    "expl": "Un quotient de deux nombres de signes contraires est négatif.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 1 ex. 2"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{7}{3} + \\dfrac{6}{12}$ ?",
+    "choix": [
+     "$\\dfrac{17}{6}$",
+     "$\\dfrac{13}{15}$",
+     "$\\dfrac{13}{12}$",
+     "$\\dfrac{42}{36}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{28}{12} + \\dfrac{6}{12} = \\dfrac{34}{12} = \\dfrac{17}{6}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 3 exercice corrigé"
+   },
+   {
+    "q": "Combien vaut $-\\dfrac{13}{8} + \\dfrac{7}{16}$ ?",
+    "choix": [
+     "$-\\dfrac{19}{16}$",
+     "$-\\dfrac{6}{8}$",
+     "$-\\dfrac{6}{24}$",
+     "$\\dfrac{19}{16}$"
+    ],
+    "bonne": 0,
+    "expl": "$-\\dfrac{26}{16} + \\dfrac{7}{16} = -\\dfrac{19}{16}$.",
+    "src": "Cahier Sésamath 3e (2021), A3 série 1 ex. 2"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{11}{26} - \\dfrac{5}{39}$ ?",
+    "choix": [
+     "$\\dfrac{23}{78}$",
+     "$\\dfrac{6}{13}$",
+     "$\\dfrac{6}{65}$",
+     "$\\dfrac{16}{78}$"
+    ],
+    "bonne": 0,
+    "expl": "$78$ est un multiple de $26$ et de $39$ : $\\dfrac{33}{78} - \\dfrac{10}{78}$.",
+    "src": "Cahier Sésamath 3e (2021), A3 série 1 ex. 2"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{44}{105} \\times \\dfrac{42}{66}$ ?",
+    "choix": [
+     "$\\dfrac{4}{15}$",
+     "$\\dfrac{86}{171}$",
+     "$\\dfrac{2}{5}$",
+     "$\\dfrac{8}{15}$"
+    ],
+    "bonne": 0,
+    "expl": "On simplifie avant de calculer : $\\dfrac{4 \\times 11 \\times 6 \\times 7}{3 \\times 5 \\times 7 \\times 6 \\times 11} = \\dfrac{4}{15}$.",
+    "src": "Cahier Sésamath 3e (2021), A3 série 1 ex. 3"
+   },
+   {
+    "q": "Combien vaut $-\\dfrac{35}{33} \\times \\dfrac{-39}{-80}$ ?",
+    "choix": [
+     "$-\\dfrac{91}{176}$",
+     "$\\dfrac{91}{176}$",
+     "$-\\dfrac{74}{113}$",
+     "$-\\dfrac{7}{16}$"
+    ],
+    "bonne": 0,
+    "expl": "Le produit est négatif, et on simplifie par $3$ et par $5$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 4 exercice corrigé"
+   },
+   {
+    "q": "Quel est l’inverse de $-\\dfrac{5}{4}$ ?",
+    "choix": [
+     "$-\\dfrac{4}{5}$",
+     "$\\dfrac{4}{5}$",
+     "$\\dfrac{5}{4}$",
+     "$-\\dfrac{5}{4}$"
+    ],
+    "bonne": 0,
+    "expl": "$-\\dfrac{5}{4} \\times \\left(-\\dfrac{4}{5}\\right) = 1$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 5 ex. 2"
+   },
+   {
+    "q": "Quel nombre n’a pas d’inverse ?",
+    "choix": [
+     "$0$",
+     "$1$",
+     "$-1$",
+     "$0{,}01$"
+    ],
+    "bonne": 0,
+    "expl": "Aucun nombre multiplié par $0$ ne donne $1$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 5 ex. 5"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{-8}{7} \\div \\dfrac{5}{-3}$ ?",
+    "choix": [
+     "$\\dfrac{24}{35}$",
+     "$-\\dfrac{24}{35}$",
+     "$\\dfrac{40}{21}$",
+     "$-\\dfrac{40}{21}$"
+    ],
+    "bonne": 0,
+    "expl": "Le quotient est positif : $\\dfrac{8}{7} \\times \\dfrac{3}{5} = \\dfrac{24}{35}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 5 exercice corrigé"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{5}{7} \\div \\dfrac{15}{2}$ ?",
+    "choix": [
+     "$\\dfrac{2}{21}$",
+     "$\\dfrac{75}{14}$",
+     "$\\dfrac{1}{3}$",
+     "$\\dfrac{2}{15}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{5}{7} \\times \\dfrac{2}{15} = \\dfrac{10}{105} = \\dfrac{2}{21}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 5 ex. 10"
+   },
+   {
+    "q": "Combien vaut $\\left(\\dfrac{1}{2} - \\dfrac{3}{4}\\right) \\times \\dfrac{16}{9}$ ?",
+    "choix": [
+     "$-\\dfrac{4}{9}$",
+     "$-\\dfrac{5}{6}$",
+     "$\\dfrac{4}{9}$",
+     "$-\\dfrac{1}{4}$"
+    ],
+    "bonne": 0,
+    "expl": "$-\\dfrac{1}{4} \\times \\dfrac{16}{9} = -\\dfrac{4}{9}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 6 ex. 2"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{1}{2} - \\dfrac{3}{4} \\times \\dfrac{16}{9}$ ?",
+    "choix": [
+     "$-\\dfrac{5}{6}$",
+     "$-\\dfrac{4}{9}$",
+     "$\\dfrac{5}{6}$",
+     "$-\\dfrac{1}{3}$"
+    ],
+    "bonne": 0,
+    "expl": "La multiplication d’abord : $\\dfrac{1}{2} - \\dfrac{4}{3} = -\\dfrac{5}{6}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 6 ex. 2"
+   },
+   {
+    "q": "Combien vaut $2 - 7 \\div 4$ ?",
+    "choix": [
+     "$\\dfrac{1}{4}$",
+     "$-\\dfrac{5}{4}$",
+     "$\\dfrac{13}{4}$",
+     "$-\\dfrac{7}{2}$"
+    ],
+    "bonne": 0,
+    "expl": "La division est prioritaire : $2 - \\dfrac{7}{4} = \\dfrac{1}{4}$.",
+    "src": "Cahier Sésamath 3e (2021), A3 série 1 ex. 1"
+   },
+   {
+    "q": "Compare $\\dfrac{3}{10}$ et $\\dfrac{7}{15}$.",
+    "choix": [
+     "$\\dfrac{3}{10} < \\dfrac{7}{15}$",
+     "$\\dfrac{3}{10} > \\dfrac{7}{15}$",
+     "$\\dfrac{3}{10} = \\dfrac{7}{15}$",
+     "on ne peut pas comparer"
+    ],
+    "bonne": 0,
+    "expl": "Avec le dénominateur commun $30$ : $\\dfrac{9}{30} < \\dfrac{14}{30}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 2 ex. 2"
+   },
+   {
+    "q": "Compare $\\dfrac{-11}{16}$ et $\\dfrac{-17}{24}$.",
+    "choix": [
+     "$\\dfrac{-11}{16} > \\dfrac{-17}{24}$",
+     "$\\dfrac{-11}{16} < \\dfrac{-17}{24}$",
+     "$\\dfrac{-11}{16} = \\dfrac{-17}{24}$",
+     "on ne peut pas comparer"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{-33}{48} > \\dfrac{-34}{48}$ car $-33 > -34$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 2 ex. 4"
+   },
+   {
+    "q": "Les points d’abscisses $\\dfrac{1}{4}$ ; $\\dfrac{1}{3}$ et $\\dfrac{5}{12}$ sont-ils régulièrement espacés ?",
+    "choix": [
+     "Oui, de $\\dfrac{1}{12}$",
+     "Non",
+     "Oui, de $\\dfrac{1}{4}$",
+     "Oui, de $\\dfrac{1}{3}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{3}{12}$ ; $\\dfrac{4}{12}$ ; $\\dfrac{5}{12}$ : l’écart est $\\dfrac{1}{12}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 6 ex. 7"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Fraction irréductible",
+    "texte": "Une fraction est {{irréductible|irreductible}} quand son numérateur et son dénominateur n’ont pas d’autre diviseur commun que {{1|un}}.",
+    "expl": "On ne peut alors plus la simplifier.",
+    "src": "Cours A3 §1.1"
+   },
+   {
+    "titre": "Simplifier",
+    "texte": "Pour rendre $\\dfrac{3 \\times 7}{5 \\times 14}$ irréductible, on écrit $14 = 7 \\times 2$ ; on obtient une fraction de numérateur $3$ et de dénominateur {{10|dix}}.",
+    "expl": "$\\dfrac{3 \\times 7}{5 \\times 7 \\times 2} = \\dfrac{3}{10}$.",
+    "src": "Cours A3 §1.1 (Cahier Sésamath 4e, A3 série 4 ex. 4)"
+   },
+   {
+    "titre": "Signe d’un quotient",
+    "texte": "Un quotient de deux nombres de signes contraires est {{négatif|negatif}} ; un quotient de deux nombres de même signe est {{positif}}.",
+    "expl": "Comme pour la multiplication.",
+    "src": "Cours A3 §1.2"
+   },
+   {
+    "titre": "Additionner",
+    "texte": "Pour additionner deux fractions, on les écrit avec un même {{dénominateur|denominateur}}, puis on additionne les {{numérateurs|numerateurs}}.",
+    "expl": "On n’additionne jamais les dénominateurs.",
+    "src": "Cours A3 §2.1"
+   },
+   {
+    "titre": "Multiplier",
+    "texte": "Pour multiplier deux fractions, on multiplie les numérateurs entre eux et les {{dénominateurs|denominateurs}} entre eux : $\\dfrac{2}{3} \\times \\dfrac{5}{7}$ a pour dénominateur {{21|vingt et un}}.",
+    "expl": "$3 \\times 7 = 21$ et $2 \\times 5 = 10$.",
+    "src": "Cours A3 §3.1"
+   },
+   {
+    "titre": "Inverse",
+    "texte": "Deux nombres sont inverses l’un de l’autre quand leur {{produit}} est égal à $1$. L’inverse de $8$ est {{0,125|0.125|1/8}}.",
+    "expl": "$8 \\times 0{,}125 = 1$.",
+    "src": "Cours A3 §4.1"
+   },
+   {
+    "titre": "Diviser",
+    "texte": "Diviser par un nombre non nul, c’est multiplier par son {{inverse}}. Ainsi $\\dfrac{1}{4} \\div \\dfrac{1}{3}$ est égal à $\\dfrac{1}{4} \\times$ {{3|trois}}.",
+    "expl": "L’inverse de $\\dfrac{1}{3}$ est $3$.",
+    "src": "Cours A3 §4.2"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Combien vaut $-1 + \\dfrac{13}{-30} - \\dfrac{-11}{12}$ ?",
+    "choix": [
+     "$-\\dfrac{31}{60}$",
+     "$\\dfrac{31}{60}$",
+     "$-\\dfrac{29}{60}$",
+     "$-\\dfrac{1}{60}$"
+    ],
+    "bonne": 0,
+    "expl": "$-\\dfrac{60}{60} - \\dfrac{26}{60} + \\dfrac{55}{60} = -\\dfrac{31}{60}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 3 exercice corrigé"
+   },
+   {
+    "q": "Combien vaut $-5 + \\dfrac{6}{-5}$ ?",
+    "choix": [
+     "$-\\dfrac{31}{5}$",
+     "$-\\dfrac{19}{5}$",
+     "$\\dfrac{1}{5}$",
+     "$-\\dfrac{1}{5}$"
+    ],
+    "bonne": 0,
+    "expl": "$-\\dfrac{25}{5} - \\dfrac{6}{5} = -\\dfrac{31}{5}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 3 ex. 3"
+   },
+   {
+    "q": "Combien vaut $-\\dfrac{5}{21} - \\dfrac{7}{3}$ ?",
+    "choix": [
+     "$-\\dfrac{18}{7}$",
+     "$-\\dfrac{12}{21}$",
+     "$-\\dfrac{2}{3}$",
+     "$\\dfrac{44}{21}$"
+    ],
+    "bonne": 0,
+    "expl": "$-\\dfrac{5}{21} - \\dfrac{49}{21} = -\\dfrac{54}{21} = -\\dfrac{18}{7}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 3 ex. 3"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{40}{48} + \\dfrac{105}{27} \\times \\dfrac{90}{56}$ ?",
+    "choix": [
+     "$\\dfrac{85}{12}$",
+     "$\\dfrac{25}{4}$",
+     "$\\dfrac{65}{12}$",
+     "$\\dfrac{13}{2}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{5}{6} + \\dfrac{25}{4} = \\dfrac{10}{12} + \\dfrac{75}{12} = \\dfrac{85}{12}$.",
+    "src": "Cahier Sésamath 3e (2021), A3 série 1 ex. 4"
+   },
+   {
+    "q": "Combien vaut $\\left(-\\dfrac{12}{14} + \\dfrac{20}{35}\\right) \\times \\dfrac{98}{25}$ ?",
+    "choix": [
+     "$-\\dfrac{28}{25}$",
+     "$\\dfrac{28}{25}$",
+     "$-\\dfrac{14}{25}$",
+     "$-\\dfrac{2}{7}$"
+    ],
+    "bonne": 0,
+    "expl": "$-\\dfrac{2}{7} \\times \\dfrac{98}{25} = -\\dfrac{28}{25}$.",
+    "src": "Cahier Sésamath 3e (2021), A3 série 1 ex. 5"
+   },
+   {
+    "q": "Combien vaut $-\\dfrac{14}{15} + \\dfrac{10}{15} \\times \\dfrac{7}{20}$ ?",
+    "choix": [
+     "$-\\dfrac{7}{10}$",
+     "$-\\dfrac{14}{75}$",
+     "$-\\dfrac{4}{15}$",
+     "$\\dfrac{7}{10}$"
+    ],
+    "bonne": 0,
+    "expl": "$-\\dfrac{28}{30} + \\dfrac{7}{30} = -\\dfrac{21}{30} = -\\dfrac{7}{10}$.",
+    "src": "Cahier Sésamath 3e (2021), A3 série 1 ex. 6"
+   },
+   {
+    "q": "Combien vaut $\\left(\\dfrac{1}{8} - \\dfrac{7}{12}\\right) \\div \\left(\\dfrac{7}{6} + \\dfrac{7}{16}\\right)$ ?",
+    "choix": [
+     "$-\\dfrac{2}{7}$",
+     "$\\dfrac{2}{7}$",
+     "$-\\dfrac{11}{77}$",
+     "$-\\dfrac{7}{2}$"
+    ],
+    "bonne": 0,
+    "expl": "$-\\dfrac{11}{24} \\times \\dfrac{48}{77} = -\\dfrac{2}{7}$.",
+    "src": "Cahier Sésamath 3e (2021), A3 série 1 ex. 7"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{\\frac{1}{8} + \\frac{7}{12}}{\\frac{5}{6} - \\frac{4}{15}}$ ?",
+    "choix": [
+     "$\\dfrac{5}{4}$",
+     "$\\dfrac{4}{5}$",
+     "$\\dfrac{17}{24}$",
+     "$\\dfrac{17}{30}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{17}{24} \\div \\dfrac{17}{30} = \\dfrac{30}{24} = \\dfrac{5}{4}$.",
+    "src": "Cahier Sésamath 3e (2021), A3 série 1 ex. 7"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{3}{2} \\times \\dfrac{11}{2} \\div \\dfrac{15}{2}$ ?",
+    "choix": [
+     "$\\dfrac{11}{10}$",
+     "$\\dfrac{33}{15}$",
+     "$5$",
+     "$\\dfrac{99}{8}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{33}{4} \\times \\dfrac{2}{15} = \\dfrac{66}{60} = \\dfrac{11}{10}$.",
+    "src": "Cahier Sésamath 3e (2021), A3 série 1 ex. 1"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{3 - \\frac{5}{2}}{\\frac{2}{7} - \\frac{7}{2}}$ ?",
+    "choix": [
+     "$-\\dfrac{7}{45}$",
+     "$1$",
+     "$-\\dfrac{45}{28}$",
+     "$\\dfrac{7}{45}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{1}{2} \\div \\left(-\\dfrac{45}{14}\\right) = -\\dfrac{7}{45}$.",
+    "src": "Cahier Sésamath 3e (2021), A3 série 1 ex. 1"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{-6}{-9} \\times \\dfrac{-14}{15} \\times \\dfrac{45}{-8}$ ?",
+    "choix": [
+     "$\\dfrac{7}{2}$",
+     "$-\\dfrac{7}{2}$",
+     "$\\dfrac{2}{7}$",
+     "$-\\dfrac{21}{4}$"
+    ],
+    "bonne": 0,
+    "expl": "Deux facteurs négatifs : produit positif ; $\\dfrac{2}{3} \\times \\dfrac{14}{15} \\times \\dfrac{45}{8} = \\dfrac{7}{2}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 4 ex. 7 (nombres modifiés)"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{-4}{9} \\div \\dfrac{2}{3}$ ?",
+    "choix": [
+     "$-\\dfrac{2}{3}$",
+     "$-\\dfrac{8}{27}$",
+     "$\\dfrac{2}{3}$",
+     "$-\\dfrac{3}{2}$"
+    ],
+    "bonne": 0,
+    "expl": "$-\\dfrac{4}{9} \\times \\dfrac{3}{2} = -\\dfrac{12}{18} = -\\dfrac{2}{3}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 5 ex. 12 (nombres modifiés)"
+   },
+   {
+    "q": "L’inverse du tiers de l’opposé de $7$ est :",
+    "choix": [
+     "$-\\dfrac{3}{7}$",
+     "$\\dfrac{3}{7}$",
+     "$-\\dfrac{7}{3}$",
+     "$-\\dfrac{1}{21}$"
+    ],
+    "bonne": 0,
+    "expl": "Le tiers de $-7$ est $-\\dfrac{7}{3}$ ; son inverse est $-\\dfrac{3}{7}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 5 ex. 6 (nombres modifiés)"
+   },
+   {
+    "q": "Le tiers du double du sixième du quart de $150$ vaut :",
+    "choix": [
+     "$\\dfrac{25}{6}$",
+     "$\\dfrac{25}{3}$",
+     "$\\dfrac{75}{4}$",
+     "$\\dfrac{25}{12}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{1}{3} \\times 2 \\times \\dfrac{1}{6} \\times \\dfrac{1}{4} \\times 150 = \\dfrac{300}{72} = \\dfrac{25}{6}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 6 ex. 4"
+   },
+   {
+    "q": "On partage $17\\,500$ € : la première personne reçoit les $\\dfrac{2}{5}$, la deuxième les $\\dfrac{3}{4}$ de la part de la première. Quelle fraction reste-t-il pour la troisième ?",
+    "choix": [
+     "$\\dfrac{3}{10}$",
+     "$\\dfrac{3}{20}$",
+     "$\\dfrac{1}{4}$",
+     "$\\dfrac{7}{20}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{3}{4} \\times \\dfrac{2}{5} = \\dfrac{3}{10}$ ; $1 - \\dfrac{4}{10} - \\dfrac{3}{10} = \\dfrac{3}{10}$.",
+    "src": "Cahier Sésamath 3e (2021), A3 série 2 ex. 2"
+   },
+   {
+    "q": "Dans un stade, $\\dfrac{6}{13}$ des supporters sont pour l’équipe A, $\\dfrac{4}{9}$ pour l’équipe B et $583$ pour aucune. Combien y a-t-il de spectateurs ?",
+    "choix": [
+     "$6\\,201$",
+     "$1\\,166$",
+     "$5\\,618$",
+     "$7\\,371$"
+    ],
+    "bonne": 0,
+    "expl": "Il reste $\\dfrac{11}{117}$ : $583 \\div 11 \\times 117 = 6\\,201$.",
+    "src": "Cahier Sésamath 3e (2021), A3 série 2 ex. 3"
+   },
+   {
+    "q": "Un peintre utilise $\\dfrac{1}{6}$ de pot par couche sur un volet. Combien de pots pour $3$ couches sur $8$ volets ?",
+    "choix": [
+     "$4$",
+     "$2$",
+     "$8$",
+     "$24$"
+    ],
+    "bonne": 0,
+    "expl": "$8 \\times 3 = 24$ couches ; $24 \\times \\dfrac{1}{6} = 4$.",
+    "src": "Cahier Sésamath 3e (2021), A3 série 2 ex. 4"
+   },
+   {
+    "q": "Les continents occupent $\\dfrac{5}{17}$ de la Terre et le plus grand océan la moitié du reste. Quelle fraction de la Terre occupe cet océan ?",
+    "choix": [
+     "$\\dfrac{6}{17}$",
+     "$\\dfrac{12}{17}$",
+     "$\\dfrac{5}{34}$",
+     "$\\dfrac{6}{34}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{1}{2} \\times \\dfrac{12}{17} = \\dfrac{6}{17}$.",
+    "src": "Cahier Sésamath 3e (2021), A3 série 2 ex. 5"
+   },
+   {
+    "q": "Une population double, puis perd un quart de ses habitants. Au total, elle est :",
+    "choix": [
+     "multipliée par $\\dfrac{3}{2}$",
+     "multipliée par $\\dfrac{7}{4}$",
+     "inchangée",
+     "multipliée par $\\dfrac{1}{2}$"
+    ],
+    "bonne": 0,
+    "expl": "$2 \\times \\dfrac{3}{4} = \\dfrac{3}{2}$ : elle est multipliée par $\\dfrac{3}{2}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 6 ex. 8 (nombres modifiés)"
+   },
+   {
+    "q": "Un rectangle a pour longueur les $\\dfrac{5}{8}$ et pour largeur le $\\dfrac{1}{3}$ de celles d’un rectangle de $48$ cm². Son aire est :",
+    "choix": [
+     "$10$ cm²",
+     "$30$ cm²",
+     "$46$ cm²",
+     "$16$ cm²"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{5}{8} \\times \\dfrac{1}{3} = \\dfrac{5}{24}$ et $\\dfrac{5}{24} \\times 48 = 10$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 6 ex. 9"
+   }
+  ]
+ }
+}

@@ -1,0 +1,96 @@
+- q: 'L’image de C par la translation qui transforme A en B est le point D tel que :'
+  choix:
+  - ABCD est un parallélogramme
+  - D est le milieu de [AB]
+  - ABDC est un parallélogramme
+  - CD = AC
+  bonne: 2
+  explication: 'C’est la définition : ABDC est un parallélogramme (attention à l’ordre des lettres).'
+- q: 'Deux vecteurs égaux ont :'
+  choix:
+  - même direction, même sens et même longueur
+  - la même origine
+  - seulement la même longueur
+  - des sens contraires
+  bonne: 0
+  explication: Ces trois caractéristiques définissent un vecteur.
+- q: Quel est l’opposé du vecteur AB ?
+  choix:
+  - Le vecteur AB
+  - Le vecteur nul
+  - Le vecteur AA
+  - Le vecteur BA
+  bonne: 3
+  explication: Même direction, même longueur, sens contraire.
+- q: Que vaut AB + BC (vecteurs) ?
+  choix:
+  - Le vecteur CA
+  - Le vecteur AC
+  - Le vecteur nul
+  - Le vecteur BB
+  bonne: 1
+  explication: C’est la relation de Chasles.
+- q: 'Enchaîner deux translations, c’est faire :'
+  choix:
+  - une symétrie centrale
+  - une symétrie axiale
+  - une seule translation
+  - aucune transformation connue
+  bonne: 2
+  explication: Le vecteur de cette translation est la somme des deux vecteurs.
+- q: Que vaut AB + BA (vecteurs) ?
+  choix:
+  - Le vecteur nul
+  - Deux fois AB
+  - Le vecteur AB
+  - Le vecteur BA
+  bonne: 0
+  explication: AB + BA = AA, c’est le vecteur nul.
+- q: 'ABC est isocèle en A et D est l’image de A par la translation de vecteur BC. ABDC est :'
+  choix:
+  - un rectangle
+  - un losange
+  - un trapèze non parallélogramme
+  - un triangle
+  bonne: 1
+  explication: C’est un parallélogramme dont deux côtés consécutifs, AB et AC, sont égaux.
+- q: Que ne conserve pas une translation ?
+  choix:
+  - Les longueurs
+  - Les angles
+  - Les aires
+  - La position des points
+  bonne: 3
+  explication: Les points glissent, mais toutes les mesures sont conservées.
+- q: ABCD est un parallélogramme de centre O. Quelle transformation envoie A en C et B en D ?
+  choix:
+  - La translation de vecteur AB
+  - La symétrie de centre O
+  - La translation de vecteur AC
+  - La symétrie d’axe (AC)
+  bonne: 1
+  explication: O est le milieu des deux diagonales.
+- q: 'ABC est rectangle en A avec l’angle C de 32°. Son image MNP par une translation a un angle N de :'
+  choix:
+  - 32°
+  - 90°
+  - 58°
+  - 148°
+  bonne: 2
+  explication: L’angle B mesure 180° − 90° − 32° = 58°, et la translation conserve les angles.
+- q: 'Deux demi-tours, de centres I puis J, enchaînés, donnent :'
+  choix:
+  - une translation
+  - un demi-tour de centre I
+  - une symétrie axiale
+  - rien du tout
+  bonne: 0
+  explication: On obtient la translation de vecteur deux fois IJ.
+- q: Que vaut BO + OE (vecteurs) ?
+  choix:
+  - Le vecteur EB
+  - Le vecteur OB
+  - Le vecteur nul
+  - Le vecteur BE
+  bonne: 3
+  explication: 'Relation de Chasles : BO + OE = BE.'
