@@ -62,7 +62,7 @@
   /* ---------- Recherche ---------- */
   var dlg = d.getElementById('pi-cherche'), champ = d.getElementById('pi-cherche-q'), liste = d.getElementById('pi-cherche-res'),
     statut = d.getElementById('pi-cherche-statut'), INDEX = null, chargement = null, avant = null;
-  var POIDS = { Classe: 9, Chapitre: 8, 'Entraînement': 6, Quiz: 6, Jeu: 5, PDF: 4, Objectif: 4, 'Piège': 3, Page: 2, Outil: 2, 'Bientôt': 0.5 };
+  var POIDS = { Classe: 9, Chapitre: 8, 'Entraînement': 6, Quiz: 6, Jeu: 5, Carnet: 5, PDF: 4, Objectif: 4, 'Piège': 3, Page: 2, Outil: 2, 'Bientôt': 0.5 };
   var VIDES = { de: 1, du: 1, des: 1, d: 1, l: 1, le: 1, la: 1, les: 1, un: 1, une: 1, et: 1, a: 1, au: 1, aux: 1, en: 1, je: 1, sais: 1, sur: 1, pour: 1, par: 1, avec: 1, ou: 1, que: 1, qu: 1, est: 1 };
   function norm(s) {
     return String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()

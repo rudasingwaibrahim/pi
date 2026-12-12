@@ -1,0 +1,77 @@
+---
+layout: pi
+title: "Activités en ligne"
+permalink: /activites/
+description: "Les activités en ligne de π Pi : des carnets à faire sur ordinateur ou tablette (Scratch, tableur, calculatrice, GeoGebra), rangés par classe et par chapitre. Consignes, outil et réponses dans un même document, à rendre au professeur."
+---
+{%- comment -%}
+  activites/index.html — toutes les activités en ligne (carnets « Capytale ») de π Pi, par classe puis par chapitre.
+  Données : _data/carnets.yml (clé « <niveau court>-<chapitre> »), ordre des chapitres : front matter « chapitres » des pages de niveau.
+  Sans JavaScript : toutes les classes l'une sous l'autre. Avec : onglets 6e / 5e / 4e / 3e (choix mémorisé, localStorage
+  « pi-activites-classe », sinon la classe choisie dans la salle de jeux « pi-jeux-classe »), filtre par outil.
+  Chaque carnet s'ouvre dans un nouvel onglet. Script : assets/pi-activites.js ; styles : assets/pi-activites.css.
+{%- endcomment -%}
+{%- assign _C = site.data.carnets -%}
+{%- assign _total = 0 -%}{%- for k in _C -%}{%- assign _total = _total | plus: k[1].activites.size -%}{%- endfor -%}
+<link rel="stylesheet" href="/assets/pi-activites.css?v=3">
+
+    <section class="pa-hero">
+      <div class="pi-cadre pa-hero__grille">
+        <div>
+          <p class="pi-fil"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <span aria-current="page">Activités en ligne</span></p>
+          <p class="pi-surtitre">Sur ordinateur ou tablette</p>
+          <h1 class="pa-hero__titre">Les activités <span class="pi-surligne">en ligne</span></h1>
+          <p class="pa-hero__sous">{{ _total }} carnets pour programmer avec Scratch, calculer avec le tableur ou la calculatrice, construire avec GeoGebra. Dans chaque carnet, les consignes, l’outil et tes réponses sont au même endroit&#8239;; à la fin, tu télécharges ton travail ou tu l’envoies au professeur.</p>
+        </div>
+        <div class="pi-nomi">
+          <div class="pi-nomi__perso">{% include pi-nomi.html n=3 %}</div>
+          <p class="pi-nomi__bulle"><b>Nomi</b> Chaque carnet s’ouvre dans un nouvel onglet&#8239;: garde ton cours ouvert à côté&#8239;!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pi-cadre pi-section pa-liste" aria-labelledby="t-classe">
+      <h2 class="pi-h2" id="t-classe">Je suis en…</h2>
+      <div class="pa-onglets" role="tablist" aria-label="Classe" data-pa-onglets hidden>
+        {%- for c in site.data.classes %}
+        {%- assign _n = 0 -%}{%- for k in _C -%}{%- assign _kc = k[0] | split: "-" | first -%}{%- if _kc == c.court -%}{%- assign _n = _n | plus: k[1].activites.size -%}{%- endif -%}{%- endfor %}
+        <button class="pa-onglet pi--{{ c.id }}" type="button" role="tab" id="pa-o-{{ c.court }}" aria-controls="pa-p-{{ c.court }}" aria-selected="false" tabindex="-1" data-pa-classe="{{ c.court }}"><b>{{ c.nom }}</b><small>{{ _n }} carnet{% if _n > 1 %}s{% endif %}</small></button>
+        {%- endfor %}
+      </div>
+      <div class="pa-filtre" role="group" aria-label="Filtrer par outil" data-pa-filtre hidden>
+        <button type="button" class="pa-f" data-pa-f="tous" aria-pressed="true">Tous les outils</button>
+        <button type="button" class="pa-f pa-f--scratch" data-pa-f="scratch" aria-pressed="false">Scratch</button>
+        <button type="button" class="pa-f pa-f--tableur" data-pa-f="tableur" aria-pressed="false">Tableur</button>
+        <button type="button" class="pa-f pa-f--calculatrice" data-pa-f="calculatrice" aria-pressed="false">Calculatrice</button>
+        <button type="button" class="pa-f pa-f--geogebra" data-pa-f="geogebra" aria-pressed="false">GeoGebra</button>
+      </div>
+      {%- for c in site.data.classes %}
+      {%- assign _lvl = site.pages | where: "url", c.url | first %}
+      <div class="pa-panneau pi--{{ c.id }}" role="tabpanel" id="pa-p-{{ c.court }}" aria-labelledby="pa-o-{{ c.court }}" data-pa-panneau="{{ c.court }}">
+        <h3 class="pa-panneau__titre">Les activités en ligne de {{ c.nom }}</h3>
+        {%- assign _vu = 0 -%}
+        {%- for ch in _lvl.chapitres %}
+        {%- if ch.url %}
+        {%- assign _code = ch.url | remove_first: c.url | remove: "/" -%}
+        {%- capture _key %}{{ c.court }}-{{ _code }}{% endcapture -%}
+        {%- assign _cc = _C[_key] -%}
+        {%- if _cc %}
+        {%- assign _vu = _vu | plus: 1 %}
+        <section class="pa-chapitre" data-pa-chapitre>
+          <h4 class="pa-chapitre__titre"><a href="{{ ch.url }}"><span class="pa-chapitre__num" aria-hidden="true">{{ ch.num }}</span>{{ ch.titre }}</a></h4>
+          <div class="pa-cartes">
+            {%- for a in _cc.activites %}
+            {%- capture _u %}{{ ch.url }}carnet-{{ a.n }}/{% endcapture %}
+            {% include pi-act-carte.html a=a url=_u %}
+            {%- endfor %}
+          </div>
+        </section>
+        {%- endif %}
+        {%- endif %}
+        {%- endfor %}
+        {%- if _vu == 0 %}<p class="pa-vide">Les activités en ligne de {{ c.nom }} arrivent bientôt.</p>{% endif %}
+        <p class="pa-vide" data-pa-aucun hidden>Pas encore d’activité avec cet outil en {{ c.nom }}.</p>
+      </div>
+      {%- endfor %}
+    </section>
+<script src="/assets/pi-activites.js?v=1" defer></script>

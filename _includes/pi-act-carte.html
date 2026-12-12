@@ -1,0 +1,23 @@
+{%- comment -%}
+  _includes/pi-act-carte.html — grande carte d'un carnet d'activité en ligne (page du chapitre et page /activites/).
+  Paramètres : a (activité de _data/carnets.yml : n, titre, outils, duree), url (adresse du carnet), ctx (texte facultatif au-dessus du titre).
+  Le carnet s'ouvre toujours dans un nouvel onglet : le cours reste ouvert dans le premier.
+{%- endcomment -%}
+{%- assign _o = include.a.outils | downcase -%}
+{%- if _o contains "scratch" -%}{%- assign _k = "scratch" -%}{%- elsif _o contains "tableur" -%}{%- assign _k = "tableur" -%}{%- elsif _o contains "calcul" -%}{%- assign _k = "calculatrice" -%}{%- elsif _o contains "geogebra" -%}{%- assign _k = "geogebra" -%}{%- else -%}{%- assign _k = "autre" -%}{%- endif -%}
+<a class="pa-carte pa-carte--{{ _k }}" href="{{ include.url }}" target="_blank" rel="noopener" data-pa-outil="{{ _k }}">
+  <span class="pa-carte__ico" aria-hidden="true">
+    {%- if _k == "scratch" -%}<svg viewBox="0 0 32 32" width="30" height="30"><path d="M5 9a3 3 0 0 1 3-3h5l2 3h7a3 3 0 0 1 3 3v3H8a3 3 0 0 1-3-3z" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 19a3 3 0 0 1 3-3h17a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3H15l-2 2h-3l-2-2a3 3 0 0 1-3-3z" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+    {%- elsif _k == "tableur" -%}<svg viewBox="0 0 32 32" width="30" height="30"><rect x="4" y="5" width="24" height="22" rx="3" fill="#fff" stroke="currentColor" stroke-width="2.2"/><path d="M4 12h24M4 19h24M12 5v22M20 5v22" stroke="currentColor" stroke-width="2"/></svg>
+    {%- elsif _k == "calculatrice" -%}<svg viewBox="0 0 32 32" width="30" height="30"><rect x="7" y="3" width="18" height="26" rx="3" fill="#fff" stroke="currentColor" stroke-width="2.2"/><rect x="10" y="6.5" width="12" height="5" rx="1" fill="currentColor"/><g fill="currentColor"><circle cx="11.5" cy="16" r="1.5"/><circle cx="16" cy="16" r="1.5"/><circle cx="20.5" cy="16" r="1.5"/><circle cx="11.5" cy="20.5" r="1.5"/><circle cx="16" cy="20.5" r="1.5"/><circle cx="20.5" cy="20.5" r="1.5"/><circle cx="11.5" cy="25" r="1.5"/><circle cx="16" cy="25" r="1.5"/><circle cx="20.5" cy="25" r="1.5"/></g></svg>
+    {%- elsif _k == "geogebra" -%}<svg viewBox="0 0 32 32" width="30" height="30"><path d="M6 25 16 6l10 19z" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><g fill="currentColor"><circle cx="6" cy="25" r="3"/><circle cx="16" cy="6" r="3"/><circle cx="26" cy="25" r="3"/></g></svg>
+    {%- else -%}<svg viewBox="0 0 32 32" width="30" height="30"><rect x="5" y="5" width="22" height="22" rx="4" fill="#fff" stroke="currentColor" stroke-width="2.2"/></svg>
+    {%- endif -%}
+  </span>
+  <span class="pa-carte__corps">
+    {%- if include.ctx %}<span class="pa-carte__ctx">{{ include.ctx }}</span>{% endif %}
+    <b class="pa-carte__titre">Carnet {{ include.a.n }} · {{ include.a.titre }}</b>
+    <span class="pa-carte__meta"><span class="pa-carte__outil">{{ include.a.outils }}</span>{% if include.a.duree %}<span>{{ include.a.duree }}</span>{% endif %}</span>
+    <span class="pa-carte__onglet"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> S’ouvre dans un nouvel onglet</span>
+  </span>
+</a>

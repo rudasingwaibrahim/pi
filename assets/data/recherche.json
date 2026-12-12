@@ -24,6 +24,7 @@ sitemap: false
 {"t":"Scratch","u":"https://scratch.mit.edu/projects/editor/","k":"Outil","c":"Programmer avec des blocs (site externe)","x":"outil programmation informatique algorithme blocs"},
 {"t":"Calculatrice","u":"https://maclasseti.fr/calculatrice","k":"Outil","c":"Calculatrice en ligne (site externe)","x":"outil calcul calculette"},
 {"t":"Les jeux de Pi","u":"/jeux/","k":"Jeu","c":"La salle de jeux : par classe et par thème, médailles et défi du jour","x":"jeux arcade jouer medailles passeport defi surprise salle de jeux"},
+{"t":"Activités en ligne","u":"/activites/","k":"Carnet","c":"Tous les carnets du collège, par classe et par chapitre","x":"activites en ligne carnets capytale scratch tableur calculatrice geogebra ordinateur tablette rendre professeur"},
 {%- for j in site.data.jeux.jeux %}
 {%- assign _jt = site.data.jeux.themes | where: "id", j.theme | first %}
 {"t":{{ j.titre | jsonify }},"u":{{ "/jeux/" | append: j.slug | append: "/" | jsonify }},"k":"Jeu","c":{{ "Les jeux · " | append: _jt.nom | jsonify }},"x":{{ j.accroche | append: " jeu jouer" | jsonify }}},

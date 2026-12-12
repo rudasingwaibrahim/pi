@@ -2,7 +2,7 @@
   _includes/pi-chapitre.html — page d'un chapitre de π Pi : les quatre étapes de Sigma (Comprendre, S'entraîner, Jouer, Vérifier).
   Front matter : niveau, chapitre (code, ex. N1), num, titre, nomi (1 à 4), nomi_dit, docs { cours_eleve, cours_complet }, planches / ds_blancs [{ num, pdf, corrige, contenu, duree }], dm [{ num, pdf, contenu, duree }] (jamais de corrigé de DM), erreurs [ … ],
   quiz (nom du fichier _data/quiz/<nom>.yml), objectifs [« Je sais … »], jeu { titre, url, texte } ou jeux [ {titre, url, texte}, … ] (facultatif, ouverts dans un nouvel onglet ; jeux de Pi /jeux/<slug>/ copiés de Sigma Arcade, ?niveaux=… = niveaux du chapitre ; liens écrits par coord/pi-jeux-sync.py --liens d'après _data/jeux.yml).
-  Carnets d'activité (outil Scratch simulé, tableur, GeoGebra, calculatrice) : _data/carnets.yml, clé « <niveau court>-<chapitre> » ; listés dans l'étape 2, ouverts dans un nouvel onglet.
+  Carnets d'activité (outil Scratch simulé, tableur, GeoGebra, calculatrice) : _data/carnets.yml, clé « <niveau court>-<chapitre> » ; placés dans l'étape 1, après la partie du cours qu'ils travaillent (apres_partie), ouverts dans un nouvel onglet.
   Entraînement interactif (moteur assets/pi-quiz.js, repris de Sigma) : affiché seulement si /assets/quiz/<niveau>/<chapitre>.json
   existe (détection par site.static_files ; clé facultative « entrainement » pour donner une autre adresse).
   Progression enregistrée seulement sur l'appareil (localStorage « pi-prog »), par assets/pi.js ; scores de l'entraînement dans « pi-quiz-v1 ».
@@ -48,6 +48,29 @@
       </div>
     </section>
 
+    {%- comment -%} Page de chapitre progressive (même gabarit pour les 60 chapitres) :
+      0. Activités : l'activité d'introduction et son jeu (clé facultative « intro », dans _data/carnets.yml pour le chapitre
+         ou dans le front matter : { titre, url, texte, jeu { titre, url } }) ; rien n'est affiché si elle est absente.
+      1. Comprendre : le cours, avec ses travaux numériques (carnets « Capytale ») placés après la partie du cours qu'ils
+         travaillent (champs apres_partie et partie_titre de _data/carnets.yml).
+      2. S'entraîner : questions flash, planches et corrigés.  3. Jouer : quiz de Nomi, jeux.
+      4. Vérifier : entraînement interactif, devoirs maison, DS blancs, erreurs fréquentes, objectifs. {%- endcomment %}
+    {%- assign _ck = _qdir | append: "-" | append: _qch -%}
+    {%- assign _carnets = site.data.carnets[_ck] -%}
+    {%- assign _intro = _carnets.intro | default: page.intro -%}
+    {%- if _carnets.activites.size > 0 or _intro %}
+    <link rel="stylesheet" href="/assets/pi-activites.css?v=3">
+    {%- endif %}
+    {%- if _intro %}
+    <section class="pi-cadre pa-chap" aria-labelledby="t-act">
+      <h2 class="pa-chap__titre" id="t-act"><span class="pa-chap__ico" aria-hidden="true">★</span>Pour commencer</h2>
+      <div class="pa-intro">
+        <a class="pa-intro__lien" href="{{ _intro.url }}" target="_blank" rel="noopener"><b>{{ _intro.titre | default: "Activité d’introduction" }}</b>{% if _intro.texte %}<span>{{ _intro.texte }}</span>{% endif %}<span class="pi-sr"> (nouvel onglet)</span></a>
+        {%- if _intro.jeu %}<a class="pa-intro__jeu" href="{{ _intro.jeu.url }}"><b>{{ _intro.jeu.titre }}</b><span>Le jeu de l’activité</span></a>{% endif %}
+      </div>
+    </section>
+    {%- endif %}
+
     <div class="pi-cadre pi-section pi-ch" data-pi-ch="{{ page.url }}"{% if _qfile %} data-quiz="{{ _qf }}" data-quiz-dir="{{ _qdir }}" data-quiz-ch="{{ page.chapitre }}"{% endif %}>
       <section class="pi-ch__etape pi-etape--1" aria-labelledby="e1">
         <h2 class="pi-ch__titre" id="e1"><span class="pi-etape__n" aria-hidden="true">1</span> Comprendre</h2>
@@ -56,10 +79,23 @@
           <a class="pi-doc" href="{{ page.docs.cours_eleve }}" target="_blank" rel="noopener"><b>Le cours à compléter</b><span>PDF à imprimer ou à recopier</span></a>
           <a class="pi-doc" href="{{ page.docs.cours_complet }}" target="_blank" rel="noopener"><b>Le cours complété</b><span>PDF avec toutes les réponses</span></a>
         </div>
-        {%- if page.erreurs %}
-        <details class="pi-pieges"><summary>Les pièges à éviter</summary>
-          <ul>{% for e in page.erreurs %}<li>{{ e }}</li>{% endfor %}</ul>
-        </details>
+        {%- if _carnets.activites.size > 0 %}
+        <section class="pa-cours" aria-labelledby="t-num">
+          <h3 class="pa-cours__titre" id="t-num"><span class="pa-chap__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="4" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>Les travaux numériques du cours</h3>
+          <p class="pa-cours__sous">Sur ordinateur ou tablette, dans un carnet&#8239;: consignes, outil et réponses au même endroit. Chaque carnet s’ouvre dans un nouvel onglet, pour garder le cours à côté. À la fin, tu télécharges ton travail ou tu l’envoies au professeur.</p>
+          {%- assign _parties = _carnets.activites | map: "apres_partie" | uniq | sort -%}
+          {%- for np in _parties %}
+          {%- assign _dans = _carnets.activites | where: "apres_partie", np -%}
+          <p class="pa-partie">{% if np %}Après la partie {{ np }} du cours{% if _dans[0].partie_titre %} («&nbsp;{{ _dans[0].partie_titre }}&nbsp;»){% endif %}&#8239;:{% else %}À la fin du cours&#8239;:{% endif %}</p>
+          <div class="pa-cartes">
+            {%- for a in _dans %}
+            {%- capture _u %}{{ page.url }}carnet-{{ a.n }}/{% endcapture %}
+            {% include pi-act-carte.html a=a url=_u %}
+            {%- endfor %}
+          </div>
+          {%- endfor %}
+          <p class="pa-chap__tous"><a href="/activites/">Toutes les activités en ligne du collège</a></p>
+        </section>
         {%- endif %}
         <label class="pi-coche"><input type="checkbox" data-pi-etape="c"> J’ai compris le cours</label>
       </section>
@@ -80,25 +116,6 @@
           <a class="pi-doc pi-doc--corr" href="{{ pl.corrige }}" target="_blank" rel="noopener"><b>Corrigé</b><span>Planche {{ pl.num }}</span></a>
         </div>
         {%- endfor %}
-        {%- if page.dm %}
-        <h3 class="pi-ch__sous">Devoirs maison</h3>
-        {%- for x in page.dm %}
-        <div class="pi-paire">
-          <a class="pi-doc" href="{{ x.pdf }}" target="_blank" rel="noopener"><b>DM {{ x.num }}</b><span>{{ x.contenu }} · {{ x.duree }}</span></a>
-        </div>
-        {%- endfor %}
-        {%- endif %}
-        {%- assign _ck = _qdir | append: "-" | append: _qch -%}
-        {%- assign _carnets = site.data.carnets[_ck] -%}
-        {%- if _carnets %}
-        <h3 class="pi-ch__sous">Sur ordinateur ou tablette : les carnets</h3>
-        <p>Chaque carnet s’ouvre dans un nouvel onglet, pour garder le cours ouvert à côté. Consignes, outil et réponses sont au même endroit ; à la fin, tu télécharges ton travail ou tu l’envoies au professeur.</p>
-        {%- for a in _carnets.activites %}
-        <div class="pi-paire">
-          <a class="pi-doc pi-doc--carnet" href="{{ page.url }}carnet-{{ a.n }}/" target="_blank" rel="noopener"><b>Carnet {{ a.n }} · {{ a.titre }}</b><span>{{ a.outils }}{% if a.duree %} · {{ a.duree }}{% endif %} · s’ouvre dans un nouvel onglet</span></a>
-        </div>
-        {%- endfor %}
-        {%- endif %}
         <label class="pi-coche"><input type="checkbox" data-pi-etape="e"> Je me suis entraîné(e)</label>
       </section>
 
@@ -136,6 +153,15 @@
           </ul>
         </div>
         {%- endif %}
+        {%- if page.dm %}
+        <h3 class="pi-ch__sous">Devoirs maison</h3>
+        <p>À faire à la maison, sans corrigé en ligne&#8239;: ton professeur le corrige.</p>
+        {%- for x in page.dm %}
+        <div class="pi-paire">
+          <a class="pi-doc" href="{{ x.pdf }}" target="_blank" rel="noopener"><b>DM {{ x.num }}</b><span>{{ x.contenu }} · {{ x.duree }}</span></a>
+        </div>
+        {%- endfor %}
+        {%- endif %}
         {%- if page.ds_blancs %}
         <p>Entraîne-toi comme le jour du contrôle : chronomètre-toi, puis corrige-toi.</p>
         {%- for x in page.ds_blancs %}
@@ -144,6 +170,11 @@
           <a class="pi-doc pi-doc--corr" href="{{ x.corrige }}" target="_blank" rel="noopener"><b>Corrigé</b><span>DS blanc {{ x.num }}</span></a>
         </div>
         {%- endfor %}
+        {%- endif %}
+        {%- if page.erreurs %}
+        <details class="pi-pieges"><summary>Les erreurs fréquentes&#8239;: les pièges à éviter</summary>
+          <ul>{% for e in page.erreurs %}<li>{{ e }}</li>{% endfor %}</ul>
+        </details>
         {%- endif %}
         <p>Coche seulement ce que tu sais faire tout(e) seul(e), sans regarder le cours.</p>
         <ul class="pi-objectifs">

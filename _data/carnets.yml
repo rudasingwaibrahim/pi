@@ -3,7 +3,7 @@
 # enregistré sur l'appareil, téléchargeable et rendu au professeur (même script que Sigma, _config.yml : devoirs_url).
 # Clé : « <niveau court>-<chapitre> » (3e-e1). Page d'un carnet : /<niveau>/<chapitre>/carnet-<n>/index.html
 # (front matter : layout: pi, niveau, carnet: { ch, n }) ; mode d'emploi des champs : _includes/pi-carnet.html.
-# Les carnets du chapitre sont listés dans l'étape « S'entraîner » de la page du chapitre (_includes/pi-chapitre.html).
+# Les carnets du chapitre sont placés dans l'étape « Comprendre », après la partie du cours indiquée par apres_partie / partie_titre (_includes/pi-chapitre.html).
 # Identifiant de rendu : pi-<clé>-a<n> (ex. pi-3e-e1-a1), accepté par le script du professeur.
 
 6e-d2:
@@ -55,6 +55,8 @@
         L1: somme 1
         M1: somme 3
         K2: fréquence
+    apres_partie: 3
+    partie_titre: Expérimenter le hasard
 
 6e-i1:
   classe: 6e
@@ -89,6 +91,8 @@
         aller à x: 0 y: 0
         stylo en position d'écriture
       palette: base
+    apres_partie: 2
+    partie_titre: Répéter une séquence d’instructions
 
 6e-n2:
   classe: 6e
@@ -116,6 +120,8 @@
       titre: Calculatrice
       aide: <p>Tape ton calcul avec le clavier (ou celui de l’ordinateur), puis touche <b>=</b>. Chaque calcul s’ajoute à l’historique, qui fait partie de ton travail ; touche un résultat de l’historique pour le réutiliser.</p>
       simple: true
+    apres_partie: 2
+    partie_titre: Prendre une fraction d’une quantité
 
 5e-a5:
   classe: 5e
@@ -148,6 +154,8 @@
         mettre t à 5
         mettre résultat à ((3 * t) - 2)
         dire résultat
+    apres_partie: 1
+    partie_titre: Des lettres pour écrire des formules
 
 5e-c1:
   classe: 5e
@@ -248,6 +256,8 @@
         H8: Total
         A9: Effectif
         A10: Fréquence
+    apres_partie: 2
+    partie_titre: Représenter des données
   - n: 2
     titre: Les températures
     duree: 20 min
@@ -294,6 +304,8 @@
         F3: '13'
         G3: '9'
         H3: '8'
+    apres_partie: 2
+    partie_titre: Représenter des données
 
 5e-c2:
   classe: 5e
@@ -389,6 +401,8 @@
         G2: =ALEA.ENTRE.BORNES(1;6)+ALEA.ENTRE.BORNES(1;6)
         I1: nombre de 7
         J1: fréquence
+    apres_partie: 3
+    partie_titre: 'Répéter une expérience : les fréquences'
 
 5e-e1:
   classe: 5e
@@ -420,6 +434,8 @@
           avancer de 50 pas
           tourner ↻ de 60 degrés
         fin
+    apres_partie: 4
+    partie_titre: 'Répéter : la boucle'
   - n: 2
     titre: Un dessin
     duree: 30 min
@@ -452,6 +468,8 @@
         aller à x: … y: …
         attendre 1 secondes
         aller à x: 0 y: 0
+    apres_partie: 4
+    partie_titre: 'Répéter : la boucle'
 
 4e-a2:
   classe: 4e
@@ -476,6 +494,8 @@
     - type: calculatrice
       titre: Calculatrice
       aide: <p>Tape ton calcul avec le clavier (ou celui de l’ordinateur), puis touche <b>=</b>. Chaque calcul s’ajoute à l’historique, qui fait partie de ton travail ; touche un résultat de l’historique pour le réutiliser.</p>
+    apres_partie: 2
+    partie_titre: Multiplier des nombres relatifs
 
 4e-a4:
   classe: 4e
@@ -500,6 +520,8 @@
     - type: calculatrice
       titre: Calculatrice
       aide: <p>Tape ton calcul avec le clavier (ou celui de l’ordinateur), puis touche <b>=</b>. Chaque calcul s’ajoute à l’historique, qui fait partie de ton travail ; touche un résultat de l’historique pour le réutiliser.</p>
+    apres_partie: 1
+    partie_titre: Puissances d’un nombre
 
 4e-a5:
   classe: 4e
@@ -524,6 +546,8 @@
     - type: calculatrice
       titre: Calculatrice
       aide: <p>Tape ton calcul avec le clavier (ou celui de l’ordinateur), puis touche <b>=</b>. Chaque calcul s’ajoute à l’historique, qui fait partie de ton travail ; touche un résultat de l’historique pour le réutiliser.</p>
+    apres_partie: 3
+    partie_titre: Aire d’un carré et longueur de son côté
 
 4e-a7:
   classe: 4e
@@ -556,6 +580,8 @@
         mettre Résultat à Résultat * réponse
         mettre Résultat à Résultat - réponse
         dire Résultat
+    apres_partie: 4
+    partie_titre: Démontrer avec le calcul littéral
 
 4e-a8:
   classe: 4e
@@ -591,6 +617,8 @@
         E1: '16'
         A2: Prix avec l’option A (€)
         A3: Prix avec l’option B (€)
+    apres_partie: 3
+    partie_titre: Résoudre un problème
 
 4e-b1:
   classe: 4e
@@ -615,6 +643,8 @@
     - type: calculatrice
       titre: Calculatrice
       aide: <p>Tape ton calcul avec le clavier (ou celui de l’ordinateur), puis touche <b>=</b>. Chaque calcul s’ajoute à l’historique, qui fait partie de ton travail ; touche un résultat de l’historique pour le réutiliser.</p>
+    apres_partie: 3
+    partie_titre: Pourcentages
 
 4e-b2:
   classe: 4e
@@ -672,6 +702,8 @@
         A8: moyenne
         A9: médiane
         A10: étendue
+    apres_partie: 1
+    partie_titre: Statistiques
 
 4e-b3:
   classe: 4e
@@ -711,6 +743,8 @@
         D3: '30'
         A4: Tarif C (€)
         C4: '18'
+    apres_partie: 2
+    partie_titre: Une grandeur en fonction d’une autre
 
 4e-c:
   classe: 4e
@@ -743,6 +777,8 @@
         C1: Volume
         A2: '5'
         B2: '7'
+    apres_partie: 2
+    partie_titre: Volume d’une pyramide et d’un cône
 
 4e-d2:
   classe: 4e
@@ -789,6 +825,8 @@
       - t6 = Translation(t4, u)
       - t7 = Translation(t5, u)
       - t8 = Translation(t6, u)
+    apres_partie: 4
+    partie_titre: Translation et parallélogramme
 
 4e-e1:
   classe: 4e
@@ -822,6 +860,8 @@
         sinon
           dire regrouper réponse et "…" pendant 2 secondes
         fin
+    apres_partie: 2
+    partie_titre: Les instructions conditionnelles
   - n: 2
     titre: Des carrés espacés
     duree: 25 min
@@ -850,6 +890,8 @@
           avancer de 40 pas
           tourner ↻ de 90 degrés
         fin
+    apres_partie: 3
+    partie_titre: Boucles, compteur et blocs
 
 3e-a4:
   classe: 3e
@@ -874,6 +916,8 @@
     - type: calculatrice
       titre: Calculatrice
       aide: <p>Tape ton calcul avec le clavier (ou celui de l’ordinateur), puis touche <b>=</b>. Chaque calcul s’ajoute à l’historique, qui fait partie de ton travail ; touche un résultat de l’historique pour le réutiliser.</p>
+    apres_partie: 1
+    partie_titre: Puissances d’un nombre
 
 3e-b1:
   classe: 3e
@@ -899,6 +943,8 @@
     - type: calculatrice
       titre: Calculatrice
       aide: <p>Tape ton calcul avec le clavier (ou celui de l’ordinateur), puis touche <b>=</b>. Chaque calcul s’ajoute à l’historique, qui fait partie de ton travail ; touche un résultat de l’historique pour le réutiliser.</p>
+    apres_partie: 1
+    partie_titre: Pourcentages
 
 3e-b2:
   classe: 3e
@@ -949,6 +995,8 @@
         J2: '2'
         K2: '1'
         A3: Note × Eff.
+    apres_partie: 1
+    partie_titre: Statistiques
 
 3e-b3:
   classe: 3e
@@ -986,6 +1034,8 @@
         A2: Tarif A (€)
         A3: Tarif B (€)
         A4: Tarif C (€)
+    apres_partie: 2
+    partie_titre: Fonctions linéaires et affines
 
 3e-d3:
   classe: 3e
@@ -1012,6 +1062,8 @@
       titre: Calculatrice
       aide: <p>Tape ton calcul avec le clavier (ou celui de l’ordinateur), puis touche <b>=</b>. Chaque calcul s’ajoute à l’historique, qui fait partie de ton travail ; touche un résultat de l’historique pour le réutiliser.</p>
       trigo: true
+    apres_partie: 4
+    partie_titre: Calculer un angle
 
 3e-e1:
   classe: 3e
@@ -1053,6 +1105,8 @@
             tourner ↻ de … degrés
           fin
         fin
+    apres_partie: 4
+    partie_titre: Structurer un programme
   - n: 2
     titre: Simuler un tirage
     duree: 30 min
@@ -1086,6 +1140,8 @@
           mettre Boule bleue à nombre aléatoire entre 2 et …
           mettre Boule rouge à nombre aléatoire entre 2 et …
         fin
+    apres_partie: 5
+    partie_titre: Écrire un programme pour résoudre un problème
   - n: 3
     titre: Le motif de Hiro
     duree: 35 min
@@ -1133,3 +1189,5 @@
           fin
           tourner ↺ de 90 degrés
         fin
+    apres_partie: 4
+    partie_titre: Structurer un programme
