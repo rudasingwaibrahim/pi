@@ -81,28 +81,28 @@
     "src": "Cahier Sésamath 5e, B2 série 2 ex. 15 c"
    },
    {
-    "q": "Un triangle a une aire de $6$ cm². Quelle est l’aire (en cm²) de son symétrique par rapport à un point ?",
+    "q": "Un triangle a une aire de $9$ cm². Quelle est l’aire (en cm²) de son symétrique par rapport à un point ?",
     "type": "saisie",
     "rep": [
-     "6",
-     "6 cm²",
-     "6cm²"
+     "9",
+     "9 cm²",
+     "9cm²"
     ],
     "mode": "num",
     "expl": "Deux figures symétriques ont la même aire.",
-    "src": "Cahier Sésamath 5e, B2 série 2 ex. 15 c"
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 15 c, nombres modifiés"
    },
    {
-    "q": "Un quadrilatère a un périmètre de $13$ cm. Quel est le périmètre (en cm) de son symétrique par rapport à un point ?",
+    "q": "Un quadrilatère a un périmètre de $15$ cm. Quel est le périmètre (en cm) de son symétrique par rapport à un point ?",
     "type": "saisie",
     "rep": [
-     "13",
-     "13 cm",
-     "13cm"
+     "15",
+     "15 cm",
+     "15cm"
     ],
     "mode": "num",
     "expl": "Deux figures symétriques ont le même périmètre.",
-    "src": "Cahier Sésamath 5e, B2 série 2 ex. 15"
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 15, nombres modifiés"
    },
    {
     "q": "Une rosace régulière a $4$ pétales. Combien a-t-elle d’axes de symétrie ?",
@@ -392,7 +392,7 @@
     "src": "Cahier Sésamath 5e, B2 série 2 ex. 12"
    },
    {
-    "q": "Antoine a obtenu, comme symétrique d’un carré de $3$ cm de côté, un carré de $2$ cm de côté. Sa construction est…",
+    "q": "Arjun a obtenu, comme symétrique d’un carré de $3$ cm de côté, un carré de $2$ cm de côté. Sa construction est…",
     "choix": [
      "fausse : les longueurs doivent être conservées",
      "juste",
@@ -401,7 +401,7 @@
     ],
     "bonne": 0,
     "expl": "Le symétrique d’un carré est un carré de même côté.",
-    "src": "Cahier Sésamath 5e, B2 série 2 ex. 7 b"
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 7 b, prénom remplacé"
    },
    {
     "q": "Une rosace régulière à $3$ pétales…",
@@ -601,7 +601,7 @@
     "src": "Cahier Sésamath 5e, B2 série 2 ex. 14"
    },
    {
-    "q": "Les diagonales de PQRS se coupent en I : PI = IR = $2{,}1$ cm et QI = IS = $1{,}6$ cm. PQRS…",
+    "q": "Les diagonales de PQRS se coupent en I : PI = IR = $2{,}4$ cm et QI = IS = $1{,}8$ cm. PQRS…",
     "choix": [
      "est un parallélogramme",
      "n’est pas un parallélogramme",
@@ -610,10 +610,10 @@
     ],
     "bonne": 0,
     "expl": "I est le milieu des deux diagonales : c’est un centre de symétrie.",
-    "src": "DM 2 ex. 4 (B2 série 2 ex. 14, nombres modifiés)"
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 14, nombres modifiés"
    },
    {
-    "q": "Gustave a tracé l’image d’un triangle en le « retournant » par rapport à une droite horizontale passant par O. Pour une symétrie de centre O, c’est…",
+    "q": "Kenji a tracé l’image d’un triangle en le « retournant » par rapport à une droite horizontale passant par O. Pour une symétrie de centre O, c’est…",
     "choix": [
      "faux : il a fait une symétrie axiale",
      "juste",
@@ -622,10 +622,10 @@
     ],
     "bonne": 0,
     "expl": "Le demi-tour échange aussi la gauche et la droite.",
-    "src": "Cahier Sésamath 5e, B2 série 2 ex. 7 c"
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 7 c, prénom remplacé"
    },
    {
-    "q": "Léna a fait tourner une figure d’un demi-tour autour de O : la bande noire, en bas, est passée en haut. Sa construction est…",
+    "q": "Yuki a fait tourner une figure d’un demi-tour autour de O : la bande noire, en bas, est passée en haut. Sa construction est…",
     "choix": [
      "juste",
      "fausse : la bande devait rester en bas",
@@ -634,7 +634,7 @@
     ],
     "bonne": 0,
     "expl": "Un demi-tour échange le haut et le bas.",
-    "src": "Cahier Sésamath 5e, B2 série 2 ex. 7 d"
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 7 d, prénom remplacé"
    },
    {
     "q": "Pour réaliser un pavage avec un quadrilatère et des symétries centrales, on prend comme centres…",

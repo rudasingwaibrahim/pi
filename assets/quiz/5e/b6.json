@@ -19,17 +19,17 @@
     "src": "Cahier Sésamath 5e, B6 série 3 ex. 10 a"
    },
    {
-    "q": "Volume d’un pavé droit de $3$ cm sur $1$ cm sur $2$ cm, en cm³ ?",
+    "q": "Volume d’un pavé droit de $3$ cm sur $2$ cm sur $4$ cm, en cm³ ?",
     "type": "saisie",
     "rep": [
-     "6",
-     "6 cm³",
-     "6 cm3"
+     "24",
+     "24 cm³",
+     "24 cm3"
     ],
     "mode": "num",
-    "aff": "$6$ cm³",
-    "expl": "$3 \\times 1 \\times 2 = 6$.",
-    "src": "Cahier Sésamath 5e, B6 série 3 ex. 9"
+    "aff": "$24$ cm³",
+    "expl": "$3 \\times 2 \\times 4 = 24$.",
+    "src": "Cahier Sésamath 5e, B6 série 3 ex. 9, nombres modifiés"
    },
    {
     "q": "Volume d’un cube d’arête $4$ cm, en cm³ ?",
@@ -55,29 +55,29 @@
     "src": "Cahier Sésamath 5e, B6 série 1 ex. 3 b"
    },
    {
-    "q": "Pavé droit de $4$ cm sur $6$ cm sur $8$ cm : volume en cm³ ?",
+    "q": "Pavé droit de $3$ cm sur $5$ cm sur $8$ cm : volume en cm³ ?",
     "type": "saisie",
     "rep": [
-     "192",
-     "192 cm³",
-     "192 cm3"
+     "120",
+     "120 cm³",
+     "120 cm3"
     ],
     "mode": "num",
-    "aff": "$192$ cm³",
-    "expl": "$4 \\times 6 \\times 8 = 192$.",
-    "src": "Cahier Sésamath 5e, B6 série 3 ex. 1"
+    "aff": "$120$ cm³",
+    "expl": "$3 \\times 5 \\times 8 = 120$.",
+    "src": "Cahier Sésamath 5e, B6 série 3 ex. 1, nombres modifiés"
    },
    {
-    "q": "Un pavé droit a pour volume $120$ dm³, une longueur de $6$ dm et une largeur de $5$ dm. Quelle est sa hauteur, en dm ?",
+    "q": "Un pavé droit a pour volume $144$ dm³, une longueur de $6$ dm et une largeur de $4$ dm. Quelle est sa hauteur, en dm ?",
     "type": "saisie",
     "rep": [
-     "4",
-     "4 dm"
+     "6",
+     "6 dm"
     ],
     "mode": "num",
-    "aff": "$4$ dm",
-    "expl": "$6 \\times 5 = 30$ et $120 \\div 30 = 4$.",
-    "src": "Cahier Sésamath 5e, B6 série 3 ex. 9"
+    "aff": "$6$ dm",
+    "expl": "$6 \\times 4 = 24$ et $144 \\div 24 = 6$.",
+    "src": "Cahier Sésamath 5e, B6 série 3 ex. 9, nombres modifiés"
    },
    {
     "q": "Convertis $12$ m³ en dm³.",
@@ -559,28 +559,28 @@
   "seuil": 9,
   "questions": [
    {
-    "q": "Un pavé droit a pour volume $74{,}24$ m³, une largeur de $4$ m et une hauteur de $3{,}2$ m. Sa longueur :",
+    "q": "Un pavé droit a pour volume $64{,}8$ m³, une largeur de $3$ m et une hauteur de $2{,}4$ m. Sa longueur :",
     "choix": [
-     "$5{,}8$ m",
-     "$66{,}24$ m",
-     "$2{,}32$ m",
-     "$4{,}8$ m"
+     "$9$ m",
+     "$59{,}4$ m",
+     "$7{,}2$ m",
+     "$5{,}4$ m"
     ],
     "bonne": 0,
-    "expl": "$4 \\times 3{,}2 = 12{,}8$ et $74{,}24 \\div 12{,}8 = 5{,}8$.",
-    "src": "Cahier Sésamath 5e, B6 série 3 ex. 9"
+    "expl": "$3 \\times 2{,}4 = 7{,}2$ et $64{,}8 \\div 7{,}2 = 9$.",
+    "src": "Cahier Sésamath 5e, B6 série 3 ex. 9, nombres modifiés"
    },
    {
-    "q": "Volume d’un pavé droit de $4$ cm sur $6$ cm sur $8$ cm, en mm³ :",
+    "q": "Volume d’un pavé droit de $3$ cm sur $5$ cm sur $8$ cm, en mm³ :",
     "choix": [
-     "$192\\,000$ mm³",
-     "$1\\,920$ mm³",
-     "$19\\,200$ mm³",
-     "$192$ mm³"
+     "$120\\,000$ mm³",
+     "$1\\,200$ mm³",
+     "$12\\,000$ mm³",
+     "$120$ mm³"
     ],
     "bonne": 0,
-    "expl": "$192$ cm³ $\\times 1\\,000$.",
-    "src": "Cahier Sésamath 5e, B6 série 3 ex. 1 c"
+    "expl": "$120$ cm³ $\\times 1\\,000$.",
+    "src": "Cahier Sésamath 5e, B6 série 3 ex. 1 c, nombres modifiés"
    },
    {
     "q": "Un prisme droit a pour hauteur $10$ cm et pour base un hexagone régulier de côté $3$ cm. Longueur totale des arêtes :",
@@ -667,28 +667,28 @@
     "src": "Cahier Sésamath 5e, B6 série 4 ex. 6 d"
    },
    {
-    "q": "Un rectangle de $90$ m sur $65$ m est bordé de deux demi-disques de diamètre $65$ m. Son aire, environ :",
+    "q": "Un rectangle de $80$ m sur $50$ m est bordé de deux demi-disques de diamètre $50$ m. Son aire, environ :",
     "choix": [
-     "$9\\,168$ m²",
-     "$5\\,850$ m²",
-     "$12\\,487$ m²",
-     "$7\\,509$ m²"
+     "$5\\,963$ m²",
+     "$4\\,000$ m²",
+     "$11\\,854$ m²",
+     "$4\\,982$ m²"
     ],
     "bonne": 0,
-    "expl": "$5\\,850 + \\pi \\times 32{,}5 \\times 32{,}5 \\approx 9\\,168$.",
-    "src": "Cahier Sésamath 5e, B6 série 4 ex. 4 a"
+    "expl": "$4\\,000 + \\pi \\times 25 \\times 25 \\approx 5\\,963$.",
+    "src": "Cahier Sésamath 5e, B6 série 4 ex. 4 a, nombres modifiés"
    },
    {
-    "q": "Un coffre : pavé $50 \\times 85 \\times 35$ cm surmonté d’un demi-cylindre de rayon $25$ cm et de longueur $85$ cm. Volume, environ :",
+    "q": "Un coffre : pavé $40 \\times 80 \\times 30$ cm surmonté d’un demi-cylindre de rayon $20$ cm et de longueur $80$ cm. Volume, environ :",
     "choix": [
-     "$232\\,199$ cm³",
-     "$148\\,750$ cm³",
-     "$315\\,647$ cm³",
-     "$83\\,449$ cm³"
+     "$146\\,265$ cm³",
+     "$96\\,000$ cm³",
+     "$196\\,531$ cm³",
+     "$50\\,265$ cm³"
     ],
     "bonne": 0,
-    "expl": "$148\\,750 + \\dfrac{\\pi \\times 25 \\times 25 \\times 85}{2} \\approx 232\\,199$.",
-    "src": "Cahier Sésamath 5e, B6 série 4 ex. 8"
+    "expl": "$96\\,000 + \\dfrac{\\pi \\times 20 \\times 20 \\times 80}{2} \\approx 146\\,265$.",
+    "src": "Cahier Sésamath 5e, B6 série 4 ex. 8, nombres modifiés"
    },
    {
     "q": "Le plateau d’une table mesure $1{,}3$ m sur $0{,}8$ m sur $3$ cm. Son volume :",
@@ -703,28 +703,28 @@
     "src": "Cahier Sésamath 5e, B6 série 3 ex. 12"
    },
    {
-    "q": "L’eau coûte $2{,}30$ € le m³. Le prix d’un litre :",
+    "q": "L’eau coûte $2{,}80$ € le m³. Le prix d’un litre :",
     "choix": [
-     "$0{,}002\\,3$ €",
-     "$0{,}023$ €",
-     "$0{,}23$ €",
-     "$2{,}30$ €"
+     "$0{,}002\\,8$ €",
+     "$0{,}028$ €",
+     "$0{,}28$ €",
+     "$2{,}80$ €"
     ],
     "bonne": 0,
-    "expl": "$2{,}30 \\div 1\\,000$.",
-    "src": "Cahier Sésamath 5e, B6 série 3 ex. 13"
+    "expl": "$2{,}80 \\div 1\\,000$.",
+    "src": "Cahier Sésamath 5e, B6 série 3 ex. 13, nombres modifiés"
    },
    {
-    "q": "Remplir une piscine de $32$ m³ à $2{,}30$ € le m³ coûte :",
+    "q": "Remplir une piscine de $45$ m³ à $2{,}80$ € le m³ coûte :",
     "choix": [
-     "$73{,}60$ €",
-     "$7{,}36$ €",
-     "$736$ €",
-     "$34{,}30$ €"
+     "$126$ €",
+     "$12{,}60$ €",
+     "$1\\,260$ €",
+     "$47{,}80$ €"
     ],
     "bonne": 0,
-    "expl": "$32 \\times 2{,}30 = 73{,}60$.",
-    "src": "Cahier Sésamath 5e, B6 série 3 ex. 13 f"
+    "expl": "$45 \\times 2{,}80 = 126$.",
+    "src": "Cahier Sésamath 5e, B6 série 3 ex. 13 f, nombres modifiés"
    },
    {
     "q": "Deux cylindres empilés : rayon $1{,}5$ cm et hauteur $1$ cm, rayon $2$ cm et hauteur $2$ cm. Volume exact :",
@@ -787,16 +787,16 @@
     "src": "Cahier Sésamath 5e, B6 série 4 ex. 9 c"
    },
    {
-    "q": "Un pavé droit a pour volume $81$ dam³, une longueur de $2{,}5$ dam et une largeur de $2{,}7$ dam. Sa hauteur :",
+    "q": "Un pavé droit a pour volume $54$ dam³, une longueur de $2{,}5$ dam et une largeur de $2{,}4$ dam. Sa hauteur :",
     "choix": [
-     "$12$ dam",
-     "$1{,}2$ dam",
-     "$16{,}2$ dam",
-     "$6{,}75$ dam"
+     "$9$ dam",
+     "$0{,}9$ dam",
+     "$49{,}1$ dam",
+     "$6$ dam"
     ],
     "bonne": 0,
-    "expl": "$2{,}5 \\times 2{,}7 = 6{,}75$ et $81 \\div 6{,}75 = 12$.",
-    "src": "Cahier Sésamath 5e, B6 série 3 ex. 9"
+    "expl": "$2{,}5 \\times 2{,}4 = 6$ et $54 \\div 6 = 9$.",
+    "src": "Cahier Sésamath 5e, B6 série 3 ex. 9, nombres modifiés"
    }
   ]
  }

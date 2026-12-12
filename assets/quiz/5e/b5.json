@@ -18,16 +18,16 @@
     "src": "Cahier Sésamath 5e, B5 À retenir, p. 109"
    },
    {
-    "q": "ABCD est un parallélogramme et AB $= 7{,}5$ cm. Combien mesure CD, en cm ?",
+    "q": "ABCD est un parallélogramme et AB $= 6{,}8$ cm. Combien mesure CD, en cm ?",
     "type": "saisie",
     "rep": [
-     "7,5",
-     "7.5",
-     "7,5 cm",
-     "7.5 cm"
+     "6,8",
+     "6.8",
+     "6,8 cm",
+     "6.8 cm"
     ],
     "mode": "num",
-    "aff": "$7{,}5$ cm",
+    "aff": "$6{,}8$ cm",
     "expl": "Côtés opposés de même longueur : CD $=$ AB.",
     "src": "Cahier Sésamath 5e, B5 série 2 ex. 14, nombres modifiés"
    },
@@ -56,15 +56,15 @@
     "src": "Cahier Sésamath 5e, B5 série 2 ex. 14 b"
    },
    {
-    "q": "ABCD est un parallélogramme et $\\widehat{\\mathrm{ABC}}$ $= 112^\\circ$. Combien mesure $\\widehat{\\mathrm{BCD}}$, en degrés ?",
+    "q": "ABCD est un parallélogramme et $\\widehat{\\mathrm{ABC}}$ $= 116^\\circ$. Combien mesure $\\widehat{\\mathrm{BCD}}$, en degrés ?",
     "type": "saisie",
     "rep": [
-     "68",
-     "68 °"
+     "64",
+     "64 °"
     ],
     "mode": "num",
-    "aff": "$68^\\circ$",
-    "expl": "$\\widehat{\\mathrm{ABC}}$ et $\\widehat{\\mathrm{BCD}}$ sont consécutifs : $180 - 112 = 68$.",
+    "aff": "$64^\\circ$",
+    "expl": "$\\widehat{\\mathrm{ABC}}$ et $\\widehat{\\mathrm{BCD}}$ sont consécutifs : $180 - 116 = 64$.",
     "src": "Cahier Sésamath 5e, B5 série 2 ex. 14, nombres modifiés"
    },
    {
@@ -80,16 +80,18 @@
     "src": "Cahier Sésamath 5e, B5 série 2 ex. 14 c"
    },
    {
-    "q": "BLEU est un parallélogramme de centre S et BE $= 8$ cm. Combien mesure BS, en cm ?",
+    "q": "BLEU est un parallélogramme de centre S et BE $= 9$ cm. Combien mesure BS, en cm ?",
     "type": "saisie",
     "rep": [
-     "4",
-     "4 cm"
+     "4,5",
+     "4.5",
+     "4,5 cm",
+     "4.5 cm"
     ],
     "mode": "num",
-    "aff": "$4$ cm",
-    "expl": "Les diagonales se coupent en leur milieu : BS $= 8 \\div 2 = 4$.",
-    "src": "Cahier Sésamath 5e, B5 série 2 ex. 5"
+    "aff": "$4{,}5$ cm",
+    "expl": "Les diagonales se coupent en leur milieu : BS $= 9 \\div 2 = 4{,}5$.",
+    "src": "Cahier Sésamath 5e, B5 série 2 ex. 5, nombres modifiés"
    },
    {
     "q": "Un parallélogramme a un côté de $6$ cm et la hauteur relative à ce côté mesure $4$ cm. Quelle est son aire, en cm² ?",
@@ -628,51 +630,51 @@
     "src": "Cahier Sésamath 5e, B5 série 3 ex. 4"
    },
    {
-    "q": "Un parallélogramme a un côté de $11$ cm, l’autre de $13$ cm, une hauteur relative au premier de $12$ cm. Son aire et son périmètre :",
+    "q": "Un parallélogramme a un côté de $9$ cm, l’autre de $14$ cm, une hauteur relative au premier de $10$ cm. Son aire et son périmètre :",
     "choix": [
-     "$132$ cm² et $48$ cm",
-     "$143$ cm² et $48$ cm",
-     "$132$ cm² et $24$ cm",
-     "$66$ cm² et $48$ cm"
+     "$90$ cm² et $46$ cm",
+     "$126$ cm² et $46$ cm",
+     "$90$ cm² et $23$ cm",
+     "$45$ cm² et $46$ cm"
     ],
     "bonne": 0,
-    "expl": "$11 \\times 12 = 132$ ; $2 \\times (11 + 13) = 48$.",
+    "expl": "$9 \\times 10 = 90$ ; $2 \\times (9 + 14) = 46$.",
     "src": "Cahier Sésamath 5e, B5 série 4 ex. 5, nombres modifiés"
    },
    {
-    "q": "Côté $80$ m, hauteur relative $0{,}3$ hm. Aire du parallélogramme :",
+    "q": "Côté $70$ m, hauteur relative $0{,}4$ hm. Aire du parallélogramme :",
     "choix": [
-     "$2\\,400$ m²",
-     "$24$ m²",
-     "$240$ m²",
-     "$24\\,000$ m²"
+     "$2\\,800$ m²",
+     "$28$ m²",
+     "$280$ m²",
+     "$28\\,000$ m²"
     ],
     "bonne": 0,
-    "expl": "$0{,}3$ hm $= 30$ m ; $80 \\times 30 = 2\\,400$.",
+    "expl": "$0{,}4$ hm $= 40$ m ; $70 \\times 40 = 2\\,800$.",
     "src": "Cahier Sésamath 5e, B5 série 4 ex. 4, nombres modifiés"
    },
    {
-    "q": "Hauteur $150$ cm, aire $6$ m². Longueur du côté :",
+    "q": "Hauteur $120$ cm, aire $6$ m². Longueur du côté :",
+    "choix": [
+     "$5$ m",
+     "$0{,}05$ m",
+     "$7{,}2$ m",
+     "$50$ m"
+    ],
+    "bonne": 0,
+    "expl": "$120$ cm $= 1{,}2$ m ; $6 \\div 1{,}2 = 5$.",
+    "src": "Cahier Sésamath 5e, B5 série 4 ex. 4, nombres modifiés"
+   },
+   {
+    "q": "Aire $9{,}6$ m², côté $2{,}4$ m. Hauteur relative :",
     "choix": [
      "$4$ m",
-     "$0{,}04$ m",
-     "$9$ m",
-     "$40$ m"
+     "$7{,}2$ m",
+     "$23{,}04$ m",
+     "$0{,}4$ m"
     ],
     "bonne": 0,
-    "expl": "$150$ cm $= 1{,}5$ m ; $6 \\div 1{,}5 = 4$.",
-    "src": "Cahier Sésamath 5e, B5 série 4 ex. 4, nombres modifiés"
-   },
-   {
-    "q": "Aire $8{,}5$ m², côté $2{,}5$ m. Hauteur relative :",
-    "choix": [
-     "$3{,}4$ m",
-     "$6$ m",
-     "$21{,}25$ m",
-     "$0{,}34$ m"
-    ],
-    "bonne": 0,
-    "expl": "$8{,}5 \\div 2{,}5 = 3{,}4$.",
+    "expl": "$9{,}6 \\div 2{,}4 = 4$.",
     "src": "Cahier Sésamath 5e, B5 série 4 ex. 4, nombres modifiés"
    },
    {

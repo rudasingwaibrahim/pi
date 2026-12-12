@@ -723,16 +723,16 @@
     "src": "Pi 6e G2, DS blanc 2 ex. 1 b (Cahier Sésamath 6e, G2 série 2 ex. 11, nombres modifiés)"
    },
    {
-    "q": "Un solide plein est formé de colonnes de cubes de hauteurs : rangée de devant $1$, $1$, $1$ ; rangée du milieu $2$, $2$, $1$ ; rangée du fond $3$, $2$, $1$. Combien de cubes faut-il ajouter pour obtenir un grand cube de $3$ cubes sur $3$ cubes sur $3$ cubes ?",
+    "q": "Un solide plein est formé de colonnes de cubes de hauteurs : rangée de devant $1$, $1$, $2$ ; rangée du milieu $2$, $1$, $1$ ; rangée du fond $3$, $3$, $1$. Combien de cubes faut-il ajouter pour obtenir un grand cube de $3$ cubes sur $3$ cubes sur $3$ cubes ?",
     "choix": [
-     "$13$",
-     "$14$",
+     "$12$",
+     "$15$",
      "$18$",
      "$9$"
     ],
     "bonne": 0,
-    "expl": "Le solide a $3+5+6=14$ cubes ; le grand cube en a $27$ : $27-14=13$.",
-    "src": "Pi 6e G2, DM 2 ex. 2 (Cahier Sésamath 6e, G2 série 2 ex. 8, nombres modifiés)"
+    "expl": "Le solide a $4+4+7=15$ cubes ; le grand cube en a $27$ : $27-15=12$.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 8, nombres modifiés"
    },
    {
     "q": "Un solide plein est formé de colonnes de cubes de hauteurs : rangée de devant $3$, $3$, $1$ ; rangée du milieu $3$, $2$, $2$ ; rangée du fond $3$, $3$, $3$. Combien contient-il de cubes ?",
@@ -747,16 +747,16 @@
     "src": "Cahier Sésamath 6e, G2 série 2 ex. 8 b (planche 2 ex. 4)"
    },
    {
-    "q": "Le solide plein précédent (devant $1$, $1$, $1$ ; milieu $2$, $2$, $1$ ; fond $3$, $2$, $1$, de gauche à droite) est vu de face. Combien de carrés compte sa vue de face ?",
+    "q": "Le solide plein précédent (devant $1$, $1$, $2$ ; milieu $2$, $1$, $1$ ; fond $3$, $3$, $1$, de gauche à droite) est vu de face. Combien de carrés compte sa vue de face ?",
     "choix": [
-     "$6$",
+     "$8$",
      "$3$",
      "$9$",
-     "$14$"
+     "$15$"
     ],
     "bonne": 0,
-    "expl": "De face, on voit pour chaque colonne la pile la plus haute : $3$, $2$ et $1$ cubes, soit $6$ carrés.",
-    "src": "Pi 6e G2, DM 2 ex. 3 (Cahier Sésamath 6e, G2 série 2 ex. 9 d-e, figure modifiée)"
+    "expl": "De face, on voit pour chaque colonne la pile la plus haute : $3$, $3$ et $2$ cubes, soit $8$ carrés.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 9 d-e, figure modifiée"
    },
    {
     "q": "Un assemblage de $7$ cubes posé sur une table a une vue de dessus formée de $6$ carrés. Chaque colonne a $1$ ou $2$ cubes. Combien de colonnes ont $2$ cubes ?",

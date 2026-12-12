@@ -634,7 +634,7 @@
     "src": "DS blanc 2 ex. 1 (A5 série 3)"
    },
    {
-    "q": "Margaux a écrit $2(x+3)=2x+3$. Quelle est la bonne réponse ?",
+    "q": "Yuki a écrit $2(x+3)=2x+3$. Quelle est la bonne réponse ?",
     "choix": [
      "$2x+6$",
      "$2x+5$",
@@ -643,7 +643,7 @@
     ],
     "bonne": 0,
     "expl": "On multiplie chaque terme : $2\\times x+2\\times3=2x+6$.",
-    "src": "Cahier Sésamath 5e, A5 série 4 ex. 9 a"
+    "src": "Cahier Sésamath 5e, A5 série 4 ex. 9 a, prénom remplacé"
    },
    {
     "q": "Quelle est la forme réduite de $3(x-2)+x+1$ ?",

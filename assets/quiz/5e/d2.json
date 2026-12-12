@@ -85,16 +85,16 @@
     "src": "Cahier Sésamath 5e, D2 série 1 ex. 3 b"
    },
    {
-    "q": "Avec $T_R=1{,}38\\times T-8{,}77$, calcule $T_R$ pour $T=0$.",
+    "q": "Avec $T_R=1{,}38\\times T-8{,}77$, calcule $T_R$ pour $T=4$.",
     "type": "saisie",
     "rep": [
-     "-8,77",
-     "-8.77",
-     "−8,77"
+     "-3,25",
+     "-3.25",
+     "−3,25"
     ],
     "mode": "num",
-    "expl": "$1{,}38\\times0-8{,}77=-8{,}77$.",
-    "src": "Cahier Sésamath 5e, D2 série 1 ex. 3 b"
+    "expl": "$1{,}38\\times4-8{,}77=5{,}52-8{,}77=-3{,}25$.",
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 3 b, nombres modifiés"
    },
    {
     "q": "Programme : multiplier un nombre par lui-même, puis soustraire le triple du nombre. Résultat pour $4$ ?",
@@ -215,7 +215,7 @@
     "src": "Cahier Sésamath 5e, D2 série 1 ex. 2 a"
    },
    {
-    "q": "Kyana parcourt $10$ km en $30$ min à vélo. Sa vitesse moyenne, en km/h ?",
+    "q": "Nia parcourt $10$ km en $30$ min à vélo. Sa vitesse moyenne, en km/h ?",
     "type": "saisie",
     "rep": [
      "20",
@@ -224,7 +224,7 @@
     ],
     "mode": "num",
     "expl": "$20$ km en $60$ min : $20$ km/h.",
-    "src": "Cahier Sésamath 5e, D2 série 1 ex. 7 c"
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 7 c, prénom remplacé"
    },
    {
     "q": "Sur la droite qui passe par l’origine et par le point $(2\\,;1)$, quelle est l’ordonnée du point d’abscisse $7$ ?",
@@ -384,7 +384,7 @@
     "src": "Pi 5e D2, cours 3.1 ; Cahier Sésamath 5e, D2 À retenir p. 161"
    },
    {
-    "q": "Kyana va chez son amie, y reste, puis rentre. Sur le graphique de la distance au domicile en fonction du temps, le séjour chez l’amie correspond à :",
+    "q": "Nia va chez son amie, y reste, puis rentre. Sur le graphique de la distance au domicile en fonction du temps, le séjour chez l’amie correspond à :",
     "choix": [
      "un segment horizontal",
      "un segment qui monte",
@@ -393,7 +393,7 @@
     ],
     "bonne": 0,
     "expl": "Pendant le séjour, la distance au domicile ne change pas.",
-    "src": "Cahier Sésamath 5e, D2 série 1 ex. 7"
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 7, prénom remplacé"
    },
    {
     "q": "Le camion roule de $10$ h à $11$ h, s’arrête jusqu’à $12$ h $15$, puis repart. Combien de temps dure l’arrêt ?",
@@ -605,28 +605,28 @@
     "src": "Cahier Sésamath 5e, D2 série 1 ex. 6 b"
    },
    {
-    "q": "Quand on double le diamètre d’une éolienne (de $20$ m à $40$ m), la puissance $P=0{,}25\\times D\\times D$ est :",
+    "q": "Quand on triple le diamètre d’une éolienne (de $10$ m à $30$ m), la puissance $P=0{,}25\\times D\\times D$ est :",
     "choix": [
-     "multipliée par $4$",
-     "doublée",
+     "multipliée par $9$",
+     "triplée",
      "inchangée",
-     "multipliée par $8$"
+     "multipliée par $6$"
     ],
     "bonne": 0,
-    "expl": "Pour $D=20$, $P=100$ ; pour $D=40$, $P=400$ : c’est $4$ fois plus.",
-    "src": "Pi 5e D2, DM 2 ex. 1"
+    "expl": "Pour $D=10$, $P=25$ ; pour $D=30$, $P=225$ : c’est $9$ fois plus.",
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 6, nombres modifiés"
    },
    {
-    "q": "Programme : multiplier par lui-même, ajouter $5$. Quelle formule donne le résultat en fonction de $x$ ?",
+    "q": "Programme : multiplier par lui-même, ajouter $7$. Quelle formule donne le résultat en fonction de $x$ ?",
     "choix": [
-     "$x\\times x+5$",
-     "$x\\times5+5$",
-     "$2\\times x+5$",
-     "$x+x+5$"
+     "$x\\times x+7$",
+     "$x\\times7+7$",
+     "$2\\times x+7$",
+     "$x+x+7$"
     ],
     "bonne": 0,
     "expl": "« Multiplier par lui-même » donne $x\\times x$.",
-    "src": "Pi 5e D2, DM 2 ex. 3"
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 4, nombres modifiés"
    },
    {
     "q": "Le programme $x\\times x+2\\times x$ appliqué à $0{,}5$ donne :",
@@ -653,28 +653,28 @@
     "src": "Cahier Sésamath 5e, D2 série 1 ex. 3 b"
    },
    {
-    "q": "Une droite passe par l’origine et par $(2\\,;3)$. Quelle est l’ordonnée de son point d’abscisse $4$ ?",
+    "q": "Une droite passe par l’origine et par $(2\\,;5)$. Quelle est l’ordonnée de son point d’abscisse $6$ ?",
     "choix": [
-     "$6$",
+     "$15$",
+     "$9$",
      "$5$",
-     "$3$",
-     "$8$"
+     "$12$"
     ],
     "bonne": 0,
-    "expl": "Quand l’abscisse double (de $2$ à $4$), l’ordonnée double aussi : $2\\times3=6$.",
-    "src": "Pi 5e D2, DM 1 ex. 4"
+    "expl": "Quand l’abscisse est multipliée par $3$ (de $2$ à $6$), l’ordonnée aussi : $3\\times5=15$.",
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 8, droite modifiée"
    },
    {
-    "q": "Le volume d’un cylindre de rayon $2$ cm et de hauteur $10$ cm, arrondi au centième, vaut :",
+    "q": "Le volume d’un cylindre de rayon $2$ cm et de hauteur $7$ cm, arrondi au centième, vaut :",
     "choix": [
-     "$125{,}66$ cm³",
-     "$62{,}83$ cm³",
-     "$40$ cm³",
+     "$87{,}96$ cm³",
+     "$43{,}98$ cm³",
+     "$28$ cm³",
      "$12{,}57$ cm³"
     ],
     "bonne": 0,
-    "expl": "$\\pi\\times2\\times2\\times10=40\\pi\\approx125{,}66$.",
-    "src": "Pi 5e D2, DM 2 ex. 4"
+    "expl": "$\\pi\\times2\\times2\\times7=28\\pi\\approx87{,}96$.",
+    "src": "Cahier Sésamath 5e, D2 série 2 ex. 3, nombres modifiés"
    },
    {
     "q": "Le volume d’un cylindre de rayon donné est-il proportionnel à sa hauteur ?",
@@ -689,19 +689,19 @@
     "src": "Cahier Sésamath 5e, D2 série 2 ex. 3 d"
    },
    {
-    "q": "Lots de $4$ stylos à $6$ €, stylo seul à $2$ €. Combien coûtent $7$ stylos ?",
+    "q": "Lots de $5$ stylos à $8$ €, stylo seul à $2$ €. Combien coûtent $8$ stylos ?",
     "choix": [
-     "$12$ €",
      "$14$ €",
-     "$10{,}50$ €",
-     "$8$ €"
+     "$16$ €",
+     "$12{,}80$ €",
+     "$10$ €"
     ],
     "bonne": 0,
-    "expl": "Un lot et $3$ stylos : $6+3\\times2=12$ €.",
-    "src": "Pi 5e D2, DM 2 ex. 2"
+    "expl": "Un lot et $3$ stylos : $8+3\\times2=14$ €.",
+    "src": "Cahier Sésamath 5e, D2 série 2 ex. 5, nombres et contexte modifiés"
    },
    {
-    "q": "Tom va à $1$ km de chez lui en $10$ min. Sa vitesse à l’aller est :",
+    "q": "Santiago va à $1$ km de chez lui en $10$ min. Sa vitesse à l’aller est :",
     "choix": [
      "$6$ km/h",
      "$10$ km/h",
@@ -710,7 +710,7 @@
     ],
     "bonne": 0,
     "expl": "$1$ km en $10$ min, donc $6$ km en $60$ min.",
-    "src": "Pi 5e D2, DS blanc 1 ex. 1"
+    "src": "Pi 5e D2, DS blanc 1 ex. 1, prénom remplacé"
    },
    {
     "q": "Une randonneuse parcourt $10$ km en $2$ h $30$ min (pause comprise). Sa vitesse moyenne est :",
@@ -737,7 +737,7 @@
     "src": "Pi 5e D2, DS blanc 1 ex. 3"
    },
    {
-    "q": "Graphique de la distance au domicile : Kyana arrive chez son amie au bout de $30$ min et repart à $75$ min. Combien de temps reste-t-elle ?",
+    "q": "Graphique de la distance au domicile : Nia arrive chez son amie au bout de $30$ min et repart à $75$ min. Combien de temps reste-t-elle ?",
     "choix": [
      "$45$ min",
      "$75$ min",
@@ -746,7 +746,7 @@
     ],
     "bonne": 0,
     "expl": "$75-30=45$ min.",
-    "src": "Cahier Sésamath 5e, D2 série 1 ex. 7 b"
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 7 b, prénom remplacé"
    },
    {
     "q": "Lequel de ces graphiques représente une situation de proportionnalité ?",
@@ -785,16 +785,16 @@
     "src": "Pi 5e D2, DS blanc 2 ex. 2"
    },
    {
-    "q": "Pour des rectangles de côté $4$ cm, quelle formule donne l’aire en fonction de l’autre côté $\\ell$ ?",
+    "q": "Pour des rectangles de côté $6$ cm, quelle formule donne l’aire en fonction de l’autre côté $\\ell$ ?",
     "choix": [
-     "$\\mathcal{A}=4\\times\\ell$",
-     "$\\mathcal{A}=4+\\ell$",
+     "$\\mathcal{A}=6\\times\\ell$",
+     "$\\mathcal{A}=6+\\ell$",
      "$\\mathcal{A}=\\ell\\times\\ell$",
-     "$\\mathcal{A}=2\\times(4+\\ell)$"
+     "$\\mathcal{A}=2\\times(6+\\ell)$"
     ],
     "bonne": 0,
-    "expl": "Aire d’un rectangle : longueur $\\times$ largeur. $2\\times(4+\\ell)$ serait le périmètre.",
-    "src": "Pi 5e D2, DM 1 ex. 3"
+    "expl": "Aire d’un rectangle : longueur $\\times$ largeur. $2\\times(6+\\ell)$ serait le périmètre.",
+    "src": "Cahier Sésamath 5e, D2 série 2 ex. 4, nombres modifiés"
    }
   ]
  }

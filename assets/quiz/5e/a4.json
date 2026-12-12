@@ -135,15 +135,15 @@
     "src": "Cahier Sésamath 5e, A4 série 3 ex. 1"
    },
    {
-    "q": "Écris $125$ sous la forme d’un cube.",
+    "q": "Écris $216$ sous la forme d’un cube.",
     "type": "saisie",
     "rep": [
-     "5^3",
-     "5³"
+     "6^3",
+     "6³"
     ],
-    "aff": "$5^3$",
-    "expl": "$125 = 5 \\times 5 \\times 5 = 5^3$.",
-    "src": "Cahier Sésamath 5e, A4 série 3 ex. 2"
+    "aff": "$6^3$",
+    "expl": "$216 = 6 \\times 6 \\times 6 = 6^3$.",
+    "src": "Cahier Sésamath 5e, A4 série 3 ex. 2, nombres modifiés"
    },
    {
     "q": "Écris $7 \\times 7 \\times 7$ avec un exposant.",
@@ -629,40 +629,40 @@
     "src": "Cahier Sésamath 5e, A4 série 4 ex. 5"
    },
    {
-    "q": "Pour $x = 3$, l’égalité $2x^2 = 6x$ est-elle vraie ?",
+    "q": "Pour $x = 2$, l’égalité $3x^2 = 6x$ est-elle vraie ?",
     "choix": [
-     "Oui : les deux membres valent $18$.",
-     "Non : $36 \\neq 18$.",
-     "Non : $12 \\neq 18$.",
+     "Oui : les deux membres valent $12$.",
+     "Non : $36 \\neq 12$.",
+     "Non : $18 \\neq 12$.",
      "Oui : les deux membres valent $36$."
     ],
     "bonne": 0,
-    "expl": "$2 \\times 9 = 18$ et $6 \\times 3 = 18$.",
-    "src": "Cahier Sésamath 5e, A4 série 4 ex. 4"
+    "expl": "$3 \\times 4 = 12$ et $6 \\times 2 = 12$.",
+    "src": "Cahier Sésamath 5e, A4 série 4 ex. 4, nombres modifiés"
    },
    {
-    "q": "Pour $y = 6$, combien vaut $3y^3 + 5y - 4$ ?",
+    "q": "Pour $y = 4$, combien vaut $3y^3 + 5y - 4$ ?",
     "choix": [
-     "$674$",
-     "$134$",
-     "$5\\,858$",
-     "$350$"
+     "$208$",
+     "$64$",
+     "$1\\,744$",
+     "$160$"
     ],
     "bonne": 0,
-    "expl": "$3 \\times 216 + 30 - 4 = 674$.",
-    "src": "Cahier Sésamath 5e, A4 série 4 ex. 8"
+    "expl": "$3 \\times 64 + 20 - 4 = 208$.",
+    "src": "Cahier Sésamath 5e, A4 série 4 ex. 8, nombres modifiés"
    },
    {
-    "q": "Pour $y = 4$ et $x = 2$, combien vaut $y(x + 4) + 7y^2 + 5$ ?",
+    "q": "Pour $y = 3$ et $x = 2$, combien vaut $y(x + 4) + 7y^2 + 5$ ?",
     "choix": [
-     "$141$",
-     "$813$",
-     "$85$",
-     "$253$"
+     "$86$",
+     "$464$",
+     "$65$",
+     "$149$"
     ],
     "bonne": 0,
-    "expl": "$4 \\times 6 + 7 \\times 16 + 5 = 24 + 112 + 5 = 141$.",
-    "src": "Cahier Sésamath 5e, A4 série 4 ex. 8"
+    "expl": "$3 \\times 6 + 7 \\times 9 + 5 = 18 + 63 + 5 = 86$.",
+    "src": "Cahier Sésamath 5e, A4 série 4 ex. 8, nombres modifiés"
    },
    {
     "q": "Pour $a = 4$, combien vaut $(3a)^2 - 7$ ?",
@@ -713,16 +713,16 @@
     "src": "Cahier Sésamath 5e, A4 série 3 ex. 9"
    },
    {
-    "q": "Une feuille carrée de $5$ cm de côté est agrandie : son côté est multiplié par $3$. Par combien son aire est-elle multipliée ?",
+    "q": "Une feuille carrée de $4$ cm de côté est agrandie : son côté est multiplié par $5$. Par combien son aire est-elle multipliée ?",
     "choix": [
-     "$9$",
-     "$3$",
-     "$6$",
-     "$27$"
+     "$25$",
+     "$5$",
+     "$10$",
+     "$125$"
     ],
     "bonne": 0,
-    "expl": "$15^2 = 225$ et $225 \\div 25 = 9 = 3^2$.",
-    "src": "Cahier Sésamath 5e, A4 série 3 ex. 16"
+    "expl": "$20^2 = 400$ et $400 \\div 16 = 25 = 5^2$.",
+    "src": "Cahier Sésamath 5e, A4 série 3 ex. 16, nombres modifiés"
    },
    {
     "q": "Quatre petits carrés identiques forment un grand carré d’aire $81$ cm². Quel est le côté d’un petit carré ?",
@@ -737,16 +737,16 @@
     "src": "Cahier Sésamath 5e, A4 série 2 ex. 14"
    },
    {
-    "q": "Comment écrire $72$ avec des puissances ?",
+    "q": "Comment écrire $200$ avec des puissances ?",
     "choix": [
-     "$2^3 \\times 3^2$",
-     "$2^2 \\times 3^3$",
-     "$3^2 \\times 2^2$",
-     "$6^3$"
+     "$2^3 \\times 5^2$",
+     "$2^2 \\times 5^3$",
+     "$5^2 \\times 2^2$",
+     "$20^2$"
     ],
     "bonne": 0,
-    "expl": "$72 = 8 \\times 9 = 2^3 \\times 3^2$.",
-    "src": "Cahier Sésamath 5e, A4 série 2 ex. 6"
+    "expl": "$200 = 8 \\times 25 = 2^3 \\times 5^2$.",
+    "src": "Cahier Sésamath 5e, A4 série 2 ex. 6, nombres modifiés"
    }
   ]
  }

@@ -72,18 +72,18 @@
     "src": "Pi 5e E1, cours 1.2 ; Cahier Sésamath 5e, E1 série 1 ex. 3 D"
    },
    {
-    "q": "Le lutin va en $(50\\,;20)$, s’oriente à $90$ et avance de $100$ pas. Quelles sont ses coordonnées ?",
+    "q": "Le lutin va en $(-40\\,;30)$, s’oriente à $90$ et avance de $120$ pas. Quelles sont ses coordonnées ?",
     "type": "saisie",
     "rep": [
-     "(150 ; 20)",
-     "(150;20)",
-     "150 ; 20",
-     "150;20",
-     "(150,20)"
+     "(80 ; 30)",
+     "(80;30)",
+     "80 ; 30",
+     "80;30",
+     "(80,30)"
     ],
-    "aff": "$(150\\,;20)$",
-    "expl": "Vers la droite : l’abscisse augmente de $100$.",
-    "src": "Pi 5e E1, DM 1 ex. 1 B"
+    "aff": "$(80\\,;30)$",
+    "expl": "Vers la droite : l’abscisse augmente de $120$ : $-40+120=80$.",
+    "src": "Cahier Sésamath 5e, E1 série 1 ex. 3, nombres modifiés"
    },
    {
     "q": "Script : mettre ma variable à $3+5$ ; mettre ma variable à $5\\times$ ma variable ; mettre ma variable à ma variable $-3$ ; dire ma variable. Que dit le lutin ?",
@@ -106,14 +106,14 @@
     "src": "Pi 5e E1, cours 3.1 ; Cahier Sésamath 5e, E1 série 1 ex. 5"
    },
    {
-    "q": "Programme : multiplier par $3$, ajouter $4$, multiplier par $2$. Résultat pour $5$ ?",
+    "q": "Programme : multiplier par $4$, ajouter $3$, multiplier par $2$. Résultat pour $5$ ?",
     "type": "saisie",
     "rep": [
-     "38"
+     "46"
     ],
     "mode": "num",
-    "expl": "$15$ ; $19$ ; $38$.",
-    "src": "Pi 5e E1, DM 1 ex. 2"
+    "expl": "$20$ ; $23$ ; $46$.",
+    "src": "Cahier Sésamath 5e, E1 série 1 ex. 5, nombres modifiés"
    },
    {
     "q": "Quelle valeur donne le bloc $12$ + ($5$ * $3$) ? (les parenthèses indiquent les blocs emboîtés)",
@@ -442,16 +442,16 @@
     "src": "Pi 5e E1, cours 4.1"
    },
    {
-    "q": "« répéter $2$ fois : avancer de $80$, tourner de $90$, avancer de $40$, tourner de $90$ » trace :",
+    "q": "« répéter $2$ fois : avancer de $90$, tourner de $90$, avancer de $50$, tourner de $90$ » trace :",
     "choix": [
-     "un rectangle de $80$ sur $40$",
-     "un carré de côté $80$",
-     "un carré de côté $40$",
+     "un rectangle de $90$ sur $50$",
+     "un carré de côté $90$",
+     "un carré de côté $50$",
      "un triangle"
     ],
     "bonne": 0,
     "expl": "Deux fois une longueur et une largeur : un rectangle.",
-    "src": "Pi 5e E1, DM 2 ex. 3"
+    "src": "Cahier Sésamath 5e, E1 série 3 ex. 1, figure modifiée"
    },
    {
     "q": "Le programme « avancer de $20$ pas puis dire Bonjour ! » et le programme « dire Bonjour ! puis avancer de $20$ pas » :",
@@ -579,16 +579,16 @@
     "src": "Pi 5e E1, DS blanc 2 ex. 2"
    },
    {
-    "q": "Quelle formule correspond au programme « multiplier $x$ par $3$, ajouter $4$, multiplier le résultat par $2$ » ?",
+    "q": "Quelle formule correspond au programme « multiplier $x$ par $4$, ajouter $3$, multiplier le résultat par $2$ » ?",
     "choix": [
-     "$2\\times(3\\times x+4)$",
-     "$3\\times x+4\\times2$",
-     "$2\\times3\\times x+4$",
-     "$3\\times(x+4)\\times2$"
+     "$2\\times(4\\times x+3)$",
+     "$4\\times x+3\\times2$",
+     "$2\\times4\\times x+3$",
+     "$4\\times(x+3)\\times2$"
     ],
     "bonne": 0,
-    "expl": "Le résultat de $3\\times x+4$ est entièrement multiplié par $2$.",
-    "src": "Pi 5e E1, DM 1 ex. 2"
+    "expl": "Le résultat de $4\\times x+3$ est entièrement multiplié par $2$.",
+    "src": "Cahier Sésamath 5e, E1 série 1 ex. 5, nombres modifiés"
    },
    {
     "q": "Le programme du cours (multiplier par $2$, ajouter $5$, multiplier par $4$) appliqué à $2{,}5$ donne :",
@@ -699,28 +699,28 @@
     "src": "Cahier Sésamath 5e, E1 série 2 ex. 7 d"
    },
    {
-    "q": "Pour tracer un octogone régulier avec une boucle, il faut :",
+    "q": "Pour tracer un décagone régulier ($10$ côtés) avec une boucle, il faut :",
     "choix": [
-     "répéter $8$ fois et tourner de $45$ degrés",
-     "répéter $8$ fois et tourner de $90$ degrés",
-     "répéter $6$ fois et tourner de $45$ degrés",
-     "répéter $45$ fois et tourner de $8$ degrés"
+     "répéter $10$ fois et tourner de $36$ degrés",
+     "répéter $10$ fois et tourner de $90$ degrés",
+     "répéter $8$ fois et tourner de $36$ degrés",
+     "répéter $36$ fois et tourner de $10$ degrés"
     ],
     "bonne": 0,
-    "expl": "$360\\div8=45$.",
-    "src": "Pi 5e E1, DM 2 ex. 2"
+    "expl": "$360\\div10=36$.",
+    "src": "Cahier Sésamath 5e, E1 série 3 ex. 2, nombres modifiés"
    },
    {
-    "q": "Que trace « répéter $5$ fois : avancer de $60$, tourner de $72$ degrés » ?",
+    "q": "Que trace « répéter $4$ fois : avancer de $60$, tourner de $90$ degrés » ?",
     "choix": [
-     "un pentagone régulier",
-     "un hexagone régulier",
      "un carré",
-     "une étoile à $72$ branches"
+     "un pentagone régulier",
+     "un triangle équilatéral",
+     "une étoile à $90$ branches"
     ],
     "bonne": 0,
-    "expl": "$5$ côtés et $5\\times72=360$.",
-    "src": "Pi 5e E1, DM 2 ex. 2"
+    "expl": "$4$ côtés égaux et $4\\times90=360$ : un carré.",
+    "src": "Cahier Sésamath 5e, E1 série 3 ex. 2, nombres modifiés"
    },
    {
     "q": "Après « répéter $4$ fois : avancer de $50$, tourner de $90$ », le lutin :",

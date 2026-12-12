@@ -56,14 +56,14 @@
     "src": "Cahier Sésamath 6e, P1 série 1 ex. 1 e"
    },
    {
-    "q": "Clara a $24$ billes. Son frère en a trois fois moins. Combien de billes a son frère ?",
+    "q": "Kalani a $27$ billes. Son frère en a trois fois moins. Combien de billes a son frère ?",
     "type": "saisie",
     "rep": [
-     "8"
+     "9"
     ],
     "mode": "num",
-    "expl": "« Trois fois moins » : on divise par $3$. $24\\div3=8$ billes (et pas $24-3=21$).",
-    "src": "Pi 6e P1, cours 1 ; Cahier Sésamath 6e, P1 série 1 ex. 13 a"
+    "expl": "« Trois fois moins » : on divise par $3$. $27\\div3=9$ billes (et pas $27-3=24$).",
+    "src": "Pi 6e P1, cours 1 ; Cahier Sésamath 6e, P1 série 1 ex. 13 a, nombres modifiés, prénom remplacé"
    },
    {
     "q": "Un musée accueille $600$ visiteurs un lundi. Le dimanche, il y en a trois fois plus. Combien de visiteurs le dimanche ?",
@@ -78,7 +78,7 @@
     "src": "Pi 6e P1, cours 1 ; Cahier Sésamath 6e, P1 série 1 ex. 13 b"
    },
    {
-    "q": "Amandine a payé $14{,}40$ € pour $3$ kg de pommes. Quel est le prix d’un kilogramme, en euros ?",
+    "q": "Ana a payé $14{,}40$ € pour $3$ kg de pommes. Quel est le prix d’un kilogramme, en euros ?",
     "type": "saisie",
     "rep": [
      "4,8",
@@ -93,7 +93,7 @@
     "mode": "num",
     "aff": "$4{,}80$ €",
     "expl": "Pour $1$ kg (trois fois moins), on paie trois fois moins : $14{,}40\\div3=4{,}80$ €.",
-    "src": "Pi 6e P1, cours 2 ; Cahier Sésamath 6e, P1 série 2 ex. 1"
+    "src": "Pi 6e P1, cours 2 ; Cahier Sésamath 6e, P1 série 2 ex. 1, prénom remplacé"
    },
    {
     "q": "Trois kiwis coûtent $1{,}80$ €. Quel est le prix d’un kiwi, en euros ?",
@@ -307,7 +307,7 @@
     "src": "Cahier Sésamath 6e, P1 série 2 ex. 16 a"
    },
    {
-    "q": "Avec $2{,}5$ L de peinture, Luc peint $30$ m². Quelle surface peint-il avec $8$ L, en m² ?",
+    "q": "Avec $2{,}5$ L de peinture, Noah peint $30$ m². Quelle surface peint-il avec $8$ L, en m² ?",
     "type": "saisie",
     "rep": [
      "96",
@@ -316,8 +316,8 @@
     ],
     "mode": "num",
     "aff": "$96$ m²",
-    "expl": "Avec $10$ L ($4$ fois $2{,}5$ L), Luc peint $4\\times30=120$ m² ; avec $1$ L, $10$ fois moins : $12$ m². Avec $8$ L : $8\\times12=96$ m².",
-    "src": "Cahier Sésamath 6e, P1 série 2 ex. 33 a"
+    "expl": "Avec $10$ L ($4$ fois $2{,}5$ L), Noah peint $4\\times30=120$ m² ; avec $1$ L, $10$ fois moins : $12$ m². Avec $8$ L : $8\\times12=96$ m².",
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 33 a, prénom remplacé"
    },
    {
     "q": "Quatre manuels identiques pèsent $2$ kg ensemble. Quelle est la masse de huit de ces manuels, en kg ?",
@@ -344,7 +344,7 @@
     "src": "Pi 6e P1, cours 1"
    },
    {
-    "q": "Nassim a $11$ ans et chausse du $35$. Peut-on calculer sa pointure à $22$ ans ?",
+    "q": "Malik a $11$ ans et chausse du $35$. Peut-on calculer sa pointure à $22$ ans ?",
     "type": "choix",
     "choix": [
      "oui : $70$",
@@ -352,7 +352,7 @@
     ],
     "bonne": 1,
     "expl": "La pointure ne double pas quand l’âge double : ce n’est pas une situation de proportionnalité.",
-    "src": "Pi 6e P1, cours 2 ; Cahier Sésamath 6e, P1 série 2 ex. 9"
+    "src": "Pi 6e P1, cours 2 ; Cahier Sésamath 6e, P1 série 2 ex. 9, prénom remplacé"
    }
   ]
  },
@@ -384,27 +384,27 @@
     "src": "Cahier Sésamath 6e, P1 série 1 ex. 2 b"
    },
    {
-    "q": "« $24=8\\times3$ » se traduit par :",
+    "q": "« $28=7\\times4$ » se traduit par :",
     "choix": [
-     "$24$ est trois fois plus grand que $8$",
-     "$8$ est trois fois plus grand que $24$",
-     "$24$ est trois fois plus petit que $8$",
-     "$24$ est $3$ de plus que $8$"
+     "$28$ est quatre fois plus grand que $7$",
+     "$7$ est quatre fois plus grand que $28$",
+     "$28$ est quatre fois plus petit que $7$",
+     "$28$ est $4$ de plus que $7$"
     ],
     "bonne": 0,
-    "expl": "$24=8\\times3$ : $24$ est trois fois plus grand que $8$, et $8$ est trois fois plus petit que $24$.",
-    "src": "Pi 6e P1, cours 1 ; Cahier Sésamath 6e, P1 série 1 ex. 6"
+    "expl": "$28=7\\times4$ : $28$ est quatre fois plus grand que $7$, et $7$ est quatre fois plus petit que $28$.",
+    "src": "Pi 6e P1, cours 1 ; Cahier Sésamath 6e, P1 série 1 ex. 6, nombres modifiés"
    },
    {
-    "q": "Combien vaut « trois fois moins que $24$ » ?",
+    "q": "Combien vaut « trois fois moins que $27$ » ?",
     "choix": [
-     "$8$",
-     "$21$",
-     "$72$",
-     "$27$"
+     "$9$",
+     "$24$",
+     "$81$",
+     "$30$"
     ],
     "bonne": 0,
-    "expl": "Trois fois moins : $24\\div3=8$. Ce n’est pas « $3$ de moins » ($24-3=21$).",
+    "expl": "Trois fois moins : $27\\div3=9$. Ce n’est pas « $3$ de moins » ($27-3=24$).",
     "src": "Pi 6e P1, cours 1"
    },
    {
@@ -492,7 +492,7 @@
     "src": "Cahier Sésamath 6e, P1 série 2 ex. 6 b"
    },
    {
-    "q": "Mathieu a marqué deux buts en $45$ minutes. Combien de buts va-t-il marquer en $90$ minutes ?",
+    "q": "Hugo a marqué deux buts en $45$ minutes. Combien de buts va-t-il marquer en $90$ minutes ?",
     "choix": [
      "On ne peut pas savoir : ce n’est pas proportionnel",
      "$4$ buts",
@@ -501,7 +501,7 @@
     ],
     "bonne": 0,
     "expl": "Le nombre de buts n’est pas proportionnel au temps de jeu.",
-    "src": "Cahier Sésamath 6e, P1 série 2 ex. 12"
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 12, prénom remplacé"
    },
    {
     "q": "Une moto consomme en moyenne $4$ L d’essence pour $100$ km. Quelle est sa consommation pour $350$ km ?",
@@ -576,8 +576,8 @@
    },
    {
     "titre": "Fois plus, fois moins",
-    "texte": "« $4$ fois plus » se traduit par une {{multiplication}} par $4$ ; « $4$ fois moins » se traduit par une {{division}} par $4$. Trois fois moins que $24$, c’est {{8|huit}}.",
-    "expl": "$24\\div3=8$ ; ce n’est pas « $3$ de moins ».",
+    "texte": "« $4$ fois plus » se traduit par une {{multiplication}} par $4$ ; « $4$ fois moins » se traduit par une {{division}} par $4$. Trois fois moins que $27$, c’est {{9|neuf}}.",
+    "expl": "$27\\div3=9$ ; ce n’est pas « $3$ de moins ».",
     "src": "Pi 6e P1, cours 1"
    },
    {
@@ -791,7 +791,7 @@
     "src": "Cahier Sésamath 6e, P1 série 2 ex. 14 a"
    },
    {
-    "q": "Jane a $11$ ans et son père $35$ ans. Quand Jane aura $33$ ans, quel sera l’âge de son père ?",
+    "q": "Mei a $11$ ans et son père $35$ ans. Quand Mei aura $33$ ans, quel sera l’âge de son père ?",
     "choix": [
      "$57$ ans",
      "$105$ ans",
@@ -800,7 +800,7 @@
     ],
     "bonne": 0,
     "expl": "Ce n’est pas proportionnel : le père a toujours $24$ ans de plus. $33+24=57$ ans.",
-    "src": "Cahier Sésamath 6e, P1 série 2 ex. 13 b"
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 13 b, prénom remplacé"
    },
    {
     "q": "Un robinet remplit $8$ seaux de $10$ litres en deux minutes. Quelle quantité d’eau s’écoule en une heure (débit constant) ?",
@@ -839,7 +839,7 @@
     "src": "Cahier Sésamath 6e, P1 série 2 ex. 36 c"
    },
    {
-    "q": "Cinéma — tarif C : $10{,}20$ € d’abonnement par mois et $5{,}80$ € la séance. Combien paie Céline pour $3$ séances ce mois-ci ?",
+    "q": "Cinéma — tarif C : $10{,}20$ € d’abonnement par mois et $5{,}80$ € la séance. Combien paie Sofia pour $3$ séances ce mois-ci ?",
     "choix": [
      "$27{,}60$ €",
      "$17{,}40$ €",
@@ -848,7 +848,7 @@
     ],
     "bonne": 0,
     "expl": "$10{,}20+3\\times5{,}80=10{,}20+17{,}40=27{,}60$ €.",
-    "src": "Cahier Sésamath 6e, P1 série 2 ex. 11 a"
+    "src": "Cahier Sésamath 6e, P1 série 2 ex. 11 a, prénom remplacé"
    },
    {
     "q": "Le montant d’une réduction est proportionnel au prix, avec le coefficient $0{,}3$. La réduction est de $1{,}20$ €. Quel était le prix initial ?",

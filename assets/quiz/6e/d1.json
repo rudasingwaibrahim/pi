@@ -58,25 +58,24 @@
     "src": "Pi 6e D1, cours 1.2 ; Cahier Sésamath 6e, D1 série 2 ex. 3"
    },
    {
-    "q": "Notes de cinq élèves — devoir 1 : Célia $18$, Pierre $11{,}5$, Rachid $10$, Alyssa $14{,}5$, Kévin $12$ ; devoir 2 : Célia $14{,}5$, Pierre $12$, Rachid $14$, Alyssa $10{,}5$, Kévin $16$. Quelle est la note de Rachid au devoir 1 ?",
+    "q": "Notes de cinq élèves — devoir 1 : Priya $18$, Hiro $11{,}5$, Santiago $10$, Isabel $14{,}5$, Malik $12$ ; devoir 2 : Priya $14{,}5$, Hiro $12$, Santiago $14$, Isabel $10{,}5$, Malik $16$. Quelle est la note de Santiago au devoir 1 ?",
     "type": "saisie",
     "rep": [
      "10"
     ],
     "mode": "num",
-    "expl": "Ligne « devoir 1 », colonne « Rachid » : $10$.",
-    "src": "Pi 6e D1, cours 2.1 ; Cahier Sésamath 6e, D1 série 1 ex. 3"
+    "expl": "Ligne « devoir 1 », colonne « Santiago » : $10$.",
+    "src": "Pi 6e D1, cours 2.1 ; Cahier Sésamath 6e, D1 série 1 ex. 3, prénoms remplacés"
    },
    {
-    "q": "Notes de cinq élèves — devoir 1 : Célia $18$, Pierre $11{,}5$, Rachid $10$, Alyssa $14{,}5$, Kévin $12$ ; devoir 2 : Célia $14{,}5$, Pierre $12$, Rachid $14$, Alyssa $10{,}5$, Kévin $16$. Qui a eu la meilleure note au devoir 2 ?",
+    "q": "Notes de cinq élèves — devoir 1 : Priya $18$, Hiro $11{,}5$, Santiago $10$, Isabel $14{,}5$, Malik $12$ ; devoir 2 : Priya $14{,}5$, Hiro $12$, Santiago $14$, Isabel $10{,}5$, Malik $16$. Qui a eu la meilleure note au devoir 2 ?",
     "type": "saisie",
     "rep": [
-     "Kévin",
-     "Kevin"
+     "Malik"
     ],
-    "aff": "Kévin",
-    "expl": "Dans la ligne « devoir 2 », la plus grande note est $16$ : c’est Kévin.",
-    "src": "Pi 6e D1, cours 2.1 ; Cahier Sésamath 6e, D1 série 1 ex. 3"
+    "aff": "Malik",
+    "expl": "Dans la ligne « devoir 2 », la plus grande note est $16$ : c’est Malik.",
+    "src": "Pi 6e D1, cours 2.1 ; Cahier Sésamath 6e, D1 série 1 ex. 3, prénoms remplacés"
    },
    {
     "q": "Valeurs énergétiques : $125$ mL de lait $335$ kJ, $200$ mL de jus d’orange $402$ kJ, $30$ g de céréales $565$ kJ. Quelle est, en kJ, la valeur énergétique de ce petit-déjeuner ?",
@@ -133,7 +132,7 @@
     "src": "Cahier Sésamath 6e, D1 série 2 ex. 8 a"
    },
    {
-    "q": "Nadia court l’étape 1 en $6$ min $24$ s et l’étape 2 en $12$ min $48$ s. Quelle est la durée totale ? (Réponds sous la forme « … min … s ».)",
+    "q": "Kalani court l’étape 1 en $6$ min $24$ s et l’étape 2 en $12$ min $48$ s. Quelle est la durée totale ? (Réponds sous la forme « … min … s ».)",
     "type": "saisie",
     "rep": [
      "19 min 12 s",
@@ -148,7 +147,7 @@
     ],
     "aff": "$19$ min $12$ s",
     "expl": "$6$ min $24$ s $+$ $12$ min $48$ s $=$ $18$ min $72$ s, et $72$ s $=$ $1$ min $12$ s : $19$ min $12$ s.",
-    "src": "Cahier Sésamath 6e, D1 série 2 ex. 10 c"
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 10 c, prénom remplacé"
    },
    {
     "q": "Jours de pluie par an : Paris $136$, Lyon $146$, Marseille $72$, Bordeaux $205$, Toulouse $124$. Combien de ces villes ont moins de $150$ jours de pluie par an ?",
@@ -171,17 +170,17 @@
     "src": "Cahier Sésamath 6e, D1 série 2 ex. 11 c"
    },
    {
-    "q": "Pour venir au collège : bus $45\\,\\%$, à pied $25\\,\\%$, voiture $18\\,\\%$ ; les autres élèves viennent à vélo. Quel pourcentage d’élèves vient à vélo ?",
+    "q": "Pour venir au collège : bus $40\\,\\%$, à pied $30\\,\\%$, voiture $16\\,\\%$ ; les autres élèves viennent à vélo. Quel pourcentage d’élèves vient à vélo ?",
     "type": "saisie",
     "rep": [
-     "12",
-     "12 %",
-     "12%"
+     "14",
+     "14 %",
+     "14%"
     ],
     "mode": "num",
-    "aff": "$12\\,\\%$",
-    "expl": "Le disque entier représente tous les élèves, soit $100\\,\\%$ : $100-45-25-18=12$.",
-    "src": "Pi 6e D1, DM 2 ex. 2 (Cahier Sésamath 6e, D1 série 1 ex. 8, nombres et contexte modifiés)"
+    "aff": "$14\\,\\%$",
+    "expl": "Le disque entier représente tous les élèves, soit $100\\,\\%$ : $100-40-30-16=14$.",
+    "src": "Cahier Sésamath 6e, D1 série 1 ex. 8, nombres et contexte modifiés"
    },
    {
     "q": "Un diagramme en bâtons montre comment des élèves viennent au collège : vélo $3$, voiture $4$, bus $5$, à pied $3$, train $6$. Combien d’élèves en tout ?",
@@ -368,7 +367,7 @@
     "src": "Cahier Sésamath 6e, D1 série 1 ex. 1 b"
    },
    {
-    "q": "Notes de cinq élèves — devoir 1 : Célia $18$, Pierre $11{,}5$, Rachid $10$, Alyssa $14{,}5$, Kévin $12$ ; devoir 2 : Célia $14{,}5$, Pierre $12$, Rachid $14$, Alyssa $10{,}5$, Kévin $16$. Quelle est la note d’Alyssa au devoir 2 ?",
+    "q": "Notes de cinq élèves — devoir 1 : Priya $18$, Hiro $11{,}5$, Santiago $10$, Isabel $14{,}5$, Malik $12$ ; devoir 2 : Priya $14{,}5$, Hiro $12$, Santiago $14$, Isabel $10{,}5$, Malik $16$. Quelle est la note d’Isabel au devoir 2 ?",
     "choix": [
      "$10{,}5$",
      "$14{,}5$",
@@ -376,8 +375,8 @@
      "$16$"
     ],
     "bonne": 0,
-    "expl": "Ligne « devoir 2 », colonne « Alyssa » : $10{,}5$ ($14{,}5$ est sa note au devoir 1).",
-    "src": "Pi 6e D1, cours 2.1 ; Cahier Sésamath 6e, D1 série 1 ex. 3"
+    "expl": "Ligne « devoir 2 », colonne « Isabel » : $10{,}5$ ($14{,}5$ est sa note au devoir 1).",
+    "src": "Pi 6e D1, cours 2.1 ; Cahier Sésamath 6e, D1 série 1 ex. 3, prénoms remplacés"
    },
    {
     "q": "Lettres obtenues par $20$ élèves : B – C – A – A – D – C – B – B – E – C – B – D – B – D – C – C – B – A – D – A. Quel est l’effectif de la lettre A ?",
@@ -416,16 +415,16 @@
     "src": "Pi 6e D1, cours 1.1 ; Cahier Sésamath 6e, D1 série 2 ex. 1"
    },
    {
-    "q": "Dans un diagramme circulaire, que vaut la somme de tous les pourcentages ?",
+    "q": "Dans un diagramme circulaire, un secteur représente $25\\,\\%$ du disque. Quelle fraction du disque est-ce ?",
     "choix": [
-     "$100\\,\\%$",
-     "$360\\,\\%$",
-     "$50\\,\\%$",
-     "cela dépend du diagramme"
+     "le quart",
+     "la moitié",
+     "le tiers",
+     "le cinquième"
     ],
     "bonne": 0,
-    "expl": "Le disque entier représente le tout, soit $100\\,\\%$.",
-    "src": "Pi 6e D1, DM 2 ex. 2 d (Cahier Sésamath 6e, D1 série 1 ex. 8)"
+    "expl": "$25\\,\\%=\\dfrac{25}{100}=\\dfrac{1}{4}$ : ce secteur est le quart du disque.",
+    "src": "Cahier Sésamath 6e, D1 série 1 ex. 8"
    },
    {
     "q": "Sur un graphique, l’axe vertical est gradué « en milliers ». Un point est à la hauteur $833$. Il représente :",
@@ -595,7 +594,7 @@
     "src": "Cahier Sésamath 6e, D1 série 1 ex. 5 d"
    },
    {
-    "q": "Nadia court l’étape 1 en $6$ min $24$ s et l’étape 2 en $12$ min $48$ s. Quelle est la durée totale ?",
+    "q": "Kalani court l’étape 1 en $6$ min $24$ s et l’étape 2 en $12$ min $48$ s. Quelle est la durée totale ?",
     "choix": [
      "$19$ min $12$ s",
      "$18$ min $72$ s",
@@ -604,22 +603,22 @@
     ],
     "bonne": 0,
     "expl": "$18$ min $72$ s, mais $72$ s $=$ $1$ min $12$ s : $19$ min $12$ s. Une durée ne s’additionne pas comme un nombre décimal.",
-    "src": "Cahier Sésamath 6e, D1 série 2 ex. 10 c"
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 10 c, prénom remplacé"
    },
    {
-    "q": "Étape 1 d’une course : Lise $6$ min $32$ s, Nadia $6$ min $24$ s, Julie $5$ min $51$ s. Qui a été la plus rapide ?",
+    "q": "Étape 1 d’une course : Paloma $6$ min $32$ s, Kalani $6$ min $24$ s, Léa $5$ min $51$ s. Qui a été la plus rapide ?",
     "choix": [
-     "Julie",
-     "Lise",
-     "Nadia",
+     "Léa",
+     "Paloma",
+     "Kalani",
      "personne : elles sont à égalité"
     ],
     "bonne": 0,
-    "expl": "La plus rapide est celle qui a mis le moins de temps : $5$ min $51$ s, Julie.",
-    "src": "Cahier Sésamath 6e, D1 série 2 ex. 10 a"
+    "expl": "La plus rapide est celle qui a mis le moins de temps : $5$ min $51$ s, Léa.",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 10 a, prénoms remplacés"
    },
    {
-    "q": "Temps (étapes 1 à 4) — Lise : $6$ min $32$ s, $12$ min $4$ s, $3$ min $49$ s, $6$ min $8$ s ; Nadia : $6$ min $24$ s, $12$ min $48$ s, $3$ min $12$ s, $5$ min $16$ s ; Julie : $5$ min $51$ s, $13$ min $11$ s, $4$ min $47$ s, $7$ min $37$ s. À quelle étape Lise a-t-elle été la plus rapide des trois ?",
+    "q": "Temps (étapes 1 à 4) — Paloma : $6$ min $32$ s, $12$ min $4$ s, $3$ min $49$ s, $6$ min $8$ s ; Kalani : $6$ min $24$ s, $12$ min $48$ s, $3$ min $12$ s, $5$ min $16$ s ; Léa : $5$ min $51$ s, $13$ min $11$ s, $4$ min $47$ s, $7$ min $37$ s. À quelle étape Paloma a-t-elle été la plus rapide des trois ?",
     "choix": [
      "à l’étape 2",
      "à l’étape 1",
@@ -627,8 +626,8 @@
      "à l’étape 4"
     ],
     "bonne": 0,
-    "expl": "Étape 2 : $12$ min $4$ s, moins que Nadia ($12$ min $48$ s) et Julie ($13$ min $11$ s).",
-    "src": "Cahier Sésamath 6e, D1 série 2 ex. 10 b"
+    "expl": "Étape 2 : $12$ min $4$ s, moins que Kalani ($12$ min $48$ s) et Léa ($13$ min $11$ s).",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 10 b, prénoms remplacés"
    },
    {
     "q": "Une boutique loue $24$ VTT en aluminium et $16$ en carbone, $20$ vélos de loisir dont $11$ en carbone, et $18$ VTC en aluminium. En quel matériau a-t-elle le plus de vélos ?",
@@ -715,16 +714,16 @@
     "src": "Pi 6e D1, DS blanc 1 ex. 3 c (Cahier Sésamath 6e, D1 série 2 ex. 3, contexte modifié)"
    },
    {
-    "q": "Une médiathèque a $280$ livres, dont $160$ en français. En langue étrangère : $52$ BD, $30$ documentaires, et des romans. En français : $70$ romans. Combien de romans en tout ?",
+    "q": "Une médiathèque a $300$ livres, dont $170$ en français. En langue étrangère : $48$ BD, $35$ documentaires, et des romans. En français : $75$ romans. Combien de romans en tout ?",
     "choix": [
-     "$108$",
-     "$70$",
-     "$38$",
-     "$120$"
+     "$122$",
+     "$75$",
+     "$47$",
+     "$130$"
     ],
     "bonne": 0,
-    "expl": "Livres étrangers : $280-160=120$ ; romans étrangers : $120-52-30=38$ ; romans : $70+38=108$.",
-    "src": "Pi 6e D1, DM 2 ex. 3 (Cahier Sésamath 6e, D1 série 2 ex. 5, nombres et contexte modifiés)"
+    "expl": "Livres étrangers : $300-170=130$ ; romans étrangers : $130-48-35=47$ ; romans : $75+47=122$.",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 5, nombres et contexte modifiés"
    },
    {
     "q": "Une classe de $26$ élèves compte $9$ filles externes, $5$ garçons externes et $7$ filles demi-pensionnaires. Combien y a-t-il de garçons demi-pensionnaires ?",
@@ -739,19 +738,19 @@
     "src": "Pi 6e D1, DS blanc 2 ex. 3 (Cahier Sésamath 6e, D1 série 2 ex. 1, nombres modifiés)"
    },
    {
-    "q": "Effectifs des lettres d’un devoir : A $5$, B $8$, C $6$, D $3$, E $2$. Combien d’élèves ont obtenu A ou B ?",
+    "q": "Effectifs des lettres d’un devoir : A $6$, B $9$, C $5$, D $3$, E $1$. Combien d’élèves ont obtenu A ou B ?",
     "choix": [
-     "$13$",
-     "$8$",
-     "$5$",
+     "$15$",
+     "$9$",
+     "$6$",
      "$24$"
     ],
     "bonne": 0,
-    "expl": "$5+8=13$ élèves.",
-    "src": "Pi 6e D1, DM 1 ex. 1 c (Cahier Sésamath 6e, D1 série 2 ex. 3, nombres modifiés)"
+    "expl": "$6+9=15$ élèves.",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 3, nombres modifiés"
    },
    {
-    "q": "Notes de cinq élèves — devoir 1 : Célia $18$, Pierre $11{,}5$, Rachid $10$, Alyssa $14{,}5$, Kévin $12$ ; devoir 2 : Célia $14{,}5$, Pierre $12$, Rachid $14$, Alyssa $10{,}5$, Kévin $16$. Combien d’élèves ont une meilleure note au devoir 2 qu’au devoir 1 ?",
+    "q": "Notes de cinq élèves — devoir 1 : Priya $18$, Hiro $11{,}5$, Santiago $10$, Isabel $14{,}5$, Malik $12$ ; devoir 2 : Priya $14{,}5$, Hiro $12$, Santiago $14$, Isabel $10{,}5$, Malik $16$. Combien d’élèves ont une meilleure note au devoir 2 qu’au devoir 1 ?",
     "choix": [
      "$3$",
      "$2$",
@@ -759,11 +758,11 @@
      "$5$"
     ],
     "bonne": 0,
-    "expl": "Pierre ($11{,}5<12$), Rachid ($10<14$) et Kévin ($12<16$) : $3$ élèves. Célia et Alyssa ont baissé.",
-    "src": "Cahier Sésamath 6e, D1 série 1 ex. 3 (filtrer selon un critère)"
+    "expl": "Hiro ($11{,}5<12$), Santiago ($10<14$) et Malik ($12<16$) : $3$ élèves. Priya et Isabel ont baissé.",
+    "src": "Cahier Sésamath 6e, D1 série 1 ex. 3 (filtrer selon un critère), prénoms remplacés"
    },
    {
-    "q": "Pour venir au collège : bus $45\\,\\%$, à pied $25\\,\\%$, voiture $18\\,\\%$, vélo $12\\,\\%$. Que représente le nombre $25\\,\\%$ ?",
+    "q": "Pour venir au collège : bus $40\\,\\%$, à pied $30\\,\\%$, voiture $16\\,\\%$, vélo $14\\,\\%$. Que représente le nombre $30\\,\\%$ ?",
     "choix": [
      "la part des élèves du collège qui viennent à pied",
      "le nombre d’élèves qui viennent à pied",
@@ -771,8 +770,8 @@
      "le nombre total d’élèves"
     ],
     "bonne": 0,
-    "expl": "Un diagramme circulaire montre des parts : $25\\,\\%$ des élèves viennent à pied, pas $25$ élèves.",
-    "src": "Pi 6e D1, DM 2 ex. 2 a (Cahier Sésamath 6e, D1 série 1 ex. 8, nombres et contexte modifiés)"
+    "expl": "Un diagramme circulaire montre des parts : $30\\,\\%$ des élèves viennent à pied, pas $30$ élèves.",
+    "src": "Cahier Sésamath 6e, D1 série 1 ex. 8, nombres et contexte modifiés"
    },
    {
     "q": "Sur un graphique des naissances (axe vertical « en milliers »), les points sont : 2006 $829$, 2007 $818$, 2008 $828$, 2009 $824$, 2010 $833$. En quelles années y a-t-il eu plus de $825\\,000$ naissances ?",

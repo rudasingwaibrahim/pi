@@ -18,16 +18,16 @@
     "src": "Cahier Sésamath 5e, B4 série 2 ex. 3 a"
    },
    {
-    "q": "COL est un triangle tel que $\\widehat{\\mathrm{CLO}}$ $= 5{,}5^\\circ$ et $\\widehat{\\mathrm{LCO}}$ $= 160{,}5^\\circ$. Combien mesure $\\widehat{\\mathrm{COL}}$, en degrés ?",
+    "q": "COL est un triangle tel que $\\widehat{\\mathrm{CLO}}$ $= 12{,}5^\\circ$ et $\\widehat{\\mathrm{LCO}}$ $= 148{,}5^\\circ$. Combien mesure $\\widehat{\\mathrm{COL}}$, en degrés ?",
     "type": "saisie",
     "rep": [
-     "14",
-     "14 °"
+     "19",
+     "19 °"
     ],
     "mode": "num",
-    "aff": "$14^\\circ$",
-    "expl": "$5{,}5 + 160{,}5 = 166$ et $180 - 166 = 14$.",
-    "src": "Cahier Sésamath 5e, B4 série 2 ex. 3 b"
+    "aff": "$19^\\circ$",
+    "expl": "$12{,}5 + 148{,}5 = 161$ et $180 - 161 = 19$.",
+    "src": "Cahier Sésamath 5e, B4 série 2 ex. 3 b, nombres modifiés"
    },
    {
     "q": "Dans le triangle EFU, $\\widehat{\\mathrm{FEU}}$ $= 14^\\circ$ et $\\widehat{\\mathrm{EUF}}$ $= 61^\\circ$. Combien mesure $\\widehat{\\mathrm{EFU}}$, en degrés ?",
@@ -715,28 +715,28 @@
     "src": "Cahier Sésamath 5e, B4 série 6 ex. 6"
    },
    {
-    "q": "Un trapèze rectangle a pour hauteur $4$ cm et ses côtés parallèles mesurent $5$ cm et $8$ cm. Quelle est son aire ?",
+    "q": "Un trapèze rectangle a pour hauteur $5$ cm et ses côtés parallèles mesurent $6$ cm et $9$ cm. Quelle est son aire ?",
     "choix": [
-     "$26$ cm²",
-     "$52$ cm²",
-     "$160$ cm²",
-     "$17$ cm²"
+     "$37{,}5$ cm²",
+     "$75$ cm²",
+     "$270$ cm²",
+     "$20$ cm²"
     ],
     "bonne": 0,
-    "expl": "Une diagonale le partage en deux triangles : $\\dfrac{8 \\times 4}{2} + \\dfrac{5 \\times 4}{2} = 16 + 10 = 26$.",
-    "src": "Cahier Sésamath 5e, B4 série 6 ex. 2"
+    "expl": "Une diagonale le partage en deux triangles : $\\dfrac{9 \\times 5}{2} + \\dfrac{6 \\times 5}{2} = 22{,}5 + 15 = 37{,}5$.",
+    "src": "Cahier Sésamath 5e, B4 série 6 ex. 2, nombres modifiés"
    },
    {
-    "q": "Les diagonales d’un losange mesurent $4{,}8$ cm et $8{,}6$ cm. Quelle est son aire ?",
+    "q": "Les diagonales d’un losange mesurent $5{,}2$ cm et $7{,}5$ cm. Quelle est son aire ?",
     "choix": [
-     "$20{,}64$ cm²",
-     "$41{,}28$ cm²",
-     "$10{,}32$ cm²",
-     "$13{,}4$ cm²"
+     "$19{,}5$ cm²",
+     "$39$ cm²",
+     "$9{,}75$ cm²",
+     "$12{,}7$ cm²"
     ],
     "bonne": 0,
-    "expl": "Deux triangles de côté $8{,}6$ et de hauteur $2{,}4$ : $2 \\times \\dfrac{8{,}6 \\times 2{,}4}{2} = 20{,}64$.",
-    "src": "Cahier Sésamath 5e, B4 série 6 ex. 1"
+    "expl": "Deux triangles de côté $7{,}5$ et de hauteur $2{,}6$ : $2 \\times \\dfrac{7{,}5 \\times 2{,}6}{2} = 19{,}5$.",
+    "src": "Cahier Sésamath 5e, B4 série 6 ex. 1, nombres modifiés"
    },
    {
     "q": "Le triangle DEF a un angle obtus en F. Où est le centre de son cercle circonscrit ?",

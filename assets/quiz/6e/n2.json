@@ -284,7 +284,7 @@
     "src": "Cahier Sésamath 6e, N2 série 6 ex. 5"
    },
    {
-    "q": "Lilas écrit $\\dfrac{1}{3} = 0{,}33$. A-t-elle raison ?",
+    "q": "Sofia écrit $\\dfrac{1}{3} = 0{,}33$. A-t-elle raison ?",
     "type": "choix",
     "choix": [
      "Oui : c’est la valeur exacte",
@@ -292,7 +292,7 @@
     ],
     "bonne": 1,
     "expl": "$0{,}33 \\times 3 = 0{,}99$ et non $1$ : $\\dfrac{1}{3}$ n’est pas un nombre décimal.",
-    "src": "Cahier Sésamath 6e, N2 série 2 ex. 25"
+    "src": "Cahier Sésamath 6e, N2 série 2 ex. 25, prénom remplacé"
    },
    {
     "q": "Compare $\\dfrac{5}{8}$ et $\\dfrac{5}{6}$.",
@@ -581,7 +581,7 @@
   "seuil": 9,
   "questions": [
    {
-    "q": "Farid paie le tiers du prix d’un vase, Ahmed les deux neuvièmes et Zohra le reste. Quelle fraction du prix paie Zohra ?",
+    "q": "Omar paie le tiers du prix d’un vase, Arjun les deux neuvièmes et Zara le reste. Quelle fraction du prix paie Zara ?",
     "choix": [
      "$\\dfrac{4}{9}$",
      "$\\dfrac{3}{12}$",
@@ -590,7 +590,7 @@
     ],
     "bonne": 0,
     "expl": "$\\dfrac{1}{3} + \\dfrac{2}{9} = \\dfrac{3}{9} + \\dfrac{2}{9} = \\dfrac{5}{9}$ ; il reste $\\dfrac{9}{9} - \\dfrac{5}{9} = \\dfrac{4}{9}$.",
-    "src": "Cahier Sésamath 6e, N2 série 5 ex. 19"
+    "src": "Cahier Sésamath 6e, N2 série 5 ex. 19, prénoms remplacés"
    },
    {
     "q": "Un triangle équilatéral a pour côté $\\dfrac{34}{9}$ cm. Quel est son périmètre ?",

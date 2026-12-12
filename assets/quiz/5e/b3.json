@@ -50,15 +50,15 @@
     "src": "Cahier Sésamath 5e, B3 série 1 ex. 4"
    },
    {
-    "q": "Un angle mesure $35°$. Combien mesure l’angle opposé par le sommet ?",
+    "q": "Un angle mesure $47°$. Combien mesure l’angle opposé par le sommet ?",
     "type": "saisie",
     "rep": [
-     "35",
-     "35°"
+     "47",
+     "47°"
     ],
     "mode": "num",
     "expl": "Deux angles opposés par le sommet ont la même mesure.",
-    "src": "Cahier Sésamath 5e, B3 série 1 ex. 3"
+    "src": "Cahier Sésamath 5e, B3 série 1 ex. 3, mesure ajoutée"
    },
    {
     "q": "La bissectrice d’un angle de $70°$ le partage en deux angles. Combien mesure chacun d’eux ?",
@@ -105,15 +105,15 @@
     "src": "Cahier Sésamath 5e, B3 série 2 ex. 5"
    },
    {
-    "q": "Avec des parallèles, $\\widehat{\\mathrm{zGt}}=58°$. Combien mesure l’angle $\\widehat{\\mathrm{tGw}}$, qui lui est adjacent et forme avec lui un angle plat ?",
+    "q": "Avec des parallèles, $\\widehat{\\mathrm{zGt}}=63°$. Combien mesure l’angle $\\widehat{\\mathrm{tGw}}$, qui lui est adjacent et forme avec lui un angle plat ?",
     "type": "saisie",
     "rep": [
-     "122",
-     "122°"
+     "117",
+     "117°"
     ],
     "mode": "num",
-    "expl": "Supplémentaires : $180-58=122$.",
-    "src": "DM 1 ex. 2 (B3 série 2 ex. 4, nombres modifiés)"
+    "expl": "Supplémentaires : $180-63=117$.",
+    "src": "Cahier Sésamath 5e, B3 série 2 ex. 4, nombres modifiés"
    },
    {
     "q": "Les droites (NO) et (LA) sont parallèles, coupées par la sécante (OL), et $\\widehat{\\mathrm{ALR}}=71°$. Combien mesure l’angle alterne-interne $\\widehat{\\mathrm{NOR}}$ ?",
@@ -209,15 +209,15 @@
     "src": "Cahier Sésamath 5e, B3 À retenir"
    },
    {
-    "q": "$\\widehat{\\mathrm{sFr}}=35°$ et $\\widehat{\\mathrm{rFx}}=90°$ ; $\\widehat{\\mathrm{rFy}}=145°$. Combien mesure $\\widehat{\\mathrm{xFy}}$ ?",
+    "q": "$\\widehat{\\mathrm{sFr}}=40°$ et $\\widehat{\\mathrm{rFx}}=90°$ ; $\\widehat{\\mathrm{rFy}}=140°$. Combien mesure $\\widehat{\\mathrm{xFy}}$ ?",
     "type": "saisie",
     "rep": [
-     "55",
-     "55°"
+     "50",
+     "50°"
     ],
     "mode": "num",
-    "expl": "$145-90=55$.",
-    "src": "DM 1 ex. 1 (B3 série 1 ex. 3, mesures ajoutées)"
+    "expl": "$140-90=50$.",
+    "src": "Cahier Sésamath 5e, B3 série 1 ex. 3, mesures ajoutées"
    },
    {
     "q": "Un angle de $95°$ est…",
@@ -528,16 +528,16 @@
     "src": "Cahier Sésamath 5e, B3 série 1 ex. 5 c"
    },
    {
-    "q": "$\\widehat{\\mathrm{sFr}}=35°$, et $\\widehat{\\mathrm{sFy}}$ est plat. Combien mesure $\\widehat{\\mathrm{rFy}}$ ?",
+    "q": "$\\widehat{\\mathrm{sFr}}=28°$, et $\\widehat{\\mathrm{sFy}}$ est plat. Combien mesure $\\widehat{\\mathrm{rFy}}$ ?",
     "choix": [
-     "$145°$",
-     "$35°$",
-     "$55°$",
-     "$325°$"
+     "$152°$",
+     "$28°$",
+     "$62°$",
+     "$332°$"
     ],
     "bonne": 0,
-    "expl": "Supplémentaires : $180-35=145$.",
-    "src": "DM 1 ex. 1 (B3 série 1 ex. 4, mesures ajoutées)"
+    "expl": "Supplémentaires : $180-28=152$.",
+    "src": "Cahier Sésamath 5e, B3 série 1 ex. 4, mesures ajoutées"
    },
    {
     "q": "(vt) // (uy) et $\\widehat{\\mathrm{zGv}}=112°$. Combien mesure $\\widehat{\\mathrm{zGt}}$ ?",
@@ -708,16 +708,16 @@
     "src": "Cahier Sésamath 5e, B3 série 3 ex. 2"
    },
    {
-    "q": "Deux angles droits correspondants sont formés par (d), (d’) et une sécante ($\\Delta$). On en déduit que…",
+    "q": "Les droites (d) et (d’) sont parallèles et la sécante ($\\Delta$) est perpendiculaire à (d). Alors…",
     "choix": [
-     "(d) // (d’)",
+     "($\\Delta$) ⊥ (d’)",
+     "($\\Delta$) // (d’)",
      "(d) ⊥ (d’)",
-     "($\\Delta$) // (d)",
-     "rien"
+     "on ne peut rien dire"
     ],
     "bonne": 0,
-    "expl": "Correspondants de même mesure ($90°$).",
-    "src": "DM 2 ex. 3 (B3 À retenir)"
+    "expl": "Les angles correspondants formés avec (d) et (d’) ont la même mesure, ici $90°$ : ($\\Delta$) est aussi perpendiculaire à (d’).",
+    "src": "Cahier Sésamath 5e, B3 À retenir (cas particulier)"
    },
    {
     "q": "A, D et E alignés, $\\widehat{\\mathrm{ADB}}=46°$ et $\\widehat{\\mathrm{CDE}}=72°$. $\\widehat{\\mathrm{BDC}}$ mesure…",

@@ -618,7 +618,7 @@
     "src": "Cahier Sésamath 6e, M4 série 1 ex. 13 g"
    },
    {
-    "q": "Augustin part de chez lui à $14$ h $15$ et rentre à $20$ h $46$. Combien de minutes a duré son absence ?",
+    "q": "Idris part de chez lui à $14$ h $15$ et rentre à $20$ h $46$. Combien de minutes a duré son absence ?",
     "choix": [
      "$391$ min",
      "$631$ min",
@@ -627,10 +627,10 @@
     ],
     "bonne": 0,
     "expl": "De $14$ h $15$ à $20$ h $15$ : $6$ h ; puis $31$ min. $6$ h $31$ min $= 360 + 31 = 391$ min.",
-    "src": "Cahier Sésamath 6e, M4 série 2 ex. 4"
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 4, prénom remplacé"
    },
    {
-    "q": "Martine prend le train à $12$ h $42$ et arrive à $17$ h $05$. Quelle est la durée du trajet ?",
+    "q": "Maya prend le train à $12$ h $42$ et arrive à $17$ h $05$. Quelle est la durée du trajet ?",
     "choix": [
      "$4$ h $23$ min",
      "$4$ h $63$ min",
@@ -639,10 +639,10 @@
     ],
     "bonne": 0,
     "expl": "$18$ min jusqu’à $13$ h, puis $4$ h $5$ min : $4$ h $23$ min.",
-    "src": "Cahier Sésamath 6e, M4 série 2 ex. 5"
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 5, prénom remplacé"
    },
    {
-    "q": "Le train de Jérémy part à $11$ h $40$ pour un trajet de $6$ h $25$ min. Il arrive à $21$ h $34$. Quelle est la durée du retard, en minutes ?",
+    "q": "Le train de Hiro part à $11$ h $40$ pour un trajet de $6$ h $25$ min. Il arrive à $21$ h $34$. Quelle est la durée du retard, en minutes ?",
     "choix": [
      "$209$ min",
      "$329$ min",
@@ -651,7 +651,7 @@
     ],
     "bonne": 0,
     "expl": "Arrivée prévue : $11$ h $40 + 6$ h $25$ min $= 18$ h $05$. De $18$ h $05$ à $21$ h $34$ : $3$ h $29$ min $= 209$ min.",
-    "src": "Cahier Sésamath 6e, M4 série 2 ex. 11"
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 11, prénom remplacé"
    },
    {
     "q": "Un match de handball compte deux périodes de $30$ min et une pause de $10$ min. Il débute à $20$ h $42$. À quelle heure se termine-t-il ?",
@@ -666,7 +666,7 @@
     "src": "Cahier Sésamath 6e, M4 série 2 ex. 13 a"
    },
    {
-    "q": "Un match de handball débute à $20$ h $42$ ; il compte deux périodes de $30$ min séparées par une pause de $10$ min. Gabin arrive $7$ min après le début de la deuxième période. À quelle heure arrive-t-il ?",
+    "q": "Un match de handball débute à $20$ h $42$ ; il compte deux périodes de $30$ min séparées par une pause de $10$ min. Santiago arrive $7$ min après le début de la deuxième période. À quelle heure arrive-t-il ?",
     "choix": [
      "$21$ h $29$",
      "$21$ h $19$",
@@ -674,11 +674,11 @@
      "$21$ h $22$"
     ],
     "bonne": 0,
-    "expl": "La deuxième période débute à $20$ h $42 + 40$ min $= 21$ h $22$ ; Gabin arrive à $21$ h $29$.",
-    "src": "Cahier Sésamath 6e, M4 série 2 ex. 13 b"
+    "expl": "La deuxième période débute à $20$ h $42 + 40$ min $= 21$ h $22$ ; Santiago arrive à $21$ h $29$.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 13 b, prénom remplacé"
    },
    {
-    "q": "Une pièce de théâtre débute à $19$ h $45$. Mme Belkacem arrive $10$ min en avance, après $12$ min de marche et $47$ min de train. À quelle heure est-elle partie ?",
+    "q": "Une pièce de théâtre débute à $19$ h $45$. Nia arrive $10$ min en avance, après $12$ min de marche et $47$ min de train. À quelle heure est-elle partie ?",
     "choix": [
      "$18$ h $36$",
      "$18$ h $56$",
@@ -687,19 +687,19 @@
     ],
     "bonne": 0,
     "expl": "Elle arrive à $19$ h $35$. Trajet : $12 + 47 = 59$ min. $19$ h $35 - 59$ min $= 18$ h $36$.",
-    "src": "Cahier Sésamath 6e, M4 série 2 ex. 15"
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 15, prénom remplacé"
    },
    {
-    "q": "Alyssa rentre chez elle à $17$ h $10$. $45$ min plus tard, elle part à son cours de gym : $15$ min de trajet, une heure et demie de cours, puis $15$ min pour rentrer. À quelle heure est-elle de retour ?",
+    "q": "Amina rentre chez elle à $17$ h $25$. $40$ min plus tard, elle part à son cours de gym : $15$ min de trajet, une heure et demie de cours, puis $15$ min pour rentrer. À quelle heure est-elle de retour ?",
     "choix": [
-     "$19$ h $55$",
-     "$19$ h $40$",
-     "$19$ h $25$",
-     "$20$ h $10$"
+     "$20$ h $05$",
+     "$19$ h $50$",
+     "$19$ h $35$",
+     "$20$ h $20$"
     ],
     "bonne": 0,
-    "expl": "Départ $17$ h $55$, arrivée à la salle $18$ h $10$, fin du cours $19$ h $40$, retour $19$ h $55$.",
-    "src": "Cahier Sésamath 6e, M4 série 2 ex. 10"
+    "expl": "Départ $18$ h $05$, arrivée à la salle $18$ h $20$, fin du cours $19$ h $50$, retour $20$ h $05$.",
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 10, nombres modifiés, prénom remplacé"
    },
    {
     "q": "Lucas travaille $1$ h $45$ min par jour. Combien de temps aura-t-il travaillé en $5$ jours ?",
@@ -714,7 +714,7 @@
     "src": "Cahier Sésamath 6e, M4 série 2 ex. 2"
    },
    {
-    "q": "Hamid partage un voyage de $14$ h en quatre périodes de même durée. Quelle est la durée d’une période ?",
+    "q": "Karim partage un voyage de $14$ h en quatre périodes de même durée. Quelle est la durée d’une période ?",
     "choix": [
      "$3$ h $30$ min",
      "$3$ h $50$ min",
@@ -723,7 +723,7 @@
     ],
     "bonne": 0,
     "expl": "$14 \\div 4 = 3{,}5$ et $0{,}5$ h $= 30$ min : $3$ h $30$ min.",
-    "src": "Cahier Sésamath 6e, M4 série 2 ex. 1"
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 1, prénom remplacé"
    },
    {
     "q": "Quatre relayeurs courent en $28$ min $54$ s, $29$ min $12$ s, $27$ min $58$ s et $28$ min $1$ s. Quelle est la durée totale ?",
@@ -822,7 +822,7 @@
     "src": "Cahier Sésamath 6e, M4 série 2 ex. 29 d"
    },
    {
-    "q": "Gilbert a gagné une course de marche en $70$ h $34$ min. André est arrivé $6$ h $51$ min plus tard. Combien de temps André a-t-il mis ?",
+    "q": "Malik a gagné une course de marche en $70$ h $34$ min. Arjun est arrivé $6$ h $51$ min plus tard. Combien de temps Arjun a-t-il mis ?",
     "choix": [
      "$77$ h $25$ min",
      "$76$ h $25$ min",
@@ -831,7 +831,7 @@
     ],
     "bonne": 0,
     "expl": "$70$ h $34$ min $+ 6$ h $51$ min $= 76$ h $85$ min $= 77$ h $25$ min.",
-    "src": "Cahier Sésamath 6e, M4 série 2 ex. 14"
+    "src": "Cahier Sésamath 6e, M4 série 2 ex. 14, prénoms remplacés"
    },
    {
     "q": "Une horloge indique $2$ h $50$, puis plus tard $11$ h $35$ (moins de $12$ h après). Quelle durée s’est écoulée ?",

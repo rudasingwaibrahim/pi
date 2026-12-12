@@ -86,11 +86,11 @@
   - Elle en a 5
   bonne: 2
   explication: 'Avec un nombre impair de pétales, un demi-tour envoie un pétale entre deux autres : pas de centre de symétrie.'
-- q: Un triangle a une aire de 6 cm². Son symétrique par rapport à un point a pour aire…
+- q: Un triangle a une aire de 9 cm². Son symétrique par rapport à un point a pour aire…
   choix:
-  - 12 cm²
-  - 3 cm²
-  - 36 cm²
-  - 6 cm²
+  - 18 cm²
+  - 4,5 cm²
+  - 81 cm²
+  - 9 cm²
   bonne: 3
   explication: Deux figures symétriques ont la même aire et le même périmètre.

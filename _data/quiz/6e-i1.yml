@@ -62,7 +62,7 @@
   - vers le bas
   bonne: 3
   explication: 'Premier quart de tour à droite : elle regarde vers la droite. Deuxième quart de tour à droite : elle regarde vers le bas.'
-- q: 'Miloud a calculé : 6 × 7 = 42 ; 42 − 14 = 28 ; 28 ÷ 2 = 14 ; 14 + 5 = 19. Avec le programme « multiplier par 7, soustraire 14, diviser par 2, ajouter 5 », quel résultat obtient-on pour 2 ?'
+- q: 'Lucas a calculé : 6 × 7 = 42 ; 42 − 14 = 28 ; 28 ÷ 2 = 14 ; 14 + 5 = 19. Avec le programme « multiplier par 7, soustraire 14, diviser par 2, ajouter 5 », quel résultat obtient-on pour 2 ?'
   choix:
   - '19'
   - '5'

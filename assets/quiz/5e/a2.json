@@ -429,7 +429,7 @@
     "src": "Cahier Sésamath 5e, A2 série 7 ex. 8"
    },
    {
-    "q": "Planus est mort à $57$ ans en l’an $-217$. En quelle année est-il né ?",
+    "q": "Un poète de l’Antiquité est mort à $57$ ans en l’an $-217$. En quelle année est-il né ?",
     "choix": [
      "$-274$",
      "$-160$",
@@ -506,16 +506,16 @@
   "seuil": 9,
   "questions": [
    {
-    "q": "Range dans l’ordre croissant : $5{,}0$ ; $2{,}7$ ; $-2{,}6$ ; $-3{,}1$ ; $-0{,}2$.",
+    "q": "Range dans l’ordre croissant : $4{,}5$ ; $1{,}8$ ; $-2{,}3$ ; $-3{,}6$ ; $-0{,}4$.",
     "choix": [
-     "$-3{,}1 < -2{,}6 < -0{,}2 < 2{,}7 < 5{,}0$",
-     "$-0{,}2 < -2{,}6 < -3{,}1 < 2{,}7 < 5{,}0$",
-     "$-3{,}1 < -2{,}6 < 2{,}7 < -0{,}2 < 5{,}0$",
-     "$5{,}0 > 2{,}7 > -0{,}2 > -2{,}6 > -3{,}1$"
+     "$-3{,}6 < -2{,}3 < -0{,}4 < 1{,}8 < 4{,}5$",
+     "$-0{,}4 < -2{,}3 < -3{,}6 < 1{,}8 < 4{,}5$",
+     "$-3{,}6 < -2{,}3 < 1{,}8 < -0{,}4 < 4{,}5$",
+     "$4{,}5 > 1{,}8 > -0{,}4 > -2{,}3 > -3{,}6$"
     ],
     "bonne": 0,
     "expl": "Les négatifs dans l’ordre contraire de leurs distances à zéro, puis les positifs. La 4e proposition est rangée dans l’ordre décroissant.",
-    "src": "Cahier Sésamath 5e, A2 série 4 ex. 11"
+    "src": "Cahier Sésamath 5e, A2 série 4 ex. 11, nombres modifiés"
    },
    {
     "q": "Quel nombre n’est pas à sa place : $-9{,}84 < -9{,}72 < -9{,}67 < -9{,}78 < -9{,}18$ ?",
@@ -554,7 +554,7 @@
     "src": "Cahier Sésamath 5e, A2 série 5 ex. 6"
    },
    {
-    "q": "Au QCM, une réponse fausse vaut $-3$, une absence $-1$ et une bonne réponse $+4$. Wenda a $3$ bonnes, $3$ fausses et $2$ absences. Sa note ?",
+    "q": "Au QCM, une réponse fausse vaut $-3$, une absence $-1$ et une bonne réponse $+4$. Sofia a $3$ bonnes, $3$ fausses et $2$ absences. Sa note ?",
     "choix": [
      "$1$",
      "$-1$",
@@ -563,7 +563,7 @@
     ],
     "bonne": 0,
     "expl": "$3 \\times 4 + 3 \\times (-3) + 2 \\times (-1) = 12 - 9 - 2 = 1$.",
-    "src": "Cahier Sésamath 5e, A2 série 5 ex. 9"
+    "src": "Cahier Sésamath 5e, A2 série 5 ex. 9, prénom remplacé"
    },
    {
     "q": "Programme : choisis un nombre, ajoute $-5$ ; si le résultat est inférieur à $-3$, ajoute $12$, sinon ajoute $-9$. Que donne $-3$ ?",
@@ -626,16 +626,16 @@
     "src": "Cahier Sésamath 5e, A2 série 6 ex. 8"
    },
    {
-    "q": "Combien vaut $-108 - 97 + (-31) - (-129) - 61$ ?",
+    "q": "Combien vaut $-112 - 86 + (-27) - (-135) - 54$ ?",
     "choix": [
-     "$-168$",
-     "$-426$",
-     "$90$",
-     "$-110$"
+     "$-144$",
+     "$-414$",
+     "$-90$",
+     "$90$"
     ],
     "bonne": 0,
-    "expl": "$-108 + (-97) + (-31) + 129 + (-61) = -297 + 129 = -168$.",
-    "src": "Cahier Sésamath 5e, A2 série 6 ex. 3"
+    "expl": "$-112 + (-86) + (-27) + 135 + (-54) = -279 + 135 = -144$.",
+    "src": "Cahier Sésamath 5e, A2 série 6 ex. 3, nombres modifiés"
    },
    {
     "q": "Semaine 1 : $-7$ kg ; semaine 2 : $+5$ kg. Quelle est la variation entre la semaine 1 et la semaine 2 ?",
@@ -650,28 +650,28 @@
     "src": "Cahier Sésamath 5e, A2 série 6 ex. 11"
    },
    {
-    "q": "En janvier : $-15$ kWh ; en février : $+8$ kWh. Sur les deux mois, quel est le bilan ?",
+    "q": "En janvier : $-18$ kWh ; en février : $+7$ kWh. Sur les deux mois, quel est le bilan ?",
     "choix": [
-     "$-7$ kWh",
-     "$+23$ kWh",
-     "$-23$ kWh",
-     "$+7$ kWh"
+     "$-11$ kWh",
+     "$+25$ kWh",
+     "$-25$ kWh",
+     "$+11$ kWh"
     ],
     "bonne": 0,
-    "expl": "On additionne : $(-15) + 8 = -7$ : on a moins consommé.",
-    "src": "Cahier Sésamath 5e, A2 série 6 ex. 12"
+    "expl": "On additionne : $(-18) + 7 = -11$ : on a moins consommé.",
+    "src": "Cahier Sésamath 5e, A2 série 6 ex. 12, nombres modifiés"
    },
    {
-    "q": "Bilan carbone : $+45$ ; $-18$ ; $+27$ ; $-34$ (en kg). Quel est le bilan total ?",
+    "q": "Bilan carbone : $+52$ ; $-23$ ; $+31$ ; $-41$ (en kg). Quel est le bilan total ?",
     "choix": [
-     "$20$ kg",
-     "$-20$ kg",
-     "$124$ kg",
-     "$88$ kg"
+     "$19$ kg",
+     "$-19$ kg",
+     "$147$ kg",
+     "$83$ kg"
     ],
     "bonne": 0,
-    "expl": "$72 + (-52) = 20$.",
-    "src": "Cahier Sésamath 5e, A2 série 7 ex. 9"
+    "expl": "$83 + (-64) = 19$.",
+    "src": "Cahier Sésamath 5e, A2 série 7 ex. 9, nombres modifiés"
    },
    {
     "q": "L’écart vaut $+12$ en janvier, puis varie de $-5$, $+7$, $-9$ et $+3$. Quel est l’écart final ?",
@@ -698,7 +698,7 @@
     "src": "Cahier Sésamath 5e, A2 série 7 ex. 1"
    },
    {
-    "q": "Alexandre avait $22$ ans en l’an $-36$. Il est mort en l’an $13$. Combien de temps a-t-il vécu ?",
+    "q": "Un général de l’Antiquité avait $22$ ans en l’an $-36$. Il est mort en l’an $13$. Combien de temps a-t-il vécu ?",
     "choix": [
      "$71$ ans",
      "$27$ ans",
@@ -710,7 +710,7 @@
     "src": "Cahier Sésamath 5e, A2 série 6 ex. 10"
    },
    {
-    "q": "Saïd cherche un entier relatif supérieur à $-7{,}1$ et inférieur à $-6{,}8$. Lequel ?",
+    "q": "Sami cherche un entier relatif supérieur à $-7{,}1$ et inférieur à $-6{,}8$. Lequel ?",
     "choix": [
      "$-7$",
      "$-6$",
@@ -719,7 +719,7 @@
     ],
     "bonne": 0,
     "expl": "$-7{,}1 < -7 < -6{,}8$.",
-    "src": "Cahier Sésamath 5e, A2 série 4 ex. 16"
+    "src": "Cahier Sésamath 5e, A2 série 4 ex. 16, prénom remplacé"
    },
    {
     "q": "M est à la distance $3{,}2$ de l’origine et son abscisse est négative. Quelle est-elle ?",

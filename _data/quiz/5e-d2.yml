@@ -62,7 +62,7 @@
   - un segment horizontal
   bonne: 3
   explication: Pendant le séjour, la distance au domicile ne change pas.
-- q: 'Kyana parcourt 10 km en 30 min. Sa vitesse moyenne est :'
+- q: 'Nia parcourt 10 km en 30 min. Sa vitesse moyenne est :'
   choix:
   - 20 km/h
   - 10 km/h

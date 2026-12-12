@@ -720,16 +720,16 @@
     "src": "Cahier Sésamath 5e, B1 série 2 ex. 11 f"
    },
    {
-    "q": "Le symétrique de $\\mathrm{M}(3\\,;\\,2)$ par rapport à l’axe des abscisses est…",
+    "q": "Le symétrique de $\\mathrm{M}(4\\,;\\,1)$ par rapport à l’axe des abscisses est…",
     "choix": [
-     "$\\mathrm{A}(3\\,;\\,-2)$",
-     "$\\mathrm{A}(-3\\,;\\,2)$",
-     "$\\mathrm{A}(-3\\,;\\,-2)$",
-     "$\\mathrm{A}(2\\,;\\,3)$"
+     "$\\mathrm{A}(4\\,;\\,-1)$",
+     "$\\mathrm{A}(-4\\,;\\,1)$",
+     "$\\mathrm{A}(-4\\,;\\,-1)$",
+     "$\\mathrm{A}(1\\,;\\,4)$"
     ],
     "bonne": 0,
     "expl": "On garde l’abscisse, on prend l’opposé de l’ordonnée.",
-    "src": "DM 2 ex. 3 (B1 série 2 ex. 11, nombres modifiés)"
+    "src": "Cahier Sésamath 5e, B1 série 2 ex. 11, nombres modifiés"
    },
    {
     "q": "Combien de points parmi $\\mathrm{P}(3\\,;\\,-2)$, $\\mathrm{Q}(-1{,}5\\,;\\,4)$, $\\mathrm{R}(-2\\,;\\,-7)$ et $\\mathrm{S}(5\\,;\\,0{,}5)$ ont une abscisse négative ?",

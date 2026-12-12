@@ -627,7 +627,7 @@
     "src": "Cahier Sésamath 5e, A1 série 5 ex. 14"
    },
    {
-    "q": "Jean-Pierre a économisé $2{,}66$ € en payant l’essence $1{,}49$ € le litre au lieu de $1{,}56$ €. Combien de litres a-t-il achetés ?",
+    "q": "Kenji a économisé $2{,}66$ € en payant l’essence $1{,}49$ € le litre au lieu de $1{,}56$ €. Combien de litres a-t-il achetés ?",
     "choix": [
      "$38$",
      "$3{,}8$",
@@ -636,7 +636,7 @@
     ],
     "bonne": 0,
     "expl": "Économie par litre : $0{,}07$ € ; $2{,}66 \\div 0{,}07 = 266 \\div 7 = 38$.",
-    "src": "Cahier Sésamath 5e, A1 série 2 ex. 11"
+    "src": "Cahier Sésamath 5e, A1 série 2 ex. 11, prénom remplacé"
    },
    {
     "q": "Combien vaut $30{,}285 \\div 4{,}5$ ?",
@@ -663,7 +663,7 @@
     "src": "Cahier Sésamath 5e, A1 série 3 ex. 14"
    },
    {
-    "q": "Mona a $19$ pièces de $0{,}50$ € et de $0{,}20$ €, pour $7{,}40$ €. Combien a-t-elle de pièces de $0{,}50$ € ?",
+    "q": "Leilani a $19$ pièces de $0{,}50$ € et de $0{,}20$ €, pour $7{,}40$ €. Combien a-t-elle de pièces de $0{,}50$ € ?",
     "choix": [
      "$12$",
      "$7$",
@@ -672,10 +672,10 @@
     ],
     "bonne": 0,
     "expl": "$12 \\times 0{,}50 + 7 \\times 0{,}20 = 6 + 1{,}4 = 7{,}4$ €, avec $12 + 7 = 19$ pièces.",
-    "src": "Cahier Sésamath 5e, A1 série 2 ex. 14"
+    "src": "Cahier Sésamath 5e, A1 série 2 ex. 14, prénom remplacé"
    },
    {
-    "q": "Des stylos sont vendus par boîtes de $40$. Marie a $2\\,646$ stylos. Combien lui en manque-t-il pour n’avoir que des boîtes pleines ?",
+    "q": "Des stylos sont vendus par boîtes de $40$. Yuki a $2\\,646$ stylos. Combien lui en manque-t-il pour n’avoir que des boîtes pleines ?",
     "choix": [
      "$34$",
      "$6$",
@@ -684,7 +684,7 @@
     ],
     "bonne": 0,
     "expl": "$2\\,646 = 40 \\times 66 + 6$ : il reste $6$ stylos, il en manque $40 - 6 = 34$.",
-    "src": "Cahier Sésamath 5e, A1 série 6 ex. 15"
+    "src": "Cahier Sésamath 5e, A1 série 6 ex. 15, prénom remplacé"
    },
    {
     "q": "Entre $2\\,336$ et $2\\,351$, quel nombre est divisible par $2$ et par $3$, mais ni par $5$ ni par $9$ ?",
@@ -711,7 +711,7 @@
     "src": "Cahier Sésamath 5e, A1 série 6 ex. 10"
    },
    {
-    "q": "Trois amis se partagent $1\\,419$ pièces. Pierre arrive et veut la même part qu’eux, plus le reste. Combien Pierre reçoit-il ?",
+    "q": "Trois amis se partagent $1\\,419$ pièces. Sami arrive et veut la même part qu’eux, plus le reste. Combien Sami reçoit-il ?",
     "choix": [
      "$357$",
      "$354$",
@@ -719,11 +719,11 @@
      "$3$"
     ],
     "bonne": 0,
-    "expl": "$1\\,419 = 4 \\times 354 + 3$ : Pierre reçoit $354 + 3 = 357$ pièces.",
-    "src": "Cahier Sésamath 5e, A1 série 6 ex. 16"
+    "expl": "$1\\,419 = 4 \\times 354 + 3$ : Sami reçoit $354 + 3 = 357$ pièces.",
+    "src": "Cahier Sésamath 5e, A1 série 6 ex. 16, prénom remplacé"
    },
    {
-    "q": "Carole pave un mur de $108$ cm sur $225$ cm avec des carreaux carrés de $9$ cm. Combien de carreaux utilise-t-elle ?",
+    "q": "Maya pave un mur de $108$ cm sur $225$ cm avec des carreaux carrés de $9$ cm. Combien de carreaux utilise-t-elle ?",
     "choix": [
      "$300$",
      "$37$",
@@ -732,7 +732,7 @@
     ],
     "bonne": 0,
     "expl": "$108 = 9 \\times 12$ et $225 = 9 \\times 25$ : $12 \\times 25 = 300$ carreaux.",
-    "src": "Cahier Sésamath 5e, A1 série 6 ex. 19"
+    "src": "Cahier Sésamath 5e, A1 série 6 ex. 19, prénom remplacé"
    },
    {
     "q": "Quels sont tous les diviseurs de $63$ ?",
@@ -747,7 +747,7 @@
     "src": "Cahier Sésamath 5e, A1 série 7 ex. 1"
    },
    {
-    "q": "Kamel achète trois stylos à $1{,}01$ € et un cahier à $1{,}99$ €. Il a $5$ €. Que peut-on dire ?",
+    "q": "Noah achète trois stylos à $1{,}01$ € et un cahier à $1{,}99$ €. Il a $5$ €. Que peut-on dire ?",
     "choix": [
      "Il lui manque $2$ centimes.",
      "Il lui reste $2$ centimes.",
@@ -756,7 +756,7 @@
     ],
     "bonne": 0,
     "expl": "$3 \\times 1{,}01 + 1{,}99 = 3{,}03 + 1{,}99 = 5{,}02$ € : il manque $2$ centimes.",
-    "src": "Cahier Sésamath 5e, A1 série 2 ex. 23"
+    "src": "Cahier Sésamath 5e, A1 série 2 ex. 23, prénom remplacé"
    }
   ]
  }

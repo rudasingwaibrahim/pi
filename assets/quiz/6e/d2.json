@@ -244,7 +244,7 @@
     "src": "Pi 6e D2, DS blanc 2 ex. 3 b (Cahier Sésamath 6e, D2 série 1 ex. 20, nombres modifiés)"
    },
    {
-    "q": "Léo a lancé un dé $40$ fois et il a gagné $13$ fois. Quelle est sa fréquence de victoires (en nombre décimal) ?",
+    "q": "Malik a lancé un dé $40$ fois et il a gagné $13$ fois. Quelle est sa fréquence de victoires (en nombre décimal) ?",
     "type": "saisie",
     "rep": [
      "0,325",
@@ -254,7 +254,7 @@
     "mode": "num",
     "aff": "$0{,}325$",
     "expl": "Fréquence $=\\dfrac{13}{40}=\\dfrac{325}{1\\,000}=0{,}325$ (on multiplie le numérateur et le dénominateur par $25$).",
-    "src": "Pi 6e D2, DS blanc 2 ex. 3 c (Cahier Sésamath 6e, D2 série 1 ex. 20, nombres modifiés)"
+    "src": "Pi 6e D2, DS blanc 2 ex. 3 c (Cahier Sésamath 6e, D2 série 1 ex. 20, nombres modifiés), prénom remplacé"
    },
    {
     "q": "Un damier a $8$ cases sur $8$ : $32$ noires et $32$ blanches. On place un pion au hasard. Quelle est la probabilité qu’il soit sur une case noire ?",
@@ -273,18 +273,20 @@
     "src": "Cahier Sésamath 6e, D2 série 1 ex. 17 a"
    },
    {
-    "q": "Une tombola compte $200$ billets, dont $5$ font gagner une trottinette. Quelle est la probabilité de gagner une trottinette ? (Écris une fraction.)",
+    "q": "Une tombola compte $300$ billets, dont $6$ font gagner une trottinette. Quelle est la probabilité de gagner une trottinette ? (Écris une fraction.)",
     "type": "saisie",
     "rep": [
-     "5/200",
-     "1/40",
-     "0,025",
-     "0.025"
+     "6/300",
+     "1/50",
+     "0,02",
+     "0.02",
+     "2%",
+     "2 %"
     ],
     "mode": "num",
-    "aff": "$\\dfrac{5}{200}$, soit $\\dfrac{1}{40}$",
-    "expl": "$\\dfrac{5}{200}=\\dfrac{1}{40}=0{,}025$.",
-    "src": "Pi 6e D2, DM 1 ex. 2 a (Cahier Sésamath 6e, D2 série 1 ex. 16, nombres modifiés)"
+    "aff": "$\\dfrac{6}{300}$, soit $\\dfrac{1}{50}$",
+    "expl": "$\\dfrac{6}{300}=\\dfrac{1}{50}=0{,}02$.",
+    "src": "Cahier Sésamath 6e, D2 série 1 ex. 16, nombres modifiés"
    },
    {
     "q": "Un sac contient $20$ jetons. La probabilité de tirer un jeton rouge est $\\dfrac{1}{5}$. Combien y a-t-il de jetons rouges ?",
@@ -408,7 +410,7 @@
     "src": "Cahier Sésamath 6e, D2 série 1 ex. 11 b"
    },
    {
-    "q": "Un jeu de roulette a $37$ cases : $1$ verte, $18$ rouges et $18$ noires. Perrine mise sur les noires. Quelle est la probabilité qu’elle gagne ?",
+    "q": "Un jeu de roulette a $37$ cases : $1$ verte, $18$ rouges et $18$ noires. Léa mise sur les noires. Quelle est la probabilité qu’elle gagne ?",
     "choix": [
      "$\\dfrac{18}{37}$",
      "$\\dfrac{18}{36}$",
@@ -417,7 +419,7 @@
     ],
     "bonne": 0,
     "expl": "$18$ cases noires sur $37$ cases en tout (la verte compte aussi).",
-    "src": "Cahier Sésamath 6e, D2 série 1 ex. 14 a"
+    "src": "Cahier Sésamath 6e, D2 série 1 ex. 14 a, prénom remplacé"
    },
    {
     "q": "Une urne contient $4$ boules rouges et $6$ boules vertes. Quelle phrase est juste ?",
@@ -719,28 +721,28 @@
     "src": "Cahier Sésamath 6e, D2 série 1 ex. 24 b"
    },
    {
-    "q": "Sacs de billes : Aline a $5$ billes, toutes rouges ; Baptiste a $10$ billes rouges sur $40$ ; Cléa a $100$ billes rouges sur $103$. Chacun tire une bille de son sac. Qui a la plus grande probabilité de tirer une bille rouge ?",
+    "q": "Sacs de billes : Ayana a $5$ billes, toutes rouges ; Santiago a $10$ billes rouges sur $40$ ; Kalani a $100$ billes rouges sur $103$. Chacun tire une bille de son sac. Qui a la plus grande probabilité de tirer une bille rouge ?",
     "choix": [
-     "Aline",
-     "Cléa",
-     "Baptiste",
+     "Ayana",
+     "Kalani",
+     "Santiago",
      "ils ont tous la même chance"
     ],
     "bonne": 0,
-    "expl": "Aline n’a que des billes rouges : probabilité $1$ (certain). Cléa : $\\dfrac{100}{103}<1$ ; Baptiste : $\\dfrac{10}{40}=\\dfrac{1}{4}$.",
-    "src": "Cahier Sésamath 6e, D2 série 1 ex. 6"
+    "expl": "Ayana n’a que des billes rouges : probabilité $1$ (certain). Kalani : $\\dfrac{100}{103}<1$ ; Santiago : $\\dfrac{10}{40}=\\dfrac{1}{4}$.",
+    "src": "Cahier Sésamath 6e, D2 série 1 ex. 6, prénoms remplacés"
    },
    {
-    "q": "Aline : $8$ billes rouges et $2$ noires ; Baptiste : $6$ rouges et $6$ noires ; Cléa : $30$ rouges et $10$ noires. Range les probabilités de tirer une bille rouge dans l’ordre croissant.",
+    "q": "Ayana : $9$ billes rouges et $1$ noire ; Santiago : $5$ rouges et $5$ noires ; Kalani : $24$ rouges et $8$ noires. Range les probabilités de tirer une bille rouge dans l’ordre croissant.",
     "choix": [
-     "Baptiste, Cléa, Aline",
-     "Aline, Baptiste, Cléa",
-     "Cléa, Baptiste, Aline",
-     "Baptiste, Aline, Cléa"
+     "Santiago, Kalani, Ayana",
+     "Ayana, Santiago, Kalani",
+     "Kalani, Santiago, Ayana",
+     "Santiago, Ayana, Kalani"
     ],
     "bonne": 0,
-    "expl": "Baptiste $\\dfrac{6}{12}=0{,}5$ ; Cléa $\\dfrac{30}{40}=0{,}75$ ; Aline $\\dfrac{8}{10}=0{,}8$. Le plus grand nombre de billes rouges ne suffit pas : on compare des proportions.",
-    "src": "Pi 6e D2, DM 2 ex. 3 (Cahier Sésamath 6e, D2 série 1 ex. 6, nombres modifiés)"
+    "expl": "Santiago $\\dfrac{5}{10}=0{,}5$ ; Kalani $\\dfrac{24}{32}=0{,}75$ ; Ayana $\\dfrac{9}{10}=0{,}9$. Le plus grand nombre de billes rouges ne suffit pas : on compare des proportions.",
+    "src": "Cahier Sésamath 6e, D2 série 1 ex. 6, nombres modifiés, prénoms remplacés"
    },
    {
     "q": "On écrit les lettres du mot BANANE sur les six faces d’un dé équilibré. Quelle est la probabilité d’obtenir une consonne ?",
@@ -767,16 +769,16 @@
     "src": "Pi 6e D2, DS blanc 2 ex. 1 (Cahier Sésamath 6e, D2 série 1 ex. 15, contexte modifié)"
    },
    {
-    "q": "On fait tourner deux roues partagées chacune en $3$ secteurs identiques numérotés $1$, $2$ et $3$, et on additionne les deux nombres. Quelle est la probabilité d’obtenir $4$ ?",
+    "q": "On fait tourner deux roues partagées chacune en $4$ secteurs identiques numérotés $1$, $2$, $3$ et $4$, et on additionne les deux nombres. Quelle est la probabilité d’obtenir $5$ ?",
     "choix": [
-     "$\\dfrac{3}{9}$",
-     "$\\dfrac{1}{5}$",
-     "$\\dfrac{1}{9}$",
-     "$\\dfrac{2}{9}$"
+     "$\\dfrac{4}{16}$",
+     "$\\dfrac{1}{7}$",
+     "$\\dfrac{1}{16}$",
+     "$\\dfrac{3}{16}$"
     ],
     "bonne": 0,
-    "expl": "$3\\times3=9$ résultats de même chance ; somme $4$ : ($1$ ; $3$), ($2$ ; $2$), ($3$ ; $1$). Donc $\\dfrac{3}{9}=\\dfrac{1}{3}$.",
-    "src": "Pi 6e D2, DM 2 ex. 1 (Cahier Sésamath 6e, D2 série 1 ex. 21, nombres et contexte modifiés)"
+    "expl": "$4\\times4=16$ résultats de même chance ; somme $5$ : ($1$ ; $4$), ($2$ ; $3$), ($3$ ; $2$), ($4$ ; $1$). Donc $\\dfrac{4}{16}=\\dfrac{1}{4}$.",
+    "src": "Cahier Sésamath 6e, D2 série 1 ex. 21, nombres et contexte modifiés"
    },
    {
     "q": "Une urne contient $5$ boules bleues numérotées de $1$ à $5$, $3$ blanches numérotées de $1$ à $3$ et $2$ noires numérotées $1$ et $2$. Quelle est la probabilité de tirer une boule portant le $3$ ?",
@@ -791,16 +793,16 @@
     "src": "Cahier Sésamath 6e, D2 série 1 ex. 11 c"
    },
    {
-    "q": "Une tombola de $200$ billets : $15$ font gagner une grosse peluche et $40$ une petite peluche. Quelle est la probabilité de gagner une peluche ?",
+    "q": "Une tombola de $300$ billets : $21$ font gagner une grosse peluche et $45$ une petite peluche. Quelle est la probabilité de gagner une peluche ?",
     "choix": [
-     "$0{,}275$",
-     "$0{,}55$",
-     "$0{,}075$",
-     "$0{,}2$"
+     "$0{,}22$",
+     "$0{,}66$",
+     "$0{,}07$",
+     "$0{,}15$"
     ],
     "bonne": 0,
-    "expl": "$15+40=55$ billets : $\\dfrac{55}{200}=\\dfrac{275}{1\\,000}=0{,}275$.",
-    "src": "Pi 6e D2, DM 1 ex. 2 b (Cahier Sésamath 6e, D2 série 1 ex. 16, nombres modifiés)"
+    "expl": "$21+45=66$ billets : $\\dfrac{66}{300}=\\dfrac{22}{100}=0{,}22$.",
+    "src": "Cahier Sésamath 6e, D2 série 1 ex. 16, nombres modifiés"
    },
    {
     "q": "Une petite roulette a $25$ cases : $1$ verte, $12$ rouges et $12$ noires. Quelle est la probabilité que la bille s’arrête sur la case verte ?",

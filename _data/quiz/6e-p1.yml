@@ -14,7 +14,7 @@
   - − 5
   bonne: 2
   explication: '« fois moins » se traduit par une division : on divise par 5.'
-- q: Amandine a payé 14,40 € pour 3 kg de pommes. Quel est le prix au kilogramme ?
+- q: Ana a payé 14,40 € pour 3 kg de pommes. Quel est le prix au kilogramme ?
   choix:
   - 4,80 €
   - 43,20 €
@@ -30,7 +30,7 @@
   - On ne peut pas savoir
   bonne: 1
   explication: 'Les prix d’une rose sont différents (2,40 € et 2,50 €) : ce n’est pas proportionnel.'
-- q: Nassim a 11 ans et chausse du 35. Quelle sera sa pointure à 22 ans ?
+- q: Malik a 11 ans et chausse du 35. Quelle sera sa pointure à 22 ans ?
   choix:
   - '70'
   - '35'

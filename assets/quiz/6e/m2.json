@@ -210,18 +210,18 @@
     "src": "Cahier Sésamath 6e, M2 série 2 ex. 7 a"
    },
    {
-    "q": "Un rectangle a pour largeur $4$ m et pour aire $10$ m². Quelle est sa longueur ?",
+    "q": "Un rectangle a pour largeur $4$ m et pour aire $18$ m². Quelle est sa longueur ?",
     "type": "saisie",
     "rep": [
-     "2,5",
-     "2.5",
-     "2,5m",
-     "2.5m"
+     "4,5",
+     "4.5",
+     "4,5m",
+     "4.5m"
     ],
     "mode": "num",
-    "aff": "$2{,}5$ m",
-    "expl": "Je cherche le nombre qui, multiplié par $4$, donne $10$ : $4 \\times 2{,}5 = 10$.",
-    "src": "Cahier Sésamath 6e, M2 série 2 ex. 7 b"
+    "aff": "$4{,}5$ m",
+    "expl": "Je cherche le nombre qui, multiplié par $4$, donne $18$ : $4 \\times 4{,}5 = 18$.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 7 b, nombres modifiés"
    },
    {
     "q": "Une figure est formée de $5$ carrés de côté $3$ cm. Quelle est son aire ?",
@@ -509,16 +509,16 @@
     "src": "Cahier Sésamath 6e, M2 série 2 ex. 7 b"
    },
    {
-    "q": "Quelle est l’aire d’un rectangle de longueur $4$ m et de largeur $2{,}5$ m ?",
+    "q": "Quelle est l’aire d’un rectangle de longueur $4$ m et de largeur $3{,}5$ m ?",
     "choix": [
-     "$10$ m²",
-     "$13$ m²",
-     "$6{,}5$ m²",
-     "$100$ m²"
+     "$14$ m²",
+     "$15$ m²",
+     "$7{,}5$ m²",
+     "$140$ m²"
     ],
     "bonne": 0,
-    "expl": "Aire $= 4 \\times 2{,}5 = 10$ m². $13$ m est le périmètre et $6{,}5$ la somme des deux longueurs.",
-    "src": "Cahier Sésamath 6e, M2 série 2 ex. 15 a"
+    "expl": "Aire $= 4 \\times 3{,}5 = 14$ m². $15$ m est le périmètre et $7{,}5$ la somme des deux longueurs.",
+    "src": "Cahier Sésamath 6e, M2 série 2 ex. 15 a, nombres modifiés"
    },
    {
     "q": "Quel calcul donne l’aire d’un carré de côté $6$ cm ?",

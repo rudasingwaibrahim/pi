@@ -55,16 +55,16 @@
     "src": "Cahier Sésamath 5e, C1 série 1 ex. 4"
    },
    {
-    "q": "Un dé lancé $60$ fois donne $20$ fois le 2. Fréquence du 2 en pourcentage arrondi à l’unité ?",
+    "q": "Un dé lancé $60$ fois donne $15$ fois le 2. Fréquence du 2 en pourcentage ?",
     "type": "saisie",
     "rep": [
-     "33",
-     "33 %"
+     "25",
+     "25 %"
     ],
     "mode": "num",
-    "aff": "$33\\,\\%$",
-    "expl": "$20 \\div 60 \\approx 0{,}333$, soit environ $33\\,\\%$.",
-    "src": "Cahier Sésamath 5e, C1 série 1 ex. 1 c"
+    "aff": "$25\\,\\%$",
+    "expl": "$15 \\div 60 = 0{,}25$, soit $25\\,\\%$.",
+    "src": "Cahier Sésamath 5e, C1 série 1 ex. 1 c, nombres modifiés"
    },
    {
     "q": "Un dé lancé $60$ fois donne $11$ fois le 5. Fréquence du 5 sous forme de fraction ?",
@@ -98,19 +98,18 @@
     "src": "Cahier Sésamath 5e, C1 série 4 ex. 1"
    },
    {
-    "q": "Moyenne des SMS : $42$ ; $27$ ; $35$ ; $41$ ; $21$ ?",
+    "q": "Moyenne des SMS : $39$ ; $26$ ; $35$ ; $44$ ; $21$ ?",
     "type": "saisie",
     "rep": [
-     "33,2",
-     "33.2"
+     "33"
     ],
     "mode": "num",
-    "aff": "$33{,}2$",
-    "expl": "$166 \\div 5 = 33{,}2$.",
-    "src": "Cahier Sésamath 5e, C1 série 4 ex. 2"
+    "aff": "$33$",
+    "expl": "$165 \\div 5 = 33$.",
+    "src": "Cahier Sésamath 5e, C1 série 4 ex. 2, nombres modifiés"
    },
    {
-    "q": "Moyenne de Sophie : $62$ ; $57$ ; $110$ ; $60$ ; $46$ ; $122$ ; $131$ minutes ?",
+    "q": "Moyenne de Paloma : $62$ ; $57$ ; $110$ ; $60$ ; $46$ ; $122$ ; $131$ minutes ?",
     "type": "saisie",
     "rep": [
      "84",
@@ -119,7 +118,7 @@
     "mode": "num",
     "aff": "$84$ min",
     "expl": "$588 \\div 7 = 84$.",
-    "src": "Cahier Sésamath 5e, C1 À retenir, p. 132"
+    "src": "Cahier Sésamath 5e, C1 À retenir, p. 132, prénom remplacé"
    },
    {
     "q": "Points marqués : $35$ ; $24$ ; $31$ ; $32$ ; $33$ ; $27$ ; $3$ ; $0$ ; $22$. Moyenne ?",
@@ -427,16 +426,16 @@
     "src": "Cahier Sésamath 5e, C1 série 2 ex. 1 b"
    },
    {
-    "q": "Fréquence des nombres pairs sur 60 lancers ($20$ fois le 2, $14$ fois le 4, $3$ fois le 6), au centième :",
+    "q": "Fréquence des nombres pairs sur 60 lancers ($18$ fois le 2, $12$ fois le 4, $9$ fois le 6), au centième :",
     "choix": [
-     "$0{,}62$",
-     "$0{,}37$",
+     "$0{,}65$",
+     "$0{,}39$",
      "$0{,}6$",
-     "$37$"
+     "$39$"
     ],
     "bonne": 0,
-    "expl": "$\\dfrac{37}{60} \\approx 0{,}62$.",
-    "src": "Cahier Sésamath 5e, C1 série 1 ex. 1 d"
+    "expl": "$\\dfrac{39}{60} = 0{,}65$.",
+    "src": "Cahier Sésamath 5e, C1 série 1 ex. 1 d, nombres modifiés"
    },
    {
     "q": "Dans la série 35 ; 45 ; 36 ; 23 ; 75 ; 32 ; 15 ; 33 ; 35 ; 28, les valeurs extrêmes sont :",
@@ -576,28 +575,28 @@
     "src": "Cahier Sésamath 5e, C1 série 4 ex. 6 b"
    },
    {
-    "q": "Alice : 12 ; 24 ; 22 ; 16 ; 34 ; 23. Sébastien : 14 ; 17 ; 23 ; 15 ; 32 ; 26. Qui a la meilleure moyenne ?",
+    "q": "Amina : 12 ; 24 ; 22 ; 16 ; 34 ; 23. Noah : 14 ; 17 ; 23 ; 15 ; 32 ; 26. Qui a la meilleure moyenne ?",
     "choix": [
-     "Alice",
-     "Sébastien",
+     "Amina",
+     "Noah",
      "ils sont à égalité",
      "on ne peut pas savoir"
     ],
     "bonne": 0,
     "expl": "$131 \\div 6 \\approx 21{,}83$ contre $127 \\div 6 \\approx 21{,}17$.",
-    "src": "Cahier Sésamath 5e, C1 série 4 ex. 7"
+    "src": "Cahier Sésamath 5e, C1 série 4 ex. 7, prénoms remplacés"
    },
    {
-    "q": "Prospectus reçus chaque mois : la somme sur l’année vaut $540$. Moyenne mensuelle :",
+    "q": "Prospectus reçus chaque mois : la somme sur l’année vaut $600$. Moyenne mensuelle :",
     "choix": [
-     "$45$",
-     "$54$",
-     "$540$",
-     "$90$"
+     "$50$",
+     "$60$",
+     "$600$",
+     "$100$"
     ],
     "bonne": 0,
-    "expl": "$540 \\div 12 = 45$.",
-    "src": "Cahier Sésamath 5e, C1 série 4 ex. 8"
+    "expl": "$600 \\div 12 = 50$.",
+    "src": "Cahier Sésamath 5e, C1 série 4 ex. 8, nombres modifiés"
    },
    {
     "q": "Une classe de 27 élèves (tarif groupe $3{,}50$ €) et 3 adultes (tarif réduit 7 €, un gratuit). Coût total :",
@@ -648,16 +647,16 @@
     "src": "Cahier Sésamath 5e, C1 série 2 ex. 3"
    },
    {
-    "q": "Écarts à la moyenne $33{,}2$ des valeurs 42 ; 27 ; 35 ; 41 ; 21 : le plus grand écart est :",
+    "q": "Écarts à la moyenne $33$ des valeurs 39 ; 26 ; 35 ; 44 ; 21 : le plus grand écart est :",
     "choix": [
-     "$12{,}2$",
-     "$8{,}8$",
-     "$21$",
-     "$9$"
+     "$12$",
+     "$11$",
+     "$23$",
+     "$7$"
     ],
     "bonne": 0,
-    "expl": "$33{,}2 - 21 = 12{,}2$.",
-    "src": "Cahier Sésamath 5e, C1 série 4 ex. 2 c"
+    "expl": "$33 - 21 = 12$ (et $44 - 33 = 11$ seulement).",
+    "src": "Cahier Sésamath 5e, C1 série 4 ex. 2 c, nombres modifiés"
    },
    {
     "q": "Orientation : $50\\,\\%$, $20\\,\\%$, $15\\,\\%$, $15\\,\\%$. Les angles sont :",

@@ -246,24 +246,24 @@
     "src": "Cahier Sésamath 6e, N3 série 1 ex. 18"
    },
    {
-    "q": "Les $10$ copains de Mathys ont $40$ billes en tout, et chacun en a autant. Combien de billes a chaque copain ?",
+    "q": "Les $10$ copains de Diego ont $40$ billes en tout, et chacun en a autant. Combien de billes a chaque copain ?",
     "type": "saisie",
     "rep": [
      "4"
     ],
     "mode": "num",
     "expl": "Le tout ($40$) est partagé en $10$ parts égales : $40 \\div 10 = 4$.",
-    "src": "Cahier Sésamath 6e, N3 À retenir, exemple 1"
+    "src": "Cahier Sésamath 6e, N3 À retenir, exemple 1, prénom remplacé"
    },
    {
-    "q": "Daniel a parcouru $24$ km en $4$ jours : $8$ km lundi, $6$ km mercredi et $8$ km jeudi. Combien de kilomètres a-t-il parcourus mardi ?",
+    "q": "Tane a parcouru $24$ km en $4$ jours : $8$ km lundi, $6$ km mercredi et $8$ km jeudi. Combien de kilomètres a-t-il parcourus mardi ?",
     "type": "saisie",
     "rep": [
      "2"
     ],
     "mode": "num",
     "expl": "$8 + 6 + 8 = 22$ et $24 - 22 = 2$ km.",
-    "src": "Cahier Sésamath 6e, N3 À retenir, exemple 2"
+    "src": "Cahier Sésamath 6e, N3 À retenir, exemple 2, prénom remplacé"
    },
    {
     "q": "Des formes se répètent dans l’ordre : triangle, carré, cercle, triangle, carré, cercle… Quelle est la 9e forme ?",
@@ -439,27 +439,27 @@
     "src": "Cahier Sésamath 6e, N3 série 1 ex. 11"
    },
    {
-    "q": "Un parapluie et une canne coûtent ensemble $100$ €. Le parapluie coûte $36$ € de plus que la canne. Quel est le prix du parapluie ?",
+    "q": "Un parapluie et une canne coûtent ensemble $110$ €. Le parapluie coûte $42$ € de plus que la canne. Quel est le prix du parapluie ?",
     "choix": [
-     "$68$ €",
-     "$32$ €",
-     "$50$ €",
-     "$64$ €"
+     "$76$ €",
+     "$34$ €",
+     "$55$ €",
+     "$68$ €"
     ],
     "bonne": 0,
-    "expl": "$100 - 36 = 64$ et $64 \\div 2 = 32$ € pour la canne ; le parapluie coûte $32 + 36 = 68$ €.",
-    "src": "Cahier Sésamath 6e, N3 série 1 ex. 5"
+    "expl": "$110 - 42 = 68$ et $68 \\div 2 = 34$ € pour la canne ; le parapluie coûte $34 + 42 = 76$ €.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 5, nombres modifiés"
    },
    {
-    "q": "Avec $6$ allumettes pour la 1re maison et $5$ par maison accolée, combien faut-il d’allumettes pour $6$ maisons ?",
+    "q": "Avec $6$ allumettes pour la 1re maison et $5$ par maison accolée, combien faut-il d’allumettes pour $8$ maisons ?",
     "choix": [
-     "$31$",
-     "$36$",
-     "$30$",
-     "$26$"
+     "$41$",
+     "$48$",
+     "$40$",
+     "$46$"
     ],
     "bonne": 0,
-    "expl": "$6 + 5 \\times 5 = 31$.",
+    "expl": "$6 + 7 \\times 5 = 41$.",
     "src": "Cahier Sésamath 6e, N3 série 1 ex. 16"
    },
    {
@@ -487,9 +487,9 @@
    },
    {
     "titre": "Le tout ou une partie ?",
-    "texte": "Dans une classe, il y a $16$ filles et $4$ garçons : le {{tout}} est inconnu, je calcule $16 + 4 =$ {{20}}. Paul avait $8$ billes, il en a maintenant $12$ : une {{partie}} est inconnue, je calcule $12 - 8 =$ {{4}}.",
+    "texte": "Dans une classe, il y a $16$ filles et $4$ garçons : le {{tout}} est inconnu, je calcule $16 + 4 =$ {{20}}. Kenji avait $8$ billes, il en a maintenant $12$ : une {{partie}} est inconnue, je calcule $12 - 8 =$ {{4}}.",
     "expl": "Tout inconnu : on additionne les parties. Partie inconnue : on soustrait du tout.",
-    "src": "Cours N3 §1.1 (Cahier Sésamath 6e, N3 série 1 ex. 1, exemples 1 et 2)"
+    "src": "Cours N3 §1.1 (Cahier Sésamath 6e, N3 série 1 ex. 1, exemples 1 et 2), prénom remplacé"
    },
    {
     "titre": "Partager avec un écart",
@@ -528,16 +528,16 @@
   "seuil": 9,
   "questions": [
    {
-    "q": "Un père et son fils ont ensemble $60$ ans. Le père a $30$ ans de plus que son fils. Quel âge a le père ?",
+    "q": "Un père et son fils ont ensemble $64$ ans. Le père a $28$ ans de plus que son fils. Quel âge a le père ?",
     "choix": [
-     "$45$ ans",
-     "$15$ ans",
-     "$30$ ans",
-     "$90$ ans"
+     "$46$ ans",
+     "$18$ ans",
+     "$32$ ans",
+     "$36$ ans"
     ],
     "bonne": 0,
-    "expl": "$60 - 30 = 30$ ; $30 \\div 2 = 15$ ans pour le fils ; le père a $15 + 30 = 45$ ans.",
-    "src": "Cahier Sésamath 6e, N3 série 1 ex. 2"
+    "expl": "$64 - 28 = 36$ ; $36 \\div 2 = 18$ ans pour le fils ; le père a $18 + 28 = 46$ ans.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 2, nombres modifiés"
    },
    {
     "q": "Une sœur et son frère ont ensemble $26$ ans. La sœur a $4$ ans de plus que son frère. Quel âge a le frère ?",
@@ -564,16 +564,16 @@
     "src": "Cahier Sésamath 6e, N3 série 1 ex. 5"
    },
    {
-    "q": "Sur une balance en équilibre, il y a $3$ sacs identiques et $5$ kg d’un côté, $17$ kg de l’autre. Combien pèse un sac ?",
+    "q": "Sur une balance en équilibre, il y a $3$ sacs identiques et $4$ kg d’un côté, $19$ kg de l’autre. Combien pèse un sac ?",
     "choix": [
-     "$4$ kg",
-     "$12$ kg",
-     "$6$ kg",
+     "$5$ kg",
+     "$15$ kg",
+     "$23$ kg",
      "$7$ kg"
     ],
     "bonne": 0,
-    "expl": "On enlève $5$ kg des deux côtés : $3$ sacs pèsent $12$ kg, donc un sac pèse $4$ kg.",
-    "src": "Cahier Sésamath 6e, N3 série 1 ex. 9"
+    "expl": "On enlève $4$ kg des deux côtés : $3$ sacs pèsent $15$ kg, donc un sac pèse $5$ kg.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 9, nombres modifiés"
    },
    {
     "q": "Sur une balance en équilibre, il y a $4$ sacs identiques et $2$ kg d’un côté, $18$ kg de l’autre. Combien pèse un sac ?",
@@ -600,16 +600,16 @@
     "src": "Cahier Sésamath 6e, N3 série 1 ex. 10"
    },
    {
-    "q": "Une balance est en équilibre : $3$ tubes identiques d’un côté ; des masses de $100$ g et $50$ g de l’autre. Combien pèse un tube ?",
+    "q": "Une balance est en équilibre : $3$ tubes identiques d’un côté ; des masses de $200$ g et $40$ g de l’autre. Combien pèse un tube ?",
     "choix": [
-     "$50$ g",
-     "$150$ g",
-     "$30$ g",
-     "$100$ g"
+     "$80$ g",
+     "$240$ g",
+     "$60$ g",
+     "$200$ g"
     ],
     "bonne": 0,
-    "expl": "$100 + 50 = 150$ g pour $3$ tubes : $150 \\div 3 = 50$ g.",
-    "src": "Cahier Sésamath 6e, N3 série 1 ex. 7"
+    "expl": "$200 + 40 = 240$ g pour $3$ tubes : $240 \\div 3 = 80$ g.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 7, nombres modifiés"
    },
    {
     "q": "Avec $6$ allumettes pour la 1re maison et $5$ par maison accolée, combien faut-il d’allumettes pour $150$ maisons ?",
@@ -696,28 +696,28 @@
     "src": "Cahier Sésamath 6e, N3 série 1 ex. 14"
    },
    {
-    "q": "Le 1er motif a $1$ triangle, puis on ajoute des rangées de $2$, $3$, $4$… triangles. Combien de triangles a le 10e motif ?",
+    "q": "Le 1er motif a $1$ triangle, puis on ajoute des rangées de $2$, $3$, $4$… triangles. Combien de triangles a le 9e motif ?",
     "choix": [
-     "$55$",
-     "$100$",
      "$45$",
-     "$30$"
+     "$81$",
+     "$55$",
+     "$36$"
     ],
     "bonne": 0,
-    "expl": "$1 + 2 + \\ldots + 10 = 55$ (ou $10 \\times 11 \\div 2$).",
+    "expl": "$1 + 2 + \\ldots + 9 = 45$ (ou $9 \\times 10 \\div 2$).",
     "src": "Cahier Sésamath 6e, N3 série 1 ex. 15"
    },
    {
-    "q": "Voici une suite : $3$ ; $6$ ; $9$ ; $12$… Quel sera le 10e nombre ?",
+    "q": "Voici une suite : $4$ ; $8$ ; $12$ ; $16$… Quel sera le 10e nombre ?",
     "choix": [
-     "$30$",
-     "$33$",
-     "$27$",
-     "$39$"
+     "$40$",
+     "$44$",
+     "$36$",
+     "$52$"
     ],
     "bonne": 0,
-    "expl": "On ajoute $3$ neuf fois à partir de $3$ : $3 + 9 \\times 3 = 30$.",
-    "src": "Cahier Sésamath 6e, N3 série 1 ex. 11"
+    "expl": "On ajoute $4$ neuf fois à partir de $4$ : $4 + 9 \\times 4 = 40$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 11, nombres modifiés"
    },
    {
     "q": "Voici une suite : $5$ ; $9$ ; $13$ ; $17$… Quel sera le 10e nombre ?",
@@ -732,16 +732,16 @@
     "src": "Cahier Sésamath 6e, N3 série 1 ex. 11"
    },
    {
-    "q": "Dans un tableau, la 1re ligne est $2$ ; $4$ ; $6$ ; $8$ ; $10$, la 2e $3$ ; $5$ ; $7$ ; $9$ ; $11$ et la 3e $4$ ; $6$ ; $8$ ; $10$ ; $12$. Quel nombre sera dans la 5e colonne de la 5e ligne ?",
+    "q": "Dans un tableau, la 1re ligne est $3$ ; $6$ ; $9$ ; $12$ ; $15$, la 2e $4$ ; $7$ ; $10$ ; $13$ ; $16$ et la 3e $5$ ; $8$ ; $11$ ; $14$ ; $17$. Quel nombre sera dans la 5e colonne de la 6e ligne ?",
     "choix": [
-     "$14$",
-     "$13$",
-     "$15$",
-     "$12$"
+     "$20$",
+     "$19$",
+     "$21$",
+     "$17$"
     ],
     "bonne": 0,
-    "expl": "Dans chaque colonne, on ajoute $1$ d’une ligne à la suivante : $12$, $13$, puis $14$.",
-    "src": "Cahier Sésamath 6e, N3 série 1 ex. 13"
+    "expl": "Dans chaque colonne, on ajoute $1$ d’une ligne à la suivante : $17$, $18$, $19$, puis $20$.",
+    "src": "Cahier Sésamath 6e, N3 série 1 ex. 13, nombres modifiés"
    },
    {
     "q": "Un motif évolue ainsi : $1$ cercle, puis $2$ triangles, puis $3$ carrés, puis $4$ cercles… Que contient le 8e groupe ?",
@@ -756,7 +756,7 @@
     "src": "Cahier Sésamath 6e, N3 série 1 ex. 12"
    },
    {
-    "q": "Daniel a parcouru $30$ km en $4$ jours : $9$ km lundi, $7$ km mercredi et $8$ km jeudi. Combien de kilomètres a-t-il parcourus mardi ?",
+    "q": "Tane a parcouru $30$ km en $4$ jours : $9$ km lundi, $7$ km mercredi et $8$ km jeudi. Combien de kilomètres a-t-il parcourus mardi ?",
     "choix": [
      "$6$ km",
      "$24$ km",
@@ -765,7 +765,7 @@
     ],
     "bonne": 0,
     "expl": "$9 + 7 + 8 = 24$ et $30 - 24 = 6$ km.",
-    "src": "Cahier Sésamath 6e, N3 À retenir, exemple 2"
+    "src": "Cahier Sésamath 6e, N3 À retenir, exemple 2, prénom remplacé"
    },
    {
     "q": "Un agriculteur a des rangées de $6$ pommiers, soit $42$ pommiers en tout. Combien y a-t-il de rangées ?",

@@ -70,14 +70,14 @@
   - 0,4 km/h
   bonne: 2
   explication: 'En 60 min, il parcourt 6 × 4 = 24 km : 24 km/h.'
-- q: Marcel réussit 102 tirs sur 120 et Simon 64 sur 80. Qui a le meilleur pourcentage de réussite ?
+- q: Noah réussit 102 tirs sur 120 et Sami 64 sur 80. Qui a le meilleur pourcentage de réussite ?
   choix:
-  - Simon
+  - Sami
   - Ils sont à égalité
   - On ne peut pas comparer
-  - Marcel
+  - Noah
   bonne: 3
-  explication: 'Marcel : 85 % ; Simon : 80 %. On compare des proportions, pas des nombres de tirs.'
+  explication: 'Noah : 85 % ; Sami : 80 %. On compare des proportions, pas des nombres de tirs.'
 - q: 'Sur un graphique, une situation de proportionnalité est représentée par :'
   choix:
   - des points alignés sur une droite qui passe par l’origine
@@ -86,7 +86,7 @@
   - des points éparpillés
   bonne: 0
   explication: C’est la propriété graphique de la proportionnalité.
-- q: Mathieu marque 2 buts en 45 minutes. Combien en marquera-t-il en 90 minutes ?
+- q: Santiago marque 2 buts en 45 minutes. Combien en marquera-t-il en 90 minutes ?
   choix:
   - '4'
   - On ne peut pas savoir

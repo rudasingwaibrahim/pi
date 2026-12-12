@@ -693,16 +693,16 @@
     "src": "Cahier Sésamath 6e, M1 série 2 ex. 6"
    },
    {
-    "q": "Quelle est la longueur d’un cercle de diamètre $12$ m, au centième près ?",
+    "q": "Quelle est la longueur d’un cercle de diamètre $14$ m, au centième près ?",
     "choix": [
-     "$37{,}70$ m",
-     "$75{,}40$ m",
-     "$18{,}85$ m",
-     "$36$ m"
+     "$43{,}98$ m",
+     "$87{,}96$ m",
+     "$21{,}99$ m",
+     "$42$ m"
     ],
     "bonne": 0,
-    "expl": "$\\pi \\times 12 \\approx 37{,}70$ m. Avec $2 \\times \\pi \\times 12$, on aurait pris le diamètre pour le rayon.",
-    "src": "Cahier Sésamath 6e, M1 série 2 ex. 3"
+    "expl": "$\\pi \\times 14 \\approx 43{,}98$ m. Avec $2 \\times \\pi \\times 14$, on aurait pris le diamètre pour le rayon.",
+    "src": "Cahier Sésamath 6e, M1 série 2 ex. 3, nombres modifiés"
    },
    {
     "q": "Quel est le rayon d’un cercle de diamètre $15{,}6$ cm ?",
@@ -729,16 +729,16 @@
     "src": "Cahier Sésamath 6e, M1 série 2 ex. 3"
    },
    {
-    "q": "Quelle est la valeur exacte de la longueur d’un cercle de diamètre $7$ cm ?",
+    "q": "Quelle est la valeur exacte de la longueur d’un cercle de diamètre $11$ cm ?",
     "choix": [
-     "$7\\pi$ cm",
-     "$14\\pi$ cm",
-     "$3{,}5\\pi$ cm",
-     "$21{,}98$ cm"
+     "$11\\pi$ cm",
+     "$22\\pi$ cm",
+     "$5{,}5\\pi$ cm",
+     "$34{,}54$ cm"
     ],
     "bonne": 0,
-    "expl": "Longueur $= \\pi \\times 7 = 7\\pi$ cm. La valeur exacte contient $\\pi$ ; $21{,}98$ cm est une valeur approchée (avec $3{,}14$).",
-    "src": "Cahier Sésamath 6e, M1 série 2 ex. 5"
+    "expl": "Longueur $= \\pi \\times 11 = 11\\pi$ cm. La valeur exacte contient $\\pi$ ; $34{,}54$ cm est une valeur approchée (avec $3{,}14$).",
+    "src": "Cahier Sésamath 6e, M1 série 2 ex. 5, nombres modifiés"
    },
    {
     "q": "Convertis $5{,}725$ km en dam.",

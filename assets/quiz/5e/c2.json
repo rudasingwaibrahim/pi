@@ -145,7 +145,7 @@
     "src": "Cahier Sésamath 5e, C2 série 1 ex. 5"
    },
    {
-    "q": "Pedro obtient $13$ fois Pile en $20$ lancers. Quelle est la fréquence de Pile ? (écriture décimale)",
+    "q": "Karim obtient $13$ fois Pile en $20$ lancers. Quelle est la fréquence de Pile ? (écriture décimale)",
     "type": "saisie",
     "rep": [
      "0,65",
@@ -154,7 +154,7 @@
     ],
     "mode": "num",
     "expl": "$\\dfrac{13}{20}=0{,}65$.",
-    "src": "Pi 5e C2, cours 3.1 ; Cahier Sésamath 5e, C2 série 3 ex. 1 a"
+    "src": "Pi 5e C2, cours 3.1 ; Cahier Sésamath 5e, C2 série 3 ex. 1 a, prénom remplacé"
    },
    {
     "q": "Sur $20$ lancers, on obtient $11$ fois Pile. Quelle est la fréquence de Pile ? (écriture décimale)",
@@ -339,28 +339,28 @@
     "src": "Cahier Sésamath 5e, C2 série 1 ex. 8 b"
    },
    {
-    "q": "Une urne contient $5$ boules rouges, $2$ vertes et $3$ bleues. Quelle est la probabilité de tirer une boule verte ?",
+    "q": "Une urne contient $4$ boules rouges, $3$ vertes et $5$ bleues. Quelle est la probabilité de tirer une boule verte ?",
     "choix": [
-     "$\\dfrac{2}{10}$",
-     "$\\dfrac{2}{8}$",
-     "$\\dfrac{2}{5}$",
+     "$\\dfrac{3}{12}$",
+     "$\\dfrac{3}{9}$",
+     "$\\dfrac{3}{5}$",
      "$\\dfrac{1}{2}$"
     ],
     "bonne": 0,
-    "expl": "$5+2+3=10$ boules dont $2$ vertes. On divise par le nombre total de boules, pas par le nombre des autres.",
-    "src": "Pi 5e C2, DM 1 ex. 1 b"
+    "expl": "$4+3+5=12$ boules dont $3$ vertes. On divise par le nombre total de boules, pas par le nombre des autres.",
+    "src": "Cahier Sésamath 5e, C2 série 1 ex. 9, nombres modifiés"
    },
    {
-    "q": "Sarah : $10$ billes rouges et $15$ noires. Capucine : $15$ rouges et $35$ noires. Héloïse : $100$ rouges et $60$ noires. Qui a la plus grande probabilité de tirer une rouge ?",
+    "q": "Luna : $10$ billes rouges et $15$ noires. Leilani : $15$ rouges et $35$ noires. Isabel : $100$ rouges et $60$ noires. Qui a la plus grande probabilité de tirer une rouge ?",
     "choix": [
-     "Héloïse",
-     "Sarah",
-     "Capucine",
+     "Isabel",
+     "Luna",
+     "Leilani",
      "Elles ont toutes la même chance"
     ],
     "bonne": 0,
-    "expl": "Sarah : $\\dfrac{10}{25}=0{,}4$ ; Capucine : $\\dfrac{15}{50}=0{,}3$ ; Héloïse : $\\dfrac{100}{160}=0{,}625$.",
-    "src": "Cahier Sésamath 5e, C2 série 2 ex. 6"
+    "expl": "Luna : $\\dfrac{10}{25}=0{,}4$ ; Leilani : $\\dfrac{15}{50}=0{,}3$ ; Isabel : $\\dfrac{100}{160}=0{,}625$.",
+    "src": "Cahier Sésamath 5e, C2 série 2 ex. 6, prénoms remplacés"
    },
    {
     "q": "La fréquence d’un résultat, c’est :",
@@ -375,7 +375,7 @@
     "src": "Pi 5e C2, cours 3.1"
    },
    {
-    "q": "Pedro obtient $13$ Pile et $7$ Face. Quelle est la fréquence de Face ?",
+    "q": "Karim obtient $13$ Pile et $7$ Face. Quelle est la fréquence de Face ?",
     "choix": [
      "$0{,}35$",
      "$0{,}7$",
@@ -384,7 +384,7 @@
     ],
     "bonne": 0,
     "expl": "$\\dfrac{7}{20}=0{,}35$.",
-    "src": "Cahier Sésamath 5e, C2 série 3 ex. 1 a"
+    "src": "Cahier Sésamath 5e, C2 série 3 ex. 1 a, prénom remplacé"
    },
    {
     "q": "Une pièce équilibrée vient de tomber $5$ fois de suite sur Pile. Quelle est la probabilité d’obtenir Pile au lancer suivant ?",
@@ -447,7 +447,7 @@
     "src": "Pi 5e C2, cours 2.1"
    },
    {
-    "q": "Un dé équilibré a $3$ faces rouges, $2$ bleues et $1$ verte. Quelle couleur est la moins probable ?",
+    "q": "Un dé équilibré a $2$ faces rouges, $3$ bleues et $1$ verte. Quelle couleur est la moins probable ?",
     "choix": [
      "vert",
      "bleu",
@@ -455,8 +455,8 @@
      "elles ont la même probabilité"
     ],
     "bonne": 0,
-    "expl": "Vert : $\\dfrac{1}{6}$ ; bleu : $\\dfrac{2}{6}$ ; rouge : $\\dfrac{3}{6}$.",
-    "src": "Pi 5e C2, DM 1 ex. 3"
+    "expl": "Vert : $\\dfrac{1}{6}$ ; rouge : $\\dfrac{2}{6}$ ; bleu : $\\dfrac{3}{6}$.",
+    "src": "Cahier Sésamath 5e, C2 série 2 ex. 5, couleurs modifiées"
    }
   ]
  },
@@ -560,28 +560,28 @@
     "src": "Cahier Sésamath 5e, C2 série 2 ex. 1"
    },
    {
-    "q": "Sami : $6$ billes rouges et $4$ noires. Inès : $12$ rouges et $18$ noires. Noé : $35$ rouges et $15$ noires. Qui a la plus grande probabilité de tirer une rouge ?",
+    "q": "Sami : $7$ billes rouges et $3$ noires. Emma : $9$ rouges et $21$ noires. Hiro : $32$ rouges et $8$ noires. Qui a la plus grande probabilité de tirer une rouge ?",
     "choix": [
-     "Noé",
+     "Hiro",
      "Sami",
-     "Inès",
-     "Sami et Noé, à égalité"
+     "Emma",
+     "Sami et Hiro, à égalité"
     ],
     "bonne": 0,
-    "expl": "Sami : $0{,}6$ ; Inès : $0{,}4$ ; Noé : $\\dfrac{35}{50}=0{,}7$.",
-    "src": "Pi 5e C2, DM 2 ex. 2"
+    "expl": "Sami : $0{,}7$ ; Emma : $\\dfrac{9}{30}=0{,}3$ ; Hiro : $\\dfrac{32}{40}=0{,}8$.",
+    "src": "Cahier Sésamath 5e, C2 série 2 ex. 6, nombres modifiés, prénoms remplacés"
    },
    {
-    "q": "Amir : $8$ billes rouges et $12$ noires. Bilal : $15$ rouges et $10$ noires. Chloé : $45$ rouges et $45$ noires. Qui a la plus grande probabilité de tirer une rouge ?",
+    "q": "Arjun : $8$ billes rouges et $12$ noires. Leo : $15$ rouges et $10$ noires. Sofia : $45$ rouges et $45$ noires. Qui a la plus grande probabilité de tirer une rouge ?",
     "choix": [
-     "Bilal",
-     "Chloé",
-     "Amir",
+     "Leo",
+     "Sofia",
+     "Arjun",
      "Ils ont la même chance"
     ],
     "bonne": 0,
-    "expl": "Amir : $0{,}4$ ; Bilal : $0{,}6$ ; Chloé : $0{,}5$. Chloé a le plus de rouges, mais pas la meilleure proportion.",
-    "src": "Pi 5e C2, DS blanc 2 ex. 3"
+    "expl": "Arjun : $0{,}4$ ; Leo : $0{,}6$ ; Sofia : $0{,}5$. Sofia a le plus de rouges, mais pas la meilleure proportion.",
+    "src": "Pi 5e C2, DS blanc 2 ex. 3, prénoms remplacés"
    },
    {
     "q": "On lance un dé à six faces. Quelle est la probabilité d’obtenir un multiple de $2$ et de $3$ ?",
@@ -608,16 +608,16 @@
     "src": "Cahier Sésamath 5e, C2 série 1 ex. 5 B"
    },
    {
-    "q": "À une tombola, il faut trouver le bon nombre parmi les entiers de $1$ à $20$. Quelle est la probabilité de ne pas gagner ?",
+    "q": "À une tombola, il faut trouver le bon nombre parmi les entiers de $1$ à $25$. Quelle est la probabilité de ne pas gagner ?",
     "choix": [
-     "$95\\,\\%$",
-     "$5\\,\\%$",
-     "$19\\,\\%$",
+     "$96\\,\\%$",
+     "$4\\,\\%$",
+     "$24\\,\\%$",
      "$90\\,\\%$"
     ],
     "bonne": 0,
-    "expl": "$\\dfrac{19}{20}=\\dfrac{95}{100}=95\\,\\%$.",
-    "src": "Pi 5e C2, DM 1 ex. 4 e"
+    "expl": "$\\dfrac{24}{25}=\\dfrac{96}{100}=96\\,\\%$.",
+    "src": "Cahier Sésamath 5e, C2 série 1 ex. 10, nombres modifiés"
    },
    {
     "q": "Urne : rouges numérotées $1$, $2$, $3$ ; vertes $1$, $2$, $3$, $4$ ; une bleue $5$. Quelle est la probabilité de tirer le numéro $1$ ?",
@@ -632,16 +632,16 @@
     "src": "Pi 5e C2, DS blanc 1 ex. 2 d"
    },
    {
-    "q": "Dé : $3$ faces rouges, $2$ bleues, $1$ verte. Quelle est la probabilité de ne pas obtenir une face rouge ?",
+    "q": "Dé : $2$ faces rouges, $3$ bleues, $1$ verte. Quelle est la probabilité de ne pas obtenir une face rouge ?",
     "choix": [
-     "$\\dfrac{1}{2}$",
+     "$\\dfrac{2}{3}$",
      "$\\dfrac{1}{3}$",
      "$\\dfrac{1}{6}$",
-     "$\\dfrac{2}{3}$"
+     "$\\dfrac{1}{2}$"
     ],
     "bonne": 0,
-    "expl": "Bleue ou verte : $2+1=3$ faces sur $6$.",
-    "src": "Pi 5e C2, DM 1 ex. 3 c"
+    "expl": "Bleue ou verte : $3+1=4$ faces sur $6$, soit $\\dfrac{4}{6}=\\dfrac{2}{3}$.",
+    "src": "Cahier Sésamath 5e, C2 série 2 ex. 5, couleurs modifiées"
    },
    {
     "q": "Quel événement a la plus grande probabilité ?",
@@ -656,28 +656,28 @@
     "src": "Pi 5e C2, DS blanc 1 ex. 4"
    },
    {
-    "q": "On lance un dé équilibré à douze faces numérotées de $1$ à $12$. Quelle est la probabilité d’obtenir un multiple de $4$ ?",
+    "q": "On lance un dé équilibré à dix faces numérotées de $1$ à $10$. Quelle est la probabilité d’obtenir un multiple de $4$ ?",
     "choix": [
+     "$\\dfrac{1}{5}$",
+     "$\\dfrac{1}{10}$",
      "$\\dfrac{1}{4}$",
-     "$\\dfrac{1}{12}$",
-     "$\\dfrac{1}{3}$",
-     "$\\dfrac{3}{4}$"
+     "$\\dfrac{2}{5}$"
     ],
     "bonne": 0,
-    "expl": "$4$, $8$ et $12$ : $3$ issues sur $12$, soit $\\dfrac{3}{12}=\\dfrac{1}{4}$.",
-    "src": "Pi 5e C2, DM 2 ex. 4"
+    "expl": "$4$ et $8$ : $2$ issues sur $10$, soit $\\dfrac{2}{10}=\\dfrac{1}{5}$.",
+    "src": "Cahier Sésamath 5e, C2 série 1 ex. 2, nombres modifiés"
    },
    {
-    "q": "Même dé à douze faces. Quelle est la probabilité d’obtenir un diviseur de $12$ ?",
+    "q": "Même dé à dix faces. Quelle est la probabilité d’obtenir un diviseur de $10$ ?",
     "choix": [
+     "$\\dfrac{2}{5}$",
+     "$\\dfrac{3}{10}$",
      "$\\dfrac{1}{2}$",
-     "$\\dfrac{5}{12}$",
-     "$\\dfrac{1}{3}$",
-     "$\\dfrac{1}{12}$"
+     "$\\dfrac{1}{10}$"
     ],
     "bonne": 0,
-    "expl": "$1$, $2$, $3$, $4$, $6$ et $12$ : $\\dfrac{6}{12}=\\dfrac{1}{2}$.",
-    "src": "Pi 5e C2, DM 2 ex. 4"
+    "expl": "$1$, $2$, $5$ et $10$ : $\\dfrac{4}{10}=\\dfrac{2}{5}$.",
+    "src": "Cahier Sésamath 5e, C2 série 1 ex. 2, nombres modifiés"
    },
    {
     "q": "Un sac contient $20$ jetons numérotés de $1$ à $20$. Quelle est la probabilité de tirer un multiple de $5$ ?",
@@ -704,7 +704,7 @@
     "src": "Pi 5e C2, DS blanc 2 ex. 2"
    },
    {
-    "q": "Nora obtient $62$ Pile en $125$ lancers. Combien de Face, et quelle fréquence de Face (au centième) ?",
+    "q": "Nia obtient $62$ Pile en $125$ lancers. Combien de Face, et quelle fréquence de Face (au centième) ?",
     "choix": [
      "$63$ ; $0{,}50$",
      "$62$ ; $0{,}50$",
@@ -713,43 +713,43 @@
     ],
     "bonne": 0,
     "expl": "$125-62=63$ et $\\dfrac{63}{125}=0{,}504\\approx0{,}50$.",
-    "src": "Pi 5e C2, DS blanc 2 ex. 1 c"
+    "src": "Pi 5e C2, DS blanc 2 ex. 1 c, prénom remplacé"
    },
    {
-    "q": "Lina obtient $21$ Pile en $40$ lancers. Quelle est la fréquence de Face ?",
+    "q": "Kalani obtient $23$ Pile en $40$ lancers. Quelle est la fréquence de Face ?",
     "choix": [
-     "$0{,}475$",
-     "$0{,}525$",
-     "$19$",
-     "$0{,}19$"
+     "$0{,}425$",
+     "$0{,}575$",
+     "$17$",
+     "$0{,}17$"
     ],
     "bonne": 0,
-    "expl": "$40-21=19$ Face : $\\dfrac{19}{40}=0{,}475$.",
-    "src": "Pi 5e C2, DM 2 ex. 3 c"
+    "expl": "$40-23=17$ Face : $\\dfrac{17}{40}=0{,}425$.",
+    "src": "Cahier Sésamath 5e, C2 série 3 ex. 1, nombres modifiés, prénom remplacé"
    },
    {
-    "q": "Une roue a $10$ secteurs égaux : $4$ bleus, $3$ verts, $2$ jaunes et $1$ rouge. Quelle est la probabilité d’obtenir vert ?",
+    "q": "Une roue a $12$ secteurs égaux : $5$ bleus, $4$ verts, $2$ jaunes et $1$ rouge. Quelle est la probabilité d’obtenir vert ?",
     "choix": [
-     "$\\dfrac{3}{10}$",
+     "$\\dfrac{4}{12}$",
      "$\\dfrac{1}{4}$",
-     "$\\dfrac{3}{7}$",
-     "$\\dfrac{1}{3}$"
+     "$\\dfrac{4}{8}$",
+     "$\\dfrac{1}{12}$"
     ],
     "bonne": 0,
-    "expl": "$3$ secteurs verts sur $10$.",
-    "src": "Pi 5e C2, DM 2 ex. 1"
+    "expl": "$4$ secteurs verts sur $12$, soit $\\dfrac{1}{3}$.",
+    "src": "Cahier Sésamath 5e, C2 série 2 ex. 2, roue modifiée"
    },
    {
-    "q": "Sur $30$ lancers d’un dé, le $6$ sort $4$ fois. Quelle est sa fréquence, arrondie au centième ?",
+    "q": "Sur $25$ lancers d’un dé, le $6$ sort $3$ fois. Quelle est sa fréquence ?",
     "choix": [
-     "$0{,}13$",
+     "$0{,}12$",
      "$0{,}17$",
-     "$0{,}4$",
-     "$4$"
+     "$0{,}3$",
+     "$3$"
     ],
     "bonne": 0,
-    "expl": "$\\dfrac{4}{30}=0{,}133\\ldots\\approx0{,}13$.",
-    "src": "Pi 5e C2, DM 1 ex. 5 b"
+    "expl": "$\\dfrac{3}{25}=\\dfrac{12}{100}=0{,}12$.",
+    "src": "Cahier Sésamath 5e, C2 série 3 ex. 5, nombres modifiés"
    }
   ]
  }

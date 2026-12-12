@@ -728,7 +728,7 @@
     "src": "Cahier Sésamath 6e, N1 série 5 ex. 12"
    },
    {
-    "q": "$27$ fondants sont partagés équitablement entre $7$ enfants ; Benjamin garde ceux qui restent. Combien en garde-t-il ?",
+    "q": "$27$ fondants sont partagés équitablement entre $7$ enfants ; Malik garde ceux qui restent. Combien en garde-t-il ?",
     "choix": [
      "$6$",
      "$3$",
@@ -737,10 +737,10 @@
     ],
     "bonne": 0,
     "expl": "$27 = 7 \\times 3 + 6$ avec $6 < 7$ : chaque enfant en reçoit $3$ et il en reste $6$.",
-    "src": "Cahier Sésamath 6e, N1 série 5 ex. 27"
+    "src": "Cahier Sésamath 6e, N1 série 5 ex. 27, prénom remplacé"
    },
    {
-    "q": "Laurie achète $2{,}5$ kg de poires à $2{,}98$ € le kg. Combien paie-t-elle ?",
+    "q": "Sofia achète $2{,}5$ kg de poires à $2{,}98$ € le kg. Combien paie-t-elle ?",
     "choix": [
      "$7{,}45$ €",
      "$5{,}48$ €",
@@ -749,7 +749,7 @@
     ],
     "bonne": 0,
     "expl": "$2{,}5 \\times 2{,}98 = 7{,}45$ €. Ordre de grandeur : $2{,}5 \\times 3 = 7{,}5$ €. Additionner ($2{,}5 + 2{,}98$) n’a pas de sens ici.",
-    "src": "Cahier Sésamath 6e, N1 série 5 ex. 10, nombres modifiés"
+    "src": "Cahier Sésamath 6e, N1 série 5 ex. 10, nombres modifiés, prénom remplacé"
    },
    {
     "q": "Un fermier a $30$ vaches qui donnent chacune $18$ L de lait par jour. Un litre de lait fournit $40$ g de beurre. Combien de beurre obtient-il en $30$ jours ?",
@@ -776,7 +776,7 @@
     "src": "Cahier Sésamath 6e, N1 série 5 ex. 26"
    },
    {
-    "q": "Des stylos sont vendus par boîtes de $40$. Marie a $2\\,647$ stylos. Combien lui en manque-t-il pour n’avoir que des boîtes pleines ?",
+    "q": "Des stylos sont vendus par boîtes de $40$. Maya a $2\\,647$ stylos. Combien lui en manque-t-il pour n’avoir que des boîtes pleines ?",
     "choix": [
      "$33$",
      "$7$",
@@ -785,7 +785,7 @@
     ],
     "bonne": 0,
     "expl": "$2\\,647 = 40 \\times 66 + 7$ : il reste $7$ stylos, il en manque $40 - 7 = 33$ pour remplir une boîte de plus.",
-    "src": "Cahier Sésamath 6e, N1 série 5 ex. 26"
+    "src": "Cahier Sésamath 6e, N1 série 5 ex. 26, prénom remplacé"
    },
    {
     "q": "Noah achète $2$ kg de cerises à $3{,}70$ € le kg et une pastèque à $1{,}50$ €. Quel calcul donne le prix à payer ?",
