@@ -5,4 +5,6 @@ theme: null
 markdown: kramdown
 # Statistiques anonymes, sans cookies (même compte que Sigma). Vide = désactivé.
 goatcounter_code: "rudasingwa"
+# Rendu des carnets au professeur : même script Google que Σ Sigma (action « atelier-rendre », identifiants pi-…). Vide = envoi désactivé (téléchargement seul).
+devoirs_url: "https://script.google.com/macros/s/AKfycbwknB9BLXLuSz3fSkunLczWrR_WaVBKnf5W5Ooof5SIO3q82nxmdE9SMc-3nwmV90rXkg/exec"
 exclude: [README.md]

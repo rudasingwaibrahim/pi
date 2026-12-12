@@ -2,7 +2,7 @@
   _includes/pi-chapitre.html — page d'un chapitre de π Pi : les quatre étapes de Sigma (Comprendre, S'entraîner, Jouer, Vérifier).
   Front matter : niveau, chapitre (code, ex. N1), num, titre, nomi (1 à 4), nomi_dit, docs { cours_eleve, cours_complet }, planches / ds_blancs [{ num, pdf, corrige, contenu, duree }], dm [{ num, pdf, contenu, duree }] (jamais de corrigé de DM), erreurs [ … ],
   quiz (nom du fichier _data/quiz/<nom>.yml), objectifs [« Je sais … »], jeu { titre, url, texte } (facultatif, ouvert dans un nouvel onglet).
-  Carnets d'activité (outil Scratch simulé, tableur, Python, GeoGebra) : _data/carnets.yml, clé « <niveau court>-<chapitre> » ; listés dans l'étape 2, ouverts dans un nouvel onglet.
+  Carnets d'activité (outil Scratch simulé, tableur, GeoGebra, calculatrice) : _data/carnets.yml, clé « <niveau court>-<chapitre> » ; listés dans l'étape 2, ouverts dans un nouvel onglet.
   Entraînement interactif (moteur assets/pi-quiz.js, repris de Sigma) : affiché seulement si /assets/quiz/<niveau>/<chapitre>.json
   existe (détection par site.static_files ; clé facultative « entrainement » pour donner une autre adresse).
   Progression enregistrée seulement sur l'appareil (localStorage « pi-prog »), par assets/pi.js ; scores de l'entraînement dans « pi-quiz-v1 ».
@@ -114,7 +114,7 @@
         {%- endif %}
         {%- if page.jeu %}
         <div class="pi-docs">
-          <a class="pi-doc" href="{{ page.jeu.url }}" target="_blank" rel="noopener"><b>{{ page.jeu.titre }}</b><span>{{ page.jeu.texte }}</span></a>
+          <a class="pi-doc" href="{{ page.jeu.url }}" target="_blank" rel="noopener"><b>{{ page.jeu.titre }}</b><span>{{ page.jeu.texte }}<span class="pi-sr"> (nouvel onglet)</span></span></a>
         </div>
         {%- endif %}
       </section>

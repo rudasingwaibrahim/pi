@@ -79,7 +79,9 @@
 
   <main id="contenu" tabindex="-1">
 {{ content }}
-  {%- if _niv and page.chapitre %}
+  {%- if page.carnet %}
+  {%- comment -%} page d'un carnet d'activité : tout son contenu vient de _includes/pi-carnet.html {%- endcomment %}
+  {%- elsif _niv and page.chapitre %}
 {% include pi-chapitre.html niv=_niv %}
   {%- elsif _niv %}
     <section class="pi-entete">

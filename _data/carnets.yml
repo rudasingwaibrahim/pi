@@ -1,0 +1,101 @@
+# Carnets d'activité de π Pi (philosophie « Capytale » de Σ Sigma) : une activité qui demande un outil (Scratch, tableur,
+# GeoGebra, calculatrice) s'ouvre dans un nouvel onglet, sous forme de carnet : consignes, outil et réponses dans un même document,
+# enregistré sur l'appareil, téléchargeable et rendu au professeur (même script que Sigma, _config.yml : devoirs_url).
+# Clé : « <niveau court>-<chapitre> » (3e-e1). Page d'un carnet : /<niveau>/<chapitre>/carnet-<n>/index.html
+# (front matter : layout: pi, niveau, carnet: { ch, n }) ; mode d'emploi des champs : _includes/pi-carnet.html.
+# Les carnets du chapitre sont listés dans l'étape « S'entraîner » de la page du chapitre (_includes/pi-chapitre.html).
+# Identifiant de rendu : pi-<clé>-a<n> (ex. pi-3e-e1-a1), accepté par le script du professeur.
+
+3e-e1:
+  classe: 3e
+  chapitre: E1 · La pensée informatique
+  url: /3e/e1/
+  activites:
+  - n: 1
+    titre: Losange et rosace
+    duree: 30 min
+    outils: Scratch simulé
+    source: "D’après la planche 2 du chapitre, exercice 2 « Losange et rosace » (Cahier Sésamath 3e 2021, D2, série 2, ex. 7, d’après brevet) ; question 3 ajoutée."
+    fiche: { titre: "Planche 2 (PDF)", url: /pdf/3e/3e-e1-planche-02.pdf }
+    outil_apres: 0
+    consigne: |
+      <p>On veut représenter avec Scratch un <b>losange</b> dont les côtés mesurent 50 pas et dont les angles mesurent 30° et 150°. Le lutin part du sommet de l’angle de 30°, en regardant vers la droite. On veut ensuite tracer une <b>rosace</b> de 12 losanges.</p>
+      <p>Le script est déjà commencé dans le Scratch simulé : le bloc « Losange » contient quatre pointillés à compléter. Le drapeau vert lance le script ; si un bloc est incomplet, un message t’indique la ligne à corriger.</p>
+      <p><b>1.</b> Complète le bloc « Losange » pour que le losange soit représenté tel qu’il est défini, puis vérifie avec le drapeau vert. Écris les quatre nombres choisis et explique, pour chacun des deux sommets, de combien de degrés le lutin doit tourner.</p>
+      <p><b>2.</b> On obtient une rosace de 12 losanges en répétant 12 fois le bloc « Losange » suivi d’un bloc « tourner ↻ de … degrés ». Modifie le script principal pour tracer la rosace. De combien de degrés le lutin doit-il tourner après chaque losange ? Justifie par un calcul.</p>
+      <p><b>3.</b> Sans modifier le bloc « Losange », trace maintenant une rosace de 6 losanges régulièrement répartis. Quels nombres as-tu changés dans le script principal ? Les losanges se touchent-ils ? Explique.</p>
+    blocs:
+    - type: lutin
+      titre: "Scratch simulé : le losange et la rosace"
+      aide: "<p>Écris un bloc par ligne, avec les mêmes mots que dans Scratch ; une boucle ou un bloc se ferme par la ligne <code>fin</code>. Les boutons colorés ajoutent un bloc sous la ligne de ton curseur. À chaque drapeau vert, le lutin repart du centre de la scène (0 ; 0), tourné vers la droite.</p>"
+      lignes: 15
+      code: |
+        quand le drapeau vert est cliqué
+        effacer tout
+        s'orienter à 90
+        Losange
+
+        définir Losange
+          stylo en position d'écriture
+          répéter 2 fois
+            avancer de … pas
+            tourner ↻ de … degrés
+            avancer de … pas
+            tourner ↻ de … degrés
+          fin
+        fin
+
+4e-b2:
+  classe: 4e
+  chapitre: B2 · Statistiques et probabilités
+  url: /4e/b2/
+  activites:
+  - n: 1
+    titre: Le tableur au service des statistiques
+    duree: 30 min
+    outils: Tableur
+    source: "D’après la planche 2 du chapitre, exercices 2 « Avec un tableur » et 3 « La finale du 200 m » (Cahier Sésamath 4e 2021, B2, série 1, ex. 4 et 7)."
+    fiche: { titre: "Planche 2 (PDF)", url: /pdf/4e/4e-b2-planche-02.pdf }
+    outil_apres: 0
+    consigne: |
+      <p>Une station de ski a relevé le nombre de forfaits « journée » vendus de décembre à avril : ces nombres sont déjà saisis dans la ligne 2 du tableur. Plus bas, dans la ligne 6, on a saisi les temps, en secondes, des huit finalistes d’une course de 200 m.</p>
+      <p>Dans le tableur, une formule commence par le signe <code>=</code> et les arguments d’une fonction sont séparés par un point-virgule, par exemple <code>=ARRONDI(B8;2)</code>.</p>
+      <p><b>1.</b> Quel est le mois durant lequel la station a vendu le plus de forfaits ?</p>
+      <p><b>2.</b> Saisis dans la cellule G2 une formule qui calcule le nombre total de forfaits vendus. Recopie ta formule et le résultat obtenu.</p>
+      <p><b>3.</b> Saisis dans la cellule H2 une formule qui calcule le nombre moyen de forfaits vendus par mois, arrondi à l’unité. Recopie ta formule et le résultat obtenu.</p>
+      <p><b>4.</b> Dans les cellules B8, B9 et B10, calcule la moyenne des temps arrondie au centième, la médiane et l’étendue de la série des temps. Recopie tes trois formules et les résultats.</p>
+      <p><b>5.</b> Lors d’une finale plus ancienne, la moyenne des temps était de 20,68 s. Compare avec la finale étudiée.</p>
+    blocs:
+    - type: tableur
+      titre: "Tableur : forfaits et finale du 200 m"
+      aide: "<p>Touche une cellule, écris dans la barre du haut, puis valide avec <kbd>Entrée</kbd> ou ✓. Le bouton « Afficher les formules » montre les formules à la place des résultats.</p>"
+      colonnes: 9
+      lignes: 12
+      cellules:
+        A1: mois
+        B1: Déc.
+        C1: Janv.
+        D1: Fév.
+        E1: Mars
+        F1: Avril
+        G1: total
+        H1: moyenne
+        A2: N
+        B2: "60457"
+        C2: "60457"
+        D2: "148901"
+        E2: "100058"
+        F2: "10035"
+        A5: Finale du 200 m
+        A6: temps (s)
+        B6: "19,78"
+        C6: "20,02"
+        D6: "20,12"
+        E6: "20,12"
+        F6: "20,13"
+        G6: "20,19"
+        H6: "20,23"
+        I6: "20,43"
+        A8: moyenne
+        A9: médiane
+        A10: étendue

@@ -1,0 +1,208 @@
+{%- comment -%}
+  _includes/pi-carnet.html — page d'un carnet d'activité de π Pi (/<niveau>/<chapitre>/carnet-<n>/).
+  Philosophie « Capytale » reprise de Σ Sigma : l'activité s'ouvre dans un NOUVEL onglet (le cours reste ouvert dans le premier) ;
+  consignes, outil (Scratch simulé, tableur, GeoGebra, calculatrice) et réponses de l'élève forment un seul document, le carnet,
+  enregistré sur l'appareil, téléchargeable (.html autonome) et, si l'adresse du professeur est renseignée
+  (_config.yml : devoirs_url, même script Google que Sigma), rendu au professeur après un clic explicite.
+  Front matter de la page : layout: pi, niveau (troisieme…), carnet: { ch: "3e-e1", n: 1 }, title, description.
+  Données : _data/carnets.yml, clé « <niveau court>-<chapitre> » (ex. 3e-e1) → classe, chapitre, url (page du chapitre),
+    activites [{ n, titre, duree, outils, source, fiche {titre, url}, outil_apres, consigne (HTML), blocs [ … ] }].
+  Blocs (champ « type ») :
+    lutin    : code (script de départ, une ligne par bloc Scratch), titre, aide, palette (false pour la masquer) — Scratch simulé (assets/carnet/pi-lutin.js) ;
+    tableur  : cellules { A1: …, B2: "=…" }, colonnes, lignes, titre, aide — tableur de Pi (assets/carnet/pi-tableur.js) ;
+    geogebra : app, perspective, commandes, fenetre, commandes_aide, aide — appliquette officielle de geogebra.org (moteur de Sigma) ;
+    scratch  : url (projet Scratch ; par défaut l'éditeur vierge), aide — le vrai Scratch, dans un nouvel onglet ;
+    numworks : aide — émulateur officiel de la calculatrice NumWorks, dans un nouvel onglet.
+  Découpage de la consigne en questions et place de l'outil : voir assets/carnet/pi-carnet.js (<b>1.</b>, <b>2.</b>… ; outil_apres).
+  Sans JavaScript : l'énoncé reste lisible (consigne, puis outils).
+{%- endcomment -%}
+{%- assign _cc = site.data.carnets[page.carnet.ch] -%}
+{%- assign _act = nil -%}
+{%- for a in _cc.activites -%}{%- if a.n == page.carnet.n -%}{%- assign _act = a -%}{%- endif -%}{%- endfor -%}
+{%- if _act %}
+{%- assign _types = _act.blocs | map: "type" | join: "," -%}
+{%- assign _envoi = site.devoirs_url | default: "" | strip -%}
+{%- assign _amis = site.data.amis -%}
+{%- assign _ck = page.carnet.ch | split: "-" -%}
+{%- assign _ami_id = _amis.chapitres[_ck[0]][_ck[1]] -%}
+{%- unless _ami_id -%}{%- assign _qpre = _ck[1] | slice: 0 -%}{%- assign _ami_id = _amis.prefixes[_ck[0]][_qpre] -%}{%- endunless -%}
+{%- assign _ami = _amis.personnages | where: "id", _ami_id | first -%}
+    <section class="pi-carnet-tete">
+      <div class="pi-cadre pi-carnet-tete__grille">
+        <div>
+          <p class="pi-fil"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <a href="/{{ _ck[0] }}/">{{ _cc.classe }}</a> <span aria-hidden="true">›</span> <a href="{{ _cc.url }}">{{ _cc.chapitre }}</a> <span aria-hidden="true">›</span> <span aria-current="page">Carnet {{ _act.n }}</span></p>
+          <h1><span class="pi-entete__niv">Carnet {{ _act.n }}</span> {{ _act.titre }}</h1>
+          <p class="pi-carnet-tete__sous">{{ _cc.classe }} · {{ _cc.chapitre }} · {{ _act.outils }}{% if _act.duree %} · {{ _act.duree }}{% endif %}</p>
+        </div>
+        {%- if _ami %}
+        <div class="pi-carnet-tete__ami">
+          <img src="/assets/amis/{{ _ami.id }}.svg" alt="" width="76" height="82">
+          <p><b>{{ _ami.nom }}</b> Consignes, outil et réponses sont dans ce carnet. Le cours reste ouvert dans l’autre onglet.</p>
+        </div>
+        {%- endif %}
+      </div>
+    </section>
+
+<div class="pi-carnet ael" data-carnet data-ch="{{ page.carnet.ch }}" data-envoi="{{ _envoi | escape }}">
+  {%- comment -%} Liens vers le cours et la fiche : toujours dans un nouvel onglet, le carnet reste ouvert. {%- endcomment %}
+  <nav class="ael-retour" aria-label="Cours et fiche de l’activité">
+    <a class="ael-lien" href="{{ _cc.url }}#e1" target="_blank" rel="noopener"><span class="ael-lien-ic" aria-hidden="true"></span><span>Revoir le cours du chapitre<span class="sr-only"> (nouvel onglet)</span></span><span class="ael-ext" aria-hidden="true"></span></a>
+    {%- if _act.fiche %}
+    <a class="ael-lien ael-lien--pdf" href="{{ _act.fiche.url }}" target="_blank" rel="noopener"><span class="ael-lien-ic" aria-hidden="true"></span><span>{{ _act.fiche.titre }}<span class="sr-only"> (nouvel onglet)</span></span><span class="ael-ext" aria-hidden="true"></span></a>
+    {%- endif %}
+  </nav>
+  <script type="application/json" data-carnet-act>{{ _act | jsonify | replace: "</", "<\/" }}</script>
+  <script type="application/json" data-carnet-meta>{"classe": {{ _cc.classe | jsonify }}, "chapitre": {{ _cc.chapitre | jsonify }}}</script>
+
+  <section class="ael-consigne" aria-labelledby="ael-c" data-carnet-sans>
+    <h2 id="ael-c">Carnet {{ _act.n }} — {{ _act.titre }}</h2>
+    <div class="ael-texte">{{ _act.consigne }}</div>
+    {%- if _act.source %}<p class="ael-src">{{ _act.source }}</p>{% endif %}
+  </section>
+
+  {%- for b in _act.blocs %}
+  {%- capture _id %}c{{ page.carnet.ch }}-{{ _act.n }}-{{ forloop.index }}{% endcapture %}
+  {%- if b.type == "lutin" %}
+  <section data-ael-bloc="{{ forloop.index0 }}" class="ael-bloc pi-lutin" data-lutin aria-labelledby="{{ _id }}-t">
+    <h2 class="ael-h" id="{{ _id }}-t"><span class="ael-ico" aria-hidden="true">◆</span>{{ b.titre | default: "Scratch simulé" }}</h2>
+    {%- if b.aide %}<div class="ael-aide">{{ b.aide }}</div>{% endif %}
+    <div class="lu-grille">
+      <div class="lu-gauche">
+        {%- unless b.palette == false %}
+        <div class="lu-palette" role="group" aria-label="Ajouter un bloc sous la ligne du curseur">
+          <button class="lu-p lu-p--mvt" type="button" data-lu-ins="avancer de 10 pas">avancer de 10 pas</button>
+          <button class="lu-p lu-p--mvt" type="button" data-lu-ins="tourner ↻ de 15 degrés">tourner ↻ de 15 degrés</button>
+          <button class="lu-p lu-p--mvt" type="button" data-lu-ins="tourner ↺ de 15 degrés">tourner ↺ de 15 degrés</button>
+          <button class="lu-p lu-p--mvt" type="button" data-lu-ins="s'orienter à 90">s’orienter à 90</button>
+          <button class="lu-p lu-p--mvt" type="button" data-lu-ins="aller à x: 0 y: 0">aller à x: 0 y: 0</button>
+          <button class="lu-p lu-p--mvt" type="button" data-lu-ins="ajouter 10 à x">ajouter 10 à x</button>
+          <button class="lu-p lu-p--sty" type="button" data-lu-ins="stylo en position d'écriture">stylo en position d’écriture</button>
+          <button class="lu-p lu-p--sty" type="button" data-lu-ins="relever le stylo">relever le stylo</button>
+          <button class="lu-p lu-p--ctl" type="button" data-lu-ins="répéter 10 fois|avancer de 10 pas|fin">répéter 10 fois … fin</button>
+          <button class="lu-p lu-p--ctl" type="button" data-lu-ins="si réponse > 0 alors|dire &quot;positif&quot;|fin">si … alors … fin</button>
+          <button class="lu-p lu-p--vars" type="button" data-lu-ins="mettre compteur à 0">mettre compteur à 0</button>
+          <button class="lu-p lu-p--vars" type="button" data-lu-ins="ajouter 1 à compteur">ajouter 1 à compteur</button>
+          <button class="lu-p lu-p--app" type="button" data-lu-ins="dire &quot;Bonjour&quot;">dire Bonjour</button>
+          <button class="lu-p lu-p--perso" type="button" data-lu-ins="définir Mon bloc|avancer de 10 pas|fin">définir Mon bloc … fin</button>
+        </div>
+        {%- endunless %}
+        <label class="ael-lbl" for="{{ _id }}-code">Ton script <small>(un bloc par ligne ; « fin » ferme une boucle ou un bloc ; Tab ajoute un retrait : Échap puis Tab pour sortir du script)</small></label>
+        <textarea class="lu-code" id="{{ _id }}-code" data-pi-code rows="{{ b.lignes | default: 14 }}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off">{{ b.code | escape }}</textarea>
+        <details class="lu-vue" open>
+          <summary>Ton script en blocs Scratch</summary>
+          <div class="lu-blocs" data-lu-blocs></div>
+        </details>
+      </div>
+      <div class="lu-droite">
+        <div class="lu-scene">
+          <canvas width="480" height="360" data-lu-scene role="img" aria-label="Scène du lutin : 480 pas sur 360, origine au centre"></canvas>
+          <p class="lu-bulle" data-lu-bulle hidden></p>
+        </div>
+        <div class="lu-cmd">
+          <button class="btn btn--sm lu-go" type="button" data-lu-act="go"><span aria-hidden="true">⚑</span> Drapeau vert</button>
+          <button class="btn btn--ghost btn--sm lu-stop" type="button" data-lu-act="stop"><span aria-hidden="true">■</span> Stop</button>
+          <label class="lu-vite"><input type="checkbox" data-lu-vite> Instantané</label>
+          <button class="btn btn--ghost btn--sm" type="button" data-lu-act="reset"><span aria-hidden="true">↺</span> Script de départ</button>
+        </div>
+        <p class="lu-etat" data-lu-etat role="status"></p>
+        <p class="lu-pos" data-lu-pos></p>
+        <form class="lu-question" data-lu-question hidden autocomplete="off"><label for="{{ _id }}-rep">Question du lutin</label><input id="{{ _id }}-rep" type="text" enterkeyhint="send"><button class="btn btn--sm" type="submit">Répondre</button></form>
+        <details class="lu-journal-z"><summary>Ce que le lutin a dit</summary><ol class="lu-journal" data-lu-journal></ol></details>
+        <p class="ael-note lu-officiel">Tu préfères le vrai Scratch ? <a href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Ouvre l’éditeur de Scratch<span class="sr-only"> (site de Scratch, nouvel onglet)</span></a>, puis note tes réponses ici.</p>
+      </div>
+    </div>
+    <script type="application/json">{{ b | jsonify | replace: "</", "<\/" }}</script>
+  </section>
+  {%- elsif b.type == "tableur" %}
+  {%- assign _c0 = b.cellules | jsonify -%}
+  <section data-ael-bloc="{{ forloop.index0 }}" class="ael-bloc pi-tab" data-tableur aria-labelledby="{{ _id }}-t">
+    <h2 class="ael-h" id="{{ _id }}-t"><span class="ael-ico" aria-hidden="true">▦</span>{{ b.titre | default: "Tableur" }}</h2>
+    {%- if b.aide %}<div class="ael-aide">{{ b.aide }}</div>{% endif %}
+    <div class="tb-barre">
+      <span class="tb-ref" data-tb-ref aria-hidden="true">A1</span><span class="tb-fx" aria-hidden="true">fx</span>
+      <input class="tb-saisie" id="{{ _id }}-s" data-tb-saisie type="text" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" enterkeyhint="done" aria-label="Contenu de la cellule choisie : nombre, texte ou formule commençant par =">
+      <button class="tb-ok" type="button" data-tb-act="valider" aria-label="Valider le contenu de la cellule">✓</button>
+    </div>
+    <div class="tb-zone"><table class="tb-grille" data-tb-grille aria-label="Feuille de calcul"></table></div>
+    <div class="tb-recopie">
+      <button class="btn btn--ghost btn--sm" type="button" data-tb-act="recopier">↓ Recopier vers le bas</button>
+      <button class="btn btn--ghost btn--sm" type="button" data-tb-act="droite">→ Recopier vers la droite</button>
+      <label>jusqu’à <input type="text" data-tb-jusque inputmode="text" aria-label="Dernière ligne (nombre) ou dernière colonne (lettre) de la recopie"></label>
+      <button class="btn btn--ghost btn--sm" type="button" data-tb-act="formules" aria-pressed="false">Afficher les formules</button>
+      <button class="btn btn--ghost btn--sm" type="button" data-tb-act="effacer">Effacer la cellule</button>
+      <button class="btn btn--ghost btn--sm" type="button" data-tb-act="reset"><span aria-hidden="true">↺</span> Feuille de départ</button>
+    </div>
+    <p class="tb-etat" data-tb-etat role="status" aria-live="polite"></p>
+    <details class="ael-details">
+      <summary>Mode d’emploi et formules connues</summary>
+      <p>Touche une cellule, puis écris dans la barre du haut et valide avec <kbd>Entrée</kbd> ou ✓. Au clavier : flèches pour se déplacer, <kbd>Entrée</kbd> pour modifier, <kbd>Suppr</kbd> pour effacer. Une formule commence par <code>=</code> ; les arguments sont séparés par <code>;</code> ; la virgule est le séparateur décimal.</p>
+      <ul class="tb-fns">
+        <li><code>=B2+C2</code>, <code>=B2*2</code>, <code>=B2^2</code></li>
+        <li><code>=SOMME(B2:F2)</code></li>
+        <li><code>=MOYENNE(B2:F2)</code></li>
+        <li><code>=MEDIANE(B6:I6)</code></li>
+        <li><code>=MIN(…)</code>, <code>=MAX(…)</code></li>
+        <li><code>=ARRONDI(B8;2)</code></li>
+        <li><code>=NB(…)</code>, <code>=NB.SI(B6:I6;"&gt;20")</code></li>
+        <li><code>=SI(B2&gt;100000;"oui";"non")</code></li>
+        <li><code>=ALEA.ENTRE.BORNES(1;6)</code></li>
+        <li><code>=RACINE(…)</code>, <code>=ABS(…)</code></li>
+        <li><code>$B$2</code> : référence bloquée à la recopie</li>
+      </ul>
+    </details>
+    <textarea data-pi-code hidden aria-hidden="true" tabindex="-1">{{ _c0 | escape }}</textarea>
+    <script type="application/json">{{ b | jsonify | replace: "</", "<\/" }}</script>
+  </section>
+  {%- elsif b.type == "geogebra" %}
+  <section data-ael-bloc="{{ forloop.index0 }}" class="ael-bloc ael-ggb" data-ggb aria-labelledby="{{ _id }}-t">
+    <h2 class="ael-h" id="{{ _id }}-t"><span class="ael-ico" aria-hidden="true">△</span>{{ b.titre | default: "GeoGebra" }}</h2>
+    {%- if b.aide %}<div class="ael-aide">{{ b.aide }}</div>{% endif %}
+    <p class="ggb-state ggb-state--wait" data-ggb-state role="status" aria-live="polite">Chargement de GeoGebra…</p>
+    <div class="ggb-host" id="{{ _id }}-ggb" data-ggb-host></div>
+    <div class="ael-btns ael-btns--fin">
+      <button class="btn btn--ghost btn--sm" type="button" data-ggb-act="reset">↺ Figure de départ</button>
+    </div>
+    {%- if b.commandes_aide %}
+    <details class="ael-details">
+      <summary>{{ b.aide_titre | default: "Coup de pouce : les commandes à taper dans « Saisie »" }}</summary>
+      <ol class="ael-cmds">{% for c in b.commandes_aide %}<li><code>{{ c | escape }}</code></li>{% endfor %}</ol>
+    </details>
+    {%- endif %}
+    <script type="application/json">{{ b | jsonify | replace: "</", "<\/" }}</script>
+  </section>
+  {%- elsif b.type == "numworks" %}
+  <section data-ael-bloc="{{ forloop.index0 }}" class="ael-bloc ael-nw" aria-labelledby="{{ _id }}-t">
+    <h2 class="ael-h" id="{{ _id }}-t"><span class="ael-ico" aria-hidden="true">▤</span>{{ b.titre | default: "Calculatrice NumWorks" }}</h2>
+    {%- if b.aide %}<div class="ael-aide">{{ b.aide }}</div>{% endif %}
+    <p><a class="btn btn--gold btn--sm" href="https://www.numworks.com/fr/emulateur/graphique/" target="_blank" rel="noopener">Ouvrir la calculatrice NumWorks<span class="sr-only"> (site de NumWorks, nouvel onglet)</span><span class="ael-ext" aria-hidden="true"></span></a></p>
+    <p class="ael-note">L’émulateur officiel et gratuit s’ouvre dans un nouvel onglet : garde ce carnet ouvert pour noter tes calculs et tes réponses. Ta calculatrice du collège convient aussi.</p>
+  </section>
+  {%- elsif b.type == "scratch" %}
+  <section data-ael-bloc="{{ forloop.index0 }}" class="ael-bloc ael-sc" aria-labelledby="{{ _id }}-t">
+    <h2 class="ael-h" id="{{ _id }}-t"><span class="ael-ico" aria-hidden="true">◆</span>{{ b.titre | default: "Scratch" }}</h2>
+    {%- if b.aide %}<div class="ael-aide">{{ b.aide }}</div>{% endif %}
+    <p><a class="btn btn--gold btn--sm" href="{{ b.url | default: 'https://scratch.mit.edu/projects/editor/' }}" target="_blank" rel="noopener">Ouvrir Scratch<span class="sr-only"> (site de Scratch, nouvel onglet)</span><span class="ael-ext" aria-hidden="true"></span></a></p>
+    <p class="ael-note">Scratch s’ouvre dans un nouvel onglet, sur le site de Scratch : garde ce carnet ouvert pour suivre les questions et noter tes réponses.</p>
+  </section>
+  {%- endif %}
+  {%- endfor %}
+
+  <p class="ael-note ael-vie">Sans compte et sans inscription : {% if _types contains "geogebra" %}GeoGebra est fourni par geogebra.org ; le reste{% else %}l’outil{% endif %} fonctionne sur ton appareil et ton travail y reste enregistré. Rien n’est envoyé, sauf si tu choisis toi-même « Envoyer au professeur ».<span data-carnet-sans> Rédige tes réponses sur ta feuille, comme en classe.</span></p>
+</div>
+{%- comment -%} Ordre des scripts (tous « defer », exécutés dans cet ordre) : le moteur du carnet (pi-atelier.js) et pi-carnet.js
+  placent les outils dans le carnet AVANT que les outils (GeoGebra, Scratch simulé, tableur) ne démarrent. {%- endcomment %}
+<link rel="stylesheet" href="/assets/carnet/pi-carnet.css?v=1">
+<script src="/assets/carnet/pi-atelier.js?v=1" defer></script>
+<script src="/assets/carnet/pi-carnet.js?v=1" defer></script>
+{%- if _types contains "geogebra" %}
+<script src="/assets/carnet/pi-en-ligne.js?v=1" defer></script>
+{%- endif %}
+{%- if _types contains "lutin" %}
+<script src="/assets/carnet/pi-lutin.js?v=1" defer></script>
+{%- endif %}
+{%- if _types contains "tableur" %}
+<script src="/assets/carnet/pi-tableur.js?v=1" defer></script>
+{%- endif %}
+{%- else %}
+<p class="pi-cadre">Ce carnet est en préparation.</p>
+{%- endif %}
