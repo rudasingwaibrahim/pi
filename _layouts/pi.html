@@ -61,7 +61,6 @@
         <a class="pi-puce pi--{{ c.id }}" href="{{ c.url }}"{% if page.url == c.url %} aria-current="page"{% elsif _niv and _niv.id == c.id %} aria-current="true"{% endif %}>{{ c.court }}</a>
         {%- endfor %}
       </nav>
-      <a class="pi-frere" href="https://ibrahim-rudasingwa.fr/" title="Le site du lycée"><span aria-hidden="true">Σ</span> <span class="pi-frere__mot">Sigma</span><span class="pi-sr"> : le site du lycée, grand frère de Pi</span></a>
       <div class="pi-reglages">
         <button class="pi-regl pi-cherche-btn" type="button" data-pi-cherche-ouvrir aria-haspopup="dialog" aria-keyshortcuts="/" aria-label="Rechercher dans Pi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="pi-cherche-btn__mot">Rechercher</span><kbd aria-hidden="true">/</kbd></button>
         <button class="pi-regl pi-ciel" type="button" id="pi-theme" aria-pressed="false" aria-label="Mode nuit" title="Mode jour ou nuit">
