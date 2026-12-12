@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Le Mixeur de Moka — π Pi, famille F6 « Le Mixeur » (6e P1 ; 5e D1, D2 ; 4e B1).
+     Jeu autonome : tout se passe dans le navigateur, rien n'est envoyé (aucune requête hors du site, aucun traceur).
+     Adresse : /jeux/le-mixeur/?classe=5e&niveaux=7-11&niveau=9 (conventions de la salle de jeux de Pi). -->
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('pi-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff8ec">
+<meta name="description" content="Le Mixeur de Moka : adapte des recettes avec des curseurs, remplis des tableaux de proportionnalité, calcule des pourcentages, des échelles et des ratios, de la 6e à la 4e.">
+<title>Le Mixeur de Moka · Les jeux de π Pi</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="/assets/polices/fredoka-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/polices/nunito-latin-400-normal.woff2" crossorigin>
+<script>window.SIGMA_PAS_DE_CHOIX = true; /* le jeu pose lui-même la question de l’appareil */</script>
+<script src="/jeux/commun/sigma-progression.js"></script>
+<link rel="stylesheet" href="mx.css?v=1">
+</head>
+<body class="mx">
+<a class="mx-saut" href="#mx-main">Aller au jeu</a>
+<header class="mx-barre">
+  <a class="mx-retour" href="/jeux/" aria-label="Retour à la salle de jeux"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Les jeux</span></a>
+  <p class="mx-marque"><b>Le Mixeur de Moka</b><span id="mx-marque-classe"></span></p>
+  <div class="mx-regls">
+    <button class="mx-regl" type="button" id="mx-sons" aria-pressed="true" title="Couper les sons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="mx-onde" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mx-barre-son" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="mx-sr">Sons</span></button>
+    <button class="mx-regl mx-ciel" type="button" id="mx-theme" aria-pressed="false" title="Passer au mode nuit"><svg class="mx-astre mx-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><svg class="mx-astre mx-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg><span class="mx-sr">Mode jour ou nuit</span></button>
+  </div>
+</header>
+
+<main id="mx-main" class="mx-main">
+  <section id="ecran-accueil" class="mx-ecran" aria-labelledby="mx-titre">
+    <div class="mx-hero">
+      <div class="mx-hero__txt">
+        <p class="mx-sur">Proportionnalité</p>
+        <h1 id="mx-titre">Le Mixeur de <span class="mx-surligne">Moka</span></h1>
+        <p class="mx-chapeau">Dans la cuisine de Moka, tout est une question de bonne dose&#8239;! Glisse les curseurs, remplis les tableaux, calcule pourcentages, échelles et ratios… et lance le mixeur avec Nomi.</p>
+      </div>
+      <div class="mx-hero__scene" aria-hidden="true" id="mx-hero-scene"></div>
+    </div>
+    <div class="mx-classes" role="tablist" aria-label="Ta classe" id="mx-classes"></div>
+    <div id="mx-accueil-corps"></div>
+  </section>
+
+  <section id="ecran-jeu" class="mx-ecran" hidden aria-label="Partie en cours">
+    <div class="mx-haut">
+      <button class="mx-mini" type="button" id="mx-quitter" aria-label="Quitter la partie"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+      <div class="mx-progres" id="mx-progres" aria-hidden="true"></div>
+      <p class="mx-niv" id="mx-niv"></p>
+      <p class="mx-chrono" id="mx-chrono" hidden></p>
+    </div>
+    <div class="mx-jeu">
+      <div class="mx-carte mx-consigne" id="mx-consigne" aria-live="polite"></div>
+      <div class="mx-scene mx-carte" id="mx-scene">
+        <div class="mx-tab" id="mx-tab"></div>
+        <svg class="mx-graph" id="mx-graph" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Graphique" hidden></svg>
+        <div class="mx-bol" id="mx-bol" hidden></div>
+      </div>
+      <div class="mx-saisie">
+        <div class="mx-champs" id="mx-champs"></div>
+        <div class="mx-pave" id="mx-pave" role="group" aria-label="Pavé numérique">
+          <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+          <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+          <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+          <button type="button" data-k="," aria-label="Virgule">,</button><button type="button" data-k="0">0</button><button type="button" data-k="eff" aria-label="Effacer"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 9l5 6M17 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="mx-curseurs" id="mx-curseurs"></div>
+      </div>
+      <div class="mx-choix" id="mx-choix" role="group" aria-label="Réponses"></div>
+      <div class="mx-actions" id="mx-actions">
+        <button type="button" class="mx-aide-btn" id="mx-aide-btn" aria-expanded="false" aria-controls="mx-aide">Coup de pouce</button>
+        <button type="button" class="mx-btn mx-btn--go" id="mx-valider">Valider</button>
+      </div>
+      <div class="mx-aide" id="mx-aide" hidden></div>
+      <p class="mx-sr" id="mx-annonce" aria-live="polite"></p>
+      <div class="mx-retour-q" id="mx-retour-q" hidden role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="ecran-bilan" class="mx-ecran" hidden aria-live="polite"></section>
+</main>
+
+<div class="mx-voile" id="mx-appareil" hidden role="dialog" aria-modal="true" aria-labelledby="mx-app-t"></div>
+<div class="mx-fete" id="mx-fete" hidden role="dialog" aria-modal="true" aria-label="Médaille"></div>
+
+<script src="mx-outils.js?v=1"></script>
+<script src="mx-niveaux.js?v=1"></script>
+<script src="mx-jeu.js?v=1"></script>
+</body>
+</html>

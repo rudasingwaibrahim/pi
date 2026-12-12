@@ -1,0 +1,94 @@
+/* sz.css — Le Studio de Zélie (π Pi) : tableaux, diagrammes en barres et circulaires, rapporteur, graphiques, ligne de la moyenne.
+   Couleurs de Pi, lisibles en mode jour et en mode nuit. */
+.sz-h-ax { fill: none; stroke: var(--encre); stroke-width: 3; stroke-linecap: round; }
+.sz-h-b { stroke: #1d1b3a; stroke-width: 2.5; }
+.sz-h-cam circle, .sz-h-cam path { stroke: #1d1b3a; stroke-width: 2.5; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) { .sz-h-b { transform-origin: 0 140px; animation: sz-pousse 1.2s ease-out both; } .sz-h-cam { transform-origin: 212px 46px; animation: sz-tourne 9s linear infinite; } }
+@keyframes sz-pousse { from { transform: scaleY(.1); } }
+@keyframes sz-tourne { to { transform: rotate(360deg); } }
+
+.sz-carte { padding: 10px; margin: 0 0 10px; }
+.sz-titre { margin: 0 0 6px; font: 700 1rem "Fredoka", sans-serif; color: var(--s-niv); }
+.sz-statut { margin: 6px 2px 0; font-size: .95rem; color: var(--encre-2); min-height: 1.4em; }
+.sz-tab-boite { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.sz-tab { border-collapse: separate; border-spacing: 0; margin: 0 auto; font-variant-numeric: tabular-nums; }
+.sz-tab th, .sz-tab td { padding: 7px 9px; border: 1.5px solid var(--trait); text-align: center; min-width: 44px; }
+.sz-tab thead th { background: var(--teinte); font: 700 .95rem "Fredoka", sans-serif; }
+.sz-tab tbody th { background: var(--teinte); font: 700 .92rem "Fredoka", sans-serif; text-align: left; }
+.sz-tab td { background: var(--carte); font: 700 1.05rem "Fredoka", sans-serif; }
+.sz-tab tr:first-child th:first-child { border-top-left-radius: 10px; }
+.sz-touche { cursor: pointer; transition: background .15s; }
+.sz-touche:hover { background: var(--plan); }
+.sz-touche.est-choisi { background: var(--jaune) !important; color: #1d1b3a; }
+.sz-touche.est-juste { background: var(--ok-bg) !important; color: var(--ok); box-shadow: inset 0 0 0 3px var(--ok); }
+.sz-touche.est-faux { background: var(--ko-bg) !important; color: var(--ko); box-shadow: inset 0 0 0 3px var(--ko); }
+.sz-trou { display: inline-grid; place-items: center; min-width: 30px; height: 30px; border: 2px dashed var(--s-niv); border-radius: 8px; color: var(--s-niv); font-style: italic; }
+.sz-tab--double td, .sz-tab--double th { padding: 6px 7px; }
+@media (max-width: 400px) { .sz-tab th, .sz-tab td { padding: 6px 5px; min-width: 36px; font-size: .9rem; } .sz-tab--large th, .sz-tab--large td { padding: 5px 3px; min-width: 30px; } }
+
+/* relevé */
+.sz-serie { display: flex; flex-wrap: wrap; gap: 6px; }
+.sz-donnee { min-width: 44px; min-height: 40px; padding: 0 10px; border: 2px solid var(--trait); border-radius: 12px; background: var(--plan); color: var(--encre); font: 700 1rem "Fredoka", sans-serif; cursor: pointer; }
+.sz-donnee.est-barre { background: var(--teinte); color: var(--encre-2); text-decoration: line-through 3px var(--rose); opacity: .7; }
+.sz-pas { display: grid; justify-items: center; gap: 2px; }
+.sz-pm { width: 36px; height: 30px; padding: 0; border: 2px solid var(--trait); border-radius: 10px; background: var(--carte); color: var(--encre); font: 700 1.15rem "Fredoka", sans-serif; cursor: pointer; touch-action: manipulation; }
+.sz-pm[data-d="1"] { background: var(--jaune); color: #1d1b3a; }
+.sz-pas output { font: 700 1.2rem "Fredoka", sans-serif; min-width: 28px; }
+.sz-tab--eff td { padding: 4px; }
+
+/* graphiques */
+.sz-plan-graph { touch-action: none; }
+.sz-plan-graph.pj-plan--libre { touch-action: pan-y; }
+.sz-grille { stroke: var(--plan-grille); stroke-width: 1; }
+.sz-grille--f { stroke: var(--encre-2); stroke-opacity: .35; }
+.sz-axe { fill: none; stroke: var(--encre); stroke-width: 2.4; stroke-linecap: round; }
+.sz-gy, .sz-gx { font: 700 12px "Fredoka", sans-serif; fill: var(--encre); }
+.sz-ty, .sz-tx { font: 700 11px "Nunito", sans-serif; fill: var(--encre-2); }
+.sz-barre { stroke: #1d1b3a; stroke-width: 2; }
+.sz-barre.est-choisi { stroke-width: 4; filter: brightness(1.08); }
+.sz-barre.est-juste { stroke: var(--ok); stroke-width: 5; }
+.sz-zone { fill: transparent; cursor: pointer; }
+.sz-poignee { cursor: ns-resize; }
+.sz-poignee rect { fill: var(--carte); stroke: var(--trait); stroke-width: 2; }
+.sz-poignee path { stroke: var(--trait); stroke-width: 1.6; }
+.sz-juste { stroke: var(--ok); stroke-width: 3.5; stroke-dasharray: 5 3; }
+.sz-courbe { fill: none; stroke: var(--s-niv); stroke-width: 3; stroke-linejoin: round; }
+.sz-pt { fill: var(--rose); stroke: #1d1b3a; stroke-width: 2; cursor: pointer; }
+.sz-pt.est-choisi { fill: var(--jaune); r: 9; }
+.sz-pt-juste { fill: none; stroke: var(--ok); stroke-width: 3; }
+.sz-val { font: 700 11px "Fredoka", sans-serif; fill: var(--encre); }
+.sz-trop { fill: #ff5c7a; fill-opacity: .45; }
+.sz-manque { fill: none; stroke: #ff5c7a; stroke-width: 2; stroke-dasharray: 4 3; }
+.sz-niv path { stroke: #e0312b; stroke-width: 3.5; }
+.sz-niv circle { fill: #ff5c7a; stroke: #1d1b3a; stroke-width: 2; cursor: ns-resize; }
+.sz-lu { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: center; font-size: .95rem; }
+.sz-lu__s { white-space: nowrap; }
+.sz-lu__s i, .sz-legende-l i { display: inline-block; width: 12px; height: 12px; margin-right: 4px; border: 1.5px solid #1d1b3a; border-radius: 3px; vertical-align: -1px; }
+.sz-legende-l { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: center; margin: 0 0 8px; }
+
+/* diagramme circulaire */
+.sz-sect { stroke: #1d1b3a; stroke-width: 2; stroke-linejoin: round; }
+.sz-rim { stroke: var(--encre); stroke-width: 2; }
+.sz-nomsect { font: 700 12px "Fredoka", sans-serif; fill: #1d1b3a; paint-order: stroke; stroke: rgba(255, 255, 255, .7); stroke-width: 3px; }
+.sz-leg { stroke: #1d1b3a; stroke-width: 1.5; }
+.sz-legt { font: 700 13px "Fredoka", sans-serif; fill: var(--encre); }
+.sz-mini { display: block; margin: 0 auto; }
+.sz-plan-cam { touch-action: none; max-width: 330px; margin: 0 auto; }
+.sz-rapp { fill: rgba(191, 230, 255, .35); stroke: var(--trait); stroke-width: 1.5; }
+.sz-rapp-t { stroke: var(--encre); stroke-width: 1.2; }
+.sz-rapp-n { font: 700 9px "Fredoka", sans-serif; fill: var(--encre-2); }
+.sz-rayon path { stroke: #1d1b3a; stroke-width: 2.4; }
+.sz-rayon circle { fill: var(--carte); stroke: #1d1b3a; stroke-width: 2; cursor: grab; }
+.sz-rayon.est-choisi circle { fill: var(--jaune); }
+.sz-cam-boite .pj-plan > svg { max-height: 300px; }
+.sz-tab thead th.sz-touche, .sz-tab tbody th.sz-touche { background: var(--plan); box-shadow: inset 0 -4px 0 var(--s-niv); }
+.sz-tab td.sz-touche:hover, .sz-tab th.sz-touche:hover { background: var(--teinte); }
+@media (max-width: 400px) { .sz-tab thead th { font-size: .82rem; } .sz-tab th, .sz-tab td { padding: 5px 4px; min-width: 32px; } }
+.sz-tab--eff .sz-pas { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.sz-tab--eff .sz-pm { width: 44px; height: 38px; }
+.sz-tab--eff .sz-pas output { min-width: 34px; text-align: center; }
+.sz-tab--eff tbody th { min-width: 90px; }
+.sz-total th, .sz-total td { border-top-width: 3px; }
+.sz-zone-releve { display: grid; gap: 0; }
+@media (min-width: 900px) { .sz .pj-zone--seule .pj-figure { max-width: 760px; } }
+.sz-statut { min-height: 2.8em; }

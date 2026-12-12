@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Le Studio de Zélie — π Pi, famille F4 « La Fabrique de données » (6e D1 ; 5e C1 en complément).
+     Jeu autonome : tout se passe dans le navigateur, rien n'est envoyé (aucune requête hors du site, aucun traceur).
+     Adresse : /jeux/studio-de-zelie/?classe=6e&niveaux=1-7&niveau=2 (conventions de la salle de jeux de Pi). -->
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('pi-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff8ec">
+<meta name="description" content="Le Studio de Zélie : compte, range dans des tableaux, lis et construis des diagrammes en barres, circulaires et des graphiques, calcule fréquences et moyennes, en 6e et en 5e.">
+<title>Le Studio de Zélie · Les jeux de π Pi</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="/assets/polices/fredoka-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/polices/nunito-latin-400-normal.woff2" crossorigin>
+<script>window.SIGMA_PAS_DE_CHOIX = true; /* le jeu pose lui-même la question de l’appareil */</script>
+<script src="/jeux/commun/sigma-progression.js"></script>
+<link rel="stylesheet" href="kit.css?v=1">
+<link rel="stylesheet" href="sz.css?v=1">
+</head>
+<body class="pj sz">
+<a class="pj-saut" href="#pj-main">Aller au jeu</a>
+<header class="pj-barre">
+  <a class="pj-retour" href="/jeux/" aria-label="Retour à la salle de jeux"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Les jeux</span></a>
+  <p class="pj-marque"><b>Le Studio de Zélie</b><span id="pj-marque-classe"></span></p>
+  <div class="pj-regls">
+    <button class="pj-regl" type="button" id="pj-sons" aria-pressed="true" title="Couper les sons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="pj-onde" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="pj-barre-son" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="pj-sr">Sons</span></button>
+    <button class="pj-regl pj-ciel" type="button" id="pj-theme" aria-pressed="false" title="Passer au mode nuit"><svg class="pj-astre pj-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><svg class="pj-astre pj-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg><span class="pj-sr">Mode jour ou nuit</span></button>
+  </div>
+</header>
+
+<main id="pj-main" class="pj-main">
+  <section id="ecran-accueil" class="pj-ecran" aria-labelledby="pj-titre">
+    <div class="pj-hero">
+      <div class="pj-hero__txt">
+        <p class="pj-sur">La fabrique de données</p>
+        <h1 id="pj-titre">Le Studio de <span class="pj-surligne">Zélie</span></h1>
+        <p class="pj-chapeau">Zélie la girafe voit tout d’en haut. Avec elle, compte et range les données, lis et construis des tableaux, des diagrammes et des graphiques, du bout du doigt&#8239;!</p>
+      </div>
+      <div class="pj-hero__scene" aria-hidden="true" id="pj-hero-scene"></div>
+    </div>
+    <div class="pj-classes" role="tablist" aria-label="Ta classe" id="pj-classes"></div>
+    <div id="pj-accueil-corps"></div>
+  </section>
+
+  <section id="ecran-jeu" class="pj-ecran" hidden aria-label="Partie en cours">
+    <div class="pj-haut">
+      <button class="pj-mini" type="button" id="pj-quitter" aria-label="Quitter la partie"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+      <div class="pj-progres" id="pj-progres" aria-hidden="true"></div>
+      <p class="pj-niv" id="pj-niv"></p>
+      <p class="pj-chrono" id="pj-chrono" hidden></p>
+    </div>
+    <div class="pj-carte pj-consigne" id="pj-consigne" aria-live="polite"></div>
+    <div class="pj-zone">
+      <div class="pj-figure" id="pj-figure"></div>
+      <div class="pj-colonne">
+        <div class="pj-saisie" id="pj-saisie"></div>
+        <div class="pj-actions">
+          <button type="button" class="pj-aide-btn" id="pj-aide-btn" aria-expanded="false" aria-controls="pj-aide">Coup de pouce</button>
+          <button type="button" class="pj-btn pj-btn--go" id="pj-valider">Valider</button>
+        </div>
+        <div class="pj-aide" id="pj-aide" hidden></div>
+        <div class="pj-retour-q" id="pj-retour-q" hidden role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ecran-bilan" class="pj-ecran" hidden aria-live="polite"></section>
+</main>
+
+<div class="pj-voile" id="pj-appareil" hidden role="dialog" aria-modal="true" aria-labelledby="pj-app-t"></div>
+<div class="pj-fete" id="pj-fete" hidden role="dialog" aria-modal="true" aria-label="Médaille"></div>
+
+<script src="kit.js?v=1"></script>
+<script src="sz-outils.js?v=1"></script>
+<script src="sz-niveaux.js?v=1"></script>
+<script src="sz-jeu.js?v=1"></script>
+</body>
+</html>

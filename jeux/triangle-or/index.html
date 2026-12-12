@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Le Triangle d’or — π Pi, famille F8 « Le Triangle d’or » (4e D3, D4 ; 3e D3, D4).
+     Jeu autonome : tout se passe dans le navigateur, rien n'est envoyé (aucune requête hors du site, aucun traceur).
+     Adresse : /jeux/triangle-or/?classe=3e&niveaux=9-13&niveau=11 (conventions de la salle de jeux de Pi). -->
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('pi-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff8ec">
+<meta name="description" content="Le Triangle d’or : sur le chantier, calcule des longueurs et des angles dans le triangle rectangle et les triangles emboîtés : Pythagore, droite des milieux, trigonométrie et Thalès, en 4e et en 3e.">
+<title>Le Triangle d’or · Les jeux de π Pi</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="/assets/polices/fredoka-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/polices/nunito-latin-400-normal.woff2" crossorigin>
+<script>window.SIGMA_PAS_DE_CHOIX = true; /* le jeu pose lui-même la question de l’appareil */</script>
+<script src="/jeux/commun/sigma-progression.js"></script>
+<link rel="stylesheet" href="tg.css?v=1">
+</head>
+<body class="tg">
+<a class="tg-saut" href="#tg-main">Aller au jeu</a>
+<header class="tg-barre">
+  <a class="tg-retour" href="/jeux/" aria-label="Retour à la salle de jeux"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Les jeux</span></a>
+  <p class="tg-marque"><b>Le Triangle d’or</b><span id="tg-marque-classe"></span></p>
+  <div class="tg-regls">
+    <button class="tg-regl" type="button" id="tg-sons" aria-pressed="true" title="Couper les sons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="tg-onde" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="tg-barre-son" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="tg-sr">Sons</span></button>
+    <button class="tg-regl tg-ciel" type="button" id="tg-theme" aria-pressed="false" title="Passer au mode nuit"><svg class="tg-astre tg-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><svg class="tg-astre tg-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg><span class="tg-sr">Mode jour ou nuit</span></button>
+  </div>
+</header>
+
+<main id="tg-main" class="tg-main">
+  <section id="ecran-accueil" class="tg-ecran" aria-labelledby="tg-titre">
+    <div class="tg-hero">
+      <div class="tg-hero__txt">
+        <p class="tg-sur">Le chantier des triangles</p>
+        <h1 id="tg-titre">Le Triangle <span class="tg-surligne">d’or</span></h1>
+        <p class="tg-chapeau">Sur le chantier, chaque poutre doit tomber pile&#8239;! Échelles contre les murs, grues, poutres parallèles&#8239;: calcule longueurs et angles avec Pythagore, la droite des milieux, la trigonométrie et Thalès.</p>
+      </div>
+      <div class="tg-hero__scene" aria-hidden="true" id="tg-hero-scene"></div>
+    </div>
+    <div class="tg-classes" role="tablist" aria-label="Ta classe" id="tg-classes"></div>
+    <div id="tg-accueil-corps"></div>
+  </section>
+
+  <section id="ecran-jeu" class="tg-ecran" hidden aria-label="Partie en cours">
+    <div class="tg-haut">
+      <button class="tg-mini" type="button" id="tg-quitter" aria-label="Quitter la partie"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+      <div class="tg-progres" id="tg-progres" aria-hidden="true"></div>
+      <p class="tg-niv" id="tg-niv"></p>
+      <p class="tg-chrono" id="tg-chrono" hidden></p>
+    </div>
+    <div class="tg-jeu">
+      <div class="tg-carte tg-consigne" id="tg-consigne" aria-live="polite"></div>
+      <div class="tg-scene tg-carte" id="tg-scene">
+        <svg class="tg-fig" id="tg-fig" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure du chantier (les longueurs sont dans l’énoncé)"></svg>
+      </div>
+      <div class="tg-saisie">
+        <div class="tg-champs" id="tg-champs"></div>
+        <div class="tg-pave" id="tg-pave" role="group" aria-label="Pavé numérique">
+          <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+          <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+          <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+          <button type="button" data-k="," aria-label="Virgule">,</button><button type="button" data-k="0">0</button><button type="button" data-k="eff" aria-label="Effacer"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 9l5 6M17 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="tg-calc tg-carte" id="tg-calc" hidden>
+          <div class="tg-calc-ecran" aria-live="polite"><p id="tg-calc-expr">0</p><p id="tg-calc-res"></p></div>
+          <div class="tg-calc-touches" id="tg-calc-touches" role="group" aria-label="Touches de la calculatrice"></div>
+          <button type="button" class="tg-btn tg-calc-copie" id="tg-calc-copie" disabled>Mettre dans la case</button>
+        </div>
+      </div>
+      <div class="tg-choix" id="tg-choix" role="group" aria-label="Réponses"></div>
+      <div class="tg-actions" id="tg-actions">
+        <button type="button" class="tg-aide-btn" id="tg-aide-btn" aria-expanded="false" aria-controls="tg-aide">Coup de pouce</button>
+        <button type="button" class="tg-aide-btn tg-calc-btn" id="tg-calc-btn" aria-label="Calculatrice" aria-expanded="false" aria-controls="tg-calc" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="5.5" width="8" height="4" rx="1" fill="currentColor"/><path d="M8.5 13h1M11.5 13h1M14.5 13h1M8.5 16.5h1M11.5 16.5h1M14.5 16.5h1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="tg-calc-txt">Calculatrice</span></button>
+        <button type="button" class="tg-btn tg-btn--go" id="tg-valider">Valider</button>
+      </div>
+      <div class="tg-aide" id="tg-aide" hidden></div>
+      <p class="tg-sr" id="tg-annonce" aria-live="polite"></p>
+      <div class="tg-retour-q" id="tg-retour-q" hidden role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="ecran-bilan" class="tg-ecran" hidden aria-live="polite"></section>
+</main>
+
+<div class="tg-voile" id="tg-appareil" hidden role="dialog" aria-modal="true" aria-labelledby="tg-app-t"></div>
+<div class="tg-fete" id="tg-fete" hidden role="dialog" aria-modal="true" aria-label="Médaille"></div>
+
+<script src="tg-outils.js?v=1"></script>
+<script src="tg-niveaux.js?v=1"></script>
+<script src="tg-jeu.js?v=1"></script>
+</body>
+</html>

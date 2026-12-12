@@ -52,6 +52,12 @@ themes:
   - id: geometrie
     nom: "Géométrie et transformations"
     picto: "△"
+  - id: grandeurs
+    nom: "Grandeurs et mesures"
+    picto: "cm"
+  - id: espace
+    nom: "Espace et solides"
+    picto: "3D"
 
 jeux:
   - slug: rally
@@ -517,3 +523,173 @@ jeux:
         chapitres:
           - url: /3e/d2/
             texte: "Niveaux 24 à 27 : vecteurs égaux, vecteur opposé et vecteur nul, somme de vecteurs et relation de Chasles, symétries et translations."
+
+  - slug: le-mixeur
+    source: pi            # jeu écrit pour Pi (pas de copie depuis Sigma Arcade)
+    titre: "Le Mixeur de Moka"
+    accroche: "Dans la cuisine de Moka, tout est une question de bonne dose : glisse les curseurs, remplis les tableaux, lance le mixeur."
+    theme: proportion
+    duree: "4 min par niveau"
+    couleur: "#ffb3c1"
+    niveaux: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    base: 1
+    natif: true            # le jeu lit lui-même ?classe=, ?niveaux=, ?niveau=
+    platine: true          # médaille Platine (les rapides : 9 bonnes réponses sur 10 en 6 minutes)
+    intro: "Recettes à adapter avec des curseurs, tableaux de proportionnalité qui se remplissent, pourcentages, échelles, vitesses, formules et ratios."
+    classes:
+      6e:
+        niv: [1, 2, 3, 4, 5, 6]
+        quoi: "Niveaux 1 à 6 · fois plus, fois moins, recettes, coefficient, passage par l’unité, échelles"
+        chapitres:
+          - url: /6e/p1/
+            texte: "Niveaux 1 à 6 : fois plus et fois moins, adapter une recette, reconnaître la proportionnalité, trouver le coefficient, passer par l’unité, lire une échelle."
+      5e:
+        niv: [7, 8, 9, 10, 11, 12, 13, 14, 15]
+        quoi: "Niveaux 7 à 15 · quatre procédures, pourcentages, échelles et vitesses, formules, graphiques"
+        chapitres:
+          - url: /5e/d1/
+            niv: [7, 8, 9, 10, 11]
+            texte: "Niveaux 7 à 11 : reconnaître la proportionnalité, linéarité, appliquer et calculer un pourcentage, échelles et vitesse moyenne, points alignés avec l’origine."
+          - url: /5e/d2/
+            niv: [12, 13, 14, 15]
+            texte: "Niveaux 12 à 15 : de la formule au tableau de valeurs, produire une formule, lire un graphique, proportionnel ou pas."
+      4e:
+        niv: [16, 17, 18, 19, 20]
+        quoi: "Niveaux 16 à 20 · quatrième proportionnelle, ratio, partage, pourcentages, coefficient multiplicateur"
+        chapitres:
+          - url: /4e/b1/
+            texte: "Niveaux 16 à 20 : quatrième proportionnelle, ratio et partage proportionnel au mixeur, pourcentages de tête, coefficient multiplicateur."
+
+  - slug: triangle-or
+    source: pi            # jeu écrit pour Pi (pas de copie depuis Sigma Arcade)
+    titre: "Le Triangle d’or"
+    accroche: "Sur le chantier, chaque poutre doit tomber pile : calcule longueurs et angles dans les triangles."
+    theme: geometrie
+    duree: "5 min par niveau"
+    couleur: "#ffe08a"
+    niveaux: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    base: 1
+    natif: true            # le jeu lit lui-même ?classe=, ?niveaux=, ?niveau=
+    platine: true          # médaille Platine (les rapides : 9 bonnes réponses sur 10 en 7 minutes)
+    intro: "Échelles contre les murs, grues et poutres parallèles : Pythagore, droite des milieux, trigonométrie et Thalès, avec la calculatrice du chantier."
+    classes:
+      4e:
+        niv: [1, 2, 3, 4, 5, 6, 7, 8]
+        quoi: "Niveaux 1 à 8 · Pythagore et sa réciproque, cercle circonscrit, droites remarquables, droite des milieux"
+        chapitres:
+          - url: /4e/d3/
+            niv: [1, 2, 3, 4, 5]
+            texte: "Niveaux 1 à 5 : hypoténuse et égalité de Pythagore, calculer une longueur, le triangle est-il rectangle, cercle circonscrit."
+          - url: /4e/d4/
+            niv: [6, 7, 8]
+            texte: "Niveaux 6 à 8 : reconnaître les droites remarquables, les trois théorèmes de la droite des milieux."
+      3e:
+        niv: [9, 10, 11, 12, 13, 14, 15, 16, 17]
+        quoi: "Niveaux 9 à 17 · cosinus, sinus, tangente, théorème de Thalès, réciproque et contraposée"
+        chapitres:
+          - url: /3e/d3/
+            niv: [9, 10, 11, 12, 13]
+            texte: "Niveaux 9 à 13 : adjacent, opposé, hypoténuse ; cos, sin, tan ; calculer une longueur et un angle ; choisir le bon rapport."
+          - url: /3e/d4/
+            niv: [14, 15, 16, 17]
+            texte: "Niveaux 14 à 17 : écrire les rapports de Thalès, triangles emboîtés et papillon, parallèles ou pas (réciproque, contraposée)."
+
+  - slug: pitou-mesure-tout
+    source: pi            # jeu écrit pour Pi (pas de copie depuis Sigma Arcade)
+    titre: "Pitou mesure tout"
+    accroche: "Une table à dessin au bout des doigts : fais glisser la règle, étire le ruban, tourne les aiguilles, remplis la boîte."
+    theme: grandeurs
+    duree: "4 min par niveau"
+    couleur: "#a8e6cf"
+    niveaux: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    base: 1
+    natif: true            # le jeu lit lui-même ?classe=, ?niveaux=, ?niveau=
+    platine: true          # médaille Platine (les rapides : 9 bonnes réponses sur 10 en 5 minutes)
+    intro: "Mesure, convertis et calcule avec Pitou : longueurs, périmètres, aires, volumes, durées, et en 4e pyramides, cônes, vitesses et débits."
+    classes:
+      6e:
+        niv: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+        quoi: "Niveaux 1 à 13 · longueurs, périmètres, π, aires, cm³, durées"
+        chapitres:
+          - url: /6e/m1/
+            niv: [1, 2, 3, 4, 5]
+            texte: "Niveaux 1 à 5 : mesure à la règle, convertis dans le tableau, fais le tour des figures, périmètre du carré, du rectangle et du cercle."
+          - url: /6e/m2/
+            niv: [6, 7, 8]
+            texte: "Niveaux 6 à 8 : compte les carreaux, convertis les aires, étire un rectangle et calcule son aire."
+          - url: /6e/m3/
+            niv: [9, 10]
+            texte: "Niveaux 9 et 10 : compte les cubes couche par couche et remplis une boîte de cubes de 1 cm³."
+          - url: /6e/m4/
+            niv: [11, 12, 13]
+            texte: "Niveaux 11 à 13 : lis et règle l’horloge, convertis des durées, calcule une durée ou un horaire sur la frise."
+      4e:
+        niv: [14, 15, 16, 17]
+        quoi: "Niveaux 14 à 17 · aires et volumes, pyramide et cône, contenances, vitesses et débits"
+        chapitres:
+          - url: /4e/c/
+            texte: "Niveaux 14 à 17 : aires et volumes usuels, pyramide et cône, aquarium à remplir, vitesses et débits."
+
+  - slug: studio-de-zelie
+    source: pi            # jeu écrit pour Pi (pas de copie depuis Sigma Arcade)
+    titre: "Le Studio de Zélie"
+    accroche: "Compte, range, lis et construis : tableaux, barres à étirer, rayons de diagramme circulaire à faire tourner, points à placer."
+    theme: stats
+    duree: "4 min par niveau"
+    couleur: "#ffc9d4"
+    niveaux: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    base: 1
+    natif: true            # le jeu lit lui-même ?classe=, ?niveaux=, ?niveau=
+    platine: true          # médaille Platine (les rapides : 9 bonnes réponses sur 10 en 5 minutes)
+    intro: "Avec Zélie, fais parler les données : tableaux, diagrammes en barres et circulaires, graphiques, et en 5e fréquences et moyenne."
+    classes:
+      6e:
+        niv: [1, 2, 3, 4, 6, 7]
+        quoi: "Niveaux 1 à 4, 6 et 7 · tableaux, lecture de diagrammes en barres et circulaires, courbes"
+        chapitres:
+          - url: /6e/d1/
+            texte: "Niveaux 1 à 4, 6 et 7 : compte et range dans un tableau, lis et filtre, complète un tableau à double entrée, lis un diagramme en barres, un diagramme circulaire et une courbe."
+      5e:
+        niv: [5, 8, 9, 10, 11]
+        quoi: "Niveaux 5 et 8 à 11 · construire un diagramme en barres, fréquences, diagramme circulaire au rapporteur, graphique, moyenne"
+        chapitres:
+          - url: /5e/c1/
+            texte: "Niveaux 5 et 8 à 11 : construis un diagramme en barres, calcule des fréquences (fraction, décimal, pourcentage), construis un diagramme circulaire et un graphique, trouve la moyenne."
+
+  - slug: boites-de-didi
+    source: pi            # jeu écrit pour Pi (pas de copie depuis Sigma Arcade)
+    titre: "Les Boîtes de Didi"
+    accroche: "Fais tourner les solides du bout du doigt, plie et déplie des patrons, coupe-les et calcule leurs volumes."
+    theme: espace
+    duree: "3 min par niveau"
+    couleur: "#b9f0cf"
+    niveaux: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+    base: 1
+    natif: true            # le jeu lit lui-même ?classe=, ?niveaux=, ?niveau=
+    platine: true          # médaille Platine (les rapides : 9 bonnes réponses sur 10 en 6 minutes)
+    intro: "Didi le pingouin fabrique des boîtes de toutes les formes : fais tourner les solides, plie leurs patrons, coupe-les et calcule leurs volumes, comme dans ton cours."
+    classes:
+      6e:
+        niv: [1, 2, 3, 4, 5, 6, 7]
+        quoi: "Niveaux 1 à 7 · solides usuels, faces, arêtes, sommets, assemblages de cubes et vues, patrons du cube"
+        chapitres:
+          - url: /6e/g2/
+            texte: "Niveaux 1 à 7 : reconnais les solides, compte faces, arêtes et sommets, dénombre les cubes d’un assemblage, trouve ses vues, plie des patrons de cube, repère les faces opposées et complète un patron."
+      5e:
+        niv: [8, 9, 10, 11, 12, 13, 14]
+        quoi: "Niveaux 8 à 14 · perspective cavalière, patrons, volumes du pavé, du prisme et du cylindre, litres"
+        chapitres:
+          - url: /5e/b6/
+            texte: "Niveaux 8 à 14 : arêtes cachées en perspective cavalière, patrons du pavé, du cube et du cylindre, volumes du pavé, du cube, du prisme droit et du cylindre (valeur exacte avec π), unités de volume et de capacité."
+      4e:
+        niv: [15, 16, 17, 18, 19]
+        quoi: "Niveaux 15 à 19 · pyramides et cônes, prismes, faces d’une pyramide, patron d’une pyramide, cône de révolution"
+        chapitres:
+          - url: /4e/d6/
+            texte: "Niveaux 15 à 19 : pyramides, cônes et base d’un prisme couché, faces et arêtes parallèles ou sécantes, nature des faces d’une pyramide dans un cube, patron d’une pyramide, cône de révolution et ses vues."
+      3e:
+        niv: [20, 21, 22, 23, 24, 25]
+        quoi: "Niveaux 20 à 25 · pyramides dans un cube, sphère et boule, sections, volumes de la pyramide, du cône et de la boule"
+        chapitres:
+          - url: /3e/d6/
+            texte: "Niveaux 20 à 25 : faces et base d’une pyramide dans un cube, patrons de pyramides inscrites dans un cube, sphère et boule, sections planes, volumes de la pyramide, du cône et de la boule, solides composés."

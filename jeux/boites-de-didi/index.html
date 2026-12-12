@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Les Boîtes de Didi — π Pi, famille F7 « Le Cube en kit » (6e G2 ; 5e B6 ; 4e D6 ; 3e D6).
+     Jeu autonome : tout se passe dans le navigateur, rien n'est envoyé (aucune requête hors du site, aucun traceur).
+     Adresse : /jeux/boites-de-didi/?classe=5e&niveaux=8-10&niveau=9 (conventions de la salle de jeux de Pi). -->
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('pi-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff8ec">
+<meta name="description" content="Les Boîtes de Didi : fais tourner les solides du bout du doigt, plie et déplie des patrons, compte faces, arêtes et sommets, coupe des solides et calcule des volumes, de la 6e à la 3e.">
+<title>Les Boîtes de Didi · Les jeux de π Pi</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="/assets/polices/fredoka-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/polices/nunito-latin-400-normal.woff2" crossorigin>
+<script>window.SIGMA_PAS_DE_CHOIX = true; /* le jeu pose lui-même la question de l’appareil */</script>
+<script src="/jeux/commun/sigma-progression.js"></script>
+<link rel="stylesheet" href="ck.css?v=1">
+</head>
+<body class="ck">
+<a class="ck-saut" href="#ck-main">Aller au jeu</a>
+<header class="ck-barre">
+  <a class="ck-retour" href="/jeux/" aria-label="Retour à la salle de jeux"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Les jeux</span></a>
+  <p class="ck-marque"><b>Les Boîtes de Didi</b><span id="ck-marque-classe"></span></p>
+  <div class="ck-regls">
+    <button class="ck-regl" type="button" id="ck-sons" aria-pressed="true" title="Couper les sons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="ck-onde" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="ck-barre-son" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="ck-sr">Sons</span></button>
+    <button class="ck-regl ck-ciel" type="button" id="ck-theme" aria-pressed="false" title="Passer au mode nuit"><svg class="ck-astre ck-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><svg class="ck-astre ck-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg><span class="ck-sr">Mode jour ou nuit</span></button>
+  </div>
+</header>
+
+<main id="ck-main" class="ck-main">
+  <section id="ecran-accueil" class="ck-ecran" aria-labelledby="ck-titre">
+    <div class="ck-hero">
+      <div class="ck-hero__txt">
+        <p class="ck-sur">Le cube en kit</p>
+        <h1 id="ck-titre">Les Boîtes de <span class="ck-surligne">Didi</span></h1>
+        <p class="ck-chapeau">Didi le pingouin fabrique des boîtes de toutes les formes. Fais tourner les solides du bout du doigt, plie et déplie les patrons, coupe, compte et calcule&#8239;!</p>
+      </div>
+      <div class="ck-hero__scene" aria-hidden="true" id="ck-hero-scene"></div>
+    </div>
+    <div class="ck-classes" role="tablist" aria-label="Ta classe" id="ck-classes"></div>
+    <div id="ck-accueil-corps"></div>
+  </section>
+
+  <section id="ecran-jeu" class="ck-ecran" hidden aria-label="Partie en cours">
+    <div class="ck-haut">
+      <button class="ck-mini" type="button" id="ck-quitter" aria-label="Quitter la partie"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+      <div class="ck-progres" id="ck-progres" aria-hidden="true"></div>
+      <p class="ck-niv" id="ck-niv"></p>
+      <p class="ck-chrono" id="ck-chrono" hidden></p>
+    </div>
+    <div class="ck-jeu">
+      <div class="ck-carte ck-consigne" id="ck-consigne" aria-live="polite"></div>
+      <div class="ck-col-scene">
+        <div class="ck-scene" id="ck-scene" tabindex="0" role="application" aria-label="Solide en 3D" aria-describedby="ck-scene-aide">
+          <svg id="ck-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+          <div class="ck-html-scene" id="ck-html-scene" hidden></div>
+          <button type="button" class="ck-btn ck-btn-plier" id="ck-plier" hidden>Déplier</button>
+        </div>
+        <p class="ck-scene-aide" id="ck-scene-aide"></p>
+      </div>
+      <div class="ck-choix" id="ck-choix" role="group" aria-label="Réponses"></div>
+      <div class="ck-saisie" id="ck-saisie" hidden>
+        <output class="ck-champ est-vide" id="ck-champ" aria-live="polite"><span id="ck-val"></span><span class="ck-pi" id="ck-pi" hidden>π</span><span class="ck-unite" id="ck-unite"></span></output>
+        <p class="ck-calc" id="ck-calc" hidden>Calculatrice autorisée (touche π).</p>
+        <div class="ck-pave" id="ck-pave" role="group" aria-label="Pavé numérique">
+          <button type="button" class="ck-touche" data-k="7">7</button><button type="button" class="ck-touche" data-k="8">8</button><button type="button" class="ck-touche" data-k="9">9</button>
+          <button type="button" class="ck-touche" data-k="4">4</button><button type="button" class="ck-touche" data-k="5">5</button><button type="button" class="ck-touche" data-k="6">6</button>
+          <button type="button" class="ck-touche" data-k="1">1</button><button type="button" class="ck-touche" data-k="2">2</button><button type="button" class="ck-touche" data-k="3">3</button>
+          <button type="button" class="ck-touche" data-k="," aria-label="virgule">,</button><button type="button" class="ck-touche" data-k="0">0</button><button type="button" class="ck-touche ck-touche--eff" data-k="eff" aria-label="Effacer">⌫</button>
+        </div>
+      </div>
+      <div class="ck-actions" id="ck-actions">
+        <button type="button" class="ck-aide-btn" id="ck-aide-btn" aria-expanded="false" aria-controls="ck-aide">Coup de pouce</button>
+        <button type="button" class="ck-btn ck-btn--go" id="ck-valider">Valider</button>
+      </div>
+      <div class="ck-aide" id="ck-aide" hidden></div>
+      <div class="ck-retour-q" id="ck-retour-q" hidden role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="ecran-bilan" class="ck-ecran" hidden aria-live="polite"></section>
+</main>
+
+<div class="ck-voile" id="ck-appareil" hidden role="dialog" aria-modal="true" aria-labelledby="ck-app-t"></div>
+<div class="ck-fete" id="ck-fete" hidden role="dialog" aria-modal="true" aria-label="Médaille"></div>
+
+<script src="ck-3d.js?v=1"></script>
+<script src="ck-niveaux.js?v=1"></script>
+<script src="ck-niveaux-5e.js?v=1"></script>
+<script src="ck-niveaux-4e3e.js?v=1"></script>
+<script src="ck-jeu.js?v=1"></script>
+</body>
+</html>

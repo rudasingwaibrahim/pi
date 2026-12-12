@@ -312,3 +312,7 @@
     --s-d3: 0ms;
   }
 }
+
+/* Barre de défilement de la page masquée (le défilement reste possible : molette, clavier, doigt) */
+html { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar { width: 0; height: 0; display: none; }

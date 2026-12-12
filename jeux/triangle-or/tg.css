@@ -1,0 +1,334 @@
+/* tg.css — Le Triangle d’or (π Pi) : esthétique de Pi (papier crème quadrillé, encre violet nuit, contours francs et ombres
+   « autocollant », polices rondes Fredoka et Nunito, une couleur par classe), mode jour / nuit (data-theme, clé « pi-theme »).
+   Téléphone d'abord : tout tient dans 360 px ; en paysage et sur ordinateur, la figure du chantier passe à côté de la consigne. Aucune ressource extérieure. */
+@font-face { font-family: "Fredoka"; font-weight: 600; font-display: swap; src: url("/assets/polices/fredoka-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fredoka"; font-weight: 700; font-display: swap; src: url("/assets/polices/fredoka-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 400; font-display: swap; src: url("/assets/polices/nunito-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 700; font-display: swap; src: url("/assets/polices/nunito-latin-700-normal.woff2") format("woff2"); }
+
+:root, html[data-theme="light"] {
+  color-scheme: light;
+  --papier: #fff8ec; --carte: #ffffff; --encre: #1d1b3a; --encre-2: #3d3a5c; --trait: #1d1b3a; --grille: rgba(29, 27, 58, .06);
+  --rose: #ff5c7a; --jaune: #ffd34d; --ok: #0b6b3c; --ok-bg: #d5f5e3; --ko: #b3261e; --ko-bg: #fde2e2;
+  --ombre: 4px 4px 0 var(--trait); --ombre-s: 2px 2px 0 var(--trait);
+  --bois: #fbe9c6; --bois-bord: #c99a52; --ligne: rgba(122, 85, 30, .28); --clou: #7a5a28;
+  --fig: rgba(58, 169, 221, .22); --fig-t: #07597d; --fig2: rgba(155, 108, 240, .22); --fig2-t: #5a2bb0;
+  --img: rgba(255, 92, 122, .16); --img-t: #c2264a; --axe: #c2264a; --droite: #3d3a5c; --aide: #0b6b3c;
+  --mob: #ff5c7a; --mob-halo: rgba(255, 92, 122, .28); --lbl: #1d1b3a; --halo: #fbe9c6;
+  --s-niv: #c2264a; --teinte: #ffe9ee; --vif: #ff5c7a;
+}
+html[data-theme="light"] .pi--sixieme { --s-niv: #0b6b3c; --teinte: #e3f5ea; --vif: #3fbf7f; }
+html[data-theme="light"] .pi--cinquieme { --s-niv: #07597d; --teinte: #e2f2fb; --vif: #3aa9dd; }
+html[data-theme="light"] .pi--quatrieme { --s-niv: #5a2bb0; --teinte: #efe8fc; --vif: #9b6cf0; }
+html[data-theme="light"] .pi--troisieme { --s-niv: #9a3f06; --teinte: #fdeee2; --vif: #f28b3c; }
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --papier: #16132b; --carte: #221e40; --encre: #f6f3ff; --encre-2: #d3cdef; --trait: #7b70c9; --grille: rgba(255, 255, 255, .045);
+  --ok: #6fdca6; --ok-bg: #12301f; --ko: #ff9b94; --ko-bg: #3a1a1f;
+  --ombre: 4px 4px 0 #0a0818; --ombre-s: 2px 2px 0 #0a0818;
+  --bois: #2b2550; --bois-bord: #6c5fc0; --ligne: rgba(220, 210, 255, .16); --clou: #cfc4ff;
+  --fig: rgba(134, 211, 247, .2); --fig-t: #86d3f7; --fig2: rgba(198, 173, 255, .2); --fig2-t: #c6adff;
+  --img: rgba(255, 143, 165, .16); --img-t: #ff8fa5; --axe: #ff8fa5; --droite: #e9e4ff; --aide: #6fdca6;
+  --mob: #ff6f8b; --mob-halo: rgba(255, 111, 139, .3); --lbl: #f6f3ff; --halo: #2b2550;
+  --s-niv: #ff8fa5; --teinte: #3a1d2c;
+}
+html[data-theme="dark"] .pi--sixieme { --s-niv: #6fdca6; --teinte: #12301f; --vif: #3fbf7f; }
+html[data-theme="dark"] .pi--cinquieme { --s-niv: #86d3f7; --teinte: #0f2a3a; --vif: #3aa9dd; }
+html[data-theme="dark"] .pi--quatrieme { --s-niv: #c6adff; --teinte: #241b42; --vif: #9b6cf0; }
+html[data-theme="dark"] .pi--troisieme { --s-niv: #ffb57a; --teinte: #36200f; --vif: #f28b3c; }
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body.tg { margin: 0; background: var(--papier); color: var(--encre); font: 400 1.0625rem/1.5 "Nunito", system-ui, sans-serif; overflow-x: clip;
+  background-image: linear-gradient(var(--grille) 1px, transparent 1px), linear-gradient(90deg, var(--grille) 1px, transparent 1px); background-size: 28px 28px; }
+html[data-theme="dark"] body.tg { background-image: radial-gradient(1.4px 1.4px at 22px 34px, rgba(255, 244, 200, .5) 50%, transparent 51%), radial-gradient(1px 1px at 150px 90px, rgba(255, 255, 255, .4) 50%, transparent 51%),
+  linear-gradient(var(--grille) 1px, transparent 1px), linear-gradient(90deg, var(--grille) 1px, transparent 1px); background-size: 236px 236px, 236px 236px, 28px 28px, 28px 28px; }
+.tg h1, .tg h2, .tg b, .tg-btn, .tg-puce, .tg-classe { font-family: "Fredoka", "Nunito", system-ui, sans-serif; }
+.tg-sr, .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tg-saut { position: absolute; left: 12px; top: -60px; padding: 8px 14px; background: var(--jaune); color: #1d1b3a; border: 2px solid #1d1b3a; border-radius: 12px; z-index: 50; }
+.tg-saut:focus { top: 8px; }
+:focus-visible { outline: 3px solid var(--s-niv); outline-offset: 2px; }
+a { color: var(--s-niv); font-weight: 700; }
+
+/* ---------- barre ---------- */
+.tg-barre { display: flex; align-items: center; gap: 10px; max-width: 1080px; margin: 0 auto; padding: 10px 14px 6px; }
+.tg-retour { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 12px 0 6px; border: 2px solid var(--trait); border-radius: 999px; background: var(--carte); color: var(--encre); text-decoration: none; font-weight: 700; box-shadow: var(--ombre-s); }
+.tg-marque { flex: 1; margin: 0; text-align: center; font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tg-marque span { color: var(--s-niv); font-family: "Fredoka", sans-serif; font-weight: 700; }
+.tg-regls { display: flex; gap: 6px; }
+.tg-regl { position: relative; display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 2px solid var(--trait); border-radius: 50%; background: var(--carte); color: var(--encre); box-shadow: var(--ombre-s); cursor: pointer; overflow: hidden; }
+.tg-regl svg { width: 20px; height: 20px; }
+.tg-regl:active { transform: translate(2px, 2px); box-shadow: none; }
+#tg-sons[aria-pressed="true"] { background: var(--jaune); color: #1d1b3a; }
+#tg-sons[aria-pressed="true"] .tg-barre-son, #tg-sons[aria-pressed="false"] .tg-onde { display: none; }
+.tg-ciel { background: linear-gradient(#bfe6ff, #fff1c9); }
+html[data-theme="dark"] .tg-ciel { background: linear-gradient(#0d0b22, #2c2560); }
+.tg-astre { position: absolute; left: 50%; top: 50%; margin: -10px 0 0 -10px; transition: transform .5s ease, opacity .5s ease; }
+.tg-soleil { color: #e89b00; }
+.tg-lune { color: #fff3c4; transform: translateY(26px); opacity: 0; }
+html[data-theme="dark"] .tg-soleil { transform: translateY(26px); opacity: 0; }
+html[data-theme="dark"] .tg-lune { transform: none; opacity: 1; }
+@media (max-width: 420px) { .tg-retour span { display: none; } .tg-retour { padding: 0 8px; } }
+
+.tg-main { max-width: 1080px; margin: 0 auto; padding: 4px 14px 40px; }
+.tg-carte { background: var(--carte); border: 2px solid var(--trait); border-radius: 20px; box-shadow: var(--ombre); }
+
+/* ---------- accueil ---------- */
+.tg-hero { display: grid; grid-template-columns: 1fr; gap: 6px; align-items: center; margin: 6px 0 12px; }
+.tg-sur { margin: 0; font: 700 .85rem/1 "Fredoka", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--s-niv); }
+.tg h1 { margin: 4px 0 6px; font-size: clamp(2rem, 8vw, 3rem); line-height: 1.05; }
+.tg-surligne { background: linear-gradient(transparent 58%, var(--jaune) 58%, var(--jaune) 92%, transparent 92%); }
+html[data-theme="dark"] .tg-surligne { background: linear-gradient(transparent 62%, rgba(255, 211, 77, .42) 62%, rgba(255, 211, 77, .42) 92%, transparent 92%); }
+.tg-chapeau { margin: 0; color: var(--encre-2); }
+.tg-hero__scene svg { display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto; }
+@media (prefers-reduced-motion: no-preference) {
+}
+@media (min-width: 640px) { .tg-hero { grid-template-columns: 1.2fr 1fr; } }
+
+.tg-classes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 4px 0 14px; }
+.tg-classe { min-height: 48px; border: 2px solid var(--trait); border-radius: 14px; background: var(--carte); color: var(--s-niv); font-size: 1.25rem; font-weight: 700; cursor: pointer; box-shadow: var(--ombre-s); }
+.tg-classe[aria-selected="true"] { background: var(--s-niv); color: var(--papier); }
+.tg-filtre { margin: 0 0 12px; padding: 10px 14px; border-radius: 14px; border: 2px dashed var(--s-niv); background: var(--teinte); }
+.tg-pack { padding: 14px; margin: 0 0 16px; }
+.tg-pack__tete { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+.tg-pack__ch { margin: 0; font: 700 .85rem/1 "Fredoka", sans-serif; color: var(--s-niv); letter-spacing: .05em; }
+.tg-pack h2 { margin: 2px 0; font-size: 1.3rem; line-height: 1.15; }
+.tg-pack__cours { font-size: .92rem; }
+.tg-ami { display: block; flex: none; }
+html[data-theme="dark"] .tg-ami { background: #fff8ec; border-radius: 16px; padding: 4px; }
+.tg-niveaux { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+@media (min-width: 640px) { .tg-niveaux { grid-template-columns: 1fr 1fr; } }
+.tg-niveau { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 10px; width: 100%; min-height: 58px; padding: 8px 12px; text-align: left;
+  border: 2px solid var(--trait); border-radius: 16px; background: var(--papier); color: var(--encre); cursor: pointer; font: 700 1rem/1.2 "Fredoka", sans-serif; }
+.tg-niveau:hover { background: var(--teinte); }
+.tg-niveau:active { transform: translate(1px, 1px); }
+.tg-niveau__n { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--s-niv); color: var(--papier); font-size: 1.1rem; }
+.tg-niveau.est-ok .tg-niveau__n { background: var(--jaune); color: #1d1b3a; border: 2px solid #1d1b3a; }
+.tg-niveau__t small { display: block; font: 400 .85rem/1.3 "Nunito", sans-serif; color: var(--encre-2); }
+.tg-niveau__et { letter-spacing: 1px; font-size: 1.15rem; -webkit-text-stroke: 1px var(--encre-2); color: transparent; white-space: nowrap; }
+.tg-niveau__et .est-on { color: #f5b301; -webkit-text-stroke: 1px #7a5a00; }
+.tg-epreuves { padding: 14px; margin: 0 0 16px; }
+.tg-epreuves h2 { margin: 0 0 4px; font-size: 1.3rem; }
+.tg-ep-aide, .tg-ep-prog { margin: 0 0 8px; color: var(--encre-2); font-size: .95rem; }
+.tg-meds { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+@media (min-width: 640px) { .tg-meds { grid-template-columns: 1fr 1fr; } }
+.tg-medl { display: grid; grid-template-columns: 46px 1fr auto; gap: 10px; align-items: center; padding: 6px 10px; border-radius: 16px; border: 2px dashed var(--trait); }
+.tg-medl.est-acquise { border-style: solid; background: var(--teinte); }
+.tg-medl .tg-med { width: 46px; height: 54px; }
+.tg-medl small { display: block; font-size: .82rem; color: var(--encre-2); line-height: 1.3; }
+.tg-medl .tg-btn { min-height: 42px; padding: 0 14px; font-size: .95rem; }
+.tg-cadenas { color: var(--encre-2); opacity: .7; }
+.tg-regles { padding: 10px 16px; }
+.tg-regles summary { cursor: pointer; font: 700 1.05rem "Fredoka", sans-serif; min-height: 32px; }
+.tg-regles ul { margin: 6px 0 4px; padding-left: 1.2em; }
+.tg-regles li { margin: 4px 0; }
+
+/* ---------- boutons ---------- */
+.tg-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border: 2px solid var(--trait); border-radius: 999px; background: var(--carte); color: var(--encre); font-size: 1.05rem; font-weight: 700; cursor: pointer; box-shadow: var(--ombre-s); }
+.tg-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+.tg-btn--go { background: var(--jaune); color: #1d1b3a; }
+.tg-btn--ghost { background: transparent; }
+.tg-btn:disabled { opacity: .5; cursor: default; }
+
+/* ---------- partie ---------- */
+.tg-haut { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 0 10px; }
+.tg-mini { display: grid; place-items: center; width: 40px; height: 40px; border: 2px solid var(--trait); border-radius: 50%; background: var(--carte); color: var(--encre); cursor: pointer; box-shadow: var(--ombre-s); }
+.tg-progres { display: flex; gap: 5px; flex: 1; min-width: 120px; }
+.tg-pas { flex: 1; height: 10px; border-radius: 99px; border: 2px solid var(--trait); background: var(--carte); }
+.tg-pas.est-cours { background: var(--teinte); }
+.tg-pas.est-ok { background: #3fbf7f; } .tg-pas.est-ko { background: var(--rose); }
+.tg-niv { margin: 0; width: 100%; order: 3; font: 700 .95rem/1.2 "Fredoka", sans-serif; color: var(--s-niv); }
+.tg-chrono { margin: 0; padding: 4px 10px; border: 2px solid var(--trait); border-radius: 99px; font: 700 1rem "Fredoka", sans-serif; background: var(--carte); }
+.tg-chrono.est-urgent { background: var(--rose); color: #fff; }
+.tg-jeu { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.tg-consigne { padding: 12px 14px; }
+.tg-consigne p { margin: 0; }
+.tg-intro { color: var(--encre-2); font-size: .95rem; margin-bottom: 4px !important; }
+.tg-math-p { font: 700 1.1rem/1.4 "Fredoka", sans-serif; }
+
+.tg-choix { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tg-puce { min-height: 50px; padding: 6px 10px; border: 2px solid var(--trait); border-radius: 16px; background: var(--carte); color: var(--encre); font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: var(--ombre-s); line-height: 1.2; }
+.tg-puce:active { transform: translate(2px, 2px); box-shadow: none; }
+.tg-puce.est-juste { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.tg-puce.est-faux { background: var(--ko-bg); border-color: var(--ko); color: var(--ko); }
+.tg-puce:disabled { cursor: default; }
+.tg-actions { display: flex; gap: 10px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.tg-aide-btn { min-height: 44px; padding: 0 14px; border: 2px dashed var(--trait); border-radius: 999px; background: transparent; color: var(--encre); font: 700 .95rem "Fredoka", sans-serif; cursor: pointer; }
+.tg-aide { padding: 10px 14px; border-radius: 16px; background: var(--teinte); border: 2px solid var(--s-niv); }
+.tg-aide p { margin: 0; }
+.tg-retour-q { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: 18px; border: 2px solid var(--trait); box-shadow: var(--ombre-s); }
+.tg-retour-q.est-ok { background: var(--ok-bg); } .tg-retour-q.est-ko { background: var(--ko-bg); }
+.tg-rq-txt { flex: 1; }
+.tg-rq-txt p { margin: 0 0 6px; }
+.tg-rq-t { font: 700 1.2rem "Fredoka", sans-serif; }
+.tg-rq-rep { font-weight: 700; }
+.tg-rq-enc { font-size: .9rem; color: var(--encre-2); }
+.tg-rq-txt .tg-btn { margin-top: 4px; }
+html[data-theme="dark"] .tg-retour-q .tg-ami { width: 46px; height: auto; }
+
+
+/* ---------- bilan, fête, dialogue ---------- */
+.tg-bilan { padding: 18px; text-align: center; max-width: 560px; margin: 10px auto; }
+.tg-bilan h2 { margin: 6px 0; }
+.tg-bilan__nomi .nomi, .tg-dialogue .nomi { display: block; margin: 0 auto; }
+.tg-etoiles { font-size: 2.4rem; margin: 4px 0; letter-spacing: 4px; }
+.tg-et { -webkit-text-stroke: 1.5px var(--encre-2); color: transparent; display: inline-block; }
+.tg-et.est-on { color: #f5b301; -webkit-text-stroke: 1.5px #7a5a00; }
+@media (prefers-reduced-motion: no-preference) { .tg-et.est-on { animation: tg-pop .5s calc(var(--i) * .22s) both; } }
+@keyframes tg-pop { from { transform: scale(0); } 70% { transform: scale(1.3); } to { transform: scale(1); } }
+.tg-score { font-size: 1.1rem; }
+.tg-annonce { padding: 8px 12px; border-radius: 14px; background: var(--teinte); border: 2px dashed var(--s-niv); }
+.tg-bilan__btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+.nomi__corps { fill: #f4d06f; stroke: #7a5a00; stroke-width: 2; }
+.nomi__ventre { fill: #fbe9b0; }
+.nomi__pied, .nomi__bras { fill: #e6b94a; stroke: #7a5a00; stroke-width: 2; }
+.nomi__antenne { stroke: #7a5a00; stroke-width: 3; stroke-linecap: round; }
+.nomi__etoile { fill: var(--s-niv); stroke: #7a5a00; stroke-width: 1.2; stroke-linejoin: round; }
+.nomi__oeil { fill: #ffffff; stroke: #7a5a00; stroke-width: 1.5; }
+.nomi__pupille { fill: #1d1b3a; }
+.nomi__reflet { fill: #ffffff; }
+.nomi__joue { fill: #f59b9b; opacity: .75; }
+.nomi__bouche { stroke: #5a3d00; stroke-width: 2.6; stroke-linecap: round; }
+.nomi__lunettes { stroke: #1d1b3a; stroke-width: 2.6; }
+.nomi__echarpe { fill: var(--s-niv); stroke: #1d1b3a; stroke-opacity: .35; stroke-width: 1.2; stroke-linejoin: round; }
+.nomi__cape { fill: #3d5af1; stroke: #1d1b3a; stroke-width: 1.5; stroke-linejoin: round; }
+.nomi__badge { fill: #fff7e0; stroke: #7a5a00; stroke-width: 1.2; stroke-linejoin: round; }
+.tg-voile, .tg-fete { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 16px; background: rgba(22, 19, 43, .55); }
+.tg-dialogue { max-width: 420px; padding: 18px; text-align: center; }
+.tg-dialogue h2 { margin: 6px 0; }
+.tg-app { display: block; width: 100%; margin: 8px 0; padding: 10px 14px; border: 2px solid var(--trait); border-radius: 16px; background: var(--papier); color: var(--encre); text-align: left; cursor: pointer; box-shadow: var(--ombre-s); }
+.tg-app b { display: block; font-size: 1.1rem; }
+.tg-app small { color: var(--encre-2); }
+.tg-fete__boite { position: relative; overflow: hidden; max-width: 340px; width: 100%; padding: 20px; text-align: center; background: var(--carte); border: 2px solid var(--trait); border-radius: 24px; box-shadow: var(--ombre); }
+.tg-fete__t { font: 700 1.6rem "Fredoka", sans-serif; margin: 6px 0; }
+.tg-confetti { position: absolute; top: -12px; left: calc(var(--x) * 1%); width: 8px; height: 14px; background: var(--c); border-radius: 2px; }
+@media (prefers-reduced-motion: no-preference) { .tg-confetti { animation: tg-tombe 1.8s var(--d) ease-in forwards; } }
+@keyframes tg-tombe { to { transform: translateY(460px) rotate(540deg); } }
+
+/* ======================= propre au Mixeur ======================= */
+:root, html[data-theme="light"] { --cel: #fffdf7; --cel-champ: #fff3c4; --verre: rgba(180, 225, 255, .35); --cible: #d5f5e3; }
+html[data-theme="dark"] { --cel: #1b1836; --cel-champ: #3b3218; --verre: rgba(134, 211, 247, .12); --cible: #12301f; }
+.fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 .12em; font-size: .92em; }
+.fr-n { padding: 0 .15em .08em; border-bottom: 2px solid currentColor; }
+.fr-d { padding: .08em .15em 0; }
+.tg-math-p .fr { font-size: .85em; }
+.tg-jeu > * { min-width: 0; }
+.tg-scene { padding: 10px; display: grid; gap: 10px; justify-items: center; }
+
+.tg-saisie { display: grid; gap: 10px; }
+.tg-champs { display: grid; gap: 8px; }
+.tg-ligne-champ { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; padding: 8px 10px; border-radius: 16px; background: var(--carte); border: 2px solid var(--trait); }
+.tg-lab { flex: 1 1 10em; font-weight: 700; font-size: .98rem; }
+.tg-boite-champ { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+.tg-champ { min-width: 7.2em; min-height: 46px; padding: 4px 12px; border: 2px solid var(--trait); border-radius: 12px; background: var(--cel-champ); color: var(--encre); font: 700 1.25rem/1 "Fredoka", sans-serif; text-align: right; cursor: pointer; font-variant-numeric: tabular-nums; }
+.tg-champ.est-actif { box-shadow: 0 0 0 3px var(--s-niv); }
+.tg-champ.est-juste { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.tg-champ.est-faux { background: var(--ko-bg); border-color: var(--ko); color: var(--ko); }
+.tg-champ:disabled { cursor: default; }
+.tg-vide { color: var(--encre-2); opacity: .55; }
+@media (prefers-reduced-motion: no-preference) { .tg-champ.est-secoue { animation: tg-secoue .4s; } }
+@keyframes tg-secoue { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.tg-unite { font-weight: 700; min-width: 1.4em; }
+.tg-pave { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 360px; width: 100%; margin: 0 auto; }
+.tg-pave button { min-height: 48px; border: 2px solid var(--trait); border-radius: 14px; background: var(--carte); color: var(--encre); font: 700 1.35rem "Fredoka", sans-serif; cursor: pointer; box-shadow: var(--ombre-s); display: grid; place-items: center; touch-action: manipulation; }
+.tg-pave button:active { transform: translate(2px, 2px); box-shadow: none; background: var(--teinte); }
+.tg-choix { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 520px) { .tg-choix { grid-template-columns: 1fr 1fr; } }
+.tg-puce { text-align: left; }
+.tg-rq-rep { line-height: 1.5; }
+.tg-h-t { font: 700 15px "Fredoka", sans-serif; fill: var(--encre); text-anchor: middle; }
+.tg-h-t--ok { fill: var(--s-niv); }
+
+@media (min-width: 760px) {
+  .tg-jeu { grid-template-columns: minmax(300px, 1fr) minmax(0, 1.1fr); align-items: start; grid-auto-flow: dense; }
+  .tg-jeu > * { grid-column: 1; }
+  .tg-scene { grid-column: 2; grid-row: 1 / span 7; position: sticky; top: 8px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .tg-jeu { grid-template-columns: minmax(250px, 1fr) minmax(0, 1fr); align-items: start; grid-auto-flow: dense; }
+  .tg-jeu > * { grid-column: 1; }
+  .tg-scene { grid-column: 2; grid-row: 1 / span 7; }
+  .tg-haut .tg-niv { order: 0; width: auto; flex: 1; }
+  .tg-consigne { padding: 8px 12px; }
+  .tg-barre { padding-top: 4px; padding-bottom: 2px; }
+  .tg-haut { margin-bottom: 4px; }
+  .tg-pave button { min-height: 40px; }
+}
+@media (max-width: 400px) {
+  .tg-scene { padding: 8px 6px; }
+}
+@media (min-width: 760px) { .tg-jeu.est-sans-scene { grid-template-columns: minmax(0, 640px); justify-content: center; } }
+@media (orientation: landscape) and (max-height: 520px) { .tg-jeu.est-sans-scene { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .tg-jeu.est-sans-scene .tg-saisie { grid-column: 2; grid-row: 1 / span 4; } }
+
+/* ======================= propre au Triangle d'or ======================= */
+:root, html[data-theme="light"] { --or: #f3c623; --or-f: rgba(243, 198, 35, .22); --or-t: #8a6a00; --sol: #c9a26b; --brique: #e9a07a; --ciel: #eaf6ff; }
+html[data-theme="dark"] { --or: #ffd34d; --or-f: rgba(255, 211, 77, .14); --or-t: #ffd34d; --sol: #6b5532; --brique: #8c4f3a; --ciel: #1b1836; }
+.ang { position: relative; display: inline-block; padding-top: .22em; line-height: 1; white-space: nowrap; }
+.ang::before { content: ""; position: absolute; left: .12em; right: .12em; top: -.04em; height: .34em; border: 2px solid currentColor; border-bottom: 0; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+.tg-scene { padding: 6px; display: grid; justify-items: center; background: linear-gradient(var(--ciel), var(--carte)); }
+.tg-fig { display: block; width: 100%; max-width: 460px; height: auto; overflow: visible; }
+.tg-poly { fill: var(--or-f); stroke: var(--encre); stroke-width: 2.4; stroke-linejoin: round; transition: fill .4s; }
+.tg-poly--trait { fill: none; stroke-dasharray: 5 4; stroke-width: 1.6; }
+.tg-fig.est-pose .tg-poly:not(.tg-poly--trait) { fill: rgba(243, 198, 35, .5); }
+.tg-seg { stroke: var(--encre); stroke-width: 2.4; stroke-linecap: round; }
+.tg-seg--rouge { stroke: var(--rose); stroke-width: 2.8; }
+.tg-ligne { stroke: var(--s-niv); stroke-width: 2.2; stroke-dasharray: 7 4; }
+.tg-droit { fill: none; stroke: var(--encre); stroke-width: 1.8; }
+.tg-arc { fill: rgba(242, 139, 60, .45); stroke: #9a3f06; stroke-width: 1.4; }
+html[data-theme="dark"] .tg-arc { stroke: #ffb57a; }
+.tg-arc--egal { fill: none; stroke-width: 2.2; }
+.tg-code { fill: none; stroke: var(--encre); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tg-code--par { stroke: var(--rose); }
+.tg-cercle { fill: none; stroke: var(--s-niv); stroke-width: 1.6; stroke-dasharray: 4 3; }
+.tg-pt { fill: var(--encre); }
+.tg-lbl { font: 700 13px "Fredoka", sans-serif; fill: var(--encre); text-anchor: middle; paint-order: stroke; stroke: var(--carte); stroke-width: 4px; stroke-linejoin: round; }
+.tg-lbl--pt { font-size: 15px; }
+.tg-lbl--d { fill: var(--s-niv); font-size: 14px; }
+.tg-lbl--ang { fill: #9a3f06; font-size: 12px; }
+html[data-theme="dark"] .tg-lbl--ang { fill: #ffb57a; }
+.tg-lbl--q { fill: var(--rose); font-size: 15px; }
+.tg-cote { font-size: 12.5px; }
+.tg-sol { fill: var(--sol); }
+.tg-mur rect { fill: var(--brique); stroke: var(--encre); stroke-width: 1.6; }
+.tg-mur path { stroke: var(--encre); stroke-width: 1; opacity: .55; }
+.tg-echelle path { stroke: #7a5a28; stroke-width: 3.2; stroke-linecap: round; fill: none; }
+html[data-theme="dark"] .tg-echelle path { stroke: #e2b56a; }
+.tg-echelle .tg-barreaux { stroke-width: 2.4; }
+@media (prefers-reduced-motion: no-preference) { .tg-fig.est-pose .tg-g { animation: tg-pose .5s ease-out; transform-origin: center; transform-box: fill-box; } }
+@keyframes tg-pose { 0% { transform: translateY(-6px); } 60% { transform: translateY(2px); } 100% { transform: none; } }
+.tg-calc-btn { display: inline-flex; align-items: center; gap: 6px; }
+.tg-calc { padding: 10px; display: grid; gap: 8px; max-width: 380px; width: 100%; margin: 0 auto; }
+.tg-calc-ecran { padding: 6px 10px; border: 2px solid var(--trait); border-radius: 12px; background: #dfe9d8; color: #1d1b3a; text-align: right; font: 700 1rem/1.3 "Fredoka", sans-serif; min-height: 54px; overflow-wrap: anywhere; }
+html[data-theme="dark"] .tg-calc-ecran { background: #213028; color: #e6ffe9; }
+.tg-calc-ecran p { margin: 0; }
+#tg-calc-res { font-size: 1.2rem; min-height: 1.3em; }
+.tg-calc-touches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.tg-ct { min-height: 42px; border: 2px solid var(--trait); border-radius: 10px; background: var(--carte); color: var(--encre); font: 700 1.05rem "Fredoka", sans-serif; cursor: pointer; box-shadow: var(--ombre-s); touch-action: manipulation; padding: 0 2px; }
+.tg-ct--op { background: var(--teinte); }
+.tg-ct--egal { background: var(--jaune); color: #1d1b3a; }
+.tg-ct:active { transform: translate(2px, 2px); box-shadow: none; }
+.tg-calc-copie { min-height: 42px; font-size: .98rem; }
+.tg-h-sol { fill: var(--sol); }
+.tg-h-grue { stroke: var(--or-t); stroke-width: 6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tg-h-grue-pied { fill: var(--encre); }
+.tg-h-cable { stroke: var(--encre); stroke-width: 2; }
+.tg-h-tri { fill: var(--or-f); stroke: var(--encre); stroke-width: 4; stroke-linejoin: round; }
+.tg-h-hyp { stroke: var(--rose); stroke-width: 6; stroke-linecap: round; }
+.tg-h-droit { fill: none; stroke: var(--encre); stroke-width: 2.4; }
+.tg-h-crochet { fill: var(--jaune); stroke: var(--encre); stroke-width: 2; }
+.tg-h-t { font: 700 16px "Fredoka", sans-serif; fill: var(--encre); text-anchor: middle; }
+.tg-h-t--ok { fill: var(--rose); }
+@media (orientation: landscape) and (max-height: 520px) { .tg-fig { max-height: calc(100vh - 96px); } }
+.tg-actions { justify-content: flex-end; }
+.tg-actions #tg-aide-btn { margin-right: auto; }
+.tg-code { margin: 12px 0 0; }
+@media (max-width: 760px), (orientation: landscape) and (max-height: 520px) {
+  .tg-actions { position: sticky; bottom: 0; z-index: 5; padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); background: var(--papier); box-shadow: 0 -6px 8px -6px rgba(29, 27, 58, .25); }
+}
+@media (max-width: 420px) {
+  .tg-actions { flex-wrap: nowrap; gap: 8px; }
+  .tg-actions .tg-aide-btn { padding: 0 12px; }
+  .tg-calc-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .tg-calc-btn { min-width: 48px; justify-content: center; }
+}
