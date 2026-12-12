@@ -1,0 +1,96 @@
+- q: Quelle est la moyenne de 8, 12 et 13 ?
+  choix:
+  - '11'
+  - '12'
+  - '33'
+  - '10'
+  bonne: 0
+  explication: (8 + 12 + 13) ÷ 3 = 33 ÷ 3 = 11.
+- q: Quelle est la médiane de 5 ; 7 ; 8 ; 12 ; 13 ; 16 ; 20 ?
+  choix:
+  - '13'
+  - '12'
+  - 11,6
+  - '8'
+  bonne: 1
+  explication: '7 valeurs rangées : la 4e, c’est-à-dire 12, est au milieu.'
+- q: Quelle est la médiane de 10 valeurs rangées dont la 5e est 60 et la 6e est 63 ?
+  choix:
+  - '60'
+  - '63'
+  - 61,5
+  - on ne peut pas savoir
+  bonne: 2
+  explication: 'Effectif pair : moyenne des deux valeurs du milieu, (60 + 63) ÷ 2 = 61,5.'
+- q: L’étendue de la série 32 ; 57 ; 89 est…
+  choix:
+  - 59,3
+  - '121'
+  - '89'
+  - '57'
+  bonne: 3
+  explication: 'Étendue = plus grande valeur − plus petite : 89 − 32 = 57.'
+- q: 'Valeurs 2 et 10 avec les effectifs 3 et 1 : quelle est la moyenne ?'
+  choix:
+  - '4'
+  - '6'
+  - '16'
+  - '3'
+  bonne: 0
+  explication: (2 × 3 + 10 × 1) ÷ 4 = 16 ÷ 4 = 4.
+- q: On ajoute une valeur très grande à une série. Que se passe-t-il ?
+  choix:
+  - La médiane augmente beaucoup
+  - La moyenne augmente beaucoup, la médiane peu
+  - Rien ne change
+  - La moyenne diminue
+  bonne: 1
+  explication: Une valeur extrême « tire » la moyenne ; la médiane bouge peu.
+- q: Si P(A) = 0,3, que vaut la probabilité de l’évènement contraire ?
+  choix:
+  - 1,3
+  - 0,3
+  - 0,7
+  - −0,3
+  bonne: 2
+  explication: P(contraire de A) = 1 − 0,3 = 0,7.
+- q: On tire une carte dans un jeu de 32 cartes. Probabilité de tirer un trèfle ?
+  choix:
+  - 1/32
+  - 1/8
+  - 1/2
+  - 1/4
+  bonne: 3
+  explication: '8 trèfles sur 32 cartes : 8/32 = 1/4.'
+- q: 'A : « la bille est bleue », V : « la bille est verte ». L’évènement « A et V » (intersection) est…'
+  choix:
+  - impossible
+  - certain
+  - « bleue ou verte »
+  - de probabilité 1/2
+  bonne: 0
+  explication: 'Une bille n’est pas à la fois bleue et verte : A ∩ V est vide.'
+- q: Combien d’issues a l’expérience « lancer une pièce puis un dé à 4 faces » ?
+  choix:
+  - '6'
+  - '8'
+  - '4'
+  - '16'
+  bonne: 1
+  explication: '2 issues pour la pièce et 4 pour le dé : 2 × 4 = 8 issues.'
+- q: On lance deux dés. Quelle est la probabilité d’obtenir une somme égale à 7 ?
+  choix:
+  - 7/36
+  - 1/12
+  - 1/6
+  - 1/2
+  bonne: 2
+  explication: '6 issues sur 36 donnent 7 : (1 ; 6), (2 ; 5), (3 ; 4), (4 ; 3), (5 ; 2), (6 ; 1).'
+- q: Cinq amis lancent chacun 50 fois un dé équilibré et trouvent des fréquences de « 6 » différentes. Pourquoi ?
+  choix:
+  - La pièce est truquée
+  - Ils se sont trompés
+  - La probabilité change
+  - Les fréquences fluctuent d’une série à l’autre
+  bonne: 3
+  explication: Pour un même nombre de lancers, la fréquence varie d’une série d’essais à l’autre.

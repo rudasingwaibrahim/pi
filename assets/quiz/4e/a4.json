@@ -1,0 +1,726 @@
+{
+ "chapitre": 3,
+ "titre": "Puissances",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Calcule $2^5$.",
+    "type": "saisie",
+    "rep": [
+     "32"
+    ],
+    "mode": "num",
+    "expl": "$2 \\times 2 \\times 2 \\times 2 \\times 2 = 32$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 1"
+   },
+   {
+    "q": "Calcule $3^3$.",
+    "type": "saisie",
+    "rep": [
+     "27"
+    ],
+    "mode": "num",
+    "expl": "$3 \\times 3 \\times 3 = 27$.",
+    "src": "Programme 4e, automatisme ; Cahier Sésamath 4e (2021), A4 série 1"
+   },
+   {
+    "q": "Calcule $12^2$.",
+    "type": "saisie",
+    "rep": [
+     "144"
+    ],
+    "mode": "num",
+    "expl": "Carré parfait à connaître : $12 \\times 12 = 144$.",
+    "src": "Programme 4e, automatisme ; Cahier Sésamath 4e (2021), A4 série 1 ex. 5"
+   },
+   {
+    "q": "Calcule $(-5)^2$.",
+    "type": "saisie",
+    "rep": [
+     "25"
+    ],
+    "mode": "num",
+    "expl": "$(-5) \\times (-5) = 25$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 6"
+   },
+   {
+    "q": "Calcule $-5^2$.",
+    "type": "saisie",
+    "rep": [
+     "-25"
+    ],
+    "mode": "num",
+    "expl": "L’exposant ne porte que sur $5$ : $-(5 \\times 5) = -25$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 6"
+   },
+   {
+    "q": "Calcule $(-1)^6$.",
+    "type": "saisie",
+    "rep": [
+     "1"
+    ],
+    "mode": "num",
+    "expl": "Exposant pair : le résultat est positif.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 6"
+   },
+   {
+    "q": "Calcule $-1^6$.",
+    "type": "saisie",
+    "rep": [
+     "-1"
+    ],
+    "mode": "num",
+    "expl": "$-1^6 = -(1^6) = -1$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 6"
+   },
+   {
+    "q": "Calcule $(-2)^3$.",
+    "type": "saisie",
+    "rep": [
+     "-8"
+    ],
+    "mode": "num",
+    "expl": "Exposant impair : $(-2) \\times (-2) \\times (-2) = -8$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 5"
+   },
+   {
+    "q": "Calcule $3^0$.",
+    "type": "saisie",
+    "rep": [
+     "1"
+    ],
+    "mode": "num",
+    "expl": "Par convention, $a^0 = 1$ pour $a$ non nul.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 3"
+   },
+   {
+    "q": "Calcule $(-4)^1$.",
+    "type": "saisie",
+    "rep": [
+     "-4"
+    ],
+    "mode": "num",
+    "expl": "$a^1 = a$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 3"
+   },
+   {
+    "q": "Écris $10^5$ en écriture décimale.",
+    "type": "saisie",
+    "rep": [
+     "100000",
+     "100 000"
+    ],
+    "mode": "num",
+    "aff": "$100\\,000$",
+    "expl": "Un $1$ suivi de $5$ zéros.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 2 ex. 1"
+   },
+   {
+    "q": "Quel est l’exposant $n$ tel que $10^n = 1\\,000\\,000$ ?",
+    "type": "saisie",
+    "rep": [
+     "6"
+    ],
+    "mode": "num",
+    "expl": "Un million : un $1$ suivi de $6$ zéros.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 2 ex. 3"
+   },
+   {
+    "q": "Un milliard s’écrit $10^n$. Combien vaut $n$ ?",
+    "type": "saisie",
+    "rep": [
+     "9"
+    ],
+    "mode": "num",
+    "expl": "$1\\,000\\,000\\,000$ : $9$ zéros.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 10"
+   },
+   {
+    "q": "$10^2 \\times 10^4 = 10^n$. Combien vaut $n$ ?",
+    "type": "saisie",
+    "rep": [
+     "6"
+    ],
+    "mode": "num",
+    "expl": "On ajoute les exposants : $2 + 4 = 6$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 3 ex. 3"
+   },
+   {
+    "q": "$(10^4)^3 = 10^n$. Combien vaut $n$ ?",
+    "type": "saisie",
+    "rep": [
+     "12"
+    ],
+    "mode": "num",
+    "expl": "$10^4 \\times 10^4 \\times 10^4 = 10^{12}$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 3 ex. 7"
+   },
+   {
+    "q": "Complète : $1\\,200 = 1{,}2 \\times \\ldots$",
+    "type": "saisie",
+    "rep": [
+     "1000",
+     "1 000",
+     "10^3"
+    ],
+    "mode": "num",
+    "aff": "$1\\,000$",
+    "expl": "Multiplier par $1\\,000$ décale la virgule de trois rangs.",
+    "src": "Programme 4e, automatisme"
+   },
+   {
+    "q": "Calcule $2^3 \\times 5^3$.",
+    "type": "saisie",
+    "rep": [
+     "1000",
+     "1 000"
+    ],
+    "mode": "num",
+    "aff": "$1\\,000$",
+    "expl": "$(2 \\times 5)^3 = 10^3 = 1\\,000$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 17"
+   },
+   {
+    "q": "Calcule $6^5$ (calculatrice autorisée).",
+    "type": "saisie",
+    "rep": [
+     "7776",
+     "7 776"
+    ],
+    "mode": "num",
+    "aff": "$7\\,776$",
+    "expl": "$6 \\times 6 \\times 6 \\times 6 \\times 6 = 7\\,776$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 7"
+   },
+   {
+    "q": "$81 = 3^n$. Combien vaut $n$ ?",
+    "type": "saisie",
+    "rep": [
+     "4"
+    ],
+    "mode": "num",
+    "expl": "$3 \\times 3 \\times 3 \\times 3 = 81$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 12"
+   },
+   {
+    "q": "Une population de bactéries triple chaque minute, à partir d’une bactérie. Combien y en a-t-il au bout de $4$ minutes ?",
+    "type": "saisie",
+    "rep": [
+     "81",
+     "81 bactéries"
+    ],
+    "mode": "num",
+    "expl": "$3^4 = 81$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 13"
+   },
+   {
+    "q": "$(-7)^9$ est-il positif ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "expl": "Nombre négatif et exposant impair : le résultat est négatif.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 4"
+   },
+   {
+    "q": "$(-4{,}6)^6$ est-il positif ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 0,
+    "expl": "Exposant pair : le résultat est positif.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 4"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Comment s’écrit $5 \\times 5 \\times 5 \\times 5 \\times 5 \\times 5$ ?",
+    "choix": [
+     "$5^6$",
+     "$6^5$",
+     "$5 \\times 6$",
+     "$30$"
+    ],
+    "bonne": 0,
+    "expl": "Six facteurs égaux à $5$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1, exercice corrigé"
+   },
+   {
+    "q": "Que signifie $(-3)^5$ ?",
+    "choix": [
+     "$(-3) \\times (-3) \\times (-3) \\times (-3) \\times (-3)$",
+     "$(-3) \\times 5$",
+     "$-(3 \\times 5)$",
+     "$5 \\times 5 \\times 5$"
+    ],
+    "bonne": 0,
+    "expl": "Cinq facteurs égaux à $-3$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 1"
+   },
+   {
+    "q": "Combien vaut $\\left(\\dfrac{3}{4}\\right)^2$ ?",
+    "choix": [
+     "$\\dfrac{9}{16}$",
+     "$\\dfrac{9}{4}$",
+     "$\\dfrac{6}{8}$",
+     "$\\dfrac{3}{16}$"
+    ],
+    "bonne": 0,
+    "expl": "On élève numérateur et dénominateur au carré.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 8"
+   },
+   {
+    "q": "Combien vaut $\\left(-\\dfrac{1}{3}\\right)^3$ ?",
+    "choix": [
+     "$-\\dfrac{1}{27}$",
+     "$\\dfrac{1}{27}$",
+     "$-\\dfrac{1}{9}$",
+     "$-\\dfrac{3}{9}$"
+    ],
+    "bonne": 0,
+    "expl": "Exposant impair : négatif ; $3^3 = 27$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 8"
+   },
+   {
+    "q": "Quel nombre est négatif ?",
+    "choix": [
+     "$-3^{126}$",
+     "$(-4{,}6)^6$",
+     "$18{,}7^{27}$",
+     "$\\left(-\\dfrac{5}{3}\\right)^6$"
+    ],
+    "bonne": 0,
+    "expl": "$-3^{126}$ est l’opposé d’un nombre positif.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 4"
+   },
+   {
+    "q": "Combien vaut $-\\left(\\dfrac{1}{12}\\right)^0$ ?",
+    "choix": [
+     "$-1$",
+     "$1$",
+     "$0$",
+     "$-\\dfrac{1}{12}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\left(\\dfrac{1}{12}\\right)^0 = 1$, et son opposé est $-1$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 4"
+   },
+   {
+    "q": "Quel préfixe correspond à $10^9$ ?",
+    "choix": [
+     "giga",
+     "méga",
+     "kilo",
+     "hecto"
+    ],
+    "bonne": 0,
+    "expl": "kilo $= 10^3$, méga $= 10^6$, giga $= 10^9$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 11"
+   },
+   {
+    "q": "Combien vaut $1$ km, en mètres ?",
+    "choix": [
+     "$10^3$ m",
+     "$10^2$ m",
+     "$10^4$ m",
+     "$10^1$ m"
+    ],
+    "bonne": 0,
+    "expl": "$1$ km $= 1\\,000$ m $= 10^3$ m.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 2 ex. 6"
+   },
+   {
+    "q": "Comment s’écrit $10^5 \\times 10^3$ ?",
+    "choix": [
+     "$10^8$",
+     "$10^{15}$",
+     "$100^8$",
+     "$10^2$"
+    ],
+    "bonne": 0,
+    "expl": "On ajoute les exposants : $5 + 3 = 8$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 3 ex. 3"
+   },
+   {
+    "q": "Comment s’écrit $(10^2)^3$ ?",
+    "choix": [
+     "$10^6$",
+     "$10^5$",
+     "$10^8$",
+     "$30^2$"
+    ],
+    "bonne": 0,
+    "expl": "$10^2 \\times 10^2 \\times 10^2 = 10^6$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 3, exercice corrigé"
+   },
+   {
+    "q": "Laquelle de ces expressions est égale à $10^9$ ?",
+    "choix": [
+     "$10^3 \\times 10^6$",
+     "$10^6 + 10^3$",
+     "$(10^6)^3$",
+     "$10^3 \\times 3$"
+    ],
+    "bonne": 0,
+    "expl": "$10^3 \\times 10^6 = 10^{3+6}$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 3 ex. 8"
+   },
+   {
+    "q": "Comment s’écrit $2 \\times 5 \\times 2 \\times 5 \\times 2 \\times 5$ ?",
+    "choix": [
+     "$10^3$",
+     "$10^6$",
+     "$7^3$",
+     "$2^3 + 5^3$"
+    ],
+    "bonne": 0,
+    "expl": "$2^3 \\times 5^3 = (2 \\times 5)^3 = 10^3$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 17"
+   },
+   {
+    "q": "Comment s’écrit $3 \\times 7 \\times 3 \\times 49 \\times 3 \\times 3$ ?",
+    "choix": [
+     "$3^4 \\times 7^3$",
+     "$3^4 \\times 7^2$",
+     "$21^4$",
+     "$3^4 \\times 49$ seulement"
+    ],
+    "bonne": 0,
+    "expl": "$49 = 7 \\times 7$ : trois facteurs $7$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 17"
+   },
+   {
+    "q": "$15\\,625$ est une puissance de quel nombre ?",
+    "choix": [
+     "$5$ : $5^6$",
+     "$2$ : $2^{14}$",
+     "$3$ : $3^9$",
+     "$25$ : $25^4$"
+    ],
+    "bonne": 0,
+    "expl": "$5^6 = 15\\,625$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 12"
+   },
+   {
+    "q": "Quel est le chiffre des unités de $3^{47}$ ?",
+    "choix": [
+     "$7$",
+     "$3$",
+     "$9$",
+     "$1$"
+    ],
+    "bonne": 0,
+    "expl": "Les unités des puissances de $3$ suivent le cycle $1$ ; $3$ ; $9$ ; $7$ ; $47 = 4 \\times 11 + 3$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 14"
+   },
+   {
+    "q": "Quel carré parfait est égal à $121$ ?",
+    "choix": [
+     "$11^2$",
+     "$12^2$",
+     "$10^2$",
+     "$60^2$"
+    ],
+    "bonne": 0,
+    "expl": "$11 \\times 11 = 121$.",
+    "src": "Programme 4e, automatisme ; Cahier Sésamath 4e (2021), A4 série 1 ex. 5"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Définition",
+    "texte": "$a^n$ est le produit de {{n}} facteurs égaux à $a$ ; $n$ s’appelle l’{{exposant}}.",
+    "expl": "Par exemple, $2^5 = 2 \\times 2 \\times 2 \\times 2 \\times 2$.",
+    "src": "Cahier Sésamath 4e (2021), A4 cours, partie 1.1"
+   },
+   {
+    "titre": "Exposants 0 et 1",
+    "texte": "Pour tout nombre $a$ non nul : $a^1 =$ {{a}} et $a^0 =$ {{1}}.",
+    "expl": "Ce sont des conventions.",
+    "src": "Cahier Sésamath 4e (2021), A4 cours, partie 1.1"
+   },
+   {
+    "titre": "Signe",
+    "texte": "Une puissance d’un nombre négatif est positive si l’exposant est {{pair}}, et négative si l’exposant est {{impair}}.",
+    "expl": "$(-2)^4 = 16$ et $(-2)^3 = -8$.",
+    "src": "Cahier Sésamath 4e (2021), A4 cours, partie 1.2"
+   },
+   {
+    "titre": "Puissances de 10",
+    "texte": "$10^6$ s’écrit avec un $1$ suivi de {{6}} zéros ; le préfixe {{méga|mega}} correspond à $10^6$.",
+    "expl": "$10^6 = 1\\,000\\,000$, un million.",
+    "src": "Cahier Sésamath 4e (2021), A4 cours, partie 2.1"
+   },
+   {
+    "titre": "Même nombre",
+    "texte": "Pour multiplier des puissances d’un même nombre, on {{ajoute|additionne}} les exposants : $10^3 \\times 10^2 = 10^{\\ldots}$ avec un exposant égal à {{5}}.",
+    "expl": "On compte tous les facteurs.",
+    "src": "Cahier Sésamath 4e (2021), A4 cours, partie 3.1"
+   },
+   {
+    "titre": "Même exposant",
+    "texte": "$2^3 \\times 5^3 = (2 \\times 5)^3 = 10^3 =$ {{1000|1 000}} : on multiplie les {{nombres}} et on garde l’exposant.",
+    "expl": "$a^n \\times b^n = (a \\times b)^n$.",
+    "src": "Cahier Sésamath 4e (2021), A4 cours, partie 3.2"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Combien vaut $-5^2 + (-5)^2$ ?",
+    "choix": [
+     "$0$",
+     "$50$",
+     "$-50$",
+     "$20$"
+    ],
+    "bonne": 0,
+    "expl": "$-25 + 25 = 0$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 6"
+   },
+   {
+    "q": "Combien vaut $(-0{,}5)^7$ ?",
+    "choix": [
+     "$-0{,}007\\,812\\,5$",
+     "$0{,}007\\,812\\,5$",
+     "$-3{,}5$",
+     "$-0{,}035$"
+    ],
+    "bonne": 0,
+    "expl": "Exposant impair : négatif ; $0{,}5^7 = 0{,}007\\,812\\,5$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 7"
+   },
+   {
+    "q": "Combien vaut $\\left(\\dfrac{10}{3}\\right)^5$ ?",
+    "choix": [
+     "$\\dfrac{100\\,000}{243}$",
+     "$\\dfrac{50}{15}$",
+     "$\\dfrac{100\\,000}{15}$",
+     "$\\dfrac{10}{243}$"
+    ],
+    "bonne": 0,
+    "expl": "$10^5 = 100\\,000$ et $3^5 = 243$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 8"
+   },
+   {
+    "q": "Quel nombre complète $(\\ldots)^2 = 1$ ?",
+    "choix": [
+     "$1$ ou $-1$",
+     "$1$ seulement",
+     "$0{,}5$",
+     "$2$"
+    ],
+    "bonne": 0,
+    "expl": "$1^2 = 1$ et $(-1)^2 = 1$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 3"
+   },
+   {
+    "q": "Combien vaut $0{,}04$ sous la forme d’une puissance ?",
+    "choix": [
+     "$0{,}2^2$",
+     "$0{,}02^2$",
+     "$0{,}4^2$",
+     "$0{,}1^4$"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}2 \\times 0{,}2 = 0{,}04$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 16"
+   },
+   {
+    "q": "Combien vaut $161\\,051$ sous la forme d’une puissance ?",
+    "choix": [
+     "$11^5$",
+     "$11^6$",
+     "$13^5$",
+     "$7^6$"
+    ],
+    "bonne": 0,
+    "expl": "$11^5 = 161\\,051$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 16"
+   },
+   {
+    "q": "Comment s’écrit $4 \\times (-2) \\times 5 \\times 4 \\times (-2) \\times 5 \\times (-2) \\times 5$ ?",
+    "choix": [
+     "$(-2)^7 \\times 5^3$",
+     "$(-2)^3 \\times 5^3$",
+     "$2^7 \\times 5^3$",
+     "$(-8)^3 \\times 5^3$ seulement"
+    ],
+    "bonne": 0,
+    "expl": "$4 \\times 4 = (-2)^4$ : sept facteurs $-2$ en tout.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 17"
+   },
+   {
+    "q": "Une population de bactéries triple chaque minute, à partir d’une bactérie. Combien y en a-t-il au bout d’un quart d’heure ?",
+    "choix": [
+     "$3^{15}$",
+     "$15^3$",
+     "$3 \\times 15$",
+     "$3^{4}$"
+    ],
+    "bonne": 0,
+    "expl": "$15$ minutes : on multiplie $15$ fois par $3$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 13"
+   },
+   {
+    "q": "Le nombre $418\\,763\\,201\\,523$ est-il une puissance de $2$ ?",
+    "choix": [
+     "Non, il est impair.",
+     "Oui.",
+     "Oui, c’est $2^{39}$.",
+     "On ne peut pas savoir."
+    ],
+    "bonne": 0,
+    "expl": "Les puissances de $2$ d’exposant au moins $1$ sont paires.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 15 (nombre modifié)"
+   },
+   {
+    "q": "Combien de mètres font $100\\,000$ dm ?",
+    "choix": [
+     "$10^4$ m",
+     "$10^5$ m",
+     "$10^6$ m",
+     "$10^3$ m"
+    ],
+    "bonne": 0,
+    "expl": "$100\\,000$ dm $= 10\\,000$ m $= 10^4$ m.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 2 ex. 7"
+   },
+   {
+    "q": "Combien vaut $10^9 \\times 10^{14}$ ?",
+    "choix": [
+     "$10^{23}$",
+     "$10^{126}$",
+     "$100^{23}$",
+     "$10^{5}$"
+    ],
+    "bonne": 0,
+    "expl": "$9 + 14 = 23$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 3 ex. 4"
+   },
+   {
+    "q": "Laquelle de ces expressions est égale à $10^8$ ?",
+    "choix": [
+     "$(10^4)^2$",
+     "$10^4 \\times 10^2$",
+     "$\\dfrac{10^4}{10^4}$",
+     "$10^4 + 10^4$"
+    ],
+    "bonne": 0,
+    "expl": "$10^4 \\times 10^4 = 10^8$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 3 ex. 8"
+   },
+   {
+    "q": "Combien vaut $\\dfrac{10^5 + 10^3 + 10^2}{10^2}$ ?",
+    "choix": [
+     "$1\\,011$",
+     "$10^8$",
+     "$10\\,110$",
+     "$101{,}1$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{101\\,100}{100} = 1\\,011$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 3 ex. 11 (nombres modifiés)"
+   },
+   {
+    "q": "Combien vaut $10^4 + 10^3 + 10^2 \\times 10^0$ ?",
+    "choix": [
+     "$11\\,100$",
+     "$10^9$",
+     "$10\\,100$",
+     "$11\\,001$"
+    ],
+    "bonne": 0,
+    "expl": "$10\\,000 + 1\\,000 + 100 = 11\\,100$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 3 ex. 11 (nombres modifiés)"
+   },
+   {
+    "q": "Combien vaut $(-2)^3 \\times 3^3$ ?",
+    "choix": [
+     "$-216$",
+     "$216$",
+     "$-36$",
+     "$-6^6$"
+    ],
+    "bonne": 0,
+    "expl": "$\\bigl((-2) \\times 3\\bigr)^3 = (-6)^3 = -216$.",
+    "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 17 (cours, partie 3.2)"
+   },
+   {
+    "q": "Sur un disque de $2$ To ($2 \\times 10^{12}$ octets), combien de vidéos de $5$ Go ($5 \\times 10^9$ octets) peut-on stocker ?",
+    "choix": [
+     "$400$",
+     "$4\\,000$",
+     "$40$",
+     "$10\\,000$"
+    ],
+    "bonne": 0,
+    "expl": "$2 \\times 10^{12} \\div (5 \\times 10^9) = 2\\,000 \\div 5 = 400$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 3 ex. 1 (nombres modifiés)"
+   },
+   {
+    "q": "Quelle est l’écriture décimale du nombre binaire $\\mathtt{1}\\mathtt{1}\\mathtt{0}\\mathtt{1}$ ?",
+    "choix": [
+     "$13$",
+     "$1\\,101$",
+     "$11$",
+     "$7$"
+    ],
+    "bonne": 0,
+    "expl": "$1 \\times 2^0 + 0 \\times 2^1 + 1 \\times 2^2 + 1 \\times 2^3 = 1 + 4 + 8 = 13$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 3 ex. 11 (nombre modifié)"
+   },
+   {
+    "q": "Combien de codes différents peut-on choisir pour un cadenas à quatre chiffres ?",
+    "choix": [
+     "$10^4$",
+     "$4^{10}$",
+     "$40$",
+     "$9^4$"
+    ],
+    "bonne": 0,
+    "expl": "$10$ choix pour chacun des $4$ chiffres.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 3 ex. 12"
+   },
+   {
+    "q": "$8 \\times 8 \\times 8 \\times 8 \\times 64$ s’écrit :",
+    "choix": [
+     "$2^{18}$",
+     "$8^5$",
+     "$2^{12}$",
+     "$64^5$"
+    ],
+    "bonne": 0,
+    "expl": "$8^4 \\times 8^2 = 8^6 = 2^{18}$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 3 ex. 13"
+   },
+   {
+    "q": "À quelle puissance faut-il élever $2^3$ pour obtenir $4^6$ ?",
+    "choix": [
+     "$4$",
+     "$2$",
+     "$3$",
+     "$8$"
+    ],
+    "bonne": 0,
+    "expl": "$4^6 = 2^{12}$ et $(2^3)^4 = 2^{12}$.",
+    "src": "Cahier Sésamath 3e (2021), A4 série 3 ex. 2 (nombres modifiés)"
+   }
+  ]
+ }
+}

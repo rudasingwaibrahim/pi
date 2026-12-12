@@ -1,0 +1,96 @@
+- q: Quel est l’opposé de 5/3 ?
+  choix:
+  - 3/5
+  - −5/3
+  - −3/5
+  - 5/3
+  bonne: 1
+  explication: 'L’opposé a le même écart à zéro et le signe contraire : 5/3 + (−5/3) = 0.'
+- q: Quel est l’inverse de −5/2 ?
+  choix:
+  - 5/2
+  - 2/5
+  - −5/2
+  - −2/5
+  bonne: 3
+  explication: 'On échange numérateur et dénominateur, le signe ne change pas : (−5/2) × (−2/5) = 1.'
+- q: Combien vaut 7/3 + 6/12 ?
+  choix:
+  - 13/15
+  - 13/12
+  - 17/6
+  - 7/6
+  bonne: 2
+  explication: 'On réduit au même dénominateur : 28/12 + 6/12 = 34/12 = 17/6.'
+- q: Quelle comparaison est juste ?
+  choix:
+  - −2/7 > 3/−8
+  - −2/7 < 3/−8
+  - −2/7 = 3/−8
+  - on ne peut pas comparer
+  bonne: 0
+  explication: −2/7 = −16/56 et 3/−8 = −21/56 ; or −16 > −21.
+- q: Combien valent les 2/3 de 18 ?
+  choix:
+  - '27'
+  - '12'
+  - '6'
+  - '16'
+  bonne: 1
+  explication: 'Prendre une fraction d’un nombre, c’est multiplier : 2/3 × 18 = 36/3 = 12.'
+- q: Quel est le signe de −35/33 × (−39)/(−80) ?
+  choix:
+  - positif
+  - nul
+  - négatif
+  - on ne peut pas savoir
+  bonne: 2
+  explication: 'Il y a trois signes moins (un nombre impair) : le produit est négatif.'
+- q: Combien vaut 5 ÷ 3/4 ?
+  choix:
+  - 15/4
+  - 20/3
+  - 3/20
+  - 4/15
+  bonne: 1
+  explication: 'Diviser par 3/4, c’est multiplier par son inverse 4/3 : 5 × 4/3 = 20/3.'
+- q: Combien vaut 1/2 − 3/4 × 16/9 ?
+  choix:
+  - −5/6
+  - −4/9
+  - 5/6
+  - −1/4
+  bonne: 0
+  explication: 'Le produit d’abord : 3/4 × 16/9 = 4/3, puis 1/2 − 4/3 = 3/6 − 8/6 = −5/6.'
+- q: Quelle est la forme irréductible de 45/60 ?
+  choix:
+  - 9/12
+  - 15/20
+  - 5/6
+  - 3/4
+  bonne: 3
+  explication: '45 = 3 × 15 et 60 = 4 × 15 : on simplifie par 15.'
+- q: Combien vaut 7 × 3/7 ?
+  choix:
+  - 21/49
+  - '3'
+  - '21'
+  - 10/7
+  bonne: 1
+  explication: 3/7 est le nombre qui, multiplié par 7, donne 3.
+- q: Quel nombre n’a pas d’inverse ?
+  choix:
+  - '1'
+  - −1
+  - '0'
+  - 0,5
+  bonne: 2
+  explication: 'Aucun nombre multiplié par 0 ne donne 1 : 0 n’a pas d’inverse.'
+- q: Un rectangle a pour longueur les 5/8 de la longueur et pour largeur le tiers de la largeur d’un autre rectangle. Quelle fraction de son aire représente-t-il ?
+  choix:
+  - 5/24
+  - 6/11
+  - 8/15
+  - 15/8
+  bonne: 0
+  explication: 'On multiplie les fractions : 5/8 × 1/3 = 5/24.'

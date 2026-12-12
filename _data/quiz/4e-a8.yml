@@ -1,0 +1,96 @@
+- q: Quelle est la solution de l’équation x + 42 = 78 ?
+  choix:
+  - '120'
+  - '36'
+  - −36
+  - 1,86
+  bonne: 1
+  explication: 'On soustrait 42 aux deux membres : x = 78 − 42 = 36.'
+- q: Quelle est la solution de l’équation 7x = 21 ?
+  choix:
+  - '3'
+  - '14'
+  - '147'
+  - '28'
+  bonne: 0
+  explication: 'On divise les deux membres par 7 : x = 21 ÷ 7 = 3.'
+- q: Le nombre 3 est-il solution de 5x − 2 = 4x + 1 ?
+  choix:
+  - Non, car 13 ≠ 12
+  - On ne peut pas savoir
+  - Non, car 5 ≠ 4
+  - Oui, les deux membres valent 13
+  bonne: 3
+  explication: '5 × 3 − 2 = 13 et 4 × 3 + 1 = 13 : l’égalité est vraie, 3 est solution.'
+- q: Quelle est la solution exacte de 3x + 8 = 9 ?
+  choix:
+  - 0,33
+  - 17/3
+  - 1/3
+  - '3'
+  bonne: 2
+  explication: 3x = 9 − 8 = 1, donc x = 1/3. 0,33 n’en est qu’une valeur arrondie.
+- q: Pour résoudre 3x + 2 = x + 6, on commence par…
+  choix:
+  - soustraire x aux deux membres
+  - diviser par 3
+  - ajouter 2
+  - multiplier par x
+  bonne: 0
+  explication: 'On rassemble les termes en x dans un même membre : 2x + 2 = 6, puis 2x = 4 et x = 2.'
+- q: Quelle est la solution de 5x − 2 = −7 ?
+  choix:
+  - '1'
+  - −1
+  - −9/5
+  - −5
+  bonne: 1
+  explication: '5x = −7 + 2 = −5, donc x = −1. Vérification : 5 × (−1) − 2 = −7.'
+- q: Kenji dit que 1,67 est la solution de 3x = 5. A-t-il raison ?
+  choix:
+  - Oui
+  - Oui, à 0,01 près c’est la solution exacte
+  - Non, la solution est 15
+  - Non, 3 × 1,67 = 5,01 ; la solution exacte est 5/3
+  bonne: 3
+  explication: 'Une valeur arrondie n’est pas la solution : 3 × 1,67 = 5,01 et non 5.'
+- q: Tano a 30 ans de plus que son fils, d’âge x. Dans 5 ans, il aura le double de l’âge de son fils. Quelle équation ?
+  choix:
+  - x + 30 = 2x
+  - x + 35 = 2(x + 5)
+  - x + 5 = 2x + 35
+  - 2x + 30 = 5
+  bonne: 1
+  explication: 'Dans 5 ans : le fils a x + 5 ans, Tano x + 35 ans. On trouve x = 25.'
+- q: Un sac contient 250 billes, avec 18 rouges de plus que de noires. Combien de billes noires ?
+  choix:
+  - '134'
+  - '125'
+  - '116'
+  - '232'
+  bonne: 2
+  explication: 'Avec x billes noires : 2x + 18 = 250, donc 2x = 232 et x = 116 (et 134 rouges).'
+- q: Trois tubes et 70 g équilibrent un tube et 250 g. Combien pèse un tube ?
+  choix:
+  - 90 g
+  - 60 g
+  - 180 g
+  - 80 g
+  bonne: 0
+  explication: '3x + 70 = x + 250 : 2x = 180, x = 90 g.'
+- q: L’équation 2(x + 3) − (2x − 7) = 12…
+  choix:
+  - a pour solution 0
+  - a une infinité de solutions
+  - a pour solution 12
+  - n’a aucune solution
+  bonne: 3
+  explication: 'Elle se réduit à 13 = 12, qui est toujours faux : aucun nombre n’est solution.'
+- q: Dernière étape pour résoudre un problème avec une équation ?
+  choix:
+  - Choisir l’inconnue
+  - Vérifier et conclure par une phrase
+  - Écrire l’équation
+  - Diviser par x
+  bonne: 1
+  explication: 'Les quatre étapes : choisir l’inconnue, mettre en équation, résoudre, vérifier et conclure.'

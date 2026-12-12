@@ -1,0 +1,737 @@
+{
+ "chapitre": 11,
+ "titre": "Grandeurs et mesures",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Volume d’une pyramide d’aire de base $8$ cm² et de hauteur $6{,}3$ cm (en cm³) ?",
+    "type": "saisie",
+    "rep": [
+     "16,8",
+     "16.8",
+     "16,8 cm³"
+    ],
+    "mode": "num",
+    "aff": "$16{,}8$",
+    "expl": "$\\dfrac{8\\times6{,}3}{3}=16{,}8$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 1 a"
+   },
+   {
+    "q": "Volume d’une pyramide d’aire de base $9$ cm² et de hauteur $5{,}4$ cm (en cm³) ?",
+    "type": "saisie",
+    "rep": [
+     "16,2",
+     "16.2"
+    ],
+    "mode": "num",
+    "aff": "$16{,}2$",
+    "expl": "$\\dfrac{9\\times5{,}4}{3}=16{,}2$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 1 b"
+   },
+   {
+    "q": "Volume d’une pyramide d’aire de base $12$ cm² et de hauteur $5{,}8$ cm (en cm³) ?",
+    "type": "saisie",
+    "rep": [
+     "23,2",
+     "23.2"
+    ],
+    "mode": "num",
+    "aff": "$23{,}2$",
+    "expl": "$\\dfrac{12\\times5{,}8}{3}=23{,}2$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 1 c"
+   },
+   {
+    "q": "Pyramide à base carrée de côté $5$ cm et de hauteur $9$ cm : volume (en cm³) ?",
+    "type": "saisie",
+    "rep": [
+     "75"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{25\\times9}{3}=75$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 5"
+   },
+   {
+    "q": "Pyramide de base rectangulaire $4$ cm sur $2{,}5$ cm, de hauteur $7{,}2$ cm : volume (en cm³) ?",
+    "type": "saisie",
+    "rep": [
+     "24"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{10\\times7{,}2}{3}=24$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 6 a"
+   },
+   {
+    "q": "Cône de rayon $3$ cm et de hauteur $13$ cm : volume exact, sous la forme $k\\pi$. Donne $k$.",
+    "type": "saisie",
+    "rep": [
+     "39"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{\\pi\\times9\\times13}{3}=39\\pi$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 8"
+   },
+   {
+    "q": "Cône de rayon $9$ cm et de hauteur $30$ cm : volume $=k\\pi$ cm³. Donne $k$.",
+    "type": "saisie",
+    "rep": [
+     "810"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{81\\times30}{3}=810$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 11 a"
+   },
+   {
+    "q": "Volume d’un cube d’arête $6$ cm (en cm³) ?",
+    "type": "saisie",
+    "rep": [
+     "216"
+    ],
+    "mode": "num",
+    "expl": "$6^3=216$.",
+    "src": "Programme 4e (Représentation de l’espace), automatisme ; Cahier Sésamath 3e (2021), C série 1 ex. 10 a"
+   },
+   {
+    "q": "Volume d’un pavé de $20$ cm sur $12$ cm sur $15$ cm (en cm³) ?",
+    "type": "saisie",
+    "rep": [
+     "3600",
+     "3 600"
+    ],
+    "mode": "num",
+    "aff": "$3\\,600$",
+    "expl": "$20\\times12\\times15=3\\,600$.",
+    "src": "Programme 4e (Représentation de l’espace), automatisme ; Cahier Sésamath 3e (2021), C série 1 ex. 11 a"
+   },
+   {
+    "q": "Volume d’un cylindre de rayon $7$ cm et de hauteur $15$ cm : $k\\pi$ cm³. Donne $k$.",
+    "type": "saisie",
+    "rep": [
+     "735"
+    ],
+    "mode": "num",
+    "expl": "$\\pi\\times7^2\\times15=735\\pi$.",
+    "src": "Programme 4e (Représentation de l’espace), automatisme ; Cahier Sésamath 3e (2021), C série 1 ex. 11 b"
+   },
+   {
+    "q": "Aire d’un disque de rayon $4$ cm : $k\\pi$ cm². Donne $k$.",
+    "type": "saisie",
+    "rep": [
+     "16"
+    ],
+    "mode": "num",
+    "expl": "$\\pi\\times4^2=16\\pi$.",
+    "src": "Programme 4e (Représentation de l’espace), automatisme ; Cours C §1.1"
+   },
+   {
+    "q": "Aire d’un triangle de base $6$ cm et de hauteur $5$ cm (en cm²) ?",
+    "type": "saisie",
+    "rep": [
+     "15"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{6\\times5}{2}=15$.",
+    "src": "Programme 4e (Représentation de l’espace), automatisme ; Cours C §1.1"
+   },
+   {
+    "q": "Convertis $34$ dm³ en litres.",
+    "type": "saisie",
+    "rep": [
+     "34",
+     "34 L"
+    ],
+    "mode": "num",
+    "expl": "$1$ dm³ $=1$ L.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. 9 a"
+   },
+   {
+    "q": "Convertis $8$ m³ en litres.",
+    "type": "saisie",
+    "rep": [
+     "8000",
+     "8 000",
+     "8 000 L"
+    ],
+    "mode": "num",
+    "aff": "$8\\,000$",
+    "expl": "$1$ m³ $=1\\,000$ L.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. 9 b"
+   },
+   {
+    "q": "Convertis $232{,}4$ L en m³.",
+    "type": "saisie",
+    "rep": [
+     "0,2324",
+     "0.2324"
+    ],
+    "mode": "num",
+    "aff": "$0{,}232\\,4$",
+    "expl": "$232{,}4\\div1\\,000=0{,}232\\,4$.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. 9 d"
+   },
+   {
+    "q": "Convertis $36$ m/s en km/h.",
+    "type": "saisie",
+    "rep": [
+     "129,6",
+     "129.6"
+    ],
+    "mode": "num",
+    "aff": "$129{,}6$",
+    "expl": "$36\\times3{,}6=129{,}6$.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. 7 a"
+   },
+   {
+    "q": "Convertis $126$ km/h en m/s.",
+    "type": "saisie",
+    "rep": [
+     "35"
+    ],
+    "mode": "num",
+    "expl": "$126\\,000$ m en $3\\,600$ s : $35$ m/s.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. corrigé, nombres modifiés"
+   },
+   {
+    "q": "Convertis $360$ km/h en m/s.",
+    "type": "saisie",
+    "rep": [
+     "100"
+    ],
+    "mode": "num",
+    "expl": "$360\\,000\\div3\\,600=100$.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. 8"
+   },
+   {
+    "q": "Un robinet débite $1{,}5$ L/min. Combien de litres par jour ?",
+    "type": "saisie",
+    "rep": [
+     "2160",
+     "2 160"
+    ],
+    "mode": "num",
+    "aff": "$2\\,160$",
+    "expl": "$1{,}5\\times60\\times24=2\\,160$.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. 13"
+   },
+   {
+    "q": "Convertis $1$ L/s en m³/h.",
+    "type": "saisie",
+    "rep": [
+     "3,6",
+     "3.6"
+    ],
+    "mode": "num",
+    "aff": "$3{,}6$",
+    "expl": "$3\\,600$ L par heure, soit $3{,}6$ m³.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. 12 c"
+   },
+   {
+    "q": "Le volume d’une pyramide est…",
+    "type": "choix",
+    "choix": [
+     "le tiers de celui du prisme de même base et même hauteur",
+     "la moitié de celui du prisme de même base et même hauteur"
+    ],
+    "bonne": 0,
+    "expl": "$\\mathcal V=\\dfrac{\\text{aire de la base}\\times\\text{hauteur}}{3}$.",
+    "src": "Cours C §2.1"
+   },
+   {
+    "q": "$56$ m/s est-elle supérieure à $202$ km/h ?",
+    "type": "choix",
+    "choix": [
+     "oui",
+     "non"
+    ],
+    "bonne": 1,
+    "expl": "$56\\times3{,}6=201{,}6<202$.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. 5"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Pyramide de hauteur $2{,}5$ cm, base losange de diagonales $4$ cm et $4{,}2$ cm : volume ?",
+    "choix": [
+     "$7$ cm³",
+     "$21$ cm³",
+     "$14$ cm³",
+     "$42$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "Base $8{,}4$ cm² ; $\\dfrac{8{,}4\\times2{,}5}{3}=7$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. corrigé"
+   },
+   {
+    "q": "Base $56$ mm², hauteur $9$ cm : volume de la pyramide ?",
+    "choix": [
+     "$1\\,680$ mm³",
+     "$168$ mm³",
+     "$5\\,040$ mm³",
+     "$504$ mm³"
+    ],
+    "bonne": 0,
+    "expl": "$9$ cm $=90$ mm ; $\\dfrac{56\\times90}{3}=1\\,680$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 2"
+   },
+   {
+    "q": "Pour une base fixée, le volume d’une pyramide est…",
+    "choix": [
+     "proportionnel à la hauteur",
+     "proportionnel au carré de la hauteur",
+     "indépendant de la hauteur",
+     "égal à la hauteur"
+    ],
+    "bonne": 0,
+    "expl": "$\\mathcal V=\\dfrac{\\text{base}}{3}\\times h$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 2 b"
+   },
+   {
+    "q": "Pyramide de base carrée de côté $2{,}4$ cm et de hauteur $5$ cm : volume ?",
+    "choix": [
+     "$9{,}6$ cm³",
+     "$4$ cm³",
+     "$28{,}8$ cm³",
+     "$12$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{5{,}76\\times5}{3}=9{,}6$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 3 a"
+   },
+   {
+    "q": "Cône de diamètre $6{,}6$ cm et de hauteur $9{,}1$ cm : volume exact ?",
+    "choix": [
+     "$33{,}033\\pi$ cm³",
+     "$132{,}132\\pi$ cm³",
+     "$99{,}099\\pi$ cm³",
+     "$20{,}02\\pi$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "$r=3{,}3$ ; $\\dfrac{10{,}89\\times9{,}1}{3}\\pi$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 4 b"
+   },
+   {
+    "q": "Dans la formule du volume d’un cône, la génératrice…",
+    "choix": [
+     "ne sert pas",
+     "remplace la hauteur",
+     "remplace le rayon",
+     "est multipliée par $\\pi$"
+    ],
+    "bonne": 0,
+    "expl": "On utilise le rayon de la base et la hauteur.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 4 c"
+   },
+   {
+    "q": "Formule de tableur pour le volume d’une pyramide à base carrée (côté en A2, hauteur en B2) ?",
+    "choix": [
+     "=A2*A2*B2/3",
+     "=A2*B2/3",
+     "=A2*A2*B2",
+     "=(A2+B2)/3"
+    ],
+    "bonne": 0,
+    "expl": "Aire de la base $=$ côté $\\times$ côté.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 5"
+   },
+   {
+    "q": "Cône de diamètre $20$ mm et de hauteur $6$ cm : volume ?",
+    "choix": [
+     "$2\\pi$ cm³",
+     "$20\\pi$ cm³",
+     "$6\\pi$ cm³",
+     "$200\\pi$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "$r=1$ cm : $\\dfrac{\\pi\\times1\\times6}{3}=2\\pi$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 6 c"
+   },
+   {
+    "q": "Cylindre de rayon $20$ cm et de hauteur $30$ cm : volume ?",
+    "choix": [
+     "$12\\pi$ dm³",
+     "$4\\pi$ dm³",
+     "$1{,}2\\pi$ dm³",
+     "$120\\pi$ dm³"
+    ],
+    "bonne": 0,
+    "expl": "$\\pi\\times2^2\\times3=12\\pi$ dm³.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 2"
+   },
+   {
+    "q": "$1$ mL vaut…",
+    "choix": [
+     "$1$ cm³",
+     "$1$ dm³",
+     "$10$ cm³",
+     "$0{,}1$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "$1$ L $=1$ dm³ $=1\\,000$ cm³, donc $1$ mL $=1$ cm³.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. 9 c"
+   },
+   {
+    "q": "$56{,}78$ cm³ en dL ?",
+    "choix": [
+     "$0{,}567\\,8$",
+     "$5{,}678$",
+     "$567{,}8$",
+     "$0{,}056\\,78$"
+    ],
+    "bonne": 0,
+    "expl": "$56{,}78$ mL $=0{,}567\\,8$ dL.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. 9 e"
+   },
+   {
+    "q": "$50$ km/h, arrondi au dixième, en m/s ?",
+    "choix": [
+     "$13{,}9$",
+     "$180$",
+     "$0{,}8$",
+     "$50$"
+    ],
+    "bonne": 0,
+    "expl": "$50\\,000\\div3\\,600\\approx13{,}9$.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. 6"
+   },
+   {
+    "q": "Vitesse la plus raisonnable pour un vélo ?",
+    "choix": [
+     "$30$ km/h",
+     "$4$ km/h",
+     "$1\\,000$ km/h",
+     "$100$ km/h"
+    ],
+    "bonne": 0,
+    "expl": "Un marcheur va à $4$ km/h, une voiture à $100$ km/h.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. 4"
+   },
+   {
+    "q": "Quelle unité convient le mieux au débit d’une rivière ?",
+    "choix": [
+     "m³/s",
+     "L/h",
+     "mL/min",
+     "cL/s"
+    ],
+    "bonne": 0,
+    "expl": "Une rivière débite des mètres cubes chaque seconde.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. 10 c"
+   },
+   {
+    "q": "$45$ m³/s en L/min ?",
+    "choix": [
+     "$2\\,700\\,000$",
+     "$45\\,000$",
+     "$2\\,700$",
+     "$750$"
+    ],
+    "bonne": 0,
+    "expl": "$45\\,000$ L/s $\\times60$.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. 11 a"
+   },
+   {
+    "q": "Une vitesse et un débit sont des…",
+    "choix": [
+     "grandeurs quotients",
+     "longueurs",
+     "volumes",
+     "pourcentages"
+    ],
+    "bonne": 0,
+    "expl": "Une quantité divisée par une durée.",
+    "src": "Programme 4e (Proportionnalité) ; Cours C §3.1"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Volume d’une pyramide",
+    "texte": "Le volume d’une pyramide est égal à l’aire de la {{base}} multipliée par la {{hauteur}}, divisé par {{3}}.",
+    "expl": "$\\mathcal V=\\dfrac{\\text{aire de la base}\\times\\text{hauteur}}{3}$.",
+    "src": "Cours C §2.1"
+   },
+   {
+    "titre": "Volume d’un cône",
+    "texte": "Pour un cône de rayon $r$ et de hauteur $h$ : $\\mathcal V=\\dfrac{\\pi\\times r^2\\times h}{3}$. Pour $r=3$ et $h=13$, $\\mathcal V=$ {{39}} $\\pi$.",
+    "expl": "$\\dfrac{9\\times13}{3}=39$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 8"
+   },
+   {
+    "titre": "Prisme et cylindre",
+    "texte": "Le volume d’un prisme droit ou d’un cylindre est l’aire de la base multipliée par la {{hauteur}}. Un cylindre de rayon $7$ et de hauteur $15$ a pour volume {{735}} $\\pi$.",
+    "expl": "$\\pi\\times49\\times15=735\\pi$.",
+    "src": "Programme 4e (automatisme) ; Cahier Sésamath 3e (2021), C série 1 ex. 11"
+   },
+   {
+    "titre": "Unités de volume",
+    "texte": "$1$ dm³ $=$ {{1}} L ; $1$ m³ $=$ {{1000|1 000}} L ; $1$ cm³ $=$ {{1}} mL.",
+    "expl": "Le litre est le décimètre cube.",
+    "src": "Cours C §1.1 (Cahier Sésamath 4e, C série 2 ex. 9)"
+   },
+   {
+    "titre": "Convertir une vitesse",
+    "texte": "$80$ km/h, c’est {{80000|80 000}} m parcourus en {{3600|3 600}} s, soit environ $22{,}2$ m/s.",
+    "expl": "$80\\,000\\div3\\,600\\approx22{,}2$.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. corrigé"
+   },
+   {
+    "titre": "Convertir un débit",
+    "texte": "$45$ m³/s, c’est {{45000|45 000}} L en $1$ s, donc $45\\,000\\times60=$ {{2700000|2 700 000}} L en $1$ min.",
+    "expl": "On convertit le volume, puis la durée.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. 11 a"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Verre conique (diamètre $7$, hauteur $15$) plein, verre cylindrique (diamètre $5$, hauteur $10$) vide. Peut-on transvaser ?",
+    "choix": [
+     "oui : $61{,}25\\pi<62{,}5\\pi$",
+     "non : $61{,}25\\pi>62{,}5\\pi$",
+     "oui : les hauteurs suffisent",
+     "non : le cône est plus haut"
+    ],
+    "bonne": 0,
+    "expl": "Cône $\\dfrac{12{,}25\\times15}{3}\\pi=61{,}25\\pi$ ; cylindre $6{,}25\\times10\\pi=62{,}5\\pi$ (cm³).",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 9"
+   },
+   {
+    "q": "Pavé de $8$ cm sur $4{,}5$ cm sur $6$ cm ; pyramide de sommet B et de base la face du bas, de hauteur $6$ cm. Volume de la pyramide ?",
+    "choix": [
+     "$72$ cm³",
+     "$216$ cm³",
+     "$108$ cm³",
+     "$36$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{36\\times6}{3}=72$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 10 b"
+   },
+   {
+    "q": "Dans un pavé ABCDEFGH (B au-dessus de F), le triangle BGH est rectangle en…",
+    "choix": [
+     "G",
+     "B",
+     "H",
+     "il n’est pas rectangle"
+    ],
+    "bonne": 0,
+    "expl": "(GH) est perpendiculaire à la face BCGF, donc à (BG).",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 10 a"
+   },
+   {
+    "q": "Volume exact d’une cloche conique de hauteur $30$ cm et de diamètre $18$ cm ?",
+    "choix": [
+     "$810\\pi$ cm³",
+     "$3\\,240\\pi$ cm³",
+     "$2\\,430\\pi$ cm³",
+     "$270\\pi$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "$r=9$ : $\\dfrac{81\\times30}{3}\\pi$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 11 a"
+   },
+   {
+    "q": "Silo : cylindre ($r=4{,}5$ m, $h=10$ m) surmonté d’un cône ($h=2{,}5$ m). Volume arrondi ?",
+    "choix": [
+     "$689$ m³",
+     "$636$ m³",
+     "$742$ m³",
+     "$219$ m³"
+    ],
+    "bonne": 0,
+    "expl": "$202{,}5\\pi+16{,}875\\pi=219{,}375\\pi\\approx689$.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 4"
+   },
+   {
+    "q": "Cabane prisme : face avant trapèze de hauteurs $2$ m et $3$ m, largeur $5$ m ; longueur $6$ m. Volume ?",
+    "choix": [
+     "$75$ m³",
+     "$90$ m³",
+     "$60$ m³",
+     "$37{,}5$ m³"
+    ],
+    "bonne": 0,
+    "expl": "Face avant : rectangle $5\\times2=10$ et triangle $\\dfrac{5\\times1}{2}=2{,}5$, soit $12{,}5$ m² ; $12{,}5\\times6=75$.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 13"
+   },
+   {
+    "q": "Classe dans l’ordre décroissant : pyramide ($5$ dm, $5$ dm, $h=4$ dm), cylindre ($r=2$ dm, $h=3$ dm), pavé ($1{,}5\\times3{,}2\\times4{,}5$ dm).",
+    "choix": [
+     "cylindre, pyramide, pavé",
+     "pyramide, cylindre, pavé",
+     "pavé, cylindre, pyramide",
+     "cylindre, pavé, pyramide"
+    ],
+    "bonne": 0,
+    "expl": "$12\\pi\\approx37{,}7$ ; $\\dfrac{100}{3}\\approx33{,}3$ ; $21{,}6$ (dm³).",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 2"
+   },
+   {
+    "q": "Cône de diamètre $8{,}4$ cm, hauteur $5{,}6$ cm, génératrice $7$ cm. Volume ?",
+    "choix": [
+     "$32{,}928\\pi$ cm³",
+     "$41{,}16\\pi$ cm³",
+     "$131{,}712\\pi$ cm³",
+     "$98{,}784\\pi$ cm³"
+    ],
+    "bonne": 0,
+    "expl": "$r=4{,}2$ et $h=5{,}6$ : $\\dfrac{17{,}64\\times5{,}6}{3}\\pi$.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 4 c"
+   },
+   {
+    "q": "$7\\,302$ L en m³ ?",
+    "choix": [
+     "$7{,}302$",
+     "$73{,}02$",
+     "$730{,}2$",
+     "$0{,}073\\,02$"
+    ],
+    "bonne": 0,
+    "expl": "$7\\,302\\div1\\,000$.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. 9 f"
+   },
+   {
+    "q": "$2$ cm/s en km/h ?",
+    "choix": [
+     "$0{,}072$",
+     "$7{,}2$",
+     "$72$",
+     "$0{,}72$"
+    ],
+    "bonne": 0,
+    "expl": "$7\\,200$ cm en $1$ h, soit $0{,}072$ km.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. 7 d"
+   },
+   {
+    "q": "$159{,}6$ m/s en km/h ?",
+    "choix": [
+     "$574{,}56$",
+     "$44{,}33$",
+     "$9\\,576$",
+     "$159{,}6$"
+    ],
+    "bonne": 0,
+    "expl": "$159{,}6\\times3{,}6$.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. 7 c"
+   },
+   {
+    "q": "Parmi $360$ km/h ; $100$ m/s ; $6$ km/min ; $136$ m/s, l’intruse est…",
+    "choix": [
+     "$136$ m/s",
+     "$360$ km/h",
+     "$100$ m/s",
+     "$6$ km/min"
+    ],
+    "bonne": 0,
+    "expl": "Les trois autres valent $100$ m/s.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. 8"
+   },
+   {
+    "q": "$32{,}4$ km/min en m/s ?",
+    "choix": [
+     "$540$",
+     "$9$",
+     "$1\\,944$",
+     "$0{,}54$"
+    ],
+    "bonne": 0,
+    "expl": "$32\\,400$ m en $60$ s.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. 8"
+   },
+   {
+    "q": "$67$ m³/h en L/s (au centième) ?",
+    "choix": [
+     "$18{,}61$",
+     "$1{,}12$",
+     "$241\\,200$",
+     "$0{,}02$"
+    ],
+    "bonne": 0,
+    "expl": "$67\\,000\\div3\\,600\\approx18{,}61$.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. 12 d"
+   },
+   {
+    "q": "$693{,}4$ L/s en m³/h ?",
+    "choix": [
+     "$2\\,496{,}24$",
+     "$0{,}193$",
+     "$41{,}604$",
+     "$2\\,496\\,240$"
+    ],
+    "bonne": 0,
+    "expl": "$693{,}4\\times3\\,600=2\\,496\\,240$ L $=2\\,496{,}24$ m³.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. 12 f"
+   },
+   {
+    "q": "Robinet de $1{,}5$ L/min : volume perdu en un an ($365$ jours) ?",
+    "choix": [
+     "$788{,}4$ m³",
+     "$2\\,160$ m³",
+     "$78{,}84$ m³",
+     "$547{,}5$ m³"
+    ],
+    "bonne": 0,
+    "expl": "$2{,}16$ m³ par jour $\\times365$.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. 13"
+   },
+   {
+    "q": "Fleuve de $835{,}3$ m³/s : débit en L/min ?",
+    "choix": [
+     "$50\\,118\\,000$",
+     "$835\\,300$",
+     "$13\\,921{,}67$",
+     "$5\\,011\\,800$"
+    ],
+    "bonne": 0,
+    "expl": "$835\\,300$ L/s $\\times60$.",
+    "src": "Cahier Sésamath 4e (2021), C série 2 ex. 11 b"
+   },
+   {
+    "q": "Pots de glace : pavé $20\\times12\\times15$ et cylindre de diamètre $14$, hauteur $15$. Lequel contient le plus ?",
+    "choix": [
+     "le pavé ($3\\,600$ cm³ contre $\\approx2\\,309$ cm³)",
+     "le cylindre",
+     "ils sont égaux",
+     "on ne peut pas savoir"
+    ],
+    "bonne": 0,
+    "expl": "$735\\pi\\approx2\\,309$ cm³.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 11"
+   },
+   {
+    "q": "Pyramide et cube : cube d’arête $6$ cm, pyramide de base une face et de hauteur $3$ cm. Quelle fraction du cube ?",
+    "choix": [
+     "$\\dfrac{1}{6}$",
+     "$\\dfrac{1}{3}$",
+     "$\\dfrac{1}{2}$",
+     "$\\dfrac{1}{9}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{36}{216}=\\dfrac{1}{6}$.",
+    "src": "Cahier Sésamath 3e (2021), C série 1 ex. 10"
+   },
+   {
+    "q": "Si on double la hauteur d’un cône sans changer sa base, son volume…",
+    "choix": [
+     "est multiplié par $2$",
+     "est multiplié par $4$",
+     "est multiplié par $8$",
+     "ne change pas"
+    ],
+    "bonne": 0,
+    "expl": "Le volume est proportionnel à la hauteur.",
+    "src": "Cahier Sésamath 4e (2021), C série 1 ex. 2 b"
+   }
+  ]
+ }
+}

@@ -1,0 +1,96 @@
+- q: Combien font 20 % de 120 ?
+  choix:
+  - '24'
+  - '100'
+  - '6'
+  - '140'
+  bonne: 0
+  explication: '10 % de 120, c’est 12 ; 20 %, c’est le double : 24.'
+- q: Combien font 25 % de 48 ?
+  choix:
+  - '23'
+  - '12'
+  - '24'
+  - 4,8
+  bonne: 1
+  explication: '25 %, c’est le quart : 48 ÷ 4 = 12.'
+- q: Cinq jonquilles coûtent 4,50 €. Combien coûtent sept jonquilles ?
+  choix:
+  - 6,50 €
+  - 6 €
+  - 6,30 €
+  - 3,21 €
+  bonne: 2
+  explication: '7 × 4,50 ÷ 5 = 6,30 € : c’est une quatrième proportionnelle.'
+- q: Pour augmenter un prix de 20 %, on le multiplie par…
+  choix:
+  - 0,2
+  - '20'
+  - 0,8
+  - 1,2
+  bonne: 3
+  explication: 'Coefficient multiplicateur : 1 + 20/100 = 1,2.'
+- q: Pour diminuer un prix de 15 %, on le multiplie par…
+  choix:
+  - 0,85
+  - 1,15
+  - 0,15
+  - −15
+  bonne: 0
+  explication: 'Coefficient multiplicateur : 1 − 15/100 = 0,85.'
+- q: Une paire de chaussures à 120 € est soldée à 35 %. Nouveau prix ?
+  choix:
+  - 85 €
+  - 78 €
+  - 42 €
+  - 155 €
+  bonne: 1
+  explication: 120 × 0,65 = 78 €.
+- q: Un pantalon à 58 € a une remise de 20 % puis une de 30 %. Prix final ?
+  choix:
+  - 29 €
+  - 34,80 €
+  - 32,48 €
+  - 40,60 €
+  bonne: 2
+  explication: '58 × 0,8 × 0,7 = 32,48 € : les remises ne s’additionnent pas.'
+- q: Les ours et les loups sont dans un ratio 1:12. Il y a 540 loups. Combien d’ours ?
+  choix:
+  - '552'
+  - 6 480
+  - '528'
+  - '45'
+  bonne: 3
+  explication: 'Il y a 12 fois moins d’ours : 540 ÷ 12 = 45.'
+- q: On partage 15 000 € dans le ratio 2:3. Combien vaut la plus petite part ?
+  choix:
+  - 6 000 €
+  - 7 500 €
+  - 5 000 €
+  - 3 000 €
+  bonne: 0
+  explication: '2 + 3 = 5 parts de 3 000 € : 2 × 3 000 = 6 000 €.'
+- q: 132 voix sur 480 exprimées, cela représente…
+  choix:
+  - 13,2 %
+  - 27,5 %
+  - 36,4 %
+  - 48 %
+  bonne: 1
+  explication: 132 ÷ 480 × 100 = 27,5 %.
+- q: Trois cinquièmes, c’est…
+  choix:
+  - 35 %
+  - 53 %
+  - 60 %
+  - 0,6 %
+  bonne: 2
+  explication: 3/5 = 60/100 = 60 %.
+- q: Une consommation de 4,9 L pour 100 km est…
+  choix:
+  - une longueur
+  - un pourcentage
+  - un volume
+  - une grandeur quotient
+  bonne: 3
+  explication: 'C’est un volume divisé par une distance : une grandeur quotient, qui sert de coefficient de proportionnalité.'

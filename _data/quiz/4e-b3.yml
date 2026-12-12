@@ -1,0 +1,96 @@
+- q: 'Programme : ajouter 5, multiplier par 3, soustraire 6. Résultat pour 2 ?'
+  choix:
+  - '21'
+  - '9'
+  - '15'
+  - '13'
+  bonne: 2
+  explication: 2 + 5 = 7 ; 7 × 3 = 21 ; 21 − 6 = 15.
+- q: 'Même programme : quel nombre faut-il choisir pour obtenir 18 ?'
+  choix:
+  - '3'
+  - '8'
+  - '24'
+  - '6'
+  bonne: 0
+  explication: 'On remonte : 18 + 6 = 24 ; 24 ÷ 3 = 8 ; 8 − 5 = 3.'
+- q: 'Même programme appliqué à un nombre x : on obtient…'
+  choix:
+  - 3x + 15
+  - 3x + 9
+  - x + 2
+  - 3x − 1
+  bonne: 1
+  explication: (x + 5) × 3 − 6 = 3x + 15 − 6 = 3x + 9.
+- q: 'Programme : ajouter −5, puis élever au carré. Résultat pour −3 ?'
+  choix:
+  - −64
+  - '4'
+  - −4
+  - '64'
+  bonne: 3
+  explication: −3 − 5 = −8 ; (−8)² = 64.
+- q: 'Remise de 15 % : quel est le prix soldé P d’un article à p € ?'
+  choix:
+  - P = 0,85 × p
+  - P = p − 15
+  - P = 0,15 × p
+  - P = 1,15 × p
+  bonne: 0
+  explication: 'On enlève 15 % du prix : il reste 85 %, soit 0,85 × p.'
+- q: 'Remise de 15 % : prix soldé d’un article à 28 € ?'
+  choix:
+  - 13 €
+  - 23,80 €
+  - 4,20 €
+  - 25 €
+  bonne: 1
+  explication: 28 × 0,85 = 23,80 €.
+- q: R = 3,06 × v². Combien vaut R pour v = 30 ?
+  choix:
+  - 91,8
+  - 275,4
+  - 2 754
+  - '900'
+  bonne: 2
+  explication: 30² = 900 ; 3,06 × 900 = 2 754.
+- q: Aire = 3x + 48. Que vaut l’aire pour x = 7 ?
+  choix:
+  - '55'
+  - '76'
+  - '58'
+  - '69'
+  bonne: 3
+  explication: 3 × 7 + 48 = 21 + 48 = 69.
+- q: On associe à x le nombre 2x − 1. Quel nombre obtient-on pour x = −2 ?
+  choix:
+  - −5
+  - −3
+  - '3'
+  - '5'
+  bonne: 0
+  explication: 2 × (−2) − 1 = −4 − 1 = −5.
+- q: Une situation de proportionnalité est représentée par des points…
+  choix:
+  - sur une courbe
+  - alignés avec l’origine du repère
+  - alignés, n’importe où
+  - sur une droite horizontale
+  bonne: 1
+  explication: Les points doivent être alignés ET la droite doit passer par l’origine.
+- q: Les pommes coûtent 2 € le kilogramme. Quelle masse peut-on acheter avec 8 € ?
+  choix:
+  - 16 kg
+  - 6 kg
+  - 4 kg
+  - 10 kg
+  bonne: 2
+  explication: 8 ÷ 2 = 4 kg.
+- q: 'Tarifs pour 300 élèves : A = 19 €, B = 0,10 € par élève, C = 8 € + 0,05 € par élève. Le moins cher ?'
+  choix:
+  - B
+  - C
+  - B et C
+  - A
+  bonne: 3
+  explication: 'A : 19 € ; B : 30 € ; C : 8 + 15 = 23 €. Le tarif A est le moins cher.'

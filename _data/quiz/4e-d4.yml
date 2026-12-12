@@ -1,0 +1,96 @@
+- q: Une médiane d’un triangle passe par un sommet et par…
+  choix:
+  - le milieu du côté opposé
+  - le pied de la hauteur
+  - le centre du cercle circonscrit
+  - le milieu d’un côté adjacent
+  bonne: 0
+  explication: C’est la définition d’une médiane.
+- q: 'La droite perpendiculaire à un côté en son milieu est :'
+  choix:
+  - une hauteur
+  - une médiane
+  - une médiatrice
+  - une bissectrice
+  bonne: 2
+  explication: C’est la médiatrice du côté ; elle ne passe pas forcément par un sommet.
+- q: 'Dans un triangle isocèle en A, la hauteur issue de A est aussi :'
+  choix:
+  - parallèle à la base
+  - la médiane issue de A
+  - la médiatrice de [AB]
+  - le côté [AB]
+  bonne: 1
+  explication: 'C’est l’axe de symétrie : hauteur, médiane, bissectrice issues de A et médiatrice de la base.'
+- q: 'Dans le triangle ABC, I et J sont les milieux de [AB] et [AC]. Alors :'
+  choix:
+  - (IJ) est perpendiculaire à (BC)
+  - IJ = 2 × BC
+  - (IJ) est parallèle à (BC)
+  - (IJ) passe par B
+  bonne: 2
+  explication: Théorème 1 de la droite des milieux.
+- q: 'I et J sont les milieux de [AB] et [AC], et BC = 9 cm. Alors IJ vaut :'
+  choix:
+  - 4,5 cm
+  - 18 cm
+  - 9 cm
+  - 3 cm
+  bonne: 0
+  explication: 'Théorème 2 : IJ = BC ÷ 2.'
+- q: 'Une droite passe par le milieu de [AB] et est parallèle à (BC). Elle coupe [AC] :'
+  choix:
+  - en A
+  - en un point quelconque
+  - au tiers de [AC]
+  - en son milieu
+  bonne: 3
+  explication: Théorème 3 de la droite des milieux.
+- q: M est sur [AB] avec AM = 3 cm et AB = 6 cm ; N est sur [AC] avec AN = 2 cm et AC = 5 cm. Peut-on utiliser le théorème de la droite des milieux pour (MN) et (BC) ?
+  choix:
+  - Oui, (MN) est parallèle à (BC)
+  - Non, car N n’est pas le milieu de [AC]
+  - Oui, MN = BC ÷ 2
+  - Non, car M n’est pas le milieu de [AB]
+  bonne: 1
+  explication: 'M est bien le milieu de [AB], mais 2 n’est pas la moitié de 5 : N n’est pas un milieu.'
+- q: 'Dans le triangle EFD, G est le milieu de [EF] et (GI) est parallèle à (FD) avec I sur [ED]. Si ED = 11 cm, EI vaut :'
+  choix:
+  - 11 cm
+  - 22 cm
+  - 5,5 cm
+  - 3,67 cm
+  bonne: 2
+  explication: 'D’après le théorème 3, I est le milieu de [ED] : EI = 11 ÷ 2 = 5,5 cm.'
+- q: 'Une médiane partage un triangle en deux triangles :'
+  choix:
+  - de même aire
+  - isocèles
+  - rectangles
+  - de même périmètre
+  bonne: 0
+  explication: Les deux triangles ont la même hauteur et des bases de même longueur.
+- q: 'Un triangle a une aire de 7,3 cm². Une médiane le partage en deux triangles d’aire :'
+  choix:
+  - 7,3 cm²
+  - 14,6 cm²
+  - 2,43 cm²
+  - 3,65 cm²
+  bonne: 3
+  explication: 7,3 ÷ 2 = 3,65.
+- q: 'M, N, P sont les milieux des côtés d’un triangle de périmètre 18 cm. Le périmètre de MNP est :'
+  choix:
+  - 36 cm
+  - 9 cm
+  - 6 cm
+  - 18 cm
+  bonne: 1
+  explication: Chaque côté de MNP est la moitié d’un côté du grand triangle.
+- q: 'Les trois médianes d’un triangle :'
+  choix:
+  - sont parallèles
+  - sont perpendiculaires aux côtés
+  - se coupent en un même point
+  - passent par les milieux des médiatrices
+  bonne: 2
+  explication: Elles sont concourantes.

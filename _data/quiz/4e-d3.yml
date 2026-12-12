@@ -1,0 +1,96 @@
+- q: 'Un triangle rectangle a une hypoténuse de 10 cm et un côté de l’angle droit de 6 cm. L’autre côté mesure :'
+  choix:
+  - 8 cm
+  - 4 cm
+  - 16 cm
+  - √136 cm
+  bonne: 0
+  explication: 10² − 6² = 100 − 36 = 64 et √64 = 8.
+- q: 'Un triangle rectangle a des côtés de l’angle droit de 9 cm et 12 cm. Son hypoténuse mesure :'
+  choix:
+  - 21 cm
+  - 3 cm
+  - 15 cm
+  - 225 cm
+  bonne: 2
+  explication: 81 + 144 = 225 et √225 = 15.
+- q: 'Un triangle rectangle a des côtés de l’angle droit de 7 cm et 4 cm. Son hypoténuse, arrondie au dixième, mesure :'
+  choix:
+  - 11 cm
+  - 8,1 cm
+  - 5,7 cm
+  - 65 cm
+  bonne: 1
+  explication: 49 + 16 = 65 et √65 ≈ 8,1 (racine carrée à la calculatrice).
+- q: 'Dans le triangle ABC rectangle en A, l’hypoténuse est :'
+  choix:
+  - '[AB]'
+  - '[AC]'
+  - '[BC]'
+  - la hauteur issue de A
+  bonne: 2
+  explication: L’hypoténuse est le côté opposé à l’angle droit, ici [BC].
+- q: ABC est rectangle en A. Quelle égalité est vraie ?
+  choix:
+  - AB² = AC² + BC²
+  - BC² = AB² + AC²
+  - AC² = AB² + BC²
+  - BC = AB + AC
+  bonne: 1
+  explication: Le carré de l’hypoténuse [BC] est égal à la somme des carrés des deux autres côtés.
+- q: 'Un triangle rectangle a des côtés de l’angle droit de 15 cm et 20 cm. Son hypoténuse mesure :'
+  choix:
+  - 35 cm
+  - 300 cm
+  - 625 cm
+  - 25 cm
+  bonne: 3
+  explication: 15² + 20² = 225 + 400 = 625 et √625 = 25.
+- q: 'Un triangle rectangle a une hypoténuse de 13 cm et un côté de 5 cm. L’autre côté mesure :'
+  choix:
+  - 8 cm
+  - 18 cm
+  - 12 cm
+  - √194 cm
+  bonne: 2
+  explication: 13² − 5² = 169 − 25 = 144 et √144 = 12.
+- q: Un triangle a des côtés de 5 cm, 7 cm et 9 cm. Que peut-on conclure ?
+  choix:
+  - Il n’est pas rectangle
+  - Il est rectangle
+  - On ne peut rien dire
+  - Il est isocèle
+  bonne: 0
+  explication: '9² = 81 et 5² + 7² = 74 : l’égalité est fausse, donc, par la contraposée, il n’est pas rectangle.'
+- q: 'Pour démontrer qu’un triangle EST rectangle à partir de ses longueurs, on utilise :'
+  choix:
+  - le théorème de Pythagore
+  - la contraposée du théorème de Pythagore
+  - la somme des angles
+  - la réciproque du théorème de Pythagore
+  bonne: 3
+  explication: Si l’égalité est vraie, la réciproque permet de conclure que le triangle est rectangle.
+- q: 'La contraposée de « Si un triangle est rectangle, alors l’égalité de Pythagore est vraie » est :'
+  choix:
+  - Si l’égalité est fausse, alors le triangle n’est pas rectangle
+  - Si l’égalité est vraie, alors le triangle est rectangle
+  - Si le triangle n’est pas rectangle, alors l’égalité est fausse
+  - Un triangle rectangle n’a pas d’égalité
+  bonne: 0
+  explication: La contraposée nie et inverse les deux parties. Elle est toujours vraie.
+- q: 'Le centre du cercle circonscrit à un triangle rectangle est :'
+  choix:
+  - le sommet de l’angle droit
+  - le milieu du plus petit côté
+  - le milieu de l’hypoténuse
+  - à l’extérieur du triangle
+  bonne: 2
+  explication: L’hypoténuse est un diamètre du cercle circonscrit.
+- q: Un maçon veut vérifier un angle droit avec une corde. Quelles longueurs peut-il utiliser ?
+  choix:
+  - 30 cm, 40 cm, 60 cm
+  - 50 cm, 50 cm, 70 cm
+  - 20 cm, 30 cm, 40 cm
+  - 60 cm, 80 cm, 100 cm
+  bonne: 3
+  explication: '100² = 10 000 = 60² + 80² : d’après la réciproque, le triangle est rectangle.'

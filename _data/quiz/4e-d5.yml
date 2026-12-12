@@ -1,0 +1,96 @@
+- q: 'Sur une droite graduée, le point A a pour abscisse −3. Il est situé :'
+  choix:
+  - du côté des nombres négatifs, à 3 unités de l’origine
+  - à droite de l’origine
+  - sur l’origine
+  - à 3 unités du point d’abscisse 1
+  bonne: 0
+  explication: Les abscisses négatives sont de l’autre côté de l’origine par rapport à 1.
+- q: 'Entre les nombres 0 et 1 d’une droite graduée, il y a 4 intervalles. Une graduation vaut :'
+  choix:
+  - '4'
+  - 0,4
+  - 0,25
+  - 0,1
+  bonne: 2
+  explication: 1 ÷ 4 = 0,25.
+- q: 'Dans le point M(3 ; −2), le nombre 3 est :'
+  choix:
+  - l’ordonnée
+  - l’abscisse
+  - la distance à O
+  - le quadrant
+  bonne: 1
+  explication: L’abscisse s’écrit toujours en premier.
+- q: 'Le point (−4 ; 0) se trouve :'
+  choix:
+  - sur l’axe des ordonnées
+  - en bas à gauche
+  - en haut à gauche
+  - sur l’axe des abscisses
+  bonne: 3
+  explication: Son ordonnée est nulle.
+- q: 'Le point (−2 ; 5) se trouve :'
+  choix:
+  - en haut à gauche
+  - en haut à droite
+  - en bas à gauche
+  - en bas à droite
+  bonne: 0
+  explication: Abscisse négative (à gauche), ordonnée positive (en haut).
+- q: 'Le symétrique de (4 ; 1) par rapport à l’axe des abscisses est :'
+  choix:
+  - (−4 ; 1)
+  - (−4 ; −1)
+  - (4 ; −1)
+  - (1 ; 4)
+  bonne: 2
+  explication: Seule l’ordonnée change de signe.
+- q: 'Le symétrique de (4 ; 1) par rapport à l’axe des ordonnées est :'
+  choix:
+  - (4 ; −1)
+  - (−4 ; 1)
+  - (−4 ; −1)
+  - (−1 ; 4)
+  bonne: 1
+  explication: Seule l’abscisse change de signe.
+- q: 'Le symétrique de (−3 ; 2) par rapport à l’origine O est :'
+  choix:
+  - (3 ; 2)
+  - (−3 ; −2)
+  - (2 ; −3)
+  - (3 ; −2)
+  bonne: 3
+  explication: Les deux coordonnées changent de signe.
+- q: Quels points ont la même abscisse ?
+  choix:
+  - (2 ; 5) et (2 ; −1)
+  - (2 ; 5) et (5 ; 2)
+  - (2 ; 5) et (−2 ; 5)
+  - (0 ; 5) et (5 ; 0)
+  bonne: 0
+  explication: 'Ils ont tous les deux 2 comme abscisse : ils sont sur une même droite verticale.'
+- q: 'Un point a une abscisse positive et une ordonnée négative. Il est :'
+  choix:
+  - en haut à droite
+  - en haut à gauche
+  - en bas à droite
+  - en bas à gauche
+  bonne: 2
+  explication: À droite (x > 0) et en bas (y < 0).
+- q: 'Sur une droite graduée, P a pour abscisse −6 et R pour abscisse 2. Le point situé exactement entre les deux a pour abscisse :'
+  choix:
+  - −4
+  - −2
+  - '4'
+  - −8
+  bonne: 1
+  explication: 'De −6 à 2 il y a 8 unités ; la moitié est 4 : −6 + 4 = −2.'
+- q: 'Le rectangle EFGH a pour sommets E(−5 ; −2) et G(3 ; 4) opposés. Le centre du rectangle est :'
+  choix:
+  - (4 ; 3)
+  - (−2 ; 2)
+  - (0 ; 0)
+  - (−1 ; 1)
+  bonne: 3
+  explication: Sur la figure, les diagonales se coupent au point (−1 ; 1), à mi-chemin entre E et G.

@@ -1,0 +1,96 @@
+- q: Une variable informatique, c’est…
+  choix:
+  - une instruction de mouvement
+  - un nom associé à une valeur qui peut changer
+  - une boucle
+  - un lutin
+  bonne: 1
+  explication: Une variable porte un nom et contient une valeur, qui peut changer pendant le programme.
+- q: Le lutin dit « réponse × (−7) × 2 × réponse ». On répond −1. Que dit-il ?
+  choix:
+  - '14'
+  - −16
+  - −14
+  - '16'
+  bonne: 2
+  explication: (−1) × (−7) × 2 × (−1) = −14.
+- q: Que vaut 82 modulo 3 ?
+  choix:
+  - '0'
+  - '27'
+  - '3'
+  - '1'
+  bonne: 3
+  explication: '82 = 3 × 27 + 1 : le reste est 1.'
+- q: Avec « si réponse modulo 2 = 0 alors… sinon… », on répond 7. Quelle partie est exécutée ?
+  choix:
+  - la partie « sinon »
+  - la partie « alors »
+  - les deux
+  - aucune
+  bonne: 0
+  explication: '7 modulo 2 = 1, la condition est fausse : c’est la partie « sinon ».'
+- q: On choisit −2. Le programme multiplie par 3, soustrait 4, puis multiplie par 2. Résultat ?
+  choix:
+  - −12
+  - −20
+  - '20'
+  - −4
+  bonne: 1
+  explication: −6, puis −10, puis −20.
+- q: Pour compter, où placer « mettre compteur à 0 » ?
+  choix:
+  - dans la boucle
+  - à la fin
+  - au début, avant la boucle
+  - dans le « sinon »
+  bonne: 2
+  explication: Sinon le compteur serait remis à 0 à chaque tour.
+- q: On tire une boule dans une urne (2, 3, 4) et une dans une autre (2, 3, 4, 5). Probabilité d’un « double » ?
+  choix:
+  - 1/3
+  - 1/12
+  - 3/7
+  - 1/4
+  bonne: 3
+  explication: 3 doubles sur 3 × 4 = 12 issues.
+- q: Des carrés de 40 pas sont tracés en ajoutant 55 à x. Quel est l’espace entre deux carrés ?
+  choix:
+  - 15 pas
+  - 55 pas
+  - 40 pas
+  - 95 pas
+  bonne: 0
+  explication: 55 − 40 = 15 pas.
+- q: Que faut-il changer pour que ces carrés soient accolés ?
+  choix:
+  - répéter plus de fois
+  - ajouter 40 à x au lieu de 55
+  - ajouter 65 à y
+  - tourner de 40°
+  bonne: 1
+  explication: Le décalage doit être égal au côté du carré.
+- q: Pour une rosace de 12 losanges, de combien tourner entre deux losanges ?
+  choix:
+  - 12°
+  - 36°
+  - 30°
+  - 60°
+  bonne: 2
+  explication: 360 ÷ 12 = 30°.
+- q: Pour tracer un carré, on répète « avancer ; tourner de 90° »…
+  choix:
+  - 2 fois
+  - 90 fois
+  - 3 fois
+  - 4 fois
+  bonne: 3
+  explication: 'Un carré a 4 côtés : 4 × 90° = 360°.'
+- q: Un programme compte 248 doubles sur 1 000 tirages. Quelle est la fréquence des doubles ?
+  choix:
+  - 0,248
+  - '248'
+  - 2,48
+  - 24,8
+  bonne: 0
+  explication: Fréquence = 248 ÷ 1 000 = 0,248.

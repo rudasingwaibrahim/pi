@@ -1,0 +1,96 @@
+- q: Le volume d’une pyramide se calcule par…
+  choix:
+  - aire de la base × hauteur
+  - aire de la base × hauteur ÷ 3
+  - aire de la base × hauteur ÷ 2
+  - côté × côté × côté
+  bonne: 1
+  explication: 'V = aire de la base × hauteur ÷ 3 : c’est le tiers du prisme de même base et même hauteur.'
+- q: Volume d’une pyramide d’aire de base 8 cm² et de hauteur 6,3 cm ?
+  choix:
+  - 50,4 cm³
+  - 25,2 cm³
+  - 16,8 cm³
+  - 14,3 cm³
+  bonne: 2
+  explication: 8 × 6,3 ÷ 3 = 16,8 cm³.
+- q: Volume d’un cône de rayon 3 cm et de hauteur 13 cm ?
+  choix:
+  - 117π cm³
+  - 13π cm³
+  - 78π cm³
+  - 39π cm³
+  bonne: 3
+  explication: π × 3² × 13 ÷ 3 = 39π cm³.
+- q: Le volume d’un cylindre de rayon r et de hauteur h est…
+  choix:
+  - π × r² × h
+  - π × r² × h ÷ 3
+  - 2 × π × r × h
+  - π × r × h
+  bonne: 0
+  explication: Aire de la base (un disque) × hauteur.
+- q: Volume d’un cube d’arête 6 cm ?
+  choix:
+  - 36 cm³
+  - 216 cm³
+  - 18 cm³
+  - 72 cm³
+  bonne: 1
+  explication: 6 × 6 × 6 = 216 cm³.
+- q: 1 dm³, c’est…
+  choix:
+  - 10 L
+  - 100 mL
+  - 1 L
+  - 1 000 L
+  bonne: 2
+  explication: 'Le litre est le décimètre cube : 1 dm³ = 1 L.'
+- q: 8 m³, c’est…
+  choix:
+  - 80 L
+  - 800 L
+  - 8 L
+  - 8 000 L
+  bonne: 3
+  explication: 1 m³ = 1 000 L, donc 8 m³ = 8 000 L.
+- q: 108 km/h, c’est…
+  choix:
+  - 30 m/s
+  - 388,8 m/s
+  - 1,8 m/s
+  - 10,8 m/s
+  bonne: 0
+  explication: '108 000 m en 3 600 s : 30 m/s.'
+- q: 36 m/s, c’est…
+  choix:
+  - 10 km/h
+  - 129,6 km/h
+  - 2 160 km/h
+  - 3,6 km/h
+  bonne: 1
+  explication: En 1 h, 36 × 3 600 = 129 600 m, soit 129,6 km/h.
+- q: Un robinet débite 1,5 L/min. Combien de litres en un jour ?
+  choix:
+  - 90 L
+  - 36 L
+  - 2 160 L
+  - 1 500 L
+  bonne: 2
+  explication: 1,5 × 60 × 24 = 2 160 L.
+- q: Si on double la hauteur d’une pyramide sans changer sa base, son volume…
+  choix:
+  - ne change pas
+  - est multiplié par 4
+  - est divisé par 2
+  - est multiplié par 2
+  bonne: 3
+  explication: Pour une base fixée, le volume est proportionnel à la hauteur.
+- q: Aire d’un triangle de base 6 cm et de hauteur 5 cm ?
+  choix:
+  - 15 cm²
+  - 30 cm²
+  - 11 cm²
+  - 15 cm³
+  bonne: 0
+  explication: 6 × 5 ÷ 2 = 15 cm².

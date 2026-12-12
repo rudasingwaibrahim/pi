@@ -1,0 +1,96 @@
+- q: Combien vaut √64 ?
+  choix:
+  - '32'
+  - '8'
+  - −8
+  - '4'
+  bonne: 1
+  explication: 8 est positif et 8² = 64.
+- q: Combien vaut 12² ?
+  choix:
+  - '24'
+  - '122'
+  - '144'
+  - '124'
+  bonne: 2
+  explication: '12 × 12 = 144 : carré à connaître par cœur.'
+- q: Quelle est la racine carrée de −4 ?
+  choix:
+  - '2'
+  - −2
+  - '16'
+  - elle n’existe pas
+  bonne: 3
+  explication: 'Un carré n’est jamais négatif : −4 n’a pas de racine carrée.'
+- q: Entre quels entiers consécutifs se trouve √10 ?
+  choix:
+  - 3 et 4
+  - 4 et 5
+  - 9 et 10
+  - 2 et 3
+  bonne: 0
+  explication: 9 < 10 < 16, donc 3 < √10 < 4.
+- q: Combien vaut (√17)² ?
+  choix:
+  - √17
+  - '289'
+  - '17'
+  - '34'
+  bonne: 2
+  explication: Par définition, (√a)² = a pour a positif.
+- q: Combien vaut √((−9)²) ?
+  choix:
+  - −9
+  - '9'
+  - '81'
+  - elle n’existe pas
+  bonne: 1
+  explication: (−9)² = 81 et √81 = 9.
+- q: Quel nombre est un carré parfait ?
+  choix:
+  - '50'
+  - '120'
+  - '81'
+  - '99'
+  bonne: 2
+  explication: 81 = 9².
+- q: Combien vaut 2 + √25 ?
+  choix:
+  - '27'
+  - '7'
+  - √27
+  - 12,5
+  bonne: 1
+  explication: √25 = 5, puis 2 + 5 = 7.
+- q: Un carré a une aire de 15 cm². Combien mesure son côté ?
+  choix:
+  - √15 cm
+  - 7,5 cm
+  - 15² cm
+  - 3,75 cm
+  bonne: 0
+  explication: 'Le côté c vérifie c² = 15 et c ≥ 0 : c = √15 cm, environ 3,9 cm.'
+- q: Quel est l’arrondi au dixième de √2 ?
+  choix:
+  - 1,5
+  - 1,4
+  - 1,2
+  - 2,0
+  bonne: 1
+  explication: √2 ≈ 1,414, donc 1,4 au dixième.
+- q: La racine carrée de π − 3 existe-t-elle ?
+  choix:
+  - oui, car π − 3 > 0
+  - non, car π − 3 < 0
+  - non, car π n’est pas entier
+  - oui, elle vaut 0,14
+  bonne: 0
+  explication: π ≈ 3,14 donc π − 3 est positif.
+- q: Combien vaut 3√16 ?
+  choix:
+  - '48'
+  - '7'
+  - '12'
+  - √48
+  bonne: 2
+  explication: √16 = 4, puis 3 × 4 = 12.

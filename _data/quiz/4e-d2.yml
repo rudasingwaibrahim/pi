@@ -1,0 +1,96 @@
+- q: La translation qui transforme A en B fait glisser une figure…
+  choix:
+  - dans la direction de (AB), de A vers B, d’une longueur AB
+  - autour du point A, d’un demi-tour
+  - en la retournant par pliage le long de (AB)
+  - en doublant ses longueurs
+  bonne: 0
+  explication: 'Une translation est un glissement : direction de la droite (AB), sens de A vers B, longueur AB.'
+- q: 'D est l’image de C par la translation qui transforme A en B. Alors le quadrilatère ABDC est :'
+  choix:
+  - un trapèze quelconque
+  - un parallélogramme (éventuellement aplati)
+  - toujours un rectangle
+  - toujours un losange
+  bonne: 1
+  explication: 'C’est la propriété du cours : ABDC est un parallélogramme, éventuellement aplati si C est sur (AB).'
+- q: 'Une translation ne conserve PAS :'
+  choix:
+  - les longueurs
+  - les angles
+  - les aires
+  - la position de la figure
+  bonne: 3
+  explication: Elle conserve longueurs, angles, aires, alignement et parallélisme ; seule la position change.
+- q: 'Un triangle ABC est rectangle en A. Par une translation, il a pour image MNP (A va en M). Le triangle MNP est :'
+  choix:
+  - rectangle en N
+  - isocèle en M
+  - rectangle en M
+  - équilatéral
+  bonne: 2
+  explication: 'La translation conserve les angles : l’angle en M est l’image de l’angle droit en A.'
+- q: 'L’image d’une droite (d) par une translation est :'
+  choix:
+  - une droite parallèle à (d)
+  - une droite perpendiculaire à (d)
+  - un cercle
+  - un segment de même longueur
+  bonne: 0
+  explication: Une translation transforme une droite en une droite parallèle.
+- q: 'Par un demi-tour de centre O, le point M a pour image M’. Alors :'
+  choix:
+  - (OM) est perpendiculaire à (OM’)
+  - OM’ = 2 × OM
+  - O est le milieu de [MM’]
+  - M’ est sur la médiatrice de [OM]
+  bonne: 2
+  explication: Le centre du demi-tour est le milieu du segment qui joint un point et son image.
+- q: 'On fait la translation qui transforme A en B, puis celle qui transforme B en C. Cela revient à faire :'
+  choix:
+  - la translation qui transforme A en C
+  - la symétrie de centre B
+  - la translation qui transforme C en A
+  - la symétrie d’axe (AC)
+  bonne: 0
+  explication: 'Deux translations à la suite donnent une translation : ici, celle qui transforme A en C.'
+- q: 'Sur un quadrillage, pour aller de A à B on avance de 3 carreaux à droite et 1 vers le haut. C est en bas à gauche de la feuille. Pour placer l’image D de C par la translation qui transforme A en B :'
+  choix:
+  - on recule de 3 carreaux et on descend de 1
+  - on avance de 3 carreaux à droite et on monte de 1 à partir de C
+  - on avance de 1 carreau et on monte de 3
+  - on trace le symétrique de C par rapport à B
+  bonne: 1
+  explication: On refait le même déplacement que de A à B, à partir de C.
+- q: 'Un parallélogramme dont les diagonales ont la même longueur est :'
+  choix:
+  - un losange
+  - un trapèze
+  - un rectangle
+  - un cerf-volant
+  bonne: 2
+  explication: 'Diagonales de même longueur : c’est une propriété caractéristique du rectangle.'
+- q: 'Un parallélogramme dont les diagonales sont perpendiculaires est :'
+  choix:
+  - un rectangle
+  - un losange
+  - un trapèze
+  - quelconque
+  bonne: 1
+  explication: 'Diagonales perpendiculaires : c’est une propriété caractéristique du losange.'
+- q: 'ABC est isocèle en A et D est l’image de C par la translation qui transforme A en B. ABDC est :'
+  choix:
+  - un rectangle
+  - un carré
+  - un trapèze
+  - un losange
+  bonne: 3
+  explication: ABDC est un parallélogramme dont deux côtés consécutifs, [AB] et [AC], ont la même longueur.
+- q: 'Deux demi-tours successifs, de centres différents I puis J, reviennent à :'
+  choix:
+  - une symétrie axiale
+  - un demi-tour de centre I
+  - une translation
+  - ne rien faire
+  bonne: 2
+  explication: 'La figure ne tourne pas au total : elle a glissé, de deux fois la longueur IJ, dans la direction de I vers J.'

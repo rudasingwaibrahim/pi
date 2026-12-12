@@ -1,0 +1,720 @@
+{
+ "chapitre": 15,
+ "titre": "Espace",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Combien de faces a un cube ?",
+    "type": "saisie",
+    "rep": [
+     "6"
+    ],
+    "mode": "num",
+    "expl": "Six faces carrées.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 3"
+   },
+   {
+    "q": "Combien d’arêtes a un cube ?",
+    "type": "saisie",
+    "rep": [
+     "12"
+    ],
+    "mode": "num",
+    "expl": "4 en haut, 4 en bas, 4 verticales.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 3"
+   },
+   {
+    "q": "Combien de sommets a un pavé droit ?",
+    "type": "saisie",
+    "rep": [
+     "8"
+    ],
+    "mode": "num",
+    "expl": "4 en haut et 4 en bas.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 3"
+   },
+   {
+    "q": "Combien de faces a une pyramide à base carrée ?",
+    "type": "saisie",
+    "rep": [
+     "5"
+    ],
+    "mode": "num",
+    "expl": "La base et 4 triangles.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 3"
+   },
+   {
+    "q": "Combien d’arêtes a une pyramide à base carrée ?",
+    "type": "saisie",
+    "rep": [
+     "8"
+    ],
+    "mode": "num",
+    "expl": "4 arêtes de base et 4 arêtes latérales.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 3"
+   },
+   {
+    "q": "Combien de sommets a une pyramide à base carrée ?",
+    "type": "saisie",
+    "rep": [
+     "5"
+    ],
+    "mode": "num",
+    "expl": "4 sommets de base et le sommet principal.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 3"
+   },
+   {
+    "q": "Combien de faces a une pyramide à base triangulaire ?",
+    "type": "saisie",
+    "rep": [
+     "4"
+    ],
+    "mode": "num",
+    "expl": "4 triangles.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 3"
+   },
+   {
+    "q": "Combien de sommets a un prisme droit à base triangulaire ?",
+    "type": "saisie",
+    "rep": [
+     "6"
+    ],
+    "mode": "num",
+    "expl": "3 par base.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 3"
+   },
+   {
+    "q": "Combien d’arêtes a un prisme droit à base triangulaire ?",
+    "type": "saisie",
+    "rep": [
+     "9"
+    ],
+    "mode": "num",
+    "expl": "3 + 3 + 3.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 3"
+   },
+   {
+    "q": "Combien de faces a un prisme droit à base heptagonale ?",
+    "type": "saisie",
+    "rep": [
+     "9"
+    ],
+    "mode": "num",
+    "expl": "2 bases et 7 faces latérales.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 3, solide modifié"
+   },
+   {
+    "q": "Combien d’arêtes a une pyramide à base octogonale ?",
+    "type": "saisie",
+    "rep": [
+     "16"
+    ],
+    "mode": "num",
+    "expl": "8 arêtes de base et 8 arêtes latérales.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 3, solide modifié"
+   },
+   {
+    "q": "Un prisme droit a 16 sommets. Combien sa base a-t-elle de côtés ?",
+    "type": "saisie",
+    "rep": [
+     "8"
+    ],
+    "mode": "num",
+    "expl": "8 sommets par base.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 3, solide modifié"
+   },
+   {
+    "q": "Combien de triangles contient le patron d’une pyramide à base carrée ?",
+    "type": "saisie",
+    "rep": [
+     "4"
+    ],
+    "mode": "num",
+    "expl": "Les 4 faces latérales.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 3 ex. 1"
+   },
+   {
+    "q": "Combien de disques contient le patron d’un cylindre ?",
+    "type": "saisie",
+    "rep": [
+     "2"
+    ],
+    "mode": "num",
+    "expl": "Les deux bases.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 2"
+   },
+   {
+    "q": "Un cône a un rayon de $2$ cm. Quelle est la longueur de la base du triangle de sa vue de face, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "4",
+     "4 cm"
+    ],
+    "mode": "num",
+    "aff": "$4$ cm",
+    "expl": "Le diamètre : $2 \\times 2 = 4$.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 2"
+   },
+   {
+    "q": "Un cône a un rayon de $5$ cm et une génératrice de $13$ cm. Quelle est sa hauteur, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "12",
+     "12 cm"
+    ],
+    "mode": "num",
+    "aff": "$12$ cm",
+    "expl": "$13^2 - 5^2 = 144$ et $\\sqrt{144} = 12$.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 2, nombres modifiés"
+   },
+   {
+    "q": "Un pavé : $\\mathrm{BF} = 6$ cm et $\\mathrm{FE} = 8$ cm, le triangle EBF est rectangle en F. Combien mesure BE, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "10",
+     "10 cm"
+    ],
+    "mode": "num",
+    "aff": "$10$ cm",
+    "expl": "$36 + 64 = 100$.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 6, nombres modifiés"
+   },
+   {
+    "q": "Un pavé : $\\mathrm{BF} = 3{,}6$ cm et $\\mathrm{FG} = 2{,}7$ cm, le triangle BGF est rectangle en F. Combien mesure BG, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "4,5",
+     "4.5",
+     "4,5 cm",
+     "4.5 cm"
+    ],
+    "mode": "num",
+    "aff": "$4{,}5$ cm",
+    "expl": "$12{,}96 + 7{,}29 = 20{,}25$ et $\\sqrt{20{,}25} = 4{,}5$.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 6"
+   },
+   {
+    "q": "Un cube a une arête de $3$ cm ; T est le milieu d’une arête [PS]. Combien mesure ST, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "1,5",
+     "1.5",
+     "1,5 cm",
+     "1.5 cm"
+    ],
+    "mode": "num",
+    "aff": "$1{,}5$ cm",
+    "expl": "La moitié de $3$.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 3 ex. 5"
+   },
+   {
+    "q": "Une pyramide a-t-elle des faces latérales rectangulaires ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "expl": "Non : ses faces latérales sont des triangles.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2"
+   },
+   {
+    "q": "Un cube est-il un prisme droit ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 0,
+    "expl": "Oui : deux bases carrées parallèles et des faces latérales rectangulaires (carrées).",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Une pyramide est un solide dont les faces latérales sont :",
+    "choix": [
+     "des triangles qui ont un sommet commun",
+     "des rectangles",
+     "des disques",
+     "des carrés parallèles"
+    ],
+    "bonne": 0,
+    "expl": "Définition de la pyramide.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2"
+   },
+   {
+    "q": "Un prisme droit a :",
+    "choix": [
+     "deux bases superposables et parallèles",
+     "une seule base",
+     "un sommet principal",
+     "des faces latérales triangulaires"
+    ],
+    "bonne": 0,
+    "expl": "Définition du prisme droit.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 4"
+   },
+   {
+    "q": "Un cône de révolution a pour base :",
+    "choix": [
+     "un disque",
+     "un carré",
+     "un triangle",
+     "deux disques"
+    ],
+    "bonne": 0,
+    "expl": "On l’obtient en faisant tourner un triangle rectangle.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2"
+   },
+   {
+    "q": "Un cylindre de révolution a :",
+    "choix": [
+     "deux bases qui sont des disques",
+     "un sommet",
+     "des faces triangulaires",
+     "une base carrée"
+    ],
+    "bonne": 0,
+    "expl": "Ses deux bases sont parallèles.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 2"
+   },
+   {
+    "q": "Dans une pyramide régulière à base carrée, les faces latérales sont :",
+    "choix": [
+     "des triangles isocèles superposables",
+     "des triangles rectangles",
+     "des carrés",
+     "des triangles quelconques"
+    ],
+    "bonne": 0,
+    "expl": "Définition d’une pyramide régulière.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 3 ex. 1"
+   },
+   {
+    "q": "Le patron d’une pyramide à base triangulaire est formé de :",
+    "choix": [
+     "quatre triangles",
+     "trois triangles et un carré",
+     "deux triangles et trois rectangles",
+     "un disque et un triangle"
+    ],
+    "bonne": 0,
+    "expl": "Toutes ses faces sont des triangles.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 2"
+   },
+   {
+    "q": "Le patron d’un prisme droit à base triangulaire est formé de :",
+    "choix": [
+     "deux triangles et trois rectangles",
+     "quatre triangles",
+     "un triangle et trois rectangles",
+     "six rectangles"
+    ],
+    "bonne": 0,
+    "expl": "Deux bases et trois faces latérales.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 2"
+   },
+   {
+    "q": "Dans un pavé droit, deux faces qui ont une arête commune sont :",
+    "choix": [
+     "perpendiculaires",
+     "parallèles",
+     "confondues",
+     "sans point commun"
+    ],
+    "bonne": 0,
+    "expl": "Les faces voisines d’un pavé se coupent à angle droit.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 5"
+   },
+   {
+    "q": "ABCDEFGH est un pavé ; E est au-dessus de A. Dans la pyramide EABCD, la face EBC est :",
+    "choix": [
+     "rectangle en B",
+     "rectangle en C",
+     "équilatérale",
+     "isocèle en E"
+    ],
+    "bonne": 0,
+    "expl": "[BC] est perpendiculaire à la face AEFB, donc à [BE].",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 5 b"
+   },
+   {
+    "q": "Pour la même pyramide, si la base est un carré, alors :",
+    "choix": [
+     "EB $=$ ED",
+     "EB $=$ EC",
+     "EA $=$ EC",
+     "EB $=$ BC"
+    ],
+    "bonne": 0,
+    "expl": "EAB et EAD sont rectangles en A avec AB $=$ AD.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 5"
+   },
+   {
+    "q": "Dans un cube ABCDEFGH, les arêtes [FB], [FE] et [FG] partent du sommet F. La pyramide BEFG a trois faces :",
+    "choix": [
+     "rectangles en F",
+     "équilatérales",
+     "rectangles en B",
+     "isocèles en E"
+    ],
+    "bonne": 0,
+    "expl": "Les trois arêtes du cube issues de F sont perpendiculaires deux à deux.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 3, solide modifié"
+   },
+   {
+    "q": "Dans ce cube, la face BEG de la pyramide BEFG est :",
+    "choix": [
+     "équilatérale",
+     "rectangle en E",
+     "isocèle en B seulement",
+     "rectangle en G"
+    ],
+    "bonne": 0,
+    "expl": "Ses trois côtés sont des diagonales de faces du cube : ils ont la même longueur.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 3, solide modifié"
+   },
+   {
+    "q": "Dans la vue de face d’un cône, les côtés égaux du triangle mesurent :",
+    "choix": [
+     "la génératrice",
+     "le rayon",
+     "la hauteur",
+     "le diamètre"
+    ],
+    "bonne": 0,
+    "expl": "On voit la génératrice de profil.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 2"
+   },
+   {
+    "q": "En perspective cavalière, les faces placées de face sont :",
+    "choix": [
+     "en vraie grandeur",
+     "réduites de moitié",
+     "invisibles",
+     "toujours des carrés"
+    ],
+    "bonne": 0,
+    "expl": "Seules les fuyantes sont réduites.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2"
+   },
+   {
+    "q": "Dans un patron, deux arêtes qui se collent ensemble après pliage :",
+    "choix": [
+     "ont la même longueur",
+     "sont perpendiculaires",
+     "sont parallèles",
+     "ont des longueurs différentes"
+    ],
+    "bonne": 0,
+    "expl": "Elles forment une seule arête du solide.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 3 ex. 2"
+   },
+   {
+    "q": "La base d’un prisme dessiné en perspective est :",
+    "choix": [
+     "la face qui se répète parallèlement",
+     "toujours la face du bas",
+     "toujours un rectangle",
+     "la plus grande face"
+    ],
+    "bonne": 0,
+    "expl": "Elle n’est pas forcément en bas sur le dessin.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 4"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Pyramide",
+    "texte": "Une pyramide a une {{base}} qui est un polygone et des faces latérales qui sont des {{triangles}} ayant un sommet commun.",
+    "expl": "Le sommet commun est le sommet de la pyramide.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2"
+   },
+   {
+    "titre": "Prisme droit",
+    "texte": "Un prisme droit a deux bases superposables et {{parallèles|paralleles}} ; ses faces latérales sont des {{rectangles}}.",
+    "expl": "Le cube et le pavé sont des prismes droits.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 4"
+   },
+   {
+    "titre": "Cône",
+    "texte": "Un cône de révolution est obtenu en faisant tourner un triangle {{rectangle}} autour d’un côté de l’angle droit ; sa base est un {{disque}}.",
+    "expl": "Vu de dessus, on voit ce disque.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 2"
+   },
+   {
+    "titre": "Cube",
+    "texte": "Un cube a $8$ sommets, {{6}} faces et {{12}} arêtes.",
+    "expl": "Ses faces sont six carrés.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 3"
+   },
+   {
+    "titre": "Patron",
+    "texte": "Un patron est une figure {{plane}} qui, après pliage, permet de fabriquer le solide.",
+    "expl": "Les arêtes qui se collent ont la même longueur.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 3"
+   },
+   {
+    "titre": "Perspective",
+    "texte": "En perspective cavalière, les arêtes cachées sont dessinées en {{pointillés|pointilles}}.",
+    "expl": "Les autres sont en traits pleins.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Pavé : AB $= 4{,}8$ ; AE $= 3{,}6$ ; AD $= 2{,}7$ (cm). Dans la pyramide BEFGH, BE vaut :",
+    "choix": [
+     "$6$ cm",
+     "$8{,}4$ cm",
+     "$4{,}5$ cm",
+     "$7{,}2$ cm"
+    ],
+    "bonne": 0,
+    "expl": "EBF rectangle en F : $3{,}6^2 + 4{,}8^2 = 36$.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 6"
+   },
+   {
+    "q": "Avec le même pavé, la face BEH est :",
+    "choix": [
+     "rectangle en E",
+     "rectangle en B",
+     "équilatérale",
+     "isocèle en H"
+    ],
+    "bonne": 0,
+    "expl": "[EH] est perpendiculaire à la face qui contient [EB].",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 6"
+   },
+   {
+    "q": "Avec le même pavé, la face BGH est :",
+    "choix": [
+     "rectangle en G",
+     "rectangle en H",
+     "rectangle en B",
+     "quelconque"
+    ],
+    "bonne": 0,
+    "expl": "[GH] est perpendiculaire à la face BCGF.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 6"
+   },
+   {
+    "q": "Cube de côté $2$ cm, pyramide SNRUV : sa base NRUV est :",
+    "choix": [
+     "un rectangle non carré",
+     "un carré",
+     "un losange non carré",
+     "un triangle"
+    ],
+    "bonne": 0,
+    "expl": "NV $= 2$ cm et NR $\\approx 2{,}83$ cm, avec des angles droits.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 3 ex. 4"
+   },
+   {
+    "q": "Avec le même cube, la face SUV est :",
+    "choix": [
+     "équilatérale",
+     "rectangle isocèle",
+     "rectangle en U",
+     "isocèle non équilatérale"
+    ],
+    "bonne": 0,
+    "expl": "Ses côtés sont trois diagonales de faces.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 3 ex. 4"
+   },
+   {
+    "q": "Avec le même cube, la face SNR est :",
+    "choix": [
+     "rectangle isocèle en S",
+     "équilatérale",
+     "rectangle en N",
+     "quelconque"
+    ],
+    "bonne": 0,
+    "expl": "SN $=$ SR $= 2$ cm et l’angle en S est droit.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 3 ex. 4"
+   },
+   {
+    "q": "MATH : MA $= 5$, AT $= 12$, TH $= 9$ (cm), MAT rectangle en A et ATH rectangle en T. MT et AH valent :",
+    "choix": [
+     "$13$ cm et $15$ cm",
+     "$17$ cm et $21$ cm",
+     "$13$ cm et $\\sqrt{63}$ cm",
+     "$7$ cm et $3$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$25 + 144 = 169$ et $144 + 81 = 225$.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 3 ex. 3, nombres modifiés"
+   },
+   {
+    "q": "Cube de côté $6$ cm, T milieu de [PS] : dans la pyramide ORST, $\\mathrm{OT}^2$ vaut :",
+    "choix": [
+     "$45$",
+     "$72$",
+     "$36$",
+     "$9$"
+    ],
+    "bonne": 0,
+    "expl": "OST rectangle en S : $36 + 9$.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 3, nombres modifiés"
+   },
+   {
+    "q": "Avec le même cube, $\\mathrm{OR}^2$ vaut :",
+    "choix": [
+     "$72$",
+     "$45$",
+     "$36$",
+     "$144$"
+    ],
+    "bonne": 0,
+    "expl": "ORS rectangle en S : $36 + 36$.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 3, nombres modifiés"
+   },
+   {
+    "q": "Un cône a un rayon de $4$ cm et une génératrice de $7$ cm. Sa vue de face est un triangle isocèle de base :",
+    "choix": [
+     "$8$ cm",
+     "$4$ cm",
+     "$7$ cm",
+     "$14$ cm"
+    ],
+    "bonne": 0,
+    "expl": "La base est le diamètre.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 2, nombres modifiés"
+   },
+   {
+    "q": "Un patron formé d’un carré et de quatre triangles isocèles de côtés $3$, $3$ et $2{,}5$ cm donne une pyramide dont la base a pour côté :",
+    "choix": [
+     "$2{,}5$ cm",
+     "$3$ cm",
+     "$5{,}5$ cm",
+     "$6$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Le côté du carré est la base des triangles.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 3 ex. 1, nombres modifiés"
+   },
+   {
+    "q": "Un prisme droit à base octogonale a :",
+    "choix": [
+     "$16$ sommets, $24$ arêtes, $10$ faces",
+     "$8$ sommets, $16$ arêtes, $10$ faces",
+     "$16$ sommets, $16$ arêtes, $8$ faces",
+     "$9$ sommets, $16$ arêtes, $9$ faces"
+    ],
+    "bonne": 0,
+    "expl": "$8 \\times 2$ sommets ; $8 + 8 + 8$ arêtes ; $8 + 2$ faces.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 3, solide modifié"
+   },
+   {
+    "q": "Une pyramide à base pentagonale a :",
+    "choix": [
+     "$6$ sommets, $10$ arêtes, $6$ faces",
+     "$5$ sommets, $10$ arêtes, $5$ faces",
+     "$6$ sommets, $5$ arêtes, $6$ faces",
+     "$10$ sommets, $15$ arêtes, $7$ faces"
+    ],
+    "bonne": 0,
+    "expl": "$5 + 1$ sommets ; $5 + 5$ arêtes ; $5 + 1$ faces.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 3, solide modifié"
+   },
+   {
+    "q": "Pavé ABCDEFGH (avant ABCD, arrière FGHE). La pyramide BDCH a :",
+    "choix": [
+     "trois faces rectangles en C et une face quelconque",
+     "quatre faces rectangles",
+     "quatre faces équilatérales",
+     "une base carrée"
+    ],
+    "bonne": 0,
+    "expl": "BCD, BCH, DCH sont rectangles en C ; BDH n’a pas d’angle droit.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 4"
+   },
+   {
+    "q": "Dans la pyramide ADCHE du même pavé, la face ACH est :",
+    "choix": [
+     "rectangle en C",
+     "rectangle en A",
+     "rectangle en H",
+     "équilatérale"
+    ],
+    "bonne": 0,
+    "expl": "[CH] est perpendiculaire à la face avant.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 4"
+   },
+   {
+    "q": "Pavé de base carrée ABCD, AB $= 2$ cm, AE $= 3$ cm (E au-dessus de A). $\\mathrm{EB}^2$ vaut :",
+    "choix": [
+     "$13$",
+     "$5$",
+     "$25$",
+     "$9$"
+    ],
+    "bonne": 0,
+    "expl": "EAB rectangle en A : $9 + 4$.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 5, nombres modifiés"
+   },
+   {
+    "q": "Le patron d’un cylindre de rayon $1$ cm : la longueur du rectangle est environ :",
+    "choix": [
+     "$6{,}28$ cm",
+     "$3{,}14$ cm",
+     "$2$ cm",
+     "$1$ cm"
+    ],
+    "bonne": 0,
+    "expl": "C’est le périmètre du disque : $2 \\times \\pi \\times 1$.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 2"
+   },
+   {
+    "q": "Un solide a $6$ sommets, $9$ arêtes et $5$ faces. Ce peut être :",
+    "choix": [
+     "un prisme à base triangulaire",
+     "une pyramide à base carrée",
+     "un cube",
+     "une pyramide à base triangulaire"
+    ],
+    "bonne": 0,
+    "expl": "Deux bases triangulaires et trois rectangles.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 3"
+   },
+   {
+    "q": "Dans le prisme ABCDEFGHIJ (bases ABCDE et FGHIJ), les arêtes [ED] et [CI] :",
+    "choix": [
+     "n’ont aucun point commun",
+     "sont sécantes en D",
+     "sont parallèles",
+     "sont confondues"
+    ],
+    "bonne": 0,
+    "expl": "Elles ne sont ni sécantes ni parallèles.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 4 c"
+   },
+   {
+    "q": "Dans ce prisme, la face IHDC est :",
+    "choix": [
+     "un rectangle",
+     "un pentagone",
+     "un triangle",
+     "un trapèze non rectangle"
+    ],
+    "bonne": 0,
+    "expl": "C’est une face latérale d’un prisme droit.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 1 ex. 4 g"
+   }
+  ]
+ }
+}

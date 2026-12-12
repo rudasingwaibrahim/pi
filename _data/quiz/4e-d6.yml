@@ -1,0 +1,96 @@
+- q: Une pyramide à base carrée a combien de faces ?
+  choix:
+  - '5'
+  - '4'
+  - '6'
+  - '8'
+  bonne: 0
+  explication: La base carrée et 4 faces latérales triangulaires.
+- q: 'Les faces latérales d’une pyramide sont toujours :'
+  choix:
+  - des rectangles
+  - des carrés
+  - des triangles
+  - des disques
+  bonne: 2
+  explication: Elles ont toutes le sommet de la pyramide en commun.
+- q: 'Les faces latérales d’un prisme droit sont :'
+  choix:
+  - des triangles
+  - des rectangles
+  - des disques
+  - des pentagones
+  bonne: 1
+  explication: Elles sont perpendiculaires aux deux bases.
+- q: 'Un cône de révolution vu de dessus est :'
+  choix:
+  - un triangle
+  - un rectangle
+  - un carré
+  - un disque (avec son centre)
+  bonne: 3
+  explication: On voit la base et le sommet au-dessus du centre.
+- q: 'Un cône a un rayon de 2 cm et une génératrice de 4 cm. Sa vue de face est un triangle :'
+  choix:
+  - équilatéral de côté 4 cm
+  - rectangle
+  - isocèle de base 2 cm
+  - de côtés 2, 2 et 4 cm
+  bonne: 0
+  explication: Base 2 × 2 = 4 cm et côtés égaux à la génératrice, 4 cm.
+- q: Combien d’arêtes a un prisme droit à base triangulaire ?
+  choix:
+  - '6'
+  - '8'
+  - '9'
+  - '12'
+  bonne: 2
+  explication: 3 arêtes par base et 3 arêtes latérales.
+- q: Combien d’arêtes a un pavé droit ?
+  choix:
+  - '8'
+  - '6'
+  - '12'
+  - '24'
+  bonne: 2
+  explication: 4 arêtes en haut, 4 en bas et 4 verticales.
+- q: 'Le patron d’un cylindre est formé :'
+  choix:
+  - d’un rectangle et de deux disques
+  - de deux rectangles
+  - d’un triangle et d’un disque
+  - de six carrés
+  bonne: 0
+  explication: La surface latérale se déroule en un rectangle.
+- q: 'Dans le patron d’une pyramide régulière à base carrée, il y a :'
+  choix:
+  - 4 carrés et 1 triangle
+  - 6 carrés
+  - 2 carrés et 4 rectangles
+  - 1 carré et 4 triangles isocèles superposables
+  bonne: 3
+  explication: La base et les quatre faces latérales identiques.
+- q: 'Un pavé droit ABCDEFGH ; E est au-dessus de A. La face EAB de la pyramide EABCD est :'
+  choix:
+  - un triangle rectangle en A
+  - un triangle équilatéral
+  - un triangle rectangle en B
+  - un carré
+  bonne: 0
+  explication: L’arête [EA] est perpendiculaire à la base, donc à [AB].
+- q: 'Dans un cube, un triangle dont les trois côtés sont des diagonales de faces est :'
+  choix:
+  - rectangle
+  - isocèle mais pas équilatéral
+  - équilatéral
+  - plat
+  bonne: 2
+  explication: Toutes les diagonales de faces d’un cube ont la même longueur.
+- q: 'En perspective cavalière, les arêtes cachées sont dessinées :'
+  choix:
+  - en couleur
+  - en traits épais
+  - elles ne sont pas dessinées
+  - en pointillés
+  bonne: 3
+  explication: C’est la convention de la perspective cavalière.

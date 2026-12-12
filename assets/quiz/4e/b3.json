@@ -1,0 +1,748 @@
+{
+ "chapitre": 10,
+ "titre": "Fonctions",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Programme : ajouter $5$, multiplier par $3$, soustraire $6$. Résultat pour $2$ ?",
+    "type": "saisie",
+    "rep": [
+     "15"
+    ],
+    "mode": "num",
+    "expl": "$7$ ; $21$ ; $15$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 2 a"
+   },
+   {
+    "q": "Même programme : résultat pour $0$ ?",
+    "type": "saisie",
+    "rep": [
+     "9"
+    ],
+    "mode": "num",
+    "expl": "$5$ ; $15$ ; $9$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 2 c"
+   },
+   {
+    "q": "Même programme : quel nombre faut-il choisir pour obtenir $18$ ?",
+    "type": "saisie",
+    "rep": [
+     "3"
+    ],
+    "mode": "num",
+    "expl": "On remonte : $18+6=24$ ; $24\\div3=8$ ; $8-5=3$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 2 d"
+   },
+   {
+    "q": "Programme : ajouter $1$, multiplier par $3$. Résultat pour $-2$ ?",
+    "type": "saisie",
+    "rep": [
+     "-3"
+    ],
+    "mode": "num",
+    "expl": "$-1$ ; $-3$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 5, nombres modifiés"
+   },
+   {
+    "q": "Programme : ajouter $1$, multiplier par $3$. Quel nombre donne $15$ ?",
+    "type": "saisie",
+    "rep": [
+     "4"
+    ],
+    "mode": "num",
+    "expl": "$15\\div3=5$ ; $5-1=4$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 5, nombres modifiés"
+   },
+   {
+    "q": "Programme : ajouter $-5$, puis élever au carré. Résultat pour $-3$ ?",
+    "type": "saisie",
+    "rep": [
+     "64"
+    ],
+    "mode": "num",
+    "expl": "$-3-5=-8$ ; $(-8)^2=64$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 3"
+   },
+   {
+    "q": "Même programme : résultat pour $2$ ?",
+    "type": "saisie",
+    "rep": [
+     "9"
+    ],
+    "mode": "num",
+    "expl": "$2-5=-3$ ; $(-3)^2=9$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 3"
+   },
+   {
+    "q": "Même programme : quel nombre donne $0$ ?",
+    "type": "saisie",
+    "rep": [
+     "5"
+    ],
+    "mode": "num",
+    "expl": "Il faut $x-5=0$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 3"
+   },
+   {
+    "q": "Programme : soustraire $2$, multiplier par $4$, ajouter $8$. Résultat pour $5$ ?",
+    "type": "saisie",
+    "rep": [
+     "20"
+    ],
+    "mode": "num",
+    "expl": "$3$ ; $12$ ; $20$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 2, nombres modifiés"
+   },
+   {
+    "q": "Remise de $15\\,\\%$ : le prix soldé est $0{,}85\\times p$. Prix soldé d’un article à $28$ € ?",
+    "type": "saisie",
+    "rep": [
+     "23,8",
+     "23,80",
+     "23.8"
+    ],
+    "mode": "num",
+    "aff": "$23{,}80$ €",
+    "expl": "$28\\times0{,}85=23{,}80$ €.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 4"
+   },
+   {
+    "q": "Remise de $15\\,\\%$ : prix soldé d’un article à $45$ € ?",
+    "type": "saisie",
+    "rep": [
+     "38,25",
+     "38.25"
+    ],
+    "mode": "num",
+    "aff": "$38{,}25$ €",
+    "expl": "$45\\times0{,}85=38{,}25$ €.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 4"
+   },
+   {
+    "q": "Remise de $15\\,\\%$ : un article est soldé à $31{,}79$ €. Prix avant les soldes ?",
+    "type": "saisie",
+    "rep": [
+     "37,4",
+     "37,40",
+     "37.4"
+    ],
+    "mode": "num",
+    "aff": "$37{,}40$ €",
+    "expl": "$31{,}79\\div0{,}85=37{,}40$ €.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 4"
+   },
+   {
+    "q": "$R=3{,}06\\times v^2$. Calcule $R$ pour $v=30$.",
+    "type": "saisie",
+    "rep": [
+     "2754",
+     "2 754"
+    ],
+    "mode": "num",
+    "aff": "$2\\,754$",
+    "expl": "$3{,}06\\times900=2\\,754$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 6"
+   },
+   {
+    "q": "Aire de AMCB : $3x+48$. Calcule-la pour $x=7$.",
+    "type": "saisie",
+    "rep": [
+     "69"
+    ],
+    "mode": "num",
+    "expl": "$21+48=69$ cm².",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 1"
+   },
+   {
+    "q": "Aire : $17{,}5+2{,}5x$. Calcule-la pour $x=2$.",
+    "type": "saisie",
+    "rep": [
+     "22,5",
+     "22.5"
+    ],
+    "mode": "num",
+    "aff": "$22{,}5$",
+    "expl": "$17{,}5+5=22{,}5$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 7"
+   },
+   {
+    "q": "On associe à $x$ le nombre $2x-1$. Quel nombre obtient-on pour $x=-2$ ?",
+    "type": "saisie",
+    "rep": [
+     "-5"
+    ],
+    "mode": "num",
+    "expl": "$2\\times(-2)-1=-5$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 6 ex. 4"
+   },
+   {
+    "q": "On associe à $x$ le nombre $2x-1$. Pour quel $x$ obtient-on $3$ ?",
+    "type": "saisie",
+    "rep": [
+     "2"
+    ],
+    "mode": "num",
+    "expl": "$2x-1=3$ donne $x=2$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 6 ex. 4"
+   },
+   {
+    "q": "On associe à $x$ le nombre $x^2-2x-1$. Calcule-le pour $x=4$.",
+    "type": "saisie",
+    "rep": [
+     "7"
+    ],
+    "mode": "num",
+    "expl": "$16-8-1=7$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 6 ex. 1"
+   },
+   {
+    "q": "Un enclos a une aire de $x\\times(21-2x)$. Aire pour $x=3$ ?",
+    "type": "saisie",
+    "rep": [
+     "45"
+    ],
+    "mode": "num",
+    "expl": "$3\\times15=45$ m².",
+    "src": "Cahier Sésamath 3e (2021), B3 série 7 ex. 4"
+   },
+   {
+    "q": "Un avion consomme $6$ t de kérosène par heure. Combien pour $2$ h ?",
+    "type": "saisie",
+    "rep": [
+     "12"
+    ],
+    "mode": "num",
+    "expl": "$6\\times2=12$ t.",
+    "src": "Cahier Sésamath 4e (2021), B1 série 1 ex. 4"
+   },
+   {
+    "q": "Les pommes coûtent $2$ € le kilogramme. Quelle masse (en kg) pour $8$ € ?",
+    "type": "saisie",
+    "rep": [
+     "4"
+    ],
+    "mode": "num",
+    "expl": "$8\\div2=4$ kg.",
+    "src": "Cahier Sésamath 4e (2021), B1 série 1 ex. 3, nombres modifiés"
+   },
+   {
+    "q": "Tarif C : $8$ € plus $0{,}05$ € par élève. Prix pour $200$ élèves ?",
+    "type": "saisie",
+    "rep": [
+     "18"
+    ],
+    "mode": "num",
+    "expl": "$8+0{,}05\\times200=8+10=18$ €.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 7 ex. 2"
+   },
+   {
+    "q": "Des points alignés sur une droite qui ne passe pas par l’origine représentent une situation de proportionnalité.",
+    "type": "choix",
+    "choix": [
+     "vrai",
+     "faux"
+    ],
+    "bonne": 1,
+    "expl": "Il faut des points alignés AVEC l’origine.",
+    "src": "Cahier Sésamath 4e (2021), B1 série 1, exercice corrigé"
+   },
+   {
+    "q": "Les points (1 ; 3), (2 ; 6), (4 ; 12) représentent une situation de proportionnalité.",
+    "type": "choix",
+    "choix": [
+     "vrai",
+     "faux"
+    ],
+    "bonne": 0,
+    "expl": "On multiplie toujours par $3$ : points alignés avec l’origine.",
+    "src": "Cahier Sésamath 4e (2021), B1 série 1 ex. 1, nombres modifiés"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Programme : ajouter $5$, multiplier par $3$, soustraire $6$. Pour un nombre $x$, on obtient…",
+    "choix": [
+     "$3x+9$",
+     "$3x-1$",
+     "$x+2$",
+     "$3x+15$"
+    ],
+    "bonne": 0,
+    "expl": "$(x+5)\\times3-6=3x+15-6=3x+9$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 2 b"
+   },
+   {
+    "q": "Programme : ajouter $1$, multiplier par $3$. Pour un nombre $x$, on obtient…",
+    "choix": [
+     "$3x+3$",
+     "$3x+1$",
+     "$x+3$",
+     "$4x$"
+    ],
+    "bonne": 0,
+    "expl": "$(x+1)\\times3=3x+3$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 5, nombres modifiés"
+   },
+   {
+    "q": "Programme : soustraire $2$, multiplier par $4$, ajouter $8$. Pour $x$, on obtient…",
+    "choix": [
+     "$4x$",
+     "$4x+6$",
+     "$4x-8$",
+     "$4x+16$"
+    ],
+    "bonne": 0,
+    "expl": "$4x-8+8=4x$ : c’est même proportionnel.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 2, nombres modifiés"
+   },
+   {
+    "q": "Pour remonter le programme « ajouter $5$, multiplier par $3$ », on…",
+    "choix": [
+     "divise par $3$ puis soustrait $5$",
+     "soustrait $5$ puis divise par $3$",
+     "multiplie par $3$ puis ajoute $5$",
+     "divise par $5$ puis soustrait $3$"
+    ],
+    "bonne": 0,
+    "expl": "Opérations inverses, dans l’ordre inverse.",
+    "src": "Cours B3 §1.1"
+   },
+   {
+    "q": "Programme : ajouter $-5$, puis élever au carré. Quels nombres donnent $9$ ?",
+    "choix": [
+     "$2$ et $8$",
+     "$8$ seulement",
+     "$-2$ et $8$",
+     "$3$ et $-3$"
+    ],
+    "bonne": 0,
+    "expl": "$x-5=3$ ou $x-5=-3$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 3"
+   },
+   {
+    "q": "Remise de $15\\,\\%$ sur un prix $p$. Le prix soldé $P$ est…",
+    "choix": [
+     "$P=0{,}85\\times p$",
+     "$P=p-15$",
+     "$P=0{,}15\\times p$",
+     "$P=1{,}15\\times p$"
+    ],
+    "bonne": 0,
+    "expl": "$p-0{,}15p=0{,}85p$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 4 b"
+   },
+   {
+    "q": "Rectangle de $16$ cm sur $6$ cm ; M sur [DC], MC $=x$. L’aire de AMCB est…",
+    "choix": [
+     "$3x+48$",
+     "$6x$",
+     "$96-6x$",
+     "$3x+96$"
+    ],
+    "bonne": 0,
+    "expl": "$96-\\dfrac{6\\times(16-x)}{2}=96-48+3x$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 1"
+   },
+   {
+    "q": "Dans ce même rectangle, entre quelles valeurs varie $x$ ?",
+    "choix": [
+     "entre $0$ et $16$",
+     "entre $0$ et $6$",
+     "entre $6$ et $16$",
+     "entre $0$ et $96$"
+    ],
+    "bonne": 0,
+    "expl": "M est sur [DC], qui mesure $16$ cm.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 1"
+   },
+   {
+    "q": "Une situation de proportionnalité est représentée par…",
+    "choix": [
+     "des points alignés avec l’origine",
+     "des points alignés",
+     "une courbe qui monte",
+     "des points sur une droite horizontale"
+    ],
+    "bonne": 0,
+    "expl": "Points alignés ET droite passant par l’origine.",
+    "src": "Cahier Sésamath 4e (2021), B1 série 1, exercice corrigé"
+   },
+   {
+    "q": "Les points (0 ; 3), (2 ; 4), (6 ; 6) sont…",
+    "choix": [
+     "alignés, mais pas avec l’origine",
+     "alignés avec l’origine",
+     "non alignés",
+     "sur une droite horizontale"
+    ],
+    "bonne": 0,
+    "expl": "Ils sont alignés, mais $0$ donne $3$.",
+    "src": "Cahier Sésamath 4e (2021), B1 série 1 ex. 1 (graphique 2)"
+   },
+   {
+    "q": "Les points (0 ; 0), (2 ; 1), (4 ; 4), (6 ; 9) sont…",
+    "choix": [
+     "non alignés",
+     "alignés avec l’origine",
+     "alignés, mais pas avec l’origine",
+     "sur une droite horizontale"
+    ],
+    "bonne": 0,
+    "expl": "De $2$ à $4$ on monte de $3$, de $4$ à $6$ de $5$.",
+    "src": "Cahier Sésamath 4e (2021), B1 série 1 ex. 1 (graphique 3)"
+   },
+   {
+    "q": "$R=3{,}06\\times v^2$. Quand la vitesse double, la résistance de l’air est…",
+    "choix": [
+     "multipliée par $4$",
+     "multipliée par $2$",
+     "augmentée de $2$",
+     "inchangée"
+    ],
+    "bonne": 0,
+    "expl": "$(2v)^2=4v^2$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 6, question adaptée"
+   },
+   {
+    "q": "Tarif B : $0{,}10$ € par élève. Le prix pour $x$ élèves est…",
+    "choix": [
+     "$0{,}1x$",
+     "$x+0{,}1$",
+     "$10x$",
+     "$\\dfrac{x}{0{,}1}$"
+    ],
+    "bonne": 0,
+    "expl": "On multiplie par $0{,}10$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 7 ex. 2"
+   },
+   {
+    "q": "Quel tarif est représenté par une droite passant par l’origine ?",
+    "choix": [
+     "B : $0{,}10$ € par élève",
+     "A : $19$ € quel que soit le nombre",
+     "C : $8$ € plus $0{,}05$ € par élève",
+     "aucun"
+    ],
+    "bonne": 0,
+    "expl": "Seul le tarif B est proportionnel au nombre d’élèves.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 7 ex. 2"
+   },
+   {
+    "q": "Un enclos contre un mur, $21$ m de grillage, profondeur $x$. Sa largeur est…",
+    "choix": [
+     "$21-2x$",
+     "$21-x$",
+     "$21+2x$",
+     "$\\dfrac{21}{x}$"
+    ],
+    "bonne": 0,
+    "expl": "Deux côtés de longueur $x$ utilisent $2x$ de grillage.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 7 ex. 4"
+   },
+   {
+    "q": "On associe à $x$ le nombre $x^2-2x-1$. Pour $x=-1$, on obtient…",
+    "choix": [
+     "$2$",
+     "$-4$",
+     "$0$",
+     "$-2$"
+    ],
+    "bonne": 0,
+    "expl": "$1+2-1=2$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 6 ex. 1"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Programme de calcul",
+    "texte": "Programme : ajouter $5$, multiplier par $3$, soustraire $6$. Avec $2$ on obtient {{15}} ; avec $x$, on obtient $3x+$ {{9}}.",
+    "expl": "$(x+5)\\times3-6=3x+9$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 2"
+   },
+   {
+    "titre": "Remonter un programme",
+    "texte": "Pour retrouver le nombre de départ, on fait les opérations {{inverses|inverse}} dans l’ordre {{inverse}}.",
+    "expl": "Exemple : $18+6=24$ ; $24\\div3=8$ ; $8-5=3$.",
+    "src": "Cours B3 §1.1"
+   },
+   {
+    "titre": "Proportionnalité et graphique",
+    "texte": "Une situation de proportionnalité est représentée par des points {{alignés|alignes}} avec l’{{origine}} du repère.",
+    "expl": "Si la droite ne passe pas par l’origine, ce n’est pas de la proportionnalité.",
+    "src": "Cahier Sésamath 4e (2021), B1 série 1, exercice corrigé"
+   },
+   {
+    "titre": "Soldes",
+    "texte": "Remise de $15\\,\\%$ : le prix soldé est $P=$ {{0,85|0.85}} $\\times p$. Pour $p=28$, $P=$ {{23,8|23,80|23.8}} €.",
+    "expl": "$28\\times0{,}85=23{,}80$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 4"
+   },
+   {
+    "titre": "Lire un graphique",
+    "texte": "L’avion consomme $36$ t en $6$ h. Il consomme donc {{6}} t par heure, et {{12}} t en $2$ h.",
+    "expl": "$36\\div6=6$ ; $6\\times2=12$.",
+    "src": "Cahier Sésamath 4e (2021), B1 série 1 ex. 4"
+   },
+   {
+    "titre": "Une aire",
+    "texte": "L’aire de l’enclos est $x\\times(21-2x)$. Pour $x=5$, elle vaut {{55}} m² ; pour $x=10$, elle vaut {{10}} m².",
+    "expl": "$5\\times11=55$ ; $10\\times1=10$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 7 ex. 4"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Programme : multiplier par $2$, puis ajouter $3$. Quel nombre donne $11$ ?",
+    "choix": [
+     "$4$",
+     "$7$",
+     "$25$",
+     "$5{,}5$"
+    ],
+    "bonne": 0,
+    "expl": "$11-3=8$ ; $8\\div2=4$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 2, nombres modifiés"
+   },
+   {
+    "q": "Programme : ajouter $4$, multiplier par $3$, soustraire $5$. Pour $x$, on obtient…",
+    "choix": [
+     "$3x+7$",
+     "$3x-1$",
+     "$3x+17$",
+     "$x+2$"
+    ],
+    "bonne": 0,
+    "expl": "$(x+4)\\times3-5=3x+12-5=3x+7$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 2, nombres modifiés"
+   },
+   {
+    "q": "Même programme : quel nombre faut-il choisir pour obtenir $25$ ?",
+    "choix": [
+     "$6$",
+     "$10$",
+     "$8$",
+     "$82$"
+    ],
+    "bonne": 0,
+    "expl": "$25+5=30$ ; $30\\div3=10$ ; $10-4=6$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 2, nombres modifiés"
+   },
+   {
+    "q": "Programme : ajouter $4$, multiplier par $3$, soustraire $5$. Le résultat est-il proportionnel au nombre choisi ?",
+    "choix": [
+     "non, car $0$ donne $7$",
+     "oui, on multiplie par $3$",
+     "oui, on ajoute $7$",
+     "non, car $1$ donne $1$"
+    ],
+    "bonne": 0,
+    "expl": "$0$ donne $3\\times0+7=7$, pas $0$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 2, nombres modifiés"
+   },
+   {
+    "q": "Programme : soustraire $4$, puis élever au carré. Quel nombre donne $0$ ?",
+    "choix": [
+     "$4$",
+     "$-4$",
+     "$0$",
+     "$16$"
+    ],
+    "bonne": 0,
+    "expl": "$x-4=0$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 3, nombres modifiés"
+   },
+   {
+    "q": "Même programme : quels nombres donnent $16$ ?",
+    "choix": [
+     "$0$ et $8$",
+     "$8$ seulement",
+     "$4$ et $-4$",
+     "$0$ seulement"
+    ],
+    "bonne": 0,
+    "expl": "$x-4=-4$ ou $x-4=4$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 3, nombres modifiés"
+   },
+   {
+    "q": "Remise de $30\\,\\%$. Le prix soldé d’un article à $p$ € est…",
+    "choix": [
+     "$0{,}7\\times p$",
+     "$p-30$",
+     "$0{,}3\\times p$",
+     "$1{,}3\\times p$"
+    ],
+    "bonne": 0,
+    "expl": "$p-0{,}3p=0{,}7p$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 4, nombres modifiés"
+   },
+   {
+    "q": "Remise de $30\\,\\%$. Un article est soldé à $49$ €. Prix de départ ?",
+    "choix": [
+     "$70$ €",
+     "$34{,}30$ €",
+     "$63{,}70$ €",
+     "$79$ €"
+    ],
+    "bonne": 0,
+    "expl": "$49\\div0{,}7=70$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 4, nombres modifiés"
+   },
+   {
+    "q": "$R=3{,}06\\times v^2$. À $130$ km/h, $R$ vaut…",
+    "choix": [
+     "$51\\,714$ N",
+     "$397{,}8$ N",
+     "$16\\,900$ N",
+     "$5\\,171{,}4$ N"
+    ],
+    "bonne": 0,
+    "expl": "$3{,}06\\times16\\,900=51\\,714$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 6"
+   },
+   {
+    "q": "Rectangle de $7$ cm sur $5$ cm, M sur [AB], AM $=x$. Aire de AMCD : $17{,}5+2{,}5x$. Pour $x=7$, elle vaut…",
+    "choix": [
+     "$35$ cm²",
+     "$17{,}5$ cm²",
+     "$24{,}5$ cm²",
+     "$52{,}5$ cm²"
+    ],
+    "bonne": 0,
+    "expl": "$17{,}5+17{,}5=35$ : c’est l’aire du rectangle entier.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 3 ex. 7"
+   },
+   {
+    "q": "Une droite passe par (0 ; $-1$) et (1 ; 1). Elle représente…",
+    "choix": [
+     "$2x-1$",
+     "$x-1$",
+     "$2x+1$",
+     "$-x+1$"
+    ],
+    "bonne": 0,
+    "expl": "$2\\times0-1=-1$ et $2\\times1-1=1$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 6 ex. 4"
+   },
+   {
+    "q": "On associe à $x$ le nombre $4x-3$. Quel point n’est PAS sur sa représentation ?",
+    "choix": [
+     "(2 ; 4)",
+     "(0 ; $-3$)",
+     "(1 ; 1)",
+     "(2 ; 5)"
+    ],
+    "bonne": 0,
+    "expl": "Pour $x=2$ : $4\\times2-3=5$, pas $4$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 6 ex. 4, nombres modifiés"
+   },
+   {
+    "q": "Sur la représentation de $x^2-2x-1$, pour quel $x$ obtient-on le plus petit nombre (entre $-1$ et $4$) ?",
+    "choix": [
+     "$1$",
+     "$0$",
+     "$-1$",
+     "$4$"
+    ],
+    "bonne": 0,
+    "expl": "Pour $x=1$ : $1-2-1=-2$, le plus petit.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 6 ex. 1"
+   },
+   {
+    "q": "Les points de la représentation de $x^2-2x-1$ sont…",
+    "choix": [
+     "sur une courbe, non alignés",
+     "alignés avec l’origine",
+     "alignés, mais pas avec l’origine",
+     "sur une droite horizontale"
+    ],
+    "bonne": 0,
+    "expl": "(0 ; $-1$), (1 ; $-2$), (2 ; $-1$) ne sont pas alignés.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 6 ex. 1"
+   },
+   {
+    "q": "Les points (2 ; $1{,}5$), (4 ; 3), (6 ; $4{,}5$) et (10 ; $7{,}5$) représentent…",
+    "choix": [
+     "une situation de proportionnalité (coefficient $0{,}75$)",
+     "une situation de proportionnalité (coefficient $1{,}5$)",
+     "une situation qui n’est pas de proportionnalité",
+     "une situation de proportionnalité (coefficient $2$)"
+    ],
+    "bonne": 0,
+    "expl": "$1{,}5\\div2=3\\div4=0{,}75$.",
+    "src": "Cahier Sésamath 4e (2021), B1 série 1 ex. 1 (graphique 4)"
+   },
+   {
+    "q": "Les tee-shirts coûtent $5$ € l’un. Prix de $7$ tee-shirts ?",
+    "choix": [
+     "$35$ €",
+     "$12$ €",
+     "$28$ €",
+     "$30$ €"
+    ],
+    "bonne": 0,
+    "expl": "$5\\times7=35$.",
+    "src": "Cahier Sésamath 4e (2021), B1 série 1 ex. 5"
+   },
+   {
+    "q": "En solde, $3$ tee-shirts coûtent $12$ €. Prix de $5$ tee-shirts soldés ?",
+    "choix": [
+     "$20$ €",
+     "$25$ €",
+     "$15$ €",
+     "$17$ €"
+    ],
+    "bonne": 0,
+    "expl": "$4$ € l’un, donc $20$ €.",
+    "src": "Cahier Sésamath 4e (2021), B1 série 1 ex. 5"
+   },
+   {
+    "q": "Tarifs : A $19$ € ; B $0{,}10$ € par élève ; C $8$ € $+\\,0{,}05$ € par élève. Le moins cher pour $300$ élèves ?",
+    "choix": [
+     "A",
+     "B",
+     "C",
+     "B et C à égalité"
+    ],
+    "bonne": 0,
+    "expl": "A : $19$ ; B : $30$ ; C : $23$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 7 ex. 2"
+   },
+   {
+    "q": "Mêmes tarifs. Le moins cher pour $100$ élèves ?",
+    "choix": [
+     "B",
+     "A",
+     "C",
+     "A et C à égalité"
+    ],
+    "bonne": 0,
+    "expl": "A : $19$ ; B : $10$ ; C : $13$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 7 ex. 2"
+   },
+   {
+    "q": "Aire de l’enclos : $x\\times(21-2x)$. Parmi ces valeurs entières de $x$, laquelle donne la plus grande aire ?",
+    "choix": [
+     "$5$",
+     "$3$",
+     "$7$",
+     "$10$"
+    ],
+    "bonne": 0,
+    "expl": "$55$ m² pour $x=5$ ; $45$ ; $49$ ; $10$.",
+    "src": "Cahier Sésamath 3e (2021), B3 série 7 ex. 4"
+   }
+  ]
+ }
+}

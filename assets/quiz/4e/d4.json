@@ -1,0 +1,791 @@
+{
+ "chapitre": 13,
+ "titre": "Triangle et proportionnalité",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "I et J sont les milieux de [AB] et [AC] ; BC $= 9$ cm. Combien mesure IJ, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "4,5",
+     "4.5",
+     "4,5 cm",
+     "4.5 cm"
+    ],
+    "mode": "num",
+    "aff": "$4{,}5$ cm",
+    "expl": "Théorème 2 : IJ $=$ BC $\\div 2$.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 1, exercice corrigé, nombres modifiés"
+   },
+   {
+    "q": "I et J sont les milieux de [AB] et [AC] ; IJ $= 3{,}5$ cm. Combien mesure BC, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "7",
+     "7 cm"
+    ],
+    "mode": "num",
+    "aff": "$7$ cm",
+    "expl": "BC $= 2 \\times$ IJ.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 1 ex. 5, nombres modifiés"
+   },
+   {
+    "q": "Dans le triangle GHR, D et C sont les milieux de [GH] et [GR] ; HR $= 27$ mm. Combien mesure CD, en mm ?",
+    "type": "saisie",
+    "rep": [
+     "13,5",
+     "13.5",
+     "13,5 mm",
+     "13.5 mm"
+    ],
+    "mode": "num",
+    "aff": "$13{,}5$ mm",
+    "expl": "$27 \\div 2 = 13{,}5$.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 1, exercice corrigé, nombres modifiés"
+   },
+   {
+    "q": "G est le milieu de [EF], I est sur [ED] et (GI) // (FD) ; ED $= 7$ cm. Combien mesure EI, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "3,5",
+     "3.5",
+     "3,5 cm",
+     "3.5 cm"
+    ],
+    "mode": "num",
+    "aff": "$3{,}5$ cm",
+    "expl": "Théorème 3 : I est le milieu de [ED].",
+    "src": "Cahier Sésamath 4e (2021), D4 série 1 ex. 5, nombres modifiés"
+   },
+   {
+    "q": "Avec la même figure, GI $= 5$ cm. Combien mesure FD, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "10",
+     "10 cm"
+    ],
+    "mode": "num",
+    "aff": "$10$ cm",
+    "expl": "Théorème 2 : FD $= 2 \\times$ GI.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 1 ex. 5, nombres modifiés"
+   },
+   {
+    "q": "M est le milieu de [EG], la parallèle à (FG) passant par M coupe [EF] en N ; EF $= 5$ cm. Combien mesure EN, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "2,5",
+     "2.5",
+     "2,5 cm",
+     "2.5 cm"
+    ],
+    "mode": "num",
+    "aff": "$2{,}5$ cm",
+    "expl": "N est le milieu de [EF].",
+    "src": "Cahier Sésamath 4e (2021), D4 série 1 ex. 7, nombres modifiés"
+   },
+   {
+    "q": "Avec la même figure, FG $= 3{,}3$ cm. Combien mesure MN, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "1,65",
+     "1.65",
+     "1,65 cm",
+     "1.65 cm"
+    ],
+    "mode": "num",
+    "aff": "$1{,}65$ cm",
+    "expl": "$3{,}3 \\div 2 = 1{,}65$.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 1 ex. 7, nombres modifiés"
+   },
+   {
+    "q": "Un triangle a des côtés de $8$ cm, $6$ cm et $9$ cm. Quel est le périmètre du triangle formé par les milieux de ses côtés, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "11,5",
+     "11.5",
+     "11,5 cm",
+     "11.5 cm"
+    ],
+    "mode": "num",
+    "aff": "$11{,}5$ cm",
+    "expl": "Chaque côté est divisé par 2 : $23 \\div 2 = 11{,}5$.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 2 ex. 1, énoncé modifié"
+   },
+   {
+    "q": "Un triangle a une aire de $7{,}3$ cm². Une médiane le partage en deux triangles. Quelle est l’aire de chacun, en cm² ?",
+    "type": "saisie",
+    "rep": [
+     "3,65",
+     "3.65",
+     "3,65 cm²",
+     "3,65 cm2",
+     "3.65 cm²",
+     "3.65 cm2"
+    ],
+    "mode": "num",
+    "aff": "$3{,}65$ cm²",
+    "expl": "La médiane partage l’aire en deux.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 11"
+   },
+   {
+    "q": "REC est rectangle en E avec ER $= 5$ cm et EC $= 4$ cm ; J est le milieu de [RC]. Quelle est l’aire de EJC, en cm² ?",
+    "type": "saisie",
+    "rep": [
+     "5",
+     "5 cm²",
+     "5 cm2"
+    ],
+    "mode": "num",
+    "aff": "$5$ cm²",
+    "expl": "Aire de REC : $10$ cm², partagée en deux par la médiane (EJ).",
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 9, nombres modifiés"
+   },
+   {
+    "q": "SABCD est une pyramide régulière de base carrée, de centre O, avec DB $= 5$ cm. M et J sont les milieux de [SO] et [SB]. Combien mesure MJ, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "1,25",
+     "1.25",
+     "1,25 cm",
+     "1.25 cm"
+    ],
+    "mode": "num",
+    "aff": "$1{,}25$ cm",
+    "expl": "OB $= 2{,}5$ et MJ $=$ OB $\\div 2$.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 1 ex. 9, nombres modifiés"
+   },
+   {
+    "q": "Une voile PMW : C est le milieu de [MP] et la couture (CT) est parallèle à (MW), qui mesure $3{,}40$ m. Combien mesure CT, en m ?",
+    "type": "saisie",
+    "rep": [
+     "1,7",
+     "1.7",
+     "1,7 m",
+     "1.7 m"
+    ],
+    "mode": "num",
+    "aff": "$1{,}7$ m",
+    "expl": "$3{,}4 \\div 2 = 1{,}7$.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 2 ex. 7, nombres modifiés"
+   },
+   {
+    "q": "RST est rectangle en R, RS $= 4{,}5$ cm, ST $= 7{,}5$ cm. Combien mesure RT, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "6",
+     "6 cm"
+    ],
+    "mode": "num",
+    "aff": "$6$ cm",
+    "expl": "$56{,}25 - 20{,}25 = 36$.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 2 ex. 6"
+   },
+   {
+    "q": "Avec le même triangle, P et M sont les milieux de [RS] et [RT]. Combien mesure PM, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "3,75",
+     "3.75",
+     "3,75 cm",
+     "3.75 cm"
+    ],
+    "mode": "num",
+    "aff": "$3{,}75$ cm",
+    "expl": "PM $=$ ST $\\div 2$.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 2 ex. 6, nombres modifiés"
+   },
+   {
+    "q": "M est sur [AB] avec AB $= 2{,}4$ cm. Combien doit mesurer AM, en cm, pour que M soit le milieu de [AB] ?",
+    "type": "saisie",
+    "rep": [
+     "1,2",
+     "1.2",
+     "1,2 cm",
+     "1.2 cm"
+    ],
+    "mode": "num",
+    "aff": "$1{,}2$ cm",
+    "expl": "$2{,}4 \\div 2 = 1{,}2$.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 2 ex. 1, nombres modifiés"
+   },
+   {
+    "q": "Dans le triangle VST, P et R sont les milieux de [VS] et [VT] ; ST $= 5$ cm. Combien mesure PR, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "2,5",
+     "2.5",
+     "2,5 cm",
+     "2.5 cm"
+    ],
+    "mode": "num",
+    "aff": "$2{,}5$ cm",
+    "expl": "Théorème 2.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 2 ex. 2, nombres modifiés"
+   },
+   {
+    "q": "Un triangle a une aire de $12$ cm². Combien de cm² mesure chacun des deux triangles obtenus en traçant une médiane ?",
+    "type": "saisie",
+    "rep": [
+     "6",
+     "6 cm²",
+     "6 cm2"
+    ],
+    "mode": "num",
+    "aff": "$6$ cm²",
+    "expl": "$12 \\div 2 = 6$.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 10"
+   },
+   {
+    "q": "Combien un triangle a-t-il de médianes ?",
+    "type": "saisie",
+    "rep": [
+     "3",
+     "trois"
+    ],
+    "mode": "num",
+    "expl": "Une par sommet.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 1"
+   },
+   {
+    "q": "Un triangle équilatéral a un côté de $8$ cm. On relie les milieux de ses trois côtés. Quel est le côté du petit triangle, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "4",
+     "4 cm"
+    ],
+    "mode": "num",
+    "aff": "$4$ cm",
+    "expl": "Chaque côté est la moitié d’un côté du grand triangle.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 2 ex. 1, énoncé modifié"
+   },
+   {
+    "q": "Dans le triangle SOU, R et T sont les milieux de [US] et [OS], et OU $= 7$ cm. Combien mesure RT, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "3,5",
+     "3.5",
+     "3,5 cm",
+     "3.5 cm"
+    ],
+    "mode": "num",
+    "aff": "$3{,}5$ cm",
+    "expl": "$7 \\div 2$.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 11, énoncé complété"
+   },
+   {
+    "q": "Dans un triangle isocèle en A, la médiane issue de A est-elle aussi la hauteur issue de A ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 0,
+    "expl": "Oui : c’est l’axe de symétrie du triangle.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 5"
+   },
+   {
+    "q": "Si une droite passe par le milieu d’un côté d’un triangle, est-elle forcément parallèle à un autre côté ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "expl": "Non : il faut qu’elle passe aussi par le milieu d’un deuxième côté.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 2 ex. 1"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Une médiane d’un triangle passe par :",
+    "choix": [
+     "un sommet et le milieu du côté opposé",
+     "un sommet et perpendiculairement au côté opposé",
+     "le milieu d’un côté perpendiculairement à ce côté",
+     "deux sommets"
+    ],
+    "bonne": 0,
+    "expl": "Définition de la médiane.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 1"
+   },
+   {
+    "q": "Une hauteur d’un triangle :",
+    "choix": [
+     "passe par un sommet et est perpendiculaire au côté opposé",
+     "passe toujours par le milieu d’un côté",
+     "partage un angle en deux",
+     "est parallèle à un côté"
+    ],
+    "bonne": 0,
+    "expl": "Définition de la hauteur.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 5"
+   },
+   {
+    "q": "La médiatrice d’un côté :",
+    "choix": [
+     "est perpendiculaire à ce côté en son milieu",
+     "passe toujours par un sommet",
+     "partage l’angle opposé en deux",
+     "est parallèle au côté"
+    ],
+    "bonne": 0,
+    "expl": "Définition de la médiatrice.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 6"
+   },
+   {
+    "q": "Une droite qui partage un angle en deux angles de même mesure est :",
+    "choix": [
+     "une bissectrice",
+     "une médiane",
+     "une hauteur",
+     "une médiatrice"
+    ],
+    "bonne": 0,
+    "expl": "Définition de la bissectrice.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 6"
+   },
+   {
+    "q": "Le centre du cercle circonscrit est le point d’intersection :",
+    "choix": [
+     "des médiatrices",
+     "des médianes",
+     "des hauteurs",
+     "des bissectrices"
+    ],
+    "bonne": 0,
+    "expl": "Il est équidistant des trois sommets.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 6"
+   },
+   {
+    "q": "Théorème 1 : si une droite passe par les milieux de deux côtés d’un triangle, alors elle est :",
+    "choix": [
+     "parallèle au troisième côté",
+     "perpendiculaire au troisième côté",
+     "égale au troisième côté",
+     "la médiane du triangle"
+    ],
+    "bonne": 0,
+    "expl": "C’est le premier théorème de la droite des milieux.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 2"
+   },
+   {
+    "q": "Théorème 2 : le segment qui joint les milieux de deux côtés mesure :",
+    "choix": [
+     "la moitié du troisième côté",
+     "le double du troisième côté",
+     "autant que le troisième côté",
+     "le tiers du troisième côté"
+    ],
+    "bonne": 0,
+    "expl": "C’est le deuxième théorème.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 1"
+   },
+   {
+    "q": "Théorème 3 : une droite qui passe par le milieu d’un côté et est parallèle à un deuxième côté :",
+    "choix": [
+     "coupe le troisième côté en son milieu",
+     "passe par le sommet opposé",
+     "est une hauteur",
+     "ne coupe pas le troisième côté"
+    ],
+    "bonne": 0,
+    "expl": "C’est le troisième théorème.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 1 ex. 5"
+   },
+   {
+    "q": "Pour démontrer que deux droites sont parallèles avec la droite des milieux, il faut d’abord :",
+    "choix": [
+     "prouver que deux points sont des milieux",
+     "mesurer les angles",
+     "calculer une aire",
+     "utiliser Pythagore"
+    ],
+    "bonne": 0,
+    "expl": "Le théorème 1 a besoin de deux milieux.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 2, exercice corrigé"
+   },
+   {
+    "q": "TR $= 4$ ; TM $= 8$ ; TS $= 3$ ; TE $= 6$ avec R sur [TM] et S sur [TE]. Alors :",
+    "choix": [
+     "(RS) // (ME)",
+     "(RS) ⊥ (ME)",
+     "RS $=$ ME",
+     "on ne peut rien dire"
+    ],
+    "bonne": 0,
+    "expl": "R et S sont les milieux : théorème 1.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 2, exercice corrigé"
+   },
+   {
+    "q": "SV $= 0{,}45$ ; SG $= 0{,}9$ ; SC $= 0{,}75$ ; SA $= 1{,}5$ (V sur [SG], C sur [SA]). Les droites (CV) et (GA) sont :",
+    "choix": [
+     "parallèles",
+     "perpendiculaires",
+     "sécantes en S",
+     "confondues"
+    ],
+    "bonne": 0,
+    "expl": "V et C sont des milieux.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 2 ex. 4, nombres modifiés"
+   },
+   {
+    "q": "Dans un triangle isocèle en A, la droite issue de A qui est à la fois médiane, hauteur et bissectrice est :",
+    "choix": [
+     "l’axe de symétrie",
+     "le côté [AB]",
+     "parallèle à la base",
+     "la médiatrice de [AB]"
+    ],
+    "bonne": 0,
+    "expl": "Les droites remarquables issues de A sont confondues.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 5"
+   },
+   {
+    "q": "Dans un triangle rectangle, deux des hauteurs sont :",
+    "choix": [
+     "les côtés de l’angle droit",
+     "les médianes",
+     "l’hypoténuse et une médiane",
+     "extérieures au triangle"
+    ],
+    "bonne": 0,
+    "expl": "Chaque côté de l’angle droit est perpendiculaire à l’autre.",
+    "src": "Cahier Sésamath 5e (2026), B4 À retenir"
+   },
+   {
+    "q": "Une médiane partage un triangle en deux triangles qui ont :",
+    "choix": [
+     "la même aire",
+     "le même périmètre",
+     "les mêmes angles",
+     "la même forme"
+    ],
+    "bonne": 0,
+    "expl": "Même hauteur et bases égales.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 10"
+   },
+   {
+    "q": "M, N, P sont les milieux des côtés de ABC. Le triangle MNP a :",
+    "choix": [
+     "des côtés deux fois plus courts que ABC",
+     "les mêmes côtés que ABC",
+     "des côtés deux fois plus longs",
+     "toujours un angle droit"
+    ],
+    "bonne": 0,
+    "expl": "Chaque côté de MNP joint deux milieux.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 2 ex. 1, énoncé modifié"
+   },
+   {
+    "q": "Les trois médianes d’un triangle sont :",
+    "choix": [
+     "concourantes",
+     "parallèles",
+     "de même longueur",
+     "perpendiculaires aux côtés"
+    ],
+    "bonne": 0,
+    "expl": "Elles se coupent en un même point.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 8"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Médiane",
+    "texte": "Une médiane d’un triangle est une droite qui passe par un {{sommet}} et par le {{milieu}} du côté opposé.",
+    "expl": "Il y a trois médianes, concourantes.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 1"
+   },
+   {
+    "titre": "Hauteur",
+    "texte": "Une hauteur d’un triangle passe par un sommet et est {{perpendiculaire}} au côté opposé.",
+    "expl": "Elle peut être extérieure au triangle.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 5"
+   },
+   {
+    "titre": "Théorème 1",
+    "texte": "Si une droite passe par les {{milieux}} de deux côtés d’un triangle, alors elle est {{parallèle|parallele}} au troisième côté.",
+    "expl": "Premier théorème de la droite des milieux.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 2"
+   },
+   {
+    "titre": "Théorème 2",
+    "texte": "Le segment qui joint les milieux de deux côtés d’un triangle mesure la {{moitié|moitie}} du troisième côté.",
+    "expl": "Deuxième théorème.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 1"
+   },
+   {
+    "titre": "Théorème 3",
+    "texte": "Si une droite passe par le milieu d’un côté et est parallèle à un deuxième côté, alors elle coupe le troisième côté en son {{milieu}}.",
+    "expl": "Troisième théorème.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 1 ex. 5"
+   },
+   {
+    "titre": "Calcul",
+    "texte": "I et J sont les milieux de [AB] et [AC] ; BC $= 12$ cm, donc IJ $=$ {{6}} cm.",
+    "expl": "$12 \\div 2 = 6$.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 1, nombres modifiés"
+   },
+   {
+    "titre": "Médiane et aire",
+    "texte": "Une médiane partage un triangle d’aire $10$ cm² en deux triangles d’aire {{5}} cm² chacun.",
+    "expl": "Même hauteur, bases égales.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 11"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "ABC a pour côtés AB $= 8$ ; AC $= 6$ ; BC $= 9$. M et N sont les milieux de [AB] et [AC]. MN vaut :",
+    "choix": [
+     "$4{,}5$",
+     "$4$",
+     "$3$",
+     "$18$"
+    ],
+    "bonne": 0,
+    "expl": "MN $=$ BC $\\div 2$.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 2 ex. 1, énoncé modifié"
+   },
+   {
+    "q": "Dans le triangle EFD, G est le milieu de [EF] et (GI) // (FD), I sur [ED]. EI $= 3{,}5$ cm et GI $= 5$ cm. FD vaut :",
+    "choix": [
+     "$10$ cm",
+     "$7$ cm",
+     "$2{,}5$ cm",
+     "$5$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Théorème 3 puis théorème 2 : FD $= 2 \\times 5$.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 1 ex. 5, nombres modifiés"
+   },
+   {
+    "q": "Avec la même figure, ED vaut :",
+    "choix": [
+     "$7$ cm",
+     "$3{,}5$ cm",
+     "$10$ cm",
+     "$1{,}75$ cm"
+    ],
+    "bonne": 0,
+    "expl": "I est le milieu de [ED].",
+    "src": "Cahier Sésamath 4e (2021), D4 série 1 ex. 5, nombres modifiés"
+   },
+   {
+    "q": "RST rectangle en R, RS $= 8$ cm, ST $= 12$ cm, P et M milieux de [RS] et [RT]. PM vaut :",
+    "choix": [
+     "$6$ cm",
+     "$4$ cm",
+     "$12$ cm",
+     "$3$ cm"
+    ],
+    "bonne": 0,
+    "expl": "PM $=$ ST $\\div 2$.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 2 ex. 6, nombres modifiés"
+   },
+   {
+    "q": "Avec le même triangle, RT vaut :",
+    "choix": [
+     "$8$ cm",
+     "$4$ cm",
+     "$16$ cm",
+     "$\\sqrt{136}$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$100 - 36 = 64$.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 2 ex. 6, nombres modifiés"
+   },
+   {
+    "q": "Sur un quadrillage, O(0 ; 0), P(0 ; 4), T(0 ; 8), R(8 ; 0), F(16 ; 0). Les droites (PR) et (TF) sont :",
+    "choix": [
+     "parallèles",
+     "perpendiculaires",
+     "sécantes en O",
+     "confondues"
+    ],
+    "bonne": 0,
+    "expl": "P et R sont les milieux de [OT] et [OF].",
+    "src": "Cahier Sésamath 4e (2021), D4 série 2 ex. 5, figure modifiée"
+   },
+   {
+    "q": "SOU a une aire de $6$ cm² ; R et T sont les milieux de [US] et [OS]. L’aire de RTS est :",
+    "choix": [
+     "$1{,}5$ cm²",
+     "$3$ cm²",
+     "$2$ cm²",
+     "$0{,}75$ cm²"
+    ],
+    "bonne": 0,
+    "expl": "Deux médianes successives : $6 \\div 2 \\div 2$.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 11, nombres modifiés"
+   },
+   {
+    "q": "REC rectangle en E, ER $= 6$ cm, EC $= 4$ cm, J milieu de [RC]. EJ vaut environ :",
+    "choix": [
+     "$3{,}6$ cm",
+     "$7{,}2$ cm",
+     "$5$ cm",
+     "$2$ cm"
+    ],
+    "bonne": 0,
+    "expl": "J est le centre du cercle circonscrit : EJ $=$ RC $\\div 2 = \\sqrt{52} \\div 2$.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 9, nombres modifiés"
+   },
+   {
+    "q": "Dans le triangle MNP, I est le milieu de [NP]. Les triangles MIN et MIP ont :",
+    "choix": [
+     "la même aire",
+     "le même périmètre",
+     "les mêmes angles",
+     "des aires dans le rapport 2"
+    ],
+    "bonne": 0,
+    "expl": "Même hauteur issue de M et IN $=$ IP.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 10"
+   },
+   {
+    "q": "Avec la même figure, l’aire de MNP vaut :",
+    "choix": [
+     "$2 \\times$ aire de MIP",
+     "aire de MIP",
+     "$\\dfrac{1}{4} \\times$ aire de MIP",
+     "$4 \\times$ aire de MIP"
+    ],
+    "bonne": 0,
+    "expl": "NP $= 2 \\times$ IP.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 10"
+   },
+   {
+    "q": "Une droite (d) passe par A et par le milieu de [BC] dans le triangle ABC. (d) est :",
+    "choix": [
+     "la médiane issue de A",
+     "la hauteur issue de A",
+     "la médiatrice de [BC]",
+     "la bissectrice de l’angle en A"
+    ],
+    "bonne": 0,
+    "expl": "Elle passe par un sommet et le milieu du côté opposé.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 6"
+   },
+   {
+    "q": "Une droite (d) passe par C et est perpendiculaire à (AB). (d) est :",
+    "choix": [
+     "la hauteur issue de C",
+     "la médiane issue de C",
+     "la médiatrice de [AB]",
+     "parallèle à (AB)"
+    ],
+    "bonne": 0,
+    "expl": "Elle passe par un sommet et est perpendiculaire au côté opposé.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 6"
+   },
+   {
+    "q": "Dans le triangle VST, VP $= 1{,}6$ ; VS $= 3{,}2$ ; VR $= 2{,}1$ ; VT $= 4{,}2$ (P sur [VS], R sur [VT]) et ST $= 5$. PR vaut :",
+    "choix": [
+     "$2{,}5$",
+     "$10$",
+     "$5$",
+     "$3{,}7$"
+    ],
+    "bonne": 0,
+    "expl": "P et R sont des milieux : PR $=$ ST $\\div 2$.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 2 ex. 2, nombres modifiés"
+   },
+   {
+    "q": "Une pyramide régulière SABCD de hauteur [SO], DB $= 10$ cm. M milieu de [SO], (MJ) // (OB) avec J sur [SB]. MJ vaut :",
+    "choix": [
+     "$2{,}5$ cm",
+     "$5$ cm",
+     "$10$ cm",
+     "$1{,}25$ cm"
+    ],
+    "bonne": 0,
+    "expl": "OB $= 5$ ; théorème 3 puis théorème 2.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 1 ex. 9, nombres modifiés"
+   },
+   {
+    "q": "Une voile PMW : PC $= 1{,}2$ ; PM $= 2{,}4$ ; PT $= 1{,}8$ ; PW $= 3{,}6$. La couture (CT) est :",
+    "choix": [
+     "parallèle à (MW)",
+     "perpendiculaire à (MW)",
+     "la médiane issue de P",
+     "on ne peut pas savoir"
+    ],
+    "bonne": 0,
+    "expl": "C et T sont les milieux de [PM] et [PW].",
+    "src": "Cahier Sésamath 4e (2021), D4 série 2 ex. 7, nombres modifiés"
+   },
+   {
+    "q": "Un triangle a un périmètre de $24$ cm. Le triangle formé par les milieux de ses côtés a un périmètre de :",
+    "choix": [
+     "$12$ cm",
+     "$48$ cm",
+     "$8$ cm",
+     "$6$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Chaque côté est divisé par 2.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 2 ex. 1, énoncé modifié"
+   },
+   {
+    "q": "Dans un triangle équilatéral, la médiane issue d’un sommet est aussi :",
+    "choix": [
+     "la hauteur, la bissectrice et la médiatrice du côté opposé",
+     "seulement la hauteur",
+     "parallèle à un côté",
+     "plus longue que les côtés"
+    ],
+    "bonne": 0,
+    "expl": "Toutes les droites remarquables issues d’un sommet sont confondues.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 5"
+   },
+   {
+    "q": "M est sur [AB], AM $= 3$, AB $= 6$ ; N est sur [AC], AN $= 2$, AC $= 5$. Avec la droite des milieux, on peut conclure :",
+    "choix": [
+     "rien sur (MN) et (BC)",
+     "que (MN) // (BC)",
+     "que MN $=$ BC $\\div 2$",
+     "que (MN) ⊥ (BC)"
+    ],
+    "bonne": 0,
+    "expl": "N n’est pas le milieu de [AC].",
+    "src": "Cahier Sésamath 4e (2021), D4 série 2 ex. 1, nombres modifiés"
+   },
+   {
+    "q": "Dans EFG, EF $= 7$, EG $= 6$, FG $= 4$ ; M est le milieu de [EG] et (MN) // (FG) avec N sur [EF]. EN et MN valent :",
+    "choix": [
+     "$3{,}5$ et $2$",
+     "$3$ et $2$",
+     "$3{,}5$ et $4$",
+     "$7$ et $8$"
+    ],
+    "bonne": 0,
+    "expl": "N est le milieu de [EF] et MN $=$ FG $\\div 2$.",
+    "src": "Cahier Sésamath 4e (2021), D4 série 1 ex. 7, nombres modifiés"
+   },
+   {
+    "q": "L’aire du triangle REC rectangle en E (ER $= 5$, EC $= 4$) est partagée par la médiane (EJ). L’aire de EJC est :",
+    "choix": [
+     "$5$",
+     "$10$",
+     "$20$",
+     "$2{,}5$"
+    ],
+    "bonne": 0,
+    "expl": "$5 \\times 4 \\div 2 \\div 2 = 5$.",
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 9, nombres modifiés"
+   }
+  ]
+ }
+}

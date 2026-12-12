@@ -1,0 +1,787 @@
+{
+ "chapitre": 6,
+ "titre": "Calcul littéral",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Développe $3(x+7)$.",
+    "type": "saisie",
+    "rep": [
+     "3x+21"
+    ],
+    "mode": "dev",
+    "aff": "$3x+21$",
+    "expl": "$3\\times x+3\\times7=3x+21$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. corrigé"
+   },
+   {
+    "q": "Développe $5(a+9)$.",
+    "type": "saisie",
+    "rep": [
+     "5a+45"
+    ],
+    "mode": "dev",
+    "aff": "$5a+45$",
+    "expl": "$5\\times a+5\\times9=5a+45$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 5 A"
+   },
+   {
+    "q": "Développe $3(b-4)$.",
+    "type": "saisie",
+    "rep": [
+     "3b-12"
+    ],
+    "mode": "dev",
+    "aff": "$3b-12$",
+    "expl": "$3\\times b-3\\times4=3b-12$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 5 D"
+   },
+   {
+    "q": "Développe $-4(7+u)$.",
+    "type": "saisie",
+    "rep": [
+     "-28-4u"
+    ],
+    "mode": "dev",
+    "aff": "$-28-4u$",
+    "expl": "$(-4)\\times7+(-4)\\times u=-28-4u$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 5 G"
+   },
+   {
+    "q": "Développe $-2(5x-1)$.",
+    "type": "saisie",
+    "rep": [
+     "-10x+2"
+    ],
+    "mode": "dev",
+    "aff": "$-10x+2$",
+    "expl": "$(-2)\\times5x+(-2)\\times(-1)=-10x+2$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 5 I"
+   },
+   {
+    "q": "Développe $x(x+6)$.",
+    "type": "saisie",
+    "rep": [
+     "x²+6x"
+    ],
+    "mode": "dev",
+    "aff": "$x^2+6x$",
+    "expl": "$x\\times x+x\\times6=x^2+6x$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 9 F"
+   },
+   {
+    "q": "Développe $-w(-1+w)$.",
+    "type": "saisie",
+    "rep": [
+     "w-w²"
+    ],
+    "mode": "dev",
+    "aff": "$w-w^2$",
+    "expl": "$(-w)\\times(-1)+(-w)\\times w=w-w^2$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 5 E"
+   },
+   {
+    "q": "Calcule mentalement $24\\times101$.",
+    "type": "saisie",
+    "rep": [
+     "2424",
+     "2 424"
+    ],
+    "mode": "num",
+    "aff": "$2\\,424$",
+    "expl": "$24\\times(100+1)=2\\,400+24=2\\,424$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 3"
+   },
+   {
+    "q": "Calcule mentalement $24\\times99$.",
+    "type": "saisie",
+    "rep": [
+     "2376",
+     "2 376"
+    ],
+    "mode": "num",
+    "aff": "$2\\,376$",
+    "expl": "$24\\times(100-1)=2\\,400-24=2\\,376$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 3"
+   },
+   {
+    "q": "Calcule mentalement $33\\times103$.",
+    "type": "saisie",
+    "rep": [
+     "3399",
+     "3 399"
+    ],
+    "mode": "num",
+    "aff": "$3\\,399$",
+    "expl": "$33\\times(100+3)=3\\,300+99=3\\,399$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 4"
+   },
+   {
+    "q": "Factorise $3x-9$.",
+    "type": "choix",
+    "choix": [
+     "$3(x-9)$",
+     "$3x(x-3)$",
+     "$3(x-3)$",
+     "$x(3-9)$"
+    ],
+    "bonne": 2,
+    "expl": "$3\\times x-3\\times3=3(x-3)$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 1 ex. 3 F"
+   },
+   {
+    "q": "Factorise $6y+6$.",
+    "type": "choix",
+    "choix": [
+     "$6(y+1)$",
+     "$6y$",
+     "$6(y+6)$",
+     "$y(6+6)$"
+    ],
+    "bonne": 0,
+    "expl": "$6\\times y+6\\times1=6(y+1)$ : il reste $1$ !",
+    "src": "Cahier Sésamath 4e (2021), A7 série 1 ex. 2 D"
+   },
+   {
+    "q": "Factorise $25m+15$.",
+    "type": "choix",
+    "choix": [
+     "$5(5m+15)$",
+     "$5(5m+3)$",
+     "$25(m+15)$",
+     "$5m(5+3)$"
+    ],
+    "bonne": 1,
+    "expl": "$5\\times5m+5\\times3=5(5m+3)$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 1 ex. 2 C"
+   },
+   {
+    "q": "Factorise $a^2-3a$.",
+    "type": "choix",
+    "choix": [
+     "$a(a-3a)$",
+     "$2a(a-3)$",
+     "$a^2(1-3)$",
+     "$a(a-3)$"
+    ],
+    "bonne": 3,
+    "expl": "$a\\times a-a\\times3=a(a-3)$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 1 ex. 5 E"
+   },
+   {
+    "q": "Factorise $2t^2+t$.",
+    "type": "choix",
+    "choix": [
+     "$2t(t+1)$",
+     "$t(2t)$",
+     "$t(2t+1)$",
+     "$t^2(2+t)$"
+    ],
+    "bonne": 2,
+    "expl": "$t\\times2t+t\\times1=t(2t+1)$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 1 ex. 4 B"
+   },
+   {
+    "q": "Supprime les parenthèses et réduis : $5x-(2x-3)$.",
+    "type": "choix",
+    "choix": [
+     "$3x+3$",
+     "$3x-3$",
+     "$7x-3$",
+     "$7x+3$"
+    ],
+    "bonne": 0,
+    "expl": "$5x-2x+3=3x+3$ : le signe $-$ change le signe de chaque terme.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 1 ex. 5 K"
+   },
+   {
+    "q": "Réduis $(6a+8)-(4a+2)$.",
+    "type": "choix",
+    "choix": [
+     "$2a+10$",
+     "$10a+10$",
+     "$2a+6$",
+     "$2a-6$"
+    ],
+    "bonne": 2,
+    "expl": "$6a+8-4a-2=2a+6$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 1 ex. 5 O"
+   },
+   {
+    "q": "Donne l’opposé de $4x-3$.",
+    "type": "saisie",
+    "rep": [
+     "-4x+3"
+    ],
+    "mode": "dev",
+    "aff": "$-4x+3$",
+    "expl": "On change le signe de chaque terme : $-4x+3$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 1 ex. 3 a"
+   },
+   {
+    "q": "Développe et réduis $3(x+6)-2$.",
+    "type": "choix",
+    "choix": [
+     "$3x+4$",
+     "$3x+16$",
+     "$3x+18$",
+     "$3x+6-2$"
+    ],
+    "bonne": 1,
+    "expl": "$3x+18-2=3x+16$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 8 A"
+   },
+   {
+    "q": "Réduis le produit $4y\\times(-3y)$.",
+    "type": "choix",
+    "choix": [
+     "$12y^2$",
+     "$-12y$",
+     "$y-12$",
+     "$-12y^2$"
+    ],
+    "bonne": 3,
+    "expl": "$4\\times(-3)\\times y\\times y=-12y^2$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 1 C"
+   },
+   {
+    "q": "Calcule mentalement $24\\times102$.",
+    "type": "saisie",
+    "rep": [
+     "2448",
+     "2 448"
+    ],
+    "mode": "num",
+    "aff": "$2\\,448$",
+    "expl": "$24\\times(100+2)=2\\,400+48=2\\,448$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 3"
+   },
+   {
+    "q": "Calcule mentalement $24\\times98$.",
+    "type": "saisie",
+    "rep": [
+     "2352",
+     "2 352"
+    ],
+    "mode": "num",
+    "aff": "$2\\,352$",
+    "expl": "$24\\times(100-2)=2\\,400-48=2\\,352$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 3"
+   },
+   {
+    "q": "$3v+2\\times v-5$ est…",
+    "type": "choix",
+    "choix": [
+     "une somme",
+     "un produit"
+    ],
+    "bonne": 0,
+    "expl": "La dernière opération est une soustraction : c’est une somme.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 1 H"
+   },
+   {
+    "q": "$(-2+x)\\times5x$ est…",
+    "type": "choix",
+    "choix": [
+     "une somme",
+     "un produit"
+    ],
+    "bonne": 1,
+    "expl": "La dernière opération est la multiplication : c’est un produit de facteurs $-2+x$ et $5x$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 1 E"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Quelle est la forme développée de $-3{,}5(x-2)$ ?",
+    "choix": [
+     "$-3{,}5x+7$",
+     "$-3{,}5x-7$",
+     "$-3{,}5x-2$",
+     "$3{,}5x+7$"
+    ],
+    "bonne": 0,
+    "expl": "$(-3{,}5)\\times x+(-3{,}5)\\times(-2)=-3{,}5x+7$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. corrigé"
+   },
+   {
+    "q": "Quelle est la forme développée de $3x(-4+x)$ ?",
+    "choix": [
+     "$-12x+3x^2$",
+     "$-12x+x$",
+     "$-12+3x^2$",
+     "$-x+3x^2$"
+    ],
+    "bonne": 0,
+    "expl": "$3x\\times(-4)+3x\\times x=-12x+3x^2$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 5 C"
+   },
+   {
+    "q": "Quelle est la forme développée de $-2y(3y+5)$ ?",
+    "choix": [
+     "$-6y^2-10y$",
+     "$-6y^2+10y$",
+     "$-6y+5$",
+     "$6y^2-10y$"
+    ],
+    "bonne": 0,
+    "expl": "$(-2y)\\times3y+(-2y)\\times5=-6y^2-10y$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 5 H"
+   },
+   {
+    "q": "$x+x$ est égal à…",
+    "choix": [
+     "$2x$",
+     "$x^2$",
+     "$2x^2$",
+     "$x$"
+    ],
+    "bonne": 0,
+    "expl": "$x+x=1x+1x=2x$ ; ne confonds pas avec $x\\times x=x^2$.",
+    "src": "Cahier Sésamath 4e (2021), A7 programme (automatisme)"
+   },
+   {
+    "q": "$3x\\times2x$ est égal à…",
+    "choix": [
+     "$6x^2$",
+     "$5x$",
+     "$6x$",
+     "$5x^2$"
+    ],
+    "bonne": 0,
+    "expl": "$3\\times2\\times x\\times x=6x^2$.",
+    "src": "Cahier Sésamath 4e (2021), A7 programme (automatisme)"
+   },
+   {
+    "q": "Quelle est la forme factorisée de $16\\times4{,}7+4\\times4{,}7$ ?",
+    "choix": [
+     "$4{,}7\\times20$",
+     "$4{,}7\\times64$",
+     "$20\\times9{,}4$",
+     "$16\\times8{,}7$"
+    ],
+    "bonne": 0,
+    "expl": "Le facteur commun est $4{,}7$ : $4{,}7\\times(16+4)=4{,}7\\times20=94$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 1 ex. 2 A"
+   },
+   {
+    "q": "Quelle est la forme factorisée de $45y-15$ ?",
+    "choix": [
+     "$15(3y-1)$",
+     "$15(3y-15)$",
+     "$5(9y-15)$",
+     "$15(3y)$"
+    ],
+    "bonne": 0,
+    "expl": "$45y=15\\times3y$ et $15=15\\times1$ : $15(3y-1)$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 1 ex. 3 G"
+   },
+   {
+    "q": "Quelle est la forme factorisée de $5z^2-z$ ?",
+    "choix": [
+     "$z(5z-1)$",
+     "$z(5z)$",
+     "$5z(z-1)$",
+     "$z(5z-z)$"
+    ],
+    "bonne": 0,
+    "expl": "$5z^2-z=z\\times5z-z\\times1=z(5z-1)$ : il reste $1$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 1 ex. 5 F"
+   },
+   {
+    "q": "Quelle est la forme factorisée de $18b+24b^2$ ?",
+    "choix": [
+     "$6b(3+4b)$",
+     "$6(3b+4b)$",
+     "$b(18+24)$",
+     "$6b(3+24b)$"
+    ],
+    "bonne": 0,
+    "expl": "$18b=6b\\times3$ et $24b^2=6b\\times4b$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 1 ex. 4 D"
+   },
+   {
+    "q": "Réduis $4+3(2y-2)$.",
+    "choix": [
+     "$6y-2$",
+     "$14y-14$",
+     "$6y+2$",
+     "$6y-6$"
+    ],
+    "bonne": 0,
+    "expl": "$4+6y-6=6y-2$ (la multiplication d’abord !).",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 8 B"
+   },
+   {
+    "q": "Réduis $9(x-6)+2x$.",
+    "choix": [
+     "$11x-54$",
+     "$11x-6$",
+     "$9x-52$",
+     "$11x+54$"
+    ],
+    "bonne": 0,
+    "expl": "$9x-54+2x=11x-54$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 8 D"
+   },
+   {
+    "q": "Réduis $3x(x+4)-6x^2$.",
+    "choix": [
+     "$-3x^2+12x$",
+     "$3x^2+12x$",
+     "$-3x^2+4$",
+     "$9x^2$"
+    ],
+    "bonne": 0,
+    "expl": "$3x^2+12x-6x^2=-3x^2+12x$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 9 I"
+   },
+   {
+    "q": "Quelle est l’opposée de $2x^2-3x+5$ ?",
+    "choix": [
+     "$-2x^2+3x-5$",
+     "$-2x^2-3x+5$",
+     "$-2x^2-3x-5$",
+     "$2x^2+3x-5$"
+    ],
+    "bonne": 0,
+    "expl": "On change le signe de chaque terme.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 1 ex. 3 c"
+   },
+   {
+    "q": "Quelle expression est égale à $8x+3-(6x+2)$ ?",
+    "choix": [
+     "$8x+3-6x-2$",
+     "$8x+3-6x+2$",
+     "$8x+3+6x+2$",
+     "$2x+5$"
+    ],
+    "bonne": 0,
+    "expl": "Le signe $-$ devant la parenthèse change le signe de $6x$ et de $2$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 1 ex. 4"
+   },
+   {
+    "q": "Un nombre pair s’écrit, avec $n$ entier…",
+    "choix": [
+     "$2n$",
+     "$n+2$",
+     "$2n+1$",
+     "$n^2$"
+    ],
+    "bonne": 0,
+    "expl": "Un nombre pair est le double d’un entier : $2n$.",
+    "src": "Cours A7 §4 (programme : nombres pairs/impairs)"
+   },
+   {
+    "q": "Programme : choisir $x$, soustraire $2$, multiplier par $x$. Quelle expression obtient-on ?",
+    "choix": [
+     "$x^2-2x$",
+     "$x-2x$",
+     "$x^2-2$",
+     "$2x-x^2$"
+    ],
+    "bonne": 0,
+    "expl": "$(x-2)\\times x=x^2-2x$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 1 ex. 6"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Somme ou produit",
+    "texte": "Si la dernière opération est une multiplication, l’expression est un {{produit}} : elle a des {{facteurs}}. Si c’est une addition, c’est une {{somme}} de {{termes}}.",
+    "expl": "Exemple : $5(a-4)$ est un produit ; $5x-4$ est une somme.",
+    "src": "Cours A7 §1.1 (Cahier Sésamath 4e, A7 série 2 ex. 1)"
+   },
+   {
+    "titre": "La distributivité",
+    "texte": "Pour tous nombres $k$, $a$ et $b$ : $k(a+b)=ka+${{kb}}. Transformer un produit en somme, c’est {{développer|developper}}.",
+    "expl": "On multiplie chaque terme de la parenthèse par $k$.",
+    "src": "Cours A7 §2.1"
+   },
+   {
+    "titre": "Factoriser",
+    "texte": "Transformer une somme en produit, c’est {{factoriser}}. Dans $3x+12$, le facteur commun est {{3}} : $3x+12=3(x+${{4}}$)$.",
+    "expl": "$3x+12=3\\times x+3\\times4$.",
+    "src": "Cours A7 §3.1 (Cahier Sésamath 4e, A7 série 1)"
+   },
+   {
+    "titre": "Un signe moins devant une parenthèse",
+    "texte": "L’opposé d’une somme est la somme des {{opposés|opposes}} : $-(a+b)=-a$ {{-b|−b}}. Pour supprimer une parenthèse précédée de $-$, je change le {{signe}} de chaque terme.",
+    "expl": "Exemple : $5x-(2x-3)=5x-2x+3=3x+3$.",
+    "src": "Cours A7 §2.2 (Cahier Sésamath 3e, A7 série 1 ex. 1)"
+   },
+   {
+    "titre": "Règles de calcul",
+    "texte": "$x\\times x=$ {{x²|x^2}} ; $x+x=$ {{2x}} ; $3x+2x=$ {{5x}} ; $3x\\times2x=$ {{6x²|6x^2}}.",
+    "expl": "Additionner des termes en $x$ : on additionne leurs coefficients. Multiplier : on multiplie les nombres et les lettres.",
+    "src": "Programme 4e (automatismes) ; Cours A7 §1.1"
+   },
+   {
+    "titre": "Démontrer",
+    "texte": "Des exemples permettent de faire une {{conjecture}}, mais pas de la démontrer. Pour démontrer, je désigne le nombre par une {{lettre}}. Un nombre impair s’écrit {{2n+1}}.",
+    "expl": "Un seul contre-exemple suffit pour montrer qu’une affirmation est fausse.",
+    "src": "Cours A7 §4.1 (Cahier Sésamath 4e, A7 série 3)"
+   },
+   {
+    "titre": "Un programme qui donne toujours 32",
+    "texte": "Avec $x$ : $(x-8)\\times(-4)+4x=-4x+${{32}}$+4x=$ {{32}}. Le résultat ne dépend pas du nombre choisi.",
+    "expl": "$(-8)\\times(-4)=32$ ; les termes $-4x$ et $4x$ s’annulent.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 3 ex. 1"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Développe et réduis $A=-2(x-5)-3(7-4x)$.",
+    "choix": [
+     "$10x-11$",
+     "$-14x-11$",
+     "$10x+31$",
+     "$-2x-11$"
+    ],
+    "bonne": 0,
+    "expl": "$-2x+10-21+12x=10x-11$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 10 A"
+   },
+   {
+    "q": "Développe et réduis $B=8+2y-5(2y-6)+4$.",
+    "choix": [
+     "$-8y+42$",
+     "$-8y-18$",
+     "$12y+42$",
+     "$-8y+30$"
+    ],
+    "bonne": 0,
+    "expl": "$8+2y-10y+30+4=-8y+42$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 10 B"
+   },
+   {
+    "q": "Développe et réduis $E=7y+4(3y-6)+3+2(3y-7)$.",
+    "choix": [
+     "$25y-35$",
+     "$25y-13$",
+     "$19y-35$",
+     "$25y+35$"
+    ],
+    "bonne": 0,
+    "expl": "$7y+12y-24+3+6y-14=25y-35$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 10 E"
+   },
+   {
+    "q": "Développe et réduis $C=3x-(2x+5)\\times4$.",
+    "choix": [
+     "$-5x-20$",
+     "$4x-20$",
+     "$-5x+20$",
+     "$x-5$"
+    ],
+    "bonne": 0,
+    "expl": "$3x-(8x+20)=-5x-20$ : la multiplication est prioritaire.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 7 c"
+   },
+   {
+    "q": "Développe et réduis $B=4-2(3-5u)$.",
+    "choix": [
+     "$10u-2$",
+     "$6-10u$",
+     "$2+10u$",
+     "$-10u-2$"
+    ],
+    "bonne": 0,
+    "expl": "$4-6+10u=10u-2$. Piège : ne pas calculer $4-2$ d’abord.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 7 b"
+   },
+   {
+    "q": "Réduis $R=-4x^2-(2x^2-3x+1)+(-2x+3)$.",
+    "choix": [
+     "$-6x^2+x+2$",
+     "$-2x^2+x+2$",
+     "$-6x^2-5x+4$",
+     "$-6x^2+x-4$"
+    ],
+    "bonne": 0,
+    "expl": "$-4x^2-2x^2+3x-1-2x+3=-6x^2+x+2$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 1 ex. 6 R"
+   },
+   {
+    "q": "Factorise $G=6t^2+24t-60$.",
+    "choix": [
+     "$6(t^2+4t-10)$",
+     "$6t(t+4-10)$",
+     "$6(t^2+24t-60)$",
+     "$6(t^2+4t-60)$"
+    ],
+    "bonne": 0,
+    "expl": "$6t^2=6\\times t^2$, $24t=6\\times4t$ et $60=6\\times10$ : le facteur commun est $6$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 1 ex. 5 G"
+   },
+   {
+    "q": "Factorise $H=8b-24b^2$.",
+    "choix": [
+     "$8b(1-3b)$",
+     "$8b(-3b)$",
+     "$8(b-3b)$",
+     "$8b(1-24b)$"
+    ],
+    "bonne": 0,
+    "expl": "$8b\\times1-8b\\times3b=8b(1-3b)$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 1 ex. 5 H"
+   },
+   {
+    "q": "Factorise $-x^2+3x$.",
+    "choix": [
+     "$x(-x+3)$",
+     "$-x(x+3)$",
+     "$x(x+3)$",
+     "$3x(-x)$"
+    ],
+    "bonne": 0,
+    "expl": "$(-x)\\times x+3\\times x=x(-x+3)$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 1 ex. corrigé"
+   },
+   {
+    "q": "Programme : choisir un nombre ; soustraire 8 ; multiplier par $-4$ ; ajouter le quadruple du nombre de départ. Le résultat est…",
+    "choix": [
+     "toujours $32$",
+     "toujours $-32$",
+     "$8x+32$",
+     "égal au nombre de départ"
+    ],
+    "bonne": 0,
+    "expl": "$(x-8)\\times(-4)+4x=-4x+32+4x=32$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 3 ex. 1"
+   },
+   {
+    "q": "Programme : choisir un nombre ; le soustraire à 5 ; multiplier par 4 ; ajouter le triple du nombre de départ. Il revient à…",
+    "choix": [
+     "soustraire le nombre à $20$",
+     "ajouter $20$",
+     "multiplier par $7$",
+     "soustraire $20$ au nombre"
+    ],
+    "bonne": 0,
+    "expl": "$(5-x)\\times4+3x=20-4x+3x=20-x$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 3 ex. 2"
+   },
+   {
+    "q": "Programme : ajouter 5 ; multiplier par 4 ; ôter le quadruple du nombre de départ ; ôter 10. Le résultat est toujours…",
+    "choix": [
+     "$10$",
+     "$20$",
+     "$0$",
+     "$30$"
+    ],
+    "bonne": 0,
+    "expl": "$4(x+5)-4x-10=20-10=10$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 3 ex. 6"
+   },
+   {
+    "q": "La somme de quatre entiers consécutifs, à partir de $n$, vaut…",
+    "choix": [
+     "$4n+6$",
+     "$4n+4$",
+     "$4n+3$",
+     "$n+6$"
+    ],
+    "bonne": 0,
+    "expl": "$n+(n+1)+(n+2)+(n+3)=4n+6$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 3 ex. 3"
+   },
+   {
+    "q": "La somme de cinq entiers consécutifs est toujours…",
+    "choix": [
+     "un multiple de $5$",
+     "un nombre pair",
+     "un nombre impair",
+     "un multiple de $10$"
+    ],
+    "bonne": 0,
+    "expl": "$5n+10=5(n+2)$. (Pour $1+2+3+4+5=15$ : impaire ; pour $2+3+4+5+6=20$ : paire.)",
+    "src": "Cahier Sésamath 4e (2021), A7 série 3 ex. 3 e"
+   },
+   {
+    "q": "$A=n(n+10)-n^2$ est égal à…",
+    "choix": [
+     "$10n$",
+     "$10$",
+     "$n^2+10n$",
+     "$2n^2+10n$"
+    ],
+    "bonne": 0,
+    "expl": "$n^2+10n-n^2=10n$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 3 ex. 7"
+   },
+   {
+    "q": "Combien vaut $3\\,456\\,789\\,120\\times3\\,456\\,789\\,130-3\\,456\\,789\\,120^2$ ?",
+    "choix": [
+     "$34\\,567\\,891\\,200$",
+     "$10$",
+     "$3\\,456\\,789\\,130$",
+     "$345\\,678\\,912$"
+    ],
+    "bonne": 0,
+    "expl": "C’est $n(n+10)-n^2=10n$ pour $n=3\\,456\\,789\\,120$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 3 ex. 7 b"
+   },
+   {
+    "q": "Les enfants paient $3$ € de moins que les adultes ($p$ €). Recette pour $130$ adultes et $140$ enfants ?",
+    "choix": [
+     "$270p-420$",
+     "$270p-3$",
+     "$270p+420$",
+     "$130p-140$"
+    ],
+    "bonne": 0,
+    "expl": "$130p+140(p-3)=270p-420$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 3 ex. 5"
+   },
+   {
+    "q": "Programme Scratch : Résultat $=3\\times x+7$, puis Résultat $\\times\\,x$, puis Résultat $-\\,x$. Le résultat final est…",
+    "choix": [
+     "$3x^2+6x$",
+     "$3x^2+7x$",
+     "$3x+6$",
+     "$3x^2+7$"
+    ],
+    "bonne": 0,
+    "expl": "$(3x+7)x-x=3x^2+7x-x=3x^2+6x=3(x^2+2x)$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 3 ex. 8"
+   },
+   {
+    "q": "Un pavé droit a pour dimensions $2x+4$, $2x$ et $x$. Son volume est…",
+    "choix": [
+     "$4x^3+8x^2$",
+     "$5x+4$",
+     "$4x^2+8x$",
+     "$2x^3+4$"
+    ],
+    "bonne": 0,
+    "expl": "$(2x+4)\\times2x\\times x=(2x+4)\\times2x^2=4x^3+8x^2$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 3 ex. 4"
+   },
+   {
+    "q": "On teste $x^2-2x$ et $(x-2)x$ pour $x=0$ et $x=1$ : on trouve les mêmes résultats. Que permet de conclure ce test, à lui seul ?",
+    "choix": [
+     "Rien de sûr : deux exemples ne suffisent pas",
+     "Elles sont égales pour tout $x$, car deux tests suffisent",
+     "Elles sont différentes",
+     "Elles sont égales seulement pour $0$ et $1$"
+    ],
+    "bonne": 0,
+    "expl": "Deux exemples ne démontrent rien ; en développant, $(x-2)x=x^2-2x$ : elles sont bien égales pour tout $x$, mais c’est le calcul qui le prouve.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 1 ex. 6"
+   }
+  ]
+ }
+}

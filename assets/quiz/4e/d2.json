@@ -1,0 +1,782 @@
+{
+ "chapitre": 11,
+ "titre": "Transformations et parallélogramme",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "ABC est rectangle en A et $\\widehat{\\mathrm{ACB}}$ $= 32^\\circ$. Une translation transforme A, B, C en M, N, P. Combien mesure $\\widehat{\\mathrm{MNP}}$, en degrés ?",
+    "type": "saisie",
+    "rep": [
+     "58",
+     "58 °"
+    ],
+    "mode": "num",
+    "aff": "$58^\\circ$",
+    "expl": "$\\widehat{\\mathrm{ABC}} = 180 - 90 - 32 = 58$ et la translation conserve les angles.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 3"
+   },
+   {
+    "q": "ABC est rectangle en A et $\\widehat{\\mathrm{ACB}}$ $= 25^\\circ$. Une translation transforme A, B, C en M, N, P. Combien mesure $\\widehat{\\mathrm{MNP}}$, en degrés ?",
+    "type": "saisie",
+    "rep": [
+     "65",
+     "65 °"
+    ],
+    "mode": "num",
+    "aff": "$65^\\circ$",
+    "expl": "$180 - 90 - 25 = 65$ : la translation conserve les angles.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 3, nombres modifiés"
+   },
+   {
+    "q": "La translation qui transforme A en B transforme C en D. On sait que AB $= 5$ cm. Combien mesure CD, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "5",
+     "5 cm"
+    ],
+    "mode": "num",
+    "aff": "$5$ cm",
+    "expl": "ABDC est un parallélogramme : CD $=$ AB.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 1, exercice corrigé"
+   },
+   {
+    "q": "Un segment de $7{,}5$ cm a pour image un segment [E’F’] par une translation. Combien mesure E’F’, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "7,5",
+     "7.5",
+     "7,5 cm",
+     "7.5 cm"
+    ],
+    "mode": "num",
+    "aff": "$7{,}5$ cm",
+    "expl": "Une translation conserve les longueurs.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 5 c"
+   },
+   {
+    "q": "Un angle de $47^\\circ$ a pour image un angle par une translation. Quelle est sa mesure, en degrés ?",
+    "type": "saisie",
+    "rep": [
+     "47",
+     "47 °"
+    ],
+    "mode": "num",
+    "aff": "$47^\\circ$",
+    "expl": "Une translation conserve les angles.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 3 d"
+   },
+   {
+    "q": "Un triangle a une aire de $12$ cm². Quelle est l’aire de son image par une translation, en cm² ?",
+    "type": "saisie",
+    "rep": [
+     "12",
+     "12 cm²",
+     "12 cm2"
+    ],
+    "mode": "num",
+    "aff": "$12$ cm²",
+    "expl": "Une translation conserve les aires.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 2 f"
+   },
+   {
+    "q": "Par le demi-tour de centre O, M a pour image M’. Si OM $= 4$ cm, combien mesure MM’, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "8",
+     "8 cm"
+    ],
+    "mode": "num",
+    "aff": "$8$ cm",
+    "expl": "O est le milieu de [MM’] : MM’ $= 2 \\times 4 = 8$.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 2 a"
+   },
+   {
+    "q": "Par le demi-tour de centre O, M a pour image M’, et MM’ $= 10$ cm. Combien mesure OM’, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "5",
+     "5 cm"
+    ],
+    "mode": "num",
+    "aff": "$5$ cm",
+    "expl": "O est le milieu de [MM’].",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 2 a"
+   },
+   {
+    "q": "Sur un quadrillage, pour aller de A à B on avance de $4$ carreaux vers la droite. De combien de carreaux le point C est-il éloigné de son image D par cette translation ?",
+    "type": "saisie",
+    "rep": [
+     "4",
+     "4 carreaux"
+    ],
+    "mode": "num",
+    "expl": "Tous les points font le même déplacement que A vers B.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 1 ex. 4"
+   },
+   {
+    "q": "A, B et C sont alignés dans cet ordre, AB $= 3$ cm et BC $= 4$ cm. On fait la translation qui transforme A en B, puis celle qui transforme B en C. De combien de cm la figure a-t-elle glissé ?",
+    "type": "saisie",
+    "rep": [
+     "7",
+     "7 cm"
+    ],
+    "mode": "num",
+    "aff": "$7$ cm",
+    "expl": "Cela revient à la translation qui transforme A en C : AC $= 3 + 4 = 7$.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 2 ex. 1 d"
+   },
+   {
+    "q": "Un motif carré de $30$ pas de côté est déplacé de $45$ pas vers la droite. Combien de pas séparent deux carrés voisins ?",
+    "type": "saisie",
+    "rep": [
+     "15",
+     "15 pas"
+    ],
+    "mode": "num",
+    "expl": "$45 - 30 = 15$.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 2 ex. 7 c, nombres modifiés"
+   },
+   {
+    "q": "Une frise est formée de $6$ carrés de $40$ pas de côté qui ne se chevauchent pas. Quelle est son aire, en pas carrés ?",
+    "type": "saisie",
+    "rep": [
+     "9600",
+     "9 600"
+    ],
+    "mode": "num",
+    "aff": "$9\\,600$",
+    "expl": "$6 \\times 40 \\times 40 = 9\\,600$.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 2 ex. 7 g"
+   },
+   {
+    "q": "EFG est rectangle en E avec EF $=$ EG $= 3$ cm. Quelle est son aire, en cm² ?",
+    "type": "saisie",
+    "rep": [
+     "4,5",
+     "4.5",
+     "4,5 cm²",
+     "4,5 cm2",
+     "4.5 cm²",
+     "4.5 cm2"
+    ],
+    "mode": "num",
+    "aff": "$4{,}5$ cm²",
+    "expl": "$3 \\times 3 \\div 2 = 4{,}5$.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 2 f"
+   },
+   {
+    "q": "La translation qui transforme A en B transforme C en D. AB $= 6$ cm et AC $= 4$ cm. Quel est le périmètre de ABDC, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "20",
+     "20 cm"
+    ],
+    "mode": "num",
+    "aff": "$20$ cm",
+    "expl": "ABDC est un parallélogramme : $2 \\times (6 + 4) = 20$.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 4, nombres modifiés"
+   },
+   {
+    "q": "ABC est rectangle en A, AB $= 5$ cm, AC $= 2$ cm. D est l’image de C par la translation qui transforme A en B. Quelle est l’aire de ABDC, en cm² ?",
+    "type": "saisie",
+    "rep": [
+     "10",
+     "10 cm²",
+     "10 cm2"
+    ],
+    "mode": "num",
+    "aff": "$10$ cm²",
+    "expl": "ABDC est un rectangle de côtés $5$ et $2$.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 4, énoncé modifié"
+   },
+   {
+    "q": "ABC est équilatéral de côté $4{,}5$ cm. D est l’image de C par la translation qui transforme A en B. Quel est le périmètre du losange ABDC, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "18",
+     "18 cm"
+    ],
+    "mode": "num",
+    "aff": "$18$ cm",
+    "expl": "$4 \\times 4{,}5 = 18$.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 4, énoncé modifié"
+   },
+   {
+    "q": "D est l’image de C par la translation qui transforme A en B, et $\\widehat{\\mathrm{BAC}}$ $= 70^\\circ$. Combien mesure $\\widehat{\\mathrm{CDB}}$, en degrés ?",
+    "type": "saisie",
+    "rep": [
+     "70",
+     "70 °"
+    ],
+    "mode": "num",
+    "aff": "$70^\\circ$",
+    "expl": "ABDC est un parallélogramme : ses angles opposés ont la même mesure.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 4"
+   },
+   {
+    "q": "ABDC est un parallélogramme obtenu par la translation qui transforme A en B. Si AC $= 5$ cm, combien mesure BD, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "5",
+     "5 cm"
+    ],
+    "mode": "num",
+    "aff": "$5$ cm",
+    "expl": "Les côtés opposés [AC] et [BD] ont la même longueur.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 5"
+   },
+   {
+    "q": "ABCD est un rectangle de centre O et AC $= 6$ cm. Combien mesure OB, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "3",
+     "3 cm"
+    ],
+    "mode": "num",
+    "aff": "$3$ cm",
+    "expl": "Les diagonales d’un rectangle ont la même longueur et le même milieu : OB $= 6 \\div 2$.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 1"
+   },
+   {
+    "q": "O est un point et E est l’image de O par la translation qui transforme B en A, avec AB $= 3$ cm. Combien mesure OE, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "3",
+     "3 cm"
+    ],
+    "mode": "num",
+    "aff": "$3$ cm",
+    "expl": "Une translation déplace chaque point de la même longueur : OE $=$ BA.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 1 e"
+   },
+   {
+    "q": "Une figure a un périmètre de $15{,}6$ cm. Quel est le périmètre de son symétrique par un demi-tour, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "15,6",
+     "15.6",
+     "15,6 cm",
+     "15.6 cm"
+    ],
+    "mode": "num",
+    "aff": "$15{,}6$ cm",
+    "expl": "Le demi-tour conserve les longueurs, donc les périmètres.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 2 ex. 6"
+   },
+   {
+    "q": "Une translation peut-elle retourner une figure, comme un pliage ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "expl": "Non : une translation fait seulement glisser la figure, qui garde la même orientation.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 1 ex. 1"
+   },
+   {
+    "q": "L’image d’une droite par une translation est-elle une droite parallèle ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 0,
+    "expl": "Oui : une translation transforme une droite en une droite parallèle.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 5 e"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "La translation qui transforme A en B fait glisser une figure :",
+    "choix": [
+     "de la longueur AB, dans la direction de (AB), de A vers B",
+     "autour du point A",
+     "par pliage le long de (AB)",
+     "de la longueur AB, de B vers A"
+    ],
+    "bonne": 0,
+    "expl": "Direction de (AB), sens de A vers B, longueur AB.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 1, exercice corrigé"
+   },
+   {
+    "q": "D est l’image de C par la translation qui transforme A en B. Alors :",
+    "choix": [
+     "ABDC est un parallélogramme",
+     "ABCD est un parallélogramme",
+     "D est le milieu de [CB]",
+     "ACDB est un rectangle"
+    ],
+    "bonne": 0,
+    "expl": "Attention à l’ordre des lettres : A va en B, C va en D, d’où ABDC.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 1, exercice corrigé"
+   },
+   {
+    "q": "Une translation conserve :",
+    "choix": [
+     "les longueurs, les angles et les aires",
+     "seulement les longueurs",
+     "seulement les angles",
+     "la position de la figure"
+    ],
+    "bonne": 0,
+    "expl": "Elle conserve longueurs, angles, aires, alignement et parallélisme.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 3"
+   },
+   {
+    "q": "Par le demi-tour de centre O, l’image de M est M’. Alors :",
+    "choix": [
+     "O est le milieu de [MM’]",
+     "(OM) et (OM’) sont perpendiculaires",
+     "OM’ $= 2 \\times$ OM",
+     "M’ est sur la médiatrice de [OM]"
+    ],
+    "bonne": 0,
+    "expl": "Le centre est le milieu du segment qui joint un point et son image.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 2 a"
+   },
+   {
+    "q": "Deux figures se superposent par pliage le long d’une droite. Elles sont images l’une de l’autre par :",
+    "choix": [
+     "une symétrie axiale",
+     "un demi-tour",
+     "une translation",
+     "aucune transformation"
+    ],
+    "bonne": 0,
+    "expl": "Un pliage correspond à une symétrie axiale ; la droite est l’axe.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 2 ex. 2 a"
+   },
+   {
+    "q": "Deux figures identiques sont tournées dans le même sens, l’une décalée de l’autre. On passe de l’une à l’autre par :",
+    "choix": [
+     "une translation",
+     "une symétrie axiale",
+     "un demi-tour",
+     "un agrandissement"
+    ],
+    "bonne": 0,
+    "expl": "Même orientation et simple glissement : c’est une translation.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 1 ex. 1"
+   },
+   {
+    "q": "On fait la translation qui transforme A en B puis celle qui transforme B en C. Cela revient à :",
+    "choix": [
+     "la translation qui transforme A en C",
+     "la translation qui transforme C en A",
+     "la symétrie de centre B",
+     "la symétrie d’axe (AC)"
+    ],
+    "bonne": 0,
+    "expl": "Deux translations à la suite donnent la translation qui transforme A en C.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 2 ex. 1 d"
+   },
+   {
+    "q": "ABC est rectangle en A. Par une translation, A, B, C ont pour images M, N, P. Le triangle MNP est :",
+    "choix": [
+     "rectangle en M",
+     "rectangle en N",
+     "rectangle en P",
+     "isocèle en M"
+    ],
+    "bonne": 0,
+    "expl": "La translation conserve les angles : l’angle droit en A devient l’angle droit en M.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 3 c"
+   },
+   {
+    "q": "ABC est isocèle en A et D est l’image de C par la translation qui transforme A en B. ABDC est :",
+    "choix": [
+     "un losange",
+     "un rectangle",
+     "un trapèze",
+     "un carré, toujours"
+    ],
+    "bonne": 0,
+    "expl": "Parallélogramme avec deux côtés consécutifs égaux, AB et AC.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 4"
+   },
+   {
+    "q": "Un parallélogramme a des diagonales de même longueur. C’est :",
+    "choix": [
+     "un rectangle",
+     "un losange",
+     "un trapèze",
+     "un parallélogramme quelconque"
+    ],
+    "bonne": 0,
+    "expl": "Diagonales de même longueur : rectangle.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 1 b"
+   },
+   {
+    "q": "Un parallélogramme a des diagonales perpendiculaires. C’est :",
+    "choix": [
+     "un losange",
+     "un rectangle",
+     "un trapèze",
+     "un parallélogramme quelconque"
+    ],
+    "bonne": 0,
+    "expl": "Diagonales perpendiculaires : losange.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 2 e"
+   },
+   {
+    "q": "Un quadrilatère non croisé a des diagonales qui ont le même milieu. C’est :",
+    "choix": [
+     "un parallélogramme",
+     "un trapèze",
+     "toujours un rectangle",
+     "toujours un losange"
+    ],
+    "bonne": 0,
+    "expl": "Diagonales de même milieu : parallélogramme.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 1 b"
+   },
+   {
+    "q": "L’image d’une droite par une translation est :",
+    "choix": [
+     "une droite parallèle",
+     "une droite perpendiculaire",
+     "un cercle",
+     "toujours la même droite"
+    ],
+    "bonne": 0,
+    "expl": "Une translation transforme une droite en une droite parallèle (ou en elle-même si la flèche est sur la droite).",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 5"
+   },
+   {
+    "q": "En répétant la même translation sur un motif, on obtient :",
+    "choix": [
+     "une frise",
+     "un cercle",
+     "une rosace",
+     "un agrandissement"
+    ],
+    "bonne": 0,
+    "expl": "Une frise ; avec deux translations de directions différentes, on obtient un pavage.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 1 ex. 10"
+   },
+   {
+    "q": "Deux demi-tours successifs, de centres I puis J différents, reviennent à :",
+    "choix": [
+     "une translation",
+     "une symétrie axiale",
+     "un demi-tour de centre I",
+     "ne rien faire"
+    ],
+    "bonne": 0,
+    "expl": "La figure n’a pas tourné au total : elle a glissé de deux fois la longueur IJ.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 2 ex. 6 d"
+   },
+   {
+    "q": "Pour construire au compas l’image D de C par la translation qui transforme A en B, on trace :",
+    "choix": [
+     "l’arc de centre C de rayon AB et l’arc de centre B de rayon AC",
+     "le cercle de diamètre [AB]",
+     "la médiatrice de [AC]",
+     "l’arc de centre A de rayon BC"
+    ],
+    "bonne": 0,
+    "expl": "On veut CD $=$ AB et BD $=$ AC (côtés opposés du parallélogramme ABDC).",
+    "src": "Cahier Sésamath 4e (2021), D2 série 1, exercice corrigé"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "La translation",
+    "texte": "La translation qui transforme A en B fait glisser toute figure dans la {{direction}} de la droite (AB), dans le {{sens}} de A vers B, d’une longueur égale à {{AB}}.",
+    "expl": "Trois informations : direction, sens et longueur.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 1, exercice corrigé"
+   },
+   {
+    "titre": "Translation et parallélogramme",
+    "texte": "Si la translation qui transforme A en B transforme C en D, alors ABDC est un {{parallélogramme|parallelogramme}}.",
+    "expl": "C’est le lien entre translation et parallélogramme.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 1, exercice corrigé"
+   },
+   {
+    "titre": "Propriétés de conservation",
+    "texte": "Une translation conserve les {{longueurs}}, les {{angles}}, les {{aires}}, l’alignement et le parallélisme.",
+    "expl": "L’image d’une figure est superposable à la figure.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 3"
+   },
+   {
+    "titre": "Le demi-tour",
+    "texte": "Par un demi-tour de centre O, M a pour image M’ : le point O est le {{milieu}} du segment [MM’].",
+    "expl": "On parle aussi de symétrie centrale.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 2 a"
+   },
+   {
+    "titre": "La symétrie axiale",
+    "texte": "Par une symétrie d’axe (d), M a pour image M’ : la droite (d) est la {{médiatrice|mediatrice}} du segment [MM’].",
+    "expl": "Elle est perpendiculaire à [MM’] en son milieu.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 2 ex. 2"
+   },
+   {
+    "titre": "Parallélogrammes particuliers",
+    "texte": "Un parallélogramme dont les diagonales ont la même longueur est un {{rectangle}} ; un parallélogramme dont les diagonales sont perpendiculaires est un {{losange}}.",
+    "expl": "Le carré a les deux propriétés.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 1 et 2"
+   },
+   {
+    "titre": "Frises et pavages",
+    "texte": "En répétant une même translation sur un motif, on obtient une {{frise}} ; avec deux translations de directions différentes, on obtient un {{pavage}}.",
+    "expl": "Un pavage recouvre tout le plan sans trou ni chevauchement.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 1 ex. 7"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "ABC est rectangle en A et $\\widehat{\\mathrm{ACB}}$ $= 36^\\circ$. Une translation transforme A, B, C en M, N, P. $\\widehat{\\mathrm{MNP}}$ mesure :",
+    "choix": [
+     "$54^\\circ$",
+     "$36^\\circ$",
+     "$90^\\circ$",
+     "$144^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "$180 - 90 - 36 = 54$ et la translation conserve les angles.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 3, nombres modifiés"
+   },
+   {
+    "q": "ABC est rectangle en A, AB $= 6$ cm et AC $= 2{,}5$ cm. D est l’image de C par la translation qui transforme A en B. ABDC est :",
+    "choix": [
+     "un rectangle d’aire $15$ cm²",
+     "un losange de périmètre $24$ cm",
+     "un carré d’aire $36$ cm²",
+     "un trapèze"
+    ],
+    "bonne": 0,
+    "expl": "Parallélogramme avec un angle droit en A : rectangle, d’aire $6 \\times 2{,}5 = 15$.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 4, énoncé modifié"
+   },
+   {
+    "q": "EFG est rectangle isocèle en E avec EF $= 4$ cm. K est le symétrique de F par rapport à E, et J l’image de G par la translation qui transforme F en E. L’aire de FGJK vaut :",
+    "choix": [
+     "$24$ cm²",
+     "$16$ cm²",
+     "$8$ cm²",
+     "$32$ cm²"
+    ],
+    "bonne": 0,
+    "expl": "Triangle EFG ($8$ cm²) plus carré EGJK ($16$ cm²).",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 2, nombres modifiés"
+   },
+   {
+    "q": "K est le symétrique de F par rapport à E. Par quelle translation K est-il l’image de E ?",
+    "choix": [
+     "celle qui transforme F en E",
+     "celle qui transforme E en F",
+     "celle qui transforme K en F",
+     "celle qui transforme F en K"
+    ],
+    "bonne": 0,
+    "expl": "E est le milieu de [FK] : de F à E, puis de E à K, c’est le même déplacement.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 2 b"
+   },
+   {
+    "q": "Les diagonales de ABCD se coupent en O avec OA $=$ OB $=$ OC $=$ OD $= 3$ cm. ABCD est :",
+    "choix": [
+     "un rectangle de diagonales $6$ cm",
+     "un losange de diagonales $3$ cm",
+     "un carré de côté $3$ cm",
+     "un trapèze"
+    ],
+    "bonne": 0,
+    "expl": "Mêmes milieux : parallélogramme ; diagonales égales ($6$ cm) : rectangle.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 1 b"
+   },
+   {
+    "q": "ABCD est un parallélogramme et AC $= 5$ cm. E, F, G sont les images de B, D, C par la translation qui transforme A en C. BE vaut :",
+    "choix": [
+     "$5$ cm",
+     "$2{,}5$ cm",
+     "$10$ cm",
+     "on ne peut pas savoir"
+    ],
+    "bonne": 0,
+    "expl": "Chaque point glisse de la longueur AC.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 5 c"
+   },
+   {
+    "q": "Avec les mêmes points, le quadrilatère DBEF est :",
+    "choix": [
+     "un parallélogramme",
+     "un trapèze quelconque",
+     "toujours un rectangle",
+     "un triangle aplati"
+    ],
+    "bonne": 0,
+    "expl": "La translation transforme B en E et D en F.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 5 e"
+   },
+   {
+    "q": "Sur un quadrillage, A vers B c’est $3$ carreaux à droite et $1$ vers le haut. B vers C c’est $2$ à gauche et $3$ vers le haut. L’image de A par la translation qui transforme B en C est :",
+    "choix": [
+     "$2$ carreaux à gauche et $3$ au-dessus de A",
+     "$3$ carreaux à droite et $1$ au-dessus de A",
+     "$1$ carreau à droite et $4$ au-dessus de A",
+     "le point B"
+    ],
+    "bonne": 0,
+    "expl": "On refait à partir de A le déplacement de B vers C.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 1 ex. 4"
+   },
+   {
+    "q": "Une frise est faite d’un carré de $40$ pas répété par la translation « ajouter $40$ à x et $40$ à y ». Les carrés voisins :",
+    "choix": [
+     "se touchent par un sommet",
+     "se chevauchent",
+     "sont séparés de $25$ pas",
+     "se touchent par un côté entier"
+    ],
+    "bonne": 0,
+    "expl": "Le carré suivant commence au coin opposé du précédent.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 2 ex. 7 d"
+   },
+   {
+    "q": "Un motif carré de $50$ pas est répété par une translation de $80$ pas vers la droite. L’espace entre deux carrés est :",
+    "choix": [
+     "$30$ pas",
+     "$80$ pas",
+     "$50$ pas",
+     "$130$ pas"
+    ],
+    "bonne": 0,
+    "expl": "$80 - 50 = 30$.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 2 ex. 7 c, nombres modifiés"
+   },
+   {
+    "q": "ABC est équilatéral de côté $5$ cm et D est l’image de C par la translation qui transforme A en B. Le périmètre de ABDC est :",
+    "choix": [
+     "$20$ cm",
+     "$15$ cm",
+     "$10$ cm",
+     "$25$ cm"
+    ],
+    "bonne": 0,
+    "expl": "ABDC est un losange de côté $5$ cm.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 4, énoncé modifié"
+   },
+   {
+    "q": "Avec la même figure, $\\widehat{\\mathrm{CDB}}$ mesure :",
+    "choix": [
+     "$60^\\circ$",
+     "$120^\\circ$",
+     "$30^\\circ$",
+     "$90^\\circ$"
+    ],
+    "bonne": 0,
+    "expl": "Angles opposés du parallélogramme ABDC : $\\widehat{\\mathrm{CDB}} = \\widehat{\\mathrm{CAB}} = 60^\\circ$.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 4, énoncé modifié"
+   },
+   {
+    "q": "On fait le demi-tour de centre I, puis le demi-tour de centre J, avec IJ $= 3$ cm. La figure a glissé de :",
+    "choix": [
+     "$6$ cm",
+     "$3$ cm",
+     "$1{,}5$ cm",
+     "$0$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Deux demi-tours successifs donnent une translation de deux fois la longueur IJ.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 2 ex. 6 d"
+   },
+   {
+    "q": "La figure de départ et son image par une translation :",
+    "choix": [
+     "ont la même aire et le même périmètre",
+     "ont la même aire mais pas le même périmètre",
+     "ont des aires différentes",
+     "sont toujours symétriques par rapport à un axe"
+    ],
+    "bonne": 0,
+    "expl": "Une translation conserve longueurs et aires.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 2 f"
+   },
+   {
+    "q": "Le centre d’un demi-tour qui transforme M en M’ est :",
+    "choix": [
+     "le milieu de [MM’]",
+     "n’importe quel point de (MM’)",
+     "un point de la médiatrice de [MM’]",
+     "le point M"
+    ],
+    "bonne": 0,
+    "expl": "O est le milieu de [MM’].",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 2 a"
+   },
+   {
+    "q": "Par la symétrie d’axe (d), l’image d’un segment de $6$ cm perpendiculaire à (d) est :",
+    "choix": [
+     "un segment de $6$ cm perpendiculaire à (d)",
+     "un segment de $12$ cm",
+     "un segment parallèle à (d)",
+     "un point"
+    ],
+    "bonne": 0,
+    "expl": "La symétrie axiale conserve les longueurs ; un segment perpendiculaire à l’axe reste perpendiculaire.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 2 ex. 5"
+   },
+   {
+    "q": "ABCD est un parallélogramme. La translation qui transforme A en B transforme D en :",
+    "choix": [
+     "C",
+     "B",
+     "A",
+     "le milieu de [DC]"
+    ],
+    "bonne": 0,
+    "expl": "ABCD parallélogramme : (AB) et (DC) sont parallèles, de même longueur et dans le même sens, donc D va en C.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 5"
+   },
+   {
+    "q": "Une translation transforme la droite (BC) en la droite (NP). Alors :",
+    "choix": [
+     "(BC) et (NP) sont parallèles",
+     "(BC) et (NP) sont perpendiculaires",
+     "(BC) et (NP) se coupent en un point",
+     "on ne peut rien dire"
+    ],
+    "bonne": 0,
+    "expl": "L’image d’une droite par une translation lui est parallèle.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 3, question ajoutée"
+   },
+   {
+    "q": "Un quadrilatère a ses diagonales de même milieu, de même longueur et perpendiculaires. C’est :",
+    "choix": [
+     "un carré",
+     "un rectangle non carré",
+     "un losange non carré",
+     "un trapèze"
+    ],
+    "bonne": 0,
+    "expl": "Rectangle et losange à la fois : carré.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 2 e"
+   },
+   {
+    "q": "Dans un pavage, on passe d’un motif à un motif voisin par une translation. Les deux motifs :",
+    "choix": [
+     "sont superposables et orientés de la même façon",
+     "sont symétriques par rapport à un axe",
+     "ont des aires différentes",
+     "sont tournés d’un demi-tour"
+    ],
+    "bonne": 0,
+    "expl": "Une translation fait seulement glisser le motif.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 1 ex. 2"
+   }
+  ]
+ }
+}

@@ -1,0 +1,722 @@
+{
+ "chapitre": 4,
+ "titre": "Racine carrée",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Calcule $7^2$.",
+    "type": "saisie",
+    "rep": [
+     "49"
+    ],
+    "mode": "num",
+    "expl": "$7 \\times 7 = 49$.",
+    "src": "Programme 4e, automatisme"
+   },
+   {
+    "q": "Calcule $8^2$.",
+    "type": "saisie",
+    "rep": [
+     "64"
+    ],
+    "mode": "num",
+    "expl": "$8 \\times 8 = 64$.",
+    "src": "Programme 4e, automatisme"
+   },
+   {
+    "q": "Calcule $9^2$.",
+    "type": "saisie",
+    "rep": [
+     "81"
+    ],
+    "mode": "num",
+    "expl": "$9 \\times 9 = 81$.",
+    "src": "Programme 4e, automatisme"
+   },
+   {
+    "q": "Calcule $11^2$.",
+    "type": "saisie",
+    "rep": [
+     "121"
+    ],
+    "mode": "num",
+    "expl": "$11 \\times 11 = 121$.",
+    "src": "Programme 4e, automatisme"
+   },
+   {
+    "q": "Calcule $12^2$.",
+    "type": "saisie",
+    "rep": [
+     "144"
+    ],
+    "mode": "num",
+    "expl": "$12 \\times 12 = 144$.",
+    "src": "Programme 4e, automatisme"
+   },
+   {
+    "q": "Calcule $\\sqrt{25}$.",
+    "type": "saisie",
+    "rep": [
+     "5"
+    ],
+    "mode": "num",
+    "expl": "$5 \\geqslant 0$ et $5^2 = 25$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 6"
+   },
+   {
+    "q": "Calcule $\\sqrt{81}$.",
+    "type": "saisie",
+    "rep": [
+     "9"
+    ],
+    "mode": "num",
+    "expl": "$9 \\geqslant 0$ et $9^2 = 81$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 6"
+   },
+   {
+    "q": "Calcule $\\sqrt{121}$.",
+    "type": "saisie",
+    "rep": [
+     "11"
+    ],
+    "mode": "num",
+    "expl": "$11 \\geqslant 0$ et $11^2 = 121$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 6"
+   },
+   {
+    "q": "Calcule $\\sqrt{144}$.",
+    "type": "saisie",
+    "rep": [
+     "12"
+    ],
+    "mode": "num",
+    "expl": "$12 \\geqslant 0$ et $12^2 = 144$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 6"
+   },
+   {
+    "q": "Calcule $\\sqrt{225}$.",
+    "type": "saisie",
+    "rep": [
+     "15"
+    ],
+    "mode": "num",
+    "expl": "$15 \\geqslant 0$ et $15^2 = 225$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 6"
+   },
+   {
+    "q": "Complète : $\\sqrt{\\ldots} = 16$.",
+    "type": "saisie",
+    "rep": [
+     "256"
+    ],
+    "mode": "num",
+    "expl": "$16^2 = 256$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 6"
+   },
+   {
+    "q": "Calcule $\\left(\\sqrt{17}\\right)^2$.",
+    "type": "saisie",
+    "rep": [
+     "17"
+    ],
+    "mode": "num",
+    "expl": "$\\left(\\sqrt{a}\\right)^2 = a$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 7"
+   },
+   {
+    "q": "Calcule $\\sqrt{(-9)^2}$.",
+    "type": "saisie",
+    "rep": [
+     "9"
+    ],
+    "mode": "num",
+    "expl": "$(-9)^2 = 81$ et $\\sqrt{81} = 9$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 7"
+   },
+   {
+    "q": "Calcule $\\sqrt{10^4}$.",
+    "type": "saisie",
+    "rep": [
+     "100"
+    ],
+    "mode": "num",
+    "expl": "$10^4 = (10^2)^2$, donc $\\sqrt{10^4} = 10^2 = 100$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 7"
+   },
+   {
+    "q": "Calcule $2 + \\sqrt{25}$.",
+    "type": "saisie",
+    "rep": [
+     "7"
+    ],
+    "mode": "num",
+    "expl": "$2 + 5 = 7$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 8"
+   },
+   {
+    "q": "Calcule $\\sqrt{0{,}36}$.",
+    "type": "saisie",
+    "rep": [
+     "0,6",
+     "0.6"
+    ],
+    "mode": "num",
+    "aff": "$0{,}6$",
+    "expl": "$0{,}6^2 = 0{,}36$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 5"
+   },
+   {
+    "q": "$\\sqrt{a} = 0{,}4$. Combien vaut $a$ ?",
+    "type": "saisie",
+    "rep": [
+     "0,16",
+     "0.16"
+    ],
+    "mode": "num",
+    "aff": "$0{,}16$",
+    "expl": "$a = 0{,}4^2 = 0{,}16$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 5"
+   },
+   {
+    "q": "Quel entier $n$ vérifie $n < \\sqrt{58} < n + 1$ ?",
+    "type": "saisie",
+    "rep": [
+     "7"
+    ],
+    "mode": "num",
+    "expl": "$49 < 58 < 64$, donc $7 < \\sqrt{58} < 8$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 10 (nombre modifié)"
+   },
+   {
+    "q": "Quel entier $n$ vérifie $n < \\sqrt{135} < n + 1$ ?",
+    "type": "saisie",
+    "rep": [
+     "11"
+    ],
+    "mode": "num",
+    "expl": "$121 < 135 < 144$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 10"
+   },
+   {
+    "q": "Arrondi au dixième de $\\sqrt{32}$ (calculatrice) ?",
+    "type": "saisie",
+    "rep": [
+     "5,7",
+     "5.7"
+    ],
+    "mode": "num",
+    "aff": "$5{,}7$",
+    "expl": "$\\sqrt{32} \\approx 5{,}657$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 13"
+   },
+   {
+    "q": "$\\sqrt{-9}$ existe-t-il ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "expl": "Un nombre négatif n’a pas de racine carrée.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 9"
+   },
+   {
+    "q": "$\\sqrt{(-5)^2}$ existe-t-il ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 0,
+    "expl": "$(-5)^2 = 25$ est positif ; $\\sqrt{25} = 5$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 9"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Quelle est la définition de $\\sqrt{a}$ ($a \\geqslant 0$) ?",
+    "choix": [
+     "le nombre positif dont le carré est $a$",
+     "la moitié de $a$",
+     "le nombre dont le double est $a$",
+     "le carré de $a$"
+    ],
+    "bonne": 0,
+    "expl": "$\\sqrt{a} \\geqslant 0$ et $\\left(\\sqrt{a}\\right)^2 = a$.",
+    "src": "Cahier Sésamath 4e (2021), D3 cours"
+   },
+   {
+    "q": "Combien vaut $\\sqrt{0}$ ?",
+    "choix": [
+     "$0$",
+     "$1$",
+     "elle n’existe pas",
+     "$-0$ et $0$"
+    ],
+    "bonne": 0,
+    "expl": "$0^2 = 0$.",
+    "src": "Cahier Sésamath 4e (2021), D3 cours"
+   },
+   {
+    "q": "Quels nombres sont égaux à $\\sqrt{25}$ ?",
+    "choix": [
+     "$5$ ; $\\sqrt{(-5)^2}$ ; $\\sqrt{5^2}$",
+     "$5$ et $-5$",
+     "$5^2$ et $25$",
+     "$-5$ seulement"
+    ],
+    "bonne": 0,
+    "expl": "$\\sqrt{25} = 5$ ; $\\sqrt{(-5)^2} = \\sqrt{25}$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 3"
+   },
+   {
+    "q": "Quel nombre n’est pas égal à $9$ ?",
+    "choix": [
+     "$\\sqrt{9}$",
+     "$3^2$",
+     "$\\sqrt{81}$",
+     "$(-3)^2$"
+    ],
+    "bonne": 0,
+    "expl": "$\\sqrt{9} = 3$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 3"
+   },
+   {
+    "q": "La racine carrée de $100$ est :",
+    "choix": [
+     "$10$",
+     "$50$",
+     "$10\\,000$",
+     "$200$"
+    ],
+    "bonne": 0,
+    "expl": "$10^2 = 100$ ; ne pas confondre avec la moitié ($50$) ou le carré.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 4"
+   },
+   {
+    "q": "Combien vaut $-\\left(\\sqrt{13}\\right)^2$ ?",
+    "choix": [
+     "$-13$",
+     "$13$",
+     "$-169$",
+     "$169$"
+    ],
+    "bonne": 0,
+    "expl": "$\\left(\\sqrt{13}\\right)^2 = 13$, puis son opposé.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 7"
+   },
+   {
+    "q": "Combien vaut $\\sqrt{2^6}$ ?",
+    "choix": [
+     "$8$",
+     "$64$",
+     "$2^3 \\times 2$",
+     "$32$"
+    ],
+    "bonne": 0,
+    "expl": "$2^6 = \\left(2^3\\right)^2$, donc $\\sqrt{2^6} = 2^3 = 8$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 7"
+   },
+   {
+    "q": "Combien vaut $\\sqrt{144} - 6$ ?",
+    "choix": [
+     "$6$",
+     "$\\sqrt{138}$",
+     "$66$",
+     "$18$"
+    ],
+    "bonne": 0,
+    "expl": "$12 - 6 = 6$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 8"
+   },
+   {
+    "q": "La racine carrée de $2\\pi - 7$ existe-t-elle ?",
+    "choix": [
+     "Non, car $2\\pi - 7 < 0$",
+     "Oui",
+     "Oui, elle vaut $0{,}7$",
+     "On ne peut pas savoir"
+    ],
+    "bonne": 0,
+    "expl": "$2\\pi \\approx 6{,}28 < 7$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 9"
+   },
+   {
+    "q": "Entre quels entiers se trouve $\\sqrt{43}$ ?",
+    "choix": [
+     "$6$ et $7$",
+     "$7$ et $8$",
+     "$4$ et $5$",
+     "$21$ et $22$"
+    ],
+    "bonne": 0,
+    "expl": "$36 < 43 < 49$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 10"
+   },
+   {
+    "q": "Quel entier est le plus proche de $\\sqrt{63}$ ?",
+    "choix": [
+     "$8$",
+     "$7$",
+     "$6$",
+     "$31$"
+    ],
+    "bonne": 0,
+    "expl": "$\\sqrt{63} \\approx 7{,}94$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 11"
+   },
+   {
+    "q": "Arrondi au centième de $\\sqrt{48}$ ?",
+    "choix": [
+     "$6{,}93$",
+     "$6{,}92$",
+     "$24{,}00$",
+     "$7{,}00$"
+    ],
+    "bonne": 0,
+    "expl": "$\\sqrt{48} \\approx 6{,}928$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 12"
+   },
+   {
+    "q": "Combien vaut $3 + \\sqrt{49}$ ?",
+    "choix": [
+     "$10$",
+     "$\\sqrt{52}$",
+     "$52$",
+     "$27{,}5$"
+    ],
+    "bonne": 0,
+    "expl": "$\\sqrt{49} = 7$, puis $3 + 7 = 10$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 8"
+   },
+   {
+    "q": "Combien vaut $\\sqrt{(-11)^2}$ ?",
+    "choix": [
+     "$11$",
+     "$-11$",
+     "$121$",
+     "elle n’existe pas"
+    ],
+    "bonne": 0,
+    "expl": "$(-11)^2 = 121$ et $\\sqrt{121} = 11$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 7"
+   },
+   {
+    "q": "Un carré a une aire de $24$ cm$^2$. Valeur approchée de son côté au millimètre près ?",
+    "choix": [
+     "$4{,}9$ cm",
+     "$6$ cm",
+     "$12$ cm",
+     "$5{,}0$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$\\sqrt{24} \\approx 4{,}899$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 18"
+   },
+   {
+    "q": "Quelle est la formule de l’aire d’un carré de côté $x$ ?",
+    "choix": [
+     "$x^2$",
+     "$4x$",
+     "$2x$",
+     "$\\sqrt{x}$"
+    ],
+    "bonne": 0,
+    "expl": "Aire $= x \\times x = x^2$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 17"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Définition",
+    "texte": "La racine carrée d’un nombre positif $a$ est le nombre {{positif}} dont le {{carré|carre}} est égal à $a$.",
+    "expl": "$\\sqrt{a} \\geqslant 0$ et $\\left(\\sqrt{a}\\right)^2 = a$.",
+    "src": "Cahier Sésamath 4e (2021), D3 cours, 1.2"
+   },
+   {
+    "titre": "Carrés parfaits",
+    "texte": "$11^2 =$ {{121}} et $12^2 =$ {{144}}.",
+    "expl": "Carrés à connaître par cœur.",
+    "src": "Programme 4e, automatisme"
+   },
+   {
+    "titre": "Nombres négatifs",
+    "texte": "Un nombre {{négatif|negatif}} n’a pas de racine carrée, car un carré est toujours {{positif}}.",
+    "expl": "Par exemple, $\\sqrt{-4}$ n’existe pas.",
+    "src": "Cahier Sésamath 4e (2021), D3 cours, 1.2"
+   },
+   {
+    "titre": "Encadrer",
+    "texte": "$9 < 10 < 16$, donc {{3}} $< \\sqrt{10} <$ {{4}}.",
+    "expl": "On prend les racines carrées des carrés parfaits.",
+    "src": "Cahier Sésamath 4e (2021), D3 cours, 2.1"
+   },
+   {
+    "titre": "Aire et côté",
+    "texte": "Un carré d’aire $49$ cm$^2$ a un côté de {{7}} cm ; un carré d’aire $15$ cm$^2$ a un côté de $\\sqrt{\\ldots}$ cm avec, sous le radical, {{15}}.",
+    "expl": "Côté $= \\sqrt{\\text{aire}}$.",
+    "src": "Cahier Sésamath 4e (2021), D3 cours, 3.1"
+   },
+   {
+    "titre": "Carré d’une racine",
+    "texte": "$\\left(\\sqrt{19}\\right)^2 =$ {{19}} et $\\sqrt{5^2} =$ {{5}}.",
+    "expl": "Pour $a$ positif, $\\left(\\sqrt{a}\\right)^2 = a$ et $\\sqrt{a^2} = a$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 7 (nombres modifiés)"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Quel est le $15^{\\text{e}}$ carré parfait (en partant de $1^2$) ?",
+    "choix": [
+     "$225$",
+     "$196$",
+     "$30$",
+     "$256$"
+    ],
+    "bonne": 0,
+    "expl": "$15^2 = 225$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1, exercice corrigé"
+   },
+   {
+    "q": "$x$ est positif et $\\sqrt{x} = 5$. Combien vaut $x^2$ ?",
+    "choix": [
+     "$625$",
+     "$25$",
+     "$125$",
+     "$10$"
+    ],
+    "bonne": 0,
+    "expl": "$x = 25$, puis $x^2 = 625$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 2"
+   },
+   {
+    "q": "$a$ est positif et $\\sqrt{a} = 10^2$. Combien vaut $a$ ?",
+    "choix": [
+     "$10^4$",
+     "$10$",
+     "$10^3$",
+     "$20$"
+    ],
+    "bonne": 0,
+    "expl": "$a = \\left(10^2\\right)^2 = 10^4$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 5"
+   },
+   {
+    "q": "Combien vaut $\\left(-\\sqrt{4}\\right)^2$ ?",
+    "choix": [
+     "$4$",
+     "$-4$",
+     "$2$",
+     "$-2$"
+    ],
+    "bonne": 0,
+    "expl": "$-\\sqrt{4} = -2$ et $(-2)^2 = 4$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 7"
+   },
+   {
+    "q": "Combien vaut $-\\left(\\sqrt{15}\\right)^2$ ?",
+    "choix": [
+     "$-15$",
+     "$15$",
+     "$-225$",
+     "$\\sqrt{15}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\left(\\sqrt{15}\\right)^2 = 15$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 7"
+   },
+   {
+    "q": "Combien vaut $3\\sqrt{16}$ ?",
+    "choix": [
+     "$12$",
+     "$48$",
+     "$\\sqrt{48}$",
+     "$7$"
+    ],
+    "bonne": 0,
+    "expl": "$3 \\times 4 = 12$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 8"
+   },
+   {
+    "q": "Combien vaut $\\sqrt{(-5)^2}$ ?",
+    "choix": [
+     "$5$",
+     "$-5$",
+     "$25$",
+     "elle n’existe pas"
+    ],
+    "bonne": 0,
+    "expl": "$(-5)^2 = 25$ et $\\sqrt{25} = 5$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 8"
+   },
+   {
+    "q": "Entre quels entiers se trouve $\\sqrt{142}$ ?",
+    "choix": [
+     "$11$ et $12$",
+     "$12$ et $13$",
+     "$71$ et $72$",
+     "$10$ et $11$"
+    ],
+    "bonne": 0,
+    "expl": "$121 < 142 < 144$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 10"
+   },
+   {
+    "q": "Entre quels entiers se trouve $\\sqrt{60}$ ?",
+    "choix": [
+     "$7$ et $8$",
+     "$6$ et $7$",
+     "$8$ et $9$",
+     "$30$ et $31$"
+    ],
+    "bonne": 0,
+    "expl": "$49 < 60 < 64$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 10"
+   },
+   {
+    "q": "Quel entier est le plus proche de $\\sqrt{83}$ ?",
+    "choix": [
+     "$9$",
+     "$10$",
+     "$8$",
+     "$41$"
+    ],
+    "bonne": 0,
+    "expl": "$\\sqrt{83} \\approx 9{,}11$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 11"
+   },
+   {
+    "q": "Arrondi au dixième de $\\sqrt{846}$ ?",
+    "choix": [
+     "$29{,}1$",
+     "$29{,}0$",
+     "$423{,}0$",
+     "$28{,}9$"
+    ],
+    "bonne": 0,
+    "expl": "$\\sqrt{846} \\approx 29{,}086$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 13"
+   },
+   {
+    "q": "Arrondi au centième de $\\sqrt{97}$ ?",
+    "choix": [
+     "$9{,}85$",
+     "$9{,}84$",
+     "$9{,}80$",
+     "$48{,}5$"
+    ],
+    "bonne": 0,
+    "expl": "$\\sqrt{97} \\approx 9{,}849$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 12"
+   },
+   {
+    "q": "Combien vaut $\\sqrt{100} - 15$ ?",
+    "choix": [
+     "$-5$",
+     "$35$",
+     "$\\sqrt{85}$",
+     "$5$"
+    ],
+    "bonne": 0,
+    "expl": "$10 - 15 = -5$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 8"
+   },
+   {
+    "q": "Combien vaut $-8\\sqrt{7^2}$ ?",
+    "choix": [
+     "$-56$",
+     "$56$",
+     "$-392$",
+     "$-15$"
+    ],
+    "bonne": 0,
+    "expl": "$\\sqrt{7^2} = 7$, puis $-8 \\times 7$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 8"
+   },
+   {
+    "q": "Un carré a une aire de $78$ cm$^2$. Valeur exacte de son côté ?",
+    "choix": [
+     "$\\sqrt{78}$ cm",
+     "$39$ cm",
+     "$8{,}8$ cm",
+     "$19{,}5$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$8{,}8$ cm n’est qu’une valeur approchée.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 19"
+   },
+   {
+    "q": "Un carré a une aire de $78$ cm$^2$. Son côté au millimètre près ?",
+    "choix": [
+     "$8{,}8$ cm",
+     "$8{,}9$ cm",
+     "$9{,}0$ cm",
+     "$19{,}5$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$\\sqrt{78} \\approx 8{,}83$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 19"
+   },
+   {
+    "q": "L’aire d’un disque de rayon $r$ vaut $2$ cm$^2$. Combien vaut $r$ ?",
+    "choix": [
+     "$\\sqrt{\\dfrac{2}{\\pi}}$ cm",
+     "$\\dfrac{2}{\\pi}$ cm",
+     "$\\sqrt{2\\pi}$ cm",
+     "$\\dfrac{\\sqrt{2}}{2}$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$\\pi r^2 = 2$, donc $r^2 = \\dfrac{2}{\\pi}$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 20"
+   },
+   {
+    "q": "L’aire d’un disque est $108$ cm$^2$. Ordre de grandeur du rayon ?",
+    "choix": [
+     "environ $5{,}9$ cm",
+     "environ $34$ cm",
+     "environ $10{,}4$ cm",
+     "environ $17$ cm"
+    ],
+    "bonne": 0,
+    "expl": "$r = \\sqrt{\\dfrac{108}{\\pi}} \\approx 5{,}86$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 21"
+   },
+   {
+    "q": "Quel nombre est irrationnel ?",
+    "choix": [
+     "$\\sqrt{2}$",
+     "$\\sqrt{49}$",
+     "$\\dfrac{1}{45}$",
+     "$\\dfrac{25}{-5}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\sqrt{49} = 7$ ; $\\dfrac{1}{45}$ et $-5$ sont rationnels.",
+    "src": "Cahier Sésamath 3e (2021), A5 série 3 ex. 4"
+   },
+   {
+    "q": "Pourquoi le côté d’un carré d’aire $15$ cm$^2$ est-il compris entre $3$ cm et $4$ cm ?",
+    "choix": [
+     "car $9 < 15 < 16$",
+     "car $15 \\div 4 = 3{,}75$",
+     "car $3 + 4 = 7$",
+     "car $15 \\div 2 = 7{,}5$"
+    ],
+    "bonne": 0,
+    "expl": "$3^2 < 15 < 4^2$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 17"
+   }
+  ]
+ }
+}

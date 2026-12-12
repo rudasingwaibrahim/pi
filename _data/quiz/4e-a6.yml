@@ -1,0 +1,96 @@
+- q: Que signifie 3x ?
+  choix:
+  - 3 + x
+  - 3 × x
+  - x³
+  - 3 puis x
+  bonne: 1
+  explication: 'Par convention, 3x = 3 × x : le signe × est sous-entendu.'
+- q: Comment se réduit 3x + 2x ?
+  choix:
+  - 5x²
+  - 6x
+  - 5x
+  - 5 + x
+  bonne: 2
+  explication: 'On regroupe les termes en x : (3 + 2)x = 5x.'
+- q: Comment se réduit 3x × 2x ?
+  choix:
+  - 6x²
+  - 5x
+  - 6x
+  - 5x²
+  bonne: 0
+  explication: On multiplie les nombres (3 × 2 = 6) et les lettres (x × x = x²).
+- q: Laquelle de ces expressions ne se réduit pas ?
+  choix:
+  - 4x + 5x
+  - 4 × 5x
+  - 4x × 5x
+  - 4 + 5x
+  bonne: 3
+  explication: '4 et 5x ne sont pas de même nature : 4 + 5x reste ainsi.'
+- q: Comment se réduit 5x² + 3x − 4 − 2x² + 3 + 2x ?
+  choix:
+  - 3x² + 5x − 1
+  - 8x − 1
+  - 3x² + 5x + 7
+  - 6x² − 1
+  bonne: 0
+  explication: 'x² : 5 − 2 = 3 ; x : 3 + 2 = 5 ; nombres : −4 + 3 = −1.'
+- q: Combien vaut 3x + 5 pour x = −2 ?
+  choix:
+  - '11'
+  - −1
+  - '1'
+  - −6
+  bonne: 1
+  explication: 3 × (−2) + 5 = −6 + 5 = −1.
+- q: Combien vaut x² + 3x − 12 pour x = −3 ?
+  choix:
+  - −12
+  - '6'
+  - −30
+  - '0'
+  bonne: 0
+  explication: (−3)² + 3 × (−3) − 12 = 9 − 9 − 12 = −12.
+- q: Quel nombre est solution de l’équation 3x − 5 = −6 + 4x ?
+  choix:
+  - −2
+  - −1
+  - '2'
+  - '1'
+  bonne: 3
+  explication: 'Pour x = 1 : 3 − 5 = −2 et −6 + 4 = −2. Les deux membres sont égaux.'
+- q: Le nombre 3 est-il solution de 4x − 5 = 3x − 1 ?
+  choix:
+  - oui
+  - non, car 7 ≠ 8
+  - oui, car 7 = 7
+  - on ne peut pas savoir
+  bonne: 1
+  explication: 'Pour x = 3 : 4 × 3 − 5 = 7 et 3 × 3 − 1 = 8 : les membres sont différents.'
+- q: Comment écrire le successeur d’un nombre entier n ?
+  choix:
+  - 2n
+  - n − 1
+  - n²
+  - n + 1
+  bonne: 3
+  explication: 'Le successeur vient juste après : n + 1.'
+- q: Un segment de longueur x est partagé en 8 parts égales. Que mesurent 3 de ces parts ?
+  choix:
+  - 3x/8
+  - 8x/3
+  - x − 3
+  - 3x
+  bonne: 0
+  explication: Une part mesure x/8, donc trois parts mesurent 3x/8.
+- q: Une égalité est vraie pour x = 1 et pour x = 0, mais fausse pour x = 2. Que peut-on dire ?
+  choix:
+  - elle est toujours vraie
+  - elle est vraie deux fois sur trois
+  - elle n’est pas toujours vraie
+  - on ne peut rien dire
+  bonne: 2
+  explication: Un seul contre-exemple suffit à montrer qu’une égalité n’est pas toujours vraie.

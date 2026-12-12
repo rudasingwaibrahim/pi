@@ -1,0 +1,712 @@
+{
+ "chapitre": 5,
+ "titre": "Le rôle de la lettre et du signe égal",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Réduis $4x + 5x$.",
+    "type": "saisie",
+    "rep": [
+     "9x"
+    ],
+    "expl": "$(4 + 5)x = 9x$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 2 ex. 2"
+   },
+   {
+    "q": "Réduis $4 \\times 5x$.",
+    "type": "saisie",
+    "rep": [
+     "20x"
+    ],
+    "expl": "On multiplie les nombres : $4 \\times 5 = 20$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 2 ex. 2"
+   },
+   {
+    "q": "Réduis $4x \\times 5x$.",
+    "type": "saisie",
+    "rep": [
+     "20x^2",
+     "20x²"
+    ],
+    "expl": "$4 \\times 5 = 20$ et $x \\times x = x^2$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 2 ex. 2"
+   },
+   {
+    "q": "Réduis $5x^2 + 3x^2$.",
+    "type": "saisie",
+    "rep": [
+     "8x^2",
+     "8x²"
+    ],
+    "expl": "Termes en $x^2$ : $5 + 3 = 8$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 2 ex. 2"
+   },
+   {
+    "q": "Réduis $-3x - 8x$.",
+    "type": "saisie",
+    "rep": [
+     "-11x"
+    ],
+    "expl": "$(-3 - 8)x = -11x$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 2 ex. 5"
+   },
+   {
+    "q": "Réduis $7 \\times (-2x)$.",
+    "type": "saisie",
+    "rep": [
+     "-14x"
+    ],
+    "expl": "$7 \\times (-2) = -14$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 2 ex. 5"
+   },
+   {
+    "q": "Réduis $-6 \\times (-3x)$.",
+    "type": "saisie",
+    "rep": [
+     "18x"
+    ],
+    "expl": "Deux facteurs négatifs : $18x$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 2 ex. 4"
+   },
+   {
+    "q": "Réduis $3x \\times (-4x)$.",
+    "type": "saisie",
+    "rep": [
+     "-12x^2",
+     "-12x²"
+    ],
+    "expl": "$3 \\times (-4) = -12$ et $x \\times x = x^2$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 2 ex. 4"
+   },
+   {
+    "q": "Réduis $-3x + 7x + 10x$.",
+    "type": "saisie",
+    "rep": [
+     "14x"
+    ],
+    "expl": "$-3 + 7 + 10 = 14$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 2 ex. 7"
+   },
+   {
+    "q": "Réduis $5x + 3 + 2x - 6$.",
+    "type": "saisie",
+    "rep": [
+     "7x-3",
+     "-3+7x"
+    ],
+    "expl": "Les $x$ : $5 + 2 = 7$ ; les nombres : $3 - 6 = -3$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 2 ex. 8"
+   },
+   {
+    "q": "Réduis $-5x^2 + 3 + 8x^2 - 9$.",
+    "type": "saisie",
+    "rep": [
+     "3x^2-6",
+     "3x²-6",
+     "-6+3x^2",
+     "-6+3x²"
+    ],
+    "expl": "Les $x^2$ : $-5 + 8 = 3$ ; les nombres : $3 - 9 = -6$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 2 ex. 8"
+   },
+   {
+    "q": "Calcule $3x + 5$ pour $x = -2$.",
+    "type": "saisie",
+    "rep": [
+     "-1"
+    ],
+    "mode": "num",
+    "expl": "$3 \\times (-2) + 5 = -6 + 5 = -1$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 3 ex. 4"
+   },
+   {
+    "q": "Calcule $5(3 - x)$ pour $x = -2$.",
+    "type": "saisie",
+    "rep": [
+     "25"
+    ],
+    "mode": "num",
+    "expl": "$5 \\times (3 + 2) = 25$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 3 ex. 4"
+   },
+   {
+    "q": "Calcule $2a - 2$ pour $a = -5$.",
+    "type": "saisie",
+    "rep": [
+     "-12"
+    ],
+    "mode": "num",
+    "expl": "$2 \\times (-5) - 2 = -10 - 2 = -12$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 3 ex. 8"
+   },
+   {
+    "q": "Calcule $-3(a + 4)$ pour $a = 2$.",
+    "type": "saisie",
+    "rep": [
+     "-18"
+    ],
+    "mode": "num",
+    "expl": "$-3 \\times 6 = -18$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 3 ex. 8"
+   },
+   {
+    "q": "Calcule $x^2 + 3x - 12$ pour $x = -3$.",
+    "type": "saisie",
+    "rep": [
+     "-12"
+    ],
+    "mode": "num",
+    "expl": "$9 - 9 - 12 = -12$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 3 ex. 3"
+   },
+   {
+    "q": "Calcule $(x - 3)(-x + 5)$ pour $x = 4$.",
+    "type": "saisie",
+    "rep": [
+     "1"
+    ],
+    "mode": "num",
+    "expl": "$1 \\times 1 = 1$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 3 ex. 3"
+   },
+   {
+    "q": "Calcule $4x^2 - 5x - 6$ pour $x = -2$.",
+    "type": "saisie",
+    "rep": [
+     "20"
+    ],
+    "mode": "num",
+    "expl": "$4 \\times 4 + 10 - 6 = 20$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 3 ex. 3"
+   },
+   {
+    "q": "Quel nombre parmi $-2$ ; $-1$ ; $1$ et $2$ est solution de $3x - 5 = -6 + 4x$ ?",
+    "type": "saisie",
+    "rep": [
+     "1"
+    ],
+    "mode": "num",
+    "expl": "Pour $x = 1$ : $-2 = -2$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 4 ex. 4"
+   },
+   {
+    "q": "Pour un nombre $n = 7$, quel est son successeur ?",
+    "type": "saisie",
+    "rep": [
+     "8"
+    ],
+    "mode": "num",
+    "expl": "Le successeur de $n$ est $n + 1$.",
+    "src": "Programme 4e, automatisme"
+   },
+   {
+    "q": "L’égalité $2a - 3 = -5a + 11$ est-elle vraie pour $a = 2$ ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 0,
+    "expl": "$2 \\times 2 - 3 = 1$ et $-5 \\times 2 + 11 = 1$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 4 ex. 1"
+   },
+   {
+    "q": "L’égalité $4b - 2 = -b + 1$ est-elle vraie pour $b = -1$ ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "expl": "$-6$ d’un côté, $2$ de l’autre.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 4 ex. 1"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Quelle écriture correspond à $-5(2y + 7)$ avec tous les signes $\\times$ ?",
+    "choix": [
+     "$-5 \\times (2 \\times y + 7)$",
+     "$-5 + (2 + y + 7)$",
+     "$-5 \\times 2 \\times y + 7$",
+     "$-5 \\times (2 + y \\times 7)$"
+    ],
+    "bonne": 0,
+    "expl": "On rétablit les signes $\\times$ sans changer les parenthèses.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 2 ex. 1"
+   },
+   {
+    "q": "Que vaut $4w^2$ avec les signes $\\times$ ?",
+    "choix": [
+     "$4 \\times w \\times w$",
+     "$4 \\times w \\times 2$",
+     "$4w \\times 4w$",
+     "$4 + w \\times w$"
+    ],
+    "bonne": 0,
+    "expl": "$w^2 = w \\times w$ : l’exposant ne porte que sur $w$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 2 ex. 1"
+   },
+   {
+    "q": "Sur un segment de longueur $x$, le point $E$ est à $4{,}5$ de l’extrémité droite. Combien vaut $HE$ (de l’extrémité gauche $H$ à $E$) ?",
+    "choix": [
+     "$x - 4{,}5$",
+     "$x + 4{,}5$",
+     "$4{,}5x$",
+     "$\\dfrac{x}{4{,}5}$"
+    ],
+    "bonne": 0,
+    "expl": "$HE = x - 4{,}5$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 1 ex. 1"
+   },
+   {
+    "q": "Aux quatre coins d’un carré de côté $4$, on enlève un carré de côté $x$. Quelle est l’aire de la croix obtenue ?",
+    "choix": [
+     "$16 - 4x^2$",
+     "$16 - 4x$",
+     "$16 - x^2$",
+     "$4 - 4x^2$"
+    ],
+    "bonne": 0,
+    "expl": "$4 \\times 4 - 4 \\times x^2$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 1 ex. 2"
+   },
+   {
+    "q": "Quelle est l’écriture littérale de « l’opposé de la somme de $a$ et $b$ » ?",
+    "choix": [
+     "$-(a + b)$",
+     "$-a + b$",
+     "$\\dfrac{1}{a + b}$",
+     "$a - b$"
+    ],
+    "bonne": 0,
+    "expl": "On calcule d’abord la somme, puis on prend son opposé.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 1 ex. 3"
+   },
+   {
+    "q": "Quelle est l’écriture littérale de « l’inverse de $a$ » ?",
+    "choix": [
+     "$\\dfrac{1}{a}$",
+     "$-a$",
+     "$a^2$",
+     "$a - 1$"
+    ],
+    "bonne": 0,
+    "expl": "L’inverse de $a$ ($a \\neq 0$) est $\\dfrac{1}{a}$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 1 ex. 3"
+   },
+   {
+    "q": "Comment se réduit $3x^2 - 5x + 4x$ ?",
+    "choix": [
+     "$3x^2 - x$",
+     "$2x^2$",
+     "$3x^2 + 9x$",
+     "$2x$"
+    ],
+    "bonne": 0,
+    "expl": "$-5x + 4x = -x$ ; $3x^2$ reste seul.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 2 ex. 7"
+   },
+   {
+    "q": "Comment se réduit $6x^2 + 2x - x + x^2 + 0x - 4x^2$ ?",
+    "choix": [
+     "$3x^2 + x$",
+     "$4x^2$",
+     "$3x^2 + 3x$",
+     "$11x^2 + x$"
+    ],
+    "bonne": 0,
+    "expl": "$x^2$ : $6 + 1 - 4 = 3$ ; $x$ : $2 - 1 + 0 = 1$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 2 ex. 8"
+   },
+   {
+    "q": "Comment se réduit $\\dfrac{3}{5}x + \\dfrac{1}{5}x$ ?",
+    "choix": [
+     "$\\dfrac{4}{5}x$",
+     "$\\dfrac{4}{10}x$",
+     "$\\dfrac{3}{25}x^2$",
+     "$\\dfrac{4}{5}x^2$"
+    ],
+    "bonne": 0,
+    "expl": "$\\left(\\dfrac{3}{5} + \\dfrac{1}{5}\\right)x = \\dfrac{4}{5}x$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 2 ex. 9"
+   },
+   {
+    "q": "Combien vaut $3x(6 - 2x)$ pour $x = -2$ ?",
+    "choix": [
+     "$-60$",
+     "$-12$",
+     "$60$",
+     "$-24$"
+    ],
+    "bonne": 0,
+    "expl": "$3 \\times (-2) \\times (6 + 4) = -6 \\times 10$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 3 ex. 4"
+   },
+   {
+    "q": "Combien vaut $-4x(-5x + 5)$ pour $x = -2$ ?",
+    "choix": [
+     "$120$",
+     "$-120$",
+     "$40$",
+     "$-40$"
+    ],
+    "bonne": 0,
+    "expl": "$-4 \\times (-2) \\times (10 + 5) = 8 \\times 15$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 3 ex. 4"
+   },
+   {
+    "q": "Combien vaut $-a(4 - a)$ pour $a = -5$ ?",
+    "choix": [
+     "$45$",
+     "$-45$",
+     "$5$",
+     "$-5$"
+    ],
+    "bonne": 0,
+    "expl": "$-(-5) \\times (4 + 5) = 5 \\times 9 = 45$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 3 ex. 8"
+   },
+   {
+    "q": "Quel nombre est solution de $x + 7 = 5$ ?",
+    "choix": [
+     "$-2$",
+     "$2$",
+     "$12$",
+     "$-12$"
+    ],
+    "bonne": 0,
+    "expl": "$-2 + 7 = 5$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 4 ex. 3"
+   },
+   {
+    "q": "De quelles équations $-3$ est-il solution ?",
+    "choix": [
+     "$4x = -12$ et $\\dfrac{x}{3} = -1$",
+     "$x + 7 = 5$ seulement",
+     "$x - 8 = -6$ et $4x = -12$",
+     "$-2x - 4 = 0$"
+    ],
+    "bonne": 0,
+    "expl": "$4 \\times (-3) = -12$ et $-3 \\div 3 = -1$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 4 ex. 3"
+   },
+   {
+    "q": "Le nombre $3$ est-il solution de $7 - 5x = -8$ ?",
+    "choix": [
+     "Oui",
+     "Non, on trouve $-22$",
+     "Non, on trouve $8$",
+     "On ne peut pas savoir"
+    ],
+    "bonne": 0,
+    "expl": "$7 - 15 = -8$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 4 ex. 2"
+   },
+   {
+    "q": "$\\dfrac{2}{3}$ est-il solution de $7x - 5 = 4x - 3$ ?",
+    "choix": [
+     "Oui",
+     "Non",
+     "Seulement si on arrondit",
+     "On ne peut pas tester une fraction"
+    ],
+    "bonne": 0,
+    "expl": "Les deux membres valent $-\\dfrac{1}{3}$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 4 ex. 2"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Conventions d’écriture",
+    "texte": "$3x$ signifie $3 \\times$ {{x}} ; $x \\times x$ s’écrit $x^{\\ldots}$ avec l’exposant {{2}}.",
+    "expl": "On peut supprimer le signe $\\times$ devant une lettre.",
+    "src": "Cahier Sésamath 4e (2021), A6 cours, partie 1.1"
+   },
+   {
+    "titre": "Vocabulaire",
+    "texte": "Le double de $n$ est $2n$, son successeur est $n +$ {{1}} et son prédécesseur est $n -$ {{1}}.",
+    "expl": "Le successeur vient juste après, le prédécesseur juste avant.",
+    "src": "Programme 4e, automatisme"
+   },
+   {
+    "titre": "Réduire une somme",
+    "texte": "Réduire, c’est regrouper les termes de même nature : $3x + 2x =$ {{5x}}.",
+    "expl": "$(3 + 2)x = 5x$.",
+    "src": "Cahier Sésamath 4e (2021), A6 cours, partie 2.1"
+   },
+   {
+    "titre": "Réduire un produit",
+    "texte": "Pour un produit, on multiplie les nombres entre eux et les lettres entre elles : $3x \\times 2x =$ {{6x^2|6x²}}.",
+    "expl": "$3 \\times 2 = 6$ et $x \\times x = x^2$.",
+    "src": "Cahier Sésamath 4e (2021), A6 cours, partie 2.1"
+   },
+   {
+    "titre": "Substituer",
+    "texte": "Pour calculer $3x + 5$ pour $x = -2$, on rétablit le signe $\\times$ et on met des {{parenthèses|parentheses}} : $3 \\times (-2) + 5 =$ {{-1}}.",
+    "expl": "$-6 + 5 = -1$.",
+    "src": "Cahier Sésamath 4e (2021), A6 cours, partie 3.1"
+   },
+   {
+    "titre": "Solution d’une équation",
+    "texte": "Un nombre est {{solution}} d’une équation s’il rend l’égalité vraie ; pour prouver qu’une égalité n’est pas toujours vraie, un seul {{contre-exemple|contre exemple}} suffit.",
+    "expl": "On teste chaque membre séparément.",
+    "src": "Cahier Sésamath 4e (2021), A6 cours, partie 4.1"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Sur un segment de longueur $x$ partagé en $6$ parts égales, que mesurent $2$ parts ?",
+    "choix": [
+     "$\\dfrac{x}{3}$",
+     "$\\dfrac{x}{6}$",
+     "$2x$",
+     "$x - 2$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{2}{6}x = \\dfrac{x}{3}$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 1 ex. 1"
+   },
+   {
+    "q": "Un rectangle mesure $5$ sur $x + 5$ ; on en retire un rectangle de $5$ sur $x$. Quelle est l’aire restante ?",
+    "choix": [
+     "$25$",
+     "$5x + 25$",
+     "$10x + 25$",
+     "$25 - 5x$"
+    ],
+    "bonne": 0,
+    "expl": "$5(x + 5) - 5x = 25$ : elle ne dépend pas de $x$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 1 ex. 2"
+   },
+   {
+    "q": "Quelle écriture traduit « le carré du produit de deux nombres est égal au produit des carrés » ?",
+    "choix": [
+     "$(ab)^2 = a^2b^2$",
+     "$(a + b)^2 = a^2 + b^2$",
+     "$2ab = a^2b^2$",
+     "$a^2 + b^2 = (ab)^2$"
+    ],
+    "bonne": 0,
+    "expl": "Carré du produit : $(ab)^2$ ; produit des carrés : $a^2 b^2$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 1 ex. 5"
+   },
+   {
+    "q": "Comment se réduit $3(-2x^2) - 7(-4x) + 4(-2x^2) + 5(-2x)$ ?",
+    "choix": [
+     "$-14x^2 + 18x$",
+     "$-14x^2 - 38x$",
+     "$4x$",
+     "$-2x^2 + 18x$"
+    ],
+    "bonne": 0,
+    "expl": "$-6x^2 + 28x - 8x^2 - 10x$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 2 ex. 6"
+   },
+   {
+    "q": "Comment se réduit $-\\dfrac{1}{3}y^2 + \\dfrac{5}{6}y^2$ ?",
+    "choix": [
+     "$\\dfrac{1}{2}y^2$",
+     "$\\dfrac{4}{3}y^2$",
+     "$\\dfrac{4}{9}y^4$",
+     "$-\\dfrac{1}{2}y^2$"
+    ],
+    "bonne": 0,
+    "expl": "$-\\dfrac{2}{6} + \\dfrac{5}{6} = \\dfrac{3}{6} = \\dfrac{1}{2}$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 2 ex. 9"
+   },
+   {
+    "q": "Comment se réduit $-4y + 5 - 2y^2 + y - 8y^2 - 3y - 11$ ?",
+    "choix": [
+     "$-10y^2 - 6y - 6$",
+     "$-10y^2 - 8y - 6$",
+     "$-16y - 6$",
+     "$-10y^2 - 6y + 16$"
+    ],
+    "bonne": 0,
+    "expl": "$y^2$ : $-10$ ; $y$ : $-4 + 1 - 3 = -6$ ; nombres : $-6$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 2 ex. 10"
+   },
+   {
+    "q": "Comment se réduit $E = 4x - 5 + 6x^2 + 4 - 2x^2 - x + x^2 - 7x$ ?",
+    "choix": [
+     "$5x^2 - 4x - 1$",
+     "$5x^2 + 4x - 1$",
+     "$7x^2 - 4x - 1$",
+     "$5x^2 - 4x + 9$"
+    ],
+    "bonne": 0,
+    "expl": "$x^2$ : $6 - 2 + 1 = 5$ ; $x$ : $4 - 1 - 7 = -4$ ; nombres : $-1$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 2 ex. 11"
+   },
+   {
+    "q": "Comment se réduit $3x \\times (4 \\times x) + (-x) \\times (-2) + 5 \\times 4x + 5 \\times (-2)$ ?",
+    "choix": [
+     "$12x^2 + 22x - 10$",
+     "$12x^2 + 18x - 10$",
+     "$12x^2 - 22x - 10$",
+     "$34x - 10$"
+    ],
+    "bonne": 0,
+    "expl": "$12x^2 + 2x + 20x - 10$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 2 ex. 12"
+   },
+   {
+    "q": "Pour $a = -2$, $b = 6$ et $c = 4$, combien vaut $2b(c - a)$ ?",
+    "choix": [
+     "$72$",
+     "$24$",
+     "$-72$",
+     "$48$"
+    ],
+    "bonne": 0,
+    "expl": "$2 \\times 6 \\times (4 + 2) = 72$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 3 ex. 2"
+   },
+   {
+    "q": "Pour $a = 4$, $b = -5$, $c = 6$ et $d = -3$, combien vaut $-4(b + d) - bc$ ?",
+    "choix": [
+     "$62$",
+     "$2$",
+     "$-2$",
+     "$-62$"
+    ],
+    "bonne": 0,
+    "expl": "$-4 \\times (-8) - (-30) = 32 + 30$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 3 ex. 5"
+   },
+   {
+    "q": "Pour $a = 4$, $b = -5$, $c = 6$ et $d = -3$, combien vaut $\\dfrac{3a + c}{d}$ ?",
+    "choix": [
+     "$-6$",
+     "$6$",
+     "$10$",
+     "$-2$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{12 + 6}{-3} = -6$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 3 ex. 5"
+   },
+   {
+    "q": "Combien vaut $2(a + b)^2 - ab^2$ pour $a = 2$ et $b = -4$ ?",
+    "choix": [
+     "$-24$",
+     "$40$",
+     "$8$",
+     "$-56$"
+    ],
+    "bonne": 0,
+    "expl": "$2 \\times 4 - 2 \\times 16 = 8 - 32$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 3 ex. 6"
+   },
+   {
+    "q": "Combien vaut $3x^3 - 2x^2 - 4$ pour $x = \\dfrac{2}{3}$ ?",
+    "choix": [
+     "$-4$",
+     "$-\\dfrac{28}{9}$",
+     "$0$",
+     "$-\\dfrac{44}{9}$"
+    ],
+    "bonne": 0,
+    "expl": "$3 \\times \\dfrac{8}{27} - 2 \\times \\dfrac{4}{9} = \\dfrac{8}{9} - \\dfrac{8}{9} = 0$, puis $-4$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 3 ex. 6"
+   },
+   {
+    "q": "Un élève calcule $5x - 2(3x + 5)$ pour $x = -3$ en écrivant $5 - 3 - 2(3 - 3 + 5)$. Quelle est son erreur ?",
+    "choix": [
+     "Il a remplacé $5 \\times x$ par $5 - 3$ au lieu de $5 \\times (-3)$.",
+     "Il n’a pas respecté les priorités.",
+     "Il s’est trompé dans la parenthèse seulement.",
+     "Il n’y a pas d’erreur."
+    ],
+    "bonne": 0,
+    "expl": "$5x = 5 \\times x$ : il faut écrire $5 \\times (-3)$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 3 ex. 7"
+   },
+   {
+    "q": "Quelle est la valeur correcte de $5x - 2(3x + 5)$ pour $x = -3$ ?",
+    "choix": [
+     "$-7$",
+     "$-27$",
+     "$-8$",
+     "$-23$"
+    ],
+    "bonne": 0,
+    "expl": "$-15 - 2 \\times (-4) = -15 + 8 = -7$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 3 ex. 7"
+   },
+   {
+    "q": "Pour $x = 3$, quelle expression a la plus grande valeur ?",
+    "choix": [
+     "$x^2 + 3x - 6$",
+     "$-5x^2 - x + 2$",
+     "$(3x - 2)(4 - x)$",
+     "$-3(2x + 6)(7x - 1)$"
+    ],
+    "bonne": 0,
+    "expl": "$12$ ; $-46$ ; $7$ ; $-720$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 3 ex. 9"
+   },
+   {
+    "q": "Le volume d’un cône est $\\mathcal{V} = \\dfrac{\\pi r^2 \\times h}{3}$. Pour $r = 4$ cm et $h = 12$ cm, ce verre peut-il contenir $20$ cL ($200$ cm$^3$) ?",
+    "choix": [
+     "Oui, environ $201$ cm$^3$",
+     "Non, environ $160$ cm$^3$",
+     "Oui, environ $603$ cm$^3$",
+     "Non, environ $151$ cm$^3$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{\\pi \\times 16 \\times 12}{3} = 64\\pi \\approx 201{,}1$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 3 ex. 11 (nombres modifiés)"
+   },
+   {
+    "q": "La distance de freinage est $D_f = \\dfrac{V^2}{254 \\times f}$. Sur route sèche ($f = 0{,}8$), à $90$ km/h, $D_f$ vaut environ :",
+    "choix": [
+     "$39{,}9$ m",
+     "$79{,}7$ m",
+     "$0{,}4$ m",
+     "$112{,}5$ m"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{8\\,100}{203{,}2} \\approx 39{,}9$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 3 ex. 16 (nombres modifiés)"
+   },
+   {
+    "q": "Les membres de $4x + 2(6 - 3x) = 20 - (2x + 8)$ sont égaux pour $x = 1$, $x = -2$ et $x = 5$. Que peut-on conjecturer ?",
+    "choix": [
+     "Tout nombre est solution.",
+     "Seuls $1$, $-2$ et $5$ sont solutions.",
+     "Il n’y a pas de solution.",
+     "Seul $1$ est solution."
+    ],
+    "bonne": 0,
+    "expl": "Les deux membres valent toujours $12 - 2x$.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 4 ex. 5 (nombres modifiés)"
+   },
+   {
+    "q": "L’égalité $x^2 = 3x - 2$ est vraie pour $x = 1$ et pour $x = 2$. Pour $x = 3$, on trouve $9$ et $7$. Que peut-on dire ?",
+    "choix": [
+     "L’égalité n’est pas toujours vraie.",
+     "L’égalité est toujours vraie.",
+     "On s’est trompé pour $x = 3$.",
+     "On ne peut rien dire."
+    ],
+    "bonne": 0,
+    "expl": "$9 \\neq 7$ : un contre-exemple suffit.",
+    "src": "Cahier Sésamath 4e (2021), A6 série 3 ex. 15 (nombres modifiés)"
+   }
+  ]
+ }
+}

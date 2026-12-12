@@ -1,0 +1,728 @@
+{
+ "chapitre": 14,
+ "titre": "Repérage",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Sur une droite graduée, entre $0$ et $1$ il y a $4$ intervalles. Combien vaut une graduation ?",
+    "type": "saisie",
+    "rep": [
+     "0,25",
+     "0.25"
+    ],
+    "mode": "num",
+    "expl": "$1 \\div 4 = 0{,}25$.",
+    "src": "Cahier Sésamath 5e (2026), B1 série 2 ex. 1"
+   },
+   {
+    "q": "Entre $-3$ et $0$ il y a $6$ intervalles. Combien vaut une graduation ?",
+    "type": "saisie",
+    "rep": [
+     "0,5",
+     "0.5"
+    ],
+    "mode": "num",
+    "expl": "$3 \\div 6 = 0{,}5$.",
+    "src": "Cahier Sésamath 5e (2026), B1 série 2 ex. 1, nombres modifiés"
+   },
+   {
+    "q": "Sur une droite graduée, P a pour abscisse $-6$ et R pour abscisse $2$, séparés par $4$ graduations. Combien vaut une graduation ?",
+    "type": "saisie",
+    "rep": [
+     "2"
+    ],
+    "mode": "num",
+    "expl": "$8 \\div 4 = 2$.",
+    "src": "Cahier Sésamath 5e (2026), B1 série 2 ex. 4"
+   },
+   {
+    "q": "Avec la même droite, quelle est l’abscisse du point situé $1$ graduation après P ?",
+    "type": "saisie",
+    "rep": [
+     "-4",
+     "−4"
+    ],
+    "mode": "num",
+    "expl": "$-6 + 2 = -4$.",
+    "src": "Cahier Sésamath 5e (2026), B1 série 2 ex. 4"
+   },
+   {
+    "q": "Quelle est l’abscisse du symétrique du point d’abscisse $2$ par rapport à l’origine ?",
+    "type": "saisie",
+    "rep": [
+     "-2",
+     "−2"
+    ],
+    "mode": "num",
+    "expl": "Les abscisses sont opposées.",
+    "src": "Cahier Sésamath 5e (2026), B1 série 2 ex. 4 c"
+   },
+   {
+    "q": "Une petite graduation vaut $0{,}1$. Un point est $3$ petites graduations avant $-2$. Quelle est son abscisse ?",
+    "type": "saisie",
+    "rep": [
+     "-2,3",
+     "-2.3",
+     "−2,3",
+     "−2.3"
+    ],
+    "mode": "num",
+    "expl": "$-2 - 0{,}3 = -2{,}3$.",
+    "src": "Cahier Sésamath 5e (2026), B1 série 2 ex. 5, nombres modifiés"
+   },
+   {
+    "q": "Quelle est l’abscisse du point M$(3\\,;\\,-2)$ ?",
+    "type": "saisie",
+    "rep": [
+     "3"
+    ],
+    "mode": "num",
+    "expl": "L’abscisse est le premier nombre.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1, exercice corrigé"
+   },
+   {
+    "q": "Quelle est l’ordonnée du point M$(3\\,;\\,-2)$ ?",
+    "type": "saisie",
+    "rep": [
+     "-2",
+     "−2"
+    ],
+    "mode": "num",
+    "expl": "L’ordonnée est le second nombre.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1, exercice corrigé"
+   },
+   {
+    "q": "Quelle est l’ordonnée d’un point de l’axe des abscisses ?",
+    "type": "saisie",
+    "rep": [
+     "0"
+    ],
+    "mode": "num",
+    "expl": "Il est à la hauteur de l’origine.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1, exercice corrigé"
+   },
+   {
+    "q": "Quelle est l’abscisse d’un point de l’axe des ordonnées ?",
+    "type": "saisie",
+    "rep": [
+     "0"
+    ],
+    "mode": "num",
+    "expl": "Il est sur l’axe vertical.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1, exercice corrigé"
+   },
+   {
+    "q": "M a pour coordonnées $(-3\\,;\\,5)$. Quelle est l’ordonnée de son symétrique par rapport à l’axe des abscisses ?",
+    "type": "saisie",
+    "rep": [
+     "-5",
+     "−5"
+    ],
+    "mode": "num",
+    "expl": "L’ordonnée change de signe.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 4, nombres modifiés"
+   },
+   {
+    "q": "M a pour coordonnées $(-3\\,;\\,5)$. Quelle est l’abscisse de son symétrique par rapport à l’axe des ordonnées ?",
+    "type": "saisie",
+    "rep": [
+     "3"
+    ],
+    "mode": "num",
+    "expl": "L’abscisse change de signe.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 4, nombres modifiés"
+   },
+   {
+    "q": "M a pour coordonnées $(-3\\,;\\,2)$. Quelle est l’abscisse de son symétrique par rapport à O ?",
+    "type": "saisie",
+    "rep": [
+     "3"
+    ],
+    "mode": "num",
+    "expl": "Les deux coordonnées changent de signe.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 4"
+   },
+   {
+    "q": "Avec le même point M$(-3\\,;\\,2)$, quelle est l’ordonnée de son symétrique par rapport à O ?",
+    "type": "saisie",
+    "rep": [
+     "-2",
+     "−2"
+    ],
+    "mode": "num",
+    "expl": "Les deux coordonnées changent de signe.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 4"
+   },
+   {
+    "q": "Le rectangle EFGH a pour sommets opposés E$(-5\\,;\\,-2)$ et G$(3\\,;\\,4)$, avec F de même abscisse que G et de même ordonnée que E. Quelle est l’abscisse de F ?",
+    "type": "saisie",
+    "rep": [
+     "3"
+    ],
+    "mode": "num",
+    "expl": "F a la même abscisse que G.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 9"
+   },
+   {
+    "q": "Avec le même rectangle, quelle est l’ordonnée de F ?",
+    "type": "saisie",
+    "rep": [
+     "-2",
+     "−2"
+    ],
+    "mode": "num",
+    "expl": "F a la même ordonnée que E.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 9"
+   },
+   {
+    "q": "Avec le même rectangle (en cm), quelle est la longueur EF, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "8"
+    ],
+    "mode": "num",
+    "expl": "De $-5$ à $3$ : $8$ unités.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 9"
+   },
+   {
+    "q": "Avec le même rectangle (en cm), quel est le rayon du cercle qui passe par ses quatre sommets, en cm ?",
+    "type": "saisie",
+    "rep": [
+     "5"
+    ],
+    "mode": "num",
+    "expl": "Diagonale $\\sqrt{8^2 + 6^2} = 10$, rayon $5$.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 9"
+   },
+   {
+    "q": "Un logiciel transforme $(x\\,;\\,y)$ en $(-y\\,;\\,x)$. Quelle est l’abscisse de l’image de $(1\\,;\\,3)$ ?",
+    "type": "saisie",
+    "rep": [
+     "-3",
+     "−3"
+    ],
+    "mode": "num",
+    "expl": "La nouvelle abscisse est l’opposé de l’ordonnée.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 10"
+   },
+   {
+    "q": "Combien de points de coordonnées entières ont une abscisse comprise entre $-2$ et $2$ (inclus) et une ordonnée égale à $1$ ?",
+    "type": "saisie",
+    "rep": [
+     "5"
+    ],
+    "mode": "num",
+    "expl": "$-2$ ; $-1$ ; $0$ ; $1$ ; $2$.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 7"
+   },
+   {
+    "q": "Le point $(-1\\,;\\,4)$ est-il en haut à gauche ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 0,
+    "expl": "Abscisse négative, ordonnée positive.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 1"
+   },
+   {
+    "q": "Les points $(2\\,;\\,5)$ et $(5\\,;\\,2)$ ont-ils la même abscisse ?",
+    "type": "choix",
+    "choix": [
+     "Oui",
+     "Non"
+    ],
+    "bonne": 1,
+    "expl": "Non : leurs abscisses sont $2$ et $5$.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 7"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Dans M$(x\\,;\\,y)$, $x$ est :",
+    "choix": [
+     "l’abscisse, lue sur l’axe horizontal",
+     "l’ordonnée",
+     "la distance OM",
+     "toujours positif"
+    ],
+    "bonne": 0,
+    "expl": "L’abscisse vient en premier.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1"
+   },
+   {
+    "q": "Le point $(0\\,;\\,-3)$ est situé :",
+    "choix": [
+     "sur l’axe des ordonnées",
+     "sur l’axe des abscisses",
+     "en bas à droite",
+     "à l’origine"
+    ],
+    "bonne": 0,
+    "expl": "Son abscisse est nulle.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 5"
+   },
+   {
+    "q": "Le point $(5\\,;\\,0)$ est situé :",
+    "choix": [
+     "sur l’axe des abscisses",
+     "sur l’axe des ordonnées",
+     "en haut à droite",
+     "à l’origine"
+    ],
+    "bonne": 0,
+    "expl": "Son ordonnée est nulle.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 5"
+   },
+   {
+    "q": "Le point $(-4\\,;\\,-2)$ est :",
+    "choix": [
+     "en bas à gauche",
+     "en bas à droite",
+     "en haut à gauche",
+     "en haut à droite"
+    ],
+    "bonne": 0,
+    "expl": "Les deux coordonnées sont négatives.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 1"
+   },
+   {
+    "q": "Le point $(4\\,;\\,-2)$ est :",
+    "choix": [
+     "en bas à droite",
+     "en bas à gauche",
+     "en haut à droite",
+     "en haut à gauche"
+    ],
+    "bonne": 0,
+    "expl": "Abscisse positive, ordonnée négative.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 1"
+   },
+   {
+    "q": "Le symétrique de $(2\\,;\\,-5)$ par rapport à l’axe des abscisses est :",
+    "choix": [
+     "$(2\\,;\\,5)$",
+     "$(-2\\,;\\,-5)$",
+     "$(-2\\,;\\,5)$",
+     "$(5\\,;\\,2)$"
+    ],
+    "bonne": 0,
+    "expl": "L’ordonnée change de signe.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 4"
+   },
+   {
+    "q": "Le symétrique de $(2\\,;\\,-5)$ par rapport à l’axe des ordonnées est :",
+    "choix": [
+     "$(-2\\,;\\,-5)$",
+     "$(2\\,;\\,5)$",
+     "$(-2\\,;\\,5)$",
+     "$(-5\\,;\\,2)$"
+    ],
+    "bonne": 0,
+    "expl": "L’abscisse change de signe.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 4"
+   },
+   {
+    "q": "Le symétrique de $(2\\,;\\,-5)$ par rapport à O est :",
+    "choix": [
+     "$(-2\\,;\\,5)$",
+     "$(2\\,;\\,5)$",
+     "$(-2\\,;\\,-5)$",
+     "$(5\\,;\\,-2)$"
+    ],
+    "bonne": 0,
+    "expl": "Les deux coordonnées changent de signe.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 4"
+   },
+   {
+    "q": "Deux points ont la même ordonnée. Ils sont :",
+    "choix": [
+     "sur une même droite horizontale",
+     "sur une même droite verticale",
+     "symétriques par rapport à O",
+     "confondus"
+    ],
+    "bonne": 0,
+    "expl": "Ils sont à la même hauteur.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 7"
+   },
+   {
+    "q": "Deux points ont la même abscisse. Ils sont :",
+    "choix": [
+     "sur une même droite verticale",
+     "sur une même droite horizontale",
+     "sur l’axe des abscisses",
+     "confondus"
+    ],
+    "bonne": 0,
+    "expl": "Ils sont l’un au-dessus de l’autre.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 7"
+   },
+   {
+    "q": "Sur une droite graduée, entre $0$ et $0{,}1$ il y a $10$ petites graduations. Une petite graduation vaut :",
+    "choix": [
+     "$0{,}01$",
+     "$0{,}1$",
+     "$1$",
+     "$0{,}001$"
+    ],
+    "bonne": 0,
+    "expl": "$0{,}1 \\div 10 = 0{,}01$.",
+    "src": "Cahier Sésamath 5e (2026), B1 série 2 ex. 5 c"
+   },
+   {
+    "q": "Sur une droite graduée, le nombre $-2{,}5$ est :",
+    "choix": [
+     "entre $-3$ et $-2$",
+     "entre $-2$ et $-1$",
+     "entre $2$ et $3$",
+     "à gauche de $-3$"
+    ],
+    "bonne": 0,
+    "expl": "$-3 < -2{,}5 < -2$.",
+    "src": "Cahier Sésamath 5e (2026), B1 série 2 ex. 5"
+   },
+   {
+    "q": "Les points $(3\\,;\\,4)$ et $(-3\\,;\\,-4)$ sont :",
+    "choix": [
+     "symétriques par rapport à O",
+     "symétriques par rapport à l’axe des abscisses",
+     "sur une même droite horizontale",
+     "confondus"
+    ],
+    "bonne": 0,
+    "expl": "Coordonnées opposées.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 4 d"
+   },
+   {
+    "q": "Pour placer le point $(-2\\,;\\,3)$, on part de O et on se déplace de :",
+    "choix": [
+     "$2$ vers la gauche puis $3$ vers le haut",
+     "$2$ vers la droite puis $3$ vers le haut",
+     "$3$ vers la gauche puis $2$ vers le haut",
+     "$2$ vers le bas puis $3$ vers la gauche"
+    ],
+    "bonne": 0,
+    "expl": "L’abscisse indique le déplacement horizontal.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 2"
+   },
+   {
+    "q": "La région des points $(x\\,;\\,y)$ tels que $-2 \\leqslant x \\leqslant 2$ et $-1 \\leqslant y \\leqslant 2$ est :",
+    "choix": [
+     "un rectangle de $4$ sur $3$",
+     "un carré de côté $4$",
+     "un rectangle de $2$ sur $1$",
+     "un triangle"
+    ],
+    "bonne": 0,
+    "expl": "Largeur $2 - (-2) = 4$, hauteur $2 - (-1) = 3$.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 7 c"
+   },
+   {
+    "q": "Le point A$(1{,}5\\,;\\,2{,}5)$ est :",
+    "choix": [
+     "en haut à droite, plus haut que large",
+     "en bas à droite",
+     "sur l’axe des ordonnées",
+     "en haut à gauche"
+    ],
+    "bonne": 0,
+    "expl": "Deux coordonnées positives.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 3"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Abscisse",
+    "texte": "Sur une droite graduée, chaque point est repéré par un nombre relatif appelé son {{abscisse}}.",
+    "expl": "On écrit par exemple A$(-3)$.",
+    "src": "Cahier Sésamath 5e (2026), B1 série 2 ex. 2"
+   },
+   {
+    "titre": "Coordonnées",
+    "texte": "Dans un repère, le point M$(x\\,;\\,y)$ a pour {{abscisse}} $x$ et pour {{ordonnée|ordonnee}} $y$.",
+    "expl": "L’abscisse s’écrit en premier.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1, exercice corrigé"
+   },
+   {
+    "titre": "Les axes",
+    "texte": "L’axe horizontal est l’axe des {{abscisses}} ; l’axe vertical est l’axe des {{ordonnées|ordonnees}}.",
+    "expl": "Ils se coupent à l’origine O.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1"
+   },
+   {
+    "titre": "Symétrique par rapport à O",
+    "texte": "Le symétrique de $(5\\,;\\,-2)$ par rapport à l’origine a pour coordonnées ( {{-5|−5}} ; {{2}} ).",
+    "expl": "Les deux coordonnées changent de signe.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 4"
+   },
+   {
+    "titre": "Symétrique par rapport à l’axe des abscisses",
+    "texte": "Le symétrique de $(5\\,;\\,-2)$ par rapport à l’axe des abscisses a pour coordonnées ( {{5}} ; {{2}} ).",
+    "expl": "Seule l’ordonnée change de signe.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 4"
+   },
+   {
+    "titre": "Valeur d’une graduation",
+    "texte": "Entre $0$ et $1$ il y a $5$ intervalles : une graduation vaut {{0,2|0.2}}.",
+    "expl": "$1 \\div 5 = 0{,}2$.",
+    "src": "Cahier Sésamath 5e (2026), B1 série 2 ex. 1"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "Sur une droite graduée, P$(-9)$ et R$(3)$ sont séparés par $4$ graduations. Une graduation vaut :",
+    "choix": [
+     "$3$",
+     "$4$",
+     "$12$",
+     "$1{,}5$"
+    ],
+    "bonne": 0,
+    "expl": "$12 \\div 4 = 3$.",
+    "src": "Cahier Sésamath 5e (2026), B1 série 2 ex. 4, nombres modifiés"
+   },
+   {
+    "q": "Avec la même droite, le milieu de P et du symétrique de R par rapport à O a pour abscisse :",
+    "choix": [
+     "$-6$",
+     "$-3$",
+     "$0$",
+     "$-4{,}5$"
+    ],
+    "bonne": 0,
+    "expl": "R$'(-3)$ ; entre $-9$ et $-3$ : $-6$.",
+    "src": "Cahier Sésamath 5e (2026), B1 série 2 ex. 4, nombres modifiés"
+   },
+   {
+    "q": "E$(-3\\,;\\,-1)$ et G$(5\\,;\\,5)$ sont deux sommets opposés d’un rectangle aux côtés parallèles aux axes. Les deux autres sommets sont :",
+    "choix": [
+     "$(5\\,;\\,-1)$ et $(-3\\,;\\,5)$",
+     "$(-1\\,;\\,-3)$ et $(5\\,;\\,5)$",
+     "$(3\\,;\\,1)$ et $(-5\\,;\\,-5)$",
+     "$(5\\,;\\,1)$ et $(3\\,;\\,5)$"
+    ],
+    "bonne": 0,
+    "expl": "On combine les abscisses et les ordonnées de E et G.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 9, nombres modifiés"
+   },
+   {
+    "q": "Avec ce rectangle (unité $1$ cm), le rayon du cercle passant par ses sommets est :",
+    "choix": [
+     "$5$ cm",
+     "$10$ cm",
+     "$7$ cm",
+     "$14$ cm"
+    ],
+    "bonne": 0,
+    "expl": "Côtés $8$ et $6$, diagonale $10$.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 9, nombres modifiés"
+   },
+   {
+    "q": "Le centre de ce cercle est :",
+    "choix": [
+     "$(1\\,;\\,2)$",
+     "$(0\\,;\\,0)$",
+     "$(4\\,;\\,3)$",
+     "$(2\\,;\\,1)$"
+    ],
+    "bonne": 0,
+    "expl": "C’est le point où se coupent les diagonales.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 9, nombres modifiés"
+   },
+   {
+    "q": "Un algorithme transforme $(x\\,;\\,y)$ en $(-y\\,;\\,x)$. Appliqué deux fois à $(3\\,;\\,1)$, il donne :",
+    "choix": [
+     "$(-3\\,;\\,-1)$",
+     "$(-1\\,;\\,3)$",
+     "$(1\\,;\\,-3)$",
+     "$(3\\,;\\,1)$"
+    ],
+    "bonne": 0,
+    "expl": "$(3\\,;\\,1) \\to (-1\\,;\\,3) \\to (-3\\,;\\,-1)$.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 10"
+   },
+   {
+    "q": "Avec le même algorithme, l’image de $(-6\\,;\\,0)$ est :",
+    "choix": [
+     "$(0\\,;\\,-6)$",
+     "$(0\\,;\\,6)$",
+     "$(6\\,;\\,0)$",
+     "$(-6\\,;\\,0)$"
+    ],
+    "bonne": 0,
+    "expl": "$(-0\\,;\\,-6) = (0\\,;\\,-6)$.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 10 e"
+   },
+   {
+    "q": "A$(-1\\,;\\,3)$, B$(2\\,;\\,-2)$. Le point de même abscisse que A et de même ordonnée que B est :",
+    "choix": [
+     "$(-1\\,;\\,-2)$",
+     "$(2\\,;\\,3)$",
+     "$(-2\\,;\\,1)$",
+     "$(3\\,;\\,-1)$"
+    ],
+    "bonne": 0,
+    "expl": "Abscisse de A, ordonnée de B.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 7, nombres modifiés"
+   },
+   {
+    "q": "Avec les mêmes points, le quadrilatère formé par A, $(-1\\,;\\,-2)$, B et $(2\\,;\\,3)$ est :",
+    "choix": [
+     "un rectangle",
+     "un losange non rectangle",
+     "un trapèze quelconque",
+     "un triangle"
+    ],
+    "bonne": 0,
+    "expl": "Ses côtés sont horizontaux ou verticaux.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 7, nombres modifiés"
+   },
+   {
+    "q": "Les points A$(-3\\,;\\,2)$, B$(4\\,;\\,2)$, C$(4\\,;\\,-1)$, D$(-3\\,;\\,-1)$ forment un rectangle de dimensions :",
+    "choix": [
+     "$7$ sur $3$",
+     "$1$ sur $1$",
+     "$7$ sur $1$",
+     "$4$ sur $3$"
+    ],
+    "bonne": 0,
+    "expl": "AB $= 4 - (-3) = 7$ et BC $= 2 - (-1) = 3$.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 2, nombres modifiés"
+   },
+   {
+    "q": "Le centre de ce rectangle est :",
+    "choix": [
+     "$(0{,}5\\,;\\,0{,}5)$",
+     "$(0\\,;\\,0)$",
+     "$(1\\,;\\,1)$",
+     "$(3{,}5\\,;\\,1{,}5)$"
+    ],
+    "bonne": 0,
+    "expl": "Les diagonales se coupent à mi-chemin entre A et C.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 2, nombres modifiés"
+   },
+   {
+    "q": "M$(2\\,;\\,-6)$ a pour symétriques A (axe des abscisses) et B (axe des ordonnées). A et B sont :",
+    "choix": [
+     "symétriques par rapport à O",
+     "confondus",
+     "sur l’axe des abscisses",
+     "symétriques par rapport à l’axe des abscisses"
+    ],
+    "bonne": 0,
+    "expl": "A$(2\\,;\\,6)$ et B$(-2\\,;\\,-6)$ ont des coordonnées opposées.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 4 d, nombres modifiés"
+   },
+   {
+    "q": "Le point N$(1{,}5\\,;\\,-4)$ et son symétrique N$'$ par rapport à O, ainsi que A$(2\\,;\\,3)$ et B$(-2\\,;\\,-3)$, forment un quadrilatère ANBN$'$ qui est :",
+    "choix": [
+     "un parallélogramme",
+     "un trapèze",
+     "un carré",
+     "un triangle"
+    ],
+    "bonne": 0,
+    "expl": "Ses diagonales [AB] et [NN$'$] ont le même milieu O.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 4, question ajoutée, nombres modifiés"
+   },
+   {
+    "q": "Sur une droite graduée, une graduation vaut $0{,}5$ et des petits traits marquent les quarts. Le point situé $3$ petits traits après $2$ a pour abscisse :",
+    "choix": [
+     "$2{,}75$",
+     "$3{,}5$",
+     "$2{,}3$",
+     "$5$"
+    ],
+    "bonne": 0,
+    "expl": "$2 + 3 \\times 0{,}25$.",
+    "src": "Cahier Sésamath 5e (2026), B1 série 2 ex. 2, nombres modifiés"
+   },
+   {
+    "q": "Quel point est le plus à gauche dans un repère ?",
+    "choix": [
+     "$(-6\\,;\\,0)$",
+     "$(-5\\,;\\,4)$",
+     "$(0\\,;\\,-7)$",
+     "$(-3\\,;\\,-4)$"
+    ],
+    "bonne": 0,
+    "expl": "Il a la plus petite abscisse.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 5"
+   },
+   {
+    "q": "Quel point est le plus haut dans un repère ?",
+    "choix": [
+     "$(0\\,;\\,4)$",
+     "$(4\\,;\\,3)$",
+     "$(-6\\,;\\,0)$",
+     "$(6\\,;\\,-3)$"
+    ],
+    "bonne": 0,
+    "expl": "Il a la plus grande ordonnée.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 5"
+   },
+   {
+    "q": "Le point $(1{,}5\\,;\\,2)$ a pour symétrique par rapport à O :",
+    "choix": [
+     "$(-1{,}5\\,;\\,-2)$",
+     "$(1{,}5\\,;\\,-2)$",
+     "$(-1{,}5\\,;\\,2)$",
+     "$(2\\,;\\,1{,}5)$"
+    ],
+    "bonne": 0,
+    "expl": "Les deux coordonnées changent de signe.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 4 e"
+   },
+   {
+    "q": "Sur une frise chronologique, deux évènements datés de $-1\\,800$ et de $650$ sont séparés de :",
+    "choix": [
+     "$2\\,450$ ans",
+     "$1\\,150$ ans",
+     "$1\\,800$ ans",
+     "$650$ ans"
+    ],
+    "bonne": 0,
+    "expl": "$650 - (-1\\,800) = 2\\,450$.",
+    "src": "Cahier Sésamath 5e (2026), B1 série 2 ex. 3, dates modifiées"
+   },
+   {
+    "q": "Le point C$(4\\,;\\,4)$ et le point A$(4\\,;\\,1)$ sont :",
+    "choix": [
+     "sur une même droite verticale, à $3$ unités",
+     "sur une même droite horizontale",
+     "symétriques par rapport à O",
+     "à $5$ unités"
+    ],
+    "bonne": 0,
+    "expl": "Même abscisse $4$ ; ordonnées $4$ et $1$.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 7, nombres modifiés"
+   },
+   {
+    "q": "Combien de points à coordonnées entières y a-t-il dans la région $-2 \\leqslant x \\leqslant 2$ et $-1 \\leqslant y \\leqslant 2$ (bords compris) ?",
+    "choix": [
+     "$20$",
+     "$12$",
+     "$16$",
+     "$25$"
+    ],
+    "bonne": 0,
+    "expl": "$5$ abscisses possibles $\\times$ $4$ ordonnées possibles.",
+    "src": "Cahier Sésamath 4e (2021), D5 série 1 ex. 7 c"
+   }
+  ]
+ }
+}

@@ -1,0 +1,752 @@
+{
+ "chapitre": 9,
+ "titre": "Statistiques et probabilités",
+ "flash": {
+  "duree": 300,
+  "servir": 10,
+  "questions": [
+   {
+    "q": "Calcule la moyenne de $8$ ; $12$ ; $13$.",
+    "type": "saisie",
+    "rep": [
+     "11"
+    ],
+    "mode": "num",
+    "expl": "$(8+12+13)\\div3=33\\div3=11$.",
+    "src": "Programme 4e, automatisme ; Cahier Sésamath 4e (2021), B2 série 1"
+   },
+   {
+    "q": "Calcule la moyenne de $5$ ; $9$ ; $10$ ; $16$.",
+    "type": "saisie",
+    "rep": [
+     "10"
+    ],
+    "mode": "num",
+    "expl": "$40\\div4=10$.",
+    "src": "Programme 4e, automatisme ; Cahier Sésamath 4e (2021), B2 série 1"
+   },
+   {
+    "q": "Dans une classe de $25$ élèves, $14$ sont des filles. Combien de garçons ?",
+    "type": "saisie",
+    "rep": [
+     "11"
+    ],
+    "mode": "num",
+    "expl": "$25-14=11$ : effectif manquant.",
+    "src": "Programme 4e, automatisme ; Cahier Sésamath 4e (2021), B2 série 1"
+   },
+   {
+    "q": "Effectif total $20$ ; effectifs connus $4$, $7$ et $6$. Effectif manquant ?",
+    "type": "saisie",
+    "rep": [
+     "3"
+    ],
+    "mode": "num",
+    "expl": "$20-(4+7+6)=3$.",
+    "src": "Programme 4e, automatisme ; Cahier Sésamath 4e (2021), B2 série 2 ex. 1"
+   },
+   {
+    "q": "Une valeur a un effectif de $5$ sur un total de $20$. Fréquence (en décimal) ?",
+    "type": "saisie",
+    "rep": [
+     "0,25",
+     "0.25",
+     "25 %",
+     "1/4"
+    ],
+    "mode": "num",
+    "aff": "$0{,}25$",
+    "expl": "$\\dfrac{5}{20}=0{,}25$, soit $25~\\%$.",
+    "src": "Programme 4e, automatisme ; Cahier Sésamath 4e (2021), B2 série 1"
+   },
+   {
+    "q": "Médiane de $8$ ; $10$ ; $13$ ; $15$ ; $17$ ; $19$ ; $22$ ?",
+    "type": "saisie",
+    "rep": [
+     "15"
+    ],
+    "mode": "num",
+    "expl": "$7$ valeurs rangées : la $4$e est $15$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 2, nombres modifiés"
+   },
+   {
+    "q": "Médiane de $32$ ; $39$ ; $52$ ; $57$ ; $60$ ; $63$ ; $78$ ; $82$ ; $82$ ; $89$ ?",
+    "type": "saisie",
+    "rep": [
+     "61,5",
+     "61.5"
+    ],
+    "mode": "num",
+    "aff": "$61{,}5$",
+    "expl": "$10$ valeurs : $\\dfrac{60+63}{2}=61{,}5$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 2 ex. 6"
+   },
+   {
+    "q": "Étendue de $32$ ; $39$ ; $52$ ; $57$ ; $60$ ; $63$ ; $78$ ; $82$ ; $82$ ; $89$ ?",
+    "type": "saisie",
+    "rep": [
+     "57"
+    ],
+    "mode": "num",
+    "expl": "$89-32=57$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 2 ex. 6"
+   },
+   {
+    "q": "Moyenne pondérée : valeurs $2$ et $10$, effectifs $3$ et $1$ ?",
+    "type": "saisie",
+    "rep": [
+     "4"
+    ],
+    "mode": "num",
+    "expl": "$\\dfrac{2\\times3+10\\times1}{4}=\\dfrac{16}{4}=4$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 1 ex. 6"
+   },
+   {
+    "q": "Valeurs $2$ ; $2$ ; $5$ ; $8$ ; $10$ de coefficients $1$ ; $3$ ; $1$ ; $3$ ; $2$. Moyenne ?",
+    "type": "saisie",
+    "rep": [
+     "5,7",
+     "5.7"
+    ],
+    "mode": "num",
+    "aff": "$5{,}7$",
+    "expl": "$\\dfrac{57}{10}=5{,}7$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 1 ex. 6 a"
+   },
+   {
+    "q": "$25$ élèves, somme des notes $293$. Note moyenne ?",
+    "type": "saisie",
+    "rep": [
+     "11,72",
+     "11.72"
+    ],
+    "mode": "num",
+    "aff": "$11{,}72$",
+    "expl": "$293\\div25=11{,}72$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 1 ex. 5"
+   },
+   {
+    "q": "Un dé équilibré à $6$ faces : probabilité d’obtenir $3$ ?",
+    "type": "saisie",
+    "rep": [
+     "1/6"
+    ],
+    "mode": "num",
+    "aff": "$\\dfrac{1}{6}$",
+    "expl": "$1$ issue favorable sur $6$ équiprobables.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 4"
+   },
+   {
+    "q": "Probabilité de tirer un trèfle dans un jeu de $32$ cartes ?",
+    "type": "saisie",
+    "rep": [
+     "1/4",
+     "8/32",
+     "0,25",
+     "0.25"
+    ],
+    "mode": "num",
+    "aff": "$\\dfrac{1}{4}$",
+    "expl": "$\\dfrac{8}{32}=\\dfrac{1}{4}$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 4 ex. corrigé"
+   },
+   {
+    "q": "$P(A)=0{,}3$. Que vaut $P(\\overline{A})$ ?",
+    "type": "saisie",
+    "rep": [
+     "0,7",
+     "0.7"
+    ],
+    "mode": "num",
+    "aff": "$0{,}7$",
+    "expl": "$1-0{,}3=0{,}7$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 4 ex. 4"
+   },
+   {
+    "q": "$P(A)=0{,}25$. Que vaut $P(\\overline{A})$ ?",
+    "type": "saisie",
+    "rep": [
+     "0,75",
+     "0.75",
+     "3/4"
+    ],
+    "mode": "num",
+    "aff": "$0{,}75$",
+    "expl": "$1-0{,}25=0{,}75$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 4 ex. 4 d"
+   },
+   {
+    "q": "$150$ bonbons bleus sur $500$. Probabilité de piocher un bleu (décimal) ?",
+    "type": "saisie",
+    "rep": [
+     "0,3",
+     "0.3",
+     "3/10",
+     "30 %"
+    ],
+    "mode": "num",
+    "aff": "$0{,}3$",
+    "expl": "$\\dfrac{150}{500}=0{,}3$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 4 ex. 7 a"
+   },
+   {
+    "q": "Combien d’issues pour le lancer de deux pièces ?",
+    "type": "saisie",
+    "rep": [
+     "4"
+    ],
+    "mode": "num",
+    "expl": "PP, PF, FP, FF.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. corrigé"
+   },
+   {
+    "q": "Combien d’issues pour le lancer d’une pièce et d’un dé à $4$ faces ?",
+    "type": "saisie",
+    "rep": [
+     "8"
+    ],
+    "mode": "num",
+    "expl": "$2\\times4=8$ issues.",
+    "src": "Programme 4e (deux épreuves) ; Cahier Sésamath 3e (2021), B2 série 1, adapté"
+   },
+   {
+    "q": "Deux dés : probabilité que la somme fasse $7$ ?",
+    "type": "saisie",
+    "rep": [
+     "1/6",
+     "6/36"
+    ],
+    "mode": "num",
+    "aff": "$\\dfrac{1}{6}$",
+    "expl": "$6$ issues sur $36$ : $\\dfrac{6}{36}=\\dfrac{1}{6}$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 13 f"
+   },
+   {
+    "q": "$9$ « pile » sur $25$ lancers : fréquence de « pile » (décimal) ?",
+    "type": "saisie",
+    "rep": [
+     "0,36",
+     "0.36",
+     "36 %",
+     "9/25"
+    ],
+    "mode": "num",
+    "aff": "$0{,}36$",
+    "expl": "$\\dfrac{9}{25}=0{,}36$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 11, nombres modifiés"
+   },
+   {
+    "q": "Une valeur très grande ajoutée à une série modifie surtout…",
+    "type": "choix",
+    "choix": [
+     "la moyenne",
+     "la médiane"
+    ],
+    "bonne": 0,
+    "expl": "La médiane bouge peu ; la moyenne est « tirée » par la valeur extrême.",
+    "src": "Programme 4e ; Cahier Sésamath 4e (2021), B2 série 2 ex. 5"
+   },
+   {
+    "q": "Une probabilité peut-elle valoir $1{,}2$ ?",
+    "type": "choix",
+    "choix": [
+     "oui",
+     "non"
+    ],
+    "bonne": 1,
+    "expl": "Une probabilité est comprise entre $0$ et $1$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 4 ex. 4 a"
+   }
+  ]
+ },
+ "qcm_inter": {
+  "servir": 8,
+  "questions": [
+   {
+    "q": "Moyenne pondérée des valeurs $15$ ; $35$ ; $50$ ; $75$ ; $100$ d’effectifs $3$ ; $2$ ; $5$ ; $2$ ; $1$ (au dixième) ?",
+    "choix": [
+     "$47{,}3$",
+     "$55$",
+     "$123$",
+     "$43{,}1$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{615}{13}\\approx47{,}3$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 1 ex. 1 a"
+   },
+   {
+    "q": "$140$ sapins vendus pour une recette de $5\\,400$ €. Prix moyen (au centime) ?",
+    "choix": [
+     "$38{,}57$ €",
+     "$35$ €",
+     "$40$ €",
+     "$25{,}93$ €"
+    ],
+    "bonne": 0,
+    "expl": "$5\\,400\\div140\\approx38{,}57$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 1 ex. 2"
+   },
+   {
+    "q": "Pour une série de $25$ valeurs rangées, la médiane est…",
+    "choix": [
+     "la $13$e valeur",
+     "la $12$e valeur",
+     "la moyenne des $12$e et $13$e",
+     "la $25$e valeur divisée par $2$"
+    ],
+    "bonne": 0,
+    "expl": "$12$ valeurs avant, $12$ après.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 2 ex. 4"
+   },
+   {
+    "q": "Pour une série de $30$ valeurs rangées, la médiane est…",
+    "choix": [
+     "la moyenne des $15$e et $16$e valeurs",
+     "la $15$e valeur",
+     "la $16$e valeur",
+     "la moyenne de toutes les valeurs"
+    ],
+    "bonne": 0,
+    "expl": "Effectif pair : moyenne des deux valeurs du milieu.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 2 ex. 1"
+   },
+   {
+    "q": "Salaires : $950$ € ($4$ employés), $1\\,250$ € ($8$), $1\\,500$ € ($6$), $2\\,500$ € ($2$), $3\\,500$ € ($1$). Salaire moyen (à l’unité) ?",
+    "choix": [
+     "$1\\,490$ €",
+     "$1\\,940$ €",
+     "$1\\,250$ €",
+     "$9\\,700$ €"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{31\\,300}{21}\\approx1\\,490$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 2 ex. 5 b"
+   },
+   {
+    "q": "L’étendue d’une série mesure…",
+    "choix": [
+     "la dispersion des valeurs",
+     "la valeur moyenne",
+     "la valeur du milieu",
+     "le nombre de valeurs"
+    ],
+    "bonne": 0,
+    "expl": "Étendue = plus grande valeur − plus petite valeur.",
+    "src": "Cours B2 §1.2"
+   },
+   {
+    "q": "Dans un diagramme circulaire, un effectif de $392$ sur $1\\,260$ correspond à un angle de…",
+    "choix": [
+     "$112°$",
+     "$39{,}2°$",
+     "$31°$",
+     "$126°$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{392}{1\\,260}\\times360=112$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 3 ex. 3"
+   },
+   {
+    "q": "Dans un diagramme semi-circulaire, $20~\\%$ correspond à…",
+    "choix": [
+     "$36°$",
+     "$72°$",
+     "$20°$",
+     "$18°$"
+    ],
+    "bonne": 0,
+    "expl": "$100~\\%$ correspond à $180°$ : $0{,}2\\times180=36$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 3 ex. 4"
+   },
+   {
+    "q": "Urne : $4$ rouges, $2$ bleues, $2$ vertes. Probabilité de « rouge » ?",
+    "choix": [
+     "$\\dfrac{1}{2}$",
+     "$\\dfrac{1}{4}$",
+     "$\\dfrac{1}{3}$",
+     "$\\dfrac{4}{6}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{4}{8}=\\dfrac{1}{2}$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 4 ex. 2"
+   },
+   {
+    "q": "L’évènement contraire de « la carte est un trèfle » est…",
+    "choix": [
+     "« la carte est un cœur, un carreau ou un pique »",
+     "« la carte est rouge »",
+     "« la carte est un pique »",
+     "« la carte n’est pas une figure »"
+    ],
+    "bonne": 0,
+    "expl": "Toutes les autres familles.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 4 ex. corrigé"
+   },
+   {
+    "q": "$A$ : « la bille est bleue », $V$ : « la bille est verte ». L’évènement $A\\cap V$ est…",
+    "choix": [
+     "impossible : $A\\cap V=\\varnothing$",
+     "certain",
+     "« bleue ou verte »",
+     "de probabilité $\\dfrac{1}{2}$"
+    ],
+    "bonne": 0,
+    "expl": "Une bille n’est pas à la fois bleue et verte.",
+    "src": "Cours B2 §2.1 ; Cahier Sésamath 4e (2021), B2 série 4 ex. 9"
+   },
+   {
+    "q": "$A\\cup B$ se lit…",
+    "choix": [
+     "« $A$ ou $B$ »",
+     "« $A$ et $B$ »",
+     "« contraire de $A$ »",
+     "« ni $A$ ni $B$ »"
+    ],
+    "bonne": 0,
+    "expl": "La réunion contient les issues de $A$, de $B$ ou des deux.",
+    "src": "Cours B2 §2.1"
+   },
+   {
+    "q": "Dé : $1$ face bleue, $1$ rouge, $1$ jaune, $1$ verte, $2$ noires. Probabilité de « noir » ?",
+    "choix": [
+     "$\\dfrac{1}{3}$",
+     "$\\dfrac{1}{6}$",
+     "$\\dfrac{1}{5}$",
+     "$\\dfrac{2}{5}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{2}{6}=\\dfrac{1}{3}$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 4 ex. 6"
+   },
+   {
+    "q": "Urne : boules de $1$ à $12$. Le plus probable ?",
+    "choix": [
+     "un numéro pair",
+     "un multiple de $3$",
+     "un multiple de $5$",
+     "ils sont tous aussi probables"
+    ],
+    "bonne": 0,
+    "expl": "Pair : $\\dfrac{6}{12}$ ; multiple de $3$ : $\\dfrac{4}{12}$ ; de $5$ : $\\dfrac{2}{12}$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 4 ex. 5 a"
+   },
+   {
+    "q": "Deux enfants (fille ou garçon, autant de chances). Probabilité d’avoir deux filles ?",
+    "choix": [
+     "$\\dfrac{1}{4}$",
+     "$\\dfrac{1}{3}$",
+     "$\\dfrac{1}{2}$",
+     "$\\dfrac{2}{3}$"
+    ],
+    "bonne": 0,
+    "expl": "(F ; F) parmi $4$ issues : FF, FG, GF, GG.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. corrigé"
+   },
+   {
+    "q": "Cinq amis lancent chacun $50$ fois un dé équilibré et obtiennent des fréquences de « $6$ » différentes. C’est…",
+    "choix": [
+     "normal : les fréquences fluctuent",
+     "la preuve que la pièce est truquée",
+     "impossible",
+     "dû à une erreur de calcul"
+    ],
+    "bonne": 0,
+    "expl": "D’une série d’essais à l’autre, la fréquence varie.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 11"
+   }
+  ]
+ },
+ "trous": {
+  "servir": 4,
+  "textes": [
+   {
+    "titre": "Moyenne pondérée",
+    "texte": "Pour calculer une moyenne pondérée, je multiplie chaque valeur par son {{effectif|coefficient}}, j’additionne, puis je divise par l’effectif {{total}}.",
+    "expl": "Exemple : $\\dfrac{2\\times3+10\\times1}{4}=4$.",
+    "src": "Cours B2 §1.1"
+   },
+   {
+    "titre": "Médiane",
+    "texte": "Pour trouver la médiane, je range d’abord les valeurs dans l’ordre {{croissant}}. Si l’effectif est {{impair}}, c’est la valeur du milieu ; s’il est pair, c’est la moyenne des deux valeurs du milieu.",
+    "expl": "La médiane partage la série en deux groupes de même effectif.",
+    "src": "Cours B2 §1.2"
+   },
+   {
+    "titre": "Étendue",
+    "texte": "L’étendue est la différence entre la plus {{grande}} et la plus {{petite}} valeur. Pour $32$ ; $57$ ; $89$, elle vaut {{57}}.",
+    "expl": "$89-32=57$.",
+    "src": "Cours B2 §1.2 (Cahier Sésamath 4e, B2 série 2 ex. 6)"
+   },
+   {
+    "titre": "Valeur extrême",
+    "texte": "Si on ajoute une valeur très grande à une série, la {{moyenne}} augmente beaucoup, alors que la {{médiane|mediane}} change peu.",
+    "expl": "C’est pourquoi on compare souvent les deux.",
+    "src": "Cours B2 §1.3 (Cahier Sésamath 4e, B2 série 2 ex. 5)"
+   },
+   {
+    "titre": "Vocabulaire des probabilités",
+    "texte": "L’ensemble des issues s’appelle l’{{univers}}. L’évènement « $A$ et $B$ » est l’{{intersection}} ; « $A$ ou $B$ » est la {{réunion|reunion}}.",
+    "expl": "Notations : $\\Omega$, $A\\cap B$, $A\\cup B$, $\\overline{A}$.",
+    "src": "Cours B2 §2.1"
+   },
+   {
+    "titre": "Évènement contraire",
+    "texte": "$P(\\overline{A})=$ {{1}} $-P(A)$. Si $P(A)=\\dfrac{1}{4}$, alors $P(\\overline{A})=$ {{3/4|0,75}}.",
+    "expl": "La somme des probabilités d’un évènement et de son contraire vaut $1$.",
+    "src": "Cours B2 §2.1 (Cahier Sésamath 4e, B2 série 4 ex. corrigé)"
+   },
+   {
+    "titre": "Fréquence",
+    "texte": "La fréquence d’une issue est son effectif divisé par le nombre de {{répétitions|repetitions|lancers}}. Pour $9$ « pile » sur $25$ lancers, elle vaut {{0,36}}.",
+    "expl": "D’une série d’essais à l’autre, la fréquence fluctue.",
+    "src": "Cours B2 §2.3 (Cahier Sésamath 3e, B2 série 1 ex. 11)"
+   }
+  ]
+ },
+ "qcm_final": {
+  "servir": 12,
+  "seuil": 9,
+  "questions": [
+   {
+    "q": "$25$ tas de sel ; rangées, les masses (kg) ont pour $13$e valeur $39$ et pour total $965$. Médiane et moyenne ?",
+    "choix": [
+     "$39$ et $38{,}6$",
+     "$38{,}6$ et $39$",
+     "$39$ et $39$",
+     "$40$ et $38{,}6$"
+    ],
+    "bonne": 0,
+    "expl": "Médiane : $13$e valeur ; moyenne $965\\div25=38{,}6$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 2 ex. 4"
+   },
+   {
+    "q": "Valeurs $2$ ; $2$ ; $5$ ; $8$ ; $10$ et coefficients $1$ ; $3$ ; $1$ ; $3$ ; $2$ à replacer. Moyenne la plus haute possible ?",
+    "choix": [
+     "$6{,}8$",
+     "$5{,}7$",
+     "$4$",
+     "$10$"
+    ],
+    "bonne": 0,
+    "expl": "Coefficients $1$ ; $1$ ; $2$ ; $3$ ; $3$ : $\\dfrac{68}{10}$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 1 ex. 6 b"
+   },
+   {
+    "q": "Salaires (exercice du cours) : médiane $1\\,250$ €, moyenne $\\approx1\\,490$ €. Pourquoi cet écart ?",
+    "choix": [
+     "quelques salaires élevés tirent la moyenne vers le haut",
+     "la médiane est fausse",
+     "la moyenne est toujours plus grande",
+     "il y a trop de bas salaires"
+    ],
+    "bonne": 0,
+    "expl": "Les salaires de $2\\,500$ et $3\\,500$ € sont des valeurs élevées.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 2 ex. 5 c"
+   },
+   {
+    "q": "$7$ valeurs : $8$ ; $10$ ; $13$ ; $15$ ; $17$ ; $19$ ; $22$. On ajoute $70$. Nouvelle médiane ?",
+    "choix": [
+     "$16$",
+     "$15$",
+     "$21{,}75$",
+     "$17$"
+    ],
+    "bonne": 0,
+    "expl": "$8$ valeurs : $\\dfrac{15+17}{2}=16$.",
+    "src": "Programme 4e (valeur extrême) ; Cahier Sésamath 4e (2021), B2 série 2, nombres modifiés"
+   },
+   {
+    "q": "Même série avec $70$ ajouté : nouvelle moyenne ?",
+    "choix": [
+     "$21{,}75$",
+     "$16$",
+     "$14{,}9$",
+     "$24{,}9$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{104+70}{8}=\\dfrac{174}{8}=21{,}75$ : la moyenne bondit.",
+    "src": "Programme 4e (valeur extrême) ; Cahier Sésamath 4e (2021), B2 série 2, nombres modifiés"
+   },
+   {
+    "q": "Ville A : médiane $83{,}5$ µg/m³ sur $10$ jours. Le seuil de $80$ a été dépassé…",
+    "choix": [
+     "au moins $5$ jours",
+     "exactement $5$ jours",
+     "au plus $5$ jours",
+     "on ne peut rien dire"
+    ],
+    "bonne": 0,
+    "expl": "Au moins la moitié des valeurs sont $\\geqslant83{,}5>80$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 2 ex. 6 c"
+   },
+   {
+    "q": "Temps de $8$ finalistes (s) : $19{,}78$ ; $20{,}02$ ; $20{,}12$ ; $20{,}12$ ; $20{,}13$ ; $20{,}19$ ; $20{,}23$ ; $20{,}43$. Médiane ?",
+    "choix": [
+     "$20{,}125$ s",
+     "$20{,}12$ s",
+     "$20{,}13$ s",
+     "$20{,}11$ s"
+    ],
+    "bonne": 0,
+    "expl": "$8$ valeurs : $\\dfrac{20{,}12+20{,}13}{2}=20{,}125$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 1 ex. 7, médiane ajoutée"
+   },
+   {
+    "q": "$36$ enfants : $2$ ont $8$ ans, $3$ ont $9$ ans, $9$ ont $10$ ans, $8$ ont $11$ ans, $9$ ont $12$ ans, $5$ ont $13$ ans. Âge moyen (au dixième) ?",
+    "choix": [
+     "$10{,}9$ ans",
+     "$10{,}5$ ans",
+     "$11$ ans",
+     "$65{,}7$ ans"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{394}{36}\\approx10{,}9$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 2 ex. 3 a"
+   },
+   {
+    "q": "Thon : $400$ kg sur $800$ kg (équipe A) et $144$ kg sur $720$ kg (équipe B). Part de thon au total ?",
+    "choix": [
+     "environ $36~\\%$",
+     "$35~\\%$",
+     "$50~\\%$",
+     "environ $27~\\%$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{544}{1\\,520}\\approx0{,}358$ ; la moyenne des pourcentages ($35~\\%$) serait fausse.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 3 ex. 4 c"
+   },
+   {
+    "q": "Urne de $1$ à $12$ privée des diviseurs de $6$. Probabilité d’un nombre premier ?",
+    "choix": [
+     "$0{,}375$",
+     "$0{,}5$",
+     "$\\dfrac{5}{12}$",
+     "$\\dfrac{3}{12}$"
+    ],
+    "bonne": 0,
+    "expl": "Restent $4$ ; $5$ ; $7$ ; $8$ ; $9$ ; $10$ ; $11$ ; $12$ ; premiers : $5$ ; $7$ ; $11$ ; $\\dfrac{3}{8}$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 4 ex. 5 c"
+   },
+   {
+    "q": "$500$ bonbons : $150$ bleus, $20~\\%$ rouges, $130$ verts, le reste jaunes. Le plus probable entre vert et jaune ?",
+    "choix": [
+     "vert",
+     "jaune",
+     "autant",
+     "on ne peut pas savoir"
+    ],
+    "bonne": 0,
+    "expl": "Jaunes : $500-150-100-130=120<130$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 4 ex. 7 c"
+   },
+   {
+    "q": "Cible : disque vert de rayon $2$ cm dans un disque total de rayon $7$ cm. Probabilité du vert (proportionnelle aux aires) ?",
+    "choix": [
+     "$\\dfrac{4}{49}$",
+     "$\\dfrac{2}{7}$",
+     "$\\dfrac{4}{7}$",
+     "$\\dfrac{2}{49}$"
+    ],
+    "bonne": 0,
+    "expl": "$\\dfrac{\\pi\\times2^2}{\\pi\\times7^2}=\\dfrac{4}{49}$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 4 ex. 10"
+   },
+   {
+    "q": "Roues A ($1$ à $4$, dizaines) et B ($6$ à $9$, unités). Probabilité d’un nombre supérieur à $40$ ?",
+    "choix": [
+     "$0{,}25$",
+     "$0{,}5$",
+     "$\\dfrac{1}{16}$",
+     "$0{,}4$"
+    ],
+    "bonne": 0,
+    "expl": "$46$ ; $47$ ; $48$ ; $49$ sur $16$ nombres.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 7 b"
+   },
+   {
+    "q": "Mêmes roues. Probabilité d’un nombre divisible par $3$ ?",
+    "choix": [
+     "$\\dfrac{5}{16}$",
+     "$\\dfrac{1}{3}$",
+     "$\\dfrac{4}{16}$",
+     "$\\dfrac{6}{16}$"
+    ],
+    "bonne": 0,
+    "expl": "$18$ ; $27$ ; $36$ ; $39$ ; $48$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 7 c"
+   },
+   {
+    "q": "Deux dés : quelle somme est la plus probable ?",
+    "choix": [
+     "$7$",
+     "$12$",
+     "$6$ et $8$ à égalité, plus que $7$",
+     "toutes les sommes sont équiprobables"
+    ],
+    "bonne": 0,
+    "expl": "$7$ s’obtient de $6$ façons sur $36$, plus que toute autre somme.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 13"
+   },
+   {
+    "q": "Une pièce et un dé à $6$ faces : probabilité de « Face et un multiple de $3$ » ?",
+    "choix": [
+     "$\\dfrac{1}{6}$",
+     "$\\dfrac{1}{3}$",
+     "$\\dfrac{1}{12}$",
+     "$\\dfrac{1}{4}$"
+    ],
+    "bonne": 0,
+    "expl": "Issues favorables : (F ; 3) et (F ; 6), soit $2$ issues sur $12$.",
+    "src": "Programme 4e (deux épreuves) ; Cahier Sésamath 3e (2021), B2 série 1, adapté"
+   },
+   {
+    "q": "$170$ sommes égales à $7$ sur $1\\,000$ lancers de deux dés. Fréquence, et probabilité théorique ?",
+    "choix": [
+     "$17~\\%$ et environ $16{,}7~\\%$",
+     "$17~\\%$ et $17~\\%$",
+     "$1{,}7~\\%$ et $\\dfrac{1}{6}$",
+     "$170~\\%$ et $\\dfrac{1}{6}$"
+    ],
+    "bonne": 0,
+    "expl": "Fréquence $\\dfrac{170}{1\\,000}$ ; probabilité $\\dfrac{1}{6}$.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 13"
+   },
+   {
+    "q": "Paloma écoute $25$ chansons au hasard dont $6$ de Sami ; la probabilité était $0{,}375$. Conclusion ?",
+    "choix": [
+     "la fréquence $0{,}24$ fluctue autour de la probabilité",
+     "la fonction aléatoire est truquée",
+     "la probabilité est $0{,}24$",
+     "elle aurait dû obtenir exactement $9{,}375$ chansons"
+    ],
+    "bonne": 0,
+    "expl": "Sur un petit nombre d’essais, la fréquence diffère de la probabilité.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 4 ex. 8"
+   },
+   {
+    "q": "Moyenne mensuelle de $60\\,457$ ; $60\\,457$ ; $148\\,901$ ; $100\\,058$ ; $10\\,035$ (formule du tableur) ?",
+    "choix": [
+     "=MOYENNE(B2:F2)",
+     "=SOMME(B2:F2)",
+     "=MEDIANE(B2:F2)",
+     "=B2+F2/2"
+    ],
+    "bonne": 0,
+    "expl": "La fonction MOYENNE calcule la moyenne d’une plage.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 1 ex. 4"
+   },
+   {
+    "q": "$P(A)=0{,}6$. Laquelle est vraie ?",
+    "choix": [
+     "$P(\\overline{A})=0{,}4$",
+     "$P(\\overline{A})=1{,}6$",
+     "$P(\\overline{A})=0{,}6$",
+     "$P(\\overline{A})=-0{,}6$"
+    ],
+    "bonne": 0,
+    "expl": "$1-0{,}6=0{,}4$.",
+    "src": "Cahier Sésamath 4e (2021), B2 série 4 ex. 4 b"
+   }
+  ]
+ }
+}

@@ -1,0 +1,96 @@
+- q: Combien vaut (−4) × (−2,5) ?
+  choix:
+  - −10
+  - 6,5
+  - −6,5
+  - '10'
+  bonne: 3
+  explication: 'Deux facteurs négatifs : le produit est positif, et 4 × 2,5 = 10.'
+- q: Quel est le signe du produit −6 × 7 × (−8) × (−9) ?
+  choix:
+  - positif
+  - négatif
+  - nul
+  - on ne peut pas savoir
+  bonne: 1
+  explication: Il y a trois facteurs négatifs ; 3 est impair, donc le produit est négatif.
+- q: Combien vaut 65 ÷ (−5) ?
+  choix:
+  - −13
+  - '13'
+  - '60'
+  - −70
+  bonne: 0
+  explication: 'Signes contraires : le quotient est négatif, et 65 ÷ 5 = 13.'
+- q: Combien vaut le quotient de −30 par −4 ?
+  choix:
+  - −7,5
+  - '26'
+  - 7,5
+  - −26
+  bonne: 2
+  explication: 'Même signe : le quotient est positif, et 30 ÷ 4 = 7,5.'
+- q: 'Complète : (−10) × … = 5.'
+  choix:
+  - 0,5
+  - −2
+  - '2'
+  - −0,5
+  bonne: 3
+  explication: 'On divise : 5 ÷ (−10) = −0,5. Vérification : (−10) × (−0,5) = 5.'
+- q: Combien vaut −2 × (−3) + 5 ?
+  choix:
+  - −1
+  - '11'
+  - '1'
+  - −11
+  bonne: 1
+  explication: 'Le produit d’abord : −2 × (−3) = 6, puis 6 + 5 = 11.'
+- q: Combien vaut 5 − (−2) × 5 ?
+  choix:
+  - '35'
+  - −5
+  - '15'
+  - '5'
+  bonne: 2
+  explication: 'Le produit d’abord : (−2) × 5 = −10, puis 5 − (−10) = 5 + 10 = 15.'
+- q: Combien vaut le produit de 99 facteurs tous égaux à −1 ?
+  choix:
+  - −1
+  - '1'
+  - −99
+  - '99'
+  bonne: 0
+  explication: '99 facteurs négatifs : 99 est impair, donc le produit vaut −1.'
+- q: Laquelle de ces expressions est un produit ?
+  choix:
+  - 3 + 5 × 2
+  - (3 + 5) × 2
+  - 3 × 5 + 2
+  - 3 − 5 × 2
+  bonne: 1
+  explication: 'On regarde la dernière opération effectuée : dans (3 + 5) × 2, c’est la multiplication.'
+- q: Combien vaut (−8) ÷ (4 − 5) ?
+  choix:
+  - −3
+  - −8
+  - '3'
+  - '8'
+  bonne: 3
+  explication: 'Les parenthèses d’abord : 4 − 5 = −1, puis (−8) ÷ (−1) = 8.'
+- q: 'Programme : choisis un nombre, multiplie-le par −5, puis double le résultat. Que donne −1,5 ?'
+  choix:
+  - '15'
+  - −15
+  - −7,5
+  - 7,5
+  bonne: 0
+  explication: (−1,5) × (−5) = 7,5, puis 2 × 7,5 = 15.
+- q: Un produit de 311 nombres non nuls contient 104 facteurs positifs. Quel est son signe ?
+  choix:
+  - positif
+  - nul
+  - négatif
+  - impossible à savoir
+  bonne: 2
+  explication: 311 − 104 = 207 facteurs négatifs ; 207 est impair, donc le produit est négatif.

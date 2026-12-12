@@ -1,0 +1,96 @@
+- q: Comment s’écrit 3 × 3 × 3 × 3 × 3 ?
+  choix:
+  - 3 × 5
+  - 5³
+  - 3⁵
+  - '15'
+  bonne: 2
+  explication: 'Il y a 5 facteurs égaux à 3 : c’est 3 puissance 5.'
+- q: Combien vaut (−5)² ?
+  choix:
+  - '25'
+  - −25
+  - −10
+  - '10'
+  bonne: 0
+  explication: '(−5)² = (−5) × (−5) = 25 : deux facteurs négatifs.'
+- q: Combien vaut −5² ?
+  choix:
+  - '25'
+  - −10
+  - −25
+  - '10'
+  bonne: 2
+  explication: 'Sans parenthèses, l’exposant ne porte que sur 5 : −5² = −(5 × 5) = −25.'
+- q: Quel est le signe de (−7)⁹ ?
+  choix:
+  - positif
+  - négatif
+  - nul
+  - on ne peut pas savoir
+  bonne: 1
+  explication: Un nombre négatif à un exposant impair donne un résultat négatif.
+- q: Combien vaut 7⁰ ?
+  choix:
+  - '0'
+  - '7'
+  - '70'
+  - '1'
+  bonne: 3
+  explication: Par convention, a⁰ = 1 pour tout nombre a non nul.
+- q: Comment s’écrit un milliard sous la forme d’une puissance de 10 ?
+  choix:
+  - 10⁹
+  - 10⁶
+  - 10¹²
+  - 10⁸
+  bonne: 0
+  explication: 'Un milliard = 1 000 000 000 : un 1 suivi de 9 zéros.'
+- q: Que vaut le préfixe méga (M) ?
+  choix:
+  - 10³
+  - 10⁶
+  - 10⁹
+  - 10²
+  bonne: 1
+  explication: kilo = 10³, méga = 10⁶, giga = 10⁹.
+- q: Comment s’écrit 10² × 10⁴ ?
+  choix:
+  - 10⁸
+  - 100⁶
+  - 10⁶
+  - 20⁶
+  bonne: 2
+  explication: 'On compte tous les facteurs 10 : 2 + 4 = 6.'
+- q: Comment s’écrit 2³ × 5³ ?
+  choix:
+  - 10³
+  - 7³
+  - 10⁹
+  - 7⁶
+  bonne: 0
+  explication: 'Même exposant : 2³ × 5³ = (2 × 5)³ = 10³ = 1 000.'
+- q: Combien vaut (3/4)² ?
+  choix:
+  - 6/8
+  - 9/4
+  - 3/16
+  - 9/16
+  bonne: 3
+  explication: 'On élève le numérateur et le dénominateur au carré : 9/16.'
+- q: Une population de bactéries triple toutes les minutes à partir d’une bactérie. Combien y en a-t-il au bout de 5 minutes ?
+  choix:
+  - '15'
+  - '243'
+  - '125'
+  - '81'
+  bonne: 1
+  explication: 'Au bout de 5 minutes : 3⁵ = 243 bactéries.'
+- q: Quel est le chiffre des unités de 6¹⁵ ?
+  choix:
+  - '0'
+  - '2'
+  - '6'
+  - '1'
+  bonne: 2
+  explication: '6 × 6 = 36, 36 × 6 = 216… : toutes les puissances de 6 (d’exposant au moins 1) se terminent par 6.'
