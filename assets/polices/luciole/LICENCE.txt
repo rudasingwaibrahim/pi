@@ -1,0 +1,5 @@
+Luciole 2.002 — © Laurent Bourcellier & Jonathan Fabreguettes (Perez)
+Police conçue pour les personnes malvoyantes (projet Luciole, https://www.luciole-vision.com/).
+Licence Creative Commons Attribution 4.0 International (CC BY 4.0) : https://creativecommons.org/licenses/by/4.0/
+Fichiers WOFF2 repris sans modification du paquet officiel « Luciole_webfonts » (20261130_Luciole-Web) ;
+seuls les fichiers italiques ont été renommés (Luciole-Italic → Luciole-Regular-Italic, Luciole-BoldItalic → Luciole-Bold-Italic).

@@ -15,6 +15,7 @@ sitemap: false
 {"t":"Plan du site","u":"/plan/","k":"Page","c":"Toutes les pages et tous les chapitres","x":"plan sitemap"},
 {"t":"Mentions légales","u":"/mentions-legales/","k":"Page","c":"Éditeur, hébergement","x":"mentions legales editeur hebergement"},
 {"t":"Confidentialité","u":"/confidentialite/","k":"Page","c":"Aucune donnée personnelle, progression sur l’appareil","x":"confidentialite donnees rgpd vie privee cookies statistiques"},
+{"t":"Accessibilité et affichage adapté","u":"/accessibilite/","k":"Page","c":"Texte plus grand, police Luciole ou OpenDyslexic, contraste, lecture à voix haute","x":"accessibilite affichage adapte malvoyant dys dyslexie taille texte agrandir police luciole opendyslexic contraste noir blanc espacement regle lecture voix haute lire animations"},
 {"t":"Les amis de Nomi","u":"/#t-amis","k":"Page","c":"Un ami de Nomi par domaine","x":"amis nomi personnages mascotte"},
 {%- for a in site.data.amis.personnages %}
 {"t":{{ a.nom | jsonify }},"u":"/#t-amis","k":"Page","c":{{ a.espece | append: " · " | append: a.domaine | jsonify }},"x":"ami nomi"},

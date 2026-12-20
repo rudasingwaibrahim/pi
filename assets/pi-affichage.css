@@ -1,0 +1,392 @@
+/* ═══════════════════════════════════════════════════════════════════
+   π Pi — affichage adapté (accessibilité, 20/12/2026). Mêmes réglages que Σ Sigma, habillés à la façon de Pi
+   (papier, encre violet nuit, contours francs, ombres « autocollant », polices rondes).
+   Réglages posés sur <html> par le script de tête de _layouts/pi.html AVANT le premier affichage :
+     data-a-t (taille), data-a-p (police), data-a-e (espacement), data-a-c (contraste),
+     data-a-m (animations arrêtées), data-a-r (règle de lecture), data-a-v (voix).
+   Comportement : /assets/pi-affichage.js. Page d'aide : /accessibilite/.
+   Polices (téléchargées seulement si l'élève les choisit) :
+   · OpenDyslexic (SIL Open Font License 1.1, /assets/polices/opendyslexic/OFL.txt), fichiers woff2 d'origine (version 0.990)
+     du dépôt de son autrice, Abbie Gonzalez ; non modifiés : le nom réservé « OpenDyslexic » est conservé.
+   · Luciole 2.002 (CC BY 4.0, © Laurent Bourcellier et Jonathan Fabreguettes (Perez), luciole-vision.com),
+     paquet officiel « Luciole_webfonts » ; licence dans /assets/polices/luciole/LICENCE.txt.
+   Sommaire : 1 polices · 2 taille · 3 espacement · 4 contraste · 5 animations · 6 bouton d'en-tête
+              7 panneau · 8 règle de lecture · 9 outils de lecture · 10 page Accessibilité
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Jetons du panneau, pris dans ceux de Pi (thème jour, nuit et contraste suivent d'eux-mêmes). */
+:root {
+  --aff-fond: var(--pi-papier); --aff-carte: var(--pi-carte); --aff-encre: var(--pi-encre); --aff-encre-2: var(--pi-encre-2);
+  --aff-trait: var(--pi-trait); --aff-accent: var(--pi-rose-texte); --aff-plein: var(--pi-encre); --aff-sur-plein: var(--pi-papier);
+  --aff-choisi: color-mix(in srgb, #ffd34d 32%, var(--pi-carte)); --aff-survol: var(--pi-teinte); --aff-cible: 44px;
+  --aff-ombre: 3px 3px 0 var(--pi-trait);
+}
+html[data-theme="dark"] { --aff-choisi: color-mix(in srgb, #ffd34d 22%, var(--pi-carte)); --aff-ombre: 3px 3px 0 #0a0818; }
+
+/* ── 1. Polices ────────────────────────────────────────────────────── */
+@font-face { font-family: 'OpenDyslexic'; font-style: normal; font-weight: 100 549; font-display: swap; src: url(/assets/polices/opendyslexic/OpenDyslexic-Regular.woff2) format('woff2'); }
+@font-face { font-family: 'OpenDyslexic'; font-style: normal; font-weight: 550 900; font-display: swap; src: url(/assets/polices/opendyslexic/OpenDyslexic-Bold.woff2) format('woff2'); }
+@font-face { font-family: 'OpenDyslexic'; font-style: italic; font-weight: 100 900; font-display: swap; src: url(/assets/polices/opendyslexic/OpenDyslexic-Italic.woff2) format('woff2'); }
+@font-face { font-family: 'Luciole'; font-style: normal; font-weight: 100 549; font-display: swap; src: url(/assets/polices/luciole/Luciole-Regular.woff2) format('woff2'); }
+@font-face { font-family: 'Luciole'; font-style: normal; font-weight: 550 900; font-display: swap; src: url(/assets/polices/luciole/Luciole-Bold.woff2) format('woff2'); }
+@font-face { font-family: 'Luciole'; font-style: italic; font-weight: 100 549; font-display: swap; src: url(/assets/polices/luciole/Luciole-Regular-Italic.woff2) format('woff2'); }
+@font-face { font-family: 'Luciole'; font-style: italic; font-weight: 550 900; font-display: swap; src: url(/assets/polices/luciole/Luciole-Bold-Italic.woff2) format('woff2'); }
+
+html[data-a-p="dys"] { --a-police: 'OpenDyslexic', system-ui, sans-serif; }
+html[data-a-p="luciole"] { --a-police: 'Luciole', 'Nunito', system-ui, sans-serif; }
+/* Toute l'interface, sauf les formules (KaTeX), le code, les dessins (Nomi, logo) et les échantillons du panneau. */
+html[data-a-p] body :where(*:not(.katex, .katex *, code, kbd, pre, samp, svg, svg *, .aff-echantillon)) { font-family: var(--a-police) !important; }
+html[data-a-p="dys"] body :where(h1, h2, h3, h4, .pi-logo) { letter-spacing: 0 !important; }
+
+/* ── 2. Taille du texte ────────────────────────────────────────────── */
+/* Les tailles de Pi sont en rem : tout le texte suit ; les grilles passent d'elles-mêmes en colonnes plus larges. */
+html[data-a-t="115"] { font-size: 115%; }
+html[data-a-t="130"] { font-size: 130%; }
+html[data-a-t="150"] { font-size: 150%; }
+html[data-a-t="175"] { font-size: 175%; }
+html[data-a-t="200"] { font-size: 200%; }
+html[data-a-t] body { overflow-wrap: break-word; }
+html[data-a-t] :where(h1, h2, h3, h4, p, li, dt, dd, td, th, a, button, label, summary) { overflow-wrap: break-word; }   /* pas de césure : un mot coupé gêne les lecteurs dys */
+/* Grands textes, police large ou texte espacé : aucun défilement horizontal (WCAG 1.4.10). */
+html:is([data-a-t="130"], [data-a-t="150"], [data-a-t="175"], [data-a-t="200"], [data-a-e], [data-a-p="dys"]) :is(main, .pi-pied, .pi-menu) :where(*:not(svg, svg *, .katex, .katex *)) { min-width: 0; overflow-wrap: anywhere; }
+html:is([data-a-t="130"], [data-a-t="150"], [data-a-t="175"], [data-a-t="200"], [data-a-e], [data-a-p="dys"]) :is(main, .pi-pied, .pi-menu) :where(a, button, summary, label) { white-space: normal !important; flex-wrap: wrap; }
+html:is([data-a-t="130"], [data-a-t="150"], [data-a-t="175"], [data-a-t="200"], [data-a-e], [data-a-p="dys"]) main :where(.pi-btn) { max-width: 100%; height: auto; text-align: center; }
+/* Formules de tableur de l'aide (=SOMME(B2:B5)…) : elles passent à la ligne plutôt que de sortir de l'écran. */
+html:is([data-a-t="130"], [data-a-t="150"], [data-a-t="175"], [data-a-t="200"], [data-a-e], [data-a-p="dys"]) .pi-tab .tb-fns code { white-space: normal; overflow-wrap: anywhere; }
+/* Grilles à colonnes fixes : une colonne de moins quand le texte grandit beaucoup. */
+@media (max-width: 1100px) {
+  html:is([data-a-t="150"], [data-a-t="175"], [data-a-t="200"]) :is(.pi-classes, .pi-etapes) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html:is([data-a-t="150"], [data-a-t="175"], [data-a-t="200"]) :is(.pi-hero__grille, .pi-entete__grille) { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  html:is([data-a-t="150"], [data-a-t="175"], [data-a-t="200"]) :is(.pi-classes, .pi-etapes) { grid-template-columns: minmax(0, 1fr); }
+  /* Étapes « Comprendre, S'entraîner… » : le numéro passe au-dessus du titre, qui garde toute la largeur (aucun mot coupé). */
+  html:is([data-a-t="150"], [data-a-t="175"], [data-a-t="200"]) .pi-etape { grid-template-columns: minmax(0, 1fr); row-gap: .3em; }
+  html:is([data-a-t="150"], [data-a-t="175"], [data-a-t="200"]) .pi-etape > * { grid-column: 1 !important; grid-row: auto !important; justify-self: start; }
+}
+/* Téléphone et très grand texte : les grands titres restent plus grands que le texte, sans couper les mots. */
+@media (max-width: 640px) {
+  html:is([data-a-t="150"], [data-a-t="175"], [data-a-t="200"]) main h1 { font-size: clamp(1.25rem, 10.5vw, 3.4rem) !important; }
+  html:is([data-a-t="150"], [data-a-t="175"], [data-a-t="200"]) main .pi-entete__niv { font-size: clamp(24px, 8vw, 2.6rem) !important; }
+  /* Texte espacé ou OpenDyslexic en plus : titres un cran plus petits, pour qu'aucun mot ne soit coupé. */
+  html:is([data-a-t="150"], [data-a-t="175"], [data-a-t="200"]):is([data-a-e], [data-a-p="dys"]) main h1 { font-size: clamp(24px, 8.7vw, 3rem) !important; }
+  /* Barre d'outils des carnets : un bouton par ligne, pour que « Télécharger mon travail » reste entier. */
+  html:is([data-a-t="150"], [data-a-t="175"], [data-a-t="200"]) .atl--carnet .atl-barre { grid-template-columns: minmax(0, 1fr) !important; }
+  html:is([data-a-t="150"], [data-a-t="175"], [data-a-t="200"]) .atl--carnet .atl-barre > * { grid-column: 1 !important; }
+}
+/* Pastilles à taille fixe en pixels (niveau « A4 », numéros de chapitre et d'étape, pictos, Σ) : elles grandissent avec
+   leur texte au lieu de le couper. */
+html:is([data-a-t], [data-a-e], [data-a-p="dys"]) :is(.pi-entete__niv, .pi-chap__num, .pa-chapitre__num, .pi-etape__n, .pj-picto, .pi-lycee__sigma, .pi-reprise__fleche) {
+  height: auto !important; min-height: 1.6em; width: auto !important; min-width: 1.6em; padding: .15em .3em; line-height: 1.15 !important; box-sizing: border-box; overflow-wrap: normal !important; max-width: 100%;
+}
+html:is([data-a-t], [data-a-e], [data-a-p="dys"]) :is(.pi-entete__niv, .pi-chap__num, .pa-chapitre__num, .pi-etape__n, .pj-picto, .pi-lycee__sigma, .pi-reprise__fleche) * { overflow-wrap: normal !important; }
+html:is([data-a-t], [data-a-e], [data-a-p="dys"]) :is(.pi-chap__num, .pa-chapitre__num, .pi-etape__n, .pi-lycee__sigma, .pi-reprise__fleche) { white-space: nowrap; }
+/* Lien d'évitement : à 200 % il dépasserait de sa cachette. */
+html[data-a-t] .pi-saut:not(:focus) { top: auto; bottom: 100%; transform: translateY(-100vh); }
+
+/* ── 3. Espacement du texte (WCAG 1.4.12 : interligne 1,5 ; paragraphes 2 × la taille ;
+        lettres 0,12 × la taille ; mots 0,16 × la taille) ──────────────── */
+html[data-a-e] body :where(*:not(.katex, .katex *, svg, svg *, code, kbd, pre, .aff-echantillon, .aff-outils, .aff-outils *)) {
+  line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important;
+}
+html[data-a-e] body :where(p, li, dd, blockquote) { margin-bottom: 2em !important; }
+html[data-a-e] body :where(li > p:last-child, nav li, .pi-menu li, .pi-cherche li, .pi-chapitres li, .pi-etapes li, .pi-classes li) { margin-bottom: .5em !important; }
+html[data-a-e] body :where(main p, main li, main dd) { max-width: 70ch; }
+html[data-a-e] main :where(p, li) { text-align: left !important; }
+
+/* ── 4. Contraste renforcé ─────────────────────────────────────────── */
+/* Suit le bouton soleil / lune : blanc sur noir (nuit), noir sur blanc (jour). Aucun dégradé, aucune ombre,
+   aucune transparence ; liens soulignés ; contours pleins. Les couleurs de classe (6e vert, 5e bleu…) deviennent
+   blanc ou noir : la classe reste nommée en toutes lettres partout. Nomi et ses amis gardent leurs couleurs. */
+html[data-a-c][data-theme="dark"], html[data-a-c][data-theme="dark"] [class*="pi--"] {
+  color-scheme: dark;
+  --pi-papier: #000; --pi-carte: #000; --pi-encre: #fff; --pi-encre-2: #fff; --pi-trait: #fff; --pi-rose: #ffe94d; --pi-rose-texte: #ffe94d;
+  --pi-jaune: #ffe94d; --pi-grille: transparent; --s-niv: #fff; --pi-teinte: #000; --pi-vif: #fff; --pi-ombre: none;
+  --pi-ok: #7dff9b; --pi-ok-bg: #000; --pi-ko: #ffb3a8; --pi-ko-bg: #000; --pi-voile: rgba(0, 0, 0, .9);
+  --aff-choisi: #262626; --aff-survol: #262626; --aff-ombre: none; --aff-accent: #ffe94d;
+}
+html[data-a-c][data-theme="light"], html[data-a-c][data-theme="light"] [class*="pi--"] {
+  color-scheme: light;
+  --pi-papier: #fff; --pi-carte: #fff; --pi-encre: #000; --pi-encre-2: #000; --pi-trait: #000; --pi-rose: #0a1fa8; --pi-rose-texte: #0a1fa8;
+  --pi-grille: transparent; --s-niv: #000; --pi-teinte: #fff; --pi-vif: #000; --pi-ombre: none;
+  --pi-ok: #0a5a1e; --pi-ok-bg: #fff; --pi-ko: #a3120a; --pi-ko-bg: #fff; --pi-voile: rgba(255, 255, 255, .92);
+  --aff-choisi: #e6e6e6; --aff-survol: #e6e6e6; --aff-ombre: none; --aff-accent: #0a1fa8;
+}
+html[data-a-c] body.pi { background: var(--pi-papier) !important; }
+html[data-a-c] body *, html[data-a-c] body *::before, html[data-a-c] body *::after {
+  box-shadow: none !important; text-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+html[data-a-c] body *:not(img, svg, svg *, canvas, video, .katex *, .aff-echantillon, .aff-couleur__apercu, .pi-ciel, .pi-ciel *) { background-image: none !important; }
+html[data-a-c] .pi-tete { background: var(--pi-papier); }
+html[data-a-c] .nomi { filter: none; }
+/* Liens soulignés partout, sauf boutons et cartes cliquables (déjà encadrés). */
+html[data-a-c] a:not(.pi-btn, .pi-puce, .pi-logo, .pi-saut, .pi-classe, .pi-chap__lien, .pi-jeu, .pi-doc, .pi-menu__vite, .pi-menu__lien, .pi-cherche__lien, [class*="carte"], [class*="vignette"]) { text-decoration: underline !important; text-decoration-thickness: .1em !important; text-underline-offset: .18em; }
+/* Pastilles décoratives (étapes, menu, puces de classe) : fond de la page, contour et texte pleins. */
+html[data-a-c] :is(.pi-etape__n, .pi-menu__ico, .pi-menu__niv, .pi-menu__num, .pi-chap__num, .pi-cherche__type) { background: var(--pi-papier) !important; color: var(--pi-encre) !important; border: 2px solid var(--pi-encre) !important; }
+html[data-a-c] .pi-puce[aria-current="page"], html[data-a-c] .pi-regl[aria-pressed="true"]:not(.pi-ciel), html[data-a-c] .pi-menu-btn[aria-expanded="true"] { background: var(--pi-encre) !important; color: var(--pi-papier) !important; border-color: var(--pi-encre) !important; }
+html[data-a-c] .pi-surligne { background: none !important; text-decoration: underline 3px; text-underline-offset: .15em; }
+html[data-a-c] .pi-btn { background: var(--pi-encre) !important; color: var(--pi-papier) !important; border-color: var(--pi-encre) !important; }
+html[data-a-c] .pi-btn--ghost { background: var(--pi-papier) !important; color: var(--pi-encre) !important; }
+html[data-a-c] :is(.pi-carte, .pi-chap, .pi-classe, .pi-jeu, .pi-doc, .pi-etape, .pi-menu__vite, .pi-menu__groupe, .pi-nomi__bulle, .pi-regl) { border-color: var(--pi-encre) !important; }
+html[data-a-c] :focus-visible { outline: 3px solid var(--aff-accent) !important; outline-offset: 2px !important; }
+html[data-a-c] ::selection { background: #ffe94d; color: #000; }
+
+/* ── 5. Animations arrêtées ────────────────────────────────────────── */
+html[data-a-m] { scroll-behavior: auto !important; }
+html[data-a-m] *, html[data-a-m] *::before, html[data-a-m] *::after {
+  animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+  transition-duration: .001ms !important; transition-delay: 0s !important; scroll-behavior: auto !important;
+}
+
+/* ── 6. Bouton « Affichage adapté » de l'en-tête (rond comme ses voisins, libellé sur grand écran) ── */
+.aff-btn { width: auto; min-width: 40px; border-radius: 999px; gap: 7px; padding: 0 8px; grid-auto-flow: column; font-size: .95rem; }
+.aff-btn svg { width: 22px; height: 22px; }
+.aff-btn__mot { display: none; }
+@media (min-width: 1160px) { .aff-btn { padding: 0 12px 0 9px; } .aff-btn__mot { display: inline; } }
+/* Réglage actif : pastille jaune cerclée (une forme, pas seulement une couleur). */
+html:is([data-a-t], [data-a-p], [data-a-e], [data-a-c], [data-a-m], [data-a-r], [data-a-v]) .aff-btn::after {
+  content: ""; position: absolute; top: -3px; right: -3px; width: 12px; height: 12px; border-radius: 50%;
+  background: #ffd34d; border: 2px solid #1d1b3a;
+}
+html[data-a-c] .aff-btn::after { background: var(--pi-encre) !important; border-color: var(--pi-papier) !important; outline: 2px solid var(--pi-encre); }
+/* En-tête avec un grand texte, une police large ou un texte espacé : les libellés laissent la place aux icônes,
+   la barre passe sur deux lignes si besoin ; le nom « Pi » reste lu par les lecteurs d'écran. */
+html:is([data-a-t], [data-a-p="dys"], [data-a-e]) :is(.aff-btn__mot, .pi-cherche-btn__mot, .pi-cherche-btn kbd) { display: none !important; }
+html:is([data-a-t], [data-a-p="dys"], [data-a-e]) :is(.aff-btn, .pi-cherche-btn) { padding: 0 8px; }
+html[data-a-t] .pi-tete__barre { flex-wrap: wrap; row-gap: 6px; padding-block: 6px; }
+html[data-a-t] .pi-niveaux { flex-wrap: wrap; }
+html[data-a-t] .pi-puce { height: auto; min-height: 40px; }
+html :is(.pi-regl, .pi-puce) { letter-spacing: 0 !important; word-spacing: normal !important; }
+/* Les icônes des réglages (note de musique…) gardent leur taille dans leur rond. */
+.pi-reglages .pi-regl .pi-regl__note { font-size: 18px !important; font-family: "Fredoka", "Nunito", system-ui, sans-serif !important; line-height: 1 !important; }
+/* Petite tablette : avec le bouton d'affichage, les puces de classe passent sur une seconde ligne (comme sur téléphone). */
+@media (max-width: 700px) {
+  .pi-tete__barre { flex-wrap: wrap; gap: 8px; padding: 8px 0; }
+  .pi-niveaux { order: 3; width: 100%; margin: 0; justify-content: space-between; }
+  .pi-puce { flex: 1; }
+  .pi-reglages { margin-left: auto; }
+}
+/* Téléphone : cinq réglages, le menu et le logo tiennent sur une ligne (le mot « Pi » reste lu par les lecteurs d'écran). */
+@media (max-width: 420px) {
+  .pi-tete__barre .pi-logo__nom { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .pi-reglages { gap: 5px; }
+}
+@media (max-width: 359px) { .pi-reglages .pi-regl { width: 38px; height: 38px; } .pi-reglages { gap: 3px; } .pi-tete__barre { gap: 5px; } }
+/* Entrée du menu : même action, libellé complet. */
+.pi-menu__ico--acces { background: #ffd34d; }
+.pi-menu__ico--acces svg { width: 22px; height: 22px; }
+
+/* ── 7. Panneau ────────────────────────────────────────────────────── */
+/* Fenêtre native (<dialog>) : piège du focus, Échap, page inerte derrière ; la page reste visible et change en direct. */
+.aff {
+  position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0; width: min(31rem, 100vw); max-width: 100vw; height: 100%; max-height: none;
+  border: 0; border-left: 2px solid var(--aff-trait); background: var(--aff-fond); color: var(--aff-encre);
+  font: 400 clamp(16px, 1rem, 26px)/1.5 "Nunito", system-ui, sans-serif; overflow: hidden;
+}
+.aff[open] { display: flex; flex-direction: column; }
+.aff::backdrop { background: rgba(22, 19, 43, .38); }
+html[data-a-c] .aff::backdrop { background: transparent; }
+html[data-a-c] .aff { border-left: 3px solid var(--pi-encre); }
+.aff[open] { animation: aff-entre .28s cubic-bezier(.2, .9, .3, 1.15); }
+@keyframes aff-entre { from { transform: translateX(28px); opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .aff[open] { animation: none; } }
+.aff .s-ico { display: block; }
+
+.aff__tete { flex: none; display: flex; align-items: center; gap: .75rem; padding: .75rem .75rem .75rem 1.25rem; border-bottom: 2px solid var(--aff-trait); background: var(--aff-fond); }
+.aff__tete h2 { flex: 1; display: flex; align-items: center; gap: .6rem; margin: 0; font: 700 1.375rem/1.2 "Fredoka", "Nunito", system-ui, sans-serif; overflow-wrap: normal; }
+.aff__tete h2 svg { flex: none; width: 1.6em; height: 1.6em; padding: .2em; border-radius: 50%; background: #ffd34d; color: #1d1b3a; border: 2px solid #1d1b3a; box-sizing: border-box; }
+html[data-a-c] .aff__tete h2 svg { background: var(--pi-papier); color: var(--pi-encre); border-color: var(--pi-encre); }
+.aff__fermer {
+  flex: none; display: grid; place-items: center; width: var(--aff-cible); height: var(--aff-cible); border-radius: 50%; padding: 0; cursor: pointer;
+  border: 2px solid var(--aff-trait); background: var(--aff-carte); color: var(--aff-encre); box-shadow: var(--aff-ombre);
+}
+.aff__fermer:hover { background: var(--aff-survol); }
+.aff__fermer:active { transform: translate(2px, 2px); box-shadow: none; }
+.aff__fermer svg { width: 22px; height: 22px; }
+.aff__corps { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1rem 1.25rem 1.5rem; container-type: inline-size; }
+.aff__intro { margin: 0 0 1.25rem; color: var(--aff-encre-2); font-size: .9375rem; }
+
+.aff-groupe { margin: 0 0 1.5rem; padding: 0; border: 0; min-width: 0; }
+.aff-groupe legend, .aff-groupe .aff-titre { display: block; padding: 0; margin: 0 0 .6rem; font: 700 1.125rem/1.3 "Fredoka", "Nunito", system-ui, sans-serif; color: var(--aff-encre); }
+
+/* Choix (boutons radio natifs sous un habillage d'étiquette « autocollant ») */
+.aff-choix {
+  position: relative; display: flex; align-items: center; gap: .75rem; min-height: var(--aff-cible); padding: .6rem .8rem;
+  border: 2px solid var(--aff-trait); border-radius: 14px; background: var(--aff-carte); color: var(--aff-encre); cursor: pointer; line-height: 1.25;
+}
+.aff-choix:hover { background: var(--aff-survol); }
+.aff-choix input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.aff-choix.est-choisi { border-width: 3px; padding: calc(.6rem - 1px) calc(.8rem - 1px); background: var(--aff-choisi); box-shadow: var(--aff-ombre); }
+.aff-choix:has(input:focus-visible) { outline: 3px solid var(--aff-accent); outline-offset: 3px; }
+.aff-coche { flex: none; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; margin-left: auto; border-radius: 50%; border: 2px solid var(--aff-trait); color: transparent; background: var(--aff-carte); }
+.aff-coche svg { width: 1rem; height: 1rem; stroke-width: 3; }
+.est-choisi .aff-coche { background: var(--aff-plein); border-color: var(--aff-plein); color: var(--aff-sur-plein); }
+
+/* Taille : six crans, la lettre grandit avec le cran. */
+.aff-tailles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem; }
+@container (max-width: 27em) { .aff-tailles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.aff-tailles .aff-choix { flex-direction: column; justify-content: flex-end; gap: .2rem; min-height: 5rem; padding: .5rem .25rem; text-align: center; }
+.aff-tailles .aff-choix.est-choisi { padding: calc(.5rem - 1px) calc(.25rem - 1px); }
+.aff-tailles .aff-coche { position: absolute; top: .3rem; right: .3rem; width: 1.15rem; height: 1.15rem; margin: 0; border-width: 0; background: transparent; }
+.aff-tailles .est-choisi .aff-coche { background: var(--aff-plein); }
+.aff-tailles .aff-coche svg { width: .8rem; height: .8rem; }
+.aff-lettre { font-family: "Fredoka", "Nunito", system-ui, sans-serif; font-weight: 700; line-height: 1; }
+.aff-pc { font-size: .8125rem; font-weight: 700; color: var(--aff-encre-2); }
+.est-choisi .aff-pc { color: var(--aff-encre); }
+
+/* Police : chaque choix s'écrit dans sa propre police. */
+.aff-polices, .aff-couleurs { display: grid; gap: .5rem; }
+.aff-echantillon { flex: none; width: 4.6rem; font-size: 1.5rem; line-height: 1; text-align: center; }
+.aff-echantillon--std { font-family: "Nunito", system-ui, sans-serif; font-weight: 700; }
+.aff-echantillon--luciole { font-family: 'Luciole', system-ui, sans-serif; }
+.aff-echantillon--dys { font-family: 'OpenDyslexic', system-ui, sans-serif; font-size: 1.25rem; }
+.aff-nom { display: block; font-weight: 700; }
+.aff-nom > span { font-family: "Fredoka", "Nunito", system-ui, sans-serif; font-size: 1.0625rem; }
+.aff-nom small { display: block; margin-top: .15rem; font-size: .8125rem; font-weight: 400; color: var(--aff-encre-2); }
+
+/* Couleurs : chaque choix montre ses couleurs. */
+.aff-couleur__apercu {
+  flex: none; display: grid; place-items: center; width: 4.6rem; height: 2.75rem; border-radius: 10px;
+  font: 700 1.25rem/1 "Fredoka", "Nunito", system-ui, sans-serif; border: 2px solid var(--aff-trait);
+}
+.aff-couleur__apercu--site { background: linear-gradient(135deg, #fff8ec 0 50%, #16132b 50% 100%); color: #ff5c7a; }
+.aff-couleur__apercu--blanc { background: #fff; color: #000; border-color: #000; }
+.aff-couleur__apercu--noir { background: #000; color: #fff; border-color: #000; outline: 2px solid #fff; outline-offset: -4px; }
+
+/* Interrupteurs (cases à cocher natives, rôle « switch ») */
+.aff-aides { display: grid; gap: .5rem; }
+.aff-inter {
+  position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .35rem 1rem;
+  padding: .75rem .8rem; border: 2px solid var(--aff-trait); border-radius: 14px; background: var(--aff-carte);
+}
+.aff-inter.est-choisi { border-width: 3px; padding: calc(.75rem - 1px) calc(.8rem - 1px); background: var(--aff-choisi); box-shadow: var(--aff-ombre); }
+.aff-inter label { font: 700 1.0625rem/1.3 "Fredoka", "Nunito", system-ui, sans-serif; cursor: pointer; }
+.aff-inter label::after { content: ""; position: absolute; inset: 0; }   /* toute la ligne est cliquable */
+.aff-inter small { grid-column: 1 / -1; font-size: .8125rem; color: var(--aff-encre-2); line-height: 1.4; }
+.aff-inter .aff-bascule { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: .5rem; }
+.aff-etat { font-size: .8125rem; font-weight: 700; color: var(--aff-encre-2); min-width: 2.2em; text-align: right; }
+.aff-inter input {
+  -webkit-appearance: none; appearance: none; position: relative; z-index: 1; flex: none; width: 3.25rem; height: 1.9rem; margin: 0;
+  border-radius: 999px; border: 2px solid var(--aff-trait); background: var(--aff-fond); cursor: pointer;
+}
+.aff-inter input::before {
+  content: ""; position: absolute; top: 2px; left: 2px; width: calc(1.9rem - 8px); height: calc(1.9rem - 8px); border-radius: 50%;
+  background: var(--aff-encre-2); transition: transform .2s cubic-bezier(.3, 1.4, .5, 1);
+}
+.aff-inter input:checked { background: #ffd34d; border-color: #1d1b3a; }
+.aff-inter input:checked::before { background: #1d1b3a; transform: translateX(calc(3.25rem - 1.9rem)); }
+html[data-a-c] .aff-inter input:checked { background: var(--pi-encre); border-color: var(--pi-encre); }
+html[data-a-c] .aff-inter input:checked::before { background: var(--pi-papier); }
+.aff-inter input:focus-visible { outline: 3px solid var(--aff-accent); outline-offset: 3px; }
+.aff-note { margin: .5rem 0 0; padding: .6rem .8rem; border: 2px solid var(--aff-trait); border-left-width: 6px; border-radius: 10px; background: var(--aff-carte); font-size: .8125rem; line-height: 1.45; color: var(--aff-encre-2); }
+
+.aff__pied {
+  flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .75rem 1.25rem calc(.75rem + env(safe-area-inset-bottom));
+  border-top: 2px solid var(--aff-trait); background: var(--aff-fond);
+}
+.aff-raz {
+  display: inline-flex; align-items: center; min-height: var(--aff-cible); padding: 0 1.1rem; border-radius: 999px; cursor: pointer;
+  font: 700 .9375rem/1.2 "Fredoka", "Nunito", system-ui, sans-serif; color: var(--aff-encre); background: var(--aff-carte);
+  border: 2px solid var(--aff-trait); box-shadow: var(--aff-ombre);
+}
+.aff-raz:hover { background: var(--aff-survol); }
+.aff-raz:active { transform: translate(2px, 2px); box-shadow: none; }
+.aff__pied a { font-size: .9375rem; font-weight: 700; color: var(--aff-accent); }
+.aff__statut { flex-basis: 100%; margin: 0; min-height: 1.2em; font-size: .8125rem; color: var(--aff-encre-2); }
+.aff__statut:empty { display: none; }
+.aff__confid { flex-basis: 100%; margin: 0; font-size: .8125rem; color: var(--aff-encre-2); display: flex; gap: .4rem; align-items: flex-start; }
+.aff__confid svg { width: 1rem; height: 1rem; flex: none; margin-top: .1rem; }
+.aff :focus-visible { outline: 3px solid var(--aff-accent); outline-offset: 3px; }
+
+/* Très grand texte : tout le panneau défile (en-tête collé en haut). */
+html:is([data-a-t="150"], [data-a-t="175"], [data-a-t="200"]) .aff[open] { display: block; overflow-y: auto; overscroll-behavior: contain; }
+html:is([data-a-t="150"], [data-a-t="175"], [data-a-t="200"]) .aff__tete { position: sticky; top: 0; z-index: 1; }
+html:is([data-a-t="150"], [data-a-t="175"], [data-a-t="200"]) .aff__corps { overflow: visible; }
+/* Téléphone : panneau en bas d'écran, coins arrondis ; le haut de la page reste visible. */
+@media (max-width: 639px) {
+  .aff { inset: auto 0 0 0; width: 100%; height: auto; max-height: 82dvh; border-left: 0; border-top: 2px solid var(--aff-trait); border-radius: 22px 22px 0 0; }
+  html[data-a-c] .aff { border-left: 0; border-top: 3px solid var(--pi-encre); }
+  @keyframes aff-entre { from { transform: translateY(28px); opacity: .4; } }
+  .aff__tete { padding-left: 1rem; }
+  .aff__corps { padding: .75rem 1rem 1.25rem; }
+  .aff__pied { padding-inline: 1rem; }
+}
+
+/* ── 8. Règle de lecture ───────────────────────────────────────────── */
+.aff-regle { position: fixed; left: 0; right: 0; z-index: 9800; pointer-events: none; background: rgba(10, 8, 24, .62); }
+.aff-regle--haut { top: 0; border-bottom: 3px solid #ffd34d; }
+.aff-regle--bas { bottom: 0; border-top: 3px solid #ffd34d; }
+html[data-a-c] .aff-regle { background: rgba(0, 0, 0, .78); }
+@media print { .aff-regle, .aff-outils { display: none !important; } }
+
+/* ── 9. Outils de lecture (règle et voix) ──────────────────────────── */
+.aff-outils {
+  position: fixed; left: max(12px, env(safe-area-inset-left)); bottom: max(12px, env(safe-area-inset-bottom)); z-index: 9850;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; max-width: calc(100vw - 24px); padding: .35rem;
+  border-radius: 20px; background: var(--aff-fond); color: var(--aff-encre); border: 2px solid var(--aff-trait); box-shadow: 4px 4px 0 var(--aff-trait);
+  font: 700 clamp(15px, .9375rem, 20px)/1.2 "Nunito", system-ui, sans-serif; letter-spacing: normal; word-spacing: normal;
+}
+html[data-theme="dark"] .aff-outils { box-shadow: 4px 4px 0 #0a0818; }
+.aff-outils .s-ico { display: block; }
+.aff-outils__titre { padding: 0 .3rem; color: var(--aff-encre-2); }
+.aff-outils__titre svg { width: 20px; height: 20px; }
+.aff-outils button {
+  display: inline-flex; align-items: center; gap: .35rem; min-height: var(--aff-cible); min-width: var(--aff-cible); padding: 0 .7rem; justify-content: center;
+  border-radius: 999px; border: 2px solid var(--aff-trait); background: var(--aff-carte); color: var(--aff-encre);
+  font: inherit; cursor: pointer; white-space: nowrap;
+}
+.aff-outils button:hover { background: var(--aff-survol); }
+.aff-outils button.aff-lire { background: #ffd34d; border-color: #1d1b3a; color: #1d1b3a; }
+html[data-a-c] .aff-outils button.aff-lire { background: var(--pi-encre); border-color: var(--pi-encre); color: var(--pi-papier); }
+.aff-outils button svg { width: 20px; height: 20px; flex: none; }
+.aff-outils .aff-o-lbl { white-space: nowrap; }
+.aff-outils__msg { flex-basis: 100%; margin: .2rem .3rem .3rem; font-size: .875rem; font-weight: 400; line-height: 1.45; }
+.aff-outils__msg:empty { display: none; }
+.aff-outils__msg .aff-o-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .4rem; }
+@media (max-width: 639px) { .aff-outils { left: 8px; max-width: calc(100vw - 16px); } .aff-outils .aff-o-lbl--court { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+/* Paragraphe en cours de lecture ; paragraphes cliquables quand la voix est active. */
+.aff-lu { outline: 3px solid #ffd34d !important; outline-offset: 4px; border-radius: 6px; background-color: color-mix(in srgb, #ffd34d 28%, transparent) !important; }
+html[data-a-c] .aff-lu { outline-color: var(--aff-accent) !important; background-color: transparent !important; }
+html[data-a-v] main .aff-lisible { cursor: pointer; }
+html[data-a-v] main .aff-lisible:hover { outline: 2px dashed var(--aff-accent); outline-offset: 4px; border-radius: 6px; }
+@media (pointer: coarse) { html[data-a-v] main .aff-lisible:hover { outline: 0; } }
+/* La barre de lecture ne cache pas la fin de la page. */
+html:is([data-a-v], [data-a-r]) body.pi { padding-bottom: 5.5rem; }
+
+/* ── 10. Page Accessibilité (/accessibilite/) ──────────────────────── */
+.acc { max-width: 46rem; }
+.acc section { margin: 0 0 2.25rem; scroll-margin-top: 90px; }
+.acc h2 { margin: 0 0 .75rem; font-size: clamp(1.35rem, 3.4vw, 1.7rem); line-height: 1.2; }
+.acc h3 { margin: 1.5rem 0 .5rem; font-size: 1.15rem; }
+.acc p, .acc li, .acc dd { color: var(--pi-encre-2); }
+.acc li { margin-bottom: .4em; }
+.acc-ouvrir {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem 1.25rem; align-items: center; margin: 0 0 2rem; padding: 1.25rem;
+  border-radius: 20px; background: var(--pi-carte); border: 2px solid var(--pi-trait); box-shadow: var(--pi-ombre);
+}
+.acc-ouvrir .pi-nomi__perso { width: 96px; }
+.acc-ouvrir p { margin: 0 0 .9rem; color: var(--pi-encre); }
+@media (max-width: 520px) { .acc-ouvrir { grid-template-columns: 1fr; } .acc-ouvrir .pi-nomi__perso { width: 84px; } }
+.acc-bouton {
+  display: inline-flex; align-items: center; gap: .6rem; min-height: 52px; padding: .4rem 1.3rem .4rem .7rem; border-radius: 999px; cursor: pointer;
+  font: 700 1.1rem/1.2 "Fredoka", "Nunito", system-ui, sans-serif; color: #1d1b3a; background: #ffd34d; border: 2px solid #1d1b3a; box-shadow: 3px 3px 0 #1d1b3a;
+}
+.acc-bouton svg { width: 30px; height: 30px; flex: none; }
+.acc-bouton:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #1d1b3a; }
+.acc-bouton:active { transform: translate(2px, 2px); box-shadow: none; }
+html[data-a-c] .acc-bouton { background: var(--pi-encre); color: var(--pi-papier); border-color: var(--pi-encre); }
+.acc-picto { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; vertical-align: -.45em; border-radius: 50%; border: 2px solid var(--pi-trait); background: var(--pi-carte); }
+.acc-picto svg { width: 1.1em; height: 1.1em; }
+.acc-sommaire { margin: 0 0 2.25rem; padding: 1rem 1.25rem; border: 2px dashed var(--pi-trait); border-radius: 16px; }
+.acc-sommaire h2 { font-size: 1.1rem; margin: 0 0 .4rem; }
+.acc-sommaire ul { margin: 0; padding-left: 1.1em; }
+.acc-sommaire a { color: var(--pi-rose-texte); font-weight: 700; }
+.acc-liste { margin: 0 0 1.25rem; display: grid; gap: .75rem; }
+.acc-liste > div { padding: .9rem 1rem; border-radius: 16px; background: var(--pi-carte); border: 2px solid var(--pi-trait); }
+.acc-liste dt { font: 700 1.1rem/1.3 "Fredoka", "Nunito", system-ui, sans-serif; color: var(--pi-encre); margin: 0 0 .25em; }
+.acc-liste dd { margin: 0; }
+.acc-etapes { padding-left: 1.4em; }
+.acc-limites li { margin-bottom: .8em; }
+.acc-familles { padding-top: 1.75rem; border-top: 2px solid var(--pi-trait); }
+.acc kbd { font: 700 .85em/1 "Nunito", sans-serif; padding: 2px 6px; border: 1.5px solid currentColor; border-radius: 6px; }
+.acc a { color: var(--pi-rose-texte); }

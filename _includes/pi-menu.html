@@ -13,6 +13,7 @@
       <a class="pi-menu__vite" href="/jeux/"{% if page.url == "/jeux/" %} aria-current="page"{% endif %}><span class="pi-menu__ico pi-menu__ico--vert" aria-hidden="true">★</span><span>Les jeux<small>La salle de jeux du collège</small></span></a>
       <a class="pi-menu__vite" href="/activites/"{% if page.url == "/activites/" %} aria-current="page"{% endif %}><span class="pi-menu__ico pi-menu__ico--bleu" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="4" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span>Activités en ligne<small>Scratch, tableur, calculatrice, GeoGebra</small></span></a>
       <button class="pi-menu__vite" type="button" data-pi-cherche-ouvrir><span class="pi-menu__ico pi-menu__ico--bleu" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span>Rechercher<small>Un chapitre, une notion, un PDF</small></span></button>
+      <button class="pi-menu__vite" type="button" data-aff-ouvrir aria-haspopup="dialog"><span class="pi-menu__ico pi-menu__ico--acces" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><circle cx="12" cy="6.9" r="1.45" fill="currentColor" stroke="none"/><path d="M7 9.6c1.7.5 3.3.7 5 .7s3.3-.2 5-.7M12 10.3v3.6M12 13.9l-2.3 4.4M12 13.9l2.3 4.4"/></svg></span><span>Affichage adapté<small>Taille du texte, police, couleurs, voix</small></span></button>
     </div>
     <div class="pi-menu__classes">
       {%- for c in site.data.classes %}
@@ -52,6 +53,7 @@
       <li><a href="https://ibrahim-rudasingwa.fr/">Sigma, le site du lycée</a></li>
       <li><a href="/mentions-legales/"{% if page.url == "/mentions-legales/" %} aria-current="page"{% endif %}>Mentions légales</a></li>
       <li><a href="/confidentialite/"{% if page.url == "/confidentialite/" %} aria-current="page"{% endif %}>Confidentialité</a></li>
+      <li><a href="/accessibilite/"{% if page.url == "/accessibilite/" %} aria-current="page"{% endif %}>Accessibilité</a></li>
     </ul>
   </nav>
 </div>

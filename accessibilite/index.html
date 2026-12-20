@@ -1,0 +1,129 @@
+---
+layout: pi
+title: "Accessibilité et affichage adapté"
+permalink: /accessibilite/
+description: "Accessibilité de π Pi : affichage adapté (taille du texte jusqu’à 200 %, police Luciole ou OpenDyslexic, contraste renforcé, espacement, règle de lecture, lecture à voix haute), le même réglage que sur Σ Sigma, limites connues et signalement d’un problème."
+---
+{%- comment -%}
+  Page Accessibilité de π Pi (20/12/2026), sœur de /accessibilite/ sur Σ Sigma. Tutoiement épicène pour l'élève ; partie « familles et équipe
+  éducative » au vouvoiement. Panneau : boutons [data-aff-ouvrir] (assets/pi-affichage.js). Styles : section 10 de assets/pi-affichage.css.
+  À mettre à jour quand une limite est levée (PDF, jeux) ou après un nouvel audit.
+{%- endcomment %}
+    <section class="pi-cadre pi-page">
+      <p class="pi-fil"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <span aria-current="page">Accessibilité</span></p>
+      <h1 class="pi-page__titre">Lire Pi à ta façon</h1>
+      <p class="pi-page__sous">Plus grand, plus espacé, plus contrasté, ou à voix haute&#8239;: Pi s’adapte à tes yeux et à ta façon de lire.</p>
+
+      <div class="acc">
+        <div class="acc-ouvrir">
+          <div class="pi-nomi__perso">{% include pi-nomi.html n=2 %}</div>
+          <div>
+            <p>Tous les réglages sont dans le bouton <b>Affichage adapté</b> <span class="acc-picto" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><circle cx="12" cy="6.9" r="1.45" fill="currentColor" stroke="none"/><path d="M7 9.6c1.7.5 3.3.7 5 .7s3.3-.2 5-.7M12 10.3v3.6M12 13.9l-2.3 4.4M12 13.9l2.3 4.4"/></svg></span>, en haut de chaque page. Ils s’appliquent tout de suite, restent sur ton appareil et te suivent aussi sur <a href="https://ibrahim-rudasingwa.fr/">Σ Sigma</a>, le site du lycée.</p>
+            <button class="acc-bouton" type="button" data-aff-ouvrir aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><circle cx="12" cy="6.9" r="1.45" fill="currentColor" stroke="none"/><path d="M7 9.6c1.7.5 3.3.7 5 .7s3.3-.2 5-.7M12 10.3v3.6M12 13.9l-2.3 4.4M12 13.9l2.3 4.4"/></svg>Ouvrir l’affichage adapté</button>
+          </div>
+        </div>
+
+        <nav class="acc-sommaire" aria-labelledby="acc-sommaire-t">
+          <h2 id="acc-sommaire-t">Sur cette page</h2>
+          <ul>
+            <li><a href="#acc-reglages">Les réglages, et à quoi ils servent</a></li>
+            <li><a href="#acc-sigma">Un seul réglage pour Pi et Sigma</a></li>
+            <li><a href="#voix">Écouter une page</a></li>
+            <li><a href="#acc-clavier">Utiliser Pi au clavier</a></li>
+            <li><a href="#acc-limites">Ce qui ne marche pas encore bien</a></li>
+            <li><a href="#acc-signaler">Signaler un problème</a></li>
+            <li><a href="#acc-familles">Pour les familles et l’équipe éducative</a></li>
+          </ul>
+        </nav>
+
+        <section aria-labelledby="acc-reglages">
+          <h2 id="acc-reglages">Les réglages, et à quoi ils servent</h2>
+          <p>Tu n’as rien à expliquer à personne pour t’en servir&#8239;: choisis ce qui rend ta lecture plus facile, et change d’avis quand tu veux.</p>
+          <dl class="acc-liste">
+            <div><dt>Taille du texte</dt><dd>De 100&#8239;% à 200&#8239;%. La page se réorganise pour que rien ne soit coupé. Pratique si tu vois mal, si tu lis sur un petit téléphone, ou si les lettres te fatiguent.</dd></div>
+            <div><dt>Police</dt><dd><b>Luciole</b> a été dessinée avec et pour des personnes malvoyantes&#8239;: lettres bien ouvertes, faciles à distinguer. <b>OpenDyslexic</b> alourdit le bas des lettres pour aider à ne pas confondre b, d, p et q. Certains lecteurs et lectrices dys la trouvent plus confortable, d’autres non&#8239;: essaie.</dd></div>
+            <div><dt>Couleurs</dt><dd><b>Noir sur blanc</b> ou <b>blanc sur noir</b>, sans dégradé ni transparence, liens soulignés. Pour une vue fragile, ou en plein soleil. Le bouton soleil ou lune passe de l’un à l’autre.</dd></div>
+            <div><dt>Espacer le texte</dt><dd>Plus d’espace entre les lettres, les mots, les lignes et les paragraphes. Souvent utile en cas de dyslexie.</dd></div>
+            <div><dt>Arrêter les animations</dt><dd>Plus rien ne bouge, ne glisse ni ne clignote, jeux de Pi compris. Utile si le mouvement te déconcentre ou te donne mal à la tête.</dd></div>
+            <div><dt>Règle de lecture</dt><dd>Une bande claire suit ta souris, ton doigt ou la touche Tab&#8239;; le reste de la page s’assombrit. Elle aide à garder la ligne. Le bouton «&#8239;Retirer la règle&#8239;», en bas à gauche, l’enlève.</dd></div>
+            <div><dt>Lecture à voix haute</dt><dd>Pi lit pour toi un paragraphe, un passage que tu as sélectionné ou toute la page, formules comprises.</dd></div>
+          </dl>
+          <p>Tu peux aussi agrandir toute la page avec ton navigateur&#8239;: <kbd>Ctrl</kbd> et <kbd>+</kbd> sur ordinateur (<kbd>Cmd</kbd> et <kbd>+</kbd> sur Mac), ou en écartant deux doigts sur téléphone. Et si ton appareil est réglé pour «&#8239;réduire les animations&#8239;» ou en thème sombre, Pi suit ce réglage.</p>
+        </section>
+
+        <section aria-labelledby="acc-sigma">
+          <h2 id="acc-sigma">Un seul réglage pour Pi et Sigma</h2>
+          <p>Pi et <a href="https://ibrahim-rudasingwa.fr/">Σ Sigma</a> partagent le même affichage adapté. Ce que tu choisis sur l’un est déjà en place quand tu arrives sur l’autre&#8239;: du collège au lycée, tu gardes ta façon de lire. «&#8239;Tout réinitialiser&#8239;» remet l’affichage habituel sur les deux sites.</p>
+          <p>Pour cela, ton navigateur garde un petit cookie de préférence, nommé <code>sigma-affichage</code>, qui contient seulement tes réglages d’affichage. Il ne sert à rien d’autre, et aucun site ne l’exploite (voir la page <a href="/confidentialite/">Confidentialité</a>).</p>
+        </section>
+
+        <section aria-labelledby="voix">
+          <h2 id="voix">Écouter une page</h2>
+          <ol class="acc-etapes">
+            <li>Dans <b>Affichage adapté</b>, active «&#8239;Lecture à voix haute&#8239;». Une petite barre apparaît en bas à gauche de l’écran.</li>
+            <li>Touche un paragraphe ou clique dessus&#8239;: Pi le lit et le surligne. Ou sélectionne quelques mots puis «&#8239;Lire la sélection&#8239;». Ou «&#8239;Lire la page&#8239;» pour tout écouter depuis le haut.</li>
+            <li>Les flèches passent au paragraphe précédent ou suivant&#8239;; le bouton de vitesse ralentit ou accélère la voix.</li>
+          </ol>
+          <h3>D’où vient la voix&#8239;?</h3>
+          <p>Pi n’enregistre et n’envoie rien de ce qui est lu&#8239;: il utilise la voix française de ton navigateur. Sur beaucoup d’appareils, cette voix est installée sur l’appareil lui-même. Mais <b>certains navigateurs (Chrome, Edge…) utilisent aussi des voix en ligne</b>&#8239;: le texte lu est alors envoyé à leur service de voix. Pi choisit toujours en priorité une voix installée sur l’appareil, et te prévient avant la première lecture s’il n’y a qu’une voix en ligne.</p>
+          <h3>Installer une voix française sur ton appareil</h3>
+          <ul>
+            <li><b>Windows</b>&#8239;: Paramètres, puis Heure et langue, puis Voix (ou Langue et région)&#8239;: ajoute la voix française.</li>
+            <li><b>Android</b>&#8239;: Paramètres, puis Accessibilité, puis Synthèse vocale&#8239;: choisis le moteur Google et télécharge les données vocales en français.</li>
+            <li><b>iPhone et iPad</b>&#8239;: Réglages, puis Accessibilité, puis Contenu énoncé, puis Voix&#8239;: télécharge une voix française.</li>
+            <li><b>Mac</b>&#8239;: Réglages Système, puis Accessibilité, puis Contenu énoncé&#8239;: choisis une voix française.</li>
+          </ul>
+          <p>Les noms des menus changent un peu selon les versions.</p>
+        </section>
+
+        <section aria-labelledby="acc-clavier">
+          <h2 id="acc-clavier">Utiliser Pi au clavier</h2>
+          <ul>
+            <li><kbd>Tab</kbd> passe d’un lien ou d’un bouton au suivant (<kbd>Maj</kbd> et <kbd>Tab</kbd> pour revenir). L’élément choisi est toujours entouré.</li>
+            <li>Le premier <kbd>Tab</kbd> propose «&#8239;Aller au contenu&#8239;» pour sauter l’en-tête.</li>
+            <li><kbd>/</kbd> ouvre la recherche&#8239;; <kbd>Échap</kbd> ferme la recherche, le menu ou le panneau d’affichage.</li>
+            <li>Dans le panneau, les flèches changent de choix dans un groupe (taille, police, couleurs)&#8239;; <kbd>Espace</kbd> active ou coupe une aide.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="acc-limites">
+          <h2 id="acc-limites">Ce qui ne marche pas encore bien</h2>
+          <p>Mieux vaut le dire franchement&#8239;:</p>
+          <ul class="acc-limites">
+            <li><b>Les documents PDF</b> (cours, exercices, évaluations) sont fabriqués avec LaTeX. Ils s’agrandissent bien, mais un lecteur d’écran les lit mal, et la voix de Pi ne marche pas dans les PDF. Si tu as besoin d’une autre version (texte agrandi, document modifiable), demande-la&#8239;: voir <a href="#acc-signaler">Signaler un problème</a>.</li>
+            <li><b>Les jeux de Pi</b> se jouent surtout à la souris ou au doigt&#8239;; ils ne suivent pas encore la taille du texte, la police ni le contraste choisis ici. L’arrêt des animations, lui, s’y applique. Pour agrandir un jeu, utilise le zoom du navigateur (<kbd>Ctrl</kbd> et <kbd>+</kbd>).</li>
+            <li><b>Les sites extérieurs</b> (GeoGebra, Scratch, vidéos en ligne…) ne dépendent pas de Pi&#8239;: leur accessibilité est celle de leur éditeur.</li>
+            <li><b>Les formules longues</b> sont lues de façon simplifiée par la voix de Pi. Un lecteur d’écran (NVDA, VoiceOver, TalkBack) les lit mieux, car chaque formule contient aussi sa version MathML.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="acc-signaler">
+          <h2 id="acc-signaler">Signaler un problème</h2>
+          <p>Un texte que tu n’arrives pas à lire, un bouton impossible à atteindre au clavier, une couleur qui gêne&#8239;? Écris au professeur depuis la <a href="https://ibrahim-rudasingwa.fr/contact/">page Contact</a>. Pour que ce soit vite corrigé, indique&#8239;:</p>
+          <ul>
+            <li>l’adresse de la page (ou le nom du chapitre, du jeu ou du document)&#8239;;</li>
+            <li>ce qui ne marche pas, et ce que tu essayais de faire&#8239;;</li>
+            <li>ton appareil et ton navigateur (par exemple&#8239;: téléphone Android, Chrome), et le réglage d’affichage utilisé.</li>
+          </ul>
+        </section>
+
+        <section class="acc-familles" aria-labelledby="acc-familles">
+          <h2 id="acc-familles">Pour les familles et l’équipe éducative</h2>
+          <p>Pi est le site de mathématiques du collège de M. Rudasingwa, professeur de mathématiques, petit frère de Σ Sigma (lycée). Il est conçu pour que chaque élève, y compris un élève en situation de handicap ou bénéficiant d’un PAP, d’un PPS ou d’un PAI, puisse travailler en autonomie et à son rythme, de la 6e à la 3e, puis retrouver le même affichage au lycée.</p>
+          <h3>Ce que le site permet</h3>
+          <ul>
+            <li>Un <b>affichage adapté</b> sur chaque page&#8239;: taille du texte jusqu’à 200&#8239;%, police Luciole (conçue pour les personnes malvoyantes) ou OpenDyslexic, contraste renforcé, espacement du texte selon le critère 1.4.12 des règles WCAG, arrêt des animations, règle de lecture et lecture à voix haute.</li>
+            <li>Le <b>même réglage sur Pi et sur Sigma</b>, sans rien refaire&#8239;: il est conservé dans un cookie de préférence strictement fonctionnel, propre aux deux sites.</li>
+            <li>Une navigation complète au clavier, un focus toujours visible, des titres, des repères et des noms de boutons pensés pour les lecteurs d’écran.</li>
+            <li>Aucun compte, aucune donnée personnelle demandée&#8239;: les réglages restent sur l’appareil de l’élève et ne sont exploités par aucun site. Ils se retrouvent donc d’une séance à l’autre sur le même appareil, mais pas sur un autre (ordinateur du collège, par exemple).</li>
+          </ul>
+          <h3>Aménagements et documents adaptés</h3>
+          <p>Si le plan d’accompagnement de votre enfant prévoit des documents adaptés (agrandis, aérés, en version modifiable), n’hésitez pas à écrire au professeur depuis la <a href="https://ibrahim-rudasingwa.fr/contact/">page Contact</a>&#8239;: une version adaptée d’un cours ou d’une évaluation peut être demandée. Les PDF du site, produits avec LaTeX, ne sont pas encore accessibles aux lecteurs d’écran.</p>
+          <h3>État de conformité</h3>
+          <p>Le site n’a pas fait l’objet d’un audit complet du référentiel général d’amélioration de l’accessibilité (RGAA) par un organisme indépendant&#8239;: il n’est donc pas déclaré conforme. Le 20 décembre 2026, l’affichage adapté a été vérifié sur les pages principales (accueil, classes, chapitres, jeux, activités, carnets, recherche et menu)&#8239;: navigation au clavier, focus visible, texte agrandi à 200&#8239;%, affichage sur téléphone, espacement du texte, contraste renforcé en mode jour et en mode nuit. Les limites connues sont décrites plus haut, dans <a href="#acc-limites">Ce qui ne marche pas encore bien</a>.</p>
+          <h3>Nous contacter</h3>
+          <p>Pour signaler une difficulté ou demander un document adapté&#8239;: <a href="https://ibrahim-rudasingwa.fr/contact/">page Contact</a>. Sans réponse, vous pouvez vous adresser au référent handicap de l’établissement ou à la direction.</p>
+          <p class="acc-credits">Polices de l’affichage adapté, hébergées sur le site sans modification&#8239;: Luciole, © Laurent Bourcellier et Jonathan Fabreguettes (<a href="https://www.luciole-vision.com/">luciole-vision.com</a>), licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>&#8239;; OpenDyslexic, © Abbie Gonzalez, licence <a href="https://openfontlicense.org/">SIL Open Font License 1.1</a>.</p>
+        </section>
+      </div>
+    </section>

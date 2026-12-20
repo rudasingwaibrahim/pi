@@ -18,6 +18,11 @@
   <meta name="theme-color" content="#16132b" media="(prefers-color-scheme: dark)">
   {%- comment -%} Thème avant tout affichage (pas de flash) : choix mémorisé « pi-theme », sinon réglage de l'appareil. Logique : assets/pi-theme.js. {%- endcomment %}
   <script>(function(){var t=null,d=document.documentElement;try{t=localStorage.getItem('pi-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);var m=document.querySelectorAll('meta[name="theme-color"]');for(var i=0;i<m.length;i++)m[i].content=t==='dark'?'#16132b':'#fff8ec'})();</script>
+  {%- comment -%} Affichage adapté (accessibilité), avant tout affichage : mêmes réglages que Σ Sigma. Lus d'abord dans le cookie de préférence
+     « sigma-affichage » du domaine ibrahim-rudasingwa.fr (partagé avec Sigma : le choix fait sur un site vaut sur l'autre dès l'arrivée),
+     sinon dans localStorage « sigma-affichage ». Pose data-a-t, data-a-p, data-a-e, data-a-c (cp : sens du contraste, impose le thème),
+     data-a-m (et « prefers-reduced-motion » répond « reduce » à tous les scripts), data-a-r, data-a-v. Suite : assets/pi-affichage.js. {%- endcomment %}
+  <script>(function(){var d=document.documentElement,a=null,c=null,K='sigma-affichage';try{var k=document.cookie.match(/(?:^|;\s*)sigma-affichage=([^;]*)/);if(k){c=decodeURIComponent(k[1]);a=JSON.parse(c);try{if(a&&typeof a==='object'&&Object.keys(a).length)localStorage.setItem(K,c);else localStorage.removeItem(K)}catch(e){}}}catch(e){a=null;c=null}if(c===null)try{a=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}if(!a||typeof a!=='object')return;var T={115:1,130:1,150:1,175:1,200:1};if(T[a.t])d.setAttribute('data-a-t',a.t);if(a.p==='dys'||a.p==='luciole')d.setAttribute('data-a-p',a.p);if(a.e)d.setAttribute('data-a-e','');if(a.c){d.setAttribute('data-a-c','');if(a.cp==='blanc')d.setAttribute('data-theme','light');else if(a.cp==='noir')d.setAttribute('data-theme','dark');var m=document.querySelectorAll('meta[name="theme-color"]');for(var i=0;i<m.length;i++)m[i].content=d.getAttribute('data-theme')==='dark'?'#000000':'#ffffff'}if(a.r)d.setAttribute('data-a-r','');if(a.v)d.setAttribute('data-a-v','');if(a.m){d.setAttribute('data-a-m','');var mm=window.matchMedia;if(mm&&!mm.sigmaCalme){var f=function(q){if(/prefers-reduced-motion/.test(q)){var r=/no-preference/.test(q)?false:true;return{matches:r,media:q,onchange:null,addListener:function(){},removeListener:function(){},addEventListener:function(){},removeEventListener:function(){},dispatchEvent:function(){return false}}}return mm.call(window,q)};f.sigmaCalme=true;window.matchMedia=f}}})();</script>
   <title>{{ _titre }}</title>
   <meta name="description" content="{{ page.description | default: 'π Pi, le site de mathématiques du collège de M. Rudasingwa, petit frère de Σ Sigma : cours, exercices et jeux de la 6e à la 3e. Sans compte, sans donnée personnelle.' | escape }}">
   {%- unless page.url == "/404.html" %}
@@ -46,6 +51,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/polices/nunito-latin-400-normal.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/pi.css?v=6">
   <link rel="stylesheet" href="/assets/pi-theme.css?v=3">
+  <link rel="stylesheet" href="/assets/pi-affichage.css?v=1">
   {%- if site.goatcounter_code and site.goatcounter_code != "" and page.stats != false %}
   <script data-goatcounter="https://{{ site.goatcounter_code }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   {%- endif %}
@@ -62,6 +68,7 @@
         {%- endfor %}
       </nav>
       <div class="pi-reglages">
+        <button class="pi-regl aff-btn" type="button" data-aff-ouvrir aria-haspopup="dialog" aria-label="Affichage adapté" title="Affichage adapté : taille du texte, police, couleurs, lecture à voix haute"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.25"/><circle cx="12" cy="6.9" r="1.45" fill="currentColor" stroke="none"/><path d="M7 9.6c1.7.5 3.3.7 5 .7s3.3-.2 5-.7M12 10.3v3.6M12 13.9l-2.3 4.4M12 13.9l2.3 4.4"/></svg><span class="aff-btn__mot" aria-hidden="true">Affichage adapté</span></button>
         <button class="pi-regl pi-cherche-btn" type="button" data-pi-cherche-ouvrir aria-haspopup="dialog" aria-keyshortcuts="/" aria-label="Rechercher dans Pi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="pi-cherche-btn__mot">Rechercher</span><kbd aria-hidden="true">/</kbd></button>
         <button class="pi-regl pi-ciel" type="button" id="pi-theme" aria-pressed="false" aria-label="Mode nuit" title="Mode jour ou nuit">
           <span class="pi-ciel__etoile pi-ciel__etoile--1" aria-hidden="true"></span><span class="pi-ciel__etoile pi-ciel__etoile--2" aria-hidden="true"></span>
@@ -140,9 +147,10 @@
           <li><a href="https://ibrahim-rudasingwa.fr/contact/">Contact</a></li>
           <li><a href="/mentions-legales/">Mentions légales</a></li>
           <li><a href="/confidentialite/">Confidentialité</a></li>
+          <li><a href="/accessibilite/">Accessibilité</a></li>
         </ul>
       </nav>
-      <p class="pi-pied__bas">© {{ site.time | date: "%Y" }} π Pi — M. Ibrahim Rudasingwa, professeur de mathématiques. Polices Fredoka et Nunito (licence SIL OFL).</p>
+      <p class="pi-pied__bas">© {{ site.time | date: "%Y" }} π Pi — M. Ibrahim Rudasingwa, professeur de mathématiques. Polices Fredoka, Nunito et OpenDyslexic (licence SIL OFL), Luciole (© Laurent Bourcellier et Jonathan Fabreguettes, licence CC BY 4.0).</p>
     </div>
   </footer>
   {%- comment -%} Recherche : fenêtre remplie par assets/pi-nav.js à partir de /assets/data/recherche.json (sur le site, aucun service externe). {%- endcomment %}
@@ -160,6 +168,7 @@
     </div>
   </div>
   <script src="/assets/pi-theme.js?v=2" defer></script>
+  <script src="/assets/pi-affichage.js?v=1" defer></script>
   <script src="/assets/pi-nav.js?v=3" defer></script>
   <script src="/assets/pi-musique.js?v=2" defer></script>
   <script src="/assets/pi.js?v=3" defer></script>
