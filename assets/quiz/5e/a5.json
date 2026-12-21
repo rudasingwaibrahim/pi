@@ -574,7 +574,7 @@
     "src": "Cahier Sésamath 5e, A5 série 2 ex. 15"
    },
    {
-    "q": "Dans une assemblée, il y a $x$ Luxembourgeois, deux fois plus de Belges, et $48$ Néerlandais de plus que de Luxembourgeois. Le nombre total de personnes est…",
+    "q": "Dans une assemblée, chaque personne porte un badge vert, bleu ou rouge : $x$ badges verts, deux fois plus de badges bleus, et $48$ badges rouges de plus que de badges verts. Le nombre total de personnes est…",
     "choix": [
      "$4x+48$",
      "$3x+48$",
@@ -583,7 +583,7 @@
     ],
     "bonne": 0,
     "expl": "$x+2x+(x+48)=4x+48$.",
-    "src": "Cahier Sésamath 5e, A5 série 2 ex. 10"
+    "src": "Cahier Sésamath 5e, A5 série 2 ex. 10, nationalités remplacées par des badges"
    },
    {
     "q": "Au cinéma, un billet enfant coûte $5$ € de moins qu’un billet adulte, qui coûte $p$ €. Combien paie-t-on pour $2$ adultes et $2$ enfants ?",
@@ -634,7 +634,7 @@
     "src": "DS blanc 2 ex. 1 (A5 série 3)"
    },
    {
-    "q": "Yuki a écrit $2(x+3)=2x+3$. Quelle est la bonne réponse ?",
+    "q": "Un élève a écrit $2(x+3)=2x+3$. Quelle est la bonne réponse ?",
     "choix": [
      "$2x+6$",
      "$2x+5$",
@@ -643,7 +643,7 @@
     ],
     "bonne": 0,
     "expl": "On multiplie chaque terme : $2\\times x+2\\times3=2x+6$.",
-    "src": "Cahier Sésamath 5e, A5 série 4 ex. 9 a, prénom remplacé"
+    "src": "Cahier Sésamath 5e, A5 série 4 ex. 9 a, prénom retiré"
    },
    {
     "q": "Quelle est la forme réduite de $3(x-2)+x+1$ ?",
