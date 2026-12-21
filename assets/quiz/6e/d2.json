@@ -244,7 +244,7 @@
     "src": "Pi 6e D2, DS blanc 2 ex. 3 b (Cahier Sésamath 6e, D2 série 1 ex. 20, nombres modifiés)"
    },
    {
-    "q": "Malik a lancé un dé $40$ fois et il a gagné $13$ fois. Quelle est sa fréquence de victoires (en nombre décimal) ?",
+    "q": "Un élève a lancé un dé $40$ fois et il a gagné $13$ fois. Quelle est sa fréquence de victoires (en nombre décimal) ?",
     "type": "saisie",
     "rep": [
      "0,325",
@@ -254,7 +254,7 @@
     "mode": "num",
     "aff": "$0{,}325$",
     "expl": "Fréquence $=\\dfrac{13}{40}=\\dfrac{325}{1\\,000}=0{,}325$ (on multiplie le numérateur et le dénominateur par $25$).",
-    "src": "Pi 6e D2, DS blanc 2 ex. 3 c (Cahier Sésamath 6e, D2 série 1 ex. 20, nombres modifiés), prénom remplacé"
+    "src": "Pi 6e D2, DS blanc 2 ex. 3 c (Cahier Sésamath 6e, D2 série 1 ex. 20, nombres modifiés), prénom retiré"
    },
    {
     "q": "Un damier a $8$ cases sur $8$ : $32$ noires et $32$ blanches. On place un pion au hasard. Quelle est la probabilité qu’il soit sur une case noire ?",
@@ -410,7 +410,7 @@
     "src": "Cahier Sésamath 6e, D2 série 1 ex. 11 b"
    },
    {
-    "q": "Un jeu de roulette a $37$ cases : $1$ verte, $18$ rouges et $18$ noires. Léa mise sur les noires. Quelle est la probabilité qu’elle gagne ?",
+    "q": "Un jeu de roulette a $37$ cases : $1$ verte, $18$ rouges et $18$ noires. Une joueuse mise sur les noires. Quelle est la probabilité qu’elle gagne ?",
     "choix": [
      "$\\dfrac{18}{37}$",
      "$\\dfrac{18}{36}$",
@@ -419,7 +419,7 @@
     ],
     "bonne": 0,
     "expl": "$18$ cases noires sur $37$ cases en tout (la verte compte aussi).",
-    "src": "Cahier Sésamath 6e, D2 série 1 ex. 14 a, prénom remplacé"
+    "src": "Cahier Sésamath 6e, D2 série 1 ex. 14 a, prénom retiré"
    },
    {
     "q": "Une urne contient $4$ boules rouges et $6$ boules vertes. Quelle phrase est juste ?",
@@ -697,16 +697,16 @@
     "src": "Cahier Sésamath 6e, D2 série 1 ex. 21 g"
    },
    {
-    "q": "Une famille a trois enfants ; à chaque naissance, fille et garçon ont la même chance. Quelle est la proportion de familles ayant des enfants des deux sexes ?",
+    "q": "Une famille a deux enfants ; à chaque naissance, fille et garçon ont la même chance. Quelle est la proportion de familles ayant des enfants des deux sexes ?",
     "choix": [
-     "$75\\,\\%$",
      "$50\\,\\%$",
+     "$75\\,\\%$",
      "$25\\,\\%$",
      "$\\dfrac{2}{3}$"
     ],
     "bonne": 0,
-    "expl": "$8$ familles possibles (FFF, FFG, …, GGG) ; toutes sauf FFF et GGG : $\\dfrac{6}{8}=\\dfrac{3}{4}=75\\,\\%$.",
-    "src": "Cahier Sésamath 6e, D2 série 1 ex. 23 b"
+    "expl": "$4$ familles possibles (FF, FG, GF, GG) ; toutes sauf FF et GG : $\\dfrac{2}{4}=\\dfrac{1}{2}=50\\,\\%$.",
+    "src": "Cahier Sésamath 6e, D2 série 1 ex. 23 b, deux enfants au lieu de trois"
    },
    {
     "q": "Un sac contient $4$ jetons numérotés $1$, $2$, $3$ et $4$. On tire un jeton, on le garde, puis on en tire un second. Quelle est la probabilité que la somme des deux nombres soit $5$ ?",
@@ -721,28 +721,28 @@
     "src": "Cahier Sésamath 6e, D2 série 1 ex. 24 b"
    },
    {
-    "q": "Sacs de billes : Ayana a $5$ billes, toutes rouges ; Santiago a $10$ billes rouges sur $40$ ; Kalani a $100$ billes rouges sur $103$. Chacun tire une bille de son sac. Qui a la plus grande probabilité de tirer une bille rouge ?",
+    "q": "Sacs de billes : le sac 1 contient $5$ billes, toutes rouges ; le sac 2, $10$ billes rouges sur $40$ ; le sac 3, $100$ billes rouges sur $103$. On tire une bille de chaque sac. Avec quel sac la probabilité de tirer une bille rouge est-elle la plus grande ?",
     "choix": [
-     "Ayana",
-     "Kalani",
-     "Santiago",
-     "ils ont tous la même chance"
+     "Sac 1",
+     "Sac 3",
+     "Sac 2",
+     "les trois sacs donnent la même chance"
     ],
     "bonne": 0,
-    "expl": "Ayana n’a que des billes rouges : probabilité $1$ (certain). Kalani : $\\dfrac{100}{103}<1$ ; Santiago : $\\dfrac{10}{40}=\\dfrac{1}{4}$.",
-    "src": "Cahier Sésamath 6e, D2 série 1 ex. 6, prénoms remplacés"
+    "expl": "Le sac 1 ne contient que des billes rouges : probabilité $1$ (certain). Sac 3 : $\\dfrac{100}{103}<1$ ; sac 2 : $\\dfrac{10}{40}=\\dfrac{1}{4}$.",
+    "src": "Cahier Sésamath 6e, D2 série 1 ex. 6, prénoms retirés"
    },
    {
-    "q": "Ayana : $9$ billes rouges et $1$ noire ; Santiago : $5$ rouges et $5$ noires ; Kalani : $24$ rouges et $8$ noires. Range les probabilités de tirer une bille rouge dans l’ordre croissant.",
+    "q": "Sac 1 : $9$ billes rouges et $1$ noire ; sac 2 : $5$ rouges et $5$ noires ; sac 3 : $24$ rouges et $8$ noires. Range les probabilités de tirer une bille rouge dans l’ordre croissant.",
     "choix": [
-     "Santiago, Kalani, Ayana",
-     "Ayana, Santiago, Kalani",
-     "Kalani, Santiago, Ayana",
-     "Santiago, Ayana, Kalani"
+     "Sac 2, sac 3, sac 1",
+     "Sac 1, sac 2, sac 3",
+     "Sac 3, sac 2, sac 1",
+     "Sac 2, sac 1, sac 3"
     ],
     "bonne": 0,
-    "expl": "Santiago $\\dfrac{5}{10}=0{,}5$ ; Kalani $\\dfrac{24}{32}=0{,}75$ ; Ayana $\\dfrac{9}{10}=0{,}9$. Le plus grand nombre de billes rouges ne suffit pas : on compare des proportions.",
-    "src": "Cahier Sésamath 6e, D2 série 1 ex. 6, nombres modifiés, prénoms remplacés"
+    "expl": "Sac 2 $\\dfrac{5}{10}=0{,}5$ ; sac 3 $\\dfrac{24}{32}=0{,}75$ ; sac 1 $\\dfrac{9}{10}=0{,}9$. Le plus grand nombre de billes rouges ne suffit pas : on compare des proportions.",
+    "src": "Cahier Sésamath 6e, D2 série 1 ex. 6, nombres modifiés, prénoms retirés"
    },
    {
     "q": "On écrit les lettres du mot BANANE sur les six faces d’un dé équilibré. Quelle est la probabilité d’obtenir une consonne ?",
@@ -829,7 +829,7 @@
     "src": "Pi 6e D2, DS blanc 2 ex. 4 b (Cahier Sésamath 6e, D2 série 1 ex. 22, nombres modifiés)"
    },
    {
-    "q": "Une roue a $12$ secteurs identiques numérotés de $1$ à $12$. Range du moins probable au plus probable : A « obtenir $5$ », B « obtenir un multiple de $3$ », C « obtenir un nombre plus petit que $11$ ».",
+    "q": "Une roue a $12$ secteurs identiques numérotés de $1$ à $12$. Range du moins probable au plus probable : A « obtenir $5$ », B « obtenir un multiple de $3$ », C « obtenir un nombre strictement inférieur à $11$ ».",
     "choix": [
      "A, puis B, puis C",
      "B, puis A, puis C",

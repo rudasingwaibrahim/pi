@@ -37,7 +37,7 @@
   - 4/3
   - 34 %
   bonne: 1
-  explication: 'a chances sur b se traduit par a/b : ici 3/4 (soit 0,75 ou 75 %).'
+  explication: '« 3 chances sur 4 » se traduit par la fraction 3/4 (soit 0,75 ou 75 %) : cas favorables sur nombre total de cas.'
 - q: Quelle est l’écriture en pourcentage de la probabilité 1/4 ?
   choix:
   - 14 %
