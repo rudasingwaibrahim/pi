@@ -59,24 +59,27 @@
     "src": "Pi 6e D1, cours 1.2 ; Cahier Sésamath 6e, D1 série 2 ex. 3"
    },
    {
-    "q": "Notes de cinq élèves — devoir 1 : Priya $18$, Hiro $11{,}5$, Santiago $10$, Isabel $14{,}5$, Malik $12$ ; devoir 2 : Priya $14{,}5$, Hiro $12$, Santiago $14$, Isabel $10{,}5$, Malik $16$. Quelle est la note de Santiago au devoir 1 ?",
+    "q": "Notes de cinq élèves — devoir 1 : élève 1 $18$, élève 2 $11{,}5$, élève 3 $10$, élève 4 $14{,}5$, élève 5 $12$ ; devoir 2 : élève 1 $14{,}5$, élève 2 $12$, élève 3 $14$, élève 4 $10{,}5$, élève 5 $16$. Quelle est la note de l’élève 3 au devoir 1 ?",
     "type": "saisie",
     "rep": [
      "10"
     ],
     "mode": "num",
-    "expl": "Ligne « devoir 1 », colonne « Santiago » : $10$.",
-    "src": "Pi 6e D1, cours 2.1 ; Cahier Sésamath 6e, D1 série 1 ex. 3, prénoms remplacés"
+    "expl": "Ligne « devoir 1 », colonne « élève 3 » : $10$.",
+    "src": "Pi 6e D1, cours 2.1 ; Cahier Sésamath 6e, D1 série 1 ex. 3, prénoms retirés"
    },
    {
-    "q": "Notes de cinq élèves — devoir 1 : Priya $18$, Hiro $11{,}5$, Santiago $10$, Isabel $14{,}5$, Malik $12$ ; devoir 2 : Priya $14{,}5$, Hiro $12$, Santiago $14$, Isabel $10{,}5$, Malik $16$. Qui a eu la meilleure note au devoir 2 ?",
+    "q": "Notes de cinq élèves — devoir 1 : élève 1 $18$, élève 2 $11{,}5$, élève 3 $10$, élève 4 $14{,}5$, élève 5 $12$ ; devoir 2 : élève 1 $14{,}5$, élève 2 $12$, élève 3 $14$, élève 4 $10{,}5$, élève 5 $16$. Quel élève a eu la meilleure note au devoir 2 ? (Réponds par son numéro.)",
     "type": "saisie",
     "rep": [
-     "Malik"
+     "5",
+     "élève 5",
+     "l'élève 5",
+     "l’élève 5"
     ],
-    "aff": "Malik",
-    "expl": "Dans la ligne « devoir 2 », la plus grande note est $16$ : c’est Malik.",
-    "src": "Pi 6e D1, cours 2.1 ; Cahier Sésamath 6e, D1 série 1 ex. 3, prénoms remplacés"
+    "aff": "l’élève 5",
+    "expl": "Dans la ligne « devoir 2 », la plus grande note est $16$ : c’est l’élève 5.",
+    "src": "Pi 6e D1, cours 2.1 ; Cahier Sésamath 6e, D1 série 1 ex. 3, prénoms retirés"
    },
    {
     "q": "Valeurs énergétiques : $125$ mL de lait $335$ kJ, $200$ mL de jus d’orange $402$ kJ, $30$ g de céréales $565$ kJ. Quelle est, en kJ, la valeur énergétique de ce petit-déjeuner ?",
@@ -133,7 +136,7 @@
     "src": "Cahier Sésamath 6e, D1 série 2 ex. 8 a"
    },
    {
-    "q": "Kalani court l’étape 1 en $6$ min $24$ s et l’étape 2 en $12$ min $48$ s. Quelle est la durée totale ? (Réponds sous la forme « … min … s ».)",
+    "q": "Une concurrente court l’étape 1 en $6$ min $24$ s et l’étape 2 en $12$ min $48$ s. Quelle est la durée totale ? (Réponds sous la forme « … min … s ».)",
     "type": "saisie",
     "rep": [
      "19 min 12 s",
@@ -148,7 +151,7 @@
     ],
     "aff": "$19$ min $12$ s",
     "expl": "$6$ min $24$ s $+$ $12$ min $48$ s $=$ $18$ min $72$ s, et $72$ s $=$ $1$ min $12$ s : $19$ min $12$ s.",
-    "src": "Cahier Sésamath 6e, D1 série 2 ex. 10 c, prénom remplacé"
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 10 c, prénom retiré"
    },
    {
     "q": "Jours de pluie par an : ville A $136$, ville B $146$, ville C $72$, ville D $205$, ville E $124$. Combien de ces villes ont moins de $150$ jours de pluie par an ?",
@@ -374,7 +377,7 @@
     "src": "Cahier Sésamath 6e, D1 série 1 ex. 1 b"
    },
    {
-    "q": "Notes de cinq élèves — devoir 1 : Priya $18$, Hiro $11{,}5$, Santiago $10$, Isabel $14{,}5$, Malik $12$ ; devoir 2 : Priya $14{,}5$, Hiro $12$, Santiago $14$, Isabel $10{,}5$, Malik $16$. Quelle est la note d’Isabel au devoir 2 ?",
+    "q": "Notes de cinq élèves — devoir 1 : élève 1 $18$, élève 2 $11{,}5$, élève 3 $10$, élève 4 $14{,}5$, élève 5 $12$ ; devoir 2 : élève 1 $14{,}5$, élève 2 $12$, élève 3 $14$, élève 4 $10{,}5$, élève 5 $16$. Quelle est la note de l’élève 4 au devoir 2 ?",
     "choix": [
      "$10{,}5$",
      "$14{,}5$",
@@ -382,8 +385,8 @@
      "$16$"
     ],
     "bonne": 0,
-    "expl": "Ligne « devoir 2 », colonne « Isabel » : $10{,}5$ ($14{,}5$ est sa note au devoir 1).",
-    "src": "Pi 6e D1, cours 2.1 ; Cahier Sésamath 6e, D1 série 1 ex. 3, prénoms remplacés"
+    "expl": "Ligne « devoir 2 », colonne « élève 4 » : $10{,}5$ ($14{,}5$ est sa note au devoir 1).",
+    "src": "Pi 6e D1, cours 2.1 ; Cahier Sésamath 6e, D1 série 1 ex. 3, prénoms retirés"
    },
    {
     "q": "Lettres obtenues par $20$ élèves : B – C – A – A – D – C – B – B – E – C – B – D – B – D – C – C – B – A – D – A. Quel est l’effectif de la lettre A ?",
@@ -601,7 +604,7 @@
     "src": "Cahier Sésamath 6e, D1 série 1 ex. 5 d"
    },
    {
-    "q": "Kalani court l’étape 1 en $6$ min $24$ s et l’étape 2 en $12$ min $48$ s. Quelle est la durée totale ?",
+    "q": "Une concurrente court l’étape 1 en $6$ min $24$ s et l’étape 2 en $12$ min $48$ s. Quelle est la durée totale ?",
     "choix": [
      "$19$ min $12$ s",
      "$18$ min $72$ s",
@@ -610,22 +613,22 @@
     ],
     "bonne": 0,
     "expl": "$18$ min $72$ s, mais $72$ s $=$ $1$ min $12$ s : $19$ min $12$ s. Une durée ne s’additionne pas comme un nombre décimal.",
-    "src": "Cahier Sésamath 6e, D1 série 2 ex. 10 c, prénom remplacé"
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 10 c, prénom retiré"
    },
    {
-    "q": "Étape 1 d’une course : Paloma $6$ min $32$ s, Kalani $6$ min $24$ s, Léa $5$ min $51$ s. Qui a été la plus rapide ?",
+    "q": "Étape 1 d’une course : dossard 1 $6$ min $32$ s, dossard 2 $6$ min $24$ s, dossard 3 $5$ min $51$ s. Qui a été la plus rapide ?",
     "choix": [
-     "Léa",
-     "Paloma",
-     "Kalani",
+     "la concurrente au dossard 3",
+     "la concurrente au dossard 1",
+     "la concurrente au dossard 2",
      "personne : elles sont à égalité"
     ],
     "bonne": 0,
-    "expl": "La plus rapide est celle qui a mis le moins de temps : $5$ min $51$ s, Léa.",
-    "src": "Cahier Sésamath 6e, D1 série 2 ex. 10 a, prénoms remplacés"
+    "expl": "La plus rapide est celle qui a mis le moins de temps : $5$ min $51$ s, la concurrente au dossard 3.",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 10 a, prénoms retirés"
    },
    {
-    "q": "Temps (étapes 1 à 4) — Paloma : $6$ min $32$ s, $12$ min $4$ s, $3$ min $49$ s, $6$ min $8$ s ; Kalani : $6$ min $24$ s, $12$ min $48$ s, $3$ min $12$ s, $5$ min $16$ s ; Léa : $5$ min $51$ s, $13$ min $11$ s, $4$ min $47$ s, $7$ min $37$ s. À quelle étape Paloma a-t-elle été la plus rapide des trois ?",
+    "q": "Temps (étapes 1 à 4) — dossard 1 : $6$ min $32$ s, $12$ min $4$ s, $3$ min $49$ s, $6$ min $8$ s ; dossard 2 : $6$ min $24$ s, $12$ min $48$ s, $3$ min $12$ s, $5$ min $16$ s ; dossard 3 : $5$ min $51$ s, $13$ min $11$ s, $4$ min $47$ s, $7$ min $37$ s. À quelle étape la concurrente au dossard 1 a-t-elle été la plus rapide des trois ?",
     "choix": [
      "à l’étape 2",
      "à l’étape 1",
@@ -633,8 +636,8 @@
      "à l’étape 4"
     ],
     "bonne": 0,
-    "expl": "Étape 2 : $12$ min $4$ s, moins que Kalani ($12$ min $48$ s) et Léa ($13$ min $11$ s).",
-    "src": "Cahier Sésamath 6e, D1 série 2 ex. 10 b, prénoms remplacés"
+    "expl": "Étape 2 : $12$ min $4$ s, moins que le dossard 2 ($12$ min $48$ s) et le dossard 3 ($13$ min $11$ s).",
+    "src": "Cahier Sésamath 6e, D1 série 2 ex. 10 b, prénoms retirés"
    },
    {
     "q": "Une boutique loue $24$ VTT en aluminium et $16$ en carbone, $20$ vélos de loisir dont $11$ en carbone, et $18$ VTC en aluminium. En quel matériau a-t-elle le plus de vélos ?",
@@ -757,7 +760,7 @@
     "src": "Cahier Sésamath 6e, D1 série 2 ex. 3, nombres modifiés"
    },
    {
-    "q": "Notes de cinq élèves — devoir 1 : Priya $18$, Hiro $11{,}5$, Santiago $10$, Isabel $14{,}5$, Malik $12$ ; devoir 2 : Priya $14{,}5$, Hiro $12$, Santiago $14$, Isabel $10{,}5$, Malik $16$. Combien d’élèves ont une meilleure note au devoir 2 qu’au devoir 1 ?",
+    "q": "Notes de cinq élèves — devoir 1 : élève 1 $18$, élève 2 $11{,}5$, élève 3 $10$, élève 4 $14{,}5$, élève 5 $12$ ; devoir 2 : élève 1 $14{,}5$, élève 2 $12$, élève 3 $14$, élève 4 $10{,}5$, élève 5 $16$. Combien d’élèves ont une meilleure note au devoir 2 qu’au devoir 1 ?",
     "choix": [
      "$3$",
      "$2$",
@@ -765,8 +768,8 @@
      "$5$"
     ],
     "bonne": 0,
-    "expl": "Hiro ($11{,}5<12$), Santiago ($10<14$) et Malik ($12<16$) : $3$ élèves. Priya et Isabel ont baissé.",
-    "src": "Cahier Sésamath 6e, D1 série 1 ex. 3 (filtrer selon un critère), prénoms remplacés"
+    "expl": "Élèves 2 ($11{,}5<12$), 3 ($10<14$) et 5 ($12<16$) : $3$ élèves. Les notes des élèves 1 et 4 ont baissé.",
+    "src": "Cahier Sésamath 6e, D1 série 1 ex. 3 (filtrer selon un critère), prénoms retirés"
    },
    {
     "q": "Pour venir au collège : bus $40\\,\\%$, à pied $30\\,\\%$, voiture $16\\,\\%$, vélo $14\\,\\%$. Que représente le nombre $30\\,\\%$ ?",
@@ -781,7 +784,7 @@
     "src": "Cahier Sésamath 6e, D1 série 1 ex. 8, nombres et contexte modifiés"
    },
    {
-    "q": "Sur un graphique des naissances (axe vertical « en milliers »), les points sont : 2006 $829$, 2007 $818$, 2008 $828$, 2009 $824$, 2010 $833$. En quelles années y a-t-il eu plus de $825\\,000$ naissances ?",
+    "q": "Sur un graphique des naissances (axe vertical « en milliers »), les points sont : 2006 $829$, 2007 $818$, 2008 $828$, 2009 $820$, 2010 $833$. En quelles années y a-t-il eu plus de $825\\,000$ naissances ?",
     "choix": [
      "2006, 2008 et 2010",
      "2010 seulement",
@@ -789,7 +792,7 @@
      "toutes ces années"
     ],
     "bonne": 0,
-    "expl": "$825\\,000$, c’est $825$ milliers : on garde $829$, $828$ et $833$ ($824$ est juste en dessous).",
+    "expl": "$825\\,000$, c’est $825$ milliers : on garde $829$, $828$ et $833$ ($818$ et $820$ sont en dessous).",
     "src": "Pi 6e D1, cours 3.2 ; Cahier Sésamath 6e, D1 série 1 ex. 4 c"
    },
    {
