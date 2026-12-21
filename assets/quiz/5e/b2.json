@@ -200,12 +200,12 @@
     "src": "Cahier Sésamath 5e, B2 série 2 ex. 4"
    },
    {
-    "q": "Les diagonales d’un quadrilatère se coupent en I avec CI = $1{,}4$ cm et IU = $1{,}5$ cm. Est-ce un parallélogramme (oui ou non) ?",
+    "q": "Les diagonales [CU] et [RE] d’un quadrilatère se coupent en I avec CI = $1{,}4$ cm et IU = $1{,}5$ cm. Le point I est-il un centre de symétrie de ce quadrilatère (oui ou non) ?",
     "type": "saisie",
     "rep": [
      "non"
     ],
-    "expl": "I n’est pas le milieu de [CU] : les diagonales n’ont pas le même milieu.",
+    "expl": "I n’est pas le milieu de [CU] : le symétrique de C est entre I et U, à l’intérieur du quadrilatère, pas sur la figure.",
     "src": "Cahier Sésamath 5e, B2 série 2 ex. 14"
    },
    {
@@ -356,7 +356,7 @@
     "src": "Cahier Sésamath 5e, B2 À retenir"
    },
    {
-    "q": "Dans le parallélogramme LION de centre R, l’image de I par la symétrie de centre R est…",
+    "q": "Les diagonales [IN] et [LO] du quadrilatère LION se coupent en leur milieu R. L’image de I par la symétrie de centre R est…",
     "choix": [
      "N",
      "L",
@@ -368,7 +368,7 @@
     "src": "Cahier Sésamath 5e, B2 série 2 ex. 13"
    },
    {
-    "q": "Dans le parallélogramme LION de centre R, l’image du segment [IL] est…",
+    "q": "Même quadrilatère LION (diagonales de même milieu R). L’image du segment [IL] par la symétrie de centre R est…",
     "choix": [
      "[NO]",
      "[LO]",
@@ -392,7 +392,7 @@
     "src": "Cahier Sésamath 5e, B2 série 2 ex. 12"
    },
    {
-    "q": "Arjun a obtenu, comme symétrique d’un carré de $3$ cm de côté, un carré de $2$ cm de côté. Sa construction est…",
+    "q": "Un élève a obtenu, comme symétrique d’un carré de $3$ cm de côté, un carré de $2$ cm de côté. Sa construction est…",
     "choix": [
      "fausse : les longueurs doivent être conservées",
      "juste",
@@ -401,7 +401,7 @@
     ],
     "bonne": 0,
     "expl": "Le symétrique d’un carré est un carré de même côté.",
-    "src": "Cahier Sésamath 5e, B2 série 2 ex. 7 b, prénom remplacé"
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 7 b, prénom retiré"
    },
    {
     "q": "Une rosace régulière à $3$ pétales…",
@@ -452,8 +452,8 @@
    },
    {
     "titre": "Centre de symétrie",
-    "texte": "Un point O est {{centre}} de symétrie d’une figure si cette figure est sa propre image par la symétrie de centre O. Le centre de symétrie d’un parallélogramme est le point d’intersection de ses {{diagonales}}.",
-    "expl": "Chaque sommet a pour symétrique le sommet opposé.",
+    "texte": "Un point O est {{centre}} de symétrie d’une figure si cette figure est sa propre image par la symétrie de centre O. Le {{milieu}} d’un segment est un centre de symétrie de ce segment.",
+    "expl": "Par le demi-tour autour du milieu, les deux extrémités du segment s’échangent.",
     "src": "Cours B2 §3.2 (Cahier Sésamath 5e, B2 À retenir)"
    },
    {
@@ -541,7 +541,7 @@
     "src": "Cahier Sésamath 5e, B2 série 2 ex. 4"
    },
    {
-    "q": "K$(1\\,;\\,5)$ et O$(3\\,;\\,4)$. Pour que KLMN soit un parallélogramme de centre O, M est…",
+    "q": "K$(1\\,;\\,5)$ et O$(3\\,;\\,4)$. Le symétrique M de K par rapport à O est…",
     "choix": [
      "$(5\\,;\\,3)$",
      "$(2\\,;\\,4{,}5)$",
@@ -589,31 +589,31 @@
     "src": "Cahier Sésamath 5e, B2 série 2 ex. 15"
    },
    {
-    "q": "Les diagonales de CRUE se coupent en I : RI = IE = $2{,}8$ cm, CI = $1{,}4$ cm et IU = $1{,}5$ cm. CRUE…",
+    "q": "Les diagonales de CRUE se coupent en I : RI = IE = $2{,}8$ cm, CI = $1{,}4$ cm et IU = $1{,}5$ cm. Le point I…",
     "choix": [
-     "n’est pas un parallélogramme",
-     "est un parallélogramme",
-     "est un rectangle",
-     "est un losange"
+     "n’est pas un centre de symétrie de CRUE",
+     "est un centre de symétrie de CRUE",
+     "est un sommet de CRUE",
+     "est le milieu de [CU]"
     ],
     "bonne": 0,
-    "expl": "Les diagonales n’ont pas le même milieu.",
+    "expl": "I n’est pas le milieu de [CU] : le symétrique de C n’est pas sur la figure.",
     "src": "Cahier Sésamath 5e, B2 série 2 ex. 14"
    },
    {
-    "q": "Les diagonales de PQRS se coupent en I : PI = IR = $2{,}4$ cm et QI = IS = $1{,}8$ cm. PQRS…",
+    "q": "Les diagonales [EG] et [FH] du quadrilatère EFGH se coupent en I : EI = IG = $2{,}6$ cm et FI = IH = $1{,}9$ cm. Le point I…",
     "choix": [
-     "est un parallélogramme",
-     "n’est pas un parallélogramme",
-     "est un carré",
-     "est un triangle"
+     "est un centre de symétrie de EFGH",
+     "n’est pas un centre de symétrie de EFGH",
+     "est un sommet de EFGH",
+     "est sur un côté de EFGH"
     ],
     "bonne": 0,
-    "expl": "I est le milieu des deux diagonales : c’est un centre de symétrie.",
+    "expl": "I est le milieu des deux diagonales : E et G, F et H s’échangent ; la figure est sa propre image.",
     "src": "Cahier Sésamath 5e, B2 série 2 ex. 14, nombres modifiés"
    },
    {
-    "q": "Kenji a tracé l’image d’un triangle en le « retournant » par rapport à une droite horizontale passant par O. Pour une symétrie de centre O, c’est…",
+    "q": "Un élève a tracé l’image d’un triangle en le « retournant » par rapport à une droite horizontale passant par O. Pour une symétrie de centre O, c’est…",
     "choix": [
      "faux : il a fait une symétrie axiale",
      "juste",
@@ -622,10 +622,10 @@
     ],
     "bonne": 0,
     "expl": "Le demi-tour échange aussi la gauche et la droite.",
-    "src": "Cahier Sésamath 5e, B2 série 2 ex. 7 c, prénom remplacé"
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 7 c, prénom retiré"
    },
    {
-    "q": "Yuki a fait tourner une figure d’un demi-tour autour de O : la bande noire, en bas, est passée en haut. Sa construction est…",
+    "q": "Une élève a fait tourner une figure d’un demi-tour autour de O : la bande noire, en bas, est passée en haut. Sa construction est…",
     "choix": [
      "juste",
      "fausse : la bande devait rester en bas",
@@ -634,7 +634,7 @@
     ],
     "bonne": 0,
     "expl": "Un demi-tour échange le haut et le bas.",
-    "src": "Cahier Sésamath 5e, B2 série 2 ex. 7 d, prénom remplacé"
+    "src": "Cahier Sésamath 5e, B2 série 2 ex. 7 d, prénom retiré"
    },
    {
     "q": "Pour réaliser un pavage avec un quadrilatère et des symétries centrales, on prend comme centres…",

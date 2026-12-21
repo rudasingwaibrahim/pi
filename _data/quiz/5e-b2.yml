@@ -62,14 +62,14 @@
   - un cercle de rayon 4 cm
   bonne: 3
   explication: Deux cercles symétriques par rapport à un point ont le même rayon.
-- q: Quel est le centre de symétrie d’un parallélogramme ?
+- q: Quel point est un centre de symétrie d’un cercle ?
   choix:
-  - un de ses sommets
-  - le point d’intersection de ses diagonales
-  - le milieu d’un côté
+  - un point du cercle
+  - le centre du cercle
+  - n’importe quel point à l’intérieur du cercle
   - il n’en a pas
   bonne: 1
-  explication: 'Les diagonales se coupent en leur milieu : ce point est le centre de symétrie.'
+  explication: 'Un demi-tour autour du centre ramène le cercle sur lui-même : chaque point a pour image le point diamétralement opposé.'
 - q: Sur une droite, M, A, T, H, E sont régulièrement espacés dans cet ordre. Le symétrique de M par rapport à T est…
   choix:
   - E
