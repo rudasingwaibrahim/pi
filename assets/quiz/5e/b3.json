@@ -427,15 +427,15 @@
     "src": "Cahier Sésamath 5e, B3 série 2 ex. 9"
    },
    {
-    "q": "Qui a démontré ces propriétés dans « Les Éléments », vers $300$ avant J.-C. ?",
+    "q": "Le mathématicien grec Euclide a démontré ces propriétés dans « Les Éléments ». Vers quelle époque ?",
     "choix": [
-     "Euclide",
-     "Pythagore",
-     "Thalès",
-     "Al-Khwârizmî"
+     "Vers $300$ avant J.-C.",
+     "Vers l’an $1000$",
+     "Vers l’an $1800$",
+     "Vers l’an $1950$"
     ],
     "bonne": 0,
-    "expl": "Propositions 27 et 28 du livre I.",
+    "expl": "Vers $300$ avant J.-C. : propositions 27 et 28 du livre I des « Éléments ».",
     "src": "Cahier Sésamath 5e, B3 série 3"
    }
   ]
@@ -676,7 +676,7 @@
     "choix": [
      "égales",
      "supplémentaires",
-     "complémentaires",
+     "différentes",
      "doubles"
     ],
     "bonne": 0,
