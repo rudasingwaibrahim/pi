@@ -84,7 +84,7 @@
     ],
     "mode": "num",
     "aff": "$425$ min",
-    "expl": "$7 \\times 60 + 5 = 420 + 5 = 425$ min.",
+    "expl": "$(7 \\times 60) + 5 = 420 + 5 = 425$ min.",
     "src": "Cahier Sésamath 6e, M4 série 1 ex. 12 a"
    },
    {
@@ -131,7 +131,7 @@
      "12h22"
     ],
     "aff": "$12$ h $22$ min",
-    "expl": "$742 = 60 \\times 12 + 22$ : $742$ min $= 12$ h $22$ min.",
+    "expl": "$742 = (60 \\times 12) + 22$ : $742$ min $= 12$ h $22$ min.",
     "src": "Cahier Sésamath 6e, M4 série 1 ex. 13 d"
    },
    {
@@ -260,7 +260,7 @@
      "7h47"
     ],
     "aff": "$7$ h $47$ min",
-    "expl": "$467 = 60 \\times 7 + 47$ avec $47 < 60$ : $467$ min $= 7$ h $47$ min.",
+    "expl": "$467 = (60 \\times 7) + 47$ avec $47 < 60$ : $467$ min $= 7$ h $47$ min.",
     "src": "Cahier Sésamath 6e, M4 série 2 ex. 30"
    },
    {
@@ -554,7 +554,7 @@
    {
     "titre": "Convertir des durées",
     "texte": "Pour convertir des heures en minutes, on {{multiplie}} par $60$. Pour convertir des minutes en heures, on fait la division {{euclidienne}} par $60$ : le {{quotient}} donne les heures et le {{reste}} donne les minutes.",
-    "expl": "Exemple : $467 = 60 \\times 7 + 47$, donc $467$ min $= 7$ h $47$ min.",
+    "expl": "Exemple : $467 = (60 \\times 7) + 47$, donc $467$ min $= 7$ h $47$ min.",
     "src": "Cahier Sésamath 6e, M4 série 2 ex. 30 (cours 2.2)"
    },
    {
@@ -590,7 +590,7 @@
      "$30$ h $9$ min"
     ],
     "bonne": 0,
-    "expl": "$1854 = 60 \\times 30 + 54$ : $1854$ min $= 30$ h $54$ min.",
+    "expl": "$1854 = (60 \\times 30) + 54$ : $1854$ min $= 30$ h $54$ min.",
     "src": "Cahier Sésamath 6e, M4 série 1 ex. 13 e"
    },
    {
@@ -602,7 +602,7 @@
      "$13$ min $33$ s"
     ],
     "bonne": 0,
-    "expl": "$800 = 60 \\times 13 + 20$ : $800$ s $= 13$ min $20$ s.",
+    "expl": "$800 = (60 \\times 13) + 20$ : $800$ s $= 13$ min $20$ s.",
     "src": "Cahier Sésamath 6e, M4 série 1 ex. 13 f"
    },
    {
@@ -614,7 +614,7 @@
      "$11$ h $40$ min"
     ],
     "bonne": 0,
-    "expl": "$7000 = 60 \\times 116 + 40$ : $116$ min $40$ s, et $116$ min $= 1$ h $56$ min.",
+    "expl": "$7000 = (60 \\times 116) + 40$ : $116$ min $40$ s, et $116$ min $= 1$ h $56$ min.",
     "src": "Cahier Sésamath 6e, M4 série 1 ex. 13 g"
    },
    {
@@ -818,7 +818,7 @@
      "$166$ jours $40$ min"
     ],
     "bonne": 0,
-    "expl": "$10\\,000 = 60 \\times 166 + 40$ : $166$ h $40$ min ; et $166 = 24 \\times 6 + 22$.",
+    "expl": "$10\\,000 = (60 \\times 166) + 40$ : $166$ h $40$ min ; et $166 = (24 \\times 6) + 22$.",
     "src": "Cahier Sésamath 6e, M4 série 2 ex. 29 d"
    },
    {

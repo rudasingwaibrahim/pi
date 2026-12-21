@@ -138,7 +138,7 @@
      "3"
     ],
     "mode": "num",
-    "expl": "$15 = 4 \\times 3 + 3$, donc $\\dfrac{15}{4} = \\dfrac{12}{4} + \\dfrac{3}{4} = 3 + \\dfrac{3}{4}$.",
+    "expl": "$15 = (4 \\times 3) + 3$, donc $\\dfrac{15}{4} = \\dfrac{12}{4} + \\dfrac{3}{4} = 3 + \\dfrac{3}{4}$.",
     "src": "Cahier Sésamath 6e, N1 série 2 ex. 32"
    },
    {
@@ -244,7 +244,7 @@
      "45"
     ],
     "mode": "num",
-    "expl": "$686 = 15 \\times 45 + 11$ avec $11 < 15$ : le quotient est $45$ et le reste $11$.",
+    "expl": "$686 = (15 \\times 45) + 11$ avec $11 < 15$ : le quotient est $45$ et le reste $11$.",
     "src": "Cahier Sésamath 6e, N1 série 4 ex. 52"
    },
    {
@@ -254,7 +254,7 @@
      "3"
     ],
     "mode": "num",
-    "expl": "$87 = 4 \\times 21 + 3$ avec $3 < 4$ : le reste est $3$.",
+    "expl": "$87 = (4 \\times 21) + 3$ avec $3 < 4$ : le reste est $3$.",
     "src": "Cahier Sésamath 6e, N1 série 4 ex. 54"
    },
    {
@@ -437,7 +437,7 @@
      "$19 + \\dfrac{1}{6}$"
     ],
     "bonne": 0,
-    "expl": "$19 = 6 \\times 3 + 1$, donc $\\dfrac{19}{6} = \\dfrac{18}{6} + \\dfrac{1}{6} = 3 + \\dfrac{1}{6}$.",
+    "expl": "$19 = (6 \\times 3) + 1$, donc $\\dfrac{19}{6} = \\dfrac{18}{6} + \\dfrac{1}{6} = 3 + \\dfrac{1}{6}$.",
     "src": "Cahier Sésamath 6e, N1 série 2 ex. 33"
    },
    {
@@ -473,7 +473,7 @@
      "$21$"
     ],
     "bonne": 0,
-    "expl": "Division euclidienne : $158 = 7 \\times 22 + 4$ avec $4 < 7$. Il fait $22$ bouquets et il reste $4$ fleurs.",
+    "expl": "Division euclidienne : $158 = (7 \\times 22) + 4$ avec $4 < 7$. Il fait $22$ bouquets et il reste $4$ fleurs.",
     "src": "Cahier Sésamath 6e, N1 série 5 ex. 24"
    },
    {
@@ -585,7 +585,7 @@
    },
    {
     "titre": "La division euclidienne",
-    "texte": "Dans la division euclidienne de $686$ par $15$, $686$ est le {{dividende}} et $15$ est le {{diviseur}}. On trouve $686 = 15 \\times 45 + 11$ : le quotient est {{45}} et le reste est {{11}}. Le reste est toujours {{inférieur|plus petit|inferieur}} au diviseur.",
+    "texte": "Dans la division euclidienne de $686$ par $15$, $686$ est le {{dividende}} et $15$ est le {{diviseur}}. On trouve $686 = (15 \\times 45) + 11$ : le quotient est {{45}} et le reste est {{11}}. Le reste est toujours {{inférieur|plus petit|inferieur}} au diviseur.",
     "expl": "dividende $=$ diviseur $\\times$ quotient $+$ reste, avec reste $<$ diviseur.",
     "src": "Cours N1 §3.5 (Cahier Sésamath 6e, N1 série 4 ex. 52)"
    }
@@ -724,7 +724,7 @@
      "$13{,}72$ m"
     ],
     "bonne": 0,
-    "expl": "Entre dix haies, il y a neuf espaces : $13{,}72 + 9 \\times 9{,}14 = 95{,}98$ m, puis $110 - 95{,}98 = 14{,}02$ m.",
+    "expl": "Entre dix haies, il y a neuf espaces : $13{,}72 + (9 \\times 9{,}14) = 95{,}98$ m, puis $110 - 95{,}98 = 14{,}02$ m.",
     "src": "Cahier Sésamath 6e, N1 série 5 ex. 12"
    },
    {
@@ -736,7 +736,7 @@
      "$4$"
     ],
     "bonne": 0,
-    "expl": "$27 = 7 \\times 3 + 6$ avec $6 < 7$ : chaque enfant en reçoit $3$ et il en reste $6$.",
+    "expl": "$27 = (7 \\times 3) + 6$ avec $6 < 7$ : chaque enfant en reçoit $3$ et il en reste $6$.",
     "src": "Cahier Sésamath 6e, N1 série 5 ex. 27, prénom remplacé"
    },
    {
@@ -772,7 +772,7 @@
      "$125$"
     ],
     "bonne": 0,
-    "expl": "$6\\,798 = 55 \\times 123 + 33$ : $123$ cars pleins et il reste $33$ personnes, donc il faut $124$ cars.",
+    "expl": "$6\\,798 = (55 \\times 123) + 33$ : $123$ cars pleins et il reste $33$ personnes, donc il faut $124$ cars.",
     "src": "Cahier Sésamath 6e, N1 série 5 ex. 26"
    },
    {
@@ -784,7 +784,7 @@
      "$67$"
     ],
     "bonne": 0,
-    "expl": "$2\\,647 = 40 \\times 66 + 7$ : il reste $7$ stylos, il en manque $40 - 7 = 33$ pour remplir une boîte de plus.",
+    "expl": "$2\\,647 = (40 \\times 66) + 7$ : il reste $7$ stylos, il en manque $40 - 7 = 33$ pour remplir une boîte de plus.",
     "src": "Cahier Sésamath 6e, N1 série 5 ex. 26, prénom remplacé"
    },
    {
@@ -832,7 +832,7 @@
      "$25{,}4$"
     ],
     "bonne": 0,
-    "expl": "$25 = 4 \\times 6 + 1$, donc $\\dfrac{25}{4} = 6 + \\dfrac{1}{4} = 6 + 0{,}25 = 6{,}25$.",
+    "expl": "$25 = (4 \\times 6) + 1$, donc $\\dfrac{25}{4} = 6 + \\dfrac{1}{4} = 6 + 0{,}25 = 6{,}25$.",
     "src": "Cahier Sésamath 6e, N1 série 2 ex. 33"
    },
    {

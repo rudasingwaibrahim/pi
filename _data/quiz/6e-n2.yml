@@ -29,7 +29,7 @@
   - 4 + 2/9
   - 22 + 1/9
   bonne: 1
-  explication: 22 = 9 × 2 + 4, donc 22/9 = 18/9 + 4/9 = 2 + 4/9.
+  explication: 22 = (9 × 2) + 4, donc 22/9 = 18/9 + 4/9 = 2 + 4/9.
 - q: Combien valent les trois quarts de 20 ?
   choix:
   - '5'
@@ -93,4 +93,4 @@
   - 100 et 101
   - 3 et 4
   bonne: 1
-  explication: '100 = 3 × 33 + 1, donc 100/3 = 33 + 1/3 : 33 < 100/3 < 34.'
+  explication: '100 = (3 × 33) + 1, donc 100/3 = 33 + 1/3 : 33 < 100/3 < 34.'

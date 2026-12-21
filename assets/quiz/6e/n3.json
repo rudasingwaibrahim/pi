@@ -162,7 +162,7 @@
      "20"
     ],
     "mode": "num",
-    "expl": "On part de $2$ et on ajoute $2$ neuf fois : $2 + 9 \\times 2 = 20$.",
+    "expl": "On part de $2$ et on ajoute $2$ neuf fois : $2 + (9 \\times 2) = 20$.",
     "src": "Cahier Sésamath 6e, N3 série 1 ex. 11"
    },
    {
@@ -202,7 +202,7 @@
      "26"
     ],
     "mode": "num",
-    "expl": "$6 + 4 \\times 5 = 26$ : après la 1re maison, on en ajoute $4$.",
+    "expl": "$6 + (4 \\times 5) = 26$ : après la 1re maison, on en ajoute $4$.",
     "src": "Cahier Sésamath 6e, N3 série 1 ex. 16"
    },
    {
@@ -212,7 +212,7 @@
      "86"
     ],
     "mode": "num",
-    "expl": "$6 + 16 \\times 5 = 6 + 80 = 86$.",
+    "expl": "$6 + (16 \\times 5) = 6 + 80 = 86$.",
     "src": "Cahier Sésamath 6e, N3 série 1 ex. 16"
    },
    {
@@ -351,7 +351,7 @@
      "$20$"
     ],
     "bonne": 0,
-    "expl": "On ajoute $2$ à chaque fois ; du 1er au 10e nombre, on l’ajoute $9$ fois : $7 + 9 \\times 2 = 25$.",
+    "expl": "On ajoute $2$ à chaque fois ; du 1er au 10e nombre, on l’ajoute $9$ fois : $7 + (9 \\times 2) = 25$.",
     "src": "Cahier Sésamath 6e, N3 série 1 ex. 11"
    },
    {
@@ -363,7 +363,7 @@
      "$56$"
     ],
     "bonne": 0,
-    "expl": "$6 + 9 \\times 5 = 51$. Les maisons accolées partagent un mur.",
+    "expl": "$6 + (9 \\times 5) = 51$. Les maisons accolées partagent un mur.",
     "src": "Cahier Sésamath 6e, N3 série 1 ex. 16"
    },
    {
@@ -459,7 +459,7 @@
      "$46$"
     ],
     "bonne": 0,
-    "expl": "$6 + 7 \\times 5 = 41$.",
+    "expl": "$6 + (7 \\times 5) = 41$.",
     "src": "Cahier Sésamath 6e, N3 série 1 ex. 16"
    },
    {
@@ -517,7 +517,7 @@
    },
    {
     "titre": "Les maisons d’allumettes",
-    "texte": "La 1re maison compte {{6|six}} allumettes ; chaque nouvelle maison en ajoute {{5|cinq}}, car elle partage un mur. Pour $100$ maisons : $6 + 99 \\times 5 =$ {{501}} allumettes.",
+    "texte": "La 1re maison compte {{6|six}} allumettes ; chaque nouvelle maison en ajoute {{5|cinq}}, car elle partage un mur. Pour $100$ maisons : $6 + (99 \\times 5) =$ {{501}} allumettes.",
     "expl": "Du rang 1 au rang 100, on ajoute $5$ allumettes $99$ fois, pas $100$ fois.",
     "src": "Cours N3 §3.1 (Cahier Sésamath 6e, N3 À retenir, exemple 3)"
    }
@@ -620,19 +620,19 @@
      "$756$"
     ],
     "bonne": 0,
-    "expl": "$6 + 149 \\times 5 = 751$ (ou $5 \\times 150 + 1$).",
+    "expl": "$6 + (149 \\times 5) = 751$ (ou $(5 \\times 150) + 1$).",
     "src": "Cahier Sésamath 6e, N3 série 1 ex. 16"
    },
    {
     "q": "Quel calcul donne le nombre d’allumettes pour $10$ maisons accolées ($6$ pour la 1re, puis $5$ par maison ajoutée) ?",
     "choix": [
-     "$6 + 9 \\times 5$",
+     "$6 + (9 \\times 5)$",
      "$6 \\times 10$",
-     "$6 + 10 \\times 5$",
+     "$6 + (10 \\times 5)$",
      "$10 \\times 5$"
     ],
     "bonne": 0,
-    "expl": "Après la 1re maison, on ajoute $9$ maisons de $5$ allumettes : $6 + 9 \\times 5 = 51$.",
+    "expl": "Après la 1re maison, on ajoute $9$ maisons de $5$ allumettes : $6 + (9 \\times 5) = 51$.",
     "src": "Cahier Sésamath 6e, N3 série 1 ex. 16"
    },
    {
@@ -704,7 +704,7 @@
      "$36$"
     ],
     "bonne": 0,
-    "expl": "$1 + 2 + \\ldots + 9 = 45$ (ou $9 \\times 10 \\div 2$).",
+    "expl": "$1 + 2 + \\ldots + 9 = 45$ (ou $(9 \\times 10) \\div 2$).",
     "src": "Cahier Sésamath 6e, N3 série 1 ex. 15"
    },
    {
@@ -716,7 +716,7 @@
      "$52$"
     ],
     "bonne": 0,
-    "expl": "On ajoute $4$ neuf fois à partir de $4$ : $4 + 9 \\times 4 = 40$.",
+    "expl": "On ajoute $4$ neuf fois à partir de $4$ : $4 + (9 \\times 4) = 40$.",
     "src": "Cahier Sésamath 6e, N3 série 1 ex. 11, nombres modifiés"
    },
    {
@@ -728,7 +728,7 @@
      "$50$"
     ],
     "bonne": 0,
-    "expl": "Du 1er au 10e nombre, on ajoute $4$ neuf fois : $5 + 9 \\times 4 = 41$ (et non $10$ fois).",
+    "expl": "Du 1er au 10e nombre, on ajoute $4$ neuf fois : $5 + (9 \\times 4) = 41$ (et non $10$ fois).",
     "src": "Cahier Sésamath 6e, N3 série 1 ex. 11"
    },
    {

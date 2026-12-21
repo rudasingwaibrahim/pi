@@ -69,7 +69,7 @@
   - 3 + 1/6
   - 19 + 1/6
   bonne: 2
-  explication: 19 = 6 × 3 + 1, donc 19/6 = 18/6 + 1/6 = 3 + 1/6.
+  explication: 19 = (6 × 3) + 1, donc 19/6 = 18/6 + 1/6 = 3 + 1/6.
 - q: Sachant que 48 × 152 = 7 296, combien vaut 4,8 × 15,2 ?
   choix:
   - 729,6
@@ -93,4 +93,4 @@
   - '4'
   - '21'
   bonne: 1
-  explication: 'Division euclidienne : 158 = 7 × 22 + 4 avec 4 < 7. Il fait 22 bouquets et il reste 4 fleurs.'
+  explication: 'Division euclidienne : 158 = (7 × 22) + 4 avec 4 < 7. Il fait 22 bouquets et il reste 4 fleurs.'

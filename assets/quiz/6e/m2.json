@@ -178,7 +178,7 @@
     ],
     "mode": "num",
     "aff": "$20$ cm",
-    "expl": "Périmètre $= 2 \\times 6 + 2 \\times 4 = 20$ cm.",
+    "expl": "Périmètre $= (2 \\times 6) + (2 \\times 4) = 20$ cm.",
     "src": "Cahier Sésamath 6e, M2 série 2 ex. 8 b"
    },
    {
@@ -624,7 +624,7 @@
      "$343$ dm"
     ],
     "bonne": 0,
-    "expl": "$48{,}5$ cm $= 4{,}85$ dm, puis $2 \\times 12{,}3 + 2 \\times 4{,}85 = 34{,}3$ dm.",
+    "expl": "$48{,}5$ cm $= 4{,}85$ dm, puis $(2 \\times 12{,}3) + (2 \\times 4{,}85) = 34{,}3$ dm.",
     "src": "Cahier Sésamath 6e, M2 série 2 ex. 14 a"
    },
    {

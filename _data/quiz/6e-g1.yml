@@ -61,7 +61,7 @@
   - 145°
   - 70°
   bonne: 0
-  explication: 'Les angles à la base sont égaux : 35° en M et 35° en N. L’angle en P mesure 180 − 2 × 35 = 110°.'
+  explication: 'Les angles à la base sont égaux : 35° en M et 35° en N. L’angle en P mesure 180 − (2 × 35) = 110°.'
 - q: Peut-on construire un triangle dont les côtés mesurent 2 cm, 1,8 cm et 3,9 cm ?
   choix:
   - Oui, toujours

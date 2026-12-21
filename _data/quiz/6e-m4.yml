@@ -45,7 +45,7 @@
   - 7 h 7 min
   - 46 h 7 min
   bonne: 0
-  explication: 'Division euclidienne : 467 = 60 × 7 + 47. Donc 467 min = 7 h 47 min.'
+  explication: 'Division euclidienne : 467 = (60 × 7) + 47. Donc 467 min = 7 h 47 min.'
 - q: Un coureur part à 9 h 36 et arrive à 12 h 25. Combien de temps a-t-il couru ?
   choix:
   - 3 h 11 min
@@ -93,4 +93,4 @@
   - '1515'
   - '396'
   bonne: 2
-  explication: 'Les années bissextiles sont les multiples de 4 : 1515 = 4 × 378 + 3 n’en est pas un.'
+  explication: 'Les années bissextiles sont les multiples de 4 : 1515 = (4 × 378) + 3 n’en est pas un.'

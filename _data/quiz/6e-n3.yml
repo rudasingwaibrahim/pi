@@ -45,7 +45,7 @@
   - '27'
   - '20'
   bonne: 0
-  explication: 'On ajoute 2 à chaque fois. Du 1er au 10e nombre, on ajoute 9 fois 2 : 7 + 9 × 2 = 25.'
+  explication: 'On ajoute 2 à chaque fois. Du 1er au 10e nombre, on ajoute 9 fois 2 : 7 + (9 × 2) = 25.'
 - q: Une maison d’allumettes demande 6 allumettes, et chaque maison accolée en ajoute 5. Combien faut-il d’allumettes pour 10 maisons ?
   choix:
   - '60'
@@ -53,7 +53,7 @@
   - '51'
   - '56'
   bonne: 2
-  explication: '6 pour la première maison, puis 9 maisons de plus à 5 allumettes : 6 + 9 × 5 = 51.'
+  explication: '6 pour la première maison, puis 9 maisons de plus à 5 allumettes : 6 + (9 × 5) = 51.'
 - q: Un escalier de 4 marches est fait de 1, 2, 3 puis 4 briques. Combien de briques en tout ?
   choix:
   - '8'
