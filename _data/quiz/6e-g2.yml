@@ -54,14 +54,14 @@
   - en traits épais
   bonne: 0
   explication: Les arêtes cachées sont dessinées en pointillés.
-- q: Un pavé plein mesure 5 cubes de long, 3 de profondeur et 3 de haut. Combien contient-il de cubes ?
+- q: Un pavé plein mesure 6 cubes de long, 3 de profondeur et 3 de haut. Combien contient-il de cubes ?
   choix:
-  - '11'
-  - '15'
-  - '45'
-  - '30'
+  - '12'
+  - '18'
+  - '54'
+  - '36'
   bonne: 2
-  explication: 'Une couche contient 5 × 3 = 15 cubes et il y a 3 couches : 15 × 3 = 45 cubes.'
+  explication: 'Une couche contient 6 × 3 = 18 cubes et il y a 3 couches : 18 × 3 = 54 cubes.'
 - q: Combien de petits cubes faut-il pour un grand cube de 3 cubes sur 3 cubes sur 3 cubes ?
   choix:
   - '9'
