@@ -5,7 +5,7 @@
   - la longueur de l’arête d’un cube
   - le volume d’un cube d’arête 3 cm
   bonne: 1
-  explication: '1 cm³ est le volume d’un cube d’arête 1 cm : 1 cm³ = 1 cm × 1 cm × 1 cm.'
+  explication: 'Par définition, 1 cm³ est le volume d’un cube d’arête 1 cm.'
 - q: Que mesure le volume d’un solide ?
   choix:
   - la longueur de son contour
@@ -70,7 +70,7 @@
   - 12 cm, 10 cm et 10 cm
   bonne: 0
   explication: 4 × 5 × 7 = 140. Les autres donnent 200, 60 et 1 200.
-- q: Un cube de 10 cm de côté est percé de part en part par un trou de section 1 cm × 1 cm. Quel est son volume ?
+- q: Un cube de 10 cm de côté est percé de part en part par un trou à base carrée de 1 cm de côté. Quel est son volume ?
   choix:
   - 1 000 cm³
   - 999 cm³
