@@ -78,7 +78,7 @@
   - −4 − 11 + 3
   bonne: 2
   explication: + (−11) devient − 11 et − (−3) devient + 3.
-- q: Un personnage de l’Antiquité est né en l’an −47 et mort en l’an 24. Combien de temps a-t-il vécu ?
+- q: On repère les années comme les nombres d’une droite graduée, avec une année 0. Un personnage de l’Antiquité est né en l’an −47 et mort en l’an 24. Combien de temps a-t-il vécu ?
   choix:
   - 23 ans
   - 71 ans
@@ -93,4 +93,4 @@
   - −10 °C
   - −8 °C
   bonne: 0
-  explication: '8 fois (−2) : 0 + (−16) = −16 °C.'
+  explication: 'En 8 heures, la température baisse de 8 × 2 = 16 °C : 0 + (−16) = −16 °C.'

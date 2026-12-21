@@ -223,7 +223,7 @@
     "src": "Cahier Sésamath 5e, A2 série 1 ex. 4"
    },
    {
-    "q": "Durée de l’an $-47$ à l’an $24$, en années ?",
+    "q": "On repère les années comme les nombres d’une droite graduée, avec une année $0$. Durée de l’an $-47$ à l’an $24$, en années ?",
     "type": "saisie",
     "rep": [
      "71",
@@ -495,7 +495,7 @@
    },
    {
     "titre": "Une durée",
-    "texte": "Pour calculer une durée, on fait : date d’{{arrivée|arrivee|fin}} moins date de départ. De l’an $-47$ à l’an $24$ : $24 - (-47) = {{71}}$ ans.",
+    "texte": "Pour calculer une durée, on fait : date d’{{arrivée|arrivee|fin}} moins date de départ. De l’an $-47$ à l’an $24$, avec une année $0$ : $24 - (-47) = {{71}}$ ans.",
     "expl": "Soustraire $-47$, c’est ajouter $47$.",
     "src": "Cours A2 §4.1 (Cahier Sésamath 5e, A2 série 6 ex. 10)"
    }
@@ -554,7 +554,7 @@
     "src": "Cahier Sésamath 5e, A2 série 5 ex. 6"
    },
    {
-    "q": "Au QCM, une réponse fausse vaut $-3$, une absence $-1$ et une bonne réponse $+4$. Sofia a $3$ bonnes, $3$ fausses et $2$ absences. Sa note ?",
+    "q": "Au QCM, une réponse fausse vaut $-3$, une absence $-1$ et une bonne réponse $+4$. Un élève a $3$ bonnes, $3$ fausses et $2$ absences. Sa note ?",
     "choix": [
      "$1$",
      "$-1$",
@@ -562,8 +562,8 @@
      "$3$"
     ],
     "bonne": 0,
-    "expl": "$3 \\times 4 + 3 \\times (-3) + 2 \\times (-1) = 12 - 9 - 2 = 1$.",
-    "src": "Cahier Sésamath 5e, A2 série 5 ex. 9, prénom remplacé"
+    "expl": "$4 + 4 + 4 = 12$ ; $(-3) + (-3) + (-3) = -9$ ; $(-1) + (-1) = -2$ ; $12 + (-9) + (-2) = 1$.",
+    "src": "Cahier Sésamath 5e, A2 série 5 ex. 9, prénom retiré"
    },
    {
     "q": "Programme : choisis un nombre, ajoute $-5$ ; si le résultat est inférieur à $-3$, ajoute $12$, sinon ajoute $-9$. Que donne $-3$ ?",
@@ -698,7 +698,7 @@
     "src": "Cahier Sésamath 5e, A2 série 7 ex. 1"
    },
    {
-    "q": "Un général de l’Antiquité avait $22$ ans en l’an $-36$. Il est mort en l’an $13$. Combien de temps a-t-il vécu ?",
+    "q": "On repère les années comme les nombres d’une droite graduée, avec une année $0$. Un général de l’Antiquité avait $22$ ans en l’an $-36$. Il est mort en l’an $13$. Combien de temps a-t-il vécu ?",
     "choix": [
      "$71$ ans",
      "$27$ ans",
@@ -710,7 +710,7 @@
     "src": "Cahier Sésamath 5e, A2 série 6 ex. 10"
    },
    {
-    "q": "Sami cherche un entier relatif supérieur à $-7{,}1$ et inférieur à $-6{,}8$. Lequel ?",
+    "q": "On cherche un entier relatif supérieur à $-7{,}1$ et inférieur à $-6{,}8$. Lequel ?",
     "choix": [
      "$-7$",
      "$-6$",
@@ -719,7 +719,7 @@
     ],
     "bonne": 0,
     "expl": "$-7{,}1 < -7 < -6{,}8$.",
-    "src": "Cahier Sésamath 5e, A2 série 4 ex. 16, prénom remplacé"
+    "src": "Cahier Sésamath 5e, A2 série 4 ex. 16, prénom retiré"
    },
    {
     "q": "M est à la distance $3{,}2$ de l’origine et son abscisse est négative. Quelle est-elle ?",
