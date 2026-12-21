@@ -667,7 +667,7 @@
     "src": "Pi 6e I1, DS blanc 2 ex. 3 c (Cahier Sésamath 6e, I1 série 1 ex. 10, nombres modifiés)"
    },
    {
-    "q": "Programme A : soustraire $1$ au nombre choisi et multiplier par $3$ ; multiplier le nombre choisi par $2$ ; ajouter les deux résultats. Quel résultat pour $2{,}5$ ?",
+    "q": "Programme 1 : soustraire $1$ au nombre choisi et multiplier par $3$ ; multiplier le nombre choisi par $2$ ; ajouter les deux résultats. Quel résultat pour $2{,}5$ ?",
     "choix": [
      "$9{,}5$",
      "$14{,}5$",
@@ -679,7 +679,7 @@
     "src": "Pi 6e I1, DS blanc 2 ex. 1 c (Cahier Sésamath 6e, I1 série 1 ex. 5, nombres modifiés)"
    },
    {
-    "q": "Programme B : multiplier le nombre choisi par $5$, puis ajouter $2$. Quel résultat pour $2{,}5$ ?",
+    "q": "Programme 2 : multiplier le nombre choisi par $5$, puis ajouter $2$. Quel résultat pour $2{,}5$ ?",
     "choix": [
      "$14{,}5$",
      "$9{,}5$",
@@ -703,7 +703,7 @@
     "src": "Pi 6e I1, DS blanc 1 ex. 3 (Cahier Sésamath 6e, I1 série 1 ex. 7, nombres modifiés)"
    },
    {
-    "q": "Lucas a écrit : $6\\times7=42$ ; $42-14=28$ ; $28\\div2=14$ ; $14+5=19$. Quel programme a-t-il appliqué au nombre $6$ ?",
+    "q": "Un élève a écrit : $6\\times7=42$ ; $42-14=28$ ; $28\\div2=14$ ; $14+5=19$. Quel programme a-t-il appliqué au nombre $6$ ?",
     "choix": [
      "multiplier par $7$, soustraire $14$, diviser par $2$, ajouter $5$",
      "multiplier par $6$, soustraire $14$, diviser par $2$, ajouter $5$",
@@ -712,7 +712,7 @@
     ],
     "bonne": 0,
     "expl": "On lit les calculs dans l’ordre : $\\times7$, $-14$, $\\div2$, $+5$.",
-    "src": "Cahier Sésamath 6e, I1 série 1 ex. 6 a, prénom remplacé"
+    "src": "Cahier Sésamath 6e, I1 série 1 ex. 6 a, prénom retiré"
    },
    {
     "q": "On veut le programme : multiplier par $3$, soustraire $1$, multiplier le résultat par $2$. Avec les cartes $-1$, $\\times2$, $\\times3$, quel est le résultat pour $6$ ?",
