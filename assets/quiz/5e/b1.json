@@ -624,7 +624,7 @@
     "src": "Cahier Sésamath 5e, B1 série 2 ex. 4 f"
    },
    {
-    "q": "Sur la frise, la naissance de Jules César ($-100$) est placée…",
+    "q": "Sur la frise, la naissance d’un général ($-100$) est placée…",
     "choix": [
      "juste avant $0$",
      "juste après $0$",
@@ -633,7 +633,7 @@
     ],
     "bonne": 0,
     "expl": "$-100$ est à un intervalle de $100$ ans avant $0$.",
-    "src": "Cahier Sésamath 5e, B1 série 2 ex. 3"
+    "src": "Cahier Sésamath 5e, B1 série 2 ex. 3, nom de personne réelle retiré"
    },
    {
     "q": "$\\mathrm{A}(-4)$ et $\\mathrm{C}(2)$ sur une droite graduée. Le milieu de [AC] a pour abscisse…",
@@ -710,7 +710,7 @@
    {
     "q": "$\\mathrm{A}(-2\\,;\\,-1)$ et $\\mathrm{B}(2\\,;\\,1)$. Que peut-on dire de A et B ?",
     "choix": [
-     "Ils sont symétriques par rapport à O",
+     "O est le milieu du segment [AB]",
      "Ils sont symétriques par rapport à l’axe des abscisses",
      "Ils ont la même abscisse",
      "Ils sont sur l’axe des ordonnées"
