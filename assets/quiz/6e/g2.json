@@ -107,14 +107,14 @@
     "src": "Pi 6e G2, cours 2.3 ; Cahier Sésamath 6e, G2 série 2 ex. 3"
    },
    {
-    "q": "Un pavé plein est formé de cubes : $5$ en longueur, $3$ en profondeur et $3$ en hauteur. Combien de cubes ?",
+    "q": "Un pavé plein est formé de cubes : $6$ en longueur, $3$ en profondeur et $3$ en hauteur. Combien de cubes ?",
     "type": "saisie",
     "rep": [
-     "45"
+     "54"
     ],
     "mode": "num",
-    "expl": "Une couche contient $5\\times3=15$ cubes et il y a $3$ couches : $15\\times3=45$ cubes.",
-    "src": "Cahier Sésamath 6e, G2 série 2 ex. 11 a (exemple du cours)"
+    "expl": "Une couche contient $6\\times3=18$ cubes et il y a $3$ couches : $18\\times3=54$ cubes.",
+    "src": "Cahier Sésamath 6e, G2 série 2 ex. 11 a (exemple du cours, nombres modifiés)"
    },
    {
     "q": "Un pavé plein est formé de cubes : $4$ en longueur, $2$ en profondeur et $2$ en hauteur. Combien de cubes ?",
