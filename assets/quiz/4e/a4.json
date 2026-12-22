@@ -618,7 +618,7 @@
     "choix": [
      "$(10^4)^2$",
      "$10^4 \\times 10^2$",
-     "$\\dfrac{10^4}{10^4}$",
+     "$2 \\times 10^4$",
      "$10^4 + 10^4$"
     ],
     "bonne": 0,
@@ -662,7 +662,7 @@
     "src": "Cahier Sésamath 4e (2021), A4 série 1 ex. 17 (cours, partie 3.2)"
    },
    {
-    "q": "Sur un disque de $2$ To ($2 \\times 10^{12}$ octets), combien de vidéos de $5$ Go ($5 \\times 10^9$ octets) peut-on stocker ?",
+    "q": "Sur un disque d’une capacité de $2 \\times 10^{12}$ octets, combien de vidéos de $5$ Go ($5 \\times 10^9$ octets) peut-on stocker ?",
     "choix": [
      "$400$",
      "$4\\,000$",
@@ -670,11 +670,11 @@
      "$10\\,000$"
     ],
     "bonne": 0,
-    "expl": "$2 \\times 10^{12} \\div (5 \\times 10^9) = 2\\,000 \\div 5 = 400$.",
+    "expl": "$2 \\times 10^{12} = 2\\,000 \\times 10^9$ octets, soit $2\\,000$ Go ; $2\\,000 \\div 5 = 400$.",
     "src": "Cahier Sésamath 3e (2021), A4 série 3 ex. 1 (nombres modifiés)"
    },
    {
-    "q": "Quelle est l’écriture décimale du nombre binaire $\\mathtt{1}\\mathtt{1}\\mathtt{0}\\mathtt{1}$ ?",
+    "q": "En binaire, on lit les chiffres de droite à gauche avec les puissances de 2 : $\\mathtt{1}\\mathtt{1}\\mathtt{0}\\mathtt{1}$ désigne $1 \\times 2^0 + 0 \\times 2^1 + 1 \\times 2^2 + 1 \\times 2^3$. Quelle est son écriture décimale ?",
     "choix": [
      "$13$",
      "$1\\,101$",
@@ -718,7 +718,7 @@
      "$8$"
     ],
     "bonne": 0,
-    "expl": "$4^6 = 2^{12}$ et $(2^3)^4 = 2^{12}$.",
+    "expl": "$4 = 2 \\times 2$, donc $4^6 = 2^{12}$ ; et $2^3 \\times 2^3 \\times 2^3 \\times 2^3 = 2^{3+3+3+3} = 2^{12}$.",
     "src": "Cahier Sésamath 3e (2021), A4 série 3 ex. 2 (nombres modifiés)"
    }
   ]
