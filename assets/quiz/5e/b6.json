@@ -192,7 +192,7 @@
     ],
     "mode": "num",
     "aff": "$314{,}16$ cm²",
-    "expl": "$\\pi \\times 10 \\times 10 = 100\\pi \\approx 314{,}16$.",
+    "expl": "$\\pi \\times 10 \\times 10 = 100 \\times \\pi \\approx 314{,}16$.",
     "src": "Cahier Sésamath 5e, B6 série 4 ex. 1 d"
    },
    {
@@ -208,7 +208,7 @@
     ],
     "mode": "num",
     "aff": "$50{,}3$ cm²",
-    "expl": "$16\\pi \\approx 50{,}3$.",
+    "expl": "$\\pi \\times 4 \\times 4 = 16 \\times \\pi \\approx 50{,}3$.",
     "src": "Cahier Sésamath 5e, B6 série 4 ex. 3 a"
    },
    {
@@ -224,7 +224,7 @@
     ],
     "mode": "num",
     "aff": "$28{,}3$ cm²",
-    "expl": "Rayon $3$ : $9\\pi \\approx 28{,}3$.",
+    "expl": "Rayon $3$ : $\\pi \\times 3 \\times 3 = 9 \\times \\pi \\approx 28{,}3$.",
     "src": "Cahier Sésamath 5e, B6 série 4 ex. 2"
    },
    {
@@ -240,7 +240,7 @@
     ],
     "mode": "num",
     "aff": "$75{,}4$ cm³",
-    "expl": "$\\pi \\times 2 \\times 2 \\times 6 = 24\\pi \\approx 75{,}4$.",
+    "expl": "$\\pi \\times 2 \\times 2 \\times 6 = 24 \\times \\pi \\approx 75{,}4$.",
     "src": "Cahier Sésamath 5e, B6 série 4 ex. 6 a"
    },
    {
@@ -256,7 +256,7 @@
     ],
     "mode": "num",
     "aff": "$113{,}1$ cm³",
-    "expl": "Rayon $3$ : $\\pi \\times 3 \\times 3 \\times 4 = 36\\pi \\approx 113{,}1$.",
+    "expl": "Rayon $3$ : $\\pi \\times 3 \\times 3 \\times 4 = 36 \\times \\pi \\approx 113{,}1$.",
     "src": "Cahier Sésamath 5e, B6 série 4 ex. 6 b"
    },
    {
@@ -343,7 +343,7 @@
      "des rectangles",
      "des triangles",
      "des disques",
-     "des trapèzes"
+     "des losanges"
     ],
     "bonne": 0,
     "expl": "Les bases sont des polygones, les faces latérales des rectangles.",
@@ -470,7 +470,7 @@
     "src": "Cahier Sésamath 5e, B6 série 1 ex. 6"
    },
    {
-    "q": "Une table en bois a un volume de $54{,}528$ dm³ et le chêne pèse $0{,}7$ kg par dm³. La table pèse environ :",
+    "q": "Une table en bois a un volume de $54{,}528$ dm³ et un dm³ de chêne pèse $0{,}7$ kg. La table pèse environ :",
     "choix": [
      "$38{,}2$ kg",
      "$54{,}5$ kg",
@@ -645,25 +645,25 @@
    {
     "q": "Cylindre de rayon $50$ cm et de hauteur $6$ dm : volume exact en dm³ :",
     "choix": [
-     "$150\\pi$",
-     "$1\\,500\\pi$",
-     "$300\\pi$",
-     "$15\\pi$"
+     "$150 \\times \\pi$",
+     "$1\\,500 \\times \\pi$",
+     "$300 \\times \\pi$",
+     "$15 \\times \\pi$"
     ],
     "bonne": 0,
-    "expl": "En dm : $\\pi \\times 5 \\times 5 \\times 6 = 150\\pi$.",
+    "expl": "En dm : $\\pi \\times 5 \\times 5 \\times 6 = 150 \\times \\pi$.",
     "src": "Cahier Sésamath 5e, B6 série 4 ex. 6 c"
    },
    {
     "q": "Cylindre de diamètre $9$ mm et de hauteur $0{,}4$ cm : volume exact en mm³ :",
     "choix": [
-     "$81\\pi$",
-     "$324\\pi$",
-     "$32{,}4\\pi$",
-     "$8{,}1\\pi$"
+     "$81 \\times \\pi$",
+     "$324 \\times \\pi$",
+     "$32{,}4 \\times \\pi$",
+     "$8{,}1 \\times \\pi$"
     ],
     "bonne": 0,
-    "expl": "Rayon $4{,}5$ mm, hauteur $4$ mm : $\\pi \\times 4{,}5 \\times 4{,}5 \\times 4 = 81\\pi$.",
+    "expl": "Rayon $4{,}5$ mm, hauteur $4$ mm : $\\pi \\times 4{,}5 \\times 4{,}5 \\times 4 = 81 \\times \\pi$.",
     "src": "Cahier Sésamath 5e, B6 série 4 ex. 6 d"
    },
    {
@@ -729,13 +729,13 @@
    {
     "q": "Deux cylindres empilés : rayon $1{,}5$ cm et hauteur $1$ cm, rayon $2$ cm et hauteur $2$ cm. Volume exact :",
     "choix": [
-     "$10{,}25\\pi$ cm³",
-     "$5{,}5\\pi$ cm³",
-     "$12{,}25\\pi$ cm³",
-     "$7\\pi$ cm³"
+     "$10{,}25 \\times \\pi$ cm³",
+     "$5{,}5 \\times \\pi$ cm³",
+     "$12{,}25 \\times \\pi$ cm³",
+     "$7 \\times \\pi$ cm³"
     ],
     "bonne": 0,
-    "expl": "$2{,}25\\pi + 8\\pi = 10{,}25\\pi$.",
+    "expl": "$2{,}25 \\times \\pi + 8 \\times \\pi = 10{,}25 \\times \\pi$.",
     "src": "Cahier Sésamath 5e, B6 série 4 ex. 9 b"
    },
    {
@@ -775,15 +775,15 @@
     "src": "Cahier Sésamath 5e, B6 série 1 ex. 2"
    },
    {
-    "q": "Pavé droit de $7$ cm sur $1{,}6$ cm sur $3{,}2$ cm, troué par un cylindre de diamètre $1{,}6$ cm traversant la hauteur. Volume exact en mm³ :",
+    "q": "Pavé droit de $7$ cm sur $1{,}6$ cm sur $3{,}2$ cm, troué par un cylindre de diamètre $1$ cm traversant la hauteur. Volume exact en mm³ :",
     "choix": [
-     "$35\\,840 - 2\\,048\\pi$",
-     "$35\\,840 - 8\\,192\\pi$",
-     "$35\\,840 + 2\\,048\\pi$",
-     "$35\\,840 - 512\\pi$"
+     "$35\\,840 - 800 \\times \\pi$",
+     "$35\\,840 - 3\\,200 \\times \\pi$",
+     "$35\\,840 + 800 \\times \\pi$",
+     "$35\\,840 - 80 \\times \\pi$"
     ],
     "bonne": 0,
-    "expl": "$70 \\times 16 \\times 32 - \\pi \\times 8 \\times 8 \\times 32$.",
+    "expl": "En mm : rayon du trou $5$ mm ; $70 \\times 16 \\times 32 - \\pi \\times 5 \\times 5 \\times 32 = 35\\,840 - 800 \\times \\pi$.",
     "src": "Cahier Sésamath 5e, B6 série 4 ex. 9 c"
    },
    {

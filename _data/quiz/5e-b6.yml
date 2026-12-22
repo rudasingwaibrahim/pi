@@ -69,7 +69,7 @@
   - 50,3 cm²
   - 16 cm²
   bonne: 2
-  explication: π × 4 × 4 = 16π ≈ 50,3 cm² (25,1 cm est le périmètre).
+  explication: π × 4 × 4 = 16 × π ≈ 50,3 cm² (25,1 cm est le périmètre).
 - q: 'Le volume d’un cylindre de rayon 2 cm et de hauteur 6 cm vaut environ :'
   choix:
   - 75,4 cm³
@@ -77,7 +77,7 @@
   - 24 cm³
   - 226,2 cm³
   bonne: 0
-  explication: π × 2 × 2 × 6 = 24π ≈ 75,4 cm³.
+  explication: π × 2 × 2 × 6 = 24 × π ≈ 75,4 cm³.
 - q: 'Le volume d’un prisme droit se calcule par :'
   choix:
   - périmètre de la base × hauteur
