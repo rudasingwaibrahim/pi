@@ -735,15 +735,15 @@
     "src": "Cahier Sésamath 5e, E1 série 3 ex. 1 b"
    },
    {
-    "q": "Pour tracer trois carrés accolés de côté $50$ avec la boucle du carré, on répète $3$ fois :",
+    "q": "Trois carrés accolés de côté $50$ : après la boucle du carré, le lutin est revenu à son point de départ, regard vers la droite. Que doit-il faire avant la boucle du carré suivant ?",
     "choix": [
-     "la boucle du carré, puis avancer de $50$",
-     "la boucle du carré, puis avancer de $100$",
-     "avancer de $150$",
-     "la boucle du carré, puis tourner de $90$"
+     "avancer de $50$ pas",
+     "avancer de $100$ pas",
+     "avancer de $150$ pas",
+     "tourner de $90$ degrés"
     ],
     "bonne": 0,
-    "expl": "Après chaque carré, le lutin avance de $50$ pour commencer le suivant.",
+    "expl": "Le carré suivant commence $50$ pas plus à droite (un côté) : on écrit « boucle du carré ; avancer de $50$ pas » deux fois, puis une dernière boucle du carré.",
     "src": "Cahier Sésamath 5e, E1 série 3 ex. 1 b"
    },
    {

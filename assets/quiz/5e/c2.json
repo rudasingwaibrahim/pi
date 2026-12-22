@@ -145,7 +145,7 @@
     "src": "Cahier Sésamath 5e, C2 série 1 ex. 5"
    },
    {
-    "q": "Karim obtient $13$ fois Pile en $20$ lancers. Quelle est la fréquence de Pile ? (écriture décimale)",
+    "q": "Un élève obtient $13$ fois Pile en $20$ lancers. Quelle est la fréquence de Pile ? (écriture décimale)",
     "type": "saisie",
     "rep": [
      "0,65",
@@ -154,7 +154,7 @@
     ],
     "mode": "num",
     "expl": "$\\dfrac{13}{20}=0{,}65$.",
-    "src": "Pi 5e C2, cours 3.1 ; Cahier Sésamath 5e, C2 série 3 ex. 1 a, prénom remplacé"
+    "src": "Pi 5e C2, cours 3.1 ; Cahier Sésamath 5e, C2 série 3 ex. 1 a, prénom retiré"
    },
    {
     "q": "Sur $20$ lancers, on obtient $11$ fois Pile. Quelle est la fréquence de Pile ? (écriture décimale)",
@@ -229,15 +229,15 @@
     "src": "Pi 5e C2, cours 1.1"
    },
    {
-    "q": "« La fête nationale aura lieu le 14 juillet » relève-t-il du hasard ?",
+    "q": "« Le lendemain du 31 décembre sera un 1er janvier » relève-t-il du hasard ?",
     "type": "choix",
     "choix": [
      "Oui",
      "Non"
     ],
     "bonne": 1,
-    "expl": "La date est fixée à l’avance : il n’y a pas de hasard, c’est certain.",
-    "src": "Cahier Sésamath 5e, C2 série 1 ex. 4 B"
+    "expl": "Le calendrier est fixé à l’avance : il n’y a pas de hasard, c’est certain.",
+    "src": "Cahier Sésamath 5e, C2 série 1 ex. 4 B, événement remplacé"
    },
    {
     "q": "Avec un dé à six faces, « obtenir $7$ » est un événement…",
@@ -351,16 +351,16 @@
     "src": "Cahier Sésamath 5e, C2 série 1 ex. 9, nombres modifiés"
    },
    {
-    "q": "Luna : $10$ billes rouges et $15$ noires. Leilani : $15$ rouges et $35$ noires. Isabel : $100$ rouges et $60$ noires. Qui a la plus grande probabilité de tirer une rouge ?",
+    "q": "Sac 1 : $10$ billes rouges et $15$ noires. Sac 2 : $15$ rouges et $35$ noires. Sac 3 : $100$ rouges et $60$ noires. Avec quel sac la probabilité de tirer une rouge est-elle la plus grande ?",
     "choix": [
-     "Isabel",
-     "Luna",
-     "Leilani",
-     "Elles ont toutes la même chance"
+     "le sac 3",
+     "le sac 1",
+     "le sac 2",
+     "les trois sacs donnent la même chance"
     ],
     "bonne": 0,
-    "expl": "Luna : $\\dfrac{10}{25}=0{,}4$ ; Leilani : $\\dfrac{15}{50}=0{,}3$ ; Isabel : $\\dfrac{100}{160}=0{,}625$.",
-    "src": "Cahier Sésamath 5e, C2 série 2 ex. 6, prénoms remplacés"
+    "expl": "Sac 1 : $\\dfrac{10}{25}=0{,}4$ ; sac 2 : $\\dfrac{15}{50}=0{,}3$ ; sac 3 : $\\dfrac{100}{160}=0{,}625$.",
+    "src": "Cahier Sésamath 5e, C2 série 2 ex. 6, prénoms retirés"
    },
    {
     "q": "La fréquence d’un résultat, c’est :",
@@ -375,7 +375,7 @@
     "src": "Pi 5e C2, cours 3.1"
    },
    {
-    "q": "Karim obtient $13$ Pile et $7$ Face. Quelle est la fréquence de Face ?",
+    "q": "Un élève obtient $13$ Pile et $7$ Face. Quelle est la fréquence de Face ?",
     "choix": [
      "$0{,}35$",
      "$0{,}7$",
@@ -384,7 +384,7 @@
     ],
     "bonne": 0,
     "expl": "$\\dfrac{7}{20}=0{,}35$.",
-    "src": "Cahier Sésamath 5e, C2 série 3 ex. 1 a, prénom remplacé"
+    "src": "Cahier Sésamath 5e, C2 série 3 ex. 1 a, prénom retiré"
    },
    {
     "q": "Une pièce équilibrée vient de tomber $5$ fois de suite sur Pile. Quelle est la probabilité d’obtenir Pile au lancer suivant ?",
@@ -560,28 +560,28 @@
     "src": "Cahier Sésamath 5e, C2 série 2 ex. 1"
    },
    {
-    "q": "Sami : $7$ billes rouges et $3$ noires. Emma : $9$ rouges et $21$ noires. Hiro : $32$ rouges et $8$ noires. Qui a la plus grande probabilité de tirer une rouge ?",
+    "q": "Sac 1 : $7$ billes rouges et $3$ noires. Sac 2 : $9$ rouges et $21$ noires. Sac 3 : $27$ rouges et $13$ noires. Avec quel sac la probabilité de tirer une rouge est-elle la plus grande ?",
     "choix": [
-     "Hiro",
-     "Sami",
-     "Emma",
-     "Sami et Hiro, à égalité"
+     "le sac 1",
+     "le sac 3",
+     "le sac 2",
+     "les sacs 1 et 3, à égalité"
     ],
     "bonne": 0,
-    "expl": "Sami : $0{,}7$ ; Emma : $\\dfrac{9}{30}=0{,}3$ ; Hiro : $\\dfrac{32}{40}=0{,}8$.",
-    "src": "Cahier Sésamath 5e, C2 série 2 ex. 6, nombres modifiés, prénoms remplacés"
+    "expl": "Sac 1 : $\\dfrac{7}{10}=0{,}7$ ; sac 2 : $\\dfrac{9}{30}=0{,}3$ ; sac 3 : $\\dfrac{27}{40}=0{,}675$. C’est la proportion de billes rouges qui compte, pas leur nombre.",
+    "src": "Cahier Sésamath 5e, C2 série 2 ex. 6, nombres modifiés, prénoms retirés"
    },
    {
-    "q": "Arjun : $8$ billes rouges et $12$ noires. Leo : $15$ rouges et $10$ noires. Sofia : $45$ rouges et $45$ noires. Qui a la plus grande probabilité de tirer une rouge ?",
+    "q": "Sac 1 : $8$ billes rouges et $12$ noires. Sac 2 : $15$ rouges et $10$ noires. Sac 3 : $45$ rouges et $45$ noires. Avec quel sac la probabilité de tirer une rouge est-elle la plus grande ?",
     "choix": [
-     "Leo",
-     "Sofia",
-     "Arjun",
-     "Ils ont la même chance"
+     "le sac 2",
+     "le sac 3",
+     "le sac 1",
+     "les trois sacs donnent la même chance"
     ],
     "bonne": 0,
-    "expl": "Arjun : $0{,}4$ ; Leo : $0{,}6$ ; Sofia : $0{,}5$. Sofia a le plus de rouges, mais pas la meilleure proportion.",
-    "src": "Pi 5e C2, DS blanc 2 ex. 3, prénoms remplacés"
+    "expl": "Sac 1 : $0{,}4$ ; sac 2 : $0{,}6$ ; sac 3 : $0{,}5$. Le sac 3 a le plus de rouges, mais pas la meilleure proportion.",
+    "src": "Pi 5e C2, DS blanc 2 ex. 3, prénoms retirés"
    },
    {
     "q": "On lance un dé à six faces. Quelle est la probabilité d’obtenir un multiple de $2$ et de $3$ ?",
@@ -704,7 +704,7 @@
     "src": "Pi 5e C2, DS blanc 2 ex. 2"
    },
    {
-    "q": "Nia obtient $62$ Pile en $125$ lancers. Combien de Face, et quelle fréquence de Face (au centième) ?",
+    "q": "Un élève obtient $62$ Pile en $125$ lancers. Combien de Face, et quelle fréquence de Face (au centième) ?",
     "choix": [
      "$63$ ; $0{,}50$",
      "$62$ ; $0{,}50$",
@@ -713,10 +713,10 @@
     ],
     "bonne": 0,
     "expl": "$125-62=63$ et $\\dfrac{63}{125}=0{,}504\\approx0{,}50$.",
-    "src": "Pi 5e C2, DS blanc 2 ex. 1 c, prénom remplacé"
+    "src": "Pi 5e C2, DS blanc 2 ex. 1 c, prénom retiré"
    },
    {
-    "q": "Kalani obtient $23$ Pile en $40$ lancers. Quelle est la fréquence de Face ?",
+    "q": "Un élève obtient $23$ Pile en $40$ lancers. Quelle est la fréquence de Face ?",
     "choix": [
      "$0{,}425$",
      "$0{,}575$",
@@ -725,7 +725,7 @@
     ],
     "bonne": 0,
     "expl": "$40-23=17$ Face : $\\dfrac{17}{40}=0{,}425$.",
-    "src": "Cahier Sésamath 5e, C2 série 3 ex. 1, nombres modifiés, prénom remplacé"
+    "src": "Cahier Sésamath 5e, C2 série 3 ex. 1, nombres modifiés, prénom retiré"
    },
    {
     "q": "Une roue a $12$ secteurs égaux : $5$ bleus, $4$ verts, $2$ jaunes et $1$ rouge. Quelle est la probabilité d’obtenir vert ?",

@@ -46,15 +46,15 @@
   - 3, 6 et 9
   bonne: 0
   explication: Sur un dé, les multiples de 3 sont 3 et 6 (9 n’est pas sur le dé).
-- q: Luna a 10 billes rouges et 15 noires, Isabel a 100 rouges et 60 noires. Qui a la plus grande probabilité de tirer une rouge ?
+- q: Le sac 1 contient 10 billes rouges et 15 noires, le sac 2 contient 100 rouges et 60 noires. Avec quel sac la probabilité de tirer une rouge est-elle la plus grande ?
   choix:
-  - Luna
-  - Elles ont la même chance
-  - Isabel
+  - le sac 1
+  - les deux sacs donnent la même chance
+  - le sac 2
   - On ne peut pas savoir
   bonne: 2
-  explication: 'Luna : 10/25 = 0,4. Isabel : 100/160 = 0,625. C’est la proportion qui compte.'
-- q: Karim obtient 13 « Pile » en 20 lancers. Quelle est la fréquence de « Pile » ?
+  explication: 'Sac 1 : 10/25 = 0,4. Sac 2 : 100/160 = 0,625. C’est la proportion qui compte.'
+- q: Un élève obtient 13 « Pile » en 20 lancers. Quelle est la fréquence de « Pile » ?
   choix:
   - 0,13
   - 0,65
@@ -62,7 +62,7 @@
   - '13'
   bonne: 1
   explication: Fréquence = effectif ÷ nombre total = 13 ÷ 20 = 0,65.
-- q: Karim obtient 13 « Pile » et 7 « Face » en 20 lancers. Quelle est la fréquence de « Face » ?
+- q: Un élève obtient 13 « Pile » et 7 « Face » en 20 lancers. Quelle est la fréquence de « Face » ?
   choix:
   - 0,35
   - 0,7

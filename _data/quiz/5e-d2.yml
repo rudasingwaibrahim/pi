@@ -62,7 +62,7 @@
   - un segment horizontal
   bonne: 3
   explication: Pendant le séjour, la distance au domicile ne change pas.
-- q: 'Nia parcourt 10 km en 30 min. Sa vitesse moyenne est :'
+- q: 'Une élève parcourt 10 km en 30 min. Sa vitesse moyenne est :'
   choix:
   - 20 km/h
   - 10 km/h
@@ -86,11 +86,11 @@
   - Seulement pour les petits carrés
   bonne: 2
   explication: 'Côté 2 : aire 4 ; côté 3 : aire 9 ; 4 ÷ 2 ≠ 9 ÷ 3.'
-- q: 'Le volume d’un cylindre de rayon 3 cm et de hauteur h vaut 9π × h. Pour h = 5 cm, il vaut :'
+- q: 'Le volume d’un cylindre de rayon 3 cm et de hauteur h vaut 9 × π × h. Pour h = 5 cm, il vaut :'
   choix:
-  - 45π cm³
-  - 15π cm³
-  - 14π cm³
+  - 45 × π cm³
+  - 15 × π cm³
+  - 14 × π cm³
   - 45 cm³
   bonne: 0
-  explication: 9 × 5 = 45, donc 45π cm³ (environ 141,37 cm³).
+  explication: 9 × 5 = 45, donc 45 × π cm³ (environ 141,37 cm³).

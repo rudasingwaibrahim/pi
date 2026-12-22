@@ -167,13 +167,13 @@
     "src": "Cahier Sésamath 5e, D2 série 2 ex. 4 a"
    },
    {
-    "q": "Un cylindre de rayon $3$ cm a pour volume $9\\pi\\times h$. Pour $h=5$ cm, le volume exact vaut $\\ldots\\pi$ cm³. Quel est ce nombre ?",
+    "q": "Un cylindre de rayon $3$ cm a pour volume $9\\times\\pi\\times h$. Pour $h=5$ cm, le volume exact vaut $\\ldots\\times\\pi$ cm³. Quel est ce nombre ?",
     "type": "saisie",
     "rep": [
      "45"
     ],
     "mode": "num",
-    "expl": "$9\\times5=45$ : $45\\pi$ cm³.",
+    "expl": "$9\\times5=45$ : $45\\times\\pi$ cm³.",
     "src": "Cahier Sésamath 5e, D2 série 2 ex. 3 b"
    },
    {
@@ -215,7 +215,7 @@
     "src": "Cahier Sésamath 5e, D2 série 1 ex. 2 a"
    },
    {
-    "q": "Nia parcourt $10$ km en $30$ min à vélo. Sa vitesse moyenne, en km/h ?",
+    "q": "Une élève parcourt $10$ km en $30$ min à vélo. Sa vitesse moyenne, en km/h ?",
     "type": "saisie",
     "rep": [
      "20",
@@ -224,7 +224,7 @@
     ],
     "mode": "num",
     "expl": "$20$ km en $60$ min : $20$ km/h.",
-    "src": "Cahier Sésamath 5e, D2 série 1 ex. 7 c, prénom remplacé"
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 7 c, prénom retiré"
    },
    {
     "q": "Sur la droite qui passe par l’origine et par le point $(2\\,;1)$, quelle est l’ordonnée du point d’abscisse $7$ ?",
@@ -384,7 +384,7 @@
     "src": "Pi 5e D2, cours 3.1 ; Cahier Sésamath 5e, D2 À retenir p. 161"
    },
    {
-    "q": "Nia va chez son amie, y reste, puis rentre. Sur le graphique de la distance au domicile en fonction du temps, le séjour chez l’amie correspond à :",
+    "q": "Une élève va chez une amie, y reste, puis rentre. Sur le graphique de la distance au domicile en fonction du temps, le séjour chez l’amie correspond à :",
     "choix": [
      "un segment horizontal",
      "un segment qui monte",
@@ -393,7 +393,7 @@
     ],
     "bonne": 0,
     "expl": "Pendant le séjour, la distance au domicile ne change pas.",
-    "src": "Cahier Sésamath 5e, D2 série 1 ex. 7, prénom remplacé"
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 7, prénom retiré"
    },
    {
     "q": "Le camion roule de $10$ h à $11$ h, s’arrête jusqu’à $12$ h $15$, puis repart. Combien de temps dure l’arrêt ?",
@@ -446,13 +446,13 @@
    {
     "q": "Le volume d’un cylindre de rayon $3$ cm et de hauteur $h$ est :",
     "choix": [
-     "$9\\pi\\times h$",
-     "$3\\pi\\times h$",
-     "$6\\pi\\times h$",
+     "$9\\times\\pi\\times h$",
+     "$3\\times\\pi\\times h$",
+     "$6\\times\\pi\\times h$",
      "$9\\times h$"
     ],
     "bonne": 0,
-    "expl": "$\\pi\\times3\\times3\\times h=9\\pi\\times h$.",
+    "expl": "$\\pi\\times3\\times3\\times h=9\\times\\pi\\times h$.",
     "src": "Cahier Sésamath 5e, D2 série 2 ex. 3 a"
    },
    {
@@ -484,7 +484,7 @@
     "choix": [
      "Non",
      "Oui, coefficient $3$",
-     "Oui, coefficient $-3$",
+     "Oui, coefficient $2$",
      "Oui, coefficient $1$"
     ],
     "bonne": 0,
@@ -673,7 +673,7 @@
      "$12{,}57$ cm³"
     ],
     "bonne": 0,
-    "expl": "$\\pi\\times2\\times2\\times7=28\\pi\\approx87{,}96$.",
+    "expl": "$\\pi\\times2\\times2\\times7=28\\times\\pi\\approx87{,}96$.",
     "src": "Cahier Sésamath 5e, D2 série 2 ex. 3, nombres modifiés"
    },
    {
@@ -701,7 +701,7 @@
     "src": "Cahier Sésamath 5e, D2 série 2 ex. 5, nombres et contexte modifiés"
    },
    {
-    "q": "Santiago va à $1$ km de chez lui en $10$ min. Sa vitesse à l’aller est :",
+    "q": "Un élève va à $1$ km de chez lui en $10$ min. Sa vitesse à l’aller est :",
     "choix": [
      "$6$ km/h",
      "$10$ km/h",
@@ -710,7 +710,7 @@
     ],
     "bonne": 0,
     "expl": "$1$ km en $10$ min, donc $6$ km en $60$ min.",
-    "src": "Pi 5e D2, DS blanc 1 ex. 1, prénom remplacé"
+    "src": "Pi 5e D2, DS blanc 1 ex. 1, prénom retiré"
    },
    {
     "q": "Une randonneuse parcourt $10$ km en $2$ h $30$ min (pause comprise). Sa vitesse moyenne est :",
@@ -737,7 +737,7 @@
     "src": "Pi 5e D2, DS blanc 1 ex. 3"
    },
    {
-    "q": "Graphique de la distance au domicile : Nia arrive chez son amie au bout de $30$ min et repart à $75$ min. Combien de temps reste-t-elle ?",
+    "q": "Graphique de la distance au domicile : une élève arrive chez une amie au bout de $30$ min et repart à $75$ min. Combien de temps reste-t-elle ?",
     "choix": [
      "$45$ min",
      "$75$ min",
@@ -746,7 +746,7 @@
     ],
     "bonne": 0,
     "expl": "$75-30=45$ min.",
-    "src": "Cahier Sésamath 5e, D2 série 1 ex. 7 b, prénom remplacé"
+    "src": "Cahier Sésamath 5e, D2 série 1 ex. 7 b, prénom retiré"
    },
    {
     "q": "Lequel de ces graphiques représente une situation de proportionnalité ?",

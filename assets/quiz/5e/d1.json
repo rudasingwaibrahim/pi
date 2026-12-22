@@ -41,7 +41,7 @@
     "src": "Cahier Sésamath 5e, D1 série 1 ex. 5 b"
    },
    {
-    "q": "Luna parcourt $3$ km en $10$ min. À la même vitesse, combien de minutes lui faut-il pour $4{,}5$ km ?",
+    "q": "Une élève parcourt $3$ km en $10$ min. À la même vitesse, combien de minutes lui faut-il pour $4{,}5$ km ?",
     "type": "saisie",
     "rep": [
      "15",
@@ -52,7 +52,7 @@
     ],
     "mode": "num",
     "expl": "$4{,}5=3\\times1{,}5$, donc $10\\times1{,}5=15$ min.",
-    "src": "Cahier Sésamath 5e, D1 série 1 ex. 6, prénom remplacé"
+    "src": "Cahier Sésamath 5e, D1 série 1 ex. 6, prénom retiré"
    },
    {
     "q": "Pour $20$ repas, on utilise $4$ kg de viande (proportionnalité). Combien de kg pour $150$ repas ?",
@@ -423,7 +423,7 @@
     "src": "Pi 5e D1, cours 1.1"
    },
    {
-    "q": "Santiago marque $2$ buts en $45$ minutes. Combien en $90$ minutes ?",
+    "q": "Un joueur marque $2$ buts en $45$ minutes. Combien en $90$ minutes ?",
     "choix": [
      "On ne peut pas savoir",
      "$4$",
@@ -432,7 +432,7 @@
     ],
     "bonne": 0,
     "expl": "Le nombre de buts n’est pas proportionnel au temps de jeu.",
-    "src": "Cahier Sésamath 5e, D1 série 1 ex. 7, prénom remplacé"
+    "src": "Cahier Sésamath 5e, D1 série 1 ex. 7, prénom retiré"
    },
    {
     "q": "Prendre $20\\,\\%$ d’une quantité, c’est la multiplier par :",
@@ -459,16 +459,16 @@
     "src": "Pi 5e D1, cours 3.1"
    },
    {
-    "q": "Noah réussit $102$ tirs sur $120$, Sami $64$ sur $80$. Qui a le meilleur pourcentage de réussite ?",
+    "q": "Un premier joueur réussit $102$ tirs sur $120$, un second $64$ sur $80$. Qui a le meilleur pourcentage de réussite ?",
     "choix": [
-     "Noah ($85\\,\\%$)",
-     "Sami ($80\\,\\%$)",
-     "Noah, car il a réussi plus de tirs",
+     "Le premier ($85\\,\\%$)",
+     "Le second ($80\\,\\%$)",
+     "Le premier, car il a réussi plus de tirs",
      "Ils sont à égalité"
     ],
     "bonne": 0,
     "expl": "$\\dfrac{102}{120}=0{,}85$ et $\\dfrac{64}{80}=0{,}8$.",
-    "src": "Cahier Sésamath 5e, D1 série 2 ex. 11, prénoms remplacés"
+    "src": "Cahier Sésamath 5e, D1 série 2 ex. 11, prénoms retirés"
    },
    {
     "q": "Une échelle de $\\dfrac{1}{25\\,000}$ signifie que $1$ cm sur la carte représente :",
@@ -662,7 +662,7 @@
     "src": "Cahier Sésamath 5e, D1 série 2 ex. 9"
    },
    {
-    "q": "Mei va $3$ fois au cinéma. Tarif C : $10$ € d’abonnement et $5{,}80$ € la place. Combien paie-t-elle ?",
+    "q": "Une spectatrice va $3$ fois au cinéma. Tarif C : $10$ € d’abonnement et $5{,}80$ € la place. Combien paie-t-elle ?",
     "choix": [
      "$27{,}40$ €",
      "$17{,}40$ €",
@@ -671,7 +671,7 @@
     ],
     "bonne": 0,
     "expl": "$10+3\\times5{,}80=10+17{,}40=27{,}40$ €.",
-    "src": "Cahier Sésamath 5e, D1 série 1 ex. 3 a, prénom remplacé"
+    "src": "Cahier Sésamath 5e, D1 série 1 ex. 3 a, prénom retiré"
    },
    {
     "q": "Lequel de ces tarifs est proportionnel au nombre de séances ?",
@@ -698,7 +698,7 @@
     "src": "Cahier Sésamath 5e, D1 série 3 ex. 3"
    },
    {
-    "q": "Kofi : $2$ h → $50$ km ; $3$ h → $75$ km ; $5$ h → $110$ km. La distance est-elle proportionnelle à la durée ?",
+    "q": "Un cycliste : $2$ h → $50$ km ; $3$ h → $75$ km ; $5$ h → $110$ km. La distance est-elle proportionnelle à la durée ?",
     "choix": [
      "Non",
      "Oui, le coefficient est $25$",
@@ -707,7 +707,7 @@
     ],
     "bonne": 0,
     "expl": "$110\\div5=22$, différent de $25$.",
-    "src": "Cahier Sésamath 5e, D1 série 3 ex. 4, prénom remplacé"
+    "src": "Cahier Sésamath 5e, D1 série 3 ex. 4, prénom retiré"
    },
    {
     "q": "Sur une carte, $0{,}5$ cm représente $2\\,000$ m. Quelle est l’échelle ?",
@@ -746,7 +746,7 @@
     "src": "Cahier Sésamath 5e, D1 série 4 ex. 2 b"
    },
    {
-    "q": "Un horloger dessine un mécanisme avec un coefficient d’agrandissement de $10$. Une pièce de $1{,}2$ cm mesure sur le plan :",
+    "q": "Un horloger dessine le plan d’un mécanisme, sur lequel les longueurs sont $10$ fois plus grandes qu’en réalité. Une pièce de $1{,}2$ cm mesure sur le plan :",
     "choix": [
      "$12$ cm",
      "$0{,}12$ cm",
@@ -770,7 +770,7 @@
     "src": "Cahier Sésamath 5e, D1 série 4 ex. 9 c"
    },
    {
-    "q": "Zara roule à $2$ km/h et doit encore parcourir $20$ m. Combien de temps lui faut-il ?",
+    "q": "Une tortue avance à $2$ km/h et doit encore parcourir $20$ m. Combien de temps lui faut-il ?",
     "choix": [
      "$36$ s",
      "$10$ min",
@@ -779,7 +779,7 @@
     ],
     "bonne": 0,
     "expl": "$2$ km/h $=2\\,000$ m en $3\\,600$ s ; $20$ m : $\\dfrac{1}{100}$ h $=36$ s.",
-    "src": "Cahier Sésamath 5e, D1 série 4 ex. 8, prénom remplacé"
+    "src": "Cahier Sésamath 5e, D1 série 4 ex. 8, prénom retiré"
    },
    {
     "q": "Le lièvre court à $50$ km/h sur $500$ m ; la tortue, à $2$ km/h, est à $20$ m de l’arrivée. Que se passe-t-il ?",
@@ -818,7 +818,7 @@
     "src": "Cahier Sésamath 5e, D1 série 5 ex. 4"
    },
    {
-    "q": "La taille de Kenji : $2$ ans → $80$ cm ; $5$ ans → $100$ cm. Sa taille est-elle proportionnelle à son âge ?",
+    "q": "La taille d’un enfant : $2$ ans → $80$ cm ; $5$ ans → $100$ cm. Sa taille est-elle proportionnelle à son âge ?",
     "choix": [
      "Non, car $80\\div2\\neq100\\div5$",
      "Oui, car il grandit",
@@ -827,7 +827,7 @@
     ],
     "bonne": 0,
     "expl": "$80\\div2=40$ mais $100\\div5=20$.",
-    "src": "Cahier Sésamath 5e, D1 série 5 ex. 5, prénom remplacé"
+    "src": "Cahier Sésamath 5e, D1 série 5 ex. 5, prénom retiré"
    },
    {
     "q": "Carottes $0{,}35$ €/kg, tomates $1{,}30$ €/kg, pommes de terre $0{,}40$ €/kg. Combien coûte un plat de $1{,}2$ kg à parts égales ?",
@@ -866,7 +866,7 @@
     "src": "Cahier Sésamath 5e, D1 série 2 ex. 3"
    },
    {
-    "q": "Nia parcourt $2$ km en $8$ min. Quelle est sa vitesse moyenne ?",
+    "q": "Une élève parcourt $2$ km en $8$ min. Quelle est sa vitesse moyenne ?",
     "choix": [
      "$15$ km/h",
      "$16$ km/h",
@@ -875,7 +875,7 @@
     ],
     "bonne": 0,
     "expl": "$0{,}25$ km par min, donc $60\\times0{,}25=15$ km en $1$ h.",
-    "src": "Pi 5e D1, DS blanc 2 ex. 1, prénom remplacé"
+    "src": "Pi 5e D1, DS blanc 2 ex. 1, prénom retiré"
    }
   ]
  }
