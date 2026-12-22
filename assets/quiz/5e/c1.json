@@ -109,7 +109,7 @@
     "src": "Cahier Sésamath 5e, C1 série 4 ex. 2, nombres modifiés"
    },
    {
-    "q": "Moyenne de Paloma : $62$ ; $57$ ; $110$ ; $60$ ; $46$ ; $122$ ; $131$ minutes ?",
+    "q": "Moyenne des temps passés devant l’ordinateur : $62$ ; $57$ ; $110$ ; $60$ ; $46$ ; $122$ ; $131$ minutes ?",
     "type": "saisie",
     "rep": [
      "84",
@@ -118,7 +118,7 @@
     "mode": "num",
     "aff": "$84$ min",
     "expl": "$588 \\div 7 = 84$.",
-    "src": "Cahier Sésamath 5e, C1 À retenir, p. 132, prénom remplacé"
+    "src": "Cahier Sésamath 5e, C1 À retenir, p. 132, prénom retiré"
    },
    {
     "q": "Points marqués : $35$ ; $24$ ; $31$ ; $32$ ; $33$ ; $27$ ; $3$ ; $0$ ; $22$. Moyenne ?",
@@ -273,7 +273,7 @@
     "q": "La moyenne d’une série est :",
     "choix": [
      "la somme des données divisée par l’effectif total",
-     "la valeur du milieu",
+     "la plus grande valeur de la série",
      "la plus grande valeur moins la plus petite",
      "la valeur la plus fréquente"
     ],
@@ -323,7 +323,7 @@
      "qualitatif",
      "quantitatif",
      "numérique",
-     "continu"
+     "moyen"
     ],
     "bonne": 0,
     "expl": "On ne peut pas le mesurer par un nombre.",
@@ -366,7 +366,7 @@
     "src": "Cahier Sésamath 5e, C1 série 3 ex. 1"
    },
    {
-    "q": "Distances : Berlin–Lisbonne $2\\,312$ km dans une case et $2\\,315$ km dans l’autre. Que dire ?",
+    "q": "Distances entre six villes : D–F $2\\,312$ km dans une case et $2\\,315$ km dans l’autre. Que dire ?",
     "choix": [
      "il y a une erreur : le tableau devrait être symétrique",
      "les deux sont justes",
@@ -375,7 +375,7 @@
     ],
     "bonne": 0,
     "expl": "La distance de A à B est la même que de B à A.",
-    "src": "Cahier Sésamath 5e, C1 série 2 ex. 6 f"
+    "src": "Cahier Sésamath 5e, C1 série 2 ex. 6 f, villes notées A à F"
    },
    {
     "q": "Les secteurs d’un diagramme circulaire valent $216^\\circ$, $65^\\circ$, $40^\\circ$, $14^\\circ$ et un dernier. Lequel ?",
@@ -511,7 +511,7 @@
      "la moyenne est fausse"
     ],
     "bonne": 0,
-    "expl": "La moyenne ne dit rien de la dispersion des notes.",
+    "expl": "La moyenne ne dit pas comment les notes sont réparties : de 3 à 20 pour l’une, de 7 à 15 pour l’autre.",
     "src": "Cahier Sésamath 5e, C1 série 1 ex. 3"
    },
    {
@@ -575,16 +575,16 @@
     "src": "Cahier Sésamath 5e, C1 série 4 ex. 6 b"
    },
    {
-    "q": "Amina : 12 ; 24 ; 22 ; 16 ; 34 ; 23. Noah : 14 ; 17 ; 23 ; 15 ; 32 ; 26. Qui a la meilleure moyenne ?",
+    "q": "Équipe Rouge : 12 ; 24 ; 22 ; 16 ; 34 ; 23. Équipe Verte : 14 ; 17 ; 23 ; 15 ; 32 ; 26. Quelle équipe a la meilleure moyenne ?",
     "choix": [
-     "Amina",
-     "Noah",
-     "ils sont à égalité",
+     "l’équipe Rouge",
+     "l’équipe Verte",
+     "elles sont à égalité",
      "on ne peut pas savoir"
     ],
     "bonne": 0,
     "expl": "$131 \\div 6 \\approx 21{,}83$ contre $127 \\div 6 \\approx 21{,}17$.",
-    "src": "Cahier Sésamath 5e, C1 série 4 ex. 7, prénoms remplacés"
+    "src": "Cahier Sésamath 5e, C1 série 4 ex. 7, prénoms retirés"
    },
    {
     "q": "Prospectus reçus chaque mois : la somme sur l’année vaut $600$. Moyenne mensuelle :",
@@ -719,16 +719,16 @@
     "src": "Cahier Sésamath 5e, C1 série 4 ex. 5, nombres modifiés"
    },
    {
-    "q": "Dans le tableau des distances, on lit : Athènes–Bucarest $743$ km, Paris–Dublin $781$ km, Paris–Berlin $877$ km, Dublin–Berlin $1\\,317$ km. Quelles sont les deux villes les plus proches ?",
+    "q": "Dans le tableau des distances entre six villes A à F, on lit : A–E $743$ km, B–C $781$ km, C–D $877$ km, B–D $1\\,317$ km. Quelles sont les deux villes les plus proches ?",
     "choix": [
-     "Athènes et Bucarest",
-     "Paris et Dublin",
-     "Paris et Berlin",
-     "Dublin et Berlin"
+     "A et E",
+     "B et C",
+     "C et D",
+     "B et D"
     ],
     "bonne": 0,
     "expl": "$743$ km est la plus petite distance du tableau, devant $781$ km.",
-    "src": "Cahier Sésamath 5e, C1 série 2 ex. 6 d"
+    "src": "Cahier Sésamath 5e, C1 série 2 ex. 6 d, villes notées A à F"
    },
    {
     "q": "Un pourcentage de $11\\,\\%$ et un angle de $40^\\circ$ : sont-ils cohérents ?",

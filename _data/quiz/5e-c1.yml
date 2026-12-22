@@ -77,7 +77,7 @@
   - oui, si elles ont le même effectif
   - on ne peut pas calculer
   bonne: 1
-  explication: 'Non : des notes très dispersées et des notes regroupées peuvent avoir la même moyenne.'
+  explication: 'Non : des notes très éloignées les unes des autres et des notes proches les unes des autres peuvent avoir la même moyenne.'
 - q: Sur 2 000 licenciés, 25 % font un sport collectif. Combien sont-ils ?
   choix:
   - '25'

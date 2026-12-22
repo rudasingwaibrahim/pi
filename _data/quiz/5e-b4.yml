@@ -53,7 +53,7 @@
   - est perpendiculaire au côté opposé
   - est parallèle au côté opposé
   bonne: 2
-  explication: Elle est perpendiculaire au côté opposé (ou à son prolongement). Les trois hauteurs se coupent en l’orthocentre.
+  explication: Elle est perpendiculaire au côté opposé (ou à son prolongement). Les trois hauteurs sont concourantes.
 - q: Un côté d’un triangle mesure 6 cm et la hauteur associée 4 cm. Quelle est son aire ?
   choix:
   - 24 cm²
@@ -75,7 +75,7 @@
   - par le milieu du côté opposé
   - perpendiculairement au côté opposé
   - par le centre du cercle circonscrit
-  - par l’orthocentre
+  - parallèlement au côté opposé
   bonne: 0
   explication: 'Médiane : un sommet et le milieu du côté opposé. Elle n’est en général pas perpendiculaire à ce côté.'
 - q: Le triangle SOU a une aire de 7,3 cm². R est le milieu de [US]. Quelle est l’aire du triangle ORS ?

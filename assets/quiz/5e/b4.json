@@ -376,19 +376,19 @@
      "passent par les milieux des côtés"
     ],
     "bonne": 0,
-    "expl": "Elles se coupent en un même point, l’orthocentre (parfois à l’extérieur du triangle).",
+    "expl": "Elles se coupent en un même point (parfois à l’extérieur du triangle).",
     "src": "Cahier Sésamath 5e, B4 À retenir, p. 95"
    },
    {
-    "q": "Le point de concours des trois hauteurs d’un triangle s’appelle :",
+    "q": "Les trois hauteurs d’un triangle rectangle se coupent :",
     "choix": [
-     "l’orthocentre",
-     "le centre du cercle circonscrit",
-     "le milieu",
-     "le sommet principal"
+     "au sommet de l’angle droit",
+     "au milieu de l’hypoténuse",
+     "à l’extérieur du triangle",
+     "en aucun point : elles sont parallèles"
     ],
     "bonne": 0,
-    "expl": "C’est l’orthocentre ; le centre du cercle circonscrit est le point commun des médiatrices.",
+    "expl": "Deux des hauteurs portent les côtés de l’angle droit : elles se coupent au sommet de l’angle droit, et la troisième hauteur passe aussi par ce point.",
     "src": "Cahier Sésamath 5e, B4 À retenir, p. 95"
    },
    {
@@ -428,7 +428,7 @@
     "src": "Cahier Sésamath 5e, B4 À retenir, p. 95"
    },
    {
-    "q": "Un triangle a un angle obtus. Combien de ses hauteurs sont à l’extérieur du triangle ?",
+    "q": "Un triangle a un angle obtus. Combien de ses hauteurs coupent le prolongement d’un côté (et non le côté lui-même) ?",
     "choix": [
      "$2$",
      "$0$",
@@ -436,7 +436,7 @@
      "$3$"
     ],
     "bonne": 0,
-    "expl": "Les hauteurs issues des deux sommets aigus coupent le prolongement des côtés : elles sont extérieures.",
+    "expl": "Les hauteurs issues des deux sommets des angles aigus coupent le prolongement du côté opposé ; celle issue du sommet de l’angle obtus coupe le côté opposé.",
     "src": "Cahier Sésamath 5e, B4 À retenir, p. 95"
    },
    {
@@ -488,16 +488,16 @@
     "src": "Cahier Sésamath 5e, B4 À retenir, p. 96"
    },
    {
-    "q": "DEF a pour aire $8{,}4$ cm² et EF $= 5$ cm. Combien mesure la hauteur DK relative à [EF] ?",
+    "q": "DEF a pour aire $6{,}72$ cm² et EF $= 6$ cm. Combien mesure la hauteur DK relative à [EF] ?",
     "choix": [
-     "$3{,}36$ cm",
-     "$1{,}68$ cm",
-     "$4{,}2$ cm",
-     "$42$ cm"
+     "$2{,}24$ cm",
+     "$1{,}12$ cm",
+     "$4{,}48$ cm",
+     "$40{,}32$ cm"
     ],
     "bonne": 0,
-    "expl": "$5 \\times \\mathrm{DK} = 2 \\times 8{,}4 = 16{,}8$, donc DK $= 3{,}36$ cm.",
-    "src": "Cahier Sésamath 5e, B4 série 4 ex. 6"
+    "expl": "$6 \\times \\mathrm{DK} = 2 \\times 6{,}72 = 13{,}44$, donc DK $= 13{,}44 \\div 6 = 2{,}24$ cm.",
+    "src": "Cahier Sésamath 5e, B4 série 4 ex. 6, nombres modifiés"
    },
    {
     "q": "Dans un triangle équilatéral, chaque médiatrice :",
@@ -536,7 +536,7 @@
    },
    {
     "titre": "Hauteurs",
-    "texte": "Une hauteur d’un triangle passe par un {{sommet}} et est {{perpendiculaire}} au côté opposé. Les trois hauteurs se coupent en un point appelé {{orthocentre}}.",
+    "texte": "Une hauteur d’un triangle passe par un {{sommet}} et est {{perpendiculaire}} au côté opposé. Les trois hauteurs sont {{concourantes}} : elles se coupent en un même point.",
     "expl": "Si un angle est obtus, la hauteur peut couper le prolongement du côté.",
     "src": "Cahier Sésamath 5e, B4 À retenir, p. 95"
    },
@@ -667,28 +667,28 @@
     "src": "Cahier Sésamath 5e, B4 série 4 ex. 5"
    },
    {
-    "q": "DEF a pour aire $8{,}4$ cm² et la hauteur EJ relative à [DF] mesure $4{,}2$ cm. Combien mesure DF ?",
+    "q": "DEF a pour aire $6{,}72$ cm² et la hauteur EJ relative à [DF] mesure $4{,}8$ cm. Combien mesure DF ?",
     "choix": [
-     "$4$ cm",
-     "$2$ cm",
-     "$35{,}28$ cm",
-     "$17{,}64$ cm"
+     "$2{,}8$ cm",
+     "$1{,}4$ cm",
+     "$32{,}256$ cm",
+     "$5{,}6$ cm"
     ],
     "bonne": 0,
-    "expl": "$\\mathrm{DF} \\times 4{,}2 = 16{,}8$, donc DF $= 4$ cm.",
-    "src": "Cahier Sésamath 5e, B4 série 4 ex. 6"
+    "expl": "$\\mathrm{DF} \\times 4{,}8 = 2 \\times 6{,}72 = 13{,}44$, donc DF $= 13{,}44 \\div 4{,}8 = 2{,}8$ cm.",
+    "src": "Cahier Sésamath 5e, B4 série 4 ex. 6, nombres modifiés"
    },
    {
-    "q": "Un parterre rectangulaire de $50$ m sur $25$ m contient deux triangles plantés : l’un de base $25$ m et de hauteur $25$ m, l’autre de base $25$ m et de hauteur $31{,}25$ m. Quelle surface est plantée ?",
+    "q": "Un parterre rectangulaire de $50$ m sur $25$ m contient deux triangles plantés : l’un a un côté de $25$ m sur le bord du bas et son sommet sur le bord du haut ; l’autre a pour côté le bord de droite ($25$ m) et pour sommet le centre du rectangle. Quelle surface est plantée ?",
     "choix": [
-     "$703{,}125$ m²",
      "$625$ m²",
+     "$312{,}5$ m²",
      "$1\\,250$ m²",
-     "$1\\,406{,}25$ m²"
+     "$937{,}5$ m²"
     ],
     "bonne": 0,
-    "expl": "$\\dfrac{25 \\times 25}{2} + \\dfrac{25 \\times 31{,}25}{2} = 312{,}5 + 390{,}625 = 703{,}125$.",
-    "src": "Cahier Sésamath 5e, B4 série 4 ex. 13"
+    "expl": "Les deux triangles ont un côté de $25$ m et une hauteur associée de $25$ m : $\\dfrac{25 \\times 25}{2} + \\dfrac{25 \\times 25}{2} = 312{,}5 + 312{,}5 = 625$.",
+    "src": "Cahier Sésamath 5e, B4 série 4 ex. 13, sommet précisé"
    },
    {
     "q": "Les diagonales [AC] et [BD] d’un cerf-volant sont perpendiculaires en O, AC $= 6$ cm et OB $=$ OD $= 3$ cm. Quelle est son aire ?",
@@ -699,7 +699,7 @@
      "$15$ cm²"
     ],
     "bonne": 0,
-    "expl": "Deux triangles de côté AC $= 6$ et de hauteur $3$ : $9 + 9 = 18$.",
+    "expl": "Deux triangles de même aire, de côté AC $= 6$ et de hauteur $3$ : $2 \\times 9 = 18$.",
     "src": "Cahier Sésamath 5e, B4 série 6 ex. 4"
    },
    {
@@ -715,28 +715,28 @@
     "src": "Cahier Sésamath 5e, B4 série 6 ex. 6"
    },
    {
-    "q": "Un trapèze rectangle a pour hauteur $5$ cm et ses côtés parallèles mesurent $6$ cm et $9$ cm. Quelle est son aire ?",
+    "q": "ABC est rectangle en A avec AB $= 8$ cm et AC $= 4{,}5$ cm ; I est le milieu de [BC]. Quelle est l’aire du triangle ABI ?",
     "choix": [
-     "$37{,}5$ cm²",
-     "$75$ cm²",
-     "$270$ cm²",
-     "$20$ cm²"
+     "$9$ cm²",
+     "$18$ cm²",
+     "$36$ cm²",
+     "$12{,}5$ cm²"
     ],
     "bonne": 0,
-    "expl": "Une diagonale le partage en deux triangles : $\\dfrac{9 \\times 5}{2} + \\dfrac{6 \\times 5}{2} = 22{,}5 + 15 = 37{,}5$.",
-    "src": "Cahier Sésamath 5e, B4 série 6 ex. 2, nombres modifiés"
+    "expl": "Aire de ABC : $\\dfrac{8 \\times 4{,}5}{2} = 18$. La médiane (AI) partage ABC en deux triangles de même aire : $18 \\div 2 = 9$.",
+    "src": "Cahier Sésamath 5e, B4 série 5 ex. 9, nombres modifiés"
    },
    {
-    "q": "Les diagonales d’un losange mesurent $5{,}2$ cm et $7{,}5$ cm. Quelle est son aire ?",
+    "q": "Dans le triangle MNP, I est le milieu de [NP] et le triangle MNI a pour aire $4{,}6$ cm². Quelle est l’aire du triangle MNP ?",
     "choix": [
-     "$19{,}5$ cm²",
-     "$39$ cm²",
-     "$9{,}75$ cm²",
-     "$12{,}7$ cm²"
+     "$9{,}2$ cm²",
+     "$2{,}3$ cm²",
+     "$4{,}6$ cm²",
+     "$13{,}8$ cm²"
     ],
     "bonne": 0,
-    "expl": "Deux triangles de côté $7{,}5$ et de hauteur $2{,}6$ : $2 \\times \\dfrac{7{,}5 \\times 2{,}6}{2} = 19{,}5$.",
-    "src": "Cahier Sésamath 5e, B4 série 6 ex. 1, nombres modifiés"
+    "expl": "(MI) est la médiane issue de M : les triangles MNI et MIP ont la même aire, $4{,}6$ cm² chacun. Donc $4{,}6 \\times 2 = 9{,}2$.",
+    "src": "Cahier Sésamath 5e, B4 série 5 ex. 11, nombres modifiés"
    },
    {
     "q": "Le triangle DEF a un angle obtus en F. Où est le centre de son cercle circonscrit ?",
