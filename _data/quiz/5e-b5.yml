@@ -53,7 +53,7 @@
   - un losange
   - un hexagone
   bonne: 2
-  explication: 'Deux côtés consécutifs égaux : losange.'
+  explication: 'Deux côtés consécutifs de même longueur : losange.'
 - q: 'Un carré est :'
   choix:
   - un rectangle et un losange

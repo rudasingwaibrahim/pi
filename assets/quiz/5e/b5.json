@@ -316,8 +316,8 @@
     "q": "Dans un parallélogramme, deux angles consécutifs sont :",
     "choix": [
      "supplémentaires",
-     "égaux",
-     "complémentaires",
+     "de même mesure",
+     "aigus",
      "droits"
     ],
     "bonne": 0,
@@ -369,7 +369,7 @@
      "un trapèze"
     ],
     "bonne": 0,
-    "expl": "Deux côtés consécutifs égaux : losange.",
+    "expl": "Deux côtés consécutifs de même longueur : losange.",
     "src": "Cahier Sésamath 5e, B5 série 3 ex. 3 a"
    },
    {
@@ -424,7 +424,7 @@
     "q": "Un trapèze est un quadrilatère qui a :",
     "choix": [
      "deux côtés opposés parallèles",
-     "quatre côtés égaux",
+     "quatre côtés de même longueur",
      "quatre angles droits",
      "des diagonales perpendiculaires"
     ],
@@ -602,7 +602,7 @@
      "un trapèze non parallélogramme"
     ],
     "bonne": 0,
-    "expl": "Côtés opposés parallèles et côtés consécutifs égaux : losange.",
+    "expl": "Côtés opposés parallèles et côtés consécutifs de même longueur : losange.",
     "src": "Cahier Sésamath 5e, B5 série 2 ex. 1"
    },
    {
@@ -626,7 +626,7 @@
      "rien"
     ],
     "bonne": 0,
-    "expl": "Le triangle AOD a deux angles égaux : il est isocèle en O.",
+    "expl": "Le triangle AOD a deux angles de même mesure : il est isocèle en O.",
     "src": "Cahier Sésamath 5e, B5 série 3 ex. 4"
    },
    {
