@@ -314,7 +314,7 @@
     "src": "Cahier Sésamath 4e (2021), C série 1 ex. 4 b"
    },
    {
-    "q": "Dans la formule du volume d’un cône, la génératrice…",
+    "q": "Pour le volume d’un cône, la longueur d’un segment qui joint le sommet à un point du cercle de base…",
     "choix": [
      "ne sert pas",
      "remplace la hauteur",
@@ -577,7 +577,7 @@
     "src": "Cahier Sésamath 3e (2021), C série 1 ex. 2"
    },
    {
-    "q": "Cône de diamètre $8{,}4$ cm, hauteur $5{,}6$ cm, génératrice $7$ cm. Volume ?",
+    "q": "Cône de diamètre $8{,}4$ cm, hauteur $5{,}6$ cm ; un segment du sommet au cercle de base mesure $7$ cm. Volume ?",
     "choix": [
      "$32{,}928\\pi$ cm³",
      "$41{,}16\\pi$ cm³",
