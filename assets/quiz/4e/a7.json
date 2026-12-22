@@ -184,41 +184,41 @@
     "src": "Cahier Sésamath 4e (2021), A7 série 1 ex. 4 B"
    },
    {
-    "q": "Supprime les parenthèses et réduis : $5x-(2x-3)$.",
+    "q": "Développe et réduis : $5x-2(4x-3)$.",
     "type": "choix",
     "choix": [
-     "$3x+3$",
-     "$3x-3$",
-     "$7x-3$",
-     "$7x+3$"
+     "$-3x+6$",
+     "$-3x-6$",
+     "$13x-6$",
+     "$-3x+3$"
     ],
     "bonne": 0,
-    "expl": "$5x-2x+3=3x+3$ : le signe $-$ change le signe de chaque terme.",
-    "src": "Cahier Sésamath 3e (2021), A7 série 1 ex. 5 K"
+    "expl": "$5x+(-2)\\times4x+(-2)\\times(-3)=5x-8x+6=-3x+6$ : soustraire $2(4x-3)$, c’est ajouter $(-2)\\times(4x-3)$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 10, nombres modifiés"
    },
    {
-    "q": "Réduis $(6a+8)-(4a+2)$.",
+    "q": "Développe et réduis $2(5a+4)-3(3a+2)$.",
     "type": "choix",
     "choix": [
-     "$2a+10$",
-     "$10a+10$",
-     "$2a+6$",
-     "$2a-6$"
+     "$a+14$",
+     "$19a+2$",
+     "$a+2$",
+     "$a-2$"
     ],
     "bonne": 2,
-    "expl": "$6a+8-4a-2=2a+6$.",
-    "src": "Cahier Sésamath 3e (2021), A7 série 1 ex. 5 O"
+    "expl": "$10a+8+(-3)\\times3a+(-3)\\times2=10a+8-9a-6=a+2$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 10, nombres modifiés"
    },
    {
-    "q": "Donne l’opposé de $4x-3$.",
+    "q": "Développe $-5(2x-1)$.",
     "type": "saisie",
     "rep": [
-     "-4x+3"
+     "-10x+5"
     ],
     "mode": "dev",
-    "aff": "$-4x+3$",
-    "expl": "On change le signe de chaque terme : $-4x+3$.",
-    "src": "Cahier Sésamath 3e (2021), A7 série 1 ex. 3 a"
+    "aff": "$-10x+5$",
+    "expl": "$(-5)\\times2x+(-5)\\times(-1)=-10x+5$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 5, nombres modifiés"
    },
    {
     "q": "Développe et réduis $3(x+6)-2$.",
@@ -442,28 +442,28 @@
     "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 9 I"
    },
    {
-    "q": "Quelle est l’opposée de $2x^2-3x+5$ ?",
+    "q": "Quelle est la forme développée de $-2(x^2-3x+5)$ ?",
     "choix": [
-     "$-2x^2+3x-5$",
+     "$-2x^2+6x-10$",
+     "$-2x^2-6x+10$",
      "$-2x^2-3x+5$",
-     "$-2x^2-3x-5$",
-     "$2x^2+3x-5$"
+     "$2x^2+6x-10$"
     ],
     "bonne": 0,
-    "expl": "On change le signe de chaque terme.",
-    "src": "Cahier Sésamath 3e (2021), A7 série 1 ex. 3 c"
+    "expl": "Je multiplie chaque terme par $-2$ : $(-2)\\times x^2+(-2)\\times(-3x)+(-2)\\times5$.",
+    "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 10 C"
    },
    {
-    "q": "Quelle expression est égale à $8x+3-(6x+2)$ ?",
+    "q": "Quelle expression est égale à $8x+3-2(3x+1)$ ?",
     "choix": [
      "$8x+3-6x-2$",
      "$8x+3-6x+2$",
-     "$8x+3+6x+2$",
+     "$8x+3-6x+1$",
      "$2x+5$"
     ],
     "bonne": 0,
-    "expl": "Le signe $-$ devant la parenthèse change le signe de $6x$ et de $2$.",
-    "src": "Cahier Sésamath 3e (2021), A7 série 1 ex. 4"
+    "expl": "Soustraire $2(3x+1)$, c’est ajouter $(-2)\\times(3x+1)=-6x-2$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 1 ex. 4, adapté (un facteur devant la parenthèse)"
    },
    {
     "q": "Un nombre pair s’écrit, avec $n$ entier…",
@@ -513,10 +513,10 @@
     "src": "Cours A7 §3.1 (Cahier Sésamath 4e, A7 série 1)"
    },
    {
-    "titre": "Un signe moins devant une parenthèse",
-    "texte": "L’opposé d’une somme est la somme des {{opposés|opposes}} : $-(a+b)=-a$ {{-b|−b}}. Pour supprimer une parenthèse précédée de $-$, je change le {{signe}} de chaque terme.",
-    "expl": "Exemple : $5x-(2x-3)=5x-2x+3=3x+3$.",
-    "src": "Cours A7 §2.2 (Cahier Sésamath 3e, A7 série 1 ex. 1)"
+    "titre": "Soustraire un produit",
+    "texte": "Soustraire un nombre, c’est ajouter son {{opposé|oppose}}. Donc $4-2(3-5u)=4+({{-2|−2}})\\times(3-5u)$. Le produit de deux nombres négatifs est {{positif}}.",
+    "expl": "Exemple : $4-2(3-5u)=4+(-2)\\times3+(-2)\\times(-5u)=4-6+10u=10u-2$.",
+    "src": "Cours A7 §2.2 (Cahier Sésamath 4e, A7 série 2 ex. 7 b)"
    },
    {
     "titre": "Règles de calcul",
@@ -587,7 +587,7 @@
      "$x-5$"
     ],
     "bonne": 0,
-    "expl": "$3x-(8x+20)=-5x-20$ : la multiplication est prioritaire.",
+    "expl": "$3x+(-4)\\times(2x+5)=3x-8x-20=-5x-20$ : la multiplication est prioritaire.",
     "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 7 c"
    },
    {
@@ -603,16 +603,16 @@
     "src": "Cahier Sésamath 4e (2021), A7 série 2 ex. 7 b"
    },
    {
-    "q": "Réduis $R=-4x^2-(2x^2-3x+1)+(-2x+3)$.",
+    "q": "Développe et réduis $R=-4x^2-3(2x^2-3x+1)+(-2x+3)$.",
     "choix": [
-     "$-6x^2+x+2$",
-     "$-2x^2+x+2$",
-     "$-6x^2-5x+4$",
-     "$-6x^2+x-4$"
+     "$-10x^2+7x$",
+     "$-10x^2-11x+6$",
+     "$-10x^2+7x+6$",
+     "$2x^2+7x$"
     ],
     "bonne": 0,
-    "expl": "$-4x^2-2x^2+3x-1-2x+3=-6x^2+x+2$.",
-    "src": "Cahier Sésamath 3e (2021), A7 série 1 ex. 6 R"
+    "expl": "$-4x^2-6x^2+9x-3-2x+3=-10x^2+7x$.",
+    "src": "Cahier Sésamath 3e (2021), A7 série 1 ex. 6 R, adapté (un facteur devant la parenthèse)"
    },
    {
     "q": "Factorise $G=6t^2+24t-60$.",

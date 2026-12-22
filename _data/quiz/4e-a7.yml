@@ -54,14 +54,14 @@
   - a(a − 3a)
   bonne: 0
   explication: 'a² = a × a et 3a = a × 3 : le facteur commun est a.'
-- q: Quand on supprime les parenthèses de 5x − (2x − 3), on obtient…
+- q: Quand on développe 5x − 2(4x − 3), on obtient…
   choix:
-  - 5x − 2x − 3
-  - 5x + 2x − 3
-  - 5x − 2x + 3
-  - 5x + 2x + 3
+  - 5x − 8x − 6
+  - 5x + 8x − 6
+  - 5x − 8x + 6
+  - 5x + 8x + 6
   bonne: 2
-  explication: 'Le signe moins devant la parenthèse change le signe de chaque terme : −(2x − 3) = −2x + 3.'
+  explication: 'Soustraire 2(4x − 3), c’est ajouter (−2) × (4x − 3) : (−2) × 4x + (−2) × (−3) = −8x + 6.'
 - q: Quelle est la forme réduite de 4 − 2(3 − 5u) ?
   choix:
   - 10u − 2
