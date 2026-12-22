@@ -670,28 +670,28 @@
     "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 19"
    },
    {
-    "q": "L’aire d’un disque de rayon $r$ vaut $2$ cm$^2$. Combien vaut $r$ ?",
+    "q": "Un carré a une aire de $2$ cm$^2$. Quelle est la valeur exacte de son côté ?",
     "choix": [
-     "$\\sqrt{\\dfrac{2}{\\pi}}$ cm",
-     "$\\dfrac{2}{\\pi}$ cm",
-     "$\\sqrt{2\\pi}$ cm",
-     "$\\dfrac{\\sqrt{2}}{2}$ cm"
+     "$\\sqrt{2}$ cm",
+     "$1$ cm",
+     "$4$ cm",
+     "$1{,}4$ cm"
     ],
     "bonne": 0,
-    "expl": "$\\pi r^2 = 2$, donc $r^2 = \\dfrac{2}{\\pi}$.",
-    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 20"
+    "expl": "Le côté est le nombre positif dont le carré est $2$ : $\\sqrt{2}$ cm. $1{,}4$ cm n’est qu’une valeur approchée.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 20 (disque remplacé par un carré)"
    },
    {
-    "q": "L’aire d’un disque est $108$ cm$^2$. Ordre de grandeur du rayon ?",
+    "q": "Un carré a une aire de $108$ cm$^2$. Son côté au millimètre près ?",
     "choix": [
-     "environ $5{,}9$ cm",
-     "environ $34$ cm",
      "environ $10{,}4$ cm",
-     "environ $17$ cm"
+     "environ $54$ cm",
+     "environ $27$ cm",
+     "environ $11{,}7$ cm"
     ],
     "bonne": 0,
-    "expl": "$r = \\sqrt{\\dfrac{108}{\\pi}} \\approx 5{,}86$.",
-    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 21"
+    "expl": "$100 < 108 < 121$, donc le côté $\\sqrt{108}$ cm est entre $10$ et $11$ cm ; $\\sqrt{108} \\approx 10{,}39$.",
+    "src": "Cahier Sésamath 4e (2021), D3 série 1 ex. 21 (disque remplacé par un carré)"
    },
    {
     "q": "Quel nombre est irrationnel ?",
