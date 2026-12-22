@@ -217,7 +217,7 @@
      "Non"
     ],
     "bonne": 0,
-    "expl": "Produits en croix : $45 \\times 100 = 60 \\times 75 = 4\\,500$.",
+    "expl": "Les deux se simplifient en $\\dfrac{3}{4}$ (on divise par $15$, puis par $25$).",
     "src": "Cahier Sésamath 4e (2021), A3 série 1 ex. 3"
    },
    {
@@ -514,7 +514,7 @@
      "On ne peut pas comparer."
     ],
     "bonne": 0,
-    "expl": "$8{,}25 \\times 18 = 27 \\times 5{,}5 = 148{,}5$.",
+    "expl": "Avec le dénominateur $54$ : $\\dfrac{8{,}25}{27} = \\dfrac{16{,}5}{54}$ et $\\dfrac{-5{,}5}{-18} = \\dfrac{5{,}5}{18} = \\dfrac{16{,}5}{54}$.",
     "src": "Cahier Sésamath 4e (2021), A3 série 2 ex. 4"
    },
    {
@@ -674,52 +674,52 @@
     "src": "Cahier Sésamath 4e (2021), A3 série 6 ex. 4"
    },
    {
-    "q": "Dans un collège, $240$ élèves passent le brevet ; les deux tiers vont en seconde. Combien ?",
+    "q": "Dans un carré magique (pour l’addition), une ligne contient $\\dfrac{20}{7}$ ; $\\dfrac{5}{14}$ et $\\dfrac{15}{7}$. Quelle est la somme magique ?",
     "choix": [
-     "$160$",
-     "$80$",
-     "$120$",
-     "$180$"
+     "$\\dfrac{75}{14}$",
+     "$\\dfrac{40}{28}$",
+     "$\\dfrac{5}{2}$",
+     "$\\dfrac{45}{14}$"
     ],
     "bonne": 0,
-    "expl": "$\\dfrac{2}{3} \\times 240 = 160$.",
-    "src": "Cahier Sésamath 4e (2021), A3 série 6 ex. 5 (nombres modifiés)"
+    "expl": "Avec le dénominateur $14$ : $\\dfrac{40}{14} + \\dfrac{5}{14} + \\dfrac{30}{14} = \\dfrac{75}{14}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 6 ex. 3"
    },
    {
-    "q": "Une population triple, puis perd un tiers de ses habitants. Au total, elle est :",
+    "q": "Combien vaut $\\dfrac{\\frac{-5}{7}}{\\frac{3}{4}}$ ?",
     "choix": [
-     "multipliée par $2$",
-     "multipliée par $\\dfrac{8}{3}$",
-     "divisée par $3$",
-     "inchangée"
+     "$-\\dfrac{20}{21}$",
+     "$-\\dfrac{15}{28}$",
+     "$\\dfrac{20}{21}$",
+     "$-\\dfrac{21}{20}$"
     ],
     "bonne": 0,
-    "expl": "$3 \\times \\dfrac{2}{3} = 2$ : elle a doublé.",
-    "src": "Cahier Sésamath 4e (2021), A3 série 6 ex. 8"
+    "expl": "On multiplie par l’inverse du dénominateur : $\\dfrac{-5}{7} \\times \\dfrac{4}{3} = -\\dfrac{20}{21}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 5 ex. 12"
    },
    {
-    "q": "Les abscisses $\\dfrac{1}{5}$ ; $\\dfrac{3}{10}$ et $\\dfrac{2}{5}$ sont-elles régulièrement espacées ?",
+    "q": "Compare $-\\dfrac{11}{8}$ et $\\dfrac{-9}{5}$.",
     "choix": [
-     "Oui, de $\\dfrac{1}{10}$ en $\\dfrac{1}{10}$.",
-     "Non.",
-     "Oui, de $\\dfrac{1}{5}$ en $\\dfrac{1}{5}$.",
-     "Oui, de $\\dfrac{1}{2}$ en $\\dfrac{1}{2}$."
+     "$-\\dfrac{11}{8} > \\dfrac{-9}{5}$",
+     "$-\\dfrac{11}{8} < \\dfrac{-9}{5}$",
+     "Ils sont égaux.",
+     "On ne peut pas comparer."
     ],
     "bonne": 0,
-    "expl": "$\\dfrac{2}{10}$ ; $\\dfrac{3}{10}$ ; $\\dfrac{4}{10}$.",
-    "src": "Cahier Sésamath 4e (2021), A3 série 6 ex. 7 (nombres modifiés)"
+    "expl": "Avec le dénominateur $40$ : $-\\dfrac{55}{40}$ et $-\\dfrac{72}{40}$ ; or $-55 > -72$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 2 ex. 4"
    },
    {
-    "q": "Un gâteau est coupé en $6$ parts. Amina prend une part, Kenji la moitié d’une part, Mateo deux parts. Quelle fraction du gâteau reste-t-il ?",
+    "q": "Combien vaut $L = 1 + \\dfrac{-15}{7} + \\dfrac{-3}{-5}$ ?",
     "choix": [
-     "$\\dfrac{5}{12}$",
-     "$\\dfrac{7}{12}$",
-     "$\\dfrac{1}{2}$",
-     "$\\dfrac{1}{3}$"
+     "$-\\dfrac{19}{35}$",
+     "$\\dfrac{19}{35}$",
+     "$-\\dfrac{17}{35}$",
+     "$-\\dfrac{11}{35}$"
     ],
     "bonne": 0,
-    "expl": "$1 - \\left(\\dfrac{2}{12} + \\dfrac{1}{12} + \\dfrac{4}{12}\\right) = \\dfrac{5}{12}$.",
-    "src": "Cahier Sésamath 4e (2021), A3 série 6 ex. 11 (nombres et prénoms modifiés)"
+    "expl": "Avec le dénominateur $35$ : $\\dfrac{35 - 75 + 21}{35} = -\\dfrac{19}{35}$.",
+    "src": "Cahier Sésamath 4e (2021), A3 série 3 ex. 4"
    }
   ]
  }
