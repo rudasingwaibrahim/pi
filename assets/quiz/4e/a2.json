@@ -558,7 +558,7 @@
      "celui de $-2{,}15$ : $-21{,}5$"
     ],
     "bonne": 0,
-    "expl": "Multiplier par un nombre négatif inverse l’ordre : $-2{,}7 < -2{,}15$ mais $27 > 21{,}5$.",
+    "expl": "Multiplier par un nombre négatif renverse l’ordre : $-2{,}7 < -2{,}15$ mais $27 > 21{,}5$.",
     "src": "Cahier Sésamath 4e (2021), A2 série 2 ex. 11"
    },
    {
@@ -574,7 +574,7 @@
     "src": "Cahier Sésamath 4e (2021), A2 série 3 ex. 3"
    },
    {
-    "q": "Combien vaut $0{,}001 \\times (-4{,}5) \\times (-10)^2 \\times (-0{,}2)$ ?",
+    "q": "Combien vaut $0{,}001 \\times (-4{,}5) \\times (-10) \\times (-10) \\times (-0{,}2)$ ?",
     "choix": [
      "$0{,}09$",
      "$-0{,}09$",
@@ -582,8 +582,8 @@
      "$-0{,}9$"
     ],
     "bonne": 0,
-    "expl": "$(-10)^2 = 100$ est positif ; deux facteurs négatifs ; $0{,}1 \\times 0{,}9 = 0{,}09$.",
-    "src": "Cahier Sésamath 4e (2021), A2 série 3 ex. 3"
+    "expl": "Quatre facteurs négatifs : le produit est positif ; $0{,}001 \\times 10 \\times 10 = 0{,}1$ et $4{,}5 \\times 0{,}2 = 0{,}9$ ; $0{,}1 \\times 0{,}9 = 0{,}09$.",
+    "src": "Cahier Sésamath 4e (2021), A2 série 3 ex. 3 (écriture adaptée)"
    },
    {
     "q": "Quel nombre complète $(-2) \\times (-2) \\times \\ldots \\times (-2) \\times 2 = -64$ ?",
