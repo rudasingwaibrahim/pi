@@ -88,7 +88,7 @@
   explication: '6 issues sur 36 donnent 7 : (1 ; 6), (2 ; 5), (3 ; 4), (4 ; 3), (5 ; 2), (6 ; 1).'
 - q: Cinq amis lancent chacun 50 fois un dé équilibré et trouvent des fréquences de « 6 » différentes. Pourquoi ?
   choix:
-  - La pièce est truquée
+  - Le dé est truqué
   - Ils se sont trompés
   - La probabilité change
   - Les fréquences fluctuent d’une série à l’autre
