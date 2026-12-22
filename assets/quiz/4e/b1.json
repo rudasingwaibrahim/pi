@@ -310,7 +310,7 @@
     "src": "Cahier Sésamath 4e (2021), B1 série 2 ex. 7 b"
    },
    {
-    "q": "Le ratio « masse de beurre : masse de chocolat » est $75:100$. Sous forme irréductible :",
+    "q": "Le ratio « masse de beurre : masse de chocolat » est $75:100$. Simplifié le plus possible :",
     "choix": [
      "$3:4$",
      "$4:3$",
@@ -460,7 +460,7 @@
   "textes": [
    {
     "titre": "Quatrième proportionnelle",
-    "texte": "Dans un tableau de proportionnalité $\\begin{array}{|c|c|}\\hline a & b\\\\\\hline c & d\\\\\\hline\\end{array}$, les produits en {{croix}} sont égaux : $a\\times d=b\\times c$. Si $5$ jonquilles coûtent $4{,}50$ €, $7$ jonquilles coûtent {{6,30|6,3}} €.",
+    "texte": "Dans un tableau de proportionnalité $\\begin{array}{|c|c|}\\hline a & b\\\\\\hline c & d\\\\\\hline\\end{array}$, les {{rapports|quotients}} sont égaux : $\\dfrac{d}{b}=\\dfrac{c}{a}$. Si $5$ jonquilles coûtent $4{,}50$ €, $7$ jonquilles coûtent {{6,30|6,3}} €.",
     "expl": "$\\dfrac{7\\times4{,}50}{5}=6{,}30$.",
     "src": "Cours B1 §1.1 (Cahier Sésamath 4e, B1 série 2 ex. 3)"
    },
@@ -633,7 +633,7 @@
     "src": "Cahier Sésamath 3e (2021), B1 série 1 ex. 10"
    },
    {
-    "q": "Santiago gagne $5$ fois plus de points qu’Idris et $2$ fois plus qu’Aiko. Ratio des points de Santiago, Aiko et Idris ?",
+    "q": "Le joueur A gagne $5$ fois plus de points que le joueur C et $2$ fois plus que le joueur B. Ratio des points de A, B et C ?",
     "choix": [
      "$10:5:2$",
      "$5:2:1$",
@@ -641,11 +641,11 @@
      "$2:5:10$"
     ],
     "bonne": 0,
-    "expl": "Idris $2$ parts, Santiago $10$, Aiko $5$.",
-    "src": "Cahier Sésamath 3e (2021), B1 série 2 ex. 10 a"
+    "expl": "C : $2$ parts, A : $10$, B : $5$.",
+    "src": "Cahier Sésamath 3e (2021), B1 série 2 ex. 10 a, formulation neutre"
    },
    {
-    "q": "Santiago, Aiko et Idris ($10:5:2$) ont $4\\,216$ points en tout. Points de Santiago ?",
+    "q": "Les joueurs A, B et C ($10:5:2$) ont $4\\,216$ points en tout. Points du joueur A ?",
     "choix": [
      "$2\\,480$",
      "$1\\,240$",
@@ -654,10 +654,10 @@
     ],
     "bonne": 0,
     "expl": "$4\\,216\\div17=248$ ; $10\\times248=2\\,480$.",
-    "src": "Cahier Sésamath 3e (2021), B1 série 2 ex. 10 b"
+    "src": "Cahier Sésamath 3e (2021), B1 série 2 ex. 10 b, formulation neutre"
    },
    {
-    "q": "Karim ($36$ kg) a un poids de $58{,}86$ N sur la Lune. La gravité lunaire est…",
+    "q": "Un élève ($36$ kg) a un poids de $58{,}86$ N sur la Lune. La gravité lunaire est…",
     "choix": [
      "$1{,}635$ N/kg",
      "$9{,}8$ N/kg",
@@ -666,7 +666,7 @@
     ],
     "bonne": 0,
     "expl": "$58{,}86\\div36=1{,}635$.",
-    "src": "Cahier Sésamath 4e (2021), B1 série 2 ex. 18 b"
+    "src": "Cahier Sésamath 4e (2021), B1 série 2 ex. 18 b, formulation neutre"
    },
    {
     "q": "Arc d’angle $135°$ sur un cercle de rayon $4$ cm. Longueur de l’arc ?",
