@@ -663,7 +663,7 @@
     "q": "Le volume d’un cône est $\\mathcal{V} = \\dfrac{\\pi r^2 \\times h}{3}$. Pour $r = 4$ cm et $h = 12$ cm, ce verre peut-il contenir $20$ cL ($200$ cm$^3$) ?",
     "choix": [
      "Oui, environ $201$ cm$^3$",
-     "Non, environ $160$ cm$^3$",
+     "Non, environ $50$ cm$^3$",
      "Oui, environ $603$ cm$^3$",
      "Non, environ $151$ cm$^3$"
     ],
@@ -680,7 +680,7 @@
      "$112{,}5$ m"
     ],
     "bonne": 0,
-    "expl": "$\\dfrac{8\\,100}{203{,}2} \\approx 39{,}9$.",
+    "expl": "$\\dfrac{8\\,100}{254 \\times 0{,}8} \\approx 39{,}9$.",
     "src": "Cahier Sésamath 4e (2021), A6 série 3 ex. 16 (nombres modifiés)"
    },
    {
@@ -688,11 +688,11 @@
     "choix": [
      "Tout nombre est solution.",
      "Seuls $1$, $-2$ et $5$ sont solutions.",
-     "Il n’y a pas de solution.",
+     "Seuls les nombres positifs sont solutions.",
      "Seul $1$ est solution."
     ],
     "bonne": 0,
-    "expl": "Les deux membres valent toujours $12 - 2x$.",
+    "expl": "Pour $1$, $-2$ et $5$, les deux membres sont égaux : on conjecture que tout nombre est solution.",
     "src": "Cahier Sésamath 4e (2021), A6 série 4 ex. 5 (nombres modifiés)"
    },
    {
