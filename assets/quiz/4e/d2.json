@@ -116,16 +116,16 @@
     "src": "Cahier Sésamath 4e (2021), D2 série 1 ex. 4"
    },
    {
-    "q": "A, B et C sont alignés dans cet ordre, AB $= 3$ cm et BC $= 4$ cm. On fait la translation qui transforme A en B, puis celle qui transforme B en C. De combien de cm la figure a-t-elle glissé ?",
+    "q": "La translation qui transforme A en B transforme C en D. Le périmètre de ABDC est $22$ cm et AB $= 7$ cm. Combien mesure AC, en cm ?",
     "type": "saisie",
     "rep": [
-     "7",
-     "7 cm"
+     "4",
+     "4 cm"
     ],
     "mode": "num",
-    "aff": "$7$ cm",
-    "expl": "Cela revient à la translation qui transforme A en C : AC $= 3 + 4 = 7$.",
-    "src": "Cahier Sésamath 4e (2021), D2 série 2 ex. 1 d"
+    "aff": "$4$ cm",
+    "expl": "ABDC est un parallélogramme : AC $=$ BD et AB $=$ CD, donc $2 \\times$ AC $= 22 - 2 \\times 7 = 8$.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 4, nombres modifiés"
    },
    {
     "q": "Un motif carré de $30$ pas de côté est déplacé de $45$ pas vers la droite. Combien de pas séparent deux carrés voisins ?",
@@ -365,16 +365,16 @@
     "src": "Cahier Sésamath 4e (2021), D2 série 1 ex. 1"
    },
    {
-    "q": "On fait la translation qui transforme A en B puis celle qui transforme B en C. Cela revient à :",
+    "q": "Par une translation, l’image d’un triangle est :",
     "choix": [
-     "la translation qui transforme A en C",
-     "la translation qui transforme C en A",
-     "la symétrie de centre B",
-     "la symétrie d’axe (AC)"
+     "un triangle superposable, orienté de la même façon",
+     "le triangle retourné, comme par un pliage",
+     "le triangle tourné d’un demi-tour",
+     "un triangle plus grand"
     ],
     "bonne": 0,
-    "expl": "Deux translations à la suite donnent la translation qui transforme A en C.",
-    "src": "Cahier Sésamath 4e (2021), D2 série 2 ex. 1 d"
+    "expl": "Une translation fait seulement glisser la figure : elle conserve les longueurs et les angles, sans tourner ni retourner.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 3"
    },
    {
     "q": "ABC est rectangle en A. Par une translation, A, B, C ont pour images M, N, P. Le triangle MNP est :",
@@ -461,16 +461,16 @@
     "src": "Cahier Sésamath 4e (2021), D2 série 1 ex. 10"
    },
    {
-    "q": "Deux demi-tours successifs, de centres I puis J différents, reviennent à :",
+    "q": "Par le demi-tour de centre O, l’image d’une droite (d) qui ne passe pas par O est :",
     "choix": [
-     "une translation",
-     "une symétrie axiale",
-     "un demi-tour de centre I",
-     "ne rien faire"
+     "une droite parallèle à (d)",
+     "une droite perpendiculaire à (d)",
+     "la droite (d) elle-même",
+     "un cercle de centre O"
     ],
     "bonne": 0,
-    "expl": "La figure n’a pas tourné au total : elle a glissé de deux fois la longueur IJ.",
-    "src": "Cahier Sésamath 4e (2021), D2 série 2 ex. 6 d"
+    "expl": "Par un demi-tour, l’image d’une droite est une droite qui lui est parallèle (c’est la même droite seulement si elle passe par O).",
+    "src": "Cahier Sésamath 4e (2021), D2 série 2 ex. 6"
    },
    {
     "q": "Pour construire au compas l’image D de C par la translation qui transforme A en B, on trace :",
@@ -682,16 +682,16 @@
     "src": "Cahier Sésamath 4e (2021), D2 série 3 ex. 4, énoncé modifié"
    },
    {
-    "q": "On fait le demi-tour de centre I, puis le demi-tour de centre J, avec IJ $= 3$ cm. La figure a glissé de :",
+    "q": "Sur un quadrillage, pour aller de A à B, on avance de $5$ carreaux vers la droite et on descend de $2$ carreaux. L’image du point C par la translation qui transforme A en B est :",
     "choix": [
-     "$6$ cm",
-     "$3$ cm",
-     "$1{,}5$ cm",
-     "$0$ cm"
+     "$5$ carreaux à droite et $2$ carreaux sous C",
+     "$2$ carreaux à droite et $5$ carreaux sous C",
+     "$5$ carreaux à gauche et $2$ carreaux au-dessus de C",
+     "le symétrique de C par rapport à B"
     ],
     "bonne": 0,
-    "expl": "Deux demi-tours successifs donnent une translation de deux fois la longueur IJ.",
-    "src": "Cahier Sésamath 4e (2021), D2 série 2 ex. 6 d"
+    "expl": "On refait, à partir de C, le même déplacement que de A vers B.",
+    "src": "Cahier Sésamath 4e (2021), D2 série 1 ex. 4"
    },
    {
     "q": "La figure de départ et son image par une translation :",

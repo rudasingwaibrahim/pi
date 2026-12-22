@@ -6,14 +6,14 @@
   - en doublant ses longueurs
   bonne: 0
   explication: 'Une translation est un glissement : direction de la droite (AB), sens de A vers B, longueur AB.'
-- q: 'D est l’image de C par la translation qui transforme A en B. Alors le quadrilatère ABDC est :'
+- q: 'D est l’image de C par la translation qui transforme A en B, et C n’est pas sur la droite (AB). Alors le quadrilatère ABDC est :'
   choix:
   - un trapèze quelconque
-  - un parallélogramme (éventuellement aplati)
+  - un parallélogramme
   - toujours un rectangle
   - toujours un losange
   bonne: 1
-  explication: 'C’est la propriété du cours : ABDC est un parallélogramme, éventuellement aplati si C est sur (AB).'
+  explication: 'C’est la propriété du cours : la translation qui transforme A en B transforme C en D, et C n’est pas sur (AB), donc ABDC est un parallélogramme.'
 - q: 'Une translation ne conserve PAS :'
   choix:
   - les longueurs
@@ -46,14 +46,14 @@
   - M’ est sur la médiatrice de [OM]
   bonne: 2
   explication: Le centre du demi-tour est le milieu du segment qui joint un point et son image.
-- q: 'On fait la translation qui transforme A en B, puis celle qui transforme B en C. Cela revient à faire :'
+- q: 'Par une translation, un angle de 35° a pour image :'
   choix:
-  - la translation qui transforme A en C
-  - la symétrie de centre B
-  - la translation qui transforme C en A
-  - la symétrie d’axe (AC)
+  - un angle de 35°
+  - un angle de 70°
+  - un angle de 145°
+  - un angle droit
   bonne: 0
-  explication: 'Deux translations à la suite donnent une translation : ici, celle qui transforme A en C.'
+  explication: 'Une translation conserve les angles : l’image d’un angle de 35° est un angle de 35°.'
 - q: 'Sur un quadrillage, pour aller de A à B on avance de 3 carreaux à droite et 1 vers le haut. C est en bas à gauche de la feuille. Pour placer l’image D de C par la translation qui transforme A en B :'
   choix:
   - on recule de 3 carreaux et on descend de 1
@@ -86,11 +86,11 @@
   - un losange
   bonne: 3
   explication: ABDC est un parallélogramme dont deux côtés consécutifs, [AB] et [AC], ont la même longueur.
-- q: 'Deux demi-tours successifs, de centres différents I puis J, reviennent à :'
+- q: 'La translation qui transforme A en B transforme C en D (C n’est pas sur la droite (AB)). Le parallélogramme est :'
   choix:
-  - une symétrie axiale
-  - un demi-tour de centre I
-  - une translation
-  - ne rien faire
+  - ABCD
+  - ACBD
+  - ABDC
+  - ADBC
   bonne: 2
-  explication: 'La figure ne tourne pas au total : elle a glissé, de deux fois la longueur IJ, dans la direction de I vers J.'
+  explication: 'A va en B et C va en D : les côtés [AB] et [CD] sont parallèles et de même longueur, dans le même sens ; le parallélogramme est ABDC.'
