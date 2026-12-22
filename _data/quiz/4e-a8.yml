@@ -46,7 +46,7 @@
   - −5
   bonne: 1
   explication: '5x = −7 + 2 = −5, donc x = −1. Vérification : 5 × (−1) − 2 = −7.'
-- q: Kenji dit que 1,67 est la solution de 3x = 5. A-t-il raison ?
+- q: Un élève dit que 1,67 est la solution de 3x = 5. A-t-il raison ?
   choix:
   - Oui
   - Oui, à 0,01 près c’est la solution exacte
@@ -54,14 +54,14 @@
   - Non, 3 × 1,67 = 5,01 ; la solution exacte est 5/3
   bonne: 3
   explication: 'Une valeur arrondie n’est pas la solution : 3 × 1,67 = 5,01 et non 5.'
-- q: Tano a 30 ans de plus que son fils, d’âge x. Dans 5 ans, il aura le double de l’âge de son fils. Quelle équation ?
+- q: Un père a 30 ans de plus que son fils, d’âge x. Dans 5 ans, le père aura le double de l’âge de son fils. Quelle équation ?
   choix:
   - x + 30 = 2x
   - x + 35 = 2(x + 5)
   - x + 5 = 2x + 35
   - 2x + 30 = 5
   bonne: 1
-  explication: 'Dans 5 ans : le fils a x + 5 ans, Tano x + 35 ans. On trouve x = 25.'
+  explication: 'Dans 5 ans : le fils a x + 5 ans, le père x + 35 ans. On trouve x = 25.'
 - q: Un sac contient 250 billes, avec 18 rouges de plus que de noires. Combien de billes noires ?
   choix:
   - '134'
@@ -78,14 +78,14 @@
   - 80 g
   bonne: 0
   explication: '3x + 70 = x + 250 : 2x = 180, x = 90 g.'
-- q: L’équation 2(x + 3) − (2x − 7) = 12…
+- q: L’équation 2(x + 3) − 2(x − 4) = 12…
   choix:
   - a pour solution 0
   - a une infinité de solutions
   - a pour solution 12
   - n’a aucune solution
   bonne: 3
-  explication: 'Elle se réduit à 13 = 12, qui est toujours faux : aucun nombre n’est solution.'
+  explication: 'Elle se réduit à 14 = 12, qui est toujours faux : aucun nombre n’est solution.'
 - q: Dernière étape pour résoudre un problème avec une équation ?
   choix:
   - Choisir l’inconnue

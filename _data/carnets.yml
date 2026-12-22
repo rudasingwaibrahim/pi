@@ -592,13 +592,13 @@
     titre: Vidéo à la demande
     duree: 30 min
     outils: Tableur
-    source: D’après la planche 2 du chapitre, exercice 14 « Vidéo à la demande » (Cahier Sésamath 3e 2021, A8, série 3, ex. 12, prénom remplacé).
+    source: D’après la planche 2 du chapitre, exercice 14 « Vidéo à la demande » (Cahier Sésamath 3e 2021, A8, série 3, ex. 12, formulation neutre).
     fiche:
       titre: Planche 2 (PDF)
       url: /pdf/4e/4e-a8-planche-02.pdf
     outil_apres: 0
     consigne: |
-      <p>Isabel désire regarder des films à la demande. Deux tarifs lui sont proposés. <b>Option A</b> : 3 € par film visualisé. <b>Option B</b> : un abonnement de 15 € pour 6 mois et 1,50 € par film visualisé.</p>
+      <p>Une personne désire regarder des films à la demande. Deux tarifs lui sont proposés. <b>Option A</b> : 3 € par film visualisé. <b>Option B</b> : un abonnement de 15 € pour 6 mois et 1,50 € par film visualisé.</p>
       <p><b>1.</b> Complète le tableau du tableur : écris en B2 une formule qui calcule le prix avec l’option A, en B3 une formule pour l’option B, puis recopie-les vers la droite jusqu’à la colonne E. Écris tes deux formules et les prix obtenus.</p>
       <p><b>2.</b> Précise dans chaque cas l’option la plus avantageuse.</p>
       <p><b>3.</b> On appelle x le nombre de films vus. Exprime en fonction de x la somme S<sub>A</sub> payée avec l’option A, puis la somme S<sub>B</sub> payée avec l’option B.</p>
