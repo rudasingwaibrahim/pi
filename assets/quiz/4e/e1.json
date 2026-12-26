@@ -561,16 +561,16 @@
     "src": "Cahier Sésamath 3e (2021), A5 série 1 ex. 4, nombres modifiés"
    },
    {
-    "q": "Deux urnes contenant chacune des boules $1$, $2$, $3$, $4$ ; $1\\,000$ tirages. Nombre de doubles attendu environ ?",
+    "q": "Un programme répète $1\\,000$ fois : « Tirer deux boules », puis « si … alors ajouter $1$ à Nombre de doubles ». Quelle condition faut-il écrire dans le « si » pour compter les « doubles » (deux boules de même numéro) ?",
     "choix": [
-     "$250$",
-     "$500$",
-     "$100$",
-     "$40$"
+     "Boule bleue = Boule rouge",
+     "Nombre de doubles = $0$",
+     "Boule bleue = $1\\,000$",
+     "Boule rouge = $1$"
     ],
     "bonne": 0,
-    "expl": "Probabilité $\\dfrac{4}{16}=\\dfrac{1}{4}$ ; $1\\,000\\div4=250$.",
-    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 10, nombres modifiés"
+    "expl": "La condition doit être vraie seulement quand les deux numéros sont égaux : alors seulement on ajoute $1$ au compteur.",
+    "src": "Cahier Sésamath 3e (2021), B2 série 1 ex. 10, question adaptée"
    },
    {
     "q": "Si « mettre compteur à $0$ » est placé dans la boucle « répéter $10$ fois [ajouter $3$] », le compteur vaut à la fin…",
