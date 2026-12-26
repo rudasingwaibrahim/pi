@@ -158,16 +158,18 @@
     "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 2"
    },
    {
-    "q": "Un cône a un rayon de $5$ cm et une génératrice de $13$ cm. Quelle est sa hauteur, en cm ?",
+    "q": "Un cône de révolution a une base de rayon $3{,}5$ cm. Vu de dessus, c’est un disque : quel est son rayon, en cm ?",
     "type": "saisie",
     "rep": [
-     "12",
-     "12 cm"
+     "3,5",
+     "3.5",
+     "3,5 cm",
+     "3.5 cm"
     ],
     "mode": "num",
-    "aff": "$12$ cm",
-    "expl": "$13^2 - 5^2 = 144$ et $\\sqrt{144} = 12$.",
-    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 2, nombres modifiés"
+    "aff": "$3{,}5$ cm",
+    "expl": "Vu de dessus, on voit le disque de base, de même rayon ; le sommet est vu au centre.",
+    "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 2, question modifiée"
    },
    {
     "q": "Un pavé : $\\mathrm{BF} = 6$ cm et $\\mathrm{FE} = 8$ cm, le triangle EBF est rectangle en F. Combien mesure BE, en cm ?",
@@ -381,15 +383,15 @@
     "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 3, solide modifié"
    },
    {
-    "q": "Dans la vue de face d’un cône, les côtés égaux du triangle mesurent :",
+    "q": "Dans la vue de face d’un cône de révolution, les côtés égaux du triangle mesurent :",
     "choix": [
-     "la génératrice",
+     "la distance du sommet au cercle de base",
      "le rayon",
      "la hauteur",
      "le diamètre"
     ],
     "bonne": 0,
-    "expl": "On voit la génératrice de profil.",
+    "expl": "Ils joignent le sommet à deux points du cercle de base.",
     "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 2"
    },
    {
@@ -401,7 +403,7 @@
      "toujours des carrés"
     ],
     "bonne": 0,
-    "expl": "Seules les fuyantes sont réduites.",
+    "expl": "Les arêtes qui partent en profondeur sont dessinées en biais et réduites.",
     "src": "Cahier Sésamath 4e (2021), D6 série 2"
    },
    {
@@ -584,7 +586,7 @@
     "src": "Cahier Sésamath 4e (2021), D6 série 2 ex. 3, nombres modifiés"
    },
    {
-    "q": "Un cône a un rayon de $4$ cm et une génératrice de $7$ cm. Sa vue de face est un triangle isocèle de base :",
+    "q": "Un cône de révolution a une base de rayon $4$ cm et une hauteur de $7$ cm. Sa vue de face est un triangle isocèle de base :",
     "choix": [
      "$8$ cm",
      "$4$ cm",

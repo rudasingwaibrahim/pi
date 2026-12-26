@@ -30,14 +30,14 @@
   - un disque (avec son centre)
   bonne: 3
   explication: On voit la base et le sommet au-dessus du centre.
-- q: 'Un cône a un rayon de 2 cm et une génératrice de 4 cm. Sa vue de face est un triangle :'
+- q: 'Un cône de révolution a une base de rayon 2 cm ; son sommet est à 4 cm de chaque point du cercle de base. Sa vue de face est un triangle :'
   choix:
   - équilatéral de côté 4 cm
   - rectangle
   - isocèle de base 2 cm
   - de côtés 2, 2 et 4 cm
   bonne: 0
-  explication: Base 2 × 2 = 4 cm et côtés égaux à la génératrice, 4 cm.
+  explication: Base 2 × 2 = 4 cm (un diamètre) et côtés de 4 cm, qui joignent le sommet au cercle de base.
 - q: Combien d’arêtes a un prisme droit à base triangulaire ?
   choix:
   - '6'
