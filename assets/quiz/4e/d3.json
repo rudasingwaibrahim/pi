@@ -396,7 +396,7 @@
     "choix": [
      "le milieu de l’hypoténuse",
      "le sommet de l’angle droit",
-     "le centre de gravité",
+     "le milieu du plus petit côté",
      "toujours à l’extérieur du triangle"
     ],
     "bonne": 0,
@@ -409,7 +409,7 @@
      "rectangle",
      "équilatéral",
      "isocèle",
-     "obtusangle"
+     "quelconque"
     ],
     "bonne": 0,
     "expl": "C’est la caractérisation par le demi-cercle.",
@@ -528,7 +528,7 @@
      "non rectangle",
      "rectangle",
      "isocèle",
-     "plat"
+     "équilatéral"
     ],
     "bonne": 0,
     "expl": "$10{,}3^2 = 106{,}09$ et $9{,}6^2 + 4^2 = 108{,}16$.",
