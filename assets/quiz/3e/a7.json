@@ -705,16 +705,16 @@
     "src": "Cahier Sésamath 4e (2021), A7 série 3 ex. 7"
    },
    {
-    "q": "Programme A : $6x + (x - 3)^2$ ; programme B : $x^2 + 13$. Pour un même nombre, les résultats :",
+    "q": "Pour tout entier $n$, le carré du nombre impair $2n + 1$ est égal à :",
     "choix": [
-     "diffèrent toujours de $4$",
-     "sont toujours égaux",
-     "sont toujours impairs",
-     "diffèrent de $6x$"
+     "$4n^2 + 4n + 1$",
+     "$4n^2 + 1$",
+     "$2n^2 + 1$",
+     "$4n^2 + 2n + 1$"
     ],
     "bonne": 0,
-    "expl": "$6x + (x - 3)^2 = x^2 + 9$ ; $(x^2 + 13) - (x^2 + 9) = 4$.",
-    "src": "Cahier Sésamath 3e (2021), A7 série 4 ex. 7 (nombres modifiés)"
+    "expl": "$(2n + 1)^2 = (2n)^2 + 2 \\times 2n \\times 1 + 1^2 = 4n^2 + 4n + 1$ : n’oublie pas le double produit.",
+    "src": "Cours A7 §1.2 et §3.2"
    },
    {
     "q": "ABC rectangle en A, $BC = x + 7$ et $AB = 5$. Alors $AC^2$ vaut :",
