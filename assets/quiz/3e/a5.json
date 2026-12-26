@@ -53,7 +53,7 @@
      "36"
     ],
     "mode": "num",
-    "expl": "Les multiples de $18$ entre $20$ et $50$ : seulement $36$.",
+    "expl": "Multiples de $9$ entre $20$ et $50$ : $27$ ; $36$ ; $45$. Seul $36$ est pair (divisible par $2$).",
     "src": "Cahier Sésamath 3e (2021), A5 série 1 ex. 6"
    },
    {
@@ -65,7 +65,7 @@
     ],
     "mode": "num",
     "aff": "$2\\,346$",
-    "expl": "$2\\,340$ est divisible par $4$ ; $2\\,346$ convient.",
+    "expl": "Pairs et divisibles par $3$ (somme des chiffres) : $2\\,340$ ; $2\\,346$ ; $2\\,352$. $2\\,340$ est divisible par $9$ (somme $9$), $2\\,352 = 4 \\times 588$ : il reste $2\\,346$ ($2\\,346 = 4 \\times 586 + 2$).",
     "src": "Cahier Sésamath 3e (2021), A5 série 1 ex. 7"
    },
    {
@@ -231,7 +231,7 @@
      "Non"
     ],
     "bonne": 0,
-    "expl": "$47$ n’est divisible ni par $2$, ni par $3$, ni par $5$ (et $7 \\times 7 > 47$).",
+    "expl": "$47$ n’est divisible ni par $2$, ni par $3$ ($4 + 7 = 11$), ni par $5$, ni par $7$ ($47 = 7 \\times 6 + 5$) : il est premier.",
     "src": "Cahier Sésamath 4e (2021), A5 série 1 ex. 13"
    }
   ]
