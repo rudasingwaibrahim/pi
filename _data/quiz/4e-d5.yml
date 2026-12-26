@@ -19,7 +19,7 @@
   - l’ordonnée
   - l’abscisse
   - la distance à O
-  - le quadrant
+  - la valeur d’une graduation
   bonne: 1
   explication: L’abscisse s’écrit toujours en premier.
 - q: 'Le point (−4 ; 0) se trouve :'
@@ -93,4 +93,4 @@
   - (0 ; 0)
   - (−1 ; 1)
   bonne: 3
-  explication: Sur la figure, les diagonales se coupent au point (−1 ; 1), à mi-chemin entre E et G.
+  explication: 'Les diagonales se coupent en leur milieu, à mi-chemin entre E et G : 4 unités à droite et 3 unités au-dessus de E, soit (−1 ; 1).'
