@@ -143,7 +143,7 @@
     "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 9, nombres modifiés"
    },
    {
-    "q": "SABCD est une pyramide régulière de base carrée, de centre O, avec DB $= 5$ cm. M et J sont les milieux de [SO] et [SB]. Combien mesure MJ, en cm ?",
+    "q": "ABCD est un carré de centre O avec DB $= 5$ cm, et S est un point qui n’est pas sur la droite (DB). M et J sont les milieux de [SO] et [SB]. Combien mesure MJ, en cm ?",
     "type": "saisie",
     "rep": [
      "1,25",
@@ -403,7 +403,7 @@
      "prouver que deux points sont des milieux",
      "mesurer les angles",
      "calculer une aire",
-     "utiliser Pythagore"
+     "utiliser le théorème de Pythagore"
     ],
     "bonne": 0,
     "expl": "Le théorème 1 a besoin de deux milieux.",
@@ -482,16 +482,16 @@
     "src": "Cahier Sésamath 4e (2021), D4 série 2 ex. 1, énoncé modifié"
    },
    {
-    "q": "Les trois médianes d’un triangle sont :",
+    "q": "Les trois hauteurs d’un triangle sont :",
     "choix": [
      "concourantes",
      "parallèles",
      "de même longueur",
-     "perpendiculaires aux côtés"
+     "toujours à l’intérieur du triangle"
     ],
     "bonne": 0,
     "expl": "Elles se coupent en un même point.",
-    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 8"
+    "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 5"
    }
   ]
  },
@@ -501,7 +501,7 @@
    {
     "titre": "Médiane",
     "texte": "Une médiane d’un triangle est une droite qui passe par un {{sommet}} et par le {{milieu}} du côté opposé.",
-    "expl": "Il y a trois médianes, concourantes.",
+    "expl": "Un triangle a trois médianes, une par sommet.",
     "src": "Cahier Sésamath 5e (2026), B4 série 5 ex. 1"
    },
    {
@@ -583,12 +583,12 @@
     "src": "Cahier Sésamath 4e (2021), D4 série 1 ex. 5, nombres modifiés"
    },
    {
-    "q": "RST rectangle en R, RS $= 8$ cm, ST $= 12$ cm, P et M milieux de [RS] et [RT]. PM vaut :",
+    "q": "RST rectangle en R, RS $= 9$ cm, ST $= 15$ cm, P et M milieux de [RS] et [RT]. PM vaut :",
     "choix": [
-     "$6$ cm",
-     "$4$ cm",
-     "$12$ cm",
-     "$3$ cm"
+     "$7{,}5$ cm",
+     "$4{,}5$ cm",
+     "$15$ cm",
+     "$6$ cm"
     ],
     "bonne": 0,
     "expl": "PM $=$ ST $\\div 2$.",
@@ -597,13 +597,13 @@
    {
     "q": "Avec le même triangle, RT vaut :",
     "choix": [
-     "$8$ cm",
-     "$4$ cm",
-     "$16$ cm",
-     "$\\sqrt{136}$ cm"
+     "$12$ cm",
+     "$6$ cm",
+     "$24$ cm",
+     "$\\sqrt{306}$ cm"
     ],
     "bonne": 0,
-    "expl": "$100 - 36 = 64$.",
+    "expl": "$225 - 81 = 144$, donc RT $= \\sqrt{144} = 12$.",
     "src": "Cahier Sésamath 4e (2021), D4 série 2 ex. 6, nombres modifiés"
    },
    {
@@ -703,7 +703,7 @@
     "src": "Cahier Sésamath 4e (2021), D4 série 2 ex. 2, nombres modifiés"
    },
    {
-    "q": "Une pyramide régulière SABCD de hauteur [SO], DB $= 10$ cm. M milieu de [SO], (MJ) // (OB) avec J sur [SB]. MJ vaut :",
+    "q": "ABCD est un carré de centre O, DB $= 10$ cm, S un point hors de la droite (DB). M milieu de [SO], (MJ) // (OB) avec J sur [SB]. MJ vaut :",
     "choix": [
      "$2{,}5$ cm",
      "$5$ cm",
@@ -753,13 +753,13 @@
    {
     "q": "M est sur [AB], AM $= 3$, AB $= 6$ ; N est sur [AC], AN $= 2$, AC $= 5$. Avec la droite des milieux, on peut conclure :",
     "choix": [
-     "rien sur (MN) et (BC)",
+     "que (MN) et (BC) ne sont pas parallèles",
      "que (MN) // (BC)",
      "que MN $=$ BC $\\div 2$",
-     "que (MN) ⊥ (BC)"
+     "rien sur (MN) et (BC)"
     ],
     "bonne": 0,
-    "expl": "N n’est pas le milieu de [AC].",
+    "expl": "M est le milieu de [AB] mais N n’est pas le milieu de [AC] ($5 \\div 2 = 2{,}5$) : d’après la contraposée du théorème 3, (MN) et (BC) ne sont pas parallèles.",
     "src": "Cahier Sésamath 4e (2021), D4 série 2 ex. 1, nombres modifiés"
    },
    {

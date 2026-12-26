@@ -46,14 +46,14 @@
   - en son milieu
   bonne: 3
   explication: Théorème 3 de la droite des milieux.
-- q: M est sur [AB] avec AM = 3 cm et AB = 6 cm ; N est sur [AC] avec AN = 2 cm et AC = 5 cm. Peut-on utiliser le théorème de la droite des milieux pour (MN) et (BC) ?
+- q: M est sur [AB] avec AM = 3 cm et AB = 6 cm ; N est sur [AC] avec AN = 2 cm et AC = 5 cm. Peut-on utiliser le théorème 1 de la droite des milieux pour démontrer que (MN) et (BC) sont parallèles ?
   choix:
   - Oui, (MN) est parallèle à (BC)
   - Non, car N n’est pas le milieu de [AC]
   - Oui, MN = BC ÷ 2
   - Non, car M n’est pas le milieu de [AB]
   bonne: 1
-  explication: 'M est bien le milieu de [AB], mais 2 n’est pas la moitié de 5 : N n’est pas un milieu.'
+  explication: 'M est bien le milieu de [AB], mais 2 n’est pas la moitié de 5 : N n’est pas un milieu. La contraposée du théorème 3 montre même que (MN) et (BC) ne sont pas parallèles.'
 - q: 'Dans le triangle EFD, G est le milieu de [EF] et (GI) est parallèle à (FD) avec I sur [ED]. Si ED = 11 cm, EI vaut :'
   choix:
   - 11 cm
@@ -86,11 +86,11 @@
   - 18 cm
   bonne: 1
   explication: Chaque côté de MNP est la moitié d’un côté du grand triangle.
-- q: 'Les trois médianes d’un triangle :'
+- q: 'Les trois hauteurs d’un triangle :'
   choix:
   - sont parallèles
-  - sont perpendiculaires aux côtés
+  - sont toujours à l’intérieur du triangle
   - se coupent en un même point
-  - passent par les milieux des médiatrices
+  - passent par les milieux des côtés
   bonne: 2
-  explication: Elles sont concourantes.
+  explication: Elles sont concourantes (propriété vue en 5e).
