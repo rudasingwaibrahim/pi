@@ -221,7 +221,7 @@
      "5 mangas"
     ],
     "mode": "num",
-    "expl": "$6{,}90x + 10 = 50$ donne $x \\approx 5{,}79$ : $5$ mangas.",
+    "expl": "$6{,}90x + 10 \\leqslant 50$ donne $6{,}90x \\leqslant 40$, soit $x \\leqslant \\dfrac{40}{6{,}90} \\approx 5{,}8$ : $5$ mangas au plus.",
     "src": "Cahier Sésamath 3e (2021), A8 série 3 exercice corrigé"
    },
    {
@@ -232,7 +232,7 @@
      "x=-2"
     ],
     "mode": "num",
-    "expl": "$3(4 + x) = 2(5 + x)$ donne $x = -2$.",
+    "expl": "Pour $x \\neq -5$, on multiplie les deux membres par $3(5 + x)$ : $3(4 + x) = 2(5 + x)$, soit $12 + 3x = 10 + 2x$, donc $x = -2$ (et $-2 \\neq -5$).",
     "src": "Cahier Sésamath 3e (2021), A8 série 3 ex. 2"
    },
    {
@@ -453,7 +453,7 @@
     "src": "Cahier Sésamath 3e (2021), A8 série 3 ex. 12"
    },
    {
-    "q": "Diego et Amina ont $144$ timbres ; si Amina en donne $2$ à Diego, il en a deux fois plus qu’elle. Amina a :",
+    "q": "A et B ont ensemble $144$ timbres ; si B en donne $2$ à A, A en a deux fois plus que B. B a :",
     "choix": [
      "$50$ timbres",
      "$48$ timbres",
@@ -608,40 +608,40 @@
     "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 13"
    },
    {
-    "q": "Les deux nombres dont le carré du double est égal à $49$ sont :",
+    "q": "Les solutions de $(x + 2)^2 = 81$ sont :",
     "choix": [
-     "$-\\dfrac{7}{2}$ et $\\dfrac{7}{2}$",
-     "$-7$ et $7$",
-     "$-\\dfrac{49}{4}$ et $\\dfrac{49}{4}$",
-     "$-\\dfrac{7}{4}$ et $\\dfrac{7}{4}$"
+     "$7$ et $-11$",
+     "$-7$ et $11$",
+     "$79$ et $-83$",
+     "$7$ seulement"
     ],
     "bonne": 0,
-    "expl": "$4x^2 - 49 = (2x - 7)(2x + 7) = 0$.",
-    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 17 (nombres modifiés)"
+    "expl": "$x + 2 = 9$ ou $x + 2 = -9$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 16 (nombres modifiés)"
    },
    {
-    "q": "Les solutions de $5x^2 - 2 = 4x^2 + 19$ sont :",
+    "q": "Les solutions de $(x - 1)^2 - 49 = 0$ sont :",
     "choix": [
-     "$-\\sqrt{21}$ et $\\sqrt{21}$",
-     "$-\\sqrt{17}$ et $\\sqrt{17}$",
-     "$21$",
-     "aucune"
+     "$8$ et $-6$",
+     "$-8$ et $6$",
+     "$50$ et $-48$",
+     "$7$ et $-7$"
     ],
     "bonne": 0,
-    "expl": "On obtient $x^2 = 21$.",
-    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 15 (nombres modifiés)"
+    "expl": "$(x - 1 - 7)(x - 1 + 7) = (x - 8)(x + 6)$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 16 (nombres modifiés)"
    },
    {
-    "q": "Les solutions de $5 + 3x^2 = 32$ sont :",
+    "q": "L’équation $x^2 = 0$ a :",
     "choix": [
-     "$-3$ et $3$",
-     "$-9$ et $9$",
-     "$3$",
-     "$-\\sqrt{12}$ et $\\sqrt{12}$"
+     "une seule solution, $0$",
+     "deux solutions",
+     "aucune solution",
+     "une infinité de solutions"
     ],
     "bonne": 0,
-    "expl": "$3x^2 = 27$, $x^2 = 9$.",
-    "src": "Cahier Sésamath 3e (2021), A8 série 2 ex. 15 (nombres modifiés)"
+    "expl": "Si $a = 0$, l’équation $x^2 = a$ a une seule solution : $0$.",
+    "src": "Cours A8 §4.1"
    },
    {
     "q": "Triangle rectangle : côtés de l’angle droit $x$ et $6$, hypoténuse $x + 3$. Alors $x$ vaut :",
@@ -692,28 +692,28 @@
     "src": "Cahier Sésamath 3e (2021), A8 série 3 ex. 6"
    },
    {
-    "q": "Carré ABCD de côté $8$, E sur $[AB]$, $EB = x$. L’aire du carré est le triple de celle de ADE pour :",
+    "q": "Un carré a la même aire qu’un rectangle de $25$ cm sur $4$ cm. Son côté mesure :",
     "choix": [
-     "$x = \\dfrac{8}{3}$",
-     "$x = 4$",
-     "$x = \\dfrac{16}{3}$",
-     "$x = 2$"
+     "$10$ cm",
+     "$14{,}5$ cm",
+     "$100$ cm",
+     "$-10$ cm ou $10$ cm"
     ],
     "bonne": 0,
-    "expl": "$64 = 3 \\times \\dfrac{8(8 - x)}{2}$, soit $8 - x = \\dfrac{16}{3}$.",
-    "src": "Cahier Sésamath 3e (2021), A8 série 3 ex. 7 (nombres modifiés)"
+    "expl": "$c^2 = 100$ et une longueur est positive : $c = 10$ cm.",
+    "src": "Cours A8 §4.2"
    },
    {
-    "q": "Carré de côté $x$ et rectangle de côtés $\\dfrac{x}{4}$ et $\\dfrac{3}{4}x + 3$ : même périmètre pour :",
+    "q": "Les solutions de l’inéquation $-3x + 4 \\geqslant 10$ sont les nombres :",
     "choix": [
-     "$x = 3$",
-     "$x = 6$",
-     "$x = 1$",
-     "$x = 2$"
+     "$x \\leqslant -2$",
+     "$x \\geqslant -2$",
+     "$x \\leqslant 2$",
+     "$x \\geqslant 2$"
     ],
     "bonne": 0,
-    "expl": "$4x = 2x + 6$.",
-    "src": "Cahier Sésamath 3e (2021), A8 série 3 ex. 8 (nombres modifiés)"
+    "expl": "$-3x \\geqslant 6$, puis on divise par $-3$, négatif : le sens change.",
+    "src": "Cours A8 §5.1"
    },
    {
     "q": "Programme : double, moins $1$, au carré, moins $64$. Il donne $0$ pour :",
@@ -728,28 +728,28 @@
     "src": "Cahier Sésamath 3e (2021), A8 série 3 ex. 11"
    },
    {
-    "q": "Programme : carré, plus $5$ fois le nombre, plus $6$. Il donne $0$ pour :",
+    "q": "Les solutions de $(x + 1)(2x - 3) - (x + 1)(x + 2) = 0$ sont :",
     "choix": [
-     "$-2$ et $-3$",
-     "$2$ et $3$",
-     "$-2$ seulement",
-     "aucun nombre"
+     "$-1$ et $5$",
+     "$1$ et $-5$",
+     "$-1$ et $\\dfrac{3}{2}$",
+     "$5$ seulement"
     ],
     "bonne": 0,
-    "expl": "$x^2 + 5x + 6 = (x + 2)(x + 3)$.",
-    "src": "Cahier Sésamath 3e (2021), A8 série 3 ex. 13 (nombres modifiés)"
+    "expl": "Facteur commun : $(x + 1)(x - 5) = 0$.",
+    "src": "Cours A8 §3.2"
    },
    {
-    "q": "Kofi a $28$ ans de plus que son fils ; dans $4$ ans il aura le double de son âge. Le fils a :",
+    "q": "Option A : $4$ € par film ; option B : $20$ € puis $1{,}50$ € par film. Les deux options coûtent le même prix pour :",
     "choix": [
-     "$24$ ans",
-     "$28$ ans",
-     "$20$ ans",
-     "$32$ ans"
+     "$8$ films",
+     "$10$ films",
+     "$9$ films",
+     "$5$ films"
     ],
     "bonne": 0,
-    "expl": "$x + 32 = 2(x + 4)$.",
-    "src": "Cahier Sésamath 4e (2021), A8 série 2 ex. 4 (nombres modifiés ; prénom changé)"
+    "expl": "$4x = 1{,}5x + 20$ donne $2{,}5x = 20$, soit $x = 8$.",
+    "src": "Cahier Sésamath 3e (2021), A8 série 3 ex. 12 (nombres modifiés)"
    }
   ]
  }
